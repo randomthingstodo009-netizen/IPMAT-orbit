@@ -55,8 +55,10 @@ The Mock card opens a local mock library with:
   maths. Sections without papers still state where their drills live and link into Practice
 - **Newest addition:** IPMAT Indore Mixed Mock 04 — 90 newly authored mixed-difficulty items
 - Fixed paper blueprints; no random easy-template sampling
-- Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
-- Shared timers and free section switching for JIPMAT and DBE
+- Section-locked timers for Indore, IIMB UG and IIMK BMS
+- Shared timers and free section switching for JIPMAT, DBE and **Rohtak** — the
+  Rohtak paper sets no sectional time limit, and 2026 candidates reported moving
+  between sections freely within one 120-minute window
 - MCQ + numeric short-answer input for Indore
 - Save & Next, Mark for Review, Clear Response, question palette
 - Resume unfinished attempts, auto-submit on timeout
@@ -81,7 +83,7 @@ Each mock is dedicated to its specific institution and format without conflating
 ### Pattern notes
 
 - **Indore:** QA-MCQ 30 / QA-SA 15 / VARC 45, 40 minutes each. +4 correct, −1 wrong MCQ, 0 wrong SA. The practice order follows the requested QA-MCQ → QA-SA → VARC sequence; the official notification says the table does not indicate final section order, so follow exam-day instructions.
-- **Rohtak:** QA 40 / LR 40 / VARC 40, 40 minutes each. +4/−1. Optional IPL legal reasoning is not included.
+- **Rohtak:** QA 40 / LR 40 / VARC 40 in that order, **one 120-minute window** with no sectional lock. +4/−1/0, multiple choice throughout. Optional IPL legal reasoning is not included.
 - **JIPMAT:** QA 33 / DILR 33 / VARC 34, shared 150-minute timer. +4/−1.
 - **IIMB UG:** QADI 30 / LR 15 / VARC 15 with 60/45/30-minute sections. Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.
 - **IIMK BMS:** VA 50 / QA 50, 60 minutes each. +3/−1.

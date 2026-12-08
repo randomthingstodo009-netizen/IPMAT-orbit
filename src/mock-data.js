@@ -348,584 +348,6 @@ window.ORBIT_MOCK_DATA = {
     }
   },
   "bank": {
-    "roh-qa-01": {
-      "id": "roh-qa-01",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Profit & Loss",
-      "difficulty": "Hard",
-      "prompt": "Exactly Rs 12500 is invested for two years. The annual rate is exactly 11% in the first year and exactly 10% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
-      "options": [
-        "2762.50",
-        "2625",
-        "2858.50",
-        "15262.50"
-      ],
-      "answer": 0,
-      "explanation": "After the first year the amount is 12500 x 111/100 = Rs 13875.\nAfter the second it is 13875 x 110/100 = Rs 15262.50.\nInterest earned = 15262.50 - 12500 = Rs 2762.50.\nAdding the rates and applying them once to the principal gives Rs 2625, which is too little: it ignores interest on the first year's interest.",
-      "tags": "Percentages|Profit & Loss",
-      "shortcut": "Compound the second year on the first year's amount.",
-      "trap": "Discount is on MP, not CP."
-    },
-    "roh-qa-02": {
-      "id": "roh-qa-02",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Arithmetic — Time & Work",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Three masons are being timed on a wall. A and B together lay it in 12 days, B and C together in 15 days, and C and A together in 20 days. The site supervisor is deciding whether to bring in a fourth mason and first wants to know how long mason A would take on his own. How long does A alone take?",
-      "options": [
-        "30 days",
-        "60 days",
-        "20 days",
-        "24 days"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Each pair gives the sum of two rates; adding all three pair-rates counts each mason twice, so half of that total is the rate of all three together.\nStep-by-Step Solution: The pair rates are 1/12, 1/15 and 1/20, summing to 1/5. Halving gives the three together at 1/10. Then A alone is 1/10 − 1/15 = 1/30, so A takes 30 days.\nShortcut: Add the three pair rates, halve, and subtract the pair that excludes the mason you want.\nExam Trap: 60 days subtracts in the wrong order and takes the reciprocal of the negative. 20 days is A and C's pair read as A alone.",
-      "tags": [
-        "Arithmetic — Time & Work"
-      ],
-      "shortcut": "Add the three pair rates, halve, and subtract the pair that excludes the mason you want.",
-      "trap": "60 days subtracts in the wrong order and takes the reciprocal of the negative. 20 days is A and C's pair read as A alone."
-    },
-    "roh-qa-03": {
-      "id": "roh-qa-03",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Mixtures",
-      "difficulty": "Hard",
-      "prompt": "A 60-litre mixture contains exactly 20% milk, the rest being water, and is stirred so that it is uniform. Exactly 17 litres of it are drawn off, and then pure milk is poured in until the container holds 60 litres again and the milk content is exactly 30%. How many litres of pure milk are poured in?",
-      "options": [
-        "12.40 litres",
-        "6.40 litres",
-        "8.60 litres",
-        "9.40 litres"
-      ],
-      "answer": 3,
-      "explanation": "The mixture starts with 12 litres of milk in 60.\\nDrawing off 17 litres takes the milk down in proportion: milk left = 12 x 43/60 = 8.60 litres, in 43 litres of mixture.\\nThe final 60 litres must be 30% milk, i.e. 18 litres.\\nSo the pure milk added is 18 - 8.60 = 9.40 litres.",
-      "tags": "Mixtures",
-      "shortcut": "What is drawn off is proportional: count litres of milk, not mixture.",
-      "trap": "Do not subtract 20 L twice from milk."
-    },
-    "roh-qa-04": {
-      "id": "roh-qa-04",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Time, Speed & Distance",
-      "difficulty": "Hard",
-      "prompt": "Two stations are exactly 510 km apart. A train leaves the first station at a constant 100 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 65 km/h, and neither train stops. How far from the second station do the two trains meet?",
-      "options": [
-        "213.71 km",
-        "278.79 km",
-        "237.71 km",
-        "303.71 km"
-      ],
-      "answer": 0,
-      "explanation": "By the time the second train starts, the first has already covered 100 x 0.5 = 50 km, leaving 460 km between them.\\nThey then close that gap at 100 + 65 = 165 km/h, so they meet 2.79 hours after the second train starts.\\nIn that time the second train covers 65 x 2.79 = 213.71 km from its own station.\\nThe first train covers 100 x 2.79 = 278.79 km, and 278.79 + 213.71 = 510 km confirms the meeting point.",
-      "tags": "Time, Speed & Distance",
-      "shortcut": "Allow for the head start before closing the gap.",
-      "trap": "Do not use only one train’s length."
-    },
-    "roh-qa-05": {
-      "id": "roh-qa-05",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Arithmetic — Speed, Time & Distance",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A ferry covers 36 km downstream in 3 hours on one leg and 24 km upstream in 4 hours on the return. The operator is pricing fuel and needs to know how much of the running time the current accounts for. What is the speed of the stream?",
-      "options": [
-        "3 km/h",
-        "6 km/h",
-        "9 km/h",
-        "1 km/h"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Downstream speed is boat plus current and upstream is boat minus current, so the current is half their difference.\nStep-by-Step Solution: Downstream 36/3 = 12 km/h and upstream 24/4 = 6 km/h, so the current is (12 − 6)/2 = 3 km/h.\nShortcut: Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.\nExam Trap: 6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed.",
-      "tags": [
-        "Arithmetic — Speed, Time & Distance"
-      ],
-      "shortcut": "Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.",
-      "trap": "6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed."
-    },
-    "roh-qa-06": {
-      "id": "roh-qa-06",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Ratio & Partnership",
-      "difficulty": "Hard",
-      "prompt": "The present ages of an uncle and his nephew are in the exact ratio 4 : 3, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 5 : 4. What is the uncle's present age?",
-      "options": [
-        "24 years",
-        "18 years",
-        "30 years",
-        "48 years"
-      ],
-      "answer": 0,
-      "explanation": "Let their present ages be 4x and 3x.\\nAfter 6 years they are 4x + 6 and 3x + 6, in the ratio 5 : 4.\\nCross-multiplying: 4(4x + 6) = 5(3x + 6), so 16x + 24 = 15x + 30.\\nThat gives 1x = 6, so x = 6, and the uncle is 4x = 24. Checking: in 6 years the ages are 30 and 24, and their ratio is exactly 5 : 4.",
-      "tags": "Ratio & Partnership",
-      "shortcut": "Cross-multiply, then check the answer in the original ratio.",
-      "trap": "Do not divide by capital alone."
-    },
-    "roh-qa-07": {
-      "id": "roh-qa-07",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Interest",
-      "difficulty": "Hard",
-      "prompt": "Two inlet pipes fill a tank in 20 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
-      "options": [
-        "13 hours",
-        "14 hours",
-        "12 hours",
-        "15 hours"
-      ],
-      "answer": 0,
-      "explanation": "With all three open the net rate is 1/20 + 1/30 - 1/60 = 0.0667 of the tank per hour.\\nIn 5 hours that fills 0.3333 of it, leaving 0.6667.\\nWith the drain shut the rate is 1/20 + 1/30 = 0.0833, so the remainder needs 8 hours.\\nTotal time = 5 + 8 = 13 hours.",
-      "tags": "Interest",
-      "shortcut": "Track the fraction filled, not the hours.",
-      "trap": "Do not use the 3-year formula."
-    },
-    "roh-qa-08": {
-      "id": "roh-qa-08",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Ages",
-      "difficulty": "exam-plus",
-      "prompt": "A father is three times as old as his son. After 12 years he will be twice as old. What is the father’s present age?",
-      "options": [
-        "30",
-        "42",
-        "48",
-        "36"
-      ],
-      "answer": 3,
-      "explanation": "Let son=x, father=3x. Then 3x+12=2(x+12), so x=12 and father=36.",
-      "tags": "Ages|Algebra",
-      "shortcut": "Translate both time points into equations.",
-      "trap": "Do not add 12 to only one age."
-    },
-    "roh-qa-09": {
-      "id": "roh-qa-09",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Percentages",
-      "difficulty": "Hard",
-      "prompt": "A company's monthly revenue is exactly Rs 24000. It rises 17% in the first quarter, falls 10% in the second, and rises 20% in the third, and each percentage is applied to the figure at the start of that quarter rather than to the original. By how much does the revenue at the end of the third quarter differ from the original, and in which direction?",
-      "options": [
-        "Rs 6326.40 higher",
-        "Rs 6480 higher",
-        "Rs 6726.40 higher",
-        "Rs 7226.40 higher"
-      ],
-      "answer": 0,
-      "explanation": "Successive percentage changes multiply; they never add.\\nAfter the three quarters: 24000 x 1.17 x 0.90 x 1.20 = 30326.40.\\nThe final figure is 30326, which is 6326.40 higher than 24000.\\nAdding the percentages (27%) would give Rs 6480, and taking only the first change would give Rs 4080; both ignore that each change applies to a different base.",
-      "tags": "Percentages",
-      "shortcut": "Successive percentages compound, so multiply the factors.",
-      "trap": "The 60% is of valid votes, not total votes."
-    },
-    "roh-qa-10": {
-      "id": "roh-qa-10",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Hard",
-      "prompt": "The average of 15 numbers is 38. One of them, 55, is replaced by 40. After that, two fresh numbers are added, each 3 more than the average that existed immediately after the replacement. What is the final average of the 17 numbers?",
-      "options": [
-        "36.35",
-        "37.35",
-        "37.00",
-        "38.35"
-      ],
-      "answer": 1,
-      "explanation": "The original total is 15 x 38 = 570.\\nReplacing 55 with 40 gives 570 - 55 + 40 = 555, so the average becomes 555/15 = 37.00.\\nEach new number is 3 more than that, i.e. 40. Adding two of them: 555 + 80 = 635.\\nThe final average is 635/17 = 37.35.",
-      "tags": "Averages",
-      "shortcut": "Carry the running total, never the running average.",
-      "trap": "Do not average 28 and 33."
-    },
-    "roh-qa-11": {
-      "id": "roh-qa-11",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Ratio & Partnership",
-      "difficulty": "Hard",
-      "prompt": "The present ages of an uncle and his nephew are in the exact ratio 7 : 4, and neither age is assumed to be a whole number of years. After exactly 6 years the ratio of their ages becomes 3 : 2. What is the uncle's present age?",
-      "options": [
-        "21 years",
-        "12 years",
-        "27 years",
-        "42 years"
-      ],
-      "answer": 0,
-      "explanation": "Let their present ages be 7x and 4x.\\nAfter 6 years they are 7x + 6 and 4x + 6, in the ratio 3 : 2.\\nCross-multiplying: 2(7x + 6) = 3(4x + 6), so 14x + 12 = 12x + 18.\\nThat gives 2x = 6, so x = 3, and the uncle is 7x = 21. Checking: in 6 years the ages are 27 and 18, and their ratio is exactly 3 : 2.",
-      "tags": "Ratio & Partnership|Algebra",
-      "shortcut": "Cross-multiply, then check the answer in the original ratio.",
-      "trap": "Do not assume expenditure ratio equals income ratio."
-    },
-    "roh-qa-12": {
-      "id": "roh-qa-12",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Time, Speed & Distance",
-      "difficulty": "Hard",
-      "prompt": "Two stations are exactly 525 km apart. A train leaves the first station at a constant 100 km/h. Exactly half an hour later a second train leaves the second station towards the first at a constant 65 km/h, and neither train stops. How far from the second station do the two trains meet?",
-      "options": [
-        "219.62 km",
-        "287.88 km",
-        "243.62 km",
-        "309.62 km"
-      ],
-      "answer": 0,
-      "explanation": "By the time the second train starts, the first has already covered 100 x 0.5 = 50 km, leaving 475 km between them.\\nThey then close that gap at 100 + 65 = 165 km/h, so they meet 2.88 hours after the second train starts.\\nIn that time the second train covers 65 x 2.88 = 219.62 km from its own station.\\nThe first train covers 100 x 2.88 = 287.88 km, and 287.88 + 219.62 = 525 km confirms the meeting point.",
-      "tags": "Time, Speed & Distance",
-      "shortcut": "Allow for the head start before closing the gap.",
-      "trap": "Do not add 10 and 5 as distances."
-    },
-    "roh-qa-13": {
-      "id": "roh-qa-13",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Pipes & Cisterns",
-      "difficulty": "exam-plus",
-      "prompt": "Pipe A fills a tank in 6 h, B in 8 h, and a leak empties it in 12 h. If all are open, how long to fill the tank?",
-      "options": [
-        "12/5",
-        "48/5",
-        "6",
-        "24/5"
-      ],
-      "answer": 3,
-      "explanation": "Net rate=1/6+1/8−1/12=5/24 tank/h. Time=24/5 h.",
-      "tags": "Pipes & Cisterns",
-      "shortcut": "Treat the leak as negative rate.",
-      "trap": "Do not add the leak’s rate."
-    },
-    "roh-qa-14": {
-      "id": "roh-qa-14",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Profit & Loss",
-      "difficulty": "Hard",
-      "prompt": "Exactly Rs 15000 is invested for two years. The annual rate is exactly 8% in the first year and exactly 11% in the second, interest being compounded annually at the end of each year, and no money is withdrawn. What total interest is earned over the two years?",
-      "options": [
-        "2982",
-        "2850",
-        "3078",
-        "17982"
-      ],
-      "answer": 0,
-      "explanation": "After the first year the amount is 15000 x 108/100 = Rs 16200.\nAfter the second it is 16200 x 111/100 = Rs 17982.\nInterest earned = 17982 - 15000 = Rs 2982.\nAdding the rates and applying them once to the principal gives Rs 2850, which is too little: it ignores interest on the first year's interest.",
-      "tags": "Profit & Loss|Percentages",
-      "shortcut": "Compound the second year on the first year's amount.",
-      "trap": "Do not use 100 as the cost base after false weight."
-    },
-    "roh-qa-15": {
-      "id": "roh-qa-15",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Interest",
-      "difficulty": "Hard",
-      "prompt": "Two inlet pipes fill a tank in 22 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
-      "options": [
-        "13.75 hours",
-        "14.75 hours",
-        "12.75 hours",
-        "16.10 hours"
-      ],
-      "answer": 0,
-      "explanation": "With all three open the net rate is 1/22 + 1/30 - 1/60 = 0.0621 of the tank per hour.\\nIn 5 hours that fills 0.3106 of it, leaving 0.6894.\\nWith the drain shut the rate is 1/22 + 1/30 = 0.0788, so the remainder needs 8.75 hours.\\nTotal time = 5 + 8.75 = 13.75 hours.",
-      "tags": "Interest|Algebra",
-      "shortcut": "Track the fraction filled, not the hours.",
-      "trap": "Do not average the rates."
-    },
-    "roh-qa-16": {
-      "id": "roh-qa-16",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Quadratic Equations",
-      "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 1579 : 1575, Q : R = 2100 : 2087, P is at least 6316, and P + Q + R is a multiple of 9910425. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "3307500",
-        "3315900",
-        "6574050",
-        "3287025"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1579 : 1575 and Q : R = 2100 : 2087 give P : Q : R = 3315900 : 3307500 : 3287025.\\nSo any solution is (3315900k, 3307500k, 3287025k) with total 9910425k.\\nP = 3315900k must be at least 6316, so k is at least 0.0019, and the smallest integer k is 1.\\nThat gives P = 3315900, Q = 3307500, R = 3287025, and the total 9910425 x 1 = 9910425 is a multiple of 9910425 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Quadratic Equations",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not square the sum of roots."
-    },
-    "roh-qa-17": {
-      "id": "roh-qa-17",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Progressions",
-      "difficulty": "Hard",
-      "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 2061 : 2045, Q : R = 2045 : 2006, P is at least 2061, and P + Q + R is a multiple of 12499040. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "4182025",
-        "4214745",
-        "8204540",
-        "4102270"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 2061 : 2045 and Q : R = 2045 : 2006 give P : Q : R = 4214745 : 4182025 : 4102270.\\nSo any solution is (4214745k, 4182025k, 4102270k) with total 12499040k.\\nP = 4214745k must be at least 2061, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 4214745, Q = 4182025, R = 4102270, and the total 12499040 x 1 = 12499040 is a multiple of 12499040 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Progressions",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not use n=20 in the nth-term formula."
-    },
-    "roh-qa-18": {
-      "id": "roh-qa-18",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Progressions",
-      "difficulty": "Hard",
-      "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 2209 : 2193, Q : R = 731 : 718, P is at least 2209, and P + Q + R is a multiple of 4792436. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1603083",
-        "1614779",
-        "3149148",
-        "1574574"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 2209 : 2193 and Q : R = 731 : 718 give P : Q : R = 1614779 : 1603083 : 1574574.\\nSo any solution is (1614779k, 1603083k, 1574574k) with total 4792436k.\\nP = 1614779k must be at least 2209, so k is at least 0.0014, and the smallest integer k is 1.\\nThat gives P = 1614779, Q = 1603083, R = 1574574, and the total 4792436 x 1 = 4792436 is a multiple of 4792436 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Progressions",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not assume r=3."
-    },
-    "roh-qa-19": {
-      "id": "roh-qa-19",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 1099 : 1083, Q : R = 361 : 348, P is at least 1099, and P + Q + R is a multiple of 1164586. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "390963",
-        "396739",
-        "753768",
-        "376884"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1099 : 1083 and Q : R = 361 : 348 give P : Q : R = 396739 : 390963 : 376884.\\nSo any solution is (396739k, 390963k, 376884k) with total 1164586k.\\nP = 396739k must be at least 1099, so k is at least 0.0028, and the smallest integer k is 1.\\nThat gives P = 396739, Q = 390963, R = 376884, and the total 1164586 x 1 = 1164586 is a multiple of 1164586 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not multiply A and B directly."
-    },
-    "roh-qa-20": {
-      "id": "roh-qa-20",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 1247 : 1231, Q : R = 1231 : 1192, P is at least 1247, and P + Q + R is a multiple of 4517770. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1515361",
-        "1535057",
-        "2934704",
-        "1467352"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1247 : 1231 and Q : R = 1231 : 1192 give P : Q : R = 1535057 : 1515361 : 1467352.\\nSo any solution is (1535057k, 1515361k, 1467352k) with total 4517770k.\\nP = 1535057k must be at least 1247, so k is at least 0.0008, and the smallest integer k is 1.\\nThat gives P = 1535057, Q = 1515361, R = 1467352, and the total 4517770 x 1 = 4517770 is a multiple of 4517770 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not reduce the exponent modulo 7."
-    },
-    "roh-qa-21": {
-      "id": "roh-qa-21",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Number System",
-      "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 321 : 317, Q : R = 1268 : 1229, P is at least 1284, and P + Q + R is a multiple of 1198577. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "407028",
-        "779186",
-        "389593",
-        "401956"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 321 : 317 and Q : R = 1268 : 1229 give P : Q : R = 407028 : 401956 : 389593.\\nSo any solution is (407028k, 401956k, 389593k) with total 1198577k.\\nP = 407028k must be at least 1284, so k is at least 0.0032, and the smallest integer k is 1.\\nThat gives P = 407028, Q = 401956, R = 389593, and the total 1198577 x 1 = 1198577 is a multiple of 1198577 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Number System|Algebra",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not reverse the inequality."
-    },
-    "roh-qa-22": {
-      "id": "roh-qa-22",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Probability",
-      "difficulty": "Hard",
-      "prompt": "Consider three urns holding P, Q and R counters. They satisfy all of these conditions: P : Q = 827 : 819, Q : R = 42 : 41, P is at least 1654, and P + Q + R is a multiple of 102711. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "67158",
-        "33579",
-        "34398",
-        "34734"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 827 : 819 and Q : R = 42 : 41 give P : Q : R = 34734 : 34398 : 33579.\\nSo any solution is (34734k, 34398k, 33579k) with total 102711k.\\nP = 34734k must be at least 1654, so k is at least 0.0476, and the smallest integer k is 1.\\nThat gives P = 34734, Q = 34398, R = 33579, and the total 102711 x 1 = 102711 is a multiple of 102711 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Probability",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not use independent draws.",
-      "_paper": "rohtak-01"
-    },
-    "roh-qa-23": {
-      "id": "roh-qa-23",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Permutations & Combinations",
-      "difficulty": "Hard",
-      "prompt": "Consider three shelves holding P, Q and R books. They satisfy all of these conditions: P : Q = 1839 : 1823, Q : R = 1823 : 1784, P is at least 1839, and P + Q + R is a multiple of 9928058. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "6504464",
-        "3252232",
-        "3323329",
-        "3352497"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1839 : 1823 and Q : R = 1823 : 1784 give P : Q : R = 3352497 : 3323329 : 3252232.\\nSo any solution is (3352497k, 3323329k, 3252232k) with total 9928058k.\\nP = 3352497k must be at least 1839, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 3352497, Q = 3323329, R = 3252232, and the total 9928058 x 1 = 9928058 is a multiple of 9928058 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Permutations & Combinations",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not forget the internal order of AB."
-    },
-    "roh-qa-24": {
-      "id": "roh-qa-24",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry",
-      "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 105 : 103, Q : R = 824 : 785, P is at least 840, and P + Q + R is a multiple of 252247. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "161710",
-        "80855",
-        "84872",
-        "86520"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 105 : 103 and Q : R = 824 : 785 give P : Q : R = 86520 : 84872 : 80855.\\nSo any solution is (86520k, 84872k, 80855k) with total 252247k.\\nP = 86520k must be at least 840, so k is at least 0.0097, and the smallest integer k is 1.\\nThat gives P = 86520, Q = 84872, R = 80855, and the total 252247 x 1 = 252247 is a multiple of 252247 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not use the circumradius formula.",
-      "_paper": "rohtak-01"
-    },
-    "roh-qa-25": {
-      "id": "roh-qa-25",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry",
-      "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 877 : 861, Q : R = 287 : 274, P is at least 877, and P + Q + R is a multiple of 734720. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "235914",
-        "247107",
-        "251699",
-        "471828"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 877 : 861 and Q : R = 287 : 274 give P : Q : R = 251699 : 247107 : 235914.\\nSo any solution is (251699k, 247107k, 235914k) with total 734720k.\\nP = 251699k must be at least 877, so k is at least 0.0035, and the smallest integer k is 1.\\nThat gives P = 251699, Q = 247107, R = 235914, and the total 734720 x 1 = 734720 is a multiple of 734720 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not subtract half-chord from radius."
-    },
-    "roh-qa-26": {
-      "id": "roh-qa-26",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Geometry — 3D Mensuration",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A conical paper cap for a party is 3 cm across at the base radius and 4 cm tall, and a printer charges by the paper used, which is the curved surface only. The template has to be cut before the order is priced. What is the curved surface area of the cap, in terms of π?",
-      "options": [
-        "15π",
-        "12π",
-        "24π",
-        "30π"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: The curved surface of a cone is πrl, where l is the slant height and not the vertical height.\nStep-by-Step Solution: The slant height is √(3² + 4²) = 5 cm, so the curved surface is π × 3 × 5 = 15π cm².\nShortcut: Find the slant height from the 3-4-5 triple first; using the vertical height instead is the commonest error here.\nExam Trap: 12π uses the height in place of the slant height, and 30π doubles the correct answer by taking the diameter for the radius.",
-      "tags": [
-        "Geometry — 3D Mensuration"
-      ],
-      "shortcut": "Find the slant height from the 3-4-5 triple first; using the vertical height instead is the commonest error here.",
-      "trap": "12π uses the height in place of the slant height, and 30π doubles the correct answer by taking the diameter for the radius."
-    },
-    "roh-qa-27": {
-      "id": "roh-qa-27",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Coordinate Geometry",
-      "difficulty": "Hard",
-      "prompt": "Consider three points whose x-coordinates are P, Q and R. They satisfy all of these conditions: P : Q = 1271 : 1263, Q : R = 842 : 829, P is at least 2542, and P + Q + R is a multiple of 3180655. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1047027",
-        "1063446",
-        "1070182",
-        "2094054"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 1271 : 1263 and Q : R = 842 : 829 give P : Q : R = 1070182 : 1063446 : 1047027.\\nSo any solution is (1070182k, 1063446k, 1047027k) with total 3180655k.\\nP = 1070182k must be at least 2542, so k is at least 0.0024, and the smallest integer k is 1.\\nThat gives P = 1070182, Q = 1063446, R = 1047027, and the total 3180655 x 1 = 3180655 is a multiple of 3180655 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Coordinate Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not use the y-intercept."
-    },
-    "roh-qa-28": {
-      "id": "roh-qa-28",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Trigonometry",
-      "difficulty": "Hard",
-      "prompt": "Consider three lengths P, Q and R. They satisfy all of these conditions: P : Q = 3171 : 3155, Q : R = 3155 : 3116, P is at least 3171, and P + Q + R is a multiple of 29789510. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "10004505",
-        "19661960",
-        "9830980",
-        "9954025"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 3171 : 3155 and Q : R = 3155 : 3116 give P : Q : R = 10004505 : 9954025 : 9830980.\\nSo any solution is (10004505k, 9954025k, 9830980k) with total 29789510k.\\nP = 10004505k must be at least 3171, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 10004505, Q = 9954025, R = 9830980, and the total 29789510 x 1 = 29789510 is a multiple of 29789510 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Trigonometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not use sinθ=3/5 and stop."
-    },
-    "roh-qa-29": {
-      "id": "roh-qa-29",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Set Theory",
-      "difficulty": "Hard",
-      "prompt": "Consider three groups of P, Q and R members. They satisfy all of these conditions: P : Q = 145 : 144, Q : R = 768 : 755, P is at least 2320, and P + Q + R is a multiple of 330672. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "217440",
-        "108720",
-        "110592",
-        "111360"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 145 : 144 and Q : R = 768 : 755 give P : Q : R = 111360 : 110592 : 108720.\\nSo any solution is (111360k, 110592k, 108720k) with total 330672k.\\nP = 111360k must be at least 2320, so k is at least 0.0208, and the smallest integer k is 1.\\nThat gives P = 111360, Q = 110592, R = 108720, and the total 330672 x 1 = 330672 is a multiple of 330672 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "tags": "Set Theory",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
-      "trap": "Do not add the intersection twice."
-    },
-    "roh-qa-30": {
-      "id": "roh-qa-30",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Interest",
-      "difficulty": "Hard",
-      "prompt": "Two inlet pipes fill a tank in 23 and 30 hours respectively and run at constant rates. A drain empties the full tank in 60 hours. All three are opened at the same moment; exactly 5 hours later the drain is shut and the two inlets keep running. How long from the start does the tank take to fill completely?",
-      "options": [
-        "14.10 hours",
-        "15.10 hours",
-        "13.10 hours",
-        "16.63 hours"
-      ],
-      "answer": 0,
-      "explanation": "With all three open the net rate is 1/23 + 1/30 - 1/60 = 0.0601 of the tank per hour.\\nIn 5 hours that fills 0.3007 of it, leaving 0.6993.\\nWith the drain shut the rate is 1/23 + 1/30 = 0.0768, so the remainder needs 9.10 hours.\\nTotal time = 5 + 9.10 = 14.10 hours.",
-      "tags": "Interest|Percentages",
-      "shortcut": "Track the fraction filled, not the hours.",
-      "trap": "Do not scale 8 by 5/3."
-    },
     "jip-qa-01": {
       "id": "jip-qa-01",
       "section": "QA",
@@ -1753,246 +1175,6 @@ window.ORBIT_MOCK_DATA = {
       "tags": "Data Sufficiency|Algebra",
       "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Do not infer x>y from squares alone."
-    },
-    "di-roh-1-1": {
-      "id": "di-roh-1-1",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Percentages",
-      "difficulty": "exam-plus",
-      "prompt": "What is the total number of accepted units over the three years?",
-      "options": [
-        "41400",
-        "42690",
-        "45000",
-        "42300"
-      ],
-      "answer": 1,
-      "explanation": "Accepted: 12000·0.96=11520; 15000·0.95=14250; 18000·0.94=16920. Total=42690.",
-      "tags": [
-        "Data Interpretation",
-        "Percentages",
-        "Percentages"
-      ],
-      "shortcut": "Apply each year’s rejection rate separately.",
-      "trap": "Do not average the rejection rates.",
-      "passage": "Factory output (units) and rejection rate:\nYear 1: 12,000 units, 4% rejected\nYear 2: 15,000 units, 5% rejected\nYear 3: 18,000 units, 6% rejected\nRejected units are discarded; accepted units are sold at ₹250 each."
-    },
-    "di-roh-1-2": {
-      "id": "di-roh-1-2",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Revenue",
-      "difficulty": "exam-plus",
-      "prompt": "If all accepted units are sold, what is the total revenue?",
-      "options": [
-        "10672500",
-        "11250000",
-        "10575000",
-        "10800000"
-      ],
-      "answer": 0,
-      "explanation": "Revenue=42690·250=10,672,500.",
-      "tags": [
-        "Data Interpretation",
-        "Revenue",
-        "Revenue"
-      ],
-      "shortcut": "Use accepted units, not total output.",
-      "trap": "Do not use rejected units in revenue.",
-      "passage": "Factory output (units) and rejection rate:\nYear 1: 12,000 units, 4% rejected\nYear 2: 15,000 units, 5% rejected\nYear 3: 18,000 units, 6% rejected\nRejected units are discarded; accepted units are sold at ₹250 each."
-    },
-    "di-roh-1-3": {
-      "id": "di-roh-1-3",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Percentages",
-      "difficulty": "exam-plus",
-      "prompt": "What is the overall rejection rate across the three years?",
-      "options": [
-        "1/20",
-        "1/15",
-        "1/10",
-        "77/1500"
-      ],
-      "answer": 3,
-      "explanation": "Total output=45000. Rejected=480+750+1080=2310. Overall rejection rate=2310/45000=77/1500.",
-      "tags": [
-        "Data Interpretation",
-        "Percentages",
-        "Percentages"
-      ],
-      "shortcut": "Weight by output.",
-      "trap": "Do not average 4%, 5%, 6%.",
-      "passage": "Factory output (units) and rejection rate:\nYear 1: 12,000 units, 4% rejected\nYear 2: 15,000 units, 5% rejected\nYear 3: 18,000 units, 6% rejected\nRejected units are discarded; accepted units are sold at ₹250 each."
-    },
-    "di-roh-1-4": {
-      "id": "di-roh-1-4",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Growth",
-      "difficulty": "exam-plus",
-      "prompt": "What is the percentage increase in accepted units from Year 1 to Year 3?",
-      "options": [
-        "50",
-        "125/3",
-        "375/8",
-        "140/3"
-      ],
-      "answer": 2,
-      "explanation": "Accepted Year 1=11520, Year 3=16920. Increase=(5400/11520)·100=375/8%=46.875%.",
-      "tags": [
-        "Data Interpretation",
-        "Growth",
-        "Growth"
-      ],
-      "shortcut": "Use accepted units as the base.",
-      "trap": "Do not use total output growth.",
-      "passage": "Factory output (units) and rejection rate:\nYear 1: 12,000 units, 4% rejected\nYear 2: 15,000 units, 5% rejected\nYear 3: 18,000 units, 6% rejected\nRejected units are discarded; accepted units are sold at ₹250 each."
-    },
-    "di-roh-1-5": {
-      "id": "di-roh-1-5",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Ratio",
-      "difficulty": "exam-plus",
-      "prompt": "What is the ratio of rejected units in Year 2 to accepted units in Year 1?",
-      "options": [
-        "25/192",
-        "25/384",
-        "5/96",
-        "1/16"
-      ],
-      "answer": 1,
-      "explanation": "Rejected Year 2=750; accepted Year 1=11520. Ratio=750/11520=25/384.",
-      "tags": [
-        "Data Interpretation",
-        "Ratio",
-        "Ratio"
-      ],
-      "shortcut": "Use the correct numerator and denominator.",
-      "trap": "Do not compare rejected to total output.",
-      "passage": "Factory output (units) and rejection rate:\nYear 1: 12,000 units, 4% rejected\nYear 2: 15,000 units, 5% rejected\nYear 3: 18,000 units, 6% rejected\nRejected units are discarded; accepted units are sold at ₹250 each."
-    },
-    "di-roh-2-1": {
-      "id": "di-roh-2-1",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Profit",
-      "difficulty": "exam-plus",
-      "prompt": "What is the total profit from Product B for the year?",
-      "options": [
-        "90",
-        "80",
-        "100",
-        "120"
-      ],
-      "answer": 0,
-      "explanation": "B sales=60+90+90+120=360 lakh. Profit=25% of 360=90 lakh.",
-      "tags": [
-        "Data Interpretation",
-        "Profit",
-        "Profit"
-      ],
-      "shortcut": "Sum sales before applying margin.",
-      "trap": "Do not apply margin to each quarter and round.",
-      "passage": "Sales of three products (₹ lakh):\nProduct A: Q1 80, Q2 100, Q3 120, Q4 140\nProduct B: Q1 60, Q2 90, Q3 90, Q4 120\nProduct C: Q1 40, Q2 50, Q3 75, Q4 95\nProfit margins: A 20%, B 25%, C 30%."
-    },
-    "di-roh-2-2": {
-      "id": "di-roh-2-2",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Growth",
-      "difficulty": "exam-plus",
-      "prompt": "Which product has the highest percentage growth from Q1 to Q4?",
-      "options": [
-        "A",
-        "B",
-        "All equal",
-        "C"
-      ],
-      "answer": 3,
-      "explanation": "A: 140/80−1=75%; B: 120/60−1=100%; C: 95/40−1=137.5%. C is highest.",
-      "tags": [
-        "Data Interpretation",
-        "Growth",
-        "Growth"
-      ],
-      "shortcut": "Use Q1 as the base.",
-      "trap": "Do not compare absolute increases.",
-      "passage": "Sales of three products (₹ lakh):\nProduct A: Q1 80, Q2 100, Q3 120, Q4 140\nProduct B: Q1 60, Q2 90, Q3 90, Q4 120\nProduct C: Q1 40, Q2 50, Q3 75, Q4 95\nProfit margins: A 20%, B 25%, C 30%."
-    },
-    "di-roh-2-3": {
-      "id": "di-roh-2-3",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Ratio",
-      "difficulty": "exam-plus",
-      "prompt": "What is the ratio of total Q2 sales to total Q3 sales?",
-      "options": [
-        "4/5",
-        "5/6",
-        "16/19",
-        "19/16"
-      ],
-      "answer": 2,
-      "explanation": "Q2 total=240; Q3 total=285. Ratio=240/285=16/19.",
-      "tags": [
-        "Data Interpretation",
-        "Ratio",
-        "Ratio"
-      ],
-      "shortcut": "Sum across products for each quarter.",
-      "trap": "Do not average product ratios.",
-      "passage": "Sales of three products (₹ lakh):\nProduct A: Q1 80, Q2 100, Q3 120, Q4 140\nProduct B: Q1 60, Q2 90, Q3 90, Q4 120\nProduct C: Q1 40, Q2 50, Q3 75, Q4 95\nProfit margins: A 20%, B 25%, C 30%."
-    },
-    "di-roh-2-4": {
-      "id": "di-roh-2-4",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Profit",
-      "difficulty": "exam-plus",
-      "prompt": "If Product C’s Q4 margin falls to 20%, by how much does its annual profit fall?",
-      "options": [
-        "15",
-        "9.5",
-        "10",
-        "12"
-      ],
-      "answer": 1,
-      "explanation": "Only Q4 changes: sales 95 lakh, margin drop 10 percentage points → fall=9.5 lakh.",
-      "tags": [
-        "Data Interpretation",
-        "Profit",
-        "Profit"
-      ],
-      "shortcut": "Apply the margin change only to Q4.",
-      "trap": "Do not recompute all quarters at 20%.",
-      "passage": "Sales of three products (₹ lakh):\nProduct A: Q1 80, Q2 100, Q3 120, Q4 140\nProduct B: Q1 60, Q2 90, Q3 90, Q4 120\nProduct C: Q1 40, Q2 50, Q3 75, Q4 95\nProfit margins: A 20%, B 25%, C 30%."
-    },
-    "di-roh-2-5": {
-      "id": "di-roh-2-5",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Percentages",
-      "difficulty": "exam-plus",
-      "prompt": "What percentage of total annual sales comes from Product A?",
-      "options": [
-        "22/53",
-        "1/3",
-        "2/5",
-        "11/30"
-      ],
-      "answer": 0,
-      "explanation": "A total=440; grand total=1060. Share=440/1060=22/53.",
-      "tags": [
-        "Data Interpretation",
-        "Percentages",
-        "Percentages"
-      ],
-      "shortcut": "Use annual totals.",
-      "trap": "Do not use Q4 sales only.",
-      "passage": "Sales of three products (₹ lakh):\nProduct A: Q1 80, Q2 100, Q3 120, Q4 140\nProduct B: Q1 60, Q2 90, Q3 90, Q4 120\nProduct C: Q1 40, Q2 50, Q3 75, Q4 95\nProfit margins: A 20%, B 25%, C 30%."
     },
     "di-jip-1-1": {
       "id": "di-jip-1-1",
@@ -4529,606 +3711,6 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not use passed counts.",
       "passage": "Results of two classes:\nClass A: 60 students, 75% passed\nClass B: 40 students, 60% passed\nClass C: 50 students, 80% passed\nAmong all students who passed, 40% scored distinction."
     },
-    "lr-roh-1-1": {
-      "id": "lr-roh-1-1",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Linear Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "Who sits second from the left?",
-      "options": [
-        "E",
-        "A",
-        "C",
-        "F"
-      ],
-      "answer": 0,
-      "explanation": "From the clues the order is D, E, A, C, B, F. The second from the left is E.",
-      "tags": [
-        "Logical Reasoning",
-        "Linear Arrangement",
-        "Linear Arrangement"
-      ],
-      "shortcut": "Fix C and D first, then place A and B.",
-      "trap": "Do not assume E is at an end.",
-      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B."
-    },
-    "lr-roh-1-2": {
-      "id": "lr-roh-1-2",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Linear Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "Who sits between A and B?",
-      "options": [
-        "D",
-        "E",
-        "F",
-        "C"
-      ],
-      "answer": 3,
-      "explanation": "The order is D, E, A, C, B, F; C is between A and B.",
-      "tags": [
-        "Logical Reasoning",
-        "Linear Arrangement",
-        "Linear Arrangement"
-      ],
-      "shortcut": "Write the full order once.",
-      "trap": "Do not count endpoints.",
-      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B."
-    },
-    "lr-roh-1-3": {
-      "id": "lr-roh-1-3",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Linear Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "If D and F interchange positions, who sits third from the right?",
-      "options": [
-        "B",
-        "E",
-        "C",
-        "A"
-      ],
-      "answer": 2,
-      "explanation": "After swapping D and F: F, E, A, C, B, D. Third from the right is position 4, C.",
-      "tags": [
-        "Logical Reasoning",
-        "Linear Arrangement",
-        "Linear Arrangement"
-      ],
-      "shortcut": "Recompute positions after the swap.",
-      "trap": "Do not use the original order.",
-      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B."
-    },
-    "lr-roh-1-4": {
-      "id": "lr-roh-1-4",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Linear Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "Which pair sits at the two ends?",
-      "options": [
-        "E and F",
-        "D and F",
-        "A and F",
-        "D and E"
-      ],
-      "answer": 1,
-      "explanation": "The original order is D, E, A, C, B, F, so the ends are D and F.",
-      "tags": [
-        "Logical Reasoning",
-        "Linear Arrangement",
-        "Linear Arrangement"
-      ],
-      "shortcut": "Read the first and last positions.",
-      "trap": "Do not confuse ‘end’ with ‘adjacent to end’.",
-      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B."
-    },
-    "lr-roh-1-5": {
-      "id": "lr-roh-1-5",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Linear Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "How many people sit between E and B?",
-      "options": [
-        "2",
-        "1",
-        "3",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "E is position 2 and B is position 5; A and C sit between them, so 2 people.",
-      "tags": [
-        "Logical Reasoning",
-        "Linear Arrangement",
-        "Linear Arrangement"
-      ],
-      "shortcut": "Between = position difference − 1.",
-      "trap": "Do not count E or B.",
-      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B."
-    },
-    "lr-roh-2-1": {
-      "id": "lr-roh-2-1",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "Who sits opposite B?",
-      "options": [
-        "A",
-        "C",
-        "E",
-        "F"
-      ],
-      "answer": 3,
-      "explanation": "The clockwise order is A, D, B, C, E, F. B is position 3; opposite is position 6, F.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "In a 6-seat circle, opposite seats are 3 apart.",
-      "trap": "Do not use a 4-seat intuition.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C."
-    },
-    "lr-roh-2-2": {
-      "id": "lr-roh-2-2",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "Who sits immediately clockwise from C?",
-      "options": [
-        "D",
-        "F",
-        "E",
-        "B"
-      ],
-      "answer": 2,
-      "explanation": "Clockwise order: A, D, B, C, E, F. Immediately clockwise from C is E.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "Facing centre, clockwise is the stated direction.",
-      "trap": "Do not reverse clockwise and anticlockwise.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C."
-    },
-    "lr-roh-2-3": {
-      "id": "lr-roh-2-3",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "How many people sit between A and E when moving clockwise from A?",
-      "options": [
-        "5",
-        "3",
-        "2",
-        "4"
-      ],
-      "answer": 1,
-      "explanation": "Clockwise from A to E passes D, B, C: three people.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "Count the seats strictly between.",
-      "trap": "Do not include A or E.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C."
-    },
-    "lr-roh-2-4": {
-      "id": "lr-roh-2-4",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "If A and C interchange seats, who sits opposite D?",
-      "options": [
-        "E",
-        "A",
-        "B",
-        "F"
-      ],
-      "answer": 0,
-      "explanation": "After swapping A and C: C, D, B, A, E, F. D is position 2; opposite is position 5, E.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "Swap first, then find the opposite seat.",
-      "trap": "Do not keep A opposite C after the swap.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C."
-    },
-    "lr-roh-2-5": {
-      "id": "lr-roh-2-5",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "exam-plus",
-      "prompt": "Which pair are immediate neighbours?",
-      "options": [
-        "A and B",
-        "C and F",
-        "E and A",
-        "D and B"
-      ],
-      "answer": 3,
-      "explanation": "In A, D, B, C, E, F, D and B are adjacent.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "Check adjacency in the circular order.",
-      "trap": "Do not treat opposite seats as neighbours.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C."
-    },
-    "lr-roh-3-1": {
-      "id": "lr-roh-3-1",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "exam-plus",
-      "prompt": "What is D’s rank?",
-      "options": [
-        "4",
-        "5",
-        "3",
-        "2"
-      ],
-      "answer": 2,
-      "explanation": "E is 6. A immediately above C and B two above A force A=4, C=5, B=2. D is below B but above A, so D=3. F=1.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Anchor E and the A-C block.",
-      "trap": "Do not confuse rank number with score.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last."
-    },
-    "lr-roh-3-2": {
-      "id": "lr-roh-3-2",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "exam-plus",
-      "prompt": "Who ranks immediately above A?",
-      "options": [
-        "F",
-        "D",
-        "B",
-        "C"
-      ],
-      "answer": 1,
-      "explanation": "The ranking is F, B, D, A, C, E. D is immediately above A.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Write the ranking once.",
-      "trap": "‘Immediately above’ means rank one less.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last."
-    },
-    "lr-roh-3-3": {
-      "id": "lr-roh-3-3",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "exam-plus",
-      "prompt": "How many candidates rank between B and C?",
-      "options": [
-        "2",
-        "1",
-        "3",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "B is rank 2 and C rank 5; D and A lie between them.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Between = rank difference − 1.",
-      "trap": "Do not count B or C.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last."
-    },
-    "lr-roh-3-4": {
-      "id": "lr-roh-3-4",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "exam-plus",
-      "prompt": "If E and F interchange ranks, who is rank 2?",
-      "options": [
-        "D",
-        "E",
-        "F",
-        "B"
-      ],
-      "answer": 3,
-      "explanation": "After swapping E and F: E, B, D, A, C, F. Rank 2 is still B.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Only ranks 1 and 6 change.",
-      "trap": "Do not reorder the middle ranks.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last."
-    },
-    "lr-roh-3-5": {
-      "id": "lr-roh-3-5",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "exam-plus",
-      "prompt": "Which pair has consecutive ranks?",
-      "options": [
-        "D and F",
-        "C and F",
-        "A and C",
-        "B and E"
-      ],
-      "answer": 2,
-      "explanation": "A=4 and C=5 are consecutive. The other options are not consecutive pairs.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Check rank differences of 1.",
-      "trap": "Do not assume only one consecutive pair exists in the whole ranking.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last."
-    },
-    "lr-roh-4-1": {
-      "id": "lr-roh-4-1",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "exam-plus",
-      "prompt": "Which of the following is a valid committee?",
-      "options": [
-        "P, U, R, V",
-        "P, R, S, V",
-        "P, Q, R, S",
-        "R, S, T, U"
-      ],
-      "answer": 1,
-      "explanation": "P, R, S, V satisfies all rules: P excludes Q, R and S are together, T is absent, exactly one of V/Q is chosen (V), and U is absent.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Test each rule against the option.",
-      "trap": "Do not forget the exactly-one rule for V and Q.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected."
-    },
-    "lr-roh-4-2": {
-      "id": "lr-roh-4-2",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "exam-plus",
-      "prompt": "If P is selected, which candidate must be selected?",
-      "options": [
-        "V",
-        "Q",
-        "T",
-        "U"
-      ],
-      "answer": 0,
-      "explanation": "P excludes Q. Since exactly one of V and Q must be selected, V must be selected.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Use the contrapositive of P → not Q.",
-      "trap": "Do not infer U from P.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected."
-    },
-    "lr-roh-4-3": {
-      "id": "lr-roh-4-3",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "exam-plus",
-      "prompt": "If T is selected, which candidate must be selected?",
-      "options": [
-        "P",
-        "Q",
-        "R",
-        "U"
-      ],
-      "answer": 3,
-      "explanation": "T is selected only if U is selected, so U must be present.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "‘Only if’ introduces a necessary condition.",
-      "trap": "Do not treat U as sufficient for T.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected."
-    },
-    "lr-roh-4-4": {
-      "id": "lr-roh-4-4",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "exam-plus",
-      "prompt": "If Q is selected, which candidate cannot be selected?",
-      "options": [
-        "S",
-        "U",
-        "P",
-        "R"
-      ],
-      "answer": 2,
-      "explanation": "P → not Q is equivalent to Q → not P, so P cannot be selected when Q is selected.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Use the contrapositive.",
-      "trap": "Do not confuse ‘cannot both’ with ‘must both’.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected."
-    },
-    "lr-roh-4-5": {
-      "id": "lr-roh-4-5",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "exam-plus",
-      "prompt": "If R is not selected, which candidate cannot be selected?",
-      "options": [
-        "V",
-        "S",
-        "P",
-        "T"
-      ],
-      "answer": 1,
-      "explanation": "R and S must be selected together, so without R, S cannot be selected.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Treat R and S as a block.",
-      "trap": "Do not assume S can appear alone.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected."
-    },
-    "lr-roh-5-1": {
-      "id": "lr-roh-5-1",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "exam-plus",
-      "prompt": "Which task is scheduled on Thursday?",
-      "options": [
-        "N",
-        "J",
-        "K",
-        "M"
-      ],
-      "answer": 0,
-      "explanation": "L is Wednesday. The N-M block can only be Thursday-Friday; otherwise J-K would force K to Friday. Thus J=Mon, K=Tue, L=Wed, N=Thu, M=Fri.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Place the fixed day and the consecutive block first.",
-      "trap": "Do not put M before N.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday."
-    },
-    "lr-roh-5-2": {
-      "id": "lr-roh-5-2",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "exam-plus",
-      "prompt": "Which task is scheduled immediately before L?",
-      "options": [
-        "J",
-        "M",
-        "N",
-        "K"
-      ],
-      "answer": 3,
-      "explanation": "The schedule is J, K, L, N, M. K is immediately before L.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Read Tuesday from the final schedule.",
-      "trap": "Do not use the original clue order as the schedule.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday."
-    },
-    "lr-roh-5-3": {
-      "id": "lr-roh-5-3",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "exam-plus",
-      "prompt": "Which task is scheduled on Friday?",
-      "options": [
-        "N",
-        "L",
-        "M",
-        "K"
-      ],
-      "answer": 2,
-      "explanation": "M is immediately after N, and the only feasible block is Thursday-Friday, so M is Friday.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Use the N-M block.",
-      "trap": "Do not schedule K on Friday.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday."
-    },
-    "lr-roh-5-4": {
-      "id": "lr-roh-5-4",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "exam-plus",
-      "prompt": "If J and N interchange days, on which day is K scheduled?",
-      "options": [
-        "Thursday",
-        "Tuesday",
-        "Monday",
-        "Wednesday"
-      ],
-      "answer": 1,
-      "explanation": "After swapping J and N: N, K, L, J, M. K remains on Tuesday.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Only Monday and Thursday change.",
-      "trap": "Do not move K.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday."
-    },
-    "lr-roh-5-5": {
-      "id": "lr-roh-5-5",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "exam-plus",
-      "prompt": "How many tasks are scheduled between J and M?",
-      "options": [
-        "3",
-        "2",
-        "4",
-        "1"
-      ],
-      "answer": 0,
-      "explanation": "J is Monday and M is Friday; K, L and N lie between them.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Count the days strictly between.",
-      "trap": "Do not include J or M.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday."
-    },
     "lr-jip-1-1": {
       "id": "lr-jip-1-1",
       "section": "LR",
@@ -5729,336 +4311,6 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not stop at the direct X-Y rule.",
       "passage": "A firm can choose projects X, Y and Z.\n• If X is chosen, Y is not chosen.\n• Z is chosen only if Y is chosen.\n• At least one of X and Z is chosen.\nCosts: X ₹40 lakh, Y ₹30 lakh, Z ₹50 lakh. Budget: ₹80 lakh.\nProfits: X ₹25 lakh, Y ₹20 lakh, Z ₹35 lakh."
     },
-    "lr-s-01": {
-      "id": "lr-s-01",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Syllogisms",
-      "difficulty": "exam-plus",
-      "prompt": "Statements: All poets are readers. Some readers are critics. No critic is a poet. Which conclusion follows?",
-      "options": [
-        "Some readers are not poets.",
-        "All readers are poets.",
-        "No reader is a critic.",
-        "All critics are readers."
-      ],
-      "answer": 0,
-      "explanation": "Some readers are critics, and no critic is a poet, so those readers are not poets.",
-      "tags": [
-        "Logical Reasoning",
-        "Syllogisms"
-      ],
-      "shortcut": "Mark the ‘some’ region outside the poet circle.",
-      "trap": "Do not reverse ‘all poets are readers’."
-    },
-    "lr-s-02": {
-      "id": "lr-s-02",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Syllogisms",
-      "difficulty": "exam-plus",
-      "prompt": "Statements: No A is B. All B are C. Which must be true?",
-      "options": [
-        "No C is A.",
-        "All C are B.",
-        "Some A are C.",
-        "Some C are not A."
-      ],
-      "answer": 3,
-      "explanation": "B is inside C and disjoint from A, so the B part of C is not A.",
-      "tags": [
-        "Logical Reasoning",
-        "Syllogisms"
-      ],
-      "shortcut": "Use B as a witness inside C.",
-      "trap": "‘No A is B’ does not mean no A is C."
-    },
-    "lr-s-03": {
-      "id": "lr-s-03",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Syllogisms",
-      "difficulty": "exam-plus",
-      "prompt": "Statements: All cats are mammals. Some mammals are not dogs. Which conclusion is valid?",
-      "options": [
-        "No cat is a dog.",
-        "Some dogs are cats.",
-        "None of the above necessarily follows.",
-        "Some cats are not dogs."
-      ],
-      "answer": 2,
-      "explanation": "The ‘some mammals’ that are not dogs may or may not include cats.",
-      "tags": [
-        "Logical Reasoning",
-        "Syllogisms"
-      ],
-      "shortcut": "Do not transfer ‘some’ from mammals to cats.",
-      "trap": "The middle term is not distributed for cats."
-    },
-    "lr-s-04": {
-      "id": "lr-s-04",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Critical Reasoning",
-      "difficulty": "exam-plus",
-      "prompt": "A city finds that neighbourhoods with more libraries have lower crime rates and concludes libraries reduce crime. Which most weakens the argument?",
-      "options": [
-        "Crime rates vary by season.",
-        "Wealthier neighbourhoods can afford more libraries and also have lower crime rates.",
-        "Libraries are open on weekends.",
-        "Some libraries have old books."
-      ],
-      "answer": 1,
-      "explanation": "A common cause—wealth—could explain both library density and lower crime.",
-      "tags": [
-        "Logical Reasoning",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Look for a confounder.",
-      "trap": "Correlation is not causation."
-    },
-    "lr-s-05": {
-      "id": "lr-s-05",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Critical Reasoning",
-      "difficulty": "exam-plus",
-      "prompt": "A company says remote work raised productivity because output per employee rose after the switch. Which most strengthens the claim?",
-      "options": [
-        "A comparable firm that did not switch to remote work saw no productivity increase over the same period.",
-        "Employees liked remote work.",
-        "The company saved on office rent.",
-        "Some employees worked longer hours."
-      ],
-      "answer": 0,
-      "explanation": "A control group helps rule out economy-wide or seasonal causes.",
-      "tags": [
-        "Logical Reasoning",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Look for a comparison that isolates the intervention.",
-      "trap": "Preference is not evidence of productivity."
-    },
-    "lr-s-06": {
-      "id": "lr-s-06",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Critical Reasoning",
-      "difficulty": "exam-plus",
-      "prompt": "Argument: ‘This medicine worked in 70% of cases in a small trial, so it will work in 70% of all patients.’ Which is the best critique?",
-      "options": [
-        "The medicine is expensive.",
-        "70% is an unlucky number.",
-        "The trial was published online.",
-        "The sample may not be representative and may be too small to generalise."
-      ],
-      "answer": 3,
-      "explanation": "Generalising from a small, possibly biased sample is the flaw.",
-      "tags": [
-        "Logical Reasoning",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Check sample size and representativeness.",
-      "trap": "Do not attack irrelevant features."
-    },
-    "lr-s-07": {
-      "id": "lr-s-07",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Statement-Assumption",
-      "difficulty": "exam-plus",
-      "prompt": "Statement: ‘Use helmets to reduce head injuries.’ Which assumption is implicit?",
-      "options": [
-        "Everyone owns a helmet.",
-        "Head injuries are always fatal.",
-        "Helmets can reduce head injuries.",
-        "Helmets are mandatory by law."
-      ],
-      "answer": 2,
-      "explanation": "The advice assumes helmets have the stated protective effect.",
-      "tags": [
-        "Logical Reasoning",
-        "Statement-Assumption"
-      ],
-      "shortcut": "An implicit assumption is necessary for the advice to make sense.",
-      "trap": "Do not require the assumption to be explicitly stated."
-    },
-    "lr-s-08": {
-      "id": "lr-s-08",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Statement-Assumption",
-      "difficulty": "exam-plus",
-      "prompt": "Statement: ‘Buy this phone now; the price will rise next month.’ Which assumption is implicit?",
-      "options": [
-        "All phones will rise in price.",
-        "The seller has credible reason to expect a price rise.",
-        "The phone is the best in the market.",
-        "Next month has 30 days."
-      ],
-      "answer": 1,
-      "explanation": "The urging assumes the predicted price rise is likely enough to justify buying now.",
-      "tags": [
-        "Logical Reasoning",
-        "Statement-Assumption"
-      ],
-      "shortcut": "Find the belief that makes the advice reasonable.",
-      "trap": "Do not assume the prediction is certain."
-    },
-    "lr-s-09": {
-      "id": "lr-s-09",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Cause-Effect",
-      "difficulty": "exam-plus",
-      "prompt": "Event A: The government raised import duties on steel. Event B: Domestic steel prices rose. Which is the most likely relationship?",
-      "options": [
-        "A is a cause of B.",
-        "B is a cause of A.",
-        "Both are effects of a common cause.",
-        "They are unrelated."
-      ],
-      "answer": 0,
-      "explanation": "Higher import duties reduce foreign competition and can raise domestic prices.",
-      "tags": [
-        "Logical Reasoning",
-        "Cause-Effect"
-      ],
-      "shortcut": "Use economic mechanism, not just sequence.",
-      "trap": "Do not infer reverse causation from timing alone."
-    },
-    "lr-s-10": {
-      "id": "lr-s-10",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Coding",
-      "difficulty": "exam-plus",
-      "prompt": "If CODE is written as DQGH, how is WORD written?",
-      "options": [
-        "XQUH",
-        "XPSH",
-        "VQNC",
-        "XQUG"
-      ],
-      "answer": 0,
-      "explanation": "The shifts are +1,+2,+3,+4: C→D, O→Q, D→G, E→H. Applying to WORD gives W→X, O→Q, R→U, D→H.",
-      "tags": [
-        "Logical Reasoning",
-        "Coding"
-      ],
-      "shortcut": "Check the shift position by position.",
-      "trap": "Do not assume a uniform +1 shift."
-    },
-    "lr-s-11": {
-      "id": "lr-s-11",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Coding",
-      "difficulty": "exam-plus",
-      "prompt": "In a code, ‘pit na tom’ means ‘you are good’, ‘na tom kun’ means ‘good and bad’, ‘tom pit lit’ means ‘you good happy’. Which word means ‘good’?",
-      "options": [
-        "pit",
-        "na",
-        "kun",
-        "tom"
-      ],
-      "answer": 3,
-      "explanation": "‘tom’ appears in all three sentences and ‘good’ is the common meaning.",
-      "tags": [
-        "Logical Reasoning",
-        "Coding"
-      ],
-      "shortcut": "Intersect words and meanings across sentences.",
-      "trap": "Do not pick a word appearing in only two sentences."
-    },
-    "lr-s-12": {
-      "id": "lr-s-12",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Coding",
-      "difficulty": "exam-plus",
-      "prompt": "If TRAIN is coded as WUDLQ, how is PLANE coded?",
-      "options": [
-        "RNCMG",
-        "TPEQI",
-        "SODQH",
-        "SODQE"
-      ],
-      "answer": 2,
-      "explanation": "Each letter is shifted +3: P→S, L→O, A→D, N→Q, E→H.",
-      "tags": [
-        "Logical Reasoning",
-        "Coding"
-      ],
-      "shortcut": "Identify the uniform shift.",
-      "trap": "Do not reverse the shift direction."
-    },
-    "lr-s-13": {
-      "id": "lr-s-13",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Blood Relations",
-      "difficulty": "exam-plus",
-      "prompt": "Pointing to a photograph, a man says, ‘She is the daughter of my grandfather’s only son.’ How is she related to him?",
-      "options": [
-        "His aunt.",
-        "His sister.",
-        "His daughter.",
-        "His mother."
-      ],
-      "answer": 1,
-      "explanation": "Grandfather’s only son is the man’s father. The daughter of his father is his sister.",
-      "tags": [
-        "Logical Reasoning",
-        "Blood Relations"
-      ],
-      "shortcut": "Reduce the chain step by step.",
-      "trap": "Do not skip the ‘only son’ condition."
-    },
-    "lr-s-14": {
-      "id": "lr-s-14",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Blood Relations",
-      "difficulty": "exam-plus",
-      "prompt": "In a certain language, A # B means A is the father of B, A @ B means A is the wife of B, and A $ B means A is the son of B. If P # R @ S $ Q, how is P related to S?",
-      "options": [
-        "P is S's father-in-law.",
-        "P is S's father.",
-        "P is S's uncle.",
-        "P is S's brother-in-law."
-      ],
-      "answer": 0,
-      "explanation": "Read the chain left to right, link by link.\nP # R: P is the father of R.\nR @ S: R is the wife of S, so S is R's husband.\nThe third link, S $ Q, tells us S is the son of Q. It is true but irrelevant to P's relation to S, and reading it as though it changes that relation is the trap this item sets.\nP is the father of S's wife, which makes P S's father-in-law.\nP is not S's father (R is S's wife, not S's sibling), and he is not an uncle or a brother-in-law.",
-      "tags": [
-        "Logical Reasoning",
-        "Blood Relations"
-      ],
-      "shortcut": "Follow the chain left to right and keep only the links you need.",
-      "trap": "The middle person’s sibling relation extends to the last person."
-    },
-    "lr-s-15": {
-      "id": "lr-s-15",
-      "section": "LR",
-      "qtype": "mcq",
-      "topic": "Directions",
-      "difficulty": "exam-plus",
-      "prompt": "A person walks 3 km east, then 4 km north, then 6 km west. How far is she from the start?",
-      "options": [
-        "3 km",
-        "4 km",
-        "13 km",
-        "5 km"
-      ],
-      "answer": 3,
-      "explanation": "Net displacement is 3 km west and 4 km north; distance=√(3²+4²)=5 km.",
-      "tags": [
-        "Logical Reasoning",
-        "Directions"
-      ],
-      "shortcut": "Combine east-west and north-south separately.",
-      "trap": "Do not add path lengths."
-    },
     "lr-s-16": {
       "id": "lr-s-16",
       "section": "LR",
@@ -6454,542 +4706,6 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
       "trap": "Statement 2 alone gives a−b=3, not a unique number."
-    },
-    "varc-p6-1": {
-      "id": "varc-p6-1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The ‘loop’ described in the passage is best characterised as",
-      "options": [
-        "a random fluctuation in crime statistics.",
-        "a legal prohibition on predictive models.",
-        "a method for eliminating police discretion.",
-        "a feedback cycle in which past policing shapes data that justify future policing."
-      ],
-      "answer": 3,
-      "explanation": "Heavy patrol produces more recorded incidents, which the model reads as criminality, justifying more patrol.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police activity. If a neighbourhood has been heavily patrolled, it will generate more recorded incidents, which the model may interpret as evidence of greater criminality, which then justifies more patrol. The loop can become self-confirming. The problem is not that prediction is useless, but that the target of prediction is ambiguous. Is the system predicting crime, or is it predicting detection? A model trained on arrests may be excellent at forecasting where arrests will occur if policing patterns continue, while being poor at forecasting where harm occurs. Confusing the two can make an institution more efficient at reproducing its own blind spots."
-    },
-    "varc-p6-2": {
-      "id": "varc-p6-2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The author’s main objection is that",
-      "options": [
-        "arrest data are always fabricated.",
-        "police should ignore all historical data.",
-        "the model may predict detection rather than underlying harm.",
-        "prediction can never be useful in policing."
-      ],
-      "answer": 2,
-      "explanation": "The passage says the target is ambiguous: crime versus detection.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police activity. If a neighbourhood has been heavily patrolled, it will generate more recorded incidents, which the model may interpret as evidence of greater criminality, which then justifies more patrol. The loop can become self-confirming. The problem is not that prediction is useless, but that the target of prediction is ambiguous. Is the system predicting crime, or is it predicting detection? A model trained on arrests may be excellent at forecasting where arrests will occur if policing patterns continue, while being poor at forecasting where harm occurs. Confusing the two can make an institution more efficient at reproducing its own blind spots."
-    },
-    "varc-p6-3": {
-      "id": "varc-p6-3",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which improvement would most directly address the passage’s concern?",
-      "options": [
-        "Training the model on a larger volume of the same arrest data.",
-        "Validating the model against independent measures of harm rather than only recorded arrests.",
-        "Increasing the number of patrols in already heavily patrolled areas.",
-        "Removing all human oversight from deployment decisions."
-      ],
-      "answer": 1,
-      "explanation": "Independent harm measures help distinguish crime from detection.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police activity. If a neighbourhood has been heavily patrolled, it will generate more recorded incidents, which the model may interpret as evidence of greater criminality, which then justifies more patrol. The loop can become self-confirming. The problem is not that prediction is useless, but that the target of prediction is ambiguous. Is the system predicting crime, or is it predicting detection? A model trained on arrests may be excellent at forecasting where arrests will occur if policing patterns continue, while being poor at forecasting where harm occurs. Confusing the two can make an institution more efficient at reproducing its own blind spots."
-    },
-    "varc-p6-4": {
-      "id": "varc-p6-4",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The tone of the final sentence is",
-      "options": [
-        "critical of efficiency that reinforces institutional blind spots.",
-        "celebratory of technological neutrality.",
-        "nostalgic for pre-digital policing.",
-        "uncertain about whether data exist."
-      ],
-      "answer": 0,
-      "explanation": "‘Reproducing its own blind spots’ is a critical phrase.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police activity. If a neighbourhood has been heavily patrolled, it will generate more recorded incidents, which the model may interpret as evidence of greater criminality, which then justifies more patrol. The loop can become self-confirming. The problem is not that prediction is useless, but that the target of prediction is ambiguous. Is the system predicting crime, or is it predicting detection? A model trained on arrests may be excellent at forecasting where arrests will occur if policing patterns continue, while being poor at forecasting where harm occurs. Confusing the two can make an institution more efficient at reproducing its own blind spots."
-    },
-    "varc-p6-x1": {
-      "id": "varc-p6-x1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which mechanism is central to the passage’s critique?",
-      "options": [
-        "Police officers dislike statistics.",
-        "Crime is random.",
-        "Maps are difficult to read.",
-        "Feedback loops in which past policing patterns generate data that justify more policing in the same places."
-      ],
-      "answer": 3,
-      "explanation": "Predictive systems can reproduce the biases of the data that feed them.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Identify the self-reinforcing loop.",
-      "trap": "Do not reduce the critique to mere inaccuracy.",
-      "passage": "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police activity. If a neighbourhood has been heavily patrolled, it will generate more recorded incidents, which the model may interpret as evidence of greater criminality, which then justifies more patrol. The loop can become self-confirming. The problem is not that prediction is useless, but that the target of prediction is ambiguous. Is the system predicting crime, or is it predicting detection? A model trained on arrests may be excellent at forecasting where arrests will occur if policing patterns continue, while being poor at forecasting where harm occurs. Confusing the two can make an institution more efficient at reproducing its own blind spots."
-    },
-    "varc-p6-x2": {
-      "id": "varc-p6-x2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The passage implies that a prediction can be",
-      "options": [
-        "neutral because it is mathematical.",
-        "useless unless it is perfect.",
-        "accurate about recorded crime while unjust in its distribution of attention.",
-        "always unjust if it is accurate."
-      ],
-      "answer": 2,
-      "explanation": "Recorded crime reflects enforcement patterns, so accuracy need not imply fairness.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Separate predictive accuracy from distributive justice.",
-      "trap": "Do not assume accuracy settles the ethical question.",
-      "passage": "Predictive policing systems are often defended as tools that send officers where crime is likely to occur. But the data they learn from are not a neutral record of crime; they are a record of police activity. If a neighbourhood has been heavily patrolled, it will generate more recorded incidents, which the model may interpret as evidence of greater criminality, which then justifies more patrol. The loop can become self-confirming. The problem is not that prediction is useless, but that the target of prediction is ambiguous. Is the system predicting crime, or is it predicting detection? A model trained on arrests may be excellent at forecasting where arrests will occur if policing patterns continue, while being poor at forecasting where harm occurs. Confusing the two can make an institution more efficient at reproducing its own blind spots."
-    },
-    "varc-p7-1": {
-      "id": "varc-p7-1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The passage argues that slow reading is justified when",
-      "options": [
-        "speed is never useful.",
-        "long books are always superior to short ones.",
-        "the text’s value lies in the experience of reading rather than only in extractable information.",
-        "all summaries are inaccurate."
-      ],
-      "answer": 2,
-      "explanation": "The contrast is between texts as proposition containers and texts as experience-producing processes.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "The cult of speed in reading assumes that the value of a text is exhausted by the information it transmits. If that were true, a summary would always be superior to the original, because it delivers the same propositions with less effort. But many texts are not containers for propositions; they are machines for producing experiences. A sentence can withhold, delay, reverse or qualify in ways that change what the reader becomes while reading it. To summarise such a text is to replace a process with a product. This is not an argument against all skimming. It is an argument against treating skimming as the default mode for every kind of writing. Some books should be consumed; others should be inhabited. The reader’s task is to know which is which before deciding how fast to turn the page."
-    },
-    "varc-p7-2": {
-      "id": "varc-p7-2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The phrase ‘replace a process with a product’ criticises summaries that",
-      "options": [
-        "are written by the original author.",
-        "discard the temporal and transformative experience of the original.",
-        "are too long.",
-        "contain no propositions."
-      ],
-      "answer": 1,
-      "explanation": "The original is a process the reader undergoes; a summary is a static product.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "The cult of speed in reading assumes that the value of a text is exhausted by the information it transmits. If that were true, a summary would always be superior to the original, because it delivers the same propositions with less effort. But many texts are not containers for propositions; they are machines for producing experiences. A sentence can withhold, delay, reverse or qualify in ways that change what the reader becomes while reading it. To summarise such a text is to replace a process with a product. This is not an argument against all skimming. It is an argument against treating skimming as the default mode for every kind of writing. Some books should be consumed; others should be inhabited. The reader’s task is to know which is which before deciding how fast to turn the page."
-    },
-    "varc-p7-3": {
-      "id": "varc-p7-3",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which example best supports the author’s view?",
-      "options": [
-        "A novel whose delayed revelation changes the moral meaning of earlier scenes.",
-        "A timetable listing train departures.",
-        "A phone directory.",
-        "A recipe ingredient list."
-      ],
-      "answer": 0,
-      "explanation": "A delayed revelation depends on the reading process, not merely on final information.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "The cult of speed in reading assumes that the value of a text is exhausted by the information it transmits. If that were true, a summary would always be superior to the original, because it delivers the same propositions with less effort. But many texts are not containers for propositions; they are machines for producing experiences. A sentence can withhold, delay, reverse or qualify in ways that change what the reader becomes while reading it. To summarise such a text is to replace a process with a product. This is not an argument against all skimming. It is an argument against treating skimming as the default mode for every kind of writing. Some books should be consumed; others should be inhabited. The reader’s task is to know which is which before deciding how fast to turn the page."
-    },
-    "varc-p7-4": {
-      "id": "varc-p7-4",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The author’s attitude toward skimming is",
-      "options": [
-        "wholly negative.",
-        "wholly enthusiastic.",
-        "indifferent.",
-        "conditionally accepting, depending on the kind of text."
-      ],
-      "answer": 3,
-      "explanation": "The passage says it is not an argument against all skimming, but against treating it as default for every writing.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "The cult of speed in reading assumes that the value of a text is exhausted by the information it transmits. If that were true, a summary would always be superior to the original, because it delivers the same propositions with less effort. But many texts are not containers for propositions; they are machines for producing experiences. A sentence can withhold, delay, reverse or qualify in ways that change what the reader becomes while reading it. To summarise such a text is to replace a process with a product. This is not an argument against all skimming. It is an argument against treating skimming as the default mode for every kind of writing. Some books should be consumed; others should be inhabited. The reader’s task is to know which is which before deciding how fast to turn the page."
-    },
-    "varc-p7-x1": {
-      "id": "varc-p7-x1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which practice best embodies the passage’s argument?",
-      "options": [
-        "Skipping all footnotes.",
-        "Reading only summaries.",
-        "Re-reading a difficult paragraph and annotating the point where comprehension breaks down.",
-        "Counting pages read per hour."
-      ],
-      "answer": 2,
-      "explanation": "The passage values deliberate attention and repair of understanding over speed.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Choose the action that slows for comprehension.",
-      "trap": "Do not equate volume with understanding.",
-      "passage": "The cult of speed in reading assumes that the value of a text is exhausted by the information it transmits. If that were true, a summary would always be superior to the original, because it delivers the same propositions with less effort. But many texts are not containers for propositions; they are machines for producing experiences. A sentence can withhold, delay, reverse or qualify in ways that change what the reader becomes while reading it. To summarise such a text is to replace a process with a product. This is not an argument against all skimming. It is an argument against treating skimming as the default mode for every kind of writing. Some books should be consumed; others should be inhabited. The reader’s task is to know which is which before deciding how fast to turn the page."
-    },
-    "varc-p7-x2": {
-      "id": "varc-p7-x2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The author’s attitude toward speed-reading is",
-      "options": [
-        "hostile to all reading.",
-        "sceptical when it replaces comprehension with throughput.",
-        "enthusiastic in all contexts.",
-        "indifferent."
-      ],
-      "answer": 1,
-      "explanation": "The critique is of speed as a substitute for understanding, not of reading itself.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Identify the qualified target.",
-      "trap": "Do not overstate the critique.",
-      "passage": "The cult of speed in reading assumes that the value of a text is exhausted by the information it transmits. If that were true, a summary would always be superior to the original, because it delivers the same propositions with less effort. But many texts are not containers for propositions; they are machines for producing experiences. A sentence can withhold, delay, reverse or qualify in ways that change what the reader becomes while reading it. To summarise such a text is to replace a process with a product. This is not an argument against all skimming. It is an argument against treating skimming as the default mode for every kind of writing. Some books should be consumed; others should be inhabited. The reader’s task is to know which is which before deciding how fast to turn the page."
-    },
-    "varc-p8-1": {
-      "id": "varc-p8-1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The passage challenges the resource metaphor because attention",
-      "options": [
-        "is unrelated to autonomy.",
-        "can be developed or degraded by how it is used.",
-        "is infinite.",
-        "cannot be measured."
-      ],
-      "answer": 1,
-      "explanation": "Attention can be enlarged or impoverished, unlike a simple depletable resource.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem may leave a person more capable of attention, while an hour of fragmented notifications may leave the same person less capable of it. This suggests that attention has a history and a training regime. Platforms that compete for attention therefore do more than allocate a fixed stock; they shape the capacities of the people whose attention they seek. The ethical question is not only ‘Did the user consent to spend time?’ but ‘What kind of attender is the user becoming?’ A system that maximises engagement may be producing a subject less able to choose what to attend to next. Autonomy, on this view, is not merely the absence of coercion; it is the presence of capacities that coercion and design can erode."
-    },
-    "varc-p8-2": {
-      "id": "varc-p8-2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The ethical question emphasised by the author concerns",
-      "options": [
-        "the kind of person a system helps the user become.",
-        "only whether the user clicked a consent button.",
-        "the total number of advertisements shown.",
-        "the speed of the interface."
-      ],
-      "answer": 0,
-      "explanation": "The author asks what kind of attender the user is becoming.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem may leave a person more capable of attention, while an hour of fragmented notifications may leave the same person less capable of it. This suggests that attention has a history and a training regime. Platforms that compete for attention therefore do more than allocate a fixed stock; they shape the capacities of the people whose attention they seek. The ethical question is not only ‘Did the user consent to spend time?’ but ‘What kind of attender is the user becoming?’ A system that maximises engagement may be producing a subject less able to choose what to attend to next. Autonomy, on this view, is not merely the absence of coercion; it is the presence of capacities that coercion and design can erode."
-    },
-    "varc-p8-3": {
-      "id": "varc-p8-3",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which platform design would the author most likely criticise?",
-      "options": [
-        "A reading app that encourages sustained focus on difficult texts.",
-        "A calendar that blocks notification-free work periods.",
-        "A tool that lets users set their own engagement limits.",
-        "An interface that uses unpredictable rewards to maximise session length while reducing reflective pauses."
-      ],
-      "answer": 3,
-      "explanation": "Unpredictable rewards and reduced reflection may erode attentional capacity.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem may leave a person more capable of attention, while an hour of fragmented notifications may leave the same person less capable of it. This suggests that attention has a history and a training regime. Platforms that compete for attention therefore do more than allocate a fixed stock; they shape the capacities of the people whose attention they seek. The ethical question is not only ‘Did the user consent to spend time?’ but ‘What kind of attender is the user becoming?’ A system that maximises engagement may be producing a subject less able to choose what to attend to next. Autonomy, on this view, is not merely the absence of coercion; it is the presence of capacities that coercion and design can erode."
-    },
-    "varc-p8-4": {
-      "id": "varc-p8-4",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The final sentence suggests autonomy requires",
-      "options": [
-        "the ability to use every platform equally.",
-        "the elimination of all habits.",
-        "capacities for attention, not merely absence of external coercion.",
-        "complete freedom from all design."
-      ],
-      "answer": 2,
-      "explanation": "Autonomy is defined as presence of capacities that can be eroded.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem may leave a person more capable of attention, while an hour of fragmented notifications may leave the same person less capable of it. This suggests that attention has a history and a training regime. Platforms that compete for attention therefore do more than allocate a fixed stock; they shape the capacities of the people whose attention they seek. The ethical question is not only ‘Did the user consent to spend time?’ but ‘What kind of attender is the user becoming?’ A system that maximises engagement may be producing a subject less able to choose what to attend to next. Autonomy, on this view, is not merely the absence of coercion; it is the presence of capacities that coercion and design can erode."
-    },
-    "varc-p8-x1": {
-      "id": "varc-p8-x1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which design change would the author most likely support?",
-      "options": [
-        "Rewarding longest session time.",
-        "Making attention-consuming features opt-in and revealing their intended use of time.",
-        "Adding infinite scroll.",
-        "Hiding notification settings."
-      ],
-      "answer": 1,
-      "explanation": "The passage treats attention as a moral resource that should not be extracted without consent.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Match the reform to the moral framing.",
-      "trap": "Do not choose a feature that increases extraction.",
-      "passage": "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem may leave a person more capable of attention, while an hour of fragmented notifications may leave the same person less capable of it. This suggests that attention has a history and a training regime. Platforms that compete for attention therefore do more than allocate a fixed stock; they shape the capacities of the people whose attention they seek. The ethical question is not only ‘Did the user consent to spend time?’ but ‘What kind of attender is the user becoming?’ A system that maximises engagement may be producing a subject less able to choose what to attend to next. Autonomy, on this view, is not merely the absence of coercion; it is the presence of capacities that coercion and design can erode."
-    },
-    "varc-p8-x2": {
-      "id": "varc-p8-x2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The phrase ‘moral economy’ suggests that attention is",
-      "options": [
-        "allocated through norms and obligations, not merely through individual preference.",
-        "a physical currency.",
-        "unlimited.",
-        "irrelevant to design."
-      ],
-      "answer": 0,
-      "explanation": "A moral economy concerns justified claims on a scarce resource.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Interpret ‘economy’ as a system of allocation.",
-      "trap": "Do not read it as a market price only.",
-      "passage": "Attention is often described as a resource, but the metaphor is incomplete. A resource is depleted by use; attention can be enlarged by certain uses and impoverished by others. Reading a difficult poem may leave a person more capable of attention, while an hour of fragmented notifications may leave the same person less capable of it. This suggests that attention has a history and a training regime. Platforms that compete for attention therefore do more than allocate a fixed stock; they shape the capacities of the people whose attention they seek. The ethical question is not only ‘Did the user consent to spend time?’ but ‘What kind of attender is the user becoming?’ A system that maximises engagement may be producing a subject less able to choose what to attend to next. Autonomy, on this view, is not merely the absence of coercion; it is the presence of capacities that coercion and design can erode."
-    },
-    "varc-p9-1": {
-      "id": "varc-p9-1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The central warning is that",
-      "options": [
-        "partial metrics can displace the purposes they were meant to measure.",
-        "measurement should be abolished.",
-        "all metrics are meaningless.",
-        "public services should never be compared."
-      ],
-      "answer": 0,
-      "explanation": "The passage says the metric tends to become the service when treated as the whole purpose.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. None of these measures is meaningless, but each is partial. The danger arises when the partial measure is treated as the whole purpose, because then the institution learns to produce the number rather than the good the number was meant to indicate. A hospital may discharge patients quickly to improve waiting statistics; a school may narrow the curriculum to tested subjects; a police force may record offences in ways that inflate clearance. The remedy is not to abandon measurement, which would make accountability impossible, but to multiply measures, include qualitative judgement, and keep the purpose visible. A good metric is a window, not a wall."
-    },
-    "varc-p9-2": {
-      "id": "varc-p9-2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The phrase ‘a window, not a wall’ suggests that metrics should",
-      "options": [
-        "be kept secret from the public.",
-        "replace professional judgement.",
-        "be used as the sole basis for funding.",
-        "provide a view of performance without blocking attention to the underlying purpose."
-      ],
-      "answer": 3,
-      "explanation": "A window lets one see through to the purpose; a wall blocks it.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. None of these measures is meaningless, but each is partial. The danger arises when the partial measure is treated as the whole purpose, because then the institution learns to produce the number rather than the good the number was meant to indicate. A hospital may discharge patients quickly to improve waiting statistics; a school may narrow the curriculum to tested subjects; a police force may record offences in ways that inflate clearance. The remedy is not to abandon measurement, which would make accountability impossible, but to multiply measures, include qualitative judgement, and keep the purpose visible. A good metric is a window, not a wall."
-    },
-    "varc-p9-3": {
-      "id": "varc-p9-3",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which response best matches the proposed remedy?",
-      "options": [
-        "Eliminating all hospital statistics.",
-        "Rewarding hospitals solely for discharge speed.",
-        "Combining waiting-time data with patient outcomes and clinical judgement.",
-        "Using only waiting time to rank hospitals."
-      ],
-      "answer": 2,
-      "explanation": "The remedy is multiple measures plus qualitative judgement.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. None of these measures is meaningless, but each is partial. The danger arises when the partial measure is treated as the whole purpose, because then the institution learns to produce the number rather than the good the number was meant to indicate. A hospital may discharge patients quickly to improve waiting statistics; a school may narrow the curriculum to tested subjects; a police force may record offences in ways that inflate clearance. The remedy is not to abandon measurement, which would make accountability impossible, but to multiply measures, include qualitative judgement, and keep the purpose visible. A good metric is a window, not a wall."
-    },
-    "varc-p9-4": {
-      "id": "varc-p9-4",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The examples of hospitals, schools and police are used to",
-      "options": [
-        "suggest that private firms never use metrics.",
-        "show that metric displacement can occur across different public institutions.",
-        "argue that only hospitals suffer from bad metrics.",
-        "prove that public services are inefficient."
-      ],
-      "answer": 1,
-      "explanation": "The examples generalise the problem across sectors.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Return to the passage and distinguish the author’s claim from a plausible overstatement.",
-      "trap": "Extreme or absolute options usually go beyond the passage.",
-      "passage": "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. None of these measures is meaningless, but each is partial. The danger arises when the partial measure is treated as the whole purpose, because then the institution learns to produce the number rather than the good the number was meant to indicate. A hospital may discharge patients quickly to improve waiting statistics; a school may narrow the curriculum to tested subjects; a police force may record offences in ways that inflate clearance. The remedy is not to abandon measurement, which would make accountability impossible, but to multiply measures, include qualitative judgement, and keep the purpose visible. A good metric is a window, not a wall."
-    },
-    "varc-p9-x1": {
-      "id": "varc-p9-x1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "Which situation best illustrates the passage’s warning?",
-      "options": [
-        "A hospital reduces measured waiting time by turning away complex patients.",
-        "A hospital hires more doctors.",
-        "A hospital publishes its wait times.",
-        "A hospital repaints its walls."
-      ],
-      "answer": 0,
-      "explanation": "Optimising a metric can distort the underlying goal.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Look for gaming that harms the real objective.",
-      "trap": "Do not choose a neutral improvement.",
-      "passage": "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. None of these measures is meaningless, but each is partial. The danger arises when the partial measure is treated as the whole purpose, because then the institution learns to produce the number rather than the good the number was meant to indicate. A hospital may discharge patients quickly to improve waiting statistics; a school may narrow the curriculum to tested subjects; a police force may record offences in ways that inflate clearance. The remedy is not to abandon measurement, which would make accountability impossible, but to multiply measures, include qualitative judgement, and keep the purpose visible. A good metric is a window, not a wall."
-    },
-    "varc-p9-x2": {
-      "id": "varc-p9-x2",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "exam-plus",
-      "prompt": "The author would most likely say that a good metric is",
-      "options": [
-        "an end in itself.",
-        "always better than judgement.",
-        "useless in all organisations.",
-        "a proxy that must remain subordinate to the purpose it measures."
-      ],
-      "answer": 3,
-      "explanation": "The critique is of metric perfection, not of measurement itself.",
-      "tags": [
-        "Reading Comprehension",
-        "Critical Reasoning"
-      ],
-      "shortcut": "Find the balanced claim.",
-      "trap": "Do not infer anti-measurement extremism.",
-      "passage": "When a public service is judged by a single metric, the metric tends to become the service. Hospitals optimise waiting times, schools optimise test scores, and police forces optimise clearance rates. None of these measures is meaningless, but each is partial. The danger arises when the partial measure is treated as the whole purpose, because then the institution learns to produce the number rather than the good the number was meant to indicate. A hospital may discharge patients quickly to improve waiting statistics; a school may narrow the curriculum to tested subjects; a police force may record offences in ways that inflate clearance. The remedy is not to abandon measurement, which would make accountability impossible, but to multiply measures, include qualitative judgement, and keep the purpose visible. A good metric is a window, not a wall."
     },
     "varc-p10-1": {
       "id": "varc-p10-1",
@@ -8465,27 +6181,6 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not infer that maintenance is unimportant.",
       "passage": "Innovation receives applause; maintenance receives invoices. Yet most of the value in a technological society is preserved not by the next invention but by the daily work of keeping existing systems functioning: repairing bridges, updating software, cleaning filters, training replacements. Maintenance is often gendered and racialised, performed by people whose labour is visible only when it stops. The cultural preference for novelty therefore has a distributive effect: it directs prestige and investment toward creation while undervaluing the work that prevents collapse. A society that measures progress only by what is new may be accumulating fragility. The question is not whether innovation matters, but whether a civilisation can innovate sustainably while neglecting the conditions that make innovation possible."
     },
-    "varc-s1": {
-      "id": "varc-s1",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Para-jumbles",
-      "difficulty": "exam-plus",
-      "prompt": "Arrange the sentences into a coherent paragraph.\nA. The result is a public sphere in which outrage travels faster than understanding.\nB. Algorithms reward content that provokes immediate reaction.\nC. Nuance, by contrast, asks for patience and context.\nD. This is not because nuance is less true, but because it is less immediately arousing.",
-      "options": [
-        "ABCD",
-        "BCAD",
-        "DCBA",
-        "BADC"
-      ],
-      "answer": 3,
-      "explanation": "B introduces the algorithmic incentive; A gives the result; C contrasts nuance; D explains the contrast.",
-      "tags": [
-        "Para-jumbles"
-      ],
-      "shortcut": "Find the cause-effect pair and the contrast marker ‘by contrast’. ",
-      "trap": "Do not start with a result before its cause."
-    },
     "varc-s2": {
       "id": "varc-s2",
       "section": "VARC",
@@ -9598,321 +7293,6 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "The dash introduces an ironic twist.",
       "trap": "Do not read ‘model of clarity’ as sincere praise."
-    },
-    "varc-hs16": {
-      "id": "varc-hs16",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Sentence Completion",
-      "difficulty": "exam-plus",
-      "prompt": "Although the reform was _____ in scope, its _____ effects were felt by every household in the district.",
-      "options": [
-        "narrow; negligible",
-        "narrow; far-reaching",
-        "sweeping; invisible",
-        "temporary; improbable"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: A concessive 'although' clause sets the two halves against each other, so the two blanks must pull in opposite directions.\nStep-by-Step Solution: 'Although' signals contrast: the reform is limited in one respect but large in its results. 'Narrow; far-reaching' is the only pair that contrasts a restricted scope with consequences that reach every household. 'Narrow; negligible' agrees with itself and contradicts the second half of the sentence, while 'sweeping' and 'temporary' destroy the contrast.\nShortcut: Find the connector first: although / but / despite means the blanks must be opposites.\nExam Trap: Choosing a pair that means the same thing — 'although' never allows that.",
-      "tags": [
-        "Sentence Completion"
-      ],
-      "shortcut": "Contrast intent with effect.",
-      "trap": "Intent does not guarantee outcome."
-    },
-    "varc-hs17": {
-      "id": "varc-hs17",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Error Spotting",
-      "difficulty": "exam-plus",
-      "prompt": "Identify the grammatically incorrect sentence.",
-      "options": [
-        "Had the committee met earlier, the delay would have been avoided.",
-        "If the committee would have met earlier, the delay would have been avoided.",
-        "Were the committee to meet earlier, the delay could be avoided.",
-        "Should the committee meet earlier, the delay may be avoided."
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: In a counterfactual conditional the unreal clause takes the past perfect ('had met'); 'would have' belongs in the main clause only.\nStep-by-Step Solution: 'Had the committee met…', 'Were the committee to meet…' and 'Should the committee meet…' are all standard inverted conditionals. 'If the committee would have met earlier' puts 'would have' inside the if-clause, which is the classic error; the correct form is 'If the committee had met earlier, the delay would have been avoided.'\nShortcut: Never let 'would have' follow 'if' — the if-clause takes 'had'.\nExam Trap: Being distracted by the inverted forms, which are correct even though they look unusual.",
-      "tags": [
-        "Error Spotting"
-      ],
-      "shortcut": "Find the antecedent of ‘who’.",
-      "trap": "‘One of those’ usually takes a plural verb in the relative clause."
-    },
-    "varc-hs18": {
-      "id": "varc-hs18",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Error Spotting",
-      "difficulty": "exam-plus",
-      "prompt": "Identify the grammatically incorrect sentence.",
-      "options": [
-        "The report, along with its appendices, has been circulated.",
-        "Either the assistants or the manager are expected to attend.",
-        "The number of complaints has fallen sharply this quarter.",
-        "A number of complaints have been received this quarter."
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: With 'either … or' the verb agrees with the subject nearer to it.\nStep-by-Step Solution: In 'Either the assistants or the manager are expected to attend' the nearer subject is the singular 'manager', so the verb must be 'is', not 'are'. The other three are correct: 'along with its appendices' does not change the number of 'the report', 'the number' is singular, and 'a number of' takes a plural verb.\nShortcut: Either/or and neither/nor: look at the noun immediately before the verb.\nExam Trap: Agreeing with the first noun instead of the nearer one.",
-      "tags": [
-        "Error Spotting"
-      ],
-      "shortcut": "In past unreal conditionals, the if-clause uses past perfect.",
-      "trap": "‘Would have’ belongs in the result clause."
-    },
-    "varc-hs19": {
-      "id": "varc-hs19",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Error Spotting",
-      "difficulty": "exam-plus",
-      "prompt": "Identify the grammatically incorrect sentence.",
-      "options": [
-        "The cure that has proved effective is being tested further.",
-        "The cure, which has proved effective, is being tested further.",
-        "A cure that has proved effective is being tested further.",
-        "The cure proved effective has been tested further."
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: A relative clause needs a relative pronoun ('that' / 'which') or a pair of commas; a bare participle between noun and verb breaks the sentence.\nStep-by-Step Solution: 'The cure proved effective has been tested further' puts two predicates back to back with no connector. It needs 'that' or 'which' ('The cure that proved effective…') or commas ('The cure, proved effective, …'). The other three options all supply a proper relative clause.\nShortcut: Two verbs following one noun with no that/which/whom between them means the sentence is broken.\nExam Trap: Reading straight past the missing relative pronoun because the meaning is still clear.",
-      "tags": [
-        "Error Spotting"
-      ],
-      "shortcut": "Distinguish ‘the number’ from ‘a number of’.",
-      "trap": "Do not match the verb to the nearest plural noun."
-    },
-    "varc-hs20": {
-      "id": "varc-hs20",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "exam-plus",
-      "prompt": "Four versions of a sentence opening with 'No sooner' are given. Only one is grammatically correct. Which one?",
-      "options": [
-        "No sooner had the bell rung than the students rushed out.",
-        "No sooner the bell had rung than the students rushed out.",
-        "No sooner had the bell rung when the students rushed out.",
-        "No sooner the bell rang than the students rushed out."
-      ],
-      "answer": 0,
-      "explanation": "'No sooner' is a negative adverb of degree, so the auxiliary comes before the subject: 'No sooner had the bell rung'.\\nThe fixed correlative pair is 'no sooner ... than', so 'when' is wrong here -- that belongs with 'hardly' and 'scarcely'.\\nThe first past action takes the past perfect: 'had rung'.\\nOnly the first option meets all three conditions.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Hardly/scarcely… when; no sooner… than.",
-      "trap": "Do not use ‘than’ with ‘hardly’."
-    },
-    "varc-hs21": {
-      "id": "varc-hs21",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "exam-plus",
-      "prompt": "'Neither of' opens each sentence below. Only one keeps the verb and the noun in agreement with it. Which one?",
-      "options": [
-        "Neither of the proposals were accepted by the board.",
-        "Neither of the proposals was accepted by the board.",
-        "Neither of the proposals are accepted by the board.",
-        "Neither of the proposal was accepted by the board."
-      ],
-      "answer": 1,
-      "explanation": "'Neither' is singular, and 'of the proposals' is a prepositional phrase that leaves the subject singular, so the verb is 'was'.\\nThat rules out 'were' and 'are'.\\nThe noun after 'of' stays plural, which rules out 'of the proposal'.\\nOnly 'Neither of the proposals was accepted by the board' agrees on both counts.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Find the head of the subject: neither.",
-      "trap": "Do not match the verb to the nearest plural noun."
-    },
-    "varc-hs22": {
-      "id": "varc-hs22",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Sentence Correction",
-      "difficulty": "exam-plus",
-      "prompt": "Four versions of a sentence using the subjunctive after 'essential that' are given. Only one is correct. Which one?",
-      "options": [
-        "It is essential that he is present at the hearing.",
-        "It is essential that he was present at the hearing.",
-        "It is essential that he be present at the hearing.",
-        "It is essential that he will be present at the hearing."
-      ],
-      "answer": 2,
-      "explanation": "Expressions of necessity -- essential, necessary, vital, imperative -- take the mandative subjunctive: the base form of the verb for every subject.\\nSo the clause is 'that he be present', not 'is', 'was' or 'will be'.\\n'Will be' would also shift a present necessity into the future, which the sentence does not mean.\\nOnly 'It is essential that he be present at the hearing' uses the subjunctive.",
-      "tags": [
-        "Sentence Correction"
-      ],
-      "shortcut": "Look for the base-form verb after a necessity adjective.",
-      "trap": "Do not choose the ordinary present tense just because it sounds familiar."
-    },
-    "varc-hs23": {
-      "id": "varc-hs23",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘impecunious’.",
-      "options": [
-        "extremely wealthy",
-        "always punctual",
-        "having little or no money",
-        "careful with detail"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: 'Impecunious' joins Latin 'pecunia' (money) with the negative prefix 'im-', so it means short of money.\nStep-by-Step Solution: Im- (not) + pecunious (having money) = having little or no money. It describes someone habitually short of funds, not merely thrifty or unlucky for a week.\nShortcut: Link the root: 'pecunia' = money, so impecunious = penniless.\nExam Trap: Confusing it with 'peculiar', or reading 'im-' as emphasis rather than negation.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "Think of ‘durable’ hardness applied to attitude.",
-      "trap": "It is not merely ‘strict’."
-    },
-    "varc-hs24": {
-      "id": "varc-hs24",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘vociferous’.",
-      "options": [
-        "refusing to speak at all",
-        "speaking in a whisper",
-        "insisting loudly and forcefully",
-        "writing with great precision"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: 'Vociferous' joins 'vox/vocis' (voice) with 'ferre' (to carry) — carrying one's voice, i.e. loud and insistent in stating a view.\nStep-by-Step Solution: A vociferous protest is one voiced loudly and repeatedly. The word says nothing about whether the protest is right, only that it is loud and insistent.\nShortcut: Voci- = voice, so vociferous = voice-carrying = loudly insistent.\nExam Trap: Reading it as 'truthful' or as 'argumentative' rather than simply loud and insistent.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "Related to ‘enemy’.",
-      "trap": "It is not ‘minimal’ despite the similar sound."
-    },
-    "varc-hs25": {
-      "id": "varc-hs25",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘assiduous’.",
-      "options": [
-        "lacking any fixed plan",
-        "acting on sudden impulse",
-        "showing great care and persistence",
-        "working only when supervised"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: 'Assiduous' means showing constant, attentive effort — the opposite of careless or sporadic.\nStep-by-Step Solution: An assiduous researcher reads every source and checks every figure. The defining idea is steady, painstaking attention rather than brilliance or speed.\nShortcut: Assiduous = stays at the desk until the job is done properly.\nExam Trap: Mistaking it for 'arduous', which describes how hard the work is rather than how diligent the worker is.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "Think of ‘equal voice’—speaking both ways.",
-      "trap": "It is not simply ‘to hesitate’."
-    },
-    "varc-hs26": {
-      "id": "varc-hs26",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "exam-plus",
-      "prompt": "Choose the word closest in meaning to ‘eschew’.",
-      "options": [
-        "carefully imitate",
-        "eagerly welcome",
-        "deliberately avoid or abstain from",
-        "publicly announce"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: 'Eschew' means to keep away from something deliberately, usually on principle.\nStep-by-Step Solution: A judge who eschews publicity declines interviews and avoids cameras — not from shyness but by choice. The word implies a principled decision to abstain.\nShortcut: Eschew = shun on principle.\nExam Trap: Confusing it with 'ensue' or 'chew', which pull the meaning towards following or consuming.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "Think of a stubborn animal kicking back.",
-      "trap": "It is not merely ‘careful’."
-    },
-    "varc-hs27": {
-      "id": "varc-hs27",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Idioms",
-      "difficulty": "exam-plus",
-      "prompt": "What does ‘to swallow a bitter pill’ mean?",
-      "options": [
-        "to enjoy an unexpected reward",
-        "to take medicine without water",
-        "to speak without thinking",
-        "to accept an unpleasant fact or situation that cannot be changed"
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: A bitter pill is medicine that has to be taken despite its taste; the idiom transfers that idea to an unwelcome truth or setback.\nStep-by-Step Solution: When a company swallows a bitter pill it accepts a loss, a demotion or a public admission of error because there is no alternative. The emphasis falls on reluctant acceptance, not on the unpleasantness itself.\nShortcut: Bitter pill = unpleasant but unavoidable, so you swallow it anyway.\nExam Trap: Choosing an option about real medicine, which keeps the literal image and loses the meaning.",
-      "tags": [
-        "Idioms"
-      ],
-      "shortcut": "Think supplying something already abundant.",
-      "trap": "It is not about effort or distance alone."
-    },
-    "varc-hs28": {
-      "id": "varc-hs28",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Tone",
-      "difficulty": "exam-plus",
-      "prompt": "An editorial describes a rival's forecast as ‘an ambitious reading of the spreadsheet’. The tone is",
-      "options": [
-        "openly furious",
-        "warmly approving",
-        "purely statistical",
-        "sceptical and mildly mocking"
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: Tone comes from the evaluative words a writer chooses, especially when a compliment is applied to something plainly doubtful.\nStep-by-Step Solution: 'Ambitious' applied to a reading of a spreadsheet is faint praise at best: it implies the forecast reaches further than the figures support, and the understatement carries the mockery. That is sceptical and mildly mocking; the register stays controlled, so it is not furious.\nShortcut: Faint praise of a doubtful claim signals irony, and irony here means sceptical.\nExam Trap: Reading 'ambitious' as a genuine compliment and calling the tone approving.",
-      "tags": [
-        "Tone"
-      ],
-      "shortcut": "Look for a positive word used to imply a negative judgement.",
-      "trap": "Do not read ‘triumph’ literally."
-    },
-    "varc-hs29": {
-      "id": "varc-hs29",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Tone",
-      "difficulty": "exam-plus",
-      "prompt": "A historian writes that a legend ‘has survived the evidence rather than the scrutiny’. The tone is",
-      "options": [
-        "enthusiastically supportive",
-        "reverent",
-        "indifferent",
-        "wryly dismissive"
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: The tone turns on the contrast between the two nouns: surviving is not the same as withstanding examination.\nStep-by-Step Solution: Saying a legend survived the evidence rather than the scrutiny quietly concedes that it exists while denying it any merit. The point is made with a dry twist instead of a shout, so the tone is wryly dismissive.\nShortcut: When a writer balances two near-synonyms so that one undercuts the other, expect irony.\nExam Trap: Calling the tone neutral because the sentence contains no openly negative word.",
-      "tags": [
-        "Tone"
-      ],
-      "shortcut": "The dash introduces an ironic twist.",
-      "trap": "Do not read ‘model of clarity’ as sincere praise."
-    },
-    "varc-hs30": {
-      "id": "varc-hs30",
-      "section": "VARC",
-      "qtype": "mcq",
-      "topic": "Tone",
-      "difficulty": "exam-plus",
-      "prompt": "A reviewer calls a biography ‘less a portrait than a cabinet of curiosities’. The tone is",
-      "options": [
-        "technical and neutral",
-        "solemn and admiring",
-        "anxious",
-        "critical but amused"
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: The 'less X than Y' construction replaces the expected praise with a deflating comparison.\nStep-by-Step Solution: A portrait implies a coherent whole; a cabinet of curiosities is a jumble of interesting fragments. Calling the book the second rather than the first denies it unity while conceding that parts of it divert — critical, but with amusement rather than anger.\nShortcut: 'Less A than B' almost always deflates: judge the tone from B.\nExam Trap: Stopping at 'curiosities' and reading it as curiosity, hence as praise.",
-      "tags": [
-        "Tone"
-      ],
-      "shortcut": "‘Not without’ is a concession; ‘but’ introduces the main point.",
-      "trap": "Do not read the concession as the main judgement."
     },
     "ga-h-01": {
       "id": "ga-h-01",
@@ -12896,3998 +10276,6 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Cost structure (2) -> Market dynamic (4) -> Startup behavior (1) -> Ultimate monetization (3).",
       "trap": "Starting with 1 puts 'Consequently' before the premise is established."
-    },
-    "roh2-qa-01": {
-      "id": "roh2-qa-01",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1357 : 1353, Q : R = 1804 : 1791, P is at least 5428, and P + Q + R is a multiple of 7312063. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "2440812",
-        "2448028",
-        "4846446",
-        "2423223"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1357 : 1353 and Q : R = 1804 : 1791 give P : Q : R = 2448028 : 2440812 : 2423223.\\nSo any solution is (2448028k, 2440812k, 2423223k) with total 7312063k.\\nP = 2448028k must be at least 5428, so k is at least 0.0022, and the smallest integer k is 1.\\nThat gives P = 2448028, Q = 2440812, R = 2423223, and the total 7312063 x 1 = 7312063 is a multiple of 7312063 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-02": {
-      "id": "roh2-qa-02",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4947 : 4931, Q : R = 4931 : 4892, P is at least 4947, and P + Q + R is a multiple of 72830870. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "24122452",
-        "24314761",
-        "24393657",
-        "48244904"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4947 : 4931 and Q : R = 4931 : 4892 give P : Q : R = 24393657 : 24314761 : 24122452.\\nSo any solution is (24393657k, 24314761k, 24122452k) with total 72830870k.\\nP = 24393657k must be at least 4947, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 24393657, Q = 24314761, R = 24122452, and the total 72830870 x 1 = 72830870 is a multiple of 72830870 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-03": {
-      "id": "roh2-qa-03",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2381 : 2373, Q : R = 1582 : 1569, P is at least 4762, and P + Q + R is a multiple of 11244065. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "7446474",
-        "3723237",
-        "3754086",
-        "3766742"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2381 : 2373 and Q : R = 1582 : 1569 give P : Q : R = 3766742 : 3754086 : 3723237.\\nSo any solution is (3766742k, 3754086k, 3723237k) with total 11244065k.\\nP = 3766742k must be at least 4762, so k is at least 0.0013, and the smallest integer k is 1.\\nThat gives P = 3766742, Q = 3754086, R = 3723237, and the total 11244065 x 1 = 11244065 is a multiple of 11244065 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-04": {
-      "id": "roh2-qa-04",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5095 : 5079, Q : R = 1693 : 1680, P is at least 5095, and P + Q + R is a multiple of 25757302. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "8532720",
-        "8598747",
-        "8625835",
-        "17065440"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 5095 : 5079 and Q : R = 1693 : 1680 give P : Q : R = 8625835 : 8598747 : 8532720.\\nSo any solution is (8625835k, 8598747k, 8532720k) with total 25757302k.\\nP = 8625835k must be at least 5095, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 8625835, Q = 8598747, R = 8532720, and the total 25757302 x 1 = 25757302 is a multiple of 25757302 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-05": {
-      "id": "roh2-qa-05",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4799 : 4783, Q : R = 4783 : 4744, P is at least 4799, and P + Q + R is a multiple of 68521258. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "22690552",
-        "22877089",
-        "22953617",
-        "45381104"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4799 : 4783 and Q : R = 4783 : 4744 give P : Q : R = 22953617 : 22877089 : 22690552.\\nSo any solution is (22953617k, 22877089k, 22690552k) with total 68521258k.\\nP = 22953617k must be at least 4799, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 22953617, Q = 22877089, R = 22690552, and the total 68521258 x 1 = 68521258 is a multiple of 68521258 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-06": {
-      "id": "roh2-qa-06",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3985 : 3969, Q : R = 1323 : 1310, P is at least 3985, and P + Q + R is a multiple of 15722532. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "5272155",
-        "10398780",
-        "5199390",
-        "5250987"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 3985 : 3969 and Q : R = 1323 : 1310 give P : Q : R = 5272155 : 5250987 : 5199390.\\nSo any solution is (5272155k, 5250987k, 5199390k) with total 15722532k.\\nP = 5272155k must be at least 3985, so k is at least 0.0008, and the smallest integer k is 1.\\nThat gives P = 5272155, Q = 5250987, R = 5199390, and the total 15722532 x 1 = 15722532 is a multiple of 15722532 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-07": {
-      "id": "roh2-qa-07",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4651 : 4635, Q : R = 1545 : 1532, P is at least 4651, and P + Q + R is a multiple of 21447690. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "7100820",
-        "7161075",
-        "7185795",
-        "14201640"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4651 : 4635 and Q : R = 1545 : 1532 give P : Q : R = 7185795 : 7161075 : 7100820.\\nSo any solution is (7185795k, 7161075k, 7100820k) with total 21447690k.\\nP = 7185795k must be at least 4651, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 7185795, Q = 7161075, R = 7100820, and the total 21447690 x 1 = 21447690 is a multiple of 21447690 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-08": {
-      "id": "roh2-qa-08",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 475 : 473, Q : R = 3784 : 3745, P is at least 3800, and P + Q + R is a multiple of 5358617. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1789832",
-        "1797400",
-        "3542770",
-        "1771385"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 475 : 473 and Q : R = 3784 : 3745 give P : Q : R = 1797400 : 1789832 : 1771385.\\nSo any solution is (1797400k, 1789832k, 1771385k) with total 5358617k.\\nP = 1797400k must be at least 3800, so k is at least 0.0021, and the smallest integer k is 1.\\nThat gives P = 1797400, Q = 1789832, R = 1771385, and the total 5358617 x 1 = 5358617 is a multiple of 5358617 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-09": {
-      "id": "roh2-qa-09",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1283 : 1279, Q : R = 5116 : 5077, P is at least 5132, and P + Q + R is a multiple of 19600675. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "6543364",
-        "6563828",
-        "12986966",
-        "6493483"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1283 : 1279 and Q : R = 5116 : 5077 give P : Q : R = 6563828 : 6543364 : 6493483.\\nSo any solution is (6563828k, 6543364k, 6493483k) with total 19600675k.\\nP = 6563828k must be at least 5132, so k is at least 0.0008, and the smallest integer k is 1.\\nThat gives P = 6563828, Q = 6543364, R = 6493483, and the total 19600675 x 1 = 19600675 is a multiple of 19600675 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-10": {
-      "id": "roh2-qa-10",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4207 : 4191, Q : R = 1397 : 1384, P is at least 4207, and P + Q + R is a multiple of 17532350. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "5800344",
-        "5854827",
-        "5877179",
-        "11600688"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4207 : 4191 and Q : R = 1397 : 1384 give P : Q : R = 5877179 : 5854827 : 5800344.\\nSo any solution is (5877179k, 5854827k, 5800344k) with total 17532350k.\\nP = 5877179k must be at least 4207, so k is at least 0.0007, and the smallest integer k is 1.\\nThat gives P = 5877179, Q = 5854827, R = 5800344, and the total 17532350 x 1 = 17532350 is a multiple of 17532350 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-11": {
-      "id": "roh2-qa-11",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 987 : 983, Q : R = 3932 : 3893, P is at least 3948, and P + Q + R is a multiple of 11572859. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "3865156",
-        "3880884",
-        "7653638",
-        "3826819"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 987 : 983 and Q : R = 3932 : 3893 give P : Q : R = 3880884 : 3865156 : 3826819.\\nSo any solution is (3880884k, 3865156k, 3826819k) with total 11572859k.\\nP = 3880884k must be at least 3948, so k is at least 0.0010, and the smallest integer k is 1.\\nThat gives P = 3880884, Q = 3865156, R = 3826819, and the total 11572859 x 1 = 11572859 is a multiple of 11572859 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-12": {
-      "id": "roh2-qa-12",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3837 : 3821, Q : R = 3821 : 3782, P is at least 3837, and P + Q + R is a multiple of 43712240. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "14661177",
-        "28902044",
-        "14451022",
-        "14600041"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 3837 : 3821 and Q : R = 3821 : 3782 give P : Q : R = 14661177 : 14600041 : 14451022.\\nSo any solution is (14661177k, 14600041k, 14451022k) with total 43712240k.\\nP = 14661177k must be at least 3837, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 14661177, Q = 14600041, R = 14451022, and the total 43712240 x 1 = 43712240 is a multiple of 43712240 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-13": {
-      "id": "roh2-qa-13",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3615 : 3599, Q : R = 3599 : 3560, P is at least 3615, and P + Q + R is a multiple of 38775626. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "12812440",
-        "12952801",
-        "13010385",
-        "25624880"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 3615 : 3599 and Q : R = 3599 : 3560 give P : Q : R = 13010385 : 12952801 : 12812440.\\nSo any solution is (13010385k, 12952801k, 12812440k) with total 38775626k.\\nP = 13010385k must be at least 3615, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 13010385, Q = 12952801, R = 12812440, and the total 38775626 x 1 = 38775626 is a multiple of 38775626 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-14": {
-      "id": "roh2-qa-14",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2233 : 2225, Q : R = 4450 : 4411, P is at least 4466, and P + Q + R is a multiple of 29652575. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "19628950",
-        "9814475",
-        "9901250",
-        "9936850"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2233 : 2225 and Q : R = 4450 : 4411 give P : Q : R = 9936850 : 9901250 : 9814475.\\nSo any solution is (9936850k, 9901250k, 9814475k) with total 29652575k.\\nP = 9936850k must be at least 4466, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 9936850, Q = 9901250, R = 9814475, and the total 29652575 x 1 = 29652575 is a multiple of 29652575 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-15": {
-      "id": "roh2-qa-15",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1135 : 1131, Q : R = 116 : 115, P is at least 4540, and P + Q + R is a multiple of 392921. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "131196",
-        "131660",
-        "260130",
-        "130065"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1135 : 1131 and Q : R = 116 : 115 give P : Q : R = 131660 : 131196 : 130065.\\nSo any solution is (131660k, 131196k, 130065k) with total 392921k.\\nP = 131660k must be at least 4540, so k is at least 0.0345, and the smallest integer k is 1.\\nThat gives P = 131660, Q = 131196, R = 130065, and the total 392921 x 1 = 392921 is a multiple of 392921 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-16": {
-      "id": "roh2-qa-16",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5021 : 5005, Q : R = 385 : 382, P is at least 5021, and P + Q + R is a multiple of 5771920. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1933085",
-        "3823820",
-        "1911910",
-        "1926925"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 5021 : 5005 and Q : R = 385 : 382 give P : Q : R = 1933085 : 1926925 : 1911910.\\nSo any solution is (1933085k, 1926925k, 1911910k) with total 5771920k.\\nP = 1933085k must be at least 5021, so k is at least 0.0026, and the smallest integer k is 1.\\nThat gives P = 1933085, Q = 1926925, R = 1911910, and the total 5771920 x 1 = 5771920 is a multiple of 5771920 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-17": {
-      "id": "roh2-qa-17",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5539 : 5523, Q : R = 1841 : 1828, P is at least 5539, and P + Q + R is a multiple of 30461186. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "10096044",
-        "10167843",
-        "10197299",
-        "20192088"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 5539 : 5523 and Q : R = 1841 : 1828 give P : Q : R = 10197299 : 10167843 : 10096044.\\nSo any solution is (10197299k, 10167843k, 10096044k) with total 30461186k.\\nP = 10197299k must be at least 5539, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 10197299, Q = 10167843, R = 10096044, and the total 30461186 x 1 = 30461186 is a multiple of 30461186 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-18": {
-      "id": "roh2-qa-18",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5169 : 5153, Q : R = 5153 : 5114, P is at least 5169, and P + Q + R is a multiple of 79541708. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "26635857",
-        "52704884",
-        "26352442",
-        "26553409"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 5169 : 5153 and Q : R = 5153 : 5114 give P : Q : R = 26635857 : 26553409 : 26352442.\\nSo any solution is (26635857k, 26553409k, 26352442k) with total 79541708k.\\nP = 26635857k must be at least 5169, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 26635857, Q = 26553409, R = 26352442, and the total 79541708 x 1 = 79541708 is a multiple of 79541708 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-19": {
-      "id": "roh2-qa-19",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4725 : 4709, Q : R = 4709 : 4670, P is at least 4725, and P + Q + R is a multiple of 66415736. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "22250025",
-        "43982060",
-        "21991030",
-        "22174681"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 4725 : 4709 and Q : R = 4709 : 4670 give P : Q : R = 22250025 : 22174681 : 21991030.\\nSo any solution is (22250025k, 22174681k, 21991030k) with total 66415736k.\\nP = 22250025k must be at least 4725, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 22250025, Q = 22174681, R = 21991030, and the total 66415736 x 1 = 66415736 is a multiple of 66415736 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-20": {
-      "id": "roh2-qa-20",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4873 : 4857, Q : R = 1619 : 1606, P is at least 4873, and P + Q + R is a multiple of 23553212. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "7889387",
-        "15600684",
-        "7800342",
-        "7863483"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 4873 : 4857 and Q : R = 1619 : 1606 give P : Q : R = 7889387 : 7863483 : 7800342.\\nSo any solution is (7889387k, 7863483k, 7800342k) with total 23553212k.\\nP = 7889387k must be at least 4873, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 7889387, Q = 7863483, R = 7800342, and the total 23553212 x 1 = 23553212 is a multiple of 23553212 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-21": {
-      "id": "roh2-qa-21",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2529 : 2521, Q : R = 5042 : 5003, P is at least 5058, and P + Q + R is a multiple of 38074663. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "25225126",
-        "12612563",
-        "12710882",
-        "12751218"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2529 : 2521 and Q : R = 5042 : 5003 give P : Q : R = 12751218 : 12710882 : 12612563.\\nSo any solution is (12751218k, 12710882k, 12612563k) with total 38074663k.\\nP = 12751218k must be at least 5058, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 12751218, Q = 12710882, R = 12612563, and the total 38074663 x 1 = 38074663 is a multiple of 38074663 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-22": {
-      "id": "roh2-qa-22",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 549 : 547, Q : R = 4376 : 4337, P is at least 4392, and P + Q + R is a multiple of 7168435. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "2393672",
-        "2402424",
-        "4744678",
-        "2372339"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 549 : 547 and Q : R = 4376 : 4337 give P : Q : R = 2402424 : 2393672 : 2372339.\\nSo any solution is (2402424k, 2393672k, 2372339k) with total 7168435k.\\nP = 2402424k must be at least 4392, so k is at least 0.0018, and the smallest integer k is 1.\\nThat gives P = 2402424, Q = 2393672, R = 2372339, and the total 7168435 x 1 = 7168435 is a multiple of 7168435 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-23": {
-      "id": "roh2-qa-23",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 256 : 255, Q : R = 1360 : 1347, P is at least 4096, and P + Q + R is a multiple of 1038445. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "346800",
-        "348160",
-        "686970",
-        "343485"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 256 : 255 and Q : R = 1360 : 1347 give P : Q : R = 348160 : 346800 : 343485.\\nSo any solution is (348160k, 346800k, 343485k) with total 1038445k.\\nP = 348160k must be at least 4096, so k is at least 0.0118, and the smallest integer k is 1.\\nThat gives P = 348160, Q = 346800, R = 343485, and the total 1038445 x 1 = 1038445 is a multiple of 1038445 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-24": {
-      "id": "roh2-qa-24",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4133 : 4117, Q : R = 4117 : 4078, P is at least 4133, and P + Q + R is a multiple of 50754376. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "17015561",
-        "33578252",
-        "16789126",
-        "16949689"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 4133 : 4117 and Q : R = 4117 : 4078 give P : Q : R = 17015561 : 16949689 : 16789126.\\nSo any solution is (17015561k, 16949689k, 16789126k) with total 50754376k.\\nP = 17015561k must be at least 4133, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 17015561, Q = 16949689, R = 16789126, and the total 50754376 x 1 = 50754376 is a multiple of 50754376 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-25": {
-      "id": "roh2-qa-25",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4281 : 4265, Q : R = 4265 : 4226, P is at least 4281, and P + Q + R is a multiple of 54472580. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "18258465",
-        "36047780",
-        "18023890",
-        "18190225"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 4281 : 4265 and Q : R = 4265 : 4226 give P : Q : R = 18258465 : 18190225 : 18023890.\\nSo any solution is (18258465k, 18190225k, 18023890k) with total 54472580k.\\nP = 18258465k must be at least 4281, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 18258465, Q = 18190225, R = 18023890, and the total 54472580 x 1 = 54472580 is a multiple of 54472580 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-26": {
-      "id": "roh2-qa-26",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2159 : 2151, Q : R = 1434 : 1421, P is at least 4318, and P + Q + R is a multiple of 9237111. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "6113142",
-        "3056571",
-        "3084534",
-        "3096006"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2159 : 2151 and Q : R = 1434 : 1421 give P : Q : R = 3096006 : 3084534 : 3056571.\\nSo any solution is (3096006k, 3084534k, 3056571k) with total 9237111k.\\nP = 3096006k must be at least 4318, so k is at least 0.0014, and the smallest integer k is 1.\\nThat gives P = 3096006, Q = 3084534, R = 3056571, and the total 9237111 x 1 = 9237111 is a multiple of 9237111 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-27": {
-      "id": "roh2-qa-27",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3689 : 3673, Q : R = 3673 : 3634, P is at least 3689, and P + Q + R is a multiple of 40388308. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "13549697",
-        "26695364",
-        "13347682",
-        "13490929"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 3689 : 3673 and Q : R = 3673 : 3634 give P : Q : R = 13549697 : 13490929 : 13347682.\\nSo any solution is (13549697k, 13490929k, 13347682k) with total 40388308k.\\nP = 13549697k must be at least 3689, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 13549697, Q = 13490929, R = 13347682, and the total 40388308 x 1 = 40388308 is a multiple of 40388308 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-28": {
-      "id": "roh2-qa-28",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2307 : 2299, Q : R = 4598 : 4559, P is at least 4614, and P + Q + R is a multiple of 31659529. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "20962282",
-        "10481141",
-        "10570802",
-        "10607586"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2307 : 2299 and Q : R = 4598 : 4559 give P : Q : R = 10607586 : 10570802 : 10481141.\\nSo any solution is (10607586k, 10570802k, 10481141k) with total 31659529k.\\nP = 10607586k must be at least 4614, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 10607586, Q = 10570802, R = 10481141, and the total 31659529 x 1 = 31659529 is a multiple of 31659529 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-29": {
-      "id": "roh2-qa-29",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 623 : 621, Q : R = 1656 : 1643, P is at least 4984, and P + Q + R is a multiple of 3080367. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1028376",
-        "1031688",
-        "2040606",
-        "1020303"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 623 : 621 and Q : R = 1656 : 1643 give P : Q : R = 1031688 : 1028376 : 1020303.\\nSo any solution is (1031688k, 1028376k, 1020303k) with total 3080367k.\\nP = 1031688k must be at least 4984, so k is at least 0.0048, and the smallest integer k is 1.\\nThat gives P = 1031688, Q = 1028376, R = 1020303, and the total 3080367 x 1 = 3080367 is a multiple of 3080367 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-30": {
-      "id": "roh2-qa-30",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1937 : 1929, Q : R = 1286 : 1273, P is at least 3874, and P + Q + R is a multiple of 7427293. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "4911234",
-        "2455617",
-        "2480694",
-        "2490982"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1937 : 1929 and Q : R = 1286 : 1273 give P : Q : R = 2490982 : 2480694 : 2455617.\\nSo any solution is (2490982k, 2480694k, 2455617k) with total 7427293k.\\nP = 2490982k must be at least 3874, so k is at least 0.0016, and the smallest integer k is 1.\\nThat gives P = 2490982, Q = 2480694, R = 2455617, and the total 7427293 x 1 = 7427293 is a multiple of 7427293 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh2-qa-31": {
-      "id": "roh2-qa-31",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A pan-India e-commerce logistics network monitors delivery metrics across four regional operating zones (North, South, East, West) over Q2:\n\nQuarterly Shipment Volume & Fulfillment Breakdown:\n• North Zone: 500,000 total shipments dispatched. On-Time Delivery Rate = 82%; Delayed Delivery Rate = 12%; Returned to Origin (RTO) Rate = 6%.\n• South Zone: 400,000 total shipments dispatched. On-Time Delivery Rate = 88%; Delayed Delivery Rate = 8%; Returned to Origin (RTO) Rate = 4%.\n• East Zone: 300,000 total shipments dispatched. On-Time Delivery Rate = 75%; Delayed Delivery Rate = 18%; Returned to Origin (RTO) Rate = 7%.\n• West Zone: 600,000 total shipments dispatched. On-Time Delivery Rate = 85%; Delayed Delivery Rate = 10%; Returned to Origin (RTO) Rate = 5%.\n\nOperational Cost & Revenue Metrics:\n• Net revenue earned per successfully delivered shipment (On-Time or Delayed) = ₹120.\n• Net penalty/reverse-logistics loss incurred per Returned shipment (RTO) = ₹80.",
-      "prompt": "What was the total number of shipments delivered on-time across all four zones combined?",
-      "options": [
-        "1,497,000",
-        "1,520,000",
-        "1,485,000",
-        "1,540,000"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Component sum of conditional rate products.\n\nStep-by-step:\n• North On-Time: 500,000 × 0.82 = 410,000 shipments.\n• South On-Time: 400,000 × 0.88 = 352,000 shipments.\n• East On-Time: 300,000 × 0.75 = 225,000 shipments.\n• West On-Time: 600,000 × 0.85 = 510,000 shipments.\nTotal on-time shipments = 410,000 + 352,000 + 225,000 + 510,000 = 1,497,000 shipments.\n\nShortcut: Add in thousands: 410 + 352 + 225 + 510 = 1,497 thousand.\n\nTrap: Taking simple average of the four percentages (82.5%) and multiplying by 1,800,000.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-32": {
-      "id": "roh2-qa-32",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A pan-India e-commerce logistics network monitors delivery metrics across four regional operating zones (North, South, East, West) over Q2:\n\nQuarterly Shipment Volume & Fulfillment Breakdown:\n• North Zone: 500,000 total shipments dispatched. On-Time Delivery Rate = 82%; Delayed Delivery Rate = 12%; Returned to Origin (RTO) Rate = 6%.\n• South Zone: 400,000 total shipments dispatched. On-Time Delivery Rate = 88%; Delayed Delivery Rate = 8%; Returned to Origin (RTO) Rate = 4%.\n• East Zone: 300,000 total shipments dispatched. On-Time Delivery Rate = 75%; Delayed Delivery Rate = 18%; Returned to Origin (RTO) Rate = 7%.\n• West Zone: 600,000 total shipments dispatched. On-Time Delivery Rate = 85%; Delayed Delivery Rate = 10%; Returned to Origin (RTO) Rate = 5%.\n\nOperational Cost & Revenue Metrics:\n• Net revenue earned per successfully delivered shipment (On-Time or Delayed) = ₹120.\n• Net penalty/reverse-logistics loss incurred per Returned shipment (RTO) = ₹80.",
-      "prompt": "What was the overall Return to Origin (RTO) rate across the entire network of 1,800,000 shipments?",
-      "options": [
-        "5.25%",
-        "5.39%",
-        "5.50%",
-        "5.10%"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Weighted Defect Rate = Total RTO Shipments / Total Dispatched Shipments.\n\nStep-by-step:\n• North RTO: 500,000 × 0.06 = 30,000\n• South RTO: 400,000 × 0.04 = 16,000\n• East RTO: 300,000 × 0.07 = 21,000\n• West RTO: 600,000 × 0.05 = 30,000\nTotal RTO shipments = 30,000 + 16,000 + 21,000 + 30,000 = 97,000 shipments.\nTotal dispatched shipments = 500,000 + 400,000 + 300,000 + 600,000 = 1,800,000 shipments.\nOverall RTO rate = (97,000 / 1,800,000) × 100% = 97 / 1,800 × 100% = 97 / 18% ≈ 5.3888% ≈ 5.39%.\n\nShortcut: 97 / 18 = 5.388...% ≈ 5.39%.\n\nTrap: Simple average of percentages (6 + 4 + 7 + 5)/4 = 5.50% ignores zone volume weights.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-33": {
-      "id": "roh2-qa-33",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A pan-India e-commerce logistics network monitors delivery metrics across four regional operating zones (North, South, East, West) over Q2:\n\nQuarterly Shipment Volume & Fulfillment Breakdown:\n• North Zone: 500,000 total shipments dispatched. On-Time Delivery Rate = 82%; Delayed Delivery Rate = 12%; Returned to Origin (RTO) Rate = 6%.\n• South Zone: 400,000 total shipments dispatched. On-Time Delivery Rate = 88%; Delayed Delivery Rate = 8%; Returned to Origin (RTO) Rate = 4%.\n• East Zone: 300,000 total shipments dispatched. On-Time Delivery Rate = 75%; Delayed Delivery Rate = 18%; Returned to Origin (RTO) Rate = 7%.\n• West Zone: 600,000 total shipments dispatched. On-Time Delivery Rate = 85%; Delayed Delivery Rate = 10%; Returned to Origin (RTO) Rate = 5%.\n\nOperational Cost & Revenue Metrics:\n• Net revenue earned per successfully delivered shipment (On-Time or Delayed) = ₹120.\n• Net penalty/reverse-logistics loss incurred per Returned shipment (RTO) = ₹80.",
-      "prompt": "What was the total net revenue earned by the logistics network after subtracting reverse-logistics losses for RTO shipments?",
-      "options": [
-        "₹19.66 crore",
-        "₹20.44 crore",
-        "₹18.88 crore",
-        "₹21.20 crore"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Net revenue = delivered shipments × ₹120 − returned shipments × ₹80.\nStep-by-Step Solution: Delivered (on-time + delayed): North 500,000 × 94% = 470,000; South 400,000 × 96% = 384,000; East 300,000 × 93% = 279,000; West 600,000 × 95% = 570,000. Total delivered = 1,703,000. RTO: North 30,000 + South 16,000 + East 21,000 + West 30,000 = 97,000. Net = 1,703,000 × 120 − 97,000 × 80 = 204,360,000 − 7,760,000 = ₹196,600,000 = ₹19.66 crore.\nShortcut: Compute delivered and RTO volumes first (both are clean round numbers), then apply the rates.\nExam Trap: Charging the ₹80 penalty at the full ₹120 rate, or leaving the RTO volume out of the total dispatched.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-34": {
-      "id": "roh2-qa-34",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A pan-India e-commerce logistics network monitors delivery metrics across four regional operating zones (North, South, East, West) over Q2:\n\nQuarterly Shipment Volume & Fulfillment Breakdown:\n• North Zone: 500,000 total shipments dispatched. On-Time Delivery Rate = 82%; Delayed Delivery Rate = 12%; Returned to Origin (RTO) Rate = 6%.\n• South Zone: 400,000 total shipments dispatched. On-Time Delivery Rate = 88%; Delayed Delivery Rate = 8%; Returned to Origin (RTO) Rate = 4%.\n• East Zone: 300,000 total shipments dispatched. On-Time Delivery Rate = 75%; Delayed Delivery Rate = 18%; Returned to Origin (RTO) Rate = 7%.\n• West Zone: 600,000 total shipments dispatched. On-Time Delivery Rate = 85%; Delayed Delivery Rate = 10%; Returned to Origin (RTO) Rate = 5%.\n\nOperational Cost & Revenue Metrics:\n• Net revenue earned per successfully delivered shipment (On-Time or Delayed) = ₹120.\n• Net penalty/reverse-logistics loss incurred per Returned shipment (RTO) = ₹80.",
-      "prompt": "What is the ratio of delayed shipments in the East Zone to delayed shipments in the West Zone?",
-      "options": [
-        "9 : 10",
-        "1 : 1",
-        "8 : 9",
-        "3 : 4"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Ratio Comparison of Subset Delivery Cohorts.\n\nStep-by-step:\n• East Zone delayed shipments = 300,000 × 0.18 = 54,000 shipments.\n• West Zone delayed shipments = 600,000 × 0.10 = 60,000 shipments.\n• Ratio of East delayed to West delayed = 54,000 : 60,000 = 54 : 60 = 9 : 10.\n\nShortcut: (300 × 18) : (600 × 10) = 5,400 : 6,000 = 9 : 10. Solved in 10 seconds!\n\nTrap: Comparing the percentages 18% and 10% directly without multiplying by zone shipment volumes.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-35": {
-      "id": "roh2-qa-35",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A pan-India e-commerce logistics network monitors delivery metrics across four regional operating zones (North, South, East, West) over Q2:\n\nQuarterly Shipment Volume & Fulfillment Breakdown:\n• North Zone: 500,000 total shipments dispatched. On-Time Delivery Rate = 82%; Delayed Delivery Rate = 12%; Returned to Origin (RTO) Rate = 6%.\n• South Zone: 400,000 total shipments dispatched. On-Time Delivery Rate = 88%; Delayed Delivery Rate = 8%; Returned to Origin (RTO) Rate = 4%.\n• East Zone: 300,000 total shipments dispatched. On-Time Delivery Rate = 75%; Delayed Delivery Rate = 18%; Returned to Origin (RTO) Rate = 7%.\n• West Zone: 600,000 total shipments dispatched. On-Time Delivery Rate = 85%; Delayed Delivery Rate = 10%; Returned to Origin (RTO) Rate = 5%.\n\nOperational Cost & Revenue Metrics:\n• Net revenue earned per successfully delivered shipment (On-Time or Delayed) = ₹120.\n• Net penalty/reverse-logistics loss incurred per Returned shipment (RTO) = ₹80.",
-      "prompt": "By what percentage does the on-time delivery rate in the South Zone exceed the on-time delivery rate in the East Zone?",
-      "options": [
-        "17.33%",
-        "13.00%",
-        "15.25%",
-        "14.80%"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Relative Percentage Difference vs Absolute Percentage Point Difference.\n\nStep-by-step:\n• South Zone on-time rate = 88%.\n• East Zone on-time rate = 75%.\n• Absolute difference = 88% − 75% = 13 percentage points.\n• Relative percentage excess over East Zone = (Absolute Difference / East Zone Rate) × 100%\n  = (13 / 75) × 100% = (13 / 3) × 4% = 52 / 3% = 17.333% ≈ 17.33%.\n\nShortcut: 13 / 75 = (13 × 4) / 300 = 52 / 3% = 17.33%.\n\nTrap: Choosing 13.00% (the absolute percentage point difference instead of relative percentage excess).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-36": {
-      "id": "roh2-qa-36",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A global clean-tech research agency benchmarks four electric vehicle battery cell chemistries across 2024 and 2026:\n\nChemistries Evaluated:\n• Chemistry 1 (LFP - Lithium Iron Phosphate): 2024 Pack Cost = $90/kWh; 2026 Pack Cost = $72/kWh; Gravimetric Energy Density = 160 Wh/kg.\n• Chemistry 2 (NMC-811 - Nickel Manganese Cobalt): 2024 Pack Cost = $125/kWh; 2026 Pack Cost = $95/kWh; Gravimetric Energy Density = 250 Wh/kg.\n• Chemistry 3 (NCA - Nickel Cobalt Aluminum): 2024 Pack Cost = $130/kWh; 2026 Pack Cost = $104/kWh; Gravimetric Energy Density = 260 Wh/kg.\n• Chemistry 4 (Sodium-ion): 2024 Pack Cost = $80/kWh; 2026 Pack Cost = $56/kWh; Gravimetric Energy Density = 140 Wh/kg.\n\nVehicle Specification Reference:\n• A standard mid-size electric sedan requires a 60 kWh battery pack.",
-      "prompt": "Which battery chemistry achieved the highest percentage reduction in pack cost per kWh between 2024 and 2026?",
-      "options": [
-        "Sodium-ion",
-        "LFP",
-        "NMC-811",
-        "NCA"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Percentage Cost Reduction = [(2024 Cost − 2026 Cost) / 2024 Cost] × 100%.\n\nStep-by-step:\n• LFP: (90 − 72) / 90 = 18 / 90 = 20.00% reduction.\n• NMC-811: (125 − 95) / 125 = 30 / 125 = 24.00% reduction.\n• NCA: (130 − 104) / 130 = 26 / 130 = 20.00% reduction.\n• Sodium-ion: (80 − 56) / 80 = 24 / 80 = 30.00% reduction.\nComparing percentage reductions: 30% (Sodium-ion) > 24% (NMC-811) > 20% (LFP & NCA).\nSodium-ion achieved the highest percentage reduction.\n\nShortcut: Sodium-ion drop: 24/80 = 3/10 = 30%. NMC drop: 30/125 = 24%. Sodium-ion is highest.\n\nTrap: Looking at absolute dollar savings: NMC saved $30/kWh while Sodium-ion saved $24/kWh, but Sodium-ion achieved a higher percentage drop (30% vs 24%).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-37": {
-      "id": "roh2-qa-37",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A global clean-tech research agency benchmarks four electric vehicle battery cell chemistries across 2024 and 2026:\n\nChemistries Evaluated:\n• Chemistry 1 (LFP - Lithium Iron Phosphate): 2024 Pack Cost = $90/kWh; 2026 Pack Cost = $72/kWh; Gravimetric Energy Density = 160 Wh/kg.\n• Chemistry 2 (NMC-811 - Nickel Manganese Cobalt): 2024 Pack Cost = $125/kWh; 2026 Pack Cost = $95/kWh; Gravimetric Energy Density = 250 Wh/kg.\n• Chemistry 3 (NCA - Nickel Cobalt Aluminum): 2024 Pack Cost = $130/kWh; 2026 Pack Cost = $104/kWh; Gravimetric Energy Density = 260 Wh/kg.\n• Chemistry 4 (Sodium-ion): 2024 Pack Cost = $80/kWh; 2026 Pack Cost = $56/kWh; Gravimetric Energy Density = 140 Wh/kg.\n\nVehicle Specification Reference:\n• A standard mid-size electric sedan requires a 60 kWh battery pack.",
-      "prompt": "What is the total cost savings on a 60 kWh battery pack for an automaker switching from NMC-811 to LFP in 2026?",
-      "options": [
-        "$1,380",
-        "$1,440",
-        "$1,200",
-        "$1,500"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Component Cost Differential = Energy Capacity × Cost Difference per kWh.\n\nStep-by-step:\n• In 2026:\n  - NMC-811 pack cost = $95/kWh.\n  - LFP pack cost = $72/kWh.\n• Cost difference per kWh = $95 − $72 = $23/kWh.\n• Total cost savings for a 60 kWh battery pack = 60 kWh × $23/kWh = $1,380.\n\nShortcut: 60 × 23 = 1,380. Solved in 5 seconds!\n\nTrap: Using 2024 prices ($125 − $90 = $35 × 60 = $2,100).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-38": {
-      "id": "roh2-qa-38",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A global clean-tech research agency benchmarks four electric vehicle battery cell chemistries across 2024 and 2026:\n\nChemistries Evaluated:\n• Chemistry 1 (LFP - Lithium Iron Phosphate): 2024 Pack Cost = $90/kWh; 2026 Pack Cost = $72/kWh; Gravimetric Energy Density = 160 Wh/kg.\n• Chemistry 2 (NMC-811 - Nickel Manganese Cobalt): 2024 Pack Cost = $125/kWh; 2026 Pack Cost = $95/kWh; Gravimetric Energy Density = 250 Wh/kg.\n• Chemistry 3 (NCA - Nickel Cobalt Aluminum): 2024 Pack Cost = $130/kWh; 2026 Pack Cost = $104/kWh; Gravimetric Energy Density = 260 Wh/kg.\n• Chemistry 4 (Sodium-ion): 2024 Pack Cost = $80/kWh; 2026 Pack Cost = $56/kWh; Gravimetric Energy Density = 140 Wh/kg.\n\nVehicle Specification Reference:\n• A standard mid-size electric sedan requires a 60 kWh battery pack.",
-      "prompt": "What is the cell weight of a 60 kWh battery pack utilizing LFP chemistry compared to one utilizing NMC-811 chemistry?",
-      "options": [
-        "135 kg heavier",
-        "125 kg heavier",
-        "115 kg heavier",
-        "140 kg heavier"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Gravimetric Energy Density: Weight (kg) = Total Energy (Wh) / Energy Density (Wh/kg).\n\nStep-by-step:\n• Total energy = 60 kWh = 60,000 Wh.\n• LFP cell weight = 60,000 Wh / 160 Wh/kg = 375 kg.\n• NMC-811 cell weight = 60,000 Wh / 250 Wh/kg = 240 kg.\n• Weight difference = 375 kg − 240 kg = 135 kg.\nTherefore, the LFP pack is 135 kg heavier than the NMC-811 pack.\n\nShortcut: 60,000/160 = 375; 60,000/250 = 240. 375 − 240 = 135 kg.\n\nTrap: Forgetting to convert 60 kWh to 60,000 Wh.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-39": {
-      "id": "roh2-qa-39",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A global clean-tech research agency benchmarks four electric vehicle battery cell chemistries across 2024 and 2026:\n\nChemistries Evaluated:\n• Chemistry 1 (LFP - Lithium Iron Phosphate): 2024 Pack Cost = $90/kWh; 2026 Pack Cost = $72/kWh; Gravimetric Energy Density = 160 Wh/kg.\n• Chemistry 2 (NMC-811 - Nickel Manganese Cobalt): 2024 Pack Cost = $125/kWh; 2026 Pack Cost = $95/kWh; Gravimetric Energy Density = 250 Wh/kg.\n• Chemistry 3 (NCA - Nickel Cobalt Aluminum): 2024 Pack Cost = $130/kWh; 2026 Pack Cost = $104/kWh; Gravimetric Energy Density = 260 Wh/kg.\n• Chemistry 4 (Sodium-ion): 2024 Pack Cost = $80/kWh; 2026 Pack Cost = $56/kWh; Gravimetric Energy Density = 140 Wh/kg.\n\nVehicle Specification Reference:\n• A standard mid-size electric sedan requires a 60 kWh battery pack.",
-      "prompt": "What is the ratio of the gravimetric energy density of Sodium-ion to that of NCA?",
-      "options": [
-        "7 : 13",
-        "14 : 25",
-        "1 : 2",
-        "8 : 15"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Direct Parameter Ratio.\n\nStep-by-step:\n• Sodium-ion energy density = 140 Wh/kg.\n• NCA energy density = 260 Wh/kg.\n• Ratio = 140 : 260 = 14 : 26 = 7 : 13.\n\nShortcut: 140 / 260 = 7 / 13.\n\nTrap: Inverting the ratio to 13 : 7.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-qa-40": {
-      "id": "roh2-qa-40",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A global clean-tech research agency benchmarks four electric vehicle battery cell chemistries across 2024 and 2026:\n\nChemistries Evaluated:\n• Chemistry 1 (LFP - Lithium Iron Phosphate): 2024 Pack Cost = $90/kWh; 2026 Pack Cost = $72/kWh; Gravimetric Energy Density = 160 Wh/kg.\n• Chemistry 2 (NMC-811 - Nickel Manganese Cobalt): 2024 Pack Cost = $125/kWh; 2026 Pack Cost = $95/kWh; Gravimetric Energy Density = 250 Wh/kg.\n• Chemistry 3 (NCA - Nickel Cobalt Aluminum): 2024 Pack Cost = $130/kWh; 2026 Pack Cost = $104/kWh; Gravimetric Energy Density = 260 Wh/kg.\n• Chemistry 4 (Sodium-ion): 2024 Pack Cost = $80/kWh; 2026 Pack Cost = $56/kWh; Gravimetric Energy Density = 140 Wh/kg.\n\nVehicle Specification Reference:\n• A standard mid-size electric sedan requires a 60 kWh battery pack.",
-      "prompt": "In 2024, what was the average pack cost per kWh across all four battery chemistries?",
-      "options": [
-        "$106.25",
-        "$105.00",
-        "$108.50",
-        "$104.75"
-      ],
-      "answer": 0,
-      "explanation": "Concept: Simple Arithmetic Mean of Four Benchmarked Costs.\n\nStep-by-step:\n• 2024 Costs: LFP = $90, NMC-811 = $125, NCA = $130, Sodium-ion = $80.\n• Sum of costs = 90 + 125 + 130 + 80 = $425.\n• Number of chemistries = 4.\n• Average cost per kWh = $425 / 4 = $106.25.\n\nShortcut: 425 / 4 = 106.25.\n\nTrap: Dividing by 3 or including 2026 costs.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-01": {
-      "id": "roh2-lr-01",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
-      "prompt": "Who sits exactly opposite P?",
-      "options": [
-        "Q",
-        "W",
-        "T",
-        "S"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Number the seats and walk the ring one clue at a time; only the starting seat is arbitrary.\nStep-by-Step Solution: Take R at seat 4 on an eight-seat ring numbered 1 to 8 clockwise. Q is immediately clockwise from R, so Q is at 5; V is immediately clockwise from Q, so V is at 6. P is third counter-clockwise from R, so P is at 1. T and W must be opposite each other, which puts T at 3 and W at 7; U, third clockwise from W, lands on 2. Seats 1 to 7 are now used and S takes seat 8. The ring reads P, U, T, R, Q, V, W, S. Checking every clue: T(3) opposite W(7); V(6) immediately clockwise from Q(5); Q(5) immediately clockwise from R(4); P(1) third counter-clockwise from R(4); U(2) third clockwise from W(7). P is at seat 1, so the opposite seat is 1 + 4 = 5, which is Q.\nShortcut: Two clues pin the whole ring; the remaining four just confirm it.\nExam Trap: Counting 'third from R' as three seats away instead of landing on the third seat.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-02": {
-      "id": "roh2-lr-02",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular conference table. Some face the centre while others face away from the centre.\n• P sits third to the right of Q, and both face the centre.\n• R sits second to the left of P.\n• S sits third to the right of R, and S faces away from the centre.\n• T sits second to the right of S.\n• U sits opposite W, and neither of them sits adjacent to P.\n• Immediate neighbours of R face opposite directions (one faces inside, one faces outside).\n• V sits immediate left of T, and V faces the centre.",
-      "prompt": "Who sits third clockwise from S?",
-      "options": [
-        "T",
-        "P",
-        "R",
-        "V"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: 'Third clockwise from S' is the seat three steps clockwise from S.\nStep-by-Step Solution: The ring is P, U, T, R, Q, V, W, S at seats 1 to 8 clockwise, so S is at seat 8. Three clockwise steps from 8 give 8 → 1 → 2 → 3, and seat 3 holds T.\nShortcut: From seat 8 the count wraps to seat 1 before it can move on.\nExam Trap: Counting S itself as the first step, which lands on U.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-03": {
-      "id": "roh2-lr-03",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular conference table. Some face the centre while others face away from the centre.\n• P sits third to the right of Q, and both face the centre.\n• R sits second to the left of P.\n• S sits third to the right of R, and S faces away from the centre.\n• T sits second to the right of S.\n• U sits opposite W, and neither of them sits adjacent to P.\n• Immediate neighbours of R face opposite directions (one faces inside, one faces outside).\n• V sits immediate left of T, and V faces the centre.",
-      "prompt": "Who sits exactly opposite R?",
-      "options": [
-        "S",
-        "V",
-        "P",
-        "W"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: In an eight-person circle the opposite seat is four places away.\nStep-by-Step Solution: The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). R is at seat 4, so the opposite seat is 4 + 4 = 8, which holds S.\nShortcut: The four diameters are P–Q, U–V, T–W and R–S.\nExam Trap: Answering V, who is the colleague nearest R rather than the one opposite.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-04": {
-      "id": "roh2-lr-04",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular conference table. Some face the centre while others face away from the centre.\n• P sits third to the right of Q, and both face the centre.\n• R sits second to the left of P.\n• S sits third to the right of R, and S faces away from the centre.\n• T sits second to the right of S.\n• U sits opposite W, and neither of them sits adjacent to P.\n• Immediate neighbours of R face opposite directions (one faces inside, one faces outside).\n• V sits immediate left of T, and V faces the centre.",
-      "prompt": "How many people sit between Q and W when counted clockwise from Q?",
-      "options": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: Q is at seat 5 and W is at seat 7, a separation of two seats. The only seat between them is 6, which holds V.\nShortcut: 7 − 5 − 1 = 1.\nExam Trap: Reporting the separation (2), or counting the long way round the circle.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-05": {
-      "id": "roh2-lr-05",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular conference table. Some face the centre while others face away from the centre.\n• P sits third to the right of Q, and both face the centre.\n• R sits second to the left of P.\n• S sits third to the right of R, and S faces away from the centre.\n• T sits second to the right of S.\n• U sits opposite W, and neither of them sits adjacent to P.\n• Immediate neighbours of R face opposite directions (one faces inside, one faces outside).\n• V sits immediate left of T, and V faces the centre.",
-      "prompt": "Which pair are the immediate neighbours of U?",
-      "options": [
-        "P and T",
-        "T and R",
-        "Q and V",
-        "W and S"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: In a circle a person's immediate neighbours are the two seats on either side.\nStep-by-Step Solution: The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). U is at seat 2, so the neighbours are seat 1 (P) and seat 3 (T).\nShortcut: Read the ring and look either side of U.\nExam Trap: Picking T and R, which are neighbours of each other but only one of them borders U.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-06": {
-      "id": "roh2-lr-06",
-      "section": "LR",
-      "topic": "Floor Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven professionals—A, B, C, D, E, F, and G—live in a seven-story building, where the ground floor is numbered 1 and the top floor is numbered 7.\n• B lives on an odd-numbered floor above floor 3.\n• Exactly three people live between B and E.\n• A lives immediately above E.\n• C lives on an even-numbered floor immediately below G.\n• Exactly two people live between G and D.\n• F lives on one of the floors below D.",
-      "prompt": "Who lives on the top floor (Floor 7)?",
-      "options": [
-        "B",
-        "G",
-        "C",
-        "D"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Vertical Floor Grid Deduction.\n\nFloor Deduction:\n• Floors 1 to 7 from bottom to top.\n• 'B lives on an odd floor above floor 3': Odd floors above 3 are Floor 5 and Floor 7.\n• Case 1: B is on Floor 7.\n  - Three people between B and E ⇒ E is on Floor 3 (7 − 3 − 1 = 3).\n  - 'A lives immediately above E' ⇒ A is on Floor 4.\n  - 'C on even floor immediately below G' ⇒ G and C are on adjacent floors with C even. Possible (G, C) pairs: (Floor 3, 2) or (Floor 7, 6). Floor 3 is E, Floor 7 is B. Thus (G, C) cannot fit on 7,6 or 3,2 cleanly with D's constraint.\n• Case 2: B is on Floor 5.\n  - Three people between B and E ⇒ E is on Floor 1 (5 − 3 − 1 = 1).\n  - 'A lives immediately above E' ⇒ A is on Floor 2.\n  - Now 'C on even floor immediately below G': C must be on Floor 6 or Floor 4.\n  - If C is on Floor 6, G is on Floor 7:\n    - 'Exactly two people between G and D' ⇒ G is Floor 7, so D is Floor 4 (7 − 2 − 1 = 4).\n    - Remaining floor is Floor 3, which must be F!\n    - Check: 'F lives on a floor below D' ⇒ F is on Floor 3, which is below Floor 4 (D). All clues match perfectly!\n• Verified floor mapping (7 to 1):\n  Floor 7: G\n  Floor 6: C\n  Floor 5: B\n  Floor 4: D\n  Floor 3: F\n  Floor 2: A\n  Floor 1: E\n\nStep-by-step:\nFrom the unique valid deduction, Floor 7 is occupied by G.\n\nShortcut: B at 5 forces E at 1, A at 2. G at 7 and C at 6 is the only pair with C even.\n\nTrap: Testing B on Floor 7 without checking C and G's adjacency.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-07": {
-      "id": "roh2-lr-07",
-      "section": "LR",
-      "topic": "Floor Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven professionals—A, B, C, D, E, F, and G—live in a seven-story building, where the ground floor is numbered 1 and the top floor is numbered 7.\n• B lives on an odd-numbered floor above floor 3.\n• Exactly three people live between B and E.\n• A lives immediately above E.\n• C lives on an even-numbered floor immediately below G.\n• Exactly two people live between G and D.\n• F lives on one of the floors below D.",
-      "prompt": "On which floor does F live?",
-      "options": [
-        "Floor 4",
-        "Floor 3",
-        "Floor 2",
-        "Floor 1"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Vertical Floor Grid Deduction.\n\nFloor Deduction:\n• Floors 1 to 7 from bottom to top.\n• 'B lives on an odd floor above floor 3': Odd floors above 3 are Floor 5 and Floor 7.\n• Case 1: B is on Floor 7.\n  - Three people between B and E ⇒ E is on Floor 3 (7 − 3 − 1 = 3).\n  - 'A lives immediately above E' ⇒ A is on Floor 4.\n  - 'C on even floor immediately below G' ⇒ G and C are on adjacent floors with C even. Possible (G, C) pairs: (Floor 3, 2) or (Floor 7, 6). Floor 3 is E, Floor 7 is B. Thus (G, C) cannot fit on 7,6 or 3,2 cleanly with D's constraint.\n• Case 2: B is on Floor 5.\n  - Three people between B and E ⇒ E is on Floor 1 (5 − 3 − 1 = 1).\n  - 'A lives immediately above E' ⇒ A is on Floor 2.\n  - Now 'C on even floor immediately below G': C must be on Floor 6 or Floor 4.\n  - If C is on Floor 6, G is on Floor 7:\n    - 'Exactly two people between G and D' ⇒ G is Floor 7, so D is Floor 4 (7 − 2 − 1 = 4).\n    - Remaining floor is Floor 3, which must be F!\n    - Check: 'F lives on a floor below D' ⇒ F is on Floor 3, which is below Floor 4 (D). All clues match perfectly!\n• Verified floor mapping (7 to 1):\n  Floor 7: G\n  Floor 6: C\n  Floor 5: B\n  Floor 4: D\n  Floor 3: F\n  Floor 2: A\n  Floor 1: E\n\nStep-by-step:\nF lives on Floor 3, directly between Floor 4 (D) and Floor 2 (A).\n\nShortcut: Floor 3 is F.\n\nTrap: Confusing F with A on Floor 2.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-08": {
-      "id": "roh2-lr-08",
-      "section": "LR",
-      "topic": "Floor Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven professionals—A, B, C, D, E, F, and G—live in a seven-story building, where the ground floor is numbered 1 and the top floor is numbered 7.\n• B lives on an odd-numbered floor above floor 3.\n• Exactly three people live between B and E.\n• A lives immediately above E.\n• C lives on an even-numbered floor immediately below G.\n• Exactly two people live between G and D.\n• F lives on one of the floors below D.",
-      "prompt": "How many people live between C and A?",
-      "options": [
-        "2",
-        "3",
-        "4",
-        "1"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Floor Difference Calculation.\n\nFloor Deduction:\n• Floors 1 to 7 from bottom to top.\n• 'B lives on an odd floor above floor 3': Odd floors above 3 are Floor 5 and Floor 7.\n• Case 1: B is on Floor 7.\n  - Three people between B and E ⇒ E is on Floor 3 (7 − 3 − 1 = 3).\n  - 'A lives immediately above E' ⇒ A is on Floor 4.\n  - 'C on even floor immediately below G' ⇒ G and C are on adjacent floors with C even. Possible (G, C) pairs: (Floor 3, 2) or (Floor 7, 6). Floor 3 is E, Floor 7 is B. Thus (G, C) cannot fit on 7,6 or 3,2 cleanly with D's constraint.\n• Case 2: B is on Floor 5.\n  - Three people between B and E ⇒ E is on Floor 1 (5 − 3 − 1 = 1).\n  - 'A lives immediately above E' ⇒ A is on Floor 2.\n  - Now 'C on even floor immediately below G': C must be on Floor 6 or Floor 4.\n  - If C is on Floor 6, G is on Floor 7:\n    - 'Exactly two people between G and D' ⇒ G is Floor 7, so D is Floor 4 (7 − 2 − 1 = 4).\n    - Remaining floor is Floor 3, which must be F!\n    - Check: 'F lives on a floor below D' ⇒ F is on Floor 3, which is below Floor 4 (D). All clues match perfectly!\n• Verified floor mapping (7 to 1):\n  Floor 7: G\n  Floor 6: C\n  Floor 5: B\n  Floor 4: D\n  Floor 3: F\n  Floor 2: A\n  Floor 1: E\n\nStep-by-step:\nC lives on Floor 6.\nA lives on Floor 2.\nFloors strictly between them are Floor 5 (B), Floor 4 (D), and Floor 3 (F).\nTotal people between C and A = 3 people.\n\nShortcut: 6 − 2 − 1 = 3 people.\n\nTrap: Calculating 6 − 2 = 4 (including one endpoint).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-09": {
-      "id": "roh2-lr-09",
-      "section": "LR",
-      "topic": "Floor Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven professionals—A, B, C, D, E, F, and G—live in a seven-story building, where the ground floor is numbered 1 and the top floor is numbered 7.\n• B lives on an odd-numbered floor above floor 3.\n• Exactly three people live between B and E.\n• A lives immediately above E.\n• C lives on an even-numbered floor immediately below G.\n• Exactly two people live between G and D.\n• F lives on one of the floors below D.",
-      "prompt": "Which person lives immediately below D?",
-      "options": [
-        "A",
-        "F",
-        "B",
-        "E"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Floor Adjacency Tracking.\n\nFloor Deduction:\n• Floors 1 to 7 from bottom to top.\n• 'B lives on an odd floor above floor 3': Odd floors above 3 are Floor 5 and Floor 7.\n• Case 1: B is on Floor 7.\n  - Three people between B and E ⇒ E is on Floor 3 (7 − 3 − 1 = 3).\n  - 'A lives immediately above E' ⇒ A is on Floor 4.\n  - 'C on even floor immediately below G' ⇒ G and C are on adjacent floors with C even. Possible (G, C) pairs: (Floor 3, 2) or (Floor 7, 6). Floor 3 is E, Floor 7 is B. Thus (G, C) cannot fit on 7,6 or 3,2 cleanly with D's constraint.\n• Case 2: B is on Floor 5.\n  - Three people between B and E ⇒ E is on Floor 1 (5 − 3 − 1 = 1).\n  - 'A lives immediately above E' ⇒ A is on Floor 2.\n  - Now 'C on even floor immediately below G': C must be on Floor 6 or Floor 4.\n  - If C is on Floor 6, G is on Floor 7:\n    - 'Exactly two people between G and D' ⇒ G is Floor 7, so D is Floor 4 (7 − 2 − 1 = 4).\n    - Remaining floor is Floor 3, which must be F!\n    - Check: 'F lives on a floor below D' ⇒ F is on Floor 3, which is below Floor 4 (D). All clues match perfectly!\n• Verified floor mapping (7 to 1):\n  Floor 7: G\n  Floor 6: C\n  Floor 5: B\n  Floor 4: D\n  Floor 3: F\n  Floor 2: A\n  Floor 1: E\n\nStep-by-step:\nD lives on Floor 4.\nThe floor immediately below Floor 4 is Floor 3, which is occupied by F.\n\nShortcut: Floor 4 is D ⇒ Floor 3 below is F.\n\nTrap: Answering B (B is on Floor 5, immediately above D).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-10": {
-      "id": "roh2-lr-10",
-      "section": "LR",
-      "topic": "Floor Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven professionals—A, B, C, D, E, F, and G—live in a seven-story building, where the ground floor is numbered 1 and the top floor is numbered 7.\n• B lives on an odd-numbered floor above floor 3.\n• Exactly three people live between B and E.\n• A lives immediately above E.\n• C lives on an even-numbered floor immediately below G.\n• Exactly two people live between G and D.\n• F lives on one of the floors below D.",
-      "prompt": "Four of the following five are alike in a certain way based on their floor numbers and form a group. Which one does not belong to that group?",
-      "options": [
-        "C",
-        "A",
-        "D",
-        "B"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Odd/Even Floor Parity Grouping.\n\nFloor Deduction:\n• Floors 1 to 7 from bottom to top.\n• 'B lives on an odd floor above floor 3': Odd floors above 3 are Floor 5 and Floor 7.\n• Case 1: B is on Floor 7.\n  - Three people between B and E ⇒ E is on Floor 3 (7 − 3 − 1 = 3).\n  - 'A lives immediately above E' ⇒ A is on Floor 4.\n  - 'C on even floor immediately below G' ⇒ G and C are on adjacent floors with C even. Possible (G, C) pairs: (Floor 3, 2) or (Floor 7, 6). Floor 3 is E, Floor 7 is B. Thus (G, C) cannot fit on 7,6 or 3,2 cleanly with D's constraint.\n• Case 2: B is on Floor 5.\n  - Three people between B and E ⇒ E is on Floor 1 (5 − 3 − 1 = 1).\n  - 'A lives immediately above E' ⇒ A is on Floor 2.\n  - Now 'C on even floor immediately below G': C must be on Floor 6 or Floor 4.\n  - If C is on Floor 6, G is on Floor 7:\n    - 'Exactly two people between G and D' ⇒ G is Floor 7, so D is Floor 4 (7 − 2 − 1 = 4).\n    - Remaining floor is Floor 3, which must be F!\n    - Check: 'F lives on a floor below D' ⇒ F is on Floor 3, which is below Floor 4 (D). All clues match perfectly!\n• Verified floor mapping (7 to 1):\n  Floor 7: G\n  Floor 6: C\n  Floor 5: B\n  Floor 4: D\n  Floor 3: F\n  Floor 2: A\n  Floor 1: E\n\nStep-by-step:\nCheck floor parities for each person:\n• C: Floor 6 (Even)\n• A: Floor 2 (Even)\n• D: Floor 4 (Even)\n• B: Floor 5 (ODD)\nC, A, and D all live on even-numbered floors, whereas B lives on an odd-numbered floor.\nTherefore, B does not belong to the group.\n\nShortcut: C(6), A(2), D(4) are even. B(5) is odd.\n\nTrap: Checking alphabetical sequence instead of floor numbers.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-11": {
-      "id": "roh2-lr-11",
-      "section": "LR",
-      "topic": "Linear Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
-      "prompt": "Who sits at the extreme right end of the row?",
-      "options": [
-        "M",
-        "H",
-        "J",
-        "O"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Fix the anchored seats from the left, then drop the rigid blocks into the gaps that remain.\nStep-by-Step Solution: K is third from the left, so K is at 3. With exactly two people between K and J, J is at 6. M is second to the right of J, so M is at 8; H is immediately left of M, so H is at 7. L and N form a block and the free seats are 1, 2, 4, 5, so the block takes 4–5. I sits at an extreme end and is not adjacent to K (seat 3), which rules out seat 2, so I is at 1 and O at 2. The row is I, O, K, L, N, J, H, M and the rightmost seat is M.\nShortcut: The K–J–M–H chain fixes four seats with no branching; only the L–N block and I need care.\nExam Trap: Putting L and N at 1–2, which leaves I adjacent to K and breaks the last two clues.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-12": {
-      "id": "roh2-lr-12",
-      "section": "LR",
-      "topic": "Linear Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.",
-      "prompt": "Who sits second from the left end?",
-      "options": [
-        "I",
-        "O",
-        "K",
-        "L"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Read positions from the left end of the row.\nStep-by-Step Solution: The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). Second from the left end is seat 2, which holds O.\nShortcut: Only seats 1 and 2 are at the left end; seat 2 is O.\nExam Trap: Counting from the right instead, which points at H.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-13": {
-      "id": "roh2-lr-13",
-      "section": "LR",
-      "topic": "Linear Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.",
-      "prompt": "How many people sit between K and H?",
-      "options": [
-        "4",
-        "3",
-        "2",
-        "5"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: People between two seats = separation − 1.\nStep-by-Step Solution: K is at seat 3 and H is at seat 7, a separation of four places. Seats 4, 5 and 6 hold L, N and J, so three people sit between them.\nShortcut: 7 − 3 − 1 = 3.\nExam Trap: Reporting the separation (4).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-14": {
-      "id": "roh2-lr-14",
-      "section": "LR",
-      "topic": "Linear Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.",
-      "prompt": "Which person sits immediately to the right of N?",
-      "options": [
-        "L",
-        "J",
-        "H",
-        "M"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: 'Immediately to the right' in a north-facing row is the next seat to the right.\nStep-by-Step Solution: The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). N is at seat 5, so the person immediately to its right is at seat 6, which is J.\nShortcut: 5 + 1 = 6, and seat 6 is J.\nExam Trap: Answering L, who sits to the left of N.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-15": {
-      "id": "roh2-lr-15",
-      "section": "LR",
-      "topic": "Linear Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.",
-      "prompt": "What is the position of L with respect to I?",
-      "options": [
-        "Fourth to the right",
-        "Third to the right",
-        "Second to the right",
-        "Fifth to the right"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: 'Position of X with respect to Y' means counting from Y towards X.\nStep-by-Step Solution: The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). L is at 4 and I is at 1, so L is 4 − 1 = 3 places to the right of I, i.e. Third to the right.\nShortcut: 4 − 1 = 3, so the answer is Third to the right.\nExam Trap: Counting I itself as the first step, which gives 'fourth to the right'.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-16": {
-      "id": "roh2-lr-16",
-      "section": "LR",
-      "topic": "Matrix Scheduling",
-      "qtype": "mcq",
-      "passage": "Four project teams—Alpha, Beta, Gamma, and Delta—use four specialized tools (Python, Tableau, Spark, Docker) and deliver sprints on four different days (Monday, Tuesday, Wednesday, Thursday).\n• Beta delivers its sprint on Wednesday.\n• Delta delivers its sprint on Monday using Tableau.\n• Alpha uses Docker.\n• The team using Python delivers on Thursday.",
-      "prompt": "Which tool does Beta use?",
-      "options": [
-        "Python",
-        "Spark",
-        "Docker",
-        "Tableau"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Grid Deduction.\n\nMatrix Scheduling Deduction:\n• Days: Mon, Tue, Wed, Thu.\n• Mon: Delta (uses Tableau).\n• Wed: Beta.\n• Thu: uses Python. Thus, Gamma must deliver on Thursday using Python!\n• Tue: Alpha (uses Docker).\n• Wed: Beta must use Spark (the only remaining tool).\n• Complete verified matrix:\n  - Monday: Delta — Tableau\n  - Tuesday: Alpha — Docker\n  - Wednesday: Beta — Spark\n  - Thursday: Gamma — Python\n\nStep-by-step:\nDelta uses Tableau (Mon), Alpha uses Docker (Tue), and Gamma uses Python (Thu).\nThe remaining tool for Beta on Wednesday is Spark.\n\nShortcut: Elimination leaves Spark for Beta.\n\nTrap: Guessing Python.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-17": {
-      "id": "roh2-lr-17",
-      "section": "LR",
-      "topic": "Matrix Scheduling",
-      "qtype": "mcq",
-      "passage": "Four project teams—Alpha, Beta, Gamma, and Delta—use four specialized tools (Python, Tableau, Spark, Docker) and deliver sprints on four different days (Monday, Tuesday, Wednesday, Thursday).\n• Beta delivers its sprint on Wednesday.\n• Delta delivers its sprint on Monday using Tableau.\n• Alpha uses Docker.\n• The team using Python delivers on Thursday.",
-      "prompt": "On which day does Gamma deliver its sprint?",
-      "options": [
-        "Tuesday",
-        "Thursday",
-        "Wednesday",
-        "Monday"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Grid Deduction.\n\nMatrix Scheduling Deduction:\n• Days: Mon, Tue, Wed, Thu.\n• Mon: Delta (uses Tableau).\n• Wed: Beta.\n• Thu: uses Python. Thus, Gamma must deliver on Thursday using Python!\n• Tue: Alpha (uses Docker).\n• Wed: Beta must use Spark (the only remaining tool).\n• Complete verified matrix:\n  - Monday: Delta — Tableau\n  - Tuesday: Alpha — Docker\n  - Wednesday: Beta — Spark\n  - Thursday: Gamma — Python\n\nStep-by-step:\nMon is Delta, Tue is Alpha, Wed is Beta.\nThe remaining day for Gamma is Thursday (using Python).\n\nShortcut: Gamma = Thursday.\n\nTrap: Selecting Tuesday (Alpha).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-18": {
-      "id": "roh2-lr-18",
-      "section": "LR",
-      "topic": "Matrix Scheduling",
-      "qtype": "mcq",
-      "passage": "Four project teams—Alpha, Beta, Gamma, and Delta—use four specialized tools (Python, Tableau, Spark, Docker) and deliver sprints on four different days (Monday, Tuesday, Wednesday, Thursday).\n• Beta delivers its sprint on Wednesday.\n• Delta delivers its sprint on Monday using Tableau.\n• Alpha uses Docker.\n• The team using Python delivers on Thursday.",
-      "prompt": "Which team delivers its sprint on Tuesday?",
-      "options": [
-        "Beta",
-        "Alpha",
-        "Delta",
-        "Gamma"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Grid Deduction.\n\nMatrix Scheduling Deduction:\n• Days: Mon, Tue, Wed, Thu.\n• Mon: Delta (uses Tableau).\n• Wed: Beta.\n• Thu: uses Python. Thus, Gamma must deliver on Thursday using Python!\n• Tue: Alpha (uses Docker).\n• Wed: Beta must use Spark (the only remaining tool).\n• Complete verified matrix:\n  - Monday: Delta — Tableau\n  - Tuesday: Alpha — Docker\n  - Wednesday: Beta — Spark\n  - Thursday: Gamma — Python\n\nStep-by-step:\nAlpha delivers on Tuesday using Docker.\n\nShortcut: Alpha = Tuesday.\n\nTrap: Selecting Beta (Beta is Wednesday).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-19": {
-      "id": "roh2-lr-19",
-      "section": "LR",
-      "topic": "Matrix Scheduling",
-      "qtype": "mcq",
-      "passage": "Four project teams—Alpha, Beta, Gamma, and Delta—use four specialized tools (Python, Tableau, Spark, Docker) and deliver sprints on four different days (Monday, Tuesday, Wednesday, Thursday).\n• Beta delivers its sprint on Wednesday.\n• Delta delivers its sprint on Monday using Tableau.\n• Alpha uses Docker.\n• The team using Python delivers on Thursday.",
-      "prompt": "Which tool is used on Monday?",
-      "options": [
-        "Docker",
-        "Tableau",
-        "Spark",
-        "Python"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Grid Deduction.\n\nMatrix Scheduling Deduction:\n• Days: Mon, Tue, Wed, Thu.\n• Mon: Delta (uses Tableau).\n• Wed: Beta.\n• Thu: uses Python. Thus, Gamma must deliver on Thursday using Python!\n• Tue: Alpha (uses Docker).\n• Wed: Beta must use Spark (the only remaining tool).\n• Complete verified matrix:\n  - Monday: Delta — Tableau\n  - Tuesday: Alpha — Docker\n  - Wednesday: Beta — Spark\n  - Thursday: Gamma — Python\n\nStep-by-step:\nMonday's sprint is delivered by Delta using Tableau.\n\nShortcut: Mon = Tableau.\n\nTrap: Confusing Monday with Wednesday.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-20": {
-      "id": "roh2-lr-20",
-      "section": "LR",
-      "topic": "Matrix Scheduling",
-      "qtype": "mcq",
-      "passage": "Four project teams—Alpha, Beta, Gamma, and Delta—use four specialized tools (Python, Tableau, Spark, Docker) and deliver sprints on four different days (Monday, Tuesday, Wednesday, Thursday).\n• Beta delivers its sprint on Wednesday.\n• Delta delivers its sprint on Monday using Tableau.\n• Alpha uses Docker.\n• The team using Python delivers on Thursday.",
-      "prompt": "Which of the following team-tool combinations is correct?",
-      "options": [
-        "Beta — Python",
-        "Alpha — Docker",
-        "Delta — Spark",
-        "Gamma — Tableau"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Grid Deduction.\n\nMatrix Scheduling Deduction:\n• Days: Mon, Tue, Wed, Thu.\n• Mon: Delta (uses Tableau).\n• Wed: Beta.\n• Thu: uses Python. Thus, Gamma must deliver on Thursday using Python!\n• Tue: Alpha (uses Docker).\n• Wed: Beta must use Spark (the only remaining tool).\n• Complete verified matrix:\n  - Monday: Delta — Tableau\n  - Tuesday: Alpha — Docker\n  - Wednesday: Beta — Spark\n  - Thursday: Gamma — Python\n\nStep-by-step:\nEvaluating all options against the verified matrix:\n• Alpha — Docker: Correct!\n• Beta — Python: Incorrect (Beta uses Spark).\n• Delta — Spark: Incorrect (Delta uses Tableau).\n• Gamma — Tableau: Incorrect (Gamma uses Python).\n\nShortcut: Clue explicitly stated Alpha uses Docker.\n\nTrap: Misreading the pair.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-21": {
-      "id": "roh2-lr-21",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Statements:\n1. All economists are analysts.\n2. Some analysts are consultants.\n3. No consultant is an auditor.\n\nConclusions:\nI. Some analysts are not auditors.\nII. Some economists are consultants.",
-      "options": [
-        "Only conclusion II follows",
-        "Only conclusion I follows",
-        "Both conclusions I and II follow",
-        "Neither conclusion follows"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Formal Categorical Syllogisms. Intersection and disjoint sets.\n\nStep-by-step:\n• From Statement 2, there is an intersection between Analysts and Consultants (X = Analysts ∩ Consultants).\n• From Statement 3, Consultants and Auditors are completely disjoint.\n• Therefore, no member of X can be an Auditor. Since X is part of Analysts, those specific analysts are not auditors. Hence Conclusion I ('Some analysts are not auditors') definitely follows!\n• Conclusion II ('Some economists are consultants'): Economists are a subset of Analysts, but they may not overlap with Consultants. Hence Conclusion II does not necessarily follow.\n• Therefore, only conclusion I follows.\n\nShortcut: A portion of Analysts (those who are consultants) cannot touch Auditors. Conclusion I follows.\n\nTrap: Assuming Economists and Consultants must overlap.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-22": {
-      "id": "roh2-lr-22",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Statements:\n1. Only a few metals are conductors.\n2. All conductors are solids.\n\nConclusions:\nI. Some metals are not conductors.\nII. All metals can never be solids.",
-      "options": [
-        "Only conclusion II follows",
-        "Only conclusion I follows",
-        "Both conclusions follow",
-        "Neither follows"
-      ],
-      "answer": 1,
-      "explanation": "Concept: 'Only a few' Syllogistic Operator. 'Only a few A are B' means both 'Some A are B' AND 'Some A are not B'.\n\nStep-by-step:\n• Statement 1 implies two strict conditions: (1) Some metals are conductors, AND (2) Some metals are NOT conductors.\n• Therefore, Conclusion I ('Some metals are not conductors') is explicitly true by definition!\n• Conclusion II ('All metals can never be solids'): While conductors are inside solids, the non-conductor metals could still happen to be solids (e.g. non-conducting solid metals). Hence Conclusion II is false.\n• Only conclusion I follows.\n\nShortcut: 'Only a few' directly validates 'Some... are not'.\n\nTrap: Misinterpreting 'Only a few' as merely 'Some'.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-23": {
-      "id": "roh2-lr-23",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A university observed that students who attend morning lectures achieve higher average grades than those attending evening lectures. The administration concluded that morning scheduling directly enhances student learning capacity.\nWhich of the following, if true, most seriously weakens the administration's conclusion?",
-      "options": [
-        "Some professors teach both morning and evening sections of the same course.",
-        "The university library remains open until midnight.",
-        "Highly motivated students systematically choose morning lecture slots, while students working part-time jobs during the day enroll in evening slots.",
-        "Morning lectures start at 8:00 AM, requiring early waking hours."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Causal Weakener: Selection Bias / Confounding Variable.\n\nStep-by-step:\n• Administration's claim: Morning timing → Higher learning capacity and grades.\n• To weaken: Show that the observed grade difference is caused by student self-selection rather than the time of day.\n• The first option shows that intrinsically motivated students pick morning slots, while students with competing daytime job commitments take evening slots. Student motivation and study time independently explain the grades, destroying the causal claim about morning timing.\n\nShortcut: Selection bias in student enrollment breaks the causal link.\n\nTrap: Choosing an option about library hours (irrelevant background fact).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-24": {
-      "id": "roh2-lr-24",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A city introduced protected bicycle lanes on major avenues and observed a 30% reduction in vehicle-bicycle collisions over the following year. A transportation analyst claims the protected lanes directly caused the safety improvement.\nWhich of the following, if true, most strongly supports the analyst's claim?",
-      "options": [
-        "The city also repaved several roads during the summer.",
-        "Bicycle sales in the city increased by 10% over the year.",
-        "On parallel avenues where no protected bicycle lanes were installed, vehicle-bicycle collisions remained unchanged over the same year.",
-        "Motorists reported increased travel times during rush hours."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Causal Strengthener: Control Group Comparison.\n\nStep-by-step:\n• Claim: Protected lanes caused the collision drop.\n• To strengthen: Rule out city-wide confounding factors (such as general driving awareness campaigns or weather changes).\n• Demonstrating that parallel avenues without protected lanes saw NO change in collisions acts as an ideal control group, confirming the protected lanes were the active safety mechanism.\n\nShortcut: Control group with no change strengthens the causal attribution.\n\nTrap: Bicycle sales increase alone doesn't prove lane safety causality.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-25": {
-      "id": "roh2-lr-25",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Company X plans to switch from plastic packaging to biodegradable cornstarch packaging to reduce its carbon footprint. The plan assumes that:",
-      "options": [
-        "All biodegradable packaging degrades completely within thirty days.",
-        "Consumers are willing to pay a premium for eco-friendly packaging.",
-        "The industrial production and transport of cornstarch packaging does not generate more carbon emissions than the plastic packaging it replaces.",
-        "Corn production in the region has doubled over the past decade."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Necessary Assumption via Negation Test.\n\nStep-by-step:\n• Plan: Switch to cornstarch packaging to reduce overall carbon footprint.\n• Negate the first option: What if cornstarch packaging generates MORE carbon emissions across production and logistics than plastic? Then switching would INCREASE the carbon footprint, destroying the plan's core objective!\n• Therefore, the first option is a strictly necessary assumption.\n\nShortcut: Negation test: If cornstarch production emits more, the goal collapses.\n\nTrap: Assuming consumers will pay more (company may absorb costs).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-26": {
-      "id": "roh2-lr-26",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Every member of the championship rowing team can lift at least 100 kg. John can lift 110 kg. Therefore, John is a member of the championship rowing team.\nThe reasoning above is flawed because it:",
-      "options": [
-        "Assumes that correlation necessarily implies causation.",
-        "Relies on an unrepresentative sample of athletes.",
-        "Treats a necessary condition as a sufficient condition.",
-        "Attacks the character of the argument rather than its logic."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Formal Logical Fallacy - Affirming the Consequent (Necessary vs Sufficient).\n\nStep-by-step:\n• Premise: Being on the team implies being able to lift ≥100 kg (Team ⇒ Lifting ≥100 kg).\n• Lifting ≥100 kg is a NECESSARY condition for team membership, not a SUFFICIENT one.\n• The argument commits the classic fallacy of affirming the consequent: observing the necessary condition (John lifts 110 kg) and improperly concluding team membership.\n• It confuses necessity with sufficiency.\n\nShortcut: If A → B, observing B does not guarantee A. Conflating necessary with sufficient.\n\nTrap: Calling it circular reasoning.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-27": {
-      "id": "roh2-lr-27",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Rohan starts from point A and walks 10 m North, then turns right and walks 6 m. He turns right again and walks 18 m, then turns right once more and walks 6 m to reach point B. How far and in which direction is point B from point A?",
-      "options": [
-        "6 m South",
-        "8 m North",
-        "8 m South",
-        "10 m South"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Cartesian Coordinate Path Tracking.\n\nStep-by-step:\n• Let A be the origin (0, 0).\n• Walk 10 m North: (0, +10).\n• Turn right (East) and walk 6 m: (+6, +10).\n• Turn right (South) and walk 18 m: (+6, 10 − 18) = (+6, −8).\n• Turn right (West) and walk 6 m: (6 − 6, −8) = (0, −8).\nPoint B is at (0, −8).\nRelative to A(0, 0), point B is exactly 8 m South.\n\nShortcut: East 6 m and West 6 m cancel out! North 10 m − South 18 m = −8 m (8 m South).\n\nTrap: Answering 8 m North.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-28": {
-      "id": "roh2-lr-28",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A drone flies 12 km West, turns left and flies 5 km. It then turns left again and flies 24 km. What is the shortest direct distance of the drone from its starting location?",
-      "options": [
-        "17 km",
-        "15 km",
-        "13 km",
-        "12 km"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Net Displacement and Pythagorean Distance: d = √(Δx² + Δy²).\n\nStep-by-step:\n• Start at (0, 0).\n• Fly 12 km West: (−12, 0).\n• Turn left (South) and fly 5 km: (−12, −5).\n• Turn left (East) and fly 24 km: (−12 + 24, −5) = (+12, −5).\n• Net displacement: Δx = +12 km, Δy = −5 km.\n• Direct distance d = √(12² + (−5)²) = √(144 + 25) = √169 = 13 km.\n\nShortcut: Standard Pythagorean triple (5, 12, 13)! Distance = 13 km.\n\nTrap: Adding walking distances (12 + 5 + 24 = 41 km).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-29": {
-      "id": "roh2-lr-29",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A person is facing North-East. He turns 90° clockwise, then 180° anticlockwise, and finally 90° clockwise. Which direction is he facing now?",
-      "options": [
-        "South-East",
-        "North-West",
-        "North-East",
-        "South-West"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Net Angular Rotation.\n\nStep-by-step:\n• Initial direction = North-East (45°).\n• Turn 1: +90° (clockwise).\n• Turn 2: −180° (anticlockwise).\n• Turn 3: +90° (clockwise).\n• Net angular rotation = +90° − 180° + 90° = 0°.\n• Since the net rotation is exactly 0°, he remains facing North-East!\n\nShortcut: (+90) + (+90) = +180, which cancels exactly with −180. Net = 0°. North-East.\n\nTrap: Computing each step manually and making a quadrant error.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-30": {
-      "id": "roh2-lr-30",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Introducing a boy, a woman says: 'His mother is the only daughter of my mother.' How is the woman related to the boy?",
-      "options": [
-        "Sister",
-        "Aunt",
-        "Mother",
-        "Grandmother"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Family Tree Inversion.\n\nStep-by-step:\n• 'My mother' = The woman's mother.\n• 'The only daughter of my mother' = Since the speaker is a woman, her mother's only daughter is the woman herself!\n• 'His mother is [the woman herself]'.\n• Therefore, the woman is the boy's mother.\n\nShortcut: Only daughter of my mother = myself. His mother is myself ⇒ I am his mother.\n\nTrap: Answering aunt (impossible when clue specifies 'only daughter').",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-31": {
-      "id": "roh2-lr-31",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "If P × Q means P is the father of Q; P ÷ Q means P is the sister of Q; P + Q means P is the brother of Q; and P − Q means P is the mother of Q. Which of the following expressions indicates that M is the maternal uncle of N?",
-      "options": [
-        "M ÷ K − N",
-        "M × K ÷ N",
-        "M + K − N",
-        "M − K + N"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Coded Blood Relations - Maternal Uncle (Brother of Mother).\n\nStep-by-step:\n• 'M is the maternal uncle of N' means M is male AND M is the brother of N's mother.\n• Test expression 'M + K − N':\n  1. M + K means M is the brother of K (M is male).\n  2. K − N means K is the mother of N.\n  3. Since M is the brother of K, and K is the mother of N, M is the maternal uncle of N!\n• Thus, 'M + K − N' is the correct expression.\n\nShortcut: M must be male brother (+) of a mother (−): M + Mother − N.\n\nTrap: Selecting M ÷ K − N (which would make M the maternal aunt, since ÷ is sister).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-32": {
-      "id": "roh2-lr-32",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "In a family of six persons A, B, C, D, E, and F: A and B are a married couple, A being the male. D is the only son of C, who is the brother of A. E is the sister of D. B is the daughter-in-law of F, whose husband has died. How is E related to A?",
-      "options": [
-        "Sister",
-        "Daughter",
-        "Niece",
-        "Cousin"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Multi-generational Family Tree Mapping.\n\nStep-by-step:\n• A (male) and B (female) are married.\n• C is the brother of A.\n• D is the son of C, and E is the sister of D. Thus, both D and E are children of C.\n• Since C is A's brother, C's daughter E is A's niece.\n• Therefore, E is the niece of A.\n\nShortcut: E is daughter of brother C ⇒ Niece.\n\nTrap: Concluding daughter (E is C's daughter, not A's).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-33": {
-      "id": "roh2-lr-33",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "In a certain code, TEACHER is written as VGCEJGT. How is CHILDREN written in that code?",
-      "options": [
-        "EJKNFSEP",
-        "EJKNFUHP",
-        "EJKNFTGP",
-        "EJKMFTGP"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Uniform Letter Caesar Shift (+2).\n\nStep-by-step:\nAnalyze TEACHER → VGCEJGT:\n• T (20) + 2 = V (22)\n• E (5) + 2 = G (7)\n• A (1) + 2 = C (3)\n• C (3) + 2 = E (5)\n• H (8) + 2 = J (10)\n• E (5) + 2 = G (7)\n• R (18) + 2 = T (20)\nRule is a uniform +2 shift.\n\nApply to CHILDREN:\n• C (3) + 2 = E\n• H (8) + 2 = J\n• I (9) + 2 = K\n• L (12) + 2 = N\n• D (4) + 2 = F\n• R (18) + 2 = T\n• E (5) + 2 = G\n• N (14) + 2 = P\nResult = EJKNFTGP.\n\nShortcut: First letters C→E, H→J; last letters E→G, N→P. Matches EJKNFTGP.\n\nTrap: Shifting by +1 or +3 on vowels.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-34": {
-      "id": "roh2-lr-34",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "If 'GLOVE' is coded as 'TOLEV', how is 'SHIRT' coded in that same system?",
-      "options": [
-        "GSIRH",
-        "HSTIG",
-        "HSIRG",
-        "HTISG"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Reverse Complement Alphabet Pairs (Sum of Positions = 27).\n\nStep-by-step:\nAnalyze GLOVE → TOLEV:\n• G (7) ↔ T (20) : 7 + 20 = 27\n• L (12) ↔ O (15) : 12 + 15 = 27\n• O (15) ↔ L (12) : 15 + 12 = 27\n• V (22) ↔ E (5) : 22 + 5 = 27\n• E (5) ↔ V (22) : 5 + 22 = 27\nRule: Every letter is replaced by its opposite/complement letter.\n\nApply to SHIRT:\n• S (19) ↔ H (8)\n• H (8) ↔ S (19)\n• I (9) ↔ R (18)\n• R (18) ↔ I (9)\n• T (20) ↔ G (7)\nResult = HSIRG.\n\nShortcut: S↔H, T↔G. Matches HSIRG immediately.\n\nTrap: Applying regular shift instead of complementary opposite letters.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-35": {
-      "id": "roh2-lr-35",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Find the next term in the letter series: BDF, CFI, DHL, EJO, ?",
-      "options": [
-        "EKR",
-        "FLS",
-        "FLR",
-        "FMR"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Multi-track Independent Letter Progression.\n\nStep-by-step:\n• Track 1: B (2), C (3), D (4), E (5) → Next is F (6).\n• Track 2: D (4), F (6), H (8), J (10) → Next is L (12) [+2 step].\n• Track 3: F (6), I (9), L (12), O (15) → Next is R (18) [+3 step].\nCombining all three tracks gives: FLR.\n\nShortcut: First is F, second is L, third is R ⇒ FLR.\n\nTrap: Shifting track 3 by +2 instead of +3.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-36": {
-      "id": "roh2-lr-36",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Find the missing number in the series: 7, 14, 42, 168, 840, ?",
-      "options": [
-        "5,880",
-        "4,200",
-        "5,040",
-        "4,800"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Progressive Multiplication Factor Series.\n\nStep-by-step:\n• 7 × 2 = 14\n• 14 × 3 = 42\n• 42 × 4 = 168\n• 168 × 5 = 840\n• Pattern is multiplying by consecutive integers: ×2, ×3, ×4, ×5, ×6.\n• Next term = 840 × 6 = 5,040.\n\nShortcut: 840 × 6 = 5,040. Solved in 5 seconds!\n\nTrap: Multiplying by 5 again.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-37": {
-      "id": "roh2-lr-37",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Find the next number in the series: 4, 11, 25, 46, 74, ?",
-      "options": [
-        "112",
-        "105",
-        "109",
-        "116"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Arithmetic Progression of First Differences.\n\nStep-by-step:\nCalculate first differences:\n• 11 − 4 = 7\n• 25 − 11 = 14\n• 46 − 25 = 21\n• 74 − 46 = 28\nThe differences form an AP with common difference 7: (7, 14, 21, 28, 35).\nNext difference = 28 + 7 = 35.\nNext term = 74 + 35 = 109.\n\nShortcut: Differences are multiples of 7. Next difference is 35 ⇒ 74 + 35 = 109.\n\nTrap: Adding 28 instead of 35.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-38": {
-      "id": "roh2-lr-38",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A word arrangement machine rearranges input lines according to alphabetical order from left to right:\nInput: 'elephant dog lion cat bear'\nStep I: 'bear elephant dog lion cat'\nStep II: 'bear cat elephant dog lion'\nStep III: 'bear cat dog elephant lion'\nHow many steps were required to produce the final sorted arrangement?",
-      "options": [
-        "2 steps",
-        "4 steps",
-        "3 steps",
-        "5 steps"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Machine Input-Output Step Counting.\n\nStep-by-step:\n• Target alphabetical order: bear, cat, dog, elephant, lion.\n• Input: elephant, dog, lion, cat, bear\n• Step I: 'bear' moves to position 1 → bear, elephant, dog, lion, cat\n• Step II: 'cat' moves to position 2 → bear, cat, elephant, dog, lion\n• Step III: 'dog' moves to position 3 → bear, cat, dog, elephant, lion.\nNotice that after Step III, 'elephant' and 'lion' are automatically in correct alphabetical order!\nTherefore, exactly 3 steps were required.\n\nShortcut: Three repositioning moves required: bear, cat, dog. 3 steps.\n\nTrap: Performing an extra redundant step when remaining items are already sorted.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-39": {
-      "id": "roh2-lr-39",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "In an operator puzzle, if 13 @ 4 = 42 and 15 @ 3 = 39, what is the value of 12 @ 5?",
-      "options": [
-        "45",
-        "51",
-        "49",
-        "53"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Operator Rule Induction: a @ b = 2a + b².\n\nStep-by-step:\n• Test 13 @ 4: 2(13) + 4² = 26 + 16 = 42. (Matches!)\n• Test 15 @ 3: 2(15) + 3² = 30 + 9 = 39. (Matches!)\n• Evaluate 12 @ 5: 2(12) + 5² = 24 + 25 = 49.\n\nShortcut: 2(12) + 25 = 24 + 25 = 49.\n\nTrap: Squaring 'a' instead of 'b'.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-lr-40": {
-      "id": "roh2-lr-40",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Statement: Should all coaching institutes for competitive entrance examinations be completely banned?\nArguments:\nI. No, coaching institutes provide specialized exam strategies, structured mock tests, and curriculum guidance that help students navigate complex national competitions.\nII. Yes, coaching institutes create socioeconomic inequality because only affluent students can afford their high tuition fees.",
-      "options": [
-        "Only argument II is strong",
-        "Only argument I is strong",
-        "Both arguments I and II are strong",
-        "Neither argument is strong"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Argument Strength Evaluation in Critical Reasoning.\n\nStep-by-step:\n• An argument is strong if it is both directly relevant and presents a compelling, realistic consequence of policy action.\n• Argument I is strong: It highlights the positive educational value of specialized pedagogy, mock tests, and structured preparation that improve student readiness.\n• Argument II is strong: It identifies a major real-world socioeconomic consequence—commercial coaching fees create unequal access and disadvantage economically weaker students.\n• Both arguments highlight substantial, valid public policy considerations from opposing viewpoints.\n• Therefore, both arguments I and II are strong.\n\nShortcut: Both arguments address core practical impacts (pedagogical benefit vs equity barrier).\n\nTrap: Choosing an argument based on personal opinion rather than logical strength.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-01": {
-      "id": "roh2-va-01",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The resurgence of proactive industrial policy across Western capitals marks a profound ideological rupture with the Washington Consensus that governed post-Cold War globalization. For over three decades, neoclassical trade orthodoxy treated national borders as commercial frictions and supply chains as purely cost-optimizing conduits. Comparative advantage dictated that advanced economies specialize in capital-intensive design and software, while labor- and energy-intensive manufacturing migrated to East Asia. The fragile apotheosis of this paradigm was the semiconductor supply chain: an ultra-specialized global lattice where Dutch lithography, American intellectual property, and Taiwanese foundries converged to manufacture cutting-edge microchips.\n\nHowever, the cascading supply disruptions of 2020 and mounting geopolitical friction over the Taiwan Strait shattered the presumption that efficiency could be safely divorced from geographic resilience. In response, legislative packages such as the US CHIPS and Science Act and the European Chips Act have committed hundreds of billions in public subsidies to re-shore silicon fabrication. Proponents defend these fiscal outlays as indispensable investments in economic security, arguing that advanced semiconductors are the general-purpose technology underpinning artificial intelligence, telecommunications, and defense systems.\n\nYet historical precedent urges caution regarding state-directed capital allocation. Subsidizing semiconductor fabrication involves staggering capital intensity; a modern leading-edge fab costs upwards of $20 billion and depreciates rapidly. When governments underwrite capital expenditures, they risk creating domestic 'national champions' insulated from market discipline, generating global capacity gluts while misallocating public funds. Moreover, subsidizing manufacturing capacity does not automatically recreate the dense ecosystems of specialized suppliers, chemical purifiers, and skilled packaging technicians that take decades to mature. Strategic resilience cannot be purchased merely by cutting fiscal checks.",
-      "prompt": "The author characterizes the pre-2020 semiconductor supply chain as an 'ultra-specialized global lattice' primarily to highlight its:",
-      "options": [
-        "immunity to geopolitical interference",
-        "unprecedented technological efficiency and cost insulation",
-        "extreme geographical interdependence and systemic vulnerability",
-        "reliance on state-directed subsidies"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Rhetorical Function & Key Metaphor.\n\nStep-by-step:\n• Paragraph 1 details how Dutch lithography, US intellectual property, and Taiwanese foundries were tightly interlinked to produce chips.\n• Paragraph 2 immediately introduces the turn ('However...'): cascading disruptions and geopolitical friction revealed that this optimization for cost created acute geographic fragility.\n• The author describes this as an 'ultra-specialized global lattice' to emphasize that extreme cross-border specialization left the entire chain fragile and exposed to localized geopolitical shocks.\n• Option matches: 'extreme geographical interdependence and systemic vulnerability'.\n\nDistractor Elimination:\n• 'immunity to geopolitical interference' directly contradicts the author's argument.\n• 'reliance on state-directed subsidies' mischaracterizes the era; subsidies emerged post-2020 in reaction to this lattice.\n\nExam Trap: Choosing an option that praises efficiency without acknowledging the subsequent revelation of vulnerability.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-02": {
-      "id": "roh2-va-02",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The resurgence of proactive industrial policy across Western capitals marks a profound ideological rupture with the Washington Consensus that governed post-Cold War globalization. For over three decades, neoclassical trade orthodoxy treated national borders as commercial frictions and supply chains as purely cost-optimizing conduits. Comparative advantage dictated that advanced economies specialize in capital-intensive design and software, while labor- and energy-intensive manufacturing migrated to East Asia. The fragile apotheosis of this paradigm was the semiconductor supply chain: an ultra-specialized global lattice where Dutch lithography, American intellectual property, and Taiwanese foundries converged to manufacture cutting-edge microchips.\n\nHowever, the cascading supply disruptions of 2020 and mounting geopolitical friction over the Taiwan Strait shattered the presumption that efficiency could be safely divorced from geographic resilience. In response, legislative packages such as the US CHIPS and Science Act and the European Chips Act have committed hundreds of billions in public subsidies to re-shore silicon fabrication. Proponents defend these fiscal outlays as indispensable investments in economic security, arguing that advanced semiconductors are the general-purpose technology underpinning artificial intelligence, telecommunications, and defense systems.\n\nYet historical precedent urges caution regarding state-directed capital allocation. Subsidizing semiconductor fabrication involves staggering capital intensity; a modern leading-edge fab costs upwards of $20 billion and depreciates rapidly. When governments underwrite capital expenditures, they risk creating domestic 'national champions' insulated from market discipline, generating global capacity gluts while misallocating public funds. Moreover, subsidizing manufacturing capacity does not automatically recreate the dense ecosystems of specialized suppliers, chemical purifiers, and skilled packaging technicians that take decades to mature. Strategic resilience cannot be purchased merely by cutting fiscal checks.",
-      "prompt": "According to the final paragraph, which of the following is a primary hazard of state-directed semiconductor subsidies?",
-      "options": [
-        "Encouraging excessive dependence on Taiwanese foundries",
-        "Accelerating inflation by driving down consumer semiconductor prices",
-        "Insulating domestic firms from market discipline and misallocating capital without guaranteeing a self-sustaining ecosystem",
-        "Preventing software design firms from accessing foreign capital"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Explicit Textual Detail & Critical Inference.\n\nStep-by-step:\n• Paragraph 3 explicitly warns: 'When governments underwrite capital expenditures, they risk creating domestic national champions insulated from market discipline, generating global capacity gluts while misallocating public funds.'\n• It adds: 'subsidizing manufacturing capacity does not automatically recreate the dense ecosystems of specialized suppliers... Strategic resilience cannot be purchased merely by cutting fiscal checks.'\n• Therefore, the primary hazard identified is insulating domestic firms from market discipline and wasting public capital without recreating the complex supporting ecosystem.\n\nDistractor Elimination:\n• Subsidies do not drive down prices in an inflationary spiral.\n• Subsidies aim to reduce dependence on Taiwan, not increase it.\n\nExam Trap: Overlooking the distinction between subsidizing fab buildings and cultivating an entire supply chain ecosystem.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-03": {
-      "id": "roh2-va-03",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The resurgence of proactive industrial policy across Western capitals marks a profound ideological rupture with the Washington Consensus that governed post-Cold War globalization. For over three decades, neoclassical trade orthodoxy treated national borders as commercial frictions and supply chains as purely cost-optimizing conduits. Comparative advantage dictated that advanced economies specialize in capital-intensive design and software, while labor- and energy-intensive manufacturing migrated to East Asia. The fragile apotheosis of this paradigm was the semiconductor supply chain: an ultra-specialized global lattice where Dutch lithography, American intellectual property, and Taiwanese foundries converged to manufacture cutting-edge microchips.\n\nHowever, the cascading supply disruptions of 2020 and mounting geopolitical friction over the Taiwan Strait shattered the presumption that efficiency could be safely divorced from geographic resilience. In response, legislative packages such as the US CHIPS and Science Act and the European Chips Act have committed hundreds of billions in public subsidies to re-shore silicon fabrication. Proponents defend these fiscal outlays as indispensable investments in economic security, arguing that advanced semiconductors are the general-purpose technology underpinning artificial intelligence, telecommunications, and defense systems.\n\nYet historical precedent urges caution regarding state-directed capital allocation. Subsidizing semiconductor fabrication involves staggering capital intensity; a modern leading-edge fab costs upwards of $20 billion and depreciates rapidly. When governments underwrite capital expenditures, they risk creating domestic 'national champions' insulated from market discipline, generating global capacity gluts while misallocating public funds. Moreover, subsidizing manufacturing capacity does not automatically recreate the dense ecosystems of specialized suppliers, chemical purifiers, and skilled packaging technicians that take decades to mature. Strategic resilience cannot be purchased merely by cutting fiscal checks.",
-      "prompt": "The author's overall attitude toward Western semiconductor re-shoring initiatives can best be described as:",
-      "options": [
-        "dismissive of all national security concerns related to microchips",
-        "wholeheartedly enthusiastic about the end of free-market trade orthodoxy",
-        "analytically cautious regarding execution challenges despite understanding strategic motivations",
-        "indifferent to the geopolitical tensions in the Taiwan Strait"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Author's Stance and Tone.\n\nStep-by-step:\n• In Paragraph 2, the author acknowledges why Western capitals act: 'Proponents defend these fiscal outlays as indispensable investments in economic security... semiconductors are the general-purpose technology underpinning AI'.\n• In Paragraph 3, the author pivots to sober critique: 'Yet historical precedent urges caution... Strategic resilience cannot be purchased merely by cutting fiscal checks.'\n• The author recognizes the strategic rationale but exercises analytical skepticism about whether massive public subsidies can replicate complex industrial ecosystems without creating market distortions.\n• Tone: Analytically cautious and pragmatic.\n\nExam Trap: Mistaking the critique of subsidy execution for total ideological denial of national security risks.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-04": {
-      "id": "roh2-va-04",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The resurgence of proactive industrial policy across Western capitals marks a profound ideological rupture with the Washington Consensus that governed post-Cold War globalization. For over three decades, neoclassical trade orthodoxy treated national borders as commercial frictions and supply chains as purely cost-optimizing conduits. Comparative advantage dictated that advanced economies specialize in capital-intensive design and software, while labor- and energy-intensive manufacturing migrated to East Asia. The fragile apotheosis of this paradigm was the semiconductor supply chain: an ultra-specialized global lattice where Dutch lithography, American intellectual property, and Taiwanese foundries converged to manufacture cutting-edge microchips.\n\nHowever, the cascading supply disruptions of 2020 and mounting geopolitical friction over the Taiwan Strait shattered the presumption that efficiency could be safely divorced from geographic resilience. In response, legislative packages such as the US CHIPS and Science Act and the European Chips Act have committed hundreds of billions in public subsidies to re-shore silicon fabrication. Proponents defend these fiscal outlays as indispensable investments in economic security, arguing that advanced semiconductors are the general-purpose technology underpinning artificial intelligence, telecommunications, and defense systems.\n\nYet historical precedent urges caution regarding state-directed capital allocation. Subsidizing semiconductor fabrication involves staggering capital intensity; a modern leading-edge fab costs upwards of $20 billion and depreciates rapidly. When governments underwrite capital expenditures, they risk creating domestic 'national champions' insulated from market discipline, generating global capacity gluts while misallocating public funds. Moreover, subsidizing manufacturing capacity does not automatically recreate the dense ecosystems of specialized suppliers, chemical purifiers, and skilled packaging technicians that take decades to mature. Strategic resilience cannot be purchased merely by cutting fiscal checks.",
-      "prompt": "Which of the following, if true, would most directly alleviate the author's primary concern expressed in the final paragraph?",
-      "options": [
-        "Semiconductor foundries lower their minimum hiring requirements for packaging technicians.",
-        "Governments double the fiscal subsidy allocation to $40 billion per fabrication facility.",
-        "Governments couple fab subsidies with dedicated long-term investments in technical vocational training, chemical supply networks, and competitive bidding criteria.",
-        "Consumer electronics companies shift back to legacy microchips."
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Application & Counter-Measure Inference.\n\nStep-by-step:\n• What is the author's primary concern in Paragraph 3? 'Subsidizing manufacturing capacity does not automatically recreate the dense ecosystems of specialized suppliers, chemical purifiers, and skilled packaging technicians...'.\n• To directly alleviate this concern, policy must go beyond merely funding fab buildings and actively cultivate the underlying supplier network, workforce skills, and competitive market checks.\n• The first option directly addresses this gap by coupling capital funding with human capital and supply chain depth.\n\nExam Trap: Simply doubling the money (Option B repeats the exact flaw the author criticized: 'resilience cannot be purchased merely by cutting fiscal checks').",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-05": {
-      "id": "roh2-va-05",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The classical doctrine of neurobiology long maintained that the adult human brain was structurally immutable. Once adolescent maturation ceased, neuronal architecture was presumed to enter an irreversible trajectory of senescence, with lost synapses and neurons permanently unrecoverable. Over the past three decades, however, empirical breakthroughs in functional neuroimaging and molecular histology have overturned this rigid dogma, demonstrating that the brain retains 'neuroplasticity'—the capacity to dynamically reorganize synaptic connections and even generate new neurons in the dentate gyrus of the hippocampus—throughout the human lifespan.\n\nThis paradigm shift has fundamentally transformed clinical understanding of neurodegenerative disorders, particularly Alzheimer's disease. Epidemiologists frequently observed an apparent paradox: post-mortem autopsies of cognitively intact older adults often revealed extensive amyloid plaques and neurofibrillary tangles indistinguishable from those of severely demented patients. To resolve this discrepancy, cognitive neuroscientists formulated the theory of 'cognitive reserve.'\n\nCognitive reserve posits that lifelong intellectual engagement, bilingualism, complex occupational demands, and sustained aerobic exercise foster denser neural arborization and alternative computational pathways. When neurodegenerative pathology compromises primary cortical circuits, individuals with high cognitive reserve can recruit compensatory neural networks, maintaining normal executive function long past the biological onset of disease. Crucially, cognitive reserve does not arrest biological pathology; rather, it fortifies functional resilience against neuropathological assault.",
-      "prompt": "The 'apparent paradox' mentioned in the second paragraph refers to the finding that:",
-      "options": [
-        "aerobic exercise accelerates synaptic loss in the hippocampus",
-        "adolescent brains exhibit lower structural flexibility than adult brains",
-        "individuals with severe neuropathological hallmarks of Alzheimer’s often demonstrated completely normal cognitive function during life",
-        "bilingual individuals develop neurodegenerative plaques earlier than monolinguals"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Textual Paradox Identification.\n\nStep-by-step:\n• Paragraph 2 defines the paradox: 'post-mortem autopsies of cognitively intact older adults often revealed extensive amyloid plaques and neurofibrillary tangles indistinguishable from those of severely demented patients.'\n• Biological pathology did not predict cognitive impairment: some patients had severe plaques but remained fully functional.\n• Option correctly captures this mismatch: severe biological hallmarks coexisting with normal cognitive function.\n\nExam Trap: Confusing the paradox with the proposed solution (cognitive reserve).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-06": {
-      "id": "roh2-va-06",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The classical doctrine of neurobiology long maintained that the adult human brain was structurally immutable. Once adolescent maturation ceased, neuronal architecture was presumed to enter an irreversible trajectory of senescence, with lost synapses and neurons permanently unrecoverable. Over the past three decades, however, empirical breakthroughs in functional neuroimaging and molecular histology have overturned this rigid dogma, demonstrating that the brain retains 'neuroplasticity'—the capacity to dynamically reorganize synaptic connections and even generate new neurons in the dentate gyrus of the hippocampus—throughout the human lifespan.\n\nThis paradigm shift has fundamentally transformed clinical understanding of neurodegenerative disorders, particularly Alzheimer's disease. Epidemiologists frequently observed an apparent paradox: post-mortem autopsies of cognitively intact older adults often revealed extensive amyloid plaques and neurofibrillary tangles indistinguishable from those of severely demented patients. To resolve this discrepancy, cognitive neuroscientists formulated the theory of 'cognitive reserve.'\n\nCognitive reserve posits that lifelong intellectual engagement, bilingualism, complex occupational demands, and sustained aerobic exercise foster denser neural arborization and alternative computational pathways. When neurodegenerative pathology compromises primary cortical circuits, individuals with high cognitive reserve can recruit compensatory neural networks, maintaining normal executive function long past the biological onset of disease. Crucially, cognitive reserve does not arrest biological pathology; rather, it fortifies functional resilience against neuropathological assault.",
-      "prompt": "According to the passage, how does cognitive reserve function at the neurological level?",
-      "options": [
-        "It permanently halts the aging process in the prefrontal cortex.",
-        "It chemically dissolves amyloid plaques and prevents neurofibrillary tangles.",
-        "It recruits alternative neural circuits and compensatory pathways rather than preventing the accumulation of physical pathology.",
-        "It restricts synaptic pruning exclusively to early childhood."
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Mechanism of Action Inference.\n\nStep-by-step:\n• Paragraph 3 explicitly states: 'When neurodegenerative pathology compromises primary cortical circuits, individuals with high cognitive reserve can recruit compensatory neural networks, maintaining normal executive function... Crucially, cognitive reserve does not arrest biological pathology; rather, it fortifies functional resilience'.\n• It works by compensatory rerouting, NOT by preventing plaques.\n\nExam Trap: Believing cognitive reserve cures or cleanses physical brain pathology.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-07": {
-      "id": "roh2-va-07",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The classical doctrine of neurobiology long maintained that the adult human brain was structurally immutable. Once adolescent maturation ceased, neuronal architecture was presumed to enter an irreversible trajectory of senescence, with lost synapses and neurons permanently unrecoverable. Over the past three decades, however, empirical breakthroughs in functional neuroimaging and molecular histology have overturned this rigid dogma, demonstrating that the brain retains 'neuroplasticity'—the capacity to dynamically reorganize synaptic connections and even generate new neurons in the dentate gyrus of the hippocampus—throughout the human lifespan.\n\nThis paradigm shift has fundamentally transformed clinical understanding of neurodegenerative disorders, particularly Alzheimer's disease. Epidemiologists frequently observed an apparent paradox: post-mortem autopsies of cognitively intact older adults often revealed extensive amyloid plaques and neurofibrillary tangles indistinguishable from those of severely demented patients. To resolve this discrepancy, cognitive neuroscientists formulated the theory of 'cognitive reserve.'\n\nCognitive reserve posits that lifelong intellectual engagement, bilingualism, complex occupational demands, and sustained aerobic exercise foster denser neural arborization and alternative computational pathways. When neurodegenerative pathology compromises primary cortical circuits, individuals with high cognitive reserve can recruit compensatory neural networks, maintaining normal executive function long past the biological onset of disease. Crucially, cognitive reserve does not arrest biological pathology; rather, it fortifies functional resilience against neuropathological assault.",
-      "prompt": "The author’s primary purpose in writing this passage is to:",
-      "options": [
-        "prove that adult neurogenesis occurs uniformly across all regions of the cerebral cortex",
-        "advocate for pharmaceutical interventions over lifestyle modifications in dementia care",
-        "explain how the discovery of neuroplasticity led to the concept of cognitive reserve in explaining functional resilience",
-        "refute all epidemiological research on Alzheimer’s disease"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Primary Purpose Synthesis.\n\nStep-by-step:\n• Paragraph 1 introduces the shift from immutable brain dogma to neuroplasticity.\n• Paragraph 2 presents the autopsy paradox in neurodegenerative disease.\n• Paragraph 3 explains how cognitive reserve resolves the paradox through functional resilience.\n• The overall arc traces the paradigm shift from plasticity to cognitive reserve.\n\nExam Trap: Choosing an option that focuses exclusively on pharmacology (which is not discussed).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-08": {
-      "id": "roh2-va-08",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The classical doctrine of neurobiology long maintained that the adult human brain was structurally immutable. Once adolescent maturation ceased, neuronal architecture was presumed to enter an irreversible trajectory of senescence, with lost synapses and neurons permanently unrecoverable. Over the past three decades, however, empirical breakthroughs in functional neuroimaging and molecular histology have overturned this rigid dogma, demonstrating that the brain retains 'neuroplasticity'—the capacity to dynamically reorganize synaptic connections and even generate new neurons in the dentate gyrus of the hippocampus—throughout the human lifespan.\n\nThis paradigm shift has fundamentally transformed clinical understanding of neurodegenerative disorders, particularly Alzheimer's disease. Epidemiologists frequently observed an apparent paradox: post-mortem autopsies of cognitively intact older adults often revealed extensive amyloid plaques and neurofibrillary tangles indistinguishable from those of severely demented patients. To resolve this discrepancy, cognitive neuroscientists formulated the theory of 'cognitive reserve.'\n\nCognitive reserve posits that lifelong intellectual engagement, bilingualism, complex occupational demands, and sustained aerobic exercise foster denser neural arborization and alternative computational pathways. When neurodegenerative pathology compromises primary cortical circuits, individuals with high cognitive reserve can recruit compensatory neural networks, maintaining normal executive function long past the biological onset of disease. Crucially, cognitive reserve does not arrest biological pathology; rather, it fortifies functional resilience against neuropathological assault.",
-      "prompt": "Based on the passage, which of the following individuals would be expected to exhibit the highest cognitive reserve?",
-      "options": [
-        "An athlete who trains physically but avoids learning new languages or skills",
-        "A sedentary individual who avoids complex intellectual challenges to minimize cognitive strain",
-        "A bilingual software architect who regularly engages in aerobic exercise and continuous intellectual pursuits",
-        "A young adult who ceased all formal learning after adolescent maturation"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Scenario Application from Stated Criteria.\n\nStep-by-step:\n• Paragraph 3 lists the drivers of cognitive reserve: 'lifelong intellectual engagement, bilingualism, complex occupational demands, and sustained aerobic exercise'.\n• The first option combines all four listed attributes: bilingualism, complex work (architect), aerobic exercise, and continuous learning.\n\nExam Trap: Assuming physical exercise alone is sufficient without intellectual engagement.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-09": {
-      "id": "roh2-va-09",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the architectural taxonomy of urban sustainability, dense metropolitan cores are increasingly celebrated as ecological exemplars. The standard per-capita carbon accounting framework appears to validate this consensus: residents of dense urban centers typically generate 50% fewer operational greenhouse gas emissions than their suburban counterparts. Compact multi-family housing reduces thermal heat loss through shared walls, while proximate transit infrastructure substantially curtails reliance on personal automobiles.\n\nHowever, environmental economists argue that standard municipal carbon boundary accounting relies on an artificial geographic conceit. By focusing almost exclusively on Scope 1 (direct local combustion) and Scope 2 (grid electricity) emissions, municipal balance sheets ignore Scope 3 consumption emissions—the embedded carbon embodied in goods, imported food, construction concrete, and long-distance aviation journeys undertaken by affluent city dwellers.\n\nWhen consumption-based carbon footprints are calculated, the ecological superiority of dense urban cores narrows dramatically. The high disposable incomes characteristic of metropolitan populations drive disproportionate consumption of carbon-intensive services and imported consumer electronics. A complete lifecycle accounting demonstrates that urban density is a necessary spatial condition for decarbonization, but without curbing per-capita material consumption, density alone is insufficient to avert ecological overreach.",
-      "prompt": "The author’s critique of standard municipal carbon accounting centers on its failure to:",
-      "options": [
-        "account for electricity generated from renewable solar grids",
-        "measure direct vehicle tailpipe emissions accurately",
-        "incorporate Scope 3 consumption emissions embodied in goods, services, and aviation",
-        "distinguish between commercial and residential buildings"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Core Critique Identification.\n\nStep-by-step:\n• Paragraph 2 specifies the flaw: 'By focusing almost exclusively on Scope 1... and Scope 2... emissions, municipal balance sheets ignore Scope 3 consumption emissions—the embedded carbon embodied in goods, imported food, construction concrete, and long-distance aviation'.\n• The critique targets the omission of Scope 3 consumption emissions.\n\nExam Trap: Confusing direct emissions (Scope 1) with embodied consumption emissions (Scope 3).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-10": {
-      "id": "roh2-va-10",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the architectural taxonomy of urban sustainability, dense metropolitan cores are increasingly celebrated as ecological exemplars. The standard per-capita carbon accounting framework appears to validate this consensus: residents of dense urban centers typically generate 50% fewer operational greenhouse gas emissions than their suburban counterparts. Compact multi-family housing reduces thermal heat loss through shared walls, while proximate transit infrastructure substantially curtails reliance on personal automobiles.\n\nHowever, environmental economists argue that standard municipal carbon boundary accounting relies on an artificial geographic conceit. By focusing almost exclusively on Scope 1 (direct local combustion) and Scope 2 (grid electricity) emissions, municipal balance sheets ignore Scope 3 consumption emissions—the embedded carbon embodied in goods, imported food, construction concrete, and long-distance aviation journeys undertaken by affluent city dwellers.\n\nWhen consumption-based carbon footprints are calculated, the ecological superiority of dense urban cores narrows dramatically. The high disposable incomes characteristic of metropolitan populations drive disproportionate consumption of carbon-intensive services and imported consumer electronics. A complete lifecycle accounting demonstrates that urban density is a necessary spatial condition for decarbonization, but without curbing per-capita material consumption, density alone is insufficient to avert ecological overreach.",
-      "prompt": "Why does the apparent ecological advantage of dense urban centers narrow when lifecycle consumption footprints are measured?",
-      "options": [
-        "Shared walls in apartment complexes increase heating requirements.",
-        "Urban public transit systems consume more diesel fuel than suburban private cars.",
-        "Affluent urbanites consume large amounts of carbon-intensive imported goods and long-distance travel.",
-        "Suburban residents produce all their own food locally."
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Causal Explanation.\n\nStep-by-step:\n• Paragraph 3 explains: 'The high disposable incomes characteristic of metropolitan populations drive disproportionate consumption of carbon-intensive services and imported consumer electronics.'\n• High consumption of imported goods and air travel offsets operational energy savings from density.\n\nExam Trap: Choosing an option that contradicts Paragraph 1 (such as claiming public transit is less efficient).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-11": {
-      "id": "roh2-va-11",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the architectural taxonomy of urban sustainability, dense metropolitan cores are increasingly celebrated as ecological exemplars. The standard per-capita carbon accounting framework appears to validate this consensus: residents of dense urban centers typically generate 50% fewer operational greenhouse gas emissions than their suburban counterparts. Compact multi-family housing reduces thermal heat loss through shared walls, while proximate transit infrastructure substantially curtails reliance on personal automobiles.\n\nHowever, environmental economists argue that standard municipal carbon boundary accounting relies on an artificial geographic conceit. By focusing almost exclusively on Scope 1 (direct local combustion) and Scope 2 (grid electricity) emissions, municipal balance sheets ignore Scope 3 consumption emissions—the embedded carbon embodied in goods, imported food, construction concrete, and long-distance aviation journeys undertaken by affluent city dwellers.\n\nWhen consumption-based carbon footprints are calculated, the ecological superiority of dense urban cores narrows dramatically. The high disposable incomes characteristic of metropolitan populations drive disproportionate consumption of carbon-intensive services and imported consumer electronics. A complete lifecycle accounting demonstrates that urban density is a necessary spatial condition for decarbonization, but without curbing per-capita material consumption, density alone is insufficient to avert ecological overreach.",
-      "prompt": "The phrase 'artificial geographic conceit' in paragraph 2 refers to:",
-      "options": [
-        "ignoring the natural topography of mountain cities",
-        "miscalculating the physical land area occupied by urban highways",
-        "drawing arbitrary municipal borders that ignore the carbon emissions generated elsewhere on behalf of city residents",
-        "falsely claiming that suburbs have no green vegetation"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Figurative Meaning in Context.\n\nStep-by-step:\n• 'Conceit' means an elaborate or artificial conceptual device.\n• The author calls municipal accounting an 'artificial geographic conceit' because drawing a boundary line around city limits hides the fact that city life relies on factories, farms, and power plants located outside those city limits.\n• It ignores emissions generated outside the boundary on behalf of city residents.\n\nExam Trap: Interpreting 'geographic' literally as surveying map mistakes.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-12": {
-      "id": "roh2-va-12",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the architectural taxonomy of urban sustainability, dense metropolitan cores are increasingly celebrated as ecological exemplars. The standard per-capita carbon accounting framework appears to validate this consensus: residents of dense urban centers typically generate 50% fewer operational greenhouse gas emissions than their suburban counterparts. Compact multi-family housing reduces thermal heat loss through shared walls, while proximate transit infrastructure substantially curtails reliance on personal automobiles.\n\nHowever, environmental economists argue that standard municipal carbon boundary accounting relies on an artificial geographic conceit. By focusing almost exclusively on Scope 1 (direct local combustion) and Scope 2 (grid electricity) emissions, municipal balance sheets ignore Scope 3 consumption emissions—the embedded carbon embodied in goods, imported food, construction concrete, and long-distance aviation journeys undertaken by affluent city dwellers.\n\nWhen consumption-based carbon footprints are calculated, the ecological superiority of dense urban cores narrows dramatically. The high disposable incomes characteristic of metropolitan populations drive disproportionate consumption of carbon-intensive services and imported consumer electronics. A complete lifecycle accounting demonstrates that urban density is a necessary spatial condition for decarbonization, but without curbing per-capita material consumption, density alone is insufficient to avert ecological overreach.",
-      "prompt": "Which of the following best summarizes the author’s final conclusion?",
-      "options": [
-        "Suburban living is ecologically superior to metropolitan living in every dimension.",
-        "Urban density is an environmental failure and cities should be dismantled into suburbs.",
-        "Scope 1 emissions are the only reliable metric for climate policy.",
-        "Density is a necessary spatial framework for sustainability, but material consumption must also be restrained."
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Concluding Thesis Synthesis.\n\nStep-by-step:\n• The final sentence states: 'urban density is a necessary spatial condition for decarbonization, but without curbing per-capita material consumption, density alone is insufficient'.\n• Density is necessary, but consumption reduction is equally essential.\n\nExam Trap: Jumping to an anti-city extreme (the author says density is necessary, not harmful).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-13": {
-      "id": "roh2-va-13",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the folklore of modern capitalism, venture capital is lionized as the ultimate engine of meritocratic foresight. Success stories of iconic technology monopolies are recounted through tidy retrospective narratives: prescient venture partners identify brilliant visionary founders, discern inevitable technological paradigm shifts, and provide catalytic capital that disrupts incumbent stagnation. This teleological storytelling caters to what cognitive psychologist Nassim Taleb termed the 'narrative fallacy'—our innate psychological compulsion to construct coherent causal post-hoc stories around inherently random or overdetermined outcomes.\n\nEmpirical performance data from institutional private equity databases paints a markedly less romantic picture. Power-law distributions govern early-stage venture returns: out of every hundred portfolio investments, over sixty fail completely, thirty return modest or capital-preserving multiples, and one or two 'fund-makers' generate 90% of total aggregate profit. Crucially, academic analyses of partner decision memos reveal that fund returns are almost entirely uncorrelated with ex-ante partner thesis scores. The decisive breakout successes are frequently pivot products that bore negligible resemblance to the original pitch deck.\n\nThe narrative fallacy serves an indispensable institutional function: it legitimizes the exorbitant 2-and-20 fee structure of venture partnerships. By attributing power-law windfalls to discerning analytical skill rather than high-variance option-pricing under extreme uncertainty, venture firms sustain investor inflows into an asset class where median net returns routinely fail to outperform public equity indices.",
-      "prompt": "The 'narrative fallacy' discussed in the first paragraph is best described as:",
-      "options": [
-        "the inability of journalists to report on technological breakthroughs",
-        "the deliberate fabrication of financial accounting metrics by startup founders",
-        "the mathematical formula used to calculate discounted cash flows",
-        "the human tendency to construct coherent retrospective causal explanations for outcomes driven largely by randomness"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Concept Definition from Context.\n\nStep-by-step:\n• Paragraph 1 defines it: 'our innate psychological compulsion to construct coherent causal post-hoc stories around inherently random or overdetermined outcomes.'\n• Constructing tidy causal stories after the fact for random events.\n\nExam Trap: Confusing cognitive narrative bias with deliberate financial fraud.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-14": {
-      "id": "roh2-va-14",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the folklore of modern capitalism, venture capital is lionized as the ultimate engine of meritocratic foresight. Success stories of iconic technology monopolies are recounted through tidy retrospective narratives: prescient venture partners identify brilliant visionary founders, discern inevitable technological paradigm shifts, and provide catalytic capital that disrupts incumbent stagnation. This teleological storytelling caters to what cognitive psychologist Nassim Taleb termed the 'narrative fallacy'—our innate psychological compulsion to construct coherent causal post-hoc stories around inherently random or overdetermined outcomes.\n\nEmpirical performance data from institutional private equity databases paints a markedly less romantic picture. Power-law distributions govern early-stage venture returns: out of every hundred portfolio investments, over sixty fail completely, thirty return modest or capital-preserving multiples, and one or two 'fund-makers' generate 90% of total aggregate profit. Crucially, academic analyses of partner decision memos reveal that fund returns are almost entirely uncorrelated with ex-ante partner thesis scores. The decisive breakout successes are frequently pivot products that bore negligible resemblance to the original pitch deck.\n\nThe narrative fallacy serves an indispensable institutional function: it legitimizes the exorbitant 2-and-20 fee structure of venture partnerships. By attributing power-law windfalls to discerning analytical skill rather than high-variance option-pricing under extreme uncertainty, venture firms sustain investor inflows into an asset class where median net returns routinely fail to outperform public equity indices.",
-      "prompt": "Which of the following empirical findings most directly challenges the view that venture capital returns reflect partner predictive foresight?",
-      "options": [
-        "Venture firms charge lower management fees than traditional index funds.",
-        "Over 90% of venture-backed startups succeed in reaching public stock markets.",
-        "Public equity indices generate power-law returns identical to venture portfolios.",
-        "Partner ex-ante investment thesis scores exhibit virtually zero correlation with actual fund performance."
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Evidence Evaluation.\n\nStep-by-step:\n• Paragraph 2 provides empirical evidence: 'academic analyses of partner decision memos reveal that fund returns are almost entirely uncorrelated with ex-ante partner thesis scores. The decisive breakout successes are frequently pivot products that bore negligible resemblance to the original pitch deck.'\n• Zero correlation between upfront predictions and ultimate success proves foresight was not the driver.\n\nExam Trap: Choosing an option with factually false claims (e.g. 90% of startups succeed).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-15": {
-      "id": "roh2-va-15",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the folklore of modern capitalism, venture capital is lionized as the ultimate engine of meritocratic foresight. Success stories of iconic technology monopolies are recounted through tidy retrospective narratives: prescient venture partners identify brilliant visionary founders, discern inevitable technological paradigm shifts, and provide catalytic capital that disrupts incumbent stagnation. This teleological storytelling caters to what cognitive psychologist Nassim Taleb termed the 'narrative fallacy'—our innate psychological compulsion to construct coherent causal post-hoc stories around inherently random or overdetermined outcomes.\n\nEmpirical performance data from institutional private equity databases paints a markedly less romantic picture. Power-law distributions govern early-stage venture returns: out of every hundred portfolio investments, over sixty fail completely, thirty return modest or capital-preserving multiples, and one or two 'fund-makers' generate 90% of total aggregate profit. Crucially, academic analyses of partner decision memos reveal that fund returns are almost entirely uncorrelated with ex-ante partner thesis scores. The decisive breakout successes are frequently pivot products that bore negligible resemblance to the original pitch deck.\n\nThe narrative fallacy serves an indispensable institutional function: it legitimizes the exorbitant 2-and-20 fee structure of venture partnerships. By attributing power-law windfalls to discerning analytical skill rather than high-variance option-pricing under extreme uncertainty, venture firms sustain investor inflows into an asset class where median net returns routinely fail to outperform public equity indices.",
-      "prompt": "According to the final paragraph, what primary institutional purpose does the narrative fallacy serve for venture capital firms?",
-      "options": [
-        "It reduces the volatility of public equity markets.",
-        "It prevents startup founders from demanding larger equity stakes.",
-        "It allows venture capital firms to bypass federal securities regulation.",
-        "It justifies their high fee structures and sustains institutional capital inflows by framing luck as analytical skill."
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Functional Analysis of Narrative.\n\nStep-by-step:\n• Paragraph 3 states: 'The narrative fallacy serves an indispensable institutional function: it legitimizes the exorbitant 2-and-20 fee structure... By attributing power-law windfalls to discerning analytical skill rather than high-variance option-pricing... firms sustain investor inflows'.\n• Framing high-variance luck as predictive skill justifies high management fees and keeps capital coming in.\n\nExam Trap: Attributing regulatory evasion rather than fee justification and fundraising.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-16": {
-      "id": "roh2-va-16",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In the folklore of modern capitalism, venture capital is lionized as the ultimate engine of meritocratic foresight. Success stories of iconic technology monopolies are recounted through tidy retrospective narratives: prescient venture partners identify brilliant visionary founders, discern inevitable technological paradigm shifts, and provide catalytic capital that disrupts incumbent stagnation. This teleological storytelling caters to what cognitive psychologist Nassim Taleb termed the 'narrative fallacy'—our innate psychological compulsion to construct coherent causal post-hoc stories around inherently random or overdetermined outcomes.\n\nEmpirical performance data from institutional private equity databases paints a markedly less romantic picture. Power-law distributions govern early-stage venture returns: out of every hundred portfolio investments, over sixty fail completely, thirty return modest or capital-preserving multiples, and one or two 'fund-makers' generate 90% of total aggregate profit. Crucially, academic analyses of partner decision memos reveal that fund returns are almost entirely uncorrelated with ex-ante partner thesis scores. The decisive breakout successes are frequently pivot products that bore negligible resemblance to the original pitch deck.\n\nThe narrative fallacy serves an indispensable institutional function: it legitimizes the exorbitant 2-and-20 fee structure of venture partnerships. By attributing power-law windfalls to discerning analytical skill rather than high-variance option-pricing under extreme uncertainty, venture firms sustain investor inflows into an asset class where median net returns routinely fail to outperform public equity indices.",
-      "prompt": "The author’s tone toward the folklore surrounding venture capital can best be described as:",
-      "options": [
-        "belligerent and accusatory",
-        "uncritically adoring",
-        "nostalgic and celebratory",
-        "skeptical and demystifying"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Tone Evaluation.\n\nStep-by-step:\n• The author examines folklore ('lionized as ultimate engine of meritocratic foresight') and contrasts it with hard empirical data ('paints a markedly less romantic picture', 'routinely fail to outperform public equity').\n• The tone is analytical, sober, and demystifying—stripping away corporate mythology to reveal statistical reality.\n\nExam Trap: Choosing 'belligerent' (the author uses scholarly data, not angry polemics).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-17": {
-      "id": "roh2-va-17",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. This reliance on debt leaves fragile businesses vulnerable to minor economic contractions.\n2. In a zero-interest-rate regime, corporate borrowers are incentivized to over-leverage.\n3. Consequently, central bank rate hikes can trigger waves of corporate restructuring.\n4. When capital is artificially cheap, financial engineering frequently replaces productive capital expenditure.",
-      "options": [
-        "4-1-2-3",
-        "4-2-3-1",
-        "2-1-4-3",
-        "2-4-1-3"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Logical Paragraph Sequencing: Macro Condition → Mechanism → Consequence → Ultimate Outcome.\n\nStep-by-step:\n• Sentence 2 introduces the primary baseline condition: 'In a zero-interest-rate regime, corporate borrowers are incentivized to over-leverage.' (Anchor sentence)\n• Sentence 4 elaborates the behavioral mechanism: 'When capital is artificially cheap, financial engineering frequently replaces productive capital expenditure.'\n• Sentence 1 explains the direct vulnerability created by this leverage: 'This reliance on debt leaves fragile businesses vulnerable...'\n• Sentence 3 draws the final macro consequence: 'Consequently, central bank rate hikes can trigger waves of corporate restructuring.'\nLogical flow: 2 → 4 → 1 → 3.\n\nShortcut: 2 must open; 1 ('This reliance on debt') must follow 4's discussion of cheap capital; 3 concludes with 'Consequently'.\n\nTrap: Opening with Sentence 1 (which contains the demonstrative pronoun 'This reliance').",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-18": {
-      "id": "roh2-va-18",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. However, without corresponding battery storage, excess generation during peak sunlight hours is wasted.\n2. Solar photovoltaic capacity has expanded exponentially across developing markets.\n3. Grid operators must therefore invest in flexible long-duration storage assets.\n4. This rapid adoption has drastically lowered the levelized cost of daytime electricity.",
-      "options": [
-        "1-3-2-4",
-        "2-1-4-3",
-        "4-2-1-3",
-        "2-4-1-3"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Narrative Problem-Solution Sequencing.\n\nStep-by-step:\n• Sentence 2 opens with the broad phenomenon: Solar capacity expansion.\n• Sentence 4 follows with 'This rapid adoption' (mandatory pronoun link to capacity expansion) and its cost benefit.\n• Sentence 1 pivots with 'However': the limitation without battery storage.\n• Sentence 3 provides the operational solution: 'Grid operators must therefore invest in flexible storage.'\nSequence: 2 → 4 → 1 → 3.\n\nShortcut: 2 opens; 4 links via 'This rapid adoption'; 1 presents the bottleneck; 3 concludes.\n\nTrap: Putting 1 before 4.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-19": {
-      "id": "roh2-va-19",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. These algorithms identify subtle micro-patterns far beyond human perceptual thresholds.\n2. Machine learning models have revolutionized clinical diagnostic radiology.\n3. Early detection rates for localized carcinomas have consequently surged.\n4. By training convolutional networks on millions of tagged PET scans, software achieves specialist-level accuracy.",
-      "options": [
-        "1-4-2-3",
-        "4-2-1-3",
-        "2-1-4-3",
-        "2-4-1-3"
-      ],
-      "answer": 3,
-      "explanation": "Concept: General Principle to Technological Elaboration to Clinical Result.\n\nStep-by-step:\n• Sentence 2 establishes the general topic: ML revolution in radiology.\n• Sentence 4 details the specific technological method: training on millions of PET scans.\n• Sentence 1 references 'These algorithms' (linking directly to the convolutional networks in 4).\n• Sentence 3 delivers the clinical outcome: 'Early detection rates... have consequently surged.'\nSequence: 2 → 4 → 1 → 3.\n\nShortcut: 2 introduces ML in radiology; 4 explains how; 1 refers to 'These algorithms'; 3 delivers result.\n\nTrap: Starting with sentence 1.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-20": {
-      "id": "roh2-va-20",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. It functions as an unwritten social contract between citizens and judicial institutions.\n2. The rule of law cannot survive solely on statutory codification.\n3. When public trust in impartial enforcement erodes, legal codes become hollow formalities.\n4. Rather, its vital force resides in widespread normative consensus.",
-      "options": [
-        "4-2-1-3",
-        "1-2-4-3",
-        "2-1-4-3",
-        "2-4-1-3"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Thematic Thesis and Antithesis Construction.\n\nStep-by-step:\n• Sentence 2 states the core thesis: 'The rule of law cannot survive solely on statutory codification.'\n• Sentence 4 provides the contrasting locus with 'Rather': 'Rather, its vital force resides in widespread normative consensus.'\n• Sentence 1 elaborates on this consensus: 'It functions as an unwritten social contract...'\n• Sentence 3 concludes with the negative consequence of erosion: 'When public trust... erodes, legal codes become hollow formalities.'\nSequence: 2 → 4 → 1 → 3.\n\nShortcut: 'cannot solely' in 2 pairs directly with 'Rather' in 4. Mandatory pair (2-4).\n\nTrap: Opening with Sentence 1 ('It functions...').",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-21": {
-      "id": "roh2-va-21",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. In modern digital platforms, data network effects compound this structural advantage.\n2. Classical antitrust doctrine measured monopoly power primarily by output restriction.\n3. Such regulatory frameworks fail to recognize the predatory pricing dynamics of zero-price consumer services.\n4. A dominant search engine subsidizes free consumer queries while monopolizing advertising auctions.",
-      "options": [
-        "1-2-3-4",
-        "2-1-4-3",
-        "4-1-2-3",
-        "2-3-1-4"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Historical Paradigm → Theoretical Breakdown → Modern Digital Case.\n\nStep-by-step:\n• Sentence 2 sets the historical baseline: Classical antitrust measured output restriction.\n• Sentence 3 critiques that framework: 'Such regulatory frameworks fail to recognize predatory zero-price dynamics.'\n• Sentence 1 expands the digital mechanism: 'In modern digital platforms, data network effects compound this structural advantage.'\n• Sentence 4 provides the concrete illustrative example: dominant search engine subsidizing queries.\nSequence: 2 → 3 → 1 → 4.\n\nShortcut: 2 (classical) → 3 (its limitation) → 1 (modern platform context) → 4 (specific search example).\n\nTrap: Placing 4 before 1.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-22": {
-      "id": "roh2-va-22",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. Such localized disruptions cascade through just-in-time maritime supply chains.\n2. Global shipping choke points handle over eighty percent of global merchandise trade.\n3. A sudden canal blockage or geopolitical closure can strand hundreds of container vessels.\n4. Modern containerized freight relies on hyper-optimized transit corridors.",
-      "options": [
-        "4-3-1-2",
-        "2-4-3-1",
-        "2-3-1-4",
-        "4-2-3-1"
-      ],
-      "answer": 3,
-      "explanation": "Concept: General Topic → Quantification → Vulnerability → Cascade Effect.\n\nStep-by-step:\n• Sentence 4 introduces the topic: Containerized freight transit corridors.\n• Sentence 2 quantifies the choke points: Handling over 80% of merchandise trade.\n• Sentence 3 introduces the vulnerability: A sudden blockage strands vessels.\n• Sentence 1 concludes with 'Such localized disruptions cascade through just-in-time supply chains.'\nSequence: 4 → 2 → 3 → 1.\n\nShortcut: 4 opens; 2 quantifies choke points; 3 shows blockage; 1 describes cascade.\n\nTrap: Starting with 1.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-23": {
-      "id": "roh2-va-23",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "Neither the lead researcher or her assistants was aware of the data contamination.",
-        "Neither the lead researcher nor her assistants was aware of the data contamination.",
-        "Neither the assistants nor the lead researcher were aware of the data contamination.",
-        "Neither the lead researcher nor her assistants were aware of the data contamination."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Proximity Rule for Compound Subjects with 'Neither... Nor'.\n\nStep-by-step:\n• Rule: When two subjects are joined by 'neither... nor', the verb must agree in person and number with the subject CLOSER to the verb.\n• In Option A: 'Neither the lead researcher (singular) nor her assistants (plural) were...'\n  The closer subject is 'assistants' (plural), so the verb must be plural: 'were'. This is grammatically correct!\n• Option B incorrectly uses singular 'was' with plural 'assistants'.\n• Option C has 'lead researcher' (singular) closer to the verb, but incorrectly uses plural 'were'.\n• Option D uses incorrect correlative conjunction 'neither... or'.\n\nShortcut: Look at the subject right next to the verb! 'assistants' (plural) → 'were'.\n\nTrap: Trying to match the verb to the first subject.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-24": {
-      "id": "roh2-va-24",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The committee, having reviewed the quarterly audit, the financial statements were approved.",
-        "Having reviewed the quarterly audit, the revised financial statements were approved by the committee.",
-        "Having reviewed the quarterly audit, an approval of the financial statements was granted.",
-        "Having reviewed the quarterly audit, the committee approved the revised financial statements."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Dangling Participial Modifiers.\n\nStep-by-step:\n• Introductory phrase: 'Having reviewed the quarterly audit'.\n• Rule: The grammatical subject immediately following the comma MUST be the logical entity that performed the review.\n• Who reviewed the audit? The committee! Not the 'financial statements' or 'an approval'.\n• In Option A, 'the committee' immediately follows the comma, creating a clean, logical modifier connection.\n• Options B and C commit the classic dangling modifier error by placing 'statements' or 'approval' as the subject.\n\nShortcut: Check who does the action in the opening phrase! The committee reviewed it.\n\nTrap: Overlooking the passive voice dangling modifier in Option B.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-25": {
-      "id": "roh2-va-25",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The executive is responsible to define strategic priorities, allocating annual budgets, and overseeing operational compliance.",
-        "The executive is responsible for defining strategic priorities, allocating annual budgets, and to oversee operational compliance.",
-        "The executive is responsible for strategic priorities definition, allocating annual budgets, and oversaw operational compliance.",
-        "The executive is responsible for defining strategic priorities, allocating annual budgets, and overseeing operational compliance."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Grammatical Parallelism in Coordinated Gerund Series.\n\nStep-by-step:\n• Preposition 'responsible for' governs a series of coordinate actions.\n• Parallel items must share identical grammatical form: gerund (-ing) + noun phrase.\n• Element 1: 'defining strategic priorities'\n• Element 2: 'allocating annual budgets'\n• Element 3: 'overseeing operational compliance'\n• Option A maintains flawless gerund parallelism across all three items.\n• Option B violates parallelism with infinitive 'to oversee'; Option C uses past tense 'oversaw'; Option D mixes infinitive and gerunds.\n\nShortcut: defining..., allocating..., and overseeing...\n\nTrap: Missing the tense/mood shift in the final item.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-26": {
-      "id": "roh2-va-26",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The newly enacted antitrust regulations comply at international trade standards.",
-        "The newly enacted antitrust regulations comply to international trade standards.",
-        "The newly enacted antitrust regulations comply in international trade standards.",
-        "The newly enacted antitrust regulations comply with international trade standards."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Fixed Prepositional Collocations: 'Comply with'.\n\nStep-by-step:\n• In standard English, the verb 'comply' collogues strictly with the preposition 'with': 'to comply with [a rule/standard/order]'.\n• 'Comply to' is a common colloquial error (often confused with 'conform to' or 'adhere to').\n• Correct sentence: Option A ('comply with').\n\nShortcut: Comply with; Adhere to; Conform to.\n\nTrap: Using 'comply to' by analogy with 'conform to'.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-27": {
-      "id": "roh2-va-27",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The board of directors insisted that the chief executive must submit an unredacted audit report.",
-        "The board of directors insisted that the chief executive submits an unredacted audit report.",
-        "The board of directors insisted that the chief executive submitted an unredacted audit report.",
-        "The board of directors insisted that the chief executive submit an unredacted audit report."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Mandative Subjunctive with Verbs of Demand/Insistence.\n\nStep-by-step:\n• Rule: Verbs expressing demand, mandate, recommendation, or insistence (insist, demand, recommend, require) followed by 'that' take the Mandative Subjunctive.\n• The subjunctive requires the BASE FORM of the verb (bare infinitive 'submit'), regardless of whether the subject is third-person singular.\n• Correct: '...insisted that the chief executive SUBMIT...' (Option A).\n• Option B ('submits') uses third-person indicative, which is grammatically incorrect in subjunctive clauses.\n\nShortcut: Demand/Insist that X [base verb].\n\nTrap: Adding '-s' to 'submit' because 'chief executive' is singular.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-28": {
-      "id": "roh2-va-28",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The senior analyst has far more experience in financial modeling than mine.",
-        "The senior analyst has far more experience in financial modeling than me.",
-        "The senior analyst has far more experience in financial modeling than myself.",
-        "The senior analyst has far more experience in financial modeling than I."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Subject Pronoun Case after Comparative Conjunction 'Than'.\n\nStep-by-step:\n• In formal comparative constructions, 'than' functions as a subordinating conjunction introducing an elliptical clause: '...than I [have experience]'.\n• Since the pronoun is the subject of the implied verb 'have', it must be in the SUBJECTIVE case: 'I', not the objective 'me'.\n• Option A is the grammatically correct formal structure.\n• 'Myself' is a reflexive pronoun and cannot serve as the subject of a comparative clause.\n\nShortcut: Expand the comparison: '...than I have' → 'than I'.\n\nTrap: Relying on colloquial speech where 'than me' is common.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-29": {
-      "id": "roh2-va-29",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The central bank's announcement was deliberately _____, intended to soothe anxious markets without committing the committee to any _____ policy path.",
-      "options": [
-        "strident; tentative",
-        "trenchant; ambiguous",
-        "lucid; definitive",
-        "equivocal; irrevocable"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Contextual Semantics & Rhetorical Intention.\n\nStep-by-step:\n• The context describes central bank communication aimed at avoiding strict commitment while calming markets.\n• Blank 1: Needs a word meaning open to multiple interpretations or non-committal: 'equivocal' (deliberately vague or ambiguous).\n• Blank 2: Needs a word meaning binding or unchangeable: 'irrevocable' (incapable of being retracted).\n• Pair 'equivocal; irrevocable' fits the exact diplomatic nuance.\n\nDistractor Elimination:\n• 'lucid; definitive' contradicts the intention to avoid commitment.\n• 'strident; tentative' makes no sense in calming markets.\n\nExam Trap: Assuming central banks always aim for complete transparency.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-30": {
-      "id": "roh2-va-30",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Far from being _____ by the hostile takeover bid, the founding team mounted a _____ defense that rallied institutional shareholders.",
-      "options": [
-        "placated; desultory",
-        "emboldened; feeble",
-        "dissuaded; perfunctory",
-        "cowed; resolute"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Contrastive Idiomatic Construction ('Far from being...').\n\nStep-by-step:\n• 'Far from being [X]... mounted a [Y] defense' sets up a strong contrast.\n• If they successfully rallied shareholders, they were NOT intimidated or frightened.\n• Blank 1 needs a word meaning intimidated: 'cowed' (frightened or subdued).\n• Blank 2 needs a word meaning firm, determined, and unwavering: 'resolute'.\n• Pair 'cowed; resolute' provides flawless semantic coherence.\n\nExam Trap: Selecting words that reverse the valence.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-31": {
-      "id": "roh2-va-31",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The historical archives revealed that the monarch's public image of austere frugality was a carefully constructed fiction masking private _____ and extravagant _____.",
-      "options": [
-        "magnanimity; frugality",
-        "rectitude; parsimony",
-        "probity; austerity",
-        "venality; profligacy"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Mask vs Reality Contrast (Frugality vs Extravagance).\n\nStep-by-step:\n• Public image: 'austere frugality'.\n• Reality: 'carefully constructed fiction masking private [X] and extravagant [Y]'.\n• The blanks require vices representing corruption and excessive, wasteful spending.\n• Blank 1: 'venality' (corruption, openness to bribery).\n• Blank 2: 'profligacy' (reckless extravagance, wasteful expenditure).\n• Pair 'venality; profligacy' matches.\n\nExam Trap: Choosing 'parsimony' (stinginess, which repeats frugality).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-32": {
-      "id": "roh2-va-32",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "While the preliminary clinical trial results appeared _____, subsequent large-scale longitudinal studies revealed that the drug's therapeutic efficacy was largely _____.",
-      "options": [
-        "specious; genuine",
-        "disappointing; profound",
-        "inconclusive; substantive",
-        "promising; illusory"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Concession and Reality Reversal ('While X appeared... subsequent showed Y').\n\nStep-by-step:\n• 'While... appeared [X], subsequent studies revealed... [Y]'.\n• Early optimism proved false upon deeper study.\n• Blank 1: 'promising' (encouraging, positive).\n• Blank 2: 'illusory' (deceptive, not real).\n• Pair: 'promising; illusory'.\n\nExam Trap: Selecting two positive or two negative words.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-33": {
-      "id": "roh2-va-33",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "When confronted with mounting forensic evidence of accounting fraud, the chief financial officer decided to _____ and cooperate with regulatory investigators.",
-      "options": [
-        "let sleeping dogs lie",
-        "turn a deaf ear",
-        "burn the candle at both ends",
-        "make a clean breast of it"
-      ],
-      "answer": 3,
-      "explanation": "Concept: English Idioms for Confession.\n\nStep-by-step:\n• The idiom 'to make a clean breast of it' means to make a full and open confession of one's mistakes or misdeeds.\n• This precisely matches the CFO's decision to confess and cooperate after being confronted with forensic evidence.\n• 'Turn a deaf ear' means to ignore; 'burn the candle at both ends' means overwork; 'let sleeping dogs lie' means avoid stirring up trouble.\n\nShortcut: Confess fully = make a clean breast of it.\n\nTrap: Choosing an idiom about avoidance.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-34": {
-      "id": "roh2-va-34",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The startup's revolutionary payment architecture was expected to _____ and render traditional wire transfers obsolete.",
-      "options": [
-        "beat around the bush",
-        "fall between two stools",
-        "bark up the wrong tree",
-        "take the market by storm"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Rapid, Overwhelming Market Success.\n\nStep-by-step:\n• 'To take [something] by storm' means to become suddenly and dramatically successful or popular.\n• Context: A revolutionary architecture rendering incumbents obsolete.\n• Correct idiom: 'take the market by storm'.\n\nExam Trap: Choosing idioms with negative connotations ('fall between two stools').",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-35": {
-      "id": "roh2-va-35",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "In high-stakes corporate restructuring, experienced negotiators know when to stand firm and when to _____ to preserve the overarching partnership.",
-      "options": [
-        "bite the bullet",
-        "break the ice",
-        "spill the beans",
-        "give ground"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Tactical Concession.\n\nStep-by-step:\n• 'To give ground' means to yield or make concessions under pressure.\n• Contrasted with 'stand firm': 'when to stand firm and when to give ground'.\n• Correct idiom: 'give ground'.\n\nExam Trap: Choosing 'bite the bullet' (enduring pain, rather than conceding).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-36": {
-      "id": "roh2-va-36",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Despite multiple macroeconomic crises, the sovereign wealth fund managed to _____ without liquidating its core strategic assets.",
-      "options": [
-        "jump on the bandwagon",
-        "throw in the towel",
-        "cut corners",
-        "weather the storm"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Surviving Adverse Conditions.\n\nStep-by-step:\n• 'To weather the storm' means to successfully survive a dangerous or difficult period.\n• Perfectly matches managing to survive macroeconomic crises without liquidating assets.\n• Correct idiom: 'weather the storm'.\n\nExam Trap: Choosing 'throw in the towel' (surrendering).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-37": {
-      "id": "roh2-va-37",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "EPHEMERAL : PERMANENCE ::",
-      "options": [
-        "lethargic : fatigue",
-        "meticulous : precision",
-        "tenacious : resolve",
-        "capricious : predictability"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Antonymous Quality Relationship (Adjective : Absent Noun Quality).\n\nStep-by-step:\n• 'Ephemeral' means lasting for a very short time; it inherently lacks 'permanence'.\n• Relationship: Word 1 is an adjective defined by the absence of the noun in Word 2.\n• 'Capricious' means unpredictable or erratic; it inherently lacks 'predictability'.\n• Hence, CAPRICIOUS : PREDICTABILITY shares the exact same logical relationship.\n• In contrast, 'meticulous : precision' and 'tenacious : resolve' are synonymous pairs.\n\nShortcut: Ephemeral lacks permanence; Capricious lacks predictability.\n\nTrap: Selecting synonymous pairs.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-38": {
-      "id": "roh2-va-38",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "CANDOR : DECEIT ::",
-      "options": [
-        "frenzy : agitation",
-        "veracity : honesty",
-        "avarice : greed",
-        "audacity : timidity"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Direct Antonym Pair (Virtue vs Opposing Vice).\n\nStep-by-step:\n• 'Candor' means unreserved, honest openness.\n• 'Deceit' means dishonest concealment or falsehood.\n• Relationship: Direct opposites (Antonyms).\n• 'Audacity' (bold boldness) is the direct opposite of 'timidity' (fearfulness or hesitation).\n• Hence, AUDACITY : TIMIDITY matches perfectly.\n• 'Veracity : honesty' and 'avarice : greed' are synonyms.\n\nShortcut: Candor is opposite of Deceit; Audacity is opposite of Timidity.\n\nTrap: Selecting synonyms like veracity : honesty.",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-39": {
-      "id": "roh2-va-39",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "INOCULATION : IMMUNITY ::",
-      "options": [
-        "sedation : insomnia",
-        "procrastination : punctuality",
-        "speculation : bankruptcy",
-        "education : enlightenment"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Purposive Causal Facilitation (Intervention : Intended Positive State).\n\nStep-by-step:\n• 'Inoculation' is an intervention designed to produce the state of 'immunity'.\n• Relationship: Tool/Action produces its intended beneficial state.\n• 'Education' is an intervention designed to produce the state of 'enlightenment' (understanding/knowledge).\n• Hence, EDUCATION : ENLIGHTENMENT matches.\n\nShortcut: Inoculation leads to immunity; Education leads to enlightenment.\n\nTrap: Choosing sedation : insomnia (sedation cures insomnia, but insomnia is not the intended state).",
-      "difficulty": "exam-plus"
-    },
-    "roh2-va-40": {
-      "id": "roh2-va-40",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "OBDURATE : FLEXIBILITY ::",
-      "options": [
-        "lucid : clarity",
-        "zealous : passion",
-        "dormant : inactivity",
-        "frugal : wastefulness"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Adjective : Deficient Inherent Quality.\n\nStep-by-step:\n• 'Obdurate' means stubbornly refusing to change one's opinion; it denotes a total lack of 'flexibility'.\n• Relationship: Adjective defined by the absence of the noun on the right.\n• 'Frugal' means practicing careful economy; it is defined by the absence of 'wastefulness'.\n• Hence, FRUGAL : WASTEFULNESS matches.\n\nShortcut: Obdurate lacks flexibility; Frugal lacks wastefulness.\n\nTrap: Selecting synonyms like lucid : clarity.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-01": {
-      "id": "roh3-qa-01",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 293 : 292, Q : R = 4672 : 4633, P is at least 4688, and P + Q + R is a multiple of 4085956. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1364224",
-        "1368896",
-        "2705672",
-        "1352836"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 293 : 292 and Q : R = 4672 : 4633 give P : Q : R = 1368896 : 1364224 : 1352836.\\nSo any solution is (1368896k, 1364224k, 1352836k) with total 4085956k.\\nP = 1368896k must be at least 4688, so k is at least 0.0034, and the smallest integer k is 1.\\nThat gives P = 1368896, Q = 1364224, R = 1352836, and the total 4085956 x 1 = 4085956 is a multiple of 4085956 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-02": {
-      "id": "roh3-qa-02",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2677 : 2669, Q : R = 5338 : 5299, P is at least 5354, and P + Q + R is a multiple of 42679979. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "28286062",
-        "14143031",
-        "14247122",
-        "14289826"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2677 : 2669 and Q : R = 5338 : 5299 give P : Q : R = 14289826 : 14247122 : 14143031.\\nSo any solution is (14289826k, 14247122k, 14143031k) with total 42679979k.\\nP = 14289826k must be at least 5354, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 14289826, Q = 14247122, R = 14143031, and the total 42679979 x 1 = 42679979 is a multiple of 42679979 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-03": {
-      "id": "roh3-qa-03",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1431 : 1427, Q : R = 5708 : 5669, P is at least 5724, and P + Q + R is a multiple of 24403127. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "8145316",
-        "8168148",
-        "16179326",
-        "8089663"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1431 : 1427 and Q : R = 5708 : 5669 give P : Q : R = 8168148 : 8145316 : 8089663.\\nSo any solution is (8168148k, 8145316k, 8089663k) with total 24403127k.\\nP = 8168148k must be at least 5724, so k is at least 0.0007, and the smallest integer k is 1.\\nThat gives P = 8168148, Q = 8145316, R = 8089663, and the total 24403127 x 1 = 24403127 is a multiple of 24403127 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-04": {
-      "id": "roh3-qa-04",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5613 : 5597, Q : R = 5597 : 5558, P is at least 5613, and P + Q + R is a multiple of 93850496. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "31415961",
-        "62216252",
-        "31108126",
-        "31326409"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 5613 : 5597 and Q : R = 5597 : 5558 give P : Q : R = 31415961 : 31326409 : 31108126.\\nSo any solution is (31415961k, 31326409k, 31108126k) with total 93850496k.\\nP = 31415961k must be at least 5613, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 31415961, Q = 31326409, R = 31108126, and the total 93850496 x 1 = 93850496 is a multiple of 93850496 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-05": {
-      "id": "roh3-qa-05",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2455 : 2447, Q : R = 4894 : 4855, P is at least 4910, and P + Q + R is a multiple of 35870573. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "23760370",
-        "11880185",
-        "11975618",
-        "12014770"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2455 : 2447 and Q : R = 4894 : 4855 give P : Q : R = 12014770 : 11975618 : 11880185.\\nSo any solution is (12014770k, 11975618k, 11880185k) with total 35870573k.\\nP = 12014770k must be at least 4910, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 12014770, Q = 11975618, R = 11880185, and the total 35870573 x 1 = 35870573 is a multiple of 35870573 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-06": {
-      "id": "roh3-qa-06",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4429 : 4413, Q : R = 1471 : 1458, P is at least 4429, and P + Q + R is a multiple of 19440736. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "6515059",
-        "12868308",
-        "6434154",
-        "6491523"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 4429 : 4413 and Q : R = 1471 : 1458 give P : Q : R = 6515059 : 6491523 : 6434154.\\nSo any solution is (6515059k, 6491523k, 6434154k) with total 19440736k.\\nP = 6515059k must be at least 4429, so k is at least 0.0007, and the smallest integer k is 1.\\nThat gives P = 6515059, Q = 6491523, R = 6434154, and the total 19440736 x 1 = 19440736 is a multiple of 19440736 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-07": {
-      "id": "roh3-qa-07",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1209 : 1205, Q : R = 4820 : 4781, P is at least 4836, and P + Q + R is a multiple of 17396585. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "5808100",
-        "5827380",
-        "11522210",
-        "5761105"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1209 : 1205 and Q : R = 4820 : 4781 give P : Q : R = 5827380 : 5808100 : 5761105.\\nSo any solution is (5827380k, 5808100k, 5761105k) with total 17396585k.\\nP = 5827380k must be at least 4836, so k is at least 0.0008, and the smallest integer k is 1.\\nThat gives P = 5827380, Q = 5808100, R = 5761105, and the total 17396585 x 1 = 17396585 is a multiple of 17396585 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-08": {
-      "id": "roh3-qa-08",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1863 : 1855, Q : R = 3710 : 3671, P is at least 3726, and P + Q + R is a multiple of 20603485. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "13619410",
-        "6809705",
-        "6882050",
-        "6911730"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1863 : 1855 and Q : R = 3710 : 3671 give P : Q : R = 6911730 : 6882050 : 6809705.\\nSo any solution is (6911730k, 6882050k, 6809705k) with total 20603485k.\\nP = 6911730k must be at least 3726, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 6911730, Q = 6882050, R = 6809705, and the total 20603485 x 1 = 20603485 is a multiple of 20603485 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-09": {
-      "id": "roh3-qa-09",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4503 : 4487, Q : R = 4487 : 4448, P is at least 4503, and P + Q + R is a multiple of 60296306. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "19958176",
-        "20133169",
-        "20204961",
-        "39916352"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4503 : 4487 and Q : R = 4487 : 4448 give P : Q : R = 20204961 : 20133169 : 19958176.\\nSo any solution is (20204961k, 20133169k, 19958176k) with total 60296306k.\\nP = 20204961k must be at least 4503, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 20204961, Q = 20133169, R = 19958176, and the total 60296306 x 1 = 60296306 is a multiple of 60296306 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-10": {
-      "id": "roh3-qa-10",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5317 : 5301, Q : R = 1767 : 1754, P is at least 5317, and P + Q + R is a multiple of 28059960. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "9395139",
-        "18595908",
-        "9297954",
-        "9366867"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 5317 : 5301 and Q : R = 1767 : 1754 give P : Q : R = 9395139 : 9366867 : 9297954.\\nSo any solution is (9395139k, 9366867k, 9297954k) with total 28059960k.\\nP = 9395139k must be at least 5317, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 9395139, Q = 9366867, R = 9297954, and the total 28059960 x 1 = 28059960 is a multiple of 28059960 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-11": {
-      "id": "roh3-qa-11",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4355 : 4339, Q : R = 4339 : 4300, P is at least 4355, and P + Q + R is a multiple of 56380966. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "18657700",
-        "18826921",
-        "18896345",
-        "37315400"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4355 : 4339 and Q : R = 4339 : 4300 give P : Q : R = 18896345 : 18826921 : 18657700.\\nSo any solution is (18896345k, 18826921k, 18657700k) with total 56380966k.\\nP = 18896345k must be at least 4355, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 18896345, Q = 18826921, R = 18657700, and the total 56380966 x 1 = 56380966 is a multiple of 56380966 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-12": {
-      "id": "roh3-qa-12",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 913 : 909, Q : R = 1212 : 1199, P is at least 3652, and P + Q + R is a multiple of 3298155. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1101708",
-        "1106556",
-        "2179782",
-        "1089891"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 913 : 909 and Q : R = 1212 : 1199 give P : Q : R = 1106556 : 1101708 : 1089891.\\nSo any solution is (1106556k, 1101708k, 1089891k) with total 3298155k.\\nP = 1106556k must be at least 3652, so k is at least 0.0033, and the smallest integer k is 1.\\nThat gives P = 1106556, Q = 1101708, R = 1089891, and the total 3298155 x 1 = 3298155 is a multiple of 3298155 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-13": {
-      "id": "roh3-qa-13",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5761 : 5745, Q : R = 1915 : 1902, P is at least 5761, and P + Q + R is a multiple of 32960980. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "11032315",
-        "21853980",
-        "10926990",
-        "11001675"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 5761 : 5745 and Q : R = 1915 : 1902 give P : Q : R = 11032315 : 11001675 : 10926990.\\nSo any solution is (11032315k, 11001675k, 10926990k) with total 32960980k.\\nP = 11032315k must be at least 5761, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 11032315, Q = 11001675, R = 10926990, and the total 32960980 x 1 = 32960980 is a multiple of 32960980 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-14": {
-      "id": "roh3-qa-14",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2011 : 2003, Q : R = 4006 : 3967, P is at least 4022, and P + Q + R is a multiple of 24025985. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "15891802",
-        "7945901",
-        "8024018",
-        "8056066"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2011 : 2003 and Q : R = 4006 : 3967 give P : Q : R = 8056066 : 8024018 : 7945901.\\nSo any solution is (8056066k, 8024018k, 7945901k) with total 24025985k.\\nP = 8056066k must be at least 4022, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 8056066, Q = 8024018, R = 7945901, and the total 24025985 x 1 = 24025985 is a multiple of 24025985 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-15": {
-      "id": "roh3-qa-15",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5243 : 5227, Q : R = 5227 : 5188, P is at least 5243, and P + Q + R is a multiple of 81844366. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "27117676",
-        "27321529",
-        "27405161",
-        "54235352"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 5243 : 5227 and Q : R = 5227 : 5188 give P : Q : R = 27405161 : 27321529 : 27117676.\\nSo any solution is (27405161k, 27321529k, 27117676k) with total 81844366k.\\nP = 27405161k must be at least 5243, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 27405161, Q = 27321529, R = 27117676, and the total 81844366 x 1 = 81844366 is a multiple of 81844366 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-16": {
-      "id": "roh3-qa-16",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2603 : 2595, Q : R = 1730 : 1717, P is at least 5206, and P + Q + R is a multiple of 13448155. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "8911230",
-        "4455615",
-        "4489350",
-        "4503190"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2603 : 2595 and Q : R = 1730 : 1717 give P : Q : R = 4503190 : 4489350 : 4455615.\\nSo any solution is (4503190k, 4489350k, 4455615k) with total 13448155k.\\nP = 4503190k must be at least 5206, so k is at least 0.0012, and the smallest integer k is 1.\\nThat gives P = 4503190, Q = 4489350, R = 4455615, and the total 13448155 x 1 = 13448155 is a multiple of 13448155 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-17": {
-      "id": "roh3-qa-17",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2899 : 2891, Q : R = 5782 : 5743, P is at least 5798, and P + Q + R is a multiple of 50080793. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "33206026",
-        "16603013",
-        "16715762",
-        "16762018"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2899 : 2891 and Q : R = 5782 : 5743 give P : Q : R = 16762018 : 16715762 : 16603013.\\nSo any solution is (16762018k, 16715762k, 16603013k) with total 50080793k.\\nP = 16762018k must be at least 5798, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 16762018, Q = 16715762, R = 16603013, and the total 50080793 x 1 = 50080793 is a multiple of 50080793 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-18": {
-      "id": "roh3-qa-18",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2751 : 2743, Q : R = 422 : 419, P is at least 5502, and P + Q + R is a multiple of 3467785. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "2298634",
-        "1149317",
-        "1157546",
-        "1160922"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2751 : 2743 and Q : R = 422 : 419 give P : Q : R = 1160922 : 1157546 : 1149317.\\nSo any solution is (1160922k, 1157546k, 1149317k) with total 3467785k.\\nP = 1160922k must be at least 5502, so k is at least 0.0047, and the smallest integer k is 1.\\nThat gives P = 1160922, Q = 1157546, R = 1149317, and the total 3467785 x 1 = 3467785 is a multiple of 3467785 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-19": {
-      "id": "roh3-qa-19",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 697 : 695, Q : R = 5560 : 5521, P is at least 5576, and P + Q + R is a multiple of 11576615. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "3864200",
-        "3875320",
-        "7674190",
-        "3837095"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 697 : 695 and Q : R = 5560 : 5521 give P : Q : R = 3875320 : 3864200 : 3837095.\\nSo any solution is (3875320k, 3864200k, 3837095k) with total 11576615k.\\nP = 3875320k must be at least 5576, so k is at least 0.0014, and the smallest integer k is 1.\\nThat gives P = 3875320, Q = 3864200, R = 3837095, and the total 11576615 x 1 = 11576615 is a multiple of 11576615 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-20": {
-      "id": "roh3-qa-20",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2825 : 2817, Q : R = 1878 : 1865, P is at least 5650, and P + Q + R is a multiple of 15849381. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "10507410",
-        "5253705",
-        "5290326",
-        "5305350"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2825 : 2817 and Q : R = 1878 : 1865 give P : Q : R = 5305350 : 5290326 : 5253705.\\nSo any solution is (5305350k, 5290326k, 5253705k) with total 15849381k.\\nP = 5305350k must be at least 5650, so k is at least 0.0011, and the smallest integer k is 1.\\nThat gives P = 5305350, Q = 5290326, R = 5253705, and the total 15849381 x 1 = 15849381 is a multiple of 15849381 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-21": {
-      "id": "roh3-qa-21",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 2085 : 2077, Q : R = 4154 : 4115, P is at least 4170, and P + Q + R is a multiple of 25835803. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "17093710",
-        "8546855",
-        "8627858",
-        "8661090"
-      ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2085 : 2077 and Q : R = 4154 : 4115 give P : Q : R = 8661090 : 8627858 : 8546855.\\nSo any solution is (8661090k, 8627858k, 8546855k) with total 25835803k.\\nP = 8661090k must be at least 4170, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 8661090, Q = 8627858, R = 8546855, and the total 25835803 x 1 = 25835803 is a multiple of 25835803 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-22": {
-      "id": "roh3-qa-22",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5391 : 5375, Q : R = 5375 : 5336, P is at least 5391, and P + Q + R is a multiple of 86548250. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "28681000",
-        "28890625",
-        "28976625",
-        "57362000"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 5391 : 5375 and Q : R = 5375 : 5336 give P : Q : R = 28976625 : 28890625 : 28681000.\\nSo any solution is (28976625k, 28890625k, 28681000k) with total 86548250k.\\nP = 28976625k must be at least 5391, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 28976625, Q = 28890625, R = 28681000, and the total 86548250 x 1 = 86548250 is a multiple of 86548250 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-23": {
-      "id": "roh3-qa-23",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4059 : 4043, Q : R = 311 : 308, P is at least 4059, and P + Q + R is a multiple of 3764966. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1245244",
-        "1257373",
-        "1262349",
-        "2490488"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 4059 : 4043 and Q : R = 311 : 308 give P : Q : R = 1262349 : 1257373 : 1245244.\\nSo any solution is (1262349k, 1257373k, 1245244k) with total 3764966k.\\nP = 1262349k must be at least 4059, so k is at least 0.0032, and the smallest integer k is 1.\\nThat gives P = 1262349, Q = 1257373, R = 1245244, and the total 3764966 x 1 = 3764966 is a multiple of 3764966 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-24": {
-      "id": "roh3-qa-24",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3763 : 3747, Q : R = 1249 : 1236, P is at least 3763, and P + Q + R is a multiple of 14011282. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "4631292",
-        "4680003",
-        "4699987",
-        "9262584"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 3763 : 3747 and Q : R = 1249 : 1236 give P : Q : R = 4699987 : 4680003 : 4631292.\\nSo any solution is (4699987k, 4680003k, 4631292k) with total 14011282k.\\nP = 4699987k must be at least 3763, so k is at least 0.0008, and the smallest integer k is 1.\\nThat gives P = 4699987, Q = 4680003, R = 4631292, and the total 14011282 x 1 = 14011282 is a multiple of 14011282 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-25": {
-      "id": "roh3-qa-25",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3911 : 3895, Q : R = 3895 : 3856, P is at least 3911, and P + Q + R is a multiple of 45423490. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "15019120",
-        "15171025",
-        "15233345",
-        "30038240"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 3911 : 3895 and Q : R = 3895 : 3856 give P : Q : R = 15233345 : 15171025 : 15019120.\\nSo any solution is (15233345k, 15171025k, 15019120k) with total 45423490k.\\nP = 15233345k must be at least 3911, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 15233345, Q = 15171025, R = 15019120, and the total 45423490 x 1 = 45423490 is a multiple of 45423490 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-26": {
-      "id": "roh3-qa-26",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5687 : 5671, Q : R = 5671 : 5632, P is at least 5687, and P + Q + R is a multiple of 96350290. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "31939072",
-        "32160241",
-        "32250977",
-        "63878144"
-      ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 5687 : 5671 and Q : R = 5671 : 5632 give P : Q : R = 32250977 : 32160241 : 31939072.\\nSo any solution is (32250977k, 32160241k, 31939072k) with total 96350290k.\\nP = 32250977k must be at least 5687, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 32250977, Q = 32160241, R = 31939072, and the total 96350290 x 1 = 96350290 is a multiple of 96350290 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-27": {
-      "id": "roh3-qa-27",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 330 : 329, Q : R = 5264 : 5225, P is at least 5280, and P + Q + R is a multiple of 5188001. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "1731856",
-        "1737120",
-        "3438050",
-        "1719025"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 330 : 329 and Q : R = 5264 : 5225 give P : Q : R = 1737120 : 1731856 : 1719025.\\nSo any solution is (1737120k, 1731856k, 1719025k) with total 5188001k.\\nP = 1737120k must be at least 5280, so k is at least 0.0030, and the smallest integer k is 1.\\nThat gives P = 1737120, Q = 1731856, R = 1719025, and the total 5188001 x 1 = 5188001 is a multiple of 5188001 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-28": {
-      "id": "roh3-qa-28",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1061 : 1057, Q : R = 4228 : 4189, P is at least 4244, and P + Q + R is a multiple of 13382677. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "4468996",
-        "4485908",
-        "8855546",
-        "4427773"
-      ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1061 : 1057 and Q : R = 4228 : 4189 give P : Q : R = 4485908 : 4468996 : 4427773.\\nSo any solution is (4485908k, 4468996k, 4427773k) with total 13382677k.\\nP = 4485908k must be at least 4244, so k is at least 0.0009, and the smallest integer k is 1.\\nThat gives P = 4485908, Q = 4468996, R = 4427773, and the total 13382677 x 1 = 13382677 is a multiple of 13382677 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-29": {
-      "id": "roh3-qa-29",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 4577 : 4561, Q : R = 4561 : 4522, P is at least 4577, and P + Q + R is a multiple of 62303260. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "20875697",
-        "41249684",
-        "20624842",
-        "20802721"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 4577 : 4561 and Q : R = 4561 : 4522 give P : Q : R = 20875697 : 20802721 : 20624842.\\nSo any solution is (20875697k, 20802721k, 20624842k) with total 62303260k.\\nP = 20875697k must be at least 4577, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 20875697, Q = 20802721, R = 20624842, and the total 62303260 x 1 = 62303260 is a multiple of 62303260 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-30": {
-      "id": "roh3-qa-30",
-      "section": "QA",
-      "topic": "Quantitative Ability",
-      "qtype": "mcq",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 5465 : 5449, Q : R = 5449 : 5410, P is at least 5465, and P + Q + R is a multiple of 88949476. If P + Q + R is the smallest total satisfying every condition, what is R?",
-      "options": [
-        "29778785",
-        "58958180",
-        "29479090",
-        "29691601"
-      ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 5465 : 5449 and Q : R = 5449 : 5410 give P : Q : R = 29778785 : 29691601 : 29479090.\\nSo any solution is (29778785k, 29691601k, 29479090k) with total 88949476k.\\nP = 29778785k must be at least 5465, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 29778785, Q = 29691601, R = 29479090, and the total 88949476 x 1 = 88949476 is a multiple of 88949476 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
-      "difficulty": "Hard",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
-    },
-    "roh3-qa-31": {
-      "id": "roh3-qa-31",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A municipal clean energy microgrid monitors battery energy storage system (BESS) performance across four sub-stations over a month:\n\nOperational Parameters:\n• Sub-station 1 (North Grid): Installed Capacity = 40 MWh; Daily Discharge Cycles = 1.5; Round-Trip Efficiency = 88%; Operating Cost = $25/MWh discharged.\n• Sub-station 2 (Central Grid): Installed Capacity = 60 MWh; Daily Discharge Cycles = 2.0; Round-Trip Efficiency = 85%; Operating Cost = $22/MWh discharged.\n• Sub-station 3 (Industrial Grid): Installed Capacity = 50 MWh; Daily Discharge Cycles = 1.2; Round-Trip Efficiency = 90%; Operating Cost = $20/MWh discharged.\n• Sub-station 4 (Coastal Grid): Installed Capacity = 30 MWh; Daily Discharge Cycles = 1.0; Round-Trip Efficiency = 92%; Operating Cost = $28/MWh discharged.\n\nNote:\n• Daily Energy Discharged (MWh) = Installed Capacity × Daily Discharge Cycles.\n• Assume a standard 30-day operating month.",
-      "prompt": "What is the total daily energy discharged across all four sub-stations combined?",
-      "options": [
-        "280 MWh",
-        "270 MWh",
-        "260 MWh",
-        "290 MWh"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Component Sum of Operational Energy Discharges.\n\nStep-by-step:\n• North Grid: 40 MWh × 1.5 = 60 MWh/day.\n• Central Grid: 60 MWh × 2.0 = 120 MWh/day.\n• Industrial Grid: 50 MWh × 1.2 = 60 MWh/day.\n• Coastal Grid: 30 MWh × 1.0 = 30 MWh/day.\nTotal daily energy discharged = 60 + 120 + 60 + 30 = 270 MWh/day.\n\nShortcut: 60 + 120 + 60 + 30 = 270 MWh. Solved in 5 seconds!\n\nTrap: Simply summing capacities without multiplying by cycle rates.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-32": {
-      "id": "roh3-qa-32",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A municipal clean energy microgrid monitors battery energy storage system (BESS) performance across four sub-stations over a month:\n\nOperational Parameters:\n• Sub-station 1 (North Grid): Installed Capacity = 40 MWh; Daily Discharge Cycles = 1.5; Round-Trip Efficiency = 88%; Operating Cost = $25/MWh discharged.\n• Sub-station 2 (Central Grid): Installed Capacity = 60 MWh; Daily Discharge Cycles = 2.0; Round-Trip Efficiency = 85%; Operating Cost = $22/MWh discharged.\n• Sub-station 3 (Industrial Grid): Installed Capacity = 50 MWh; Daily Discharge Cycles = 1.2; Round-Trip Efficiency = 90%; Operating Cost = $20/MWh discharged.\n• Sub-station 4 (Coastal Grid): Installed Capacity = 30 MWh; Daily Discharge Cycles = 1.0; Round-Trip Efficiency = 92%; Operating Cost = $28/MWh discharged.\n\nNote:\n• Daily Energy Discharged (MWh) = Installed Capacity × Daily Discharge Cycles.\n• Assume a standard 30-day operating month.",
-      "prompt": "What is the total monthly operating cost of the Central Grid sub-station for a 30-day month?",
-      "options": [
-        "$75,000",
-        "$79,200",
-        "$82,400",
-        "$72,000"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Monthly Operational Expenditure = Daily Discharge × Operating Cost/MWh × 30 Days.\n\nStep-by-step:\n• Central Grid daily discharge = 120 MWh.\n• Daily operating cost = 120 MWh × $22/MWh = $2,640.\n• Monthly operating cost (30 days) = $2,640 × 30 = $79,200.\n\nShortcut: 120 × 22 × 30 = 3,600 × 22 = $79,200.\n\nTrap: Forgetting to multiply by 30 days.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-33": {
-      "id": "roh3-qa-33",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A municipal clean energy microgrid monitors battery energy storage system (BESS) performance across four sub-stations over a month:\n\nOperational Parameters:\n• Sub-station 1 (North Grid): Installed Capacity = 40 MWh; Daily Discharge Cycles = 1.5; Round-Trip Efficiency = 88%; Operating Cost = $25/MWh discharged.\n• Sub-station 2 (Central Grid): Installed Capacity = 60 MWh; Daily Discharge Cycles = 2.0; Round-Trip Efficiency = 85%; Operating Cost = $22/MWh discharged.\n• Sub-station 3 (Industrial Grid): Installed Capacity = 50 MWh; Daily Discharge Cycles = 1.2; Round-Trip Efficiency = 90%; Operating Cost = $20/MWh discharged.\n• Sub-station 4 (Coastal Grid): Installed Capacity = 30 MWh; Daily Discharge Cycles = 1.0; Round-Trip Efficiency = 92%; Operating Cost = $28/MWh discharged.\n\nNote:\n• Daily Energy Discharged (MWh) = Installed Capacity × Daily Discharge Cycles.\n• Assume a standard 30-day operating month.",
-      "prompt": "What is the weighted average round-trip efficiency across all four sub-stations based on daily energy discharged?",
-      "options": [
-        "88.75%",
-        "87.56%",
-        "86.40%",
-        "89.10%"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Weighted Average Efficiency = ∑(Discharge × Efficiency) / Total Discharge.\n\nStep-by-step:\n• North Grid: 60 MWh × 88% = 52.80 MWh.\n• Central Grid: 120 MWh × 85% = 102.00 MWh.\n• Industrial Grid: 60 MWh × 90% = 54.00 MWh.\n• Coastal Grid: 30 MWh × 92% = 27.60 MWh.\nSum of effective useful energy = 52.80 + 102.00 + 54.00 + 27.60 = 236.40 MWh.\nTotal daily discharge = 270 MWh.\nWeighted average efficiency = (236.40 / 270) × 100% = 236.4 / 2.7 % ≈ 87.555% ≈ 87.56%.\n\nShortcut: 236.4 / 270 = 87.56%.\n\nTrap: Simple unweighted average: (88 + 85 + 90 + 92)/4 = 88.75% ignores Central Grid's heavy 120 MWh weight at 85%.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-34": {
-      "id": "roh3-qa-34",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A municipal clean energy microgrid monitors battery energy storage system (BESS) performance across four sub-stations over a month:\n\nOperational Parameters:\n• Sub-station 1 (North Grid): Installed Capacity = 40 MWh; Daily Discharge Cycles = 1.5; Round-Trip Efficiency = 88%; Operating Cost = $25/MWh discharged.\n• Sub-station 2 (Central Grid): Installed Capacity = 60 MWh; Daily Discharge Cycles = 2.0; Round-Trip Efficiency = 85%; Operating Cost = $22/MWh discharged.\n• Sub-station 3 (Industrial Grid): Installed Capacity = 50 MWh; Daily Discharge Cycles = 1.2; Round-Trip Efficiency = 90%; Operating Cost = $20/MWh discharged.\n• Sub-station 4 (Coastal Grid): Installed Capacity = 30 MWh; Daily Discharge Cycles = 1.0; Round-Trip Efficiency = 92%; Operating Cost = $28/MWh discharged.\n\nNote:\n• Daily Energy Discharged (MWh) = Installed Capacity × Daily Discharge Cycles.\n• Assume a standard 30-day operating month.",
-      "prompt": "What is the ratio of daily energy discharged by the Central Grid to that discharged by the Coastal Grid?",
-      "options": [
-        "3 : 1",
-        "4 : 1",
-        "2 : 1",
-        "5 : 2"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Direct Parameter Ratio.\n\nStep-by-step:\n• Central Grid daily discharge = 120 MWh.\n• Coastal Grid daily discharge = 30 MWh.\n• Ratio = 120 : 30 = 4 : 1.\n\nShortcut: 120 / 30 = 4 : 1.\n\nTrap: Using installed capacity ratio (60 : 30 = 2 : 1).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-35": {
-      "id": "roh3-qa-35",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A municipal clean energy microgrid monitors battery energy storage system (BESS) performance across four sub-stations over a month:\n\nOperational Parameters:\n• Sub-station 1 (North Grid): Installed Capacity = 40 MWh; Daily Discharge Cycles = 1.5; Round-Trip Efficiency = 88%; Operating Cost = $25/MWh discharged.\n• Sub-station 2 (Central Grid): Installed Capacity = 60 MWh; Daily Discharge Cycles = 2.0; Round-Trip Efficiency = 85%; Operating Cost = $22/MWh discharged.\n• Sub-station 3 (Industrial Grid): Installed Capacity = 50 MWh; Daily Discharge Cycles = 1.2; Round-Trip Efficiency = 90%; Operating Cost = $20/MWh discharged.\n• Sub-station 4 (Coastal Grid): Installed Capacity = 30 MWh; Daily Discharge Cycles = 1.0; Round-Trip Efficiency = 92%; Operating Cost = $28/MWh discharged.\n\nNote:\n• Daily Energy Discharged (MWh) = Installed Capacity × Daily Discharge Cycles.\n• Assume a standard 30-day operating month.",
-      "prompt": "By what percentage does the operating cost per MWh in the Coastal Grid exceed that of the Industrial Grid?",
-      "options": [
-        "28.57%",
-        "40.00%",
-        "35.00%",
-        "32.50%"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Relative Percentage Excess = [(Coastal Cost − Industrial Cost) / Industrial Cost] × 100%.\n\nStep-by-step:\n• Coastal Grid operating cost = $28/MWh.\n• Industrial Grid operating cost = $20/MWh.\n• Excess = $28 − $20 = $8/MWh.\n• Percentage excess over Industrial Grid = (8 / 20) × 100% = 40.00%.\n\nShortcut: 8 / 20 = 4 / 10 = 40%.\n\nTrap: Dividing by $28 (which gives 28.57%).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-36": {
-      "id": "roh3-qa-36",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A national telecommunications authority auctions spectrum across four frequency bands:\n\nAuction & Deployment Parameters:\n• Band A (700 MHz - Low Band): Spectrum Available = 30 MHz; Base Price = ₹4,000 crore/MHz; Winning Bid Premium = +20% over base; Towers Required/MHz = 200 towers.\n• Band B (1800 MHz - Mid Band): Spectrum Available = 50 MHz; Base Price = ₹2,500 crore/MHz; Winning Bid Premium = +12% over base; Towers Required/MHz = 400 towers.\n• Band C (3300 MHz - C-Band): Spectrum Available = 100 MHz; Base Price = ₹1,800 crore/MHz; Winning Bid Premium = +15% over base; Towers Required/MHz = 800 towers.\n• Band D (26 GHz - mmWave): Spectrum Available = 200 MHz; Base Price = ₹300 crore/MHz; Winning Bid Premium = +10% over base; Towers Required/MHz = 1,500 towers.",
-      "prompt": "What was the total spectrum auction revenue collected for Band C (3300 MHz)?",
-      "options": [
-        "₹180,000 crore",
-        "₹207,000 crore",
-        "₹198,000 crore",
-        "₹215,000 crore"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Total Band Revenue = Spectrum Available × Winning Bid Price per MHz.\n\nStep-by-step:\n• Band C Base Price = ₹1,800 crore/MHz.\n• Winning bid premium = +15%.\n• Winning price per MHz = 1,800 × 1.15 = ₹2,070 crore/MHz.\n• Total spectrum available = 100 MHz.\n• Total revenue = 100 MHz × ₹2,070 crore/MHz = ₹207,000 crore.\n\nShortcut: 100 × (1,800 × 1.15) = 100 × 2,070 = 207,000 crore.\n\nTrap: Forgetting to add the 15% winning bid premium.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-37": {
-      "id": "roh3-qa-37",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A national telecommunications authority auctions spectrum across four frequency bands:\n\nAuction & Deployment Parameters:\n• Band A (700 MHz - Low Band): Spectrum Available = 30 MHz; Base Price = ₹4,000 crore/MHz; Winning Bid Premium = +20% over base; Towers Required/MHz = 200 towers.\n• Band B (1800 MHz - Mid Band): Spectrum Available = 50 MHz; Base Price = ₹2,500 crore/MHz; Winning Bid Premium = +12% over base; Towers Required/MHz = 400 towers.\n• Band C (3300 MHz - C-Band): Spectrum Available = 100 MHz; Base Price = ₹1,800 crore/MHz; Winning Bid Premium = +15% over base; Towers Required/MHz = 800 towers.\n• Band D (26 GHz - mmWave): Spectrum Available = 200 MHz; Base Price = ₹300 crore/MHz; Winning Bid Premium = +10% over base; Towers Required/MHz = 1,500 towers.",
-      "prompt": "What was the winning bid price per MHz for Band A (700 MHz)?",
-      "options": [
-        "₹4,500 crore",
-        "₹4,800 crore",
-        "₹4,600 crore",
-        "₹5,000 crore"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Base Price with Bid Premium.\n\nStep-by-step:\n• Band A Base Price = ₹4,000 crore/MHz.\n• Premium = +20%.\n• Winning price = 4,000 × 1.20 = ₹4,800 crore/MHz.\n\nShortcut: 4,000 × 1.2 = 4,800.\n\nTrap: Using Band B price.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-38": {
-      "id": "roh3-qa-38",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A national telecommunications authority auctions spectrum across four frequency bands:\n\nAuction & Deployment Parameters:\n• Band A (700 MHz - Low Band): Spectrum Available = 30 MHz; Base Price = ₹4,000 crore/MHz; Winning Bid Premium = +20% over base; Towers Required/MHz = 200 towers.\n• Band B (1800 MHz - Mid Band): Spectrum Available = 50 MHz; Base Price = ₹2,500 crore/MHz; Winning Bid Premium = +12% over base; Towers Required/MHz = 400 towers.\n• Band C (3300 MHz - C-Band): Spectrum Available = 100 MHz; Base Price = ₹1,800 crore/MHz; Winning Bid Premium = +15% over base; Towers Required/MHz = 800 towers.\n• Band D (26 GHz - mmWave): Spectrum Available = 200 MHz; Base Price = ₹300 crore/MHz; Winning Bid Premium = +10% over base; Towers Required/MHz = 1,500 towers.",
-      "prompt": "What is the total number of cell towers required to fully deploy all 100 MHz of Band C spectrum?",
-      "options": [
-        "75,000 towers",
-        "80,000 towers",
-        "85,000 towers",
-        "90,000 towers"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Deployment Tower Infrastructure = Spectrum MHz × Towers per MHz.\n\nStep-by-step:\n• Band C spectrum = 100 MHz.\n• Towers required per MHz = 800 towers.\n• Total towers required = 100 × 800 = 80,000 towers.\n\nShortcut: 100 × 800 = 80,000.\n\nTrap: Confusing Band C with Band D.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-39": {
-      "id": "roh3-qa-39",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A national telecommunications authority auctions spectrum across four frequency bands:\n\nAuction & Deployment Parameters:\n• Band A (700 MHz - Low Band): Spectrum Available = 30 MHz; Base Price = ₹4,000 crore/MHz; Winning Bid Premium = +20% over base; Towers Required/MHz = 200 towers.\n• Band B (1800 MHz - Mid Band): Spectrum Available = 50 MHz; Base Price = ₹2,500 crore/MHz; Winning Bid Premium = +12% over base; Towers Required/MHz = 400 towers.\n• Band C (3300 MHz - C-Band): Spectrum Available = 100 MHz; Base Price = ₹1,800 crore/MHz; Winning Bid Premium = +15% over base; Towers Required/MHz = 800 towers.\n• Band D (26 GHz - mmWave): Spectrum Available = 200 MHz; Base Price = ₹300 crore/MHz; Winning Bid Premium = +10% over base; Towers Required/MHz = 1,500 towers.",
-      "prompt": "What is the ratio of base price per MHz of Band B to that of Band D?",
-      "options": [
-        "8 : 1",
-        "25 : 3",
-        "10 : 1",
-        "20 : 3"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Direct Parameter Ratio.\n\nStep-by-step:\n• Band B base price = ₹2,500 crore/MHz.\n• Band D base price = ₹300 crore/MHz.\n• Ratio = 2,500 : 300 = 25 : 3.\n\nShortcut: 2,500 / 300 = 25 / 3.\n\nTrap: Using winning bid prices instead of base prices.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-qa-40": {
-      "id": "roh3-qa-40",
-      "section": "QA",
-      "topic": "Data Interpretation",
-      "qtype": "mcq",
-      "passage": "A national telecommunications authority auctions spectrum across four frequency bands:\n\nAuction & Deployment Parameters:\n• Band A (700 MHz - Low Band): Spectrum Available = 30 MHz; Base Price = ₹4,000 crore/MHz; Winning Bid Premium = +20% over base; Towers Required/MHz = 200 towers.\n• Band B (1800 MHz - Mid Band): Spectrum Available = 50 MHz; Base Price = ₹2,500 crore/MHz; Winning Bid Premium = +12% over base; Towers Required/MHz = 400 towers.\n• Band C (3300 MHz - C-Band): Spectrum Available = 100 MHz; Base Price = ₹1,800 crore/MHz; Winning Bid Premium = +15% over base; Towers Required/MHz = 800 towers.\n• Band D (26 GHz - mmWave): Spectrum Available = 200 MHz; Base Price = ₹300 crore/MHz; Winning Bid Premium = +10% over base; Towers Required/MHz = 1,500 towers.",
-      "prompt": "What is the total auction revenue collected for Band D (26 GHz)?",
-      "options": [
-        "₹60,000 crore",
-        "₹66,000 crore",
-        "₹63,000 crore",
-        "₹70,000 crore"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Band D Total Revenue = 200 MHz × (Base Price × 1.10).\n\nStep-by-step:\n• Base price = ₹300 crore/MHz.\n• Winning price with +10% premium = 300 × 1.10 = ₹330 crore/MHz.\n• Spectrum available = 200 MHz.\n• Total revenue = 200 × 330 = ₹66,000 crore.\n\nShortcut: 200 × 330 = 66,000 crore.\n\nTrap: Omitting the 10% premium (giving ₹60,000 crore).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-01": {
-      "id": "roh3-lr-01",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
-      "prompt": "Who sits diametrically opposite P?",
-      "options": [
-        "V",
-        "R",
-        "W",
-        "Q"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Diametrically opposite means four seats away on an eight-person circle.\nStep-by-Step Solution: Working clockwise from Q: P is second clockwise from Q, T sits between Q and P, Q is opposite S, U sits between P and S, R is second clockwise from S, and W sits between R and Q. That fixes the ring as Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). P is at seat 3, so the opposite seat is 3 + 4 = 7, which holds R.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U, or V, who is only three seats away.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-02": {
-      "id": "roh3-lr-02",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
-      "prompt": "Who sits immediately clockwise from V?",
-      "options": [
-        "W",
-        "R",
-        "S",
-        "Q"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: 'Immediately clockwise from V' is the single next seat in the clockwise direction.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). V is at seat 6, so the next seat clockwise is 7, which holds R.\nShortcut: Read the entry that follows V in the ring.\nExam Trap: Going the other way and answering S.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-03": {
-      "id": "roh3-lr-03",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
-      "prompt": "How many people sit between T and V when counted clockwise from T?",
-      "options": [
-        "2",
-        "3",
-        "4",
-        "5"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: T is at seat 2 and V is at seat 6, a separation of four seats. The seats strictly between them are 3, 4 and 5, holding P, U and S — three people.\nShortcut: 6 − 2 − 1 = 3.\nExam Trap: Reporting the separation itself (4).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-04": {
-      "id": "roh3-lr-04",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
-      "prompt": "Which person sits diametrically opposite T?",
-      "options": [
-        "R",
-        "V",
-        "U",
-        "W"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Opposite seats are four apart on an eight-person circle.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). T is at seat 2, so the opposite seat is 6, which holds V.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-05": {
-      "id": "roh3-lr-05",
-      "section": "LR",
-      "topic": "Seating Arrangement",
-      "qtype": "mcq",
-      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table facing the centre.\n• Q sits diametrically opposite S.\n• P sits second clockwise from Q.\n• T sits immediately between Q and P.\n• U sits immediately between P and S.\n• R sits second clockwise from S.\n• W sits immediately between R and Q.\n• V occupies the remaining seat.",
-      "prompt": "Which of the following is an adjacent pair?",
-      "options": [
-        "Q and P",
-        "S and V",
-        "T and U",
-        "R and W"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Two people are adjacent only when their seats are consecutive.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart.\nShortcut: List the eight consecutive pairs once and test the options against the list.\nExam Trap: Assuming two people who are close in the ring must be adjacent.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-06": {
-      "id": "roh3-lr-06",
-      "section": "LR",
-      "topic": "Parallel Rows",
-      "qtype": "mcq",
-      "passage": "Eight people sit in two parallel rows containing four people each, facing each other.\n• Row 1 (facing South): A, B, C, and D.\n• Row 2 (facing North): E, F, G, and H.\n• A sits opposite E, who is not at an extreme end.\n• B sits second to the right of A.\n• G sits at one of the extreme ends.\n• H sits immediately to the left of E.\n• C sits opposite G.",
-      "prompt": "Who sits opposite D?",
-      "options": [
-        "F",
-        "H",
-        "E",
-        "G"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: In two facing rows, position i of Row 1 faces position i of Row 2.\nStep-by-Step Solution: A is opposite E and E is not at an end; H is immediately left of E; B is second to the right of A. Since A faces south, A's right is towards the lower position number, which forces A to position 3 and B to position 1. G is at an end and C is opposite G, so G is at position 4 and C at position 4 of Row 1. Row 1 is B, D, A, C and Row 2 is F, H, E, G. D is at position 2 of Row 1, so its opposite is H at position 2 of Row 2.\nShortcut: Settle the A–E pair, then use H (left of E) to orient Row 2 and B to orient Row 1.\nExam Trap: Mirroring Row 2 — people facing north have their right on the opposite side to people facing south.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-07": {
-      "id": "roh3-lr-07",
-      "section": "LR",
-      "topic": "Parallel Rows",
-      "qtype": "mcq",
-      "passage": "Eight people sit in two parallel rows containing four people each, facing each other.\n• Row 1 (facing South): A, B, C, and D.\n• Row 2 (facing North): E, F, G, and H.\n• A sits opposite E, who is not at an extreme end.\n• B sits second to the right of A.\n• G sits at one of the extreme ends.\n• H sits immediately to the left of E.\n• C sits opposite G.",
-      "prompt": "Who sits opposite B?",
-      "options": [
-        "H",
-        "F",
-        "E",
-        "G"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Opposite seats share a position number across the two rows.\nStep-by-Step Solution: Row 1 is B, D, A, C and Row 2 is F, H, E, G. B is at position 1 of Row 1, so its opposite is position 1 of Row 2, which is F.\nShortcut: The four opposite pairs are B–F, D–H, A–E and C–G.\nExam Trap: Answering H, who is opposite D.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-08": {
-      "id": "roh3-lr-08",
-      "section": "LR",
-      "topic": "Parallel Rows",
-      "qtype": "mcq",
-      "passage": "Eight people sit in two parallel rows containing four people each, facing each other.\n• Row 1 (facing South): A, B, C, and D.\n• Row 2 (facing North): E, F, G, and H.\n• A sits opposite E, who is not at an extreme end.\n• B sits second to the right of A.\n• G sits at one of the extreme ends.\n• H sits immediately to the left of E.\n• C sits opposite G.",
-      "prompt": "Who sits at the extreme ends of Row 1?",
-      "options": [
-        "A and B",
-        "B and C",
-        "C and D",
-        "B and D"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: The extreme ends of a row are its first and last positions.\nStep-by-Step Solution: Row 1 is B, D, A, C from left to right, so the two ends hold B and C.\nShortcut: Read the first and last entries of Row 1 only.\nExam Trap: Reading Row 2, whose ends hold F and G.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-09": {
-      "id": "roh3-lr-09",
-      "section": "LR",
-      "topic": "Parallel Rows",
-      "qtype": "mcq",
-      "passage": "Eight people sit in two parallel rows containing four people each, facing each other.\n• Row 1 (facing South): A, B, C, and D.\n• Row 2 (facing North): E, F, G, and H.\n• A sits opposite E, who is not at an extreme end.\n• B sits second to the right of A.\n• G sits at one of the extreme ends.\n• H sits immediately to the left of E.\n• C sits opposite G.",
-      "prompt": "Who sits second to the right of F (facing North)?",
-      "options": [
-        "H",
-        "E",
-        "G",
-        "None"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: For a person facing north, 'right' is towards the higher position number.\nStep-by-Step Solution: Row 2 is F(1), H(2), E(3), G(4). F is at position 1 and faces north, so second to the right is position 1 + 2 = 3, which holds E.\nShortcut: 1 + 2 = 3.\nExam Trap: Counting F itself as step one and stopping at H.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-10": {
-      "id": "roh3-lr-10",
-      "section": "LR",
-      "topic": "Parallel Rows",
-      "qtype": "mcq",
-      "passage": "Eight people sit in two parallel rows containing four people each, facing each other.\n• Row 1 (facing South): A, B, C, and D.\n• Row 2 (facing North): E, F, G, and H.\n• A sits opposite E, who is not at an extreme end.\n• B sits second to the right of A.\n• G sits at one of the extreme ends.\n• H sits immediately to the left of E.\n• C sits opposite G.",
-      "prompt": "Which person sits immediately to the left of A (facing South)?",
-      "options": [
-        "D",
-        "C",
-        "B",
-        "None"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: For a person facing south, 'left' is towards the higher position number.\nStep-by-Step Solution: Row 1 is B(1), D(2), A(3), C(4). A is at position 3 and faces south, so its left is towards position 4, which holds C.\nShortcut: 3 + 1 = 4.\nExam Trap: Using the north-facing rule, which would give D.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-11": {
-      "id": "roh3-lr-11",
-      "section": "LR",
-      "topic": "Stack Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven boxes—Red, Green, Blue, Yellow, Orange, Purple, and White—are stacked one above another from Box 1 (bottom) to Box 7 (top).\n• The Blue box is placed on Box 4.\n• Exactly two boxes are placed between the Blue box and the Red box, which is placed above the Blue box.\n• The Green box is placed immediately below the Red box.\n• The Yellow box is placed immediately below the Green box.\n• The White box is placed immediately above the Purple box.\n• The Orange box is placed on Box 1.",
-      "prompt": "Which box is placed at the top (Box 7)?",
-      "options": [
-        "Green",
-        "Red",
-        "Yellow",
-        "Blue"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Anchor the fixed seats first, then fill the gap with the paired clues.\nStep-by-Step Solution: Blue is on Box 4, and Red is exactly two boxes above Blue, so Red is on Box 7. Green is immediately below Red, so Green is on Box 6; Yellow is immediately below Green, so Yellow is on Box 5. White is immediately above Purple and Boxes 1–3 are the only free seats, so Purple is on Box 2 and White on Box 3. Orange is on Box 1. The stack from the bottom is Orange, Purple, White, Blue, Yellow, Green, Red, so the top box is Red.\nShortcut: Build the Red–Green–Yellow column on Boxes 7, 6 and 5 first, then slot White–Purple beneath it.\nExam Trap: Reading Blue as the top box because the first clue names Box 4.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-12": {
-      "id": "roh3-lr-12",
-      "section": "LR",
-      "topic": "Stack Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven boxes—Red, Green, Blue, Yellow, Orange, Purple, and White—are stacked one above another from Box 1 (bottom) to Box 7 (top).\n• The Blue box is placed on Box 4.\n• Exactly two boxes are placed between the Blue box and the Red box, which is placed above the Blue box.\n• The Green box is placed immediately below the Red box.\n• The Yellow box is placed immediately below the Green box.\n• The White box is placed immediately above the Purple box.\n• The Orange box is placed on Box 1.",
-      "prompt": "Which box is placed on Box 3?",
-      "options": [
-        "Purple",
-        "White",
-        "Orange",
-        "Yellow"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Deduce the stack, then read the box at the requested level.\nStep-by-Step Solution: Red is on Box 7, Green on Box 6, Yellow on Box 5, Blue on Box 4, Orange on Box 1. White sits immediately above Purple, and the only consecutive pair left is Boxes 2–3, so Purple is on Box 2 and White on Box 3.\nShortcut: The White–Purple block is the last free pair, so it fills Boxes 2 and 3.\nExam Trap: Swapping White and Purple.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-13": {
-      "id": "roh3-lr-13",
-      "section": "LR",
-      "topic": "Stack Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven boxes—Red, Green, Blue, Yellow, Orange, Purple, and White—are stacked one above another from Box 1 (bottom) to Box 7 (top).\n• The Blue box is placed on Box 4.\n• Exactly two boxes are placed between the Blue box and the Red box, which is placed above the Blue box.\n• The Green box is placed immediately below the Red box.\n• The Yellow box is placed immediately below the Green box.\n• The White box is placed immediately above the Purple box.\n• The Orange box is placed on Box 1.",
-      "prompt": "How many boxes are placed between the Yellow box and the Purple box?",
-      "options": [
-        "3",
-        "2",
-        "1",
-        "4"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: With a settled stack, 'how many boxes between' is the level difference minus one.\nStep-by-Step Solution: Yellow is on Box 5 and Purple is on Box 2. The boxes between them are Box 4 (Blue) and Box 3 (White), which is two boxes.\nShortcut: 5 − 2 − 1 = 2.\nExam Trap: Reporting the difference 5 − 2 = 3.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-14": {
-      "id": "roh3-lr-14",
-      "section": "LR",
-      "topic": "Stack Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven boxes—Red, Green, Blue, Yellow, Orange, Purple, and White—are stacked one above another from Box 1 (bottom) to Box 7 (top).\n• The Blue box is placed on Box 4.\n• Exactly two boxes are placed between the Blue box and the Red box, which is placed above the Blue box.\n• The Green box is placed immediately below the Red box.\n• The Yellow box is placed immediately below the Green box.\n• The White box is placed immediately above the Purple box.\n• The Orange box is placed on Box 1.",
-      "prompt": "Which box is placed immediately above the Blue box?",
-      "options": [
-        "Green",
-        "Yellow",
-        "White",
-        "Red"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: 'Immediately above' is the next level up.\nStep-by-Step Solution: Blue is on Box 4, and the stack is Orange(1), Purple(2), White(3), Blue(4), Yellow(5), Green(6), Red(7). The box immediately above Box 4 is Box 5, which is Yellow.\nShortcut: Box 4 + 1 = Box 5 = Yellow.\nExam Trap: Answering Green, which sits above Yellow rather than above Blue.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-15": {
-      "id": "roh3-lr-15",
-      "section": "LR",
-      "topic": "Stack Puzzle",
-      "qtype": "mcq",
-      "passage": "Seven boxes—Red, Green, Blue, Yellow, Orange, Purple, and White—are stacked one above another from Box 1 (bottom) to Box 7 (top).\n• The Blue box is placed on Box 4.\n• Exactly two boxes are placed between the Blue box and the Red box, which is placed above the Blue box.\n• The Green box is placed immediately below the Red box.\n• The Yellow box is placed immediately below the Green box.\n• The White box is placed immediately above the Purple box.\n• The Orange box is placed on Box 1.",
-      "prompt": "Which box is placed on Box 2?",
-      "options": [
-        "Orange",
-        "Purple",
-        "White",
-        "Blue"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Deduce the stack and read off the level asked for.\nStep-by-Step Solution: Red(7), Green(6), Yellow(5), Blue(4), Orange(1) are fixed, and White immediately above Purple fills Boxes 3 and 2. Box 2 therefore holds Purple.\nShortcut: The White–Purple block has nowhere else to go.\nExam Trap: Answering White, which is on Box 3.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-16": {
-      "id": "roh3-lr-16",
-      "section": "LR",
-      "topic": "Conference Scheduling",
-      "qtype": "mcq",
-      "passage": "Four keynote speakers—Dr. Rao, Dr. Sen, Dr. Patel, and Dr. Nair—present on four distinct research topics (Quantum Computing, Synthetic Biology, Clean Fusion, Robotics) across four consecutive time slots (Slot 1, Slot 2, Slot 3, Slot 4).\n• Dr. Rao speaks in Slot 1 on Clean Fusion.\n• The session on Robotics is scheduled immediately before Dr. Patel.\n• Dr. Sen speaks on Synthetic Biology.\n• Slot 4 is dedicated to Quantum Computing.",
-      "prompt": "Who presents on Quantum Computing?",
-      "options": [
-        "Dr. Nair",
-        "Dr. Patel",
-        "Dr. Sen",
-        "Dr. Rao"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Scheduling Matrix.\n\nConference Scheduling Deduction:\n• Slots 1, 2, 3, 4.\n• Clue 1: 'Dr. Rao speaks in Slot 1 on Clean Fusion' ⇒ Slot 1: Dr. Rao — Clean Fusion.\n• Clue 4: 'Slot 4 is dedicated to Quantum Computing' ⇒ Slot 4 Topic = Quantum Computing.\n• Clue 3: 'Dr. Sen speaks on Synthetic Biology' ⇒ Dr. Sen must take Slot 2 or Slot 3 (since Slot 1 is Fusion and Slot 4 is Quantum).\n• Clue 2: 'Robotics is scheduled immediately before Dr. Patel':\n  - Topics available: Robotics, Synthetic Bio.\n  - Slots available for topic Robotics: Slot 2 or Slot 3.\n  - If Slot 2 is Robotics, then Dr. Patel speaks in Slot 3!\n  - Then Dr. Sen (Synthetic Bio) must speak in Slot 2... but Slot 2 is Robotics!\n  - Therefore, Slot 3 MUST be Robotics!\n  - Then Dr. Patel speaks in Slot 4 on Quantum Computing!\n  - And Slot 2 is Dr. Sen on Synthetic Biology!\n  - That leaves Dr. Nair for Slot 3 on Robotics!\n• Complete verified schedule:\n  - Slot 1: Dr. Rao — Clean Fusion\n  - Slot 2: Dr. Sen — Synthetic Biology\n  - Slot 3: Dr. Nair — Robotics\n  - Slot 4: Dr. Patel — Quantum Computing\n\nStep-by-step:\nSlot 4 is Quantum Computing. Since Robotics is in Slot 3 immediately before Dr. Patel, Dr. Patel speaks in Slot 4 on Quantum Computing.\n\nShortcut: Slot 4 = Dr. Patel.\n\nTrap: Answering Dr. Nair.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-17": {
-      "id": "roh3-lr-17",
-      "section": "LR",
-      "topic": "Conference Scheduling",
-      "qtype": "mcq",
-      "passage": "Four keynote speakers—Dr. Rao, Dr. Sen, Dr. Patel, and Dr. Nair—present on four distinct research topics (Quantum Computing, Synthetic Biology, Clean Fusion, Robotics) across four consecutive time slots (Slot 1, Slot 2, Slot 3, Slot 4).\n• Dr. Rao speaks in Slot 1 on Clean Fusion.\n• The session on Robotics is scheduled immediately before Dr. Patel.\n• Dr. Sen speaks on Synthetic Biology.\n• Slot 4 is dedicated to Quantum Computing.",
-      "prompt": "Which topic is presented in Slot 3?",
-      "options": [
-        "Synthetic Biology",
-        "Robotics",
-        "Quantum Computing",
-        "Clean Fusion"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Scheduling Matrix.\n\nConference Scheduling Deduction:\n• Slots 1, 2, 3, 4.\n• Clue 1: 'Dr. Rao speaks in Slot 1 on Clean Fusion' ⇒ Slot 1: Dr. Rao — Clean Fusion.\n• Clue 4: 'Slot 4 is dedicated to Quantum Computing' ⇒ Slot 4 Topic = Quantum Computing.\n• Clue 3: 'Dr. Sen speaks on Synthetic Biology' ⇒ Dr. Sen must take Slot 2 or Slot 3 (since Slot 1 is Fusion and Slot 4 is Quantum).\n• Clue 2: 'Robotics is scheduled immediately before Dr. Patel':\n  - Topics available: Robotics, Synthetic Bio.\n  - Slots available for topic Robotics: Slot 2 or Slot 3.\n  - If Slot 2 is Robotics, then Dr. Patel speaks in Slot 3!\n  - Then Dr. Sen (Synthetic Bio) must speak in Slot 2... but Slot 2 is Robotics!\n  - Therefore, Slot 3 MUST be Robotics!\n  - Then Dr. Patel speaks in Slot 4 on Quantum Computing!\n  - And Slot 2 is Dr. Sen on Synthetic Biology!\n  - That leaves Dr. Nair for Slot 3 on Robotics!\n• Complete verified schedule:\n  - Slot 1: Dr. Rao — Clean Fusion\n  - Slot 2: Dr. Sen — Synthetic Biology\n  - Slot 3: Dr. Nair — Robotics\n  - Slot 4: Dr. Patel — Quantum Computing\n\nStep-by-step:\nSlot 3 is dedicated to Robotics (presented by Dr. Nair).\n\nShortcut: Slot 3 = Robotics.\n\nTrap: Selecting Synthetic Biology (Slot 2).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-18": {
-      "id": "roh3-lr-18",
-      "section": "LR",
-      "topic": "Conference Scheduling",
-      "qtype": "mcq",
-      "passage": "Four keynote speakers—Dr. Rao, Dr. Sen, Dr. Patel, and Dr. Nair—present on four distinct research topics (Quantum Computing, Synthetic Biology, Clean Fusion, Robotics) across four consecutive time slots (Slot 1, Slot 2, Slot 3, Slot 4).\n• Dr. Rao speaks in Slot 1 on Clean Fusion.\n• The session on Robotics is scheduled immediately before Dr. Patel.\n• Dr. Sen speaks on Synthetic Biology.\n• Slot 4 is dedicated to Quantum Computing.",
-      "prompt": "In which time slot does Dr. Sen present?",
-      "options": [
-        "Slot 3",
-        "Slot 2",
-        "Slot 4",
-        "Slot 1"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Scheduling Matrix.\n\nConference Scheduling Deduction:\n• Slots 1, 2, 3, 4.\n• Clue 1: 'Dr. Rao speaks in Slot 1 on Clean Fusion' ⇒ Slot 1: Dr. Rao — Clean Fusion.\n• Clue 4: 'Slot 4 is dedicated to Quantum Computing' ⇒ Slot 4 Topic = Quantum Computing.\n• Clue 3: 'Dr. Sen speaks on Synthetic Biology' ⇒ Dr. Sen must take Slot 2 or Slot 3 (since Slot 1 is Fusion and Slot 4 is Quantum).\n• Clue 2: 'Robotics is scheduled immediately before Dr. Patel':\n  - Topics available: Robotics, Synthetic Bio.\n  - Slots available for topic Robotics: Slot 2 or Slot 3.\n  - If Slot 2 is Robotics, then Dr. Patel speaks in Slot 3!\n  - Then Dr. Sen (Synthetic Bio) must speak in Slot 2... but Slot 2 is Robotics!\n  - Therefore, Slot 3 MUST be Robotics!\n  - Then Dr. Patel speaks in Slot 4 on Quantum Computing!\n  - And Slot 2 is Dr. Sen on Synthetic Biology!\n  - That leaves Dr. Nair for Slot 3 on Robotics!\n• Complete verified schedule:\n  - Slot 1: Dr. Rao — Clean Fusion\n  - Slot 2: Dr. Sen — Synthetic Biology\n  - Slot 3: Dr. Nair — Robotics\n  - Slot 4: Dr. Patel — Quantum Computing\n\nStep-by-step:\nDr. Sen presents on Synthetic Biology in Slot 2.\n\nShortcut: Slot 2 = Dr. Sen.\n\nTrap: Selecting Slot 3.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-19": {
-      "id": "roh3-lr-19",
-      "section": "LR",
-      "topic": "Conference Scheduling",
-      "qtype": "mcq",
-      "passage": "Four keynote speakers—Dr. Rao, Dr. Sen, Dr. Patel, and Dr. Nair—present on four distinct research topics (Quantum Computing, Synthetic Biology, Clean Fusion, Robotics) across four consecutive time slots (Slot 1, Slot 2, Slot 3, Slot 4).\n• Dr. Rao speaks in Slot 1 on Clean Fusion.\n• The session on Robotics is scheduled immediately before Dr. Patel.\n• Dr. Sen speaks on Synthetic Biology.\n• Slot 4 is dedicated to Quantum Computing.",
-      "prompt": "Who speaks in Slot 3?",
-      "options": [
-        "Dr. Patel",
-        "Dr. Nair",
-        "Dr. Sen",
-        "Dr. Rao"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Scheduling Matrix.\n\nConference Scheduling Deduction:\n• Slots 1, 2, 3, 4.\n• Clue 1: 'Dr. Rao speaks in Slot 1 on Clean Fusion' ⇒ Slot 1: Dr. Rao — Clean Fusion.\n• Clue 4: 'Slot 4 is dedicated to Quantum Computing' ⇒ Slot 4 Topic = Quantum Computing.\n• Clue 3: 'Dr. Sen speaks on Synthetic Biology' ⇒ Dr. Sen must take Slot 2 or Slot 3 (since Slot 1 is Fusion and Slot 4 is Quantum).\n• Clue 2: 'Robotics is scheduled immediately before Dr. Patel':\n  - Topics available: Robotics, Synthetic Bio.\n  - Slots available for topic Robotics: Slot 2 or Slot 3.\n  - If Slot 2 is Robotics, then Dr. Patel speaks in Slot 3!\n  - Then Dr. Sen (Synthetic Bio) must speak in Slot 2... but Slot 2 is Robotics!\n  - Therefore, Slot 3 MUST be Robotics!\n  - Then Dr. Patel speaks in Slot 4 on Quantum Computing!\n  - And Slot 2 is Dr. Sen on Synthetic Biology!\n  - That leaves Dr. Nair for Slot 3 on Robotics!\n• Complete verified schedule:\n  - Slot 1: Dr. Rao — Clean Fusion\n  - Slot 2: Dr. Sen — Synthetic Biology\n  - Slot 3: Dr. Nair — Robotics\n  - Slot 4: Dr. Patel — Quantum Computing\n\nStep-by-step:\nSlot 3 is occupied by Dr. Nair presenting on Robotics.\n\nShortcut: Slot 3 = Dr. Nair.\n\nTrap: Answering Dr. Patel (Slot 4).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-20": {
-      "id": "roh3-lr-20",
-      "section": "LR",
-      "topic": "Conference Scheduling",
-      "qtype": "mcq",
-      "passage": "Four keynote speakers—Dr. Rao, Dr. Sen, Dr. Patel, and Dr. Nair—present on four distinct research topics (Quantum Computing, Synthetic Biology, Clean Fusion, Robotics) across four consecutive time slots (Slot 1, Slot 2, Slot 3, Slot 4).\n• Dr. Rao speaks in Slot 1 on Clean Fusion.\n• The session on Robotics is scheduled immediately before Dr. Patel.\n• Dr. Sen speaks on Synthetic Biology.\n• Slot 4 is dedicated to Quantum Computing.",
-      "prompt": "Which of the following speaker-topic pairs is correct?",
-      "options": [
-        "Dr. Patel — Synthetic Biology",
-        "Dr. Nair — Robotics",
-        "Dr. Sen — Quantum Computing",
-        "Dr. Rao — Robotics"
-      ],
-      "answer": 1,
-      "explanation": "Concept: Multi-attribute Scheduling Matrix.\n\nConference Scheduling Deduction:\n• Slots 1, 2, 3, 4.\n• Clue 1: 'Dr. Rao speaks in Slot 1 on Clean Fusion' ⇒ Slot 1: Dr. Rao — Clean Fusion.\n• Clue 4: 'Slot 4 is dedicated to Quantum Computing' ⇒ Slot 4 Topic = Quantum Computing.\n• Clue 3: 'Dr. Sen speaks on Synthetic Biology' ⇒ Dr. Sen must take Slot 2 or Slot 3 (since Slot 1 is Fusion and Slot 4 is Quantum).\n• Clue 2: 'Robotics is scheduled immediately before Dr. Patel':\n  - Topics available: Robotics, Synthetic Bio.\n  - Slots available for topic Robotics: Slot 2 or Slot 3.\n  - If Slot 2 is Robotics, then Dr. Patel speaks in Slot 3!\n  - Then Dr. Sen (Synthetic Bio) must speak in Slot 2... but Slot 2 is Robotics!\n  - Therefore, Slot 3 MUST be Robotics!\n  - Then Dr. Patel speaks in Slot 4 on Quantum Computing!\n  - And Slot 2 is Dr. Sen on Synthetic Biology!\n  - That leaves Dr. Nair for Slot 3 on Robotics!\n• Complete verified schedule:\n  - Slot 1: Dr. Rao — Clean Fusion\n  - Slot 2: Dr. Sen — Synthetic Biology\n  - Slot 3: Dr. Nair — Robotics\n  - Slot 4: Dr. Patel — Quantum Computing\n\nStep-by-step:\nComparing all options against the verified schedule:\n• Dr. Nair — Robotics: Correct!\n• Dr. Patel — Synthetic Biology: Incorrect (Patel is Quantum Computing).\n• Dr. Sen — Quantum Computing: Incorrect (Sen is Synthetic Biology).\n• Dr. Rao — Robotics: Incorrect (Rao is Clean Fusion).\n\nShortcut: Dr. Nair presented Robotics in Slot 3.\n\nTrap: Misreading the speaker name.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-21": {
-      "id": "roh3-lr-21",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Statements:\n1. No philosopher is dogmatic.\n2. All scientists are open-minded.\n3. Some philosophers are scientists.\n\nConclusions:\nI. Some scientists are not dogmatic.\nII. No scientist is dogmatic.",
-      "options": [
-        "Both conclusions follow",
-        "Only conclusion II follows",
-        "Only conclusion I follows",
-        "Neither follows"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Categorical Syllogisms with Universal Negative and Particular Overlap.\n\nStep-by-step:\n• Statement 3 tells us an intersection exists between Philosophers and Scientists (P ∩ S ≠ ∅).\n• Statement 1 tells us Philosophers and Dogmatic people are completely disjoint (P ∩ D = ∅).\n• Therefore, those scientists who are philosophers can never be dogmatic.\n• This proves Conclusion I: 'Some scientists are not dogmatic' is definitely valid!\n• Conclusion II ('No scientist is dogmatic') does not follow because scientists who are not philosophers could potentially be dogmatic.\n• Therefore, only conclusion I follows.\n\nShortcut: The philosophers who are scientists cannot be dogmatic ⇒ Some scientists are not dogmatic.\n\nTrap: Generalizing Conclusion I to all scientists (Conclusion II).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-22": {
-      "id": "roh3-lr-22",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Statements:\n1. Some matrices are vectors.\n2. All vectors are tensors.\n\nConclusions:\nI. All matrices being tensors is a possibility.\nII. Some tensors are matrices.",
-      "options": [
-        "Only conclusion II follows",
-        "Only conclusion I follows",
-        "Both conclusions I and II follow",
-        "Neither follows"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Modal Possibility in Syllogistic Deduction.\n\nStep-by-step:\n• Statement 1 & 2: Matrices overlap with Vectors, which are entirely inside Tensors. Therefore, Matrices must overlap with Tensors (Some tensors are matrices). Hence Conclusion II definitely follows!\n• Conclusion I explores a possibility: Can the entire circle of Matrices be contained inside Tensors? Yes, expanding Matrices to be inside Tensors does not violate any premise.\n• Therefore, both conclusions I and II follow.\n\nShortcut: Definite intersection validates II; absence of negative premise validates I as a possibility.\n\nTrap: Rejecting possibility conclusions when they are not contradicted by premises.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-23": {
-      "id": "roh3-lr-23",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A retail bank noticed that customers who use its mobile application log fewer customer service complaints than customers who visit physical branches. The management concluded that the mobile app provides superior customer satisfaction.\nWhich of the following, if true, most seriously weakens management's conclusion?",
-      "options": [
-        "Physical branch tellers handle complex cash deposit transactions.",
-        "The mobile app receives regular software security updates.",
-        "Customers who experience frustrating glitches on the mobile app tend to abandon their accounts silently rather than filing complaints.",
-        "Older customers prefer physical branches over digital apps."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Survivorship / Reporting Bias Weakener.\n\nStep-by-step:\n• Bank's logic: Fewer filed complaints = Superior satisfaction.\n• To weaken: Show that low complaints reflect dissatisfaction leading to silent attrition rather than true satisfaction.\n• Option A shows that dissatisfied app users simply quit silently without filing complaints, making the low complaint count an illusion of satisfaction.\n\nShortcut: Low complaints = silent churn, not high satisfaction.\n\nTrap: Choosing customer demographic preferences (irrelevant to reporting mechanism).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-24": {
-      "id": "roh3-lr-24",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A hospital network introduced mandatory checklist protocols in operating rooms and observed a 40% decline in post-surgical infections over the next six months. The surgical director claims the checklists caused the decline.\nWhich of the following, if true, most strongly supports the director's claim?",
-      "options": [
-        "The hospital also upgraded its cafeteria menu during the same period.",
-        "Surgical staff initially resisted the implementation of checklists.",
-        "In peer hospitals in the same region where no checklist protocols were introduced, post-surgical infection rates remained completely unchanged over the same period.",
-        "Patient volume increased by 5% over the six months."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Causal Support via Regional Control Group.\n\nStep-by-step:\n• Claim: Checklists caused the infection decline.\n• To support: Rule out broader temporal confounding factors (e.g. regional weather or antibiotic improvements).\n• Demonstrating that peer hospitals without checklists saw unchanged infection rates isolates the checklists as the causal driver.\n\nShortcut: Unchanged control group isolates the causal variable.\n\nTrap: Irrelevant cafeteria changes or staff complaints.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-25": {
-      "id": "roh3-lr-25",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "In the argument: '[High inflation erodes consumer purchasing power.] Therefore, central banks must raise interest rates, [even though higher borrowing costs temporarily slow economic growth].'\nThe two bracketed portions play which of the following roles?",
-      "options": [
-        "Both are competing conclusions.",
-        "The first is the main conclusion; the second is supporting evidence.",
-        "The first is a factual premise supporting the main conclusion; the second is an acknowledged concession.",
-        "The first is a concession; the second is the main conclusion."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Argument Structure & Boldface Analysis.\n\nStep-by-step:\n• '[High inflation erodes consumer purchasing power]' serves as an objective factual premise justifying policy intervention.\n• Main conclusion: 'Therefore, central banks must raise interest rates'.\n• '[even though higher borrowing costs temporarily slow economic growth]' functions as an explicit concession acknowledging an adverse trade-off.\n• Option A accurately maps both roles.\n\nShortcut: First is premise, second is concession.\n\nTrap: Confusing the premise with the conclusion.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-26": {
-      "id": "roh3-lr-26",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A surveyor walks 15 m South, then turns East and walks 20 m. He then turns North and walks 30 m, and finally turns West and walks 20 m. In which direction is he now relative to his starting point?",
-      "options": [
-        "East",
-        "South",
-        "North",
-        "North-East"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Vector Displacement on Cartesian Grid.\n\nStep-by-step:\n• Start at (0, 0).\n• 15 m South: (0, −15).\n• 20 m East: (+20, −15).\n• 30 m North: (+20, −15 + 30) = (+20, +15).\n• 20 m West: (+20 − 20, +15) = (0, +15).\n• Final coordinate is (0, +15).\n• Relative to starting point (0, 0), he is exactly 15 m due North!\n\nShortcut: East 20 m and West 20 m cancel out. South 15 m and North 30 m leave +15 m North.\n\nTrap: Answering North-East (East-West motion completely canceled).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-27": {
-      "id": "roh3-lr-27",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "One morning after sunrise, Suresh was standing facing a pole. The shadow of the pole fell exactly to his right. Which direction was Suresh facing?",
-      "options": [
-        "East",
-        "North",
-        "South",
-        "West"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Solar Shadow Geometry.\n\nStep-by-step:\n• In the morning, the Sun rises in the East.\n• Therefore, shadows of all vertical objects fall towards the WEST.\n• The pole's shadow fell to Suresh's RIGHT.\n• This means Suresh's RIGHT side points WEST.\n• If a person's right is West, their left is East, their back is North, and they are facing SOUTH!\n• Therefore, Suresh was facing South.\n\nShortcut: Morning shadow is West. Right = West ⇒ Facing South.\n\nTrap: Answering North (if facing North, right would be East).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-28": {
-      "id": "roh3-lr-28",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "A cyclist facing West turns 45° clockwise, then 180° in the same direction, and finally 270° anticlockwise. Which direction is the cyclist facing now?",
-      "options": [
-        "South-East",
-        "South",
-        "South-West",
-        "North-West"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Net Angular Orientation.\n\nStep-by-step:\n• Initial: West (270°).\n• Net rotation = +45° + 180° − 270° = −45°.\n• 45° anticlockwise from West points directly South-West.\n\nShortcut: West minus 45° = South-West.\n\nTrap: Rotating clockwise.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-29": {
-      "id": "roh3-lr-29",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Looking at a portrait, Ananya says: 'His father is the only son of my father's father.' How is the person in the portrait related to Ananya?",
-      "options": [
-        "Cousin",
-        "Father",
-        "Brother",
-        "Uncle"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Generation Traversal in Blood Relations.\n\nStep-by-step:\n• 'My father's father' = Ananya's paternal grandfather.\n• 'The only son of my grandfather' = Ananya's father (since he is the only son).\n• 'His father is [Ananya's father]'.\n• If the portrait's father is Ananya's father, the male person in the portrait is Ananya's brother!\n\nShortcut: Grandfather's only son = Father. Portrait's father is my father ⇒ Portrait is my brother.\n\nTrap: Answering father (the clue says 'His father is my father').",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-30": {
-      "id": "roh3-lr-30",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "If 'A # B' means A is the daughter of B, and 'A @ B' means A is the brother of B. Which of the following expressions shows that P is the grandmother of S?",
-      "options": [
-        "P # R # S",
-        "S @ R # P",
-        "S # R # P",
-        "S # R @ P"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: Read each coded expression as a chain of relationships and check the one the question asks for.\nStep-by-Step Solution: 'A # B' means A is the daughter of B, so the left-hand name is the child and the right-hand name is the parent. We want P to be the grandmother of S, i.e. a chain of two mother-links ending at P. 'S # R # P' reads: S is the daughter of R, and R is the daughter of P. That makes P the mother of R and the grandmother of S. The other options either put P at the wrong end ('P # R # S' makes P the child of R) or use @ ('S @ R # P', 'S # R @ P'), which puts a brother in the chain and breaks the grandmother relationship.\nShortcut: Grandmother needs two '#' links in a row, with P on the right: S # R # P.\nExam Trap: Picking 'P # R # S', which has the right shape but points the relationship the wrong way.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-31": {
-      "id": "roh3-lr-31",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "In a family of seven members, M is the brother of N and son of P. Q is the daughter of R, who is married to P. S is the sister-in-law of M. How is Q related to M?",
-      "options": [
-        "Mother",
-        "Cousin",
-        "Sister",
-        "Aunt"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Sibling & Parental Linkage.\n\nStep-by-step:\n• P and R are married.\n• M is the son of P, so M is the child of both P and R.\n• Q is the daughter of R, so Q is also the child of both P and R.\n• Since both M and Q are children of the same married couple P and R, Q is M's sister!\n\nShortcut: Q is daughter of R; M is son of R's spouse P. Sibling relationship: Q is sister of M.\n\nTrap: Confusing in-laws with direct siblings.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-32": {
-      "id": "roh3-lr-32",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "If 'ORBIT' is coded as 'ROBTI', how is 'PRISM' coded in that same transposition cipher?",
-      "options": [
-        "RPMIS",
-        "RPSMI",
-        "RPIMS",
-        "RPSIM"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Pairwise Transposition Cipher.\n\nStep-by-step:\nAnalyze ORBIT → ROBTI:\n• Pair 1 (Letters 1 & 2): O, R swap to R, O.\n• Letter 3 (Middle): B stays B.\n• Pair 2 (Letters 4 & 5): I, T swap to T, I.\nPattern: Swap (1, 2), keep 3, swap (4, 5).\n\nApply to PRISM:\n• Pair 1: P, R swap to R, P.\n• Letter 3: I stays I.\n• Pair 2: S, M swap to M, S.\nResult: RPIMS.\n\nShortcut: (P,R)→RP, I→I, (S,M)→MS ⇒ RPIMS.\n\nTrap: Reversing the entire word (MSIRP).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-33": {
-      "id": "roh3-lr-33",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "If 'CAT' is coded as 24 and 'DOG' is coded as 26, how is 'PIG' coded?",
-      "options": [
-        "30",
-        "34",
-        "32",
-        "36"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Positional Alphabet Value Summation.\n\nStep-by-step:\n• CAT = C(3) + A(1) + T(20) = 24.\n• DOG = D(4) + O(15) + G(7) = 26.\n• PIG = P(16) + I(9) + G(7) = 32.\n\nShortcut: 16 + 9 + 7 = 32. Solved in 5 seconds!\n\nTrap: Multiplying letter values.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-34": {
-      "id": "roh3-lr-34",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Find the next letter in the series: A, C, F, J, O, ?",
-      "options": [
-        "T",
-        "V",
-        "U",
-        "W"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Triangular Increasing Step Progression.\n\nStep-by-step:\n• A (1) to C (3): +2\n• C (3) to F (6): +3\n• F (6) to J (10): +4\n• J (10) to O (15): +5\n• The step increases by 1 each time (+2, +3, +4, +5, +6).\n• Next step = +6.\n• O (15) + 6 = 21 → U.\n\nShortcut: 15 + 6 = 21 (U).\n\nTrap: Adding +5 again (giving T).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-35": {
-      "id": "roh3-lr-35",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Find the missing number in the series: 3, 7, 16, 35, 74, ?",
-      "options": [
-        "150",
-        "148",
-        "153",
-        "155"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Combined Recurrence Relation: T_n = 2 · T_{n−1} + n.\n\nStep-by-step:\n• 3 × 2 + 1 = 7\n• 7 × 2 + 2 = 16\n• 16 × 2 + 3 = 35\n• 35 × 2 + 4 = 74\n• Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5.\n• Next term = 74 × 2 + 5 = 148 + 5 = 153.\n\nShortcut: 74 × 2 + 5 = 153.\n\nTrap: Forgetting to increment the added integer.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-36": {
-      "id": "roh3-lr-36",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Find the next term in the series: 2, 9, 28, 65, 126, ?",
-      "options": [
-        "216",
-        "215",
-        "217",
-        "218"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Cubic Progression with Constant Offset: T_n = n³ + 1.\n\nStep-by-step:\n• 1³ + 1 = 2\n• 2³ + 1 = 9\n• 3³ + 1 = 28\n• 4³ + 1 = 65\n• 5³ + 1 = 126\n• Next term for n = 6: 6³ + 1 = 216 + 1 = 217.\n\nShortcut: 6³ + 1 = 217. Solved in 3 seconds!\n\nTrap: Selecting 216 (which is 6³, forgetting to add 1).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-37": {
-      "id": "roh3-lr-37",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "If '+' means '×', '−' means '÷', '×' means '+', and '÷' means '−', what is the value of: 16 × 8 − 4 + 2 ÷ 8?",
-      "options": [
-        "10",
-        "14",
-        "12",
-        "16"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Operator Substitution and BODMAS Hierarchy.\n\nStep-by-step:\nOriginal: 16 × 8 − 4 + 2 ÷ 8\nSubstitute operators:\n• '×' becomes '+'\n• '−' becomes '÷'\n• '+' becomes '×'\n• '÷' becomes '−'\nExpression becomes: 16 + 8 ÷ 4 × 2 − 8\nApply BODMAS:\n1. Division: 8 ÷ 4 = 2\n2. Multiplication: 2 × 2 = 4\n3. Addition & Subtraction: 16 + 4 − 8 = 20 − 8 = 12.\nResult = 12.\n\nShortcut: 16 + (8/4 × 2) − 8 = 16 + 4 − 8 = 12.\n\nTrap: Evaluating left to right without respecting operator precedence.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-38": {
-      "id": "roh3-lr-38",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Select the pair that shares the same relationship as 8 : 68 ::",
-      "options": [
-        "6 : 38",
-        "7 : 50",
-        "9 : 85",
-        "10 : 102"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Number Relationship: n : n² + 4.\n\nStep-by-step:\n• 8 : 68 corresponds to 8 : 8² + 4 = 64 + 4 = 68.\n• Test options for n² + 4:\n  - 9 : 9² + 4 = 81 + 4 = 85. (Matches!)\n  - 7 : 7² + 4 = 53 ≠ 50.\n  - 6 : 6² + 4 = 40 ≠ 38.\n• Pair 9 : 85 shares the exact same rule.\n\nShortcut: 8² + 4 = 68; 9² + 4 = 85.\n\nTrap: Assuming n × 8 + 4 (8×8+4=68, but 9×8+4=76).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-39": {
-      "id": "roh3-lr-39",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Which of the following Venn diagrams best represents the relationship between: 'Engineers, Software Developers, and Musicians'?",
-      "options": [
-        "Three mutually concentric circles",
-        "Three completely disjoint circles",
-        "A circle for Software Developers entirely inside Engineers, intersecting with Musicians",
-        "Two disjoint circles both inside a third circle"
-      ],
-      "answer": 2,
-      "explanation": "Concept: Venn Diagram Classification Logic.\n\nStep-by-step:\n• Software Developers are a specific subset of Engineers (all software developers are engineers in professional categorization).\n• A Musician is an independent artistic skill: some software developers/engineers can be musicians, and some musicians are neither.\n• Correct diagram: Software Developers is a circle entirely inside Engineers, and Musicians is an intersecting circle overlapping both!\n\nShortcut: Developers ⊆ Engineers; Musicians intersects both.\n\nTrap: Treating Developers and Engineers as disjoint.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-lr-40": {
-      "id": "roh3-lr-40",
-      "section": "LR",
-      "topic": "Logical Reasoning",
-      "qtype": "mcq",
-      "prompt": "Economic data shows that in countries with flexible labor laws, employers hire more full-time staff during expansions and fire staff faster during recessions. In countries with rigid labor laws, hiring is sluggish during expansions and informal temporary contracting surges.\nWhich of the following is most strongly supported by the statement above?",
-      "options": [
-        "Informal contracting produces superior workplace safety.",
-        "Flexible labor laws guarantee higher median wages during recessions.",
-        "Rigid labor laws discourage employers from creating formal full-time jobs during economic upswings.",
-        "Countries with rigid labor laws experience shorter recessions."
-      ],
-      "answer": 2,
-      "explanation": "Concept: Critical Reasoning - Direct Valid Inference.\n\nStep-by-step:\n• Text directly states: 'In countries with rigid labor laws, hiring is sluggish during expansions and informal temporary contracting surges.'\n• This directly supports: Rigid labor laws discourage formal full-time hiring during upswings (as employers fear being unable to downsize later).\n• Other options make unstated claims about wages, safety, or recession duration.\n\nShortcut: Sluggish hiring during expansions = rigid laws discourage formal hiring.\n\nTrap: Extrapolating beyond stated facts to wage rates.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-01": {
-      "id": "roh3-va-01",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "Sovereign wealth funds (SWFs)—state-owned investment vehicles funded by commodity royalties or foreign exchange surpluses—have evolved from passive asset-allocators into assertive instruments of geoeconomic statecraft. Historically, institutions like the Abu Dhabi Investment Authority or Norway’s Government Pension Fund Global operated under an unwritten truce with recipient Western markets: in exchange for unfettered access to blue-chip equities and sovereign debt, SWFs pledged strict adherence to commercial rate-of-return maximization, disavowing political intervention in boardrooms.\n\nThis depoliticized architecture has fractured amid intense multipolar rivalry. Major sovereign capital pools from the Gulf and East Asia increasingly bypass public market indexation, deploying bilateral equity checks directly into critical dual-use technologies: advanced semiconductors, AI compute clusters, satellite telecommunications, and rare-earth supply chains. By converting hydro-carbon windfalls into controlling stakes in frontier technological infrastructure, sovereign sponsors secure technological transfer and diplomatic leverage that traditional state diplomacy cannot achieve.\n\nHowever, this financialized statecraft provokes growing regulatory resistance in host nations. Western cross-border investment screening mechanisms, such as the Committee on Foreign Investment in the United States (CFIUS), increasingly treat sovereign capital as potential Trojan horses for foreign state influence. Western recipients face a difficult policy trade-off: rejecting sovereign equity starves domestic capital-intensive deep-tech ventures of funding, whereas accepting it risks transferring national strategic intellectual property to foreign state sponsors.",
-      "prompt": "According to the passage, how has the operational strategy of major sovereign wealth funds fundamentally shifted in recent years?",
-      "options": [
-        "From bilateral technology stakes to broad index-tracking public equities",
-        "From international investments to exclusively domestic public works projects",
-        "From passive commercial portfolio investing to proactive strategic investments in dual-use technologies and national infrastructure",
-        "From long-term equity holdings to short-term speculative currency trading"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Core Strategic Shift Identification.\n\nStep-by-step:\n• Paragraph 1 describes the historical role: passive asset-allocators adhering strictly to commercial rate-of-return maximization.\n• Paragraph 2 details the modern pivot: bypassing public indexation to deploy direct equity into critical dual-use technologies (AI, chips, satellites) for diplomatic leverage and technology transfer.\n• Matches Option A: from passive commercial investing to proactive strategic investments in dual-use tech.\n\nExam Trap: Choosing Option C, which completely reverses the direction of the shift.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-02": {
-      "id": "roh3-va-02",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "Sovereign wealth funds (SWFs)—state-owned investment vehicles funded by commodity royalties or foreign exchange surpluses—have evolved from passive asset-allocators into assertive instruments of geoeconomic statecraft. Historically, institutions like the Abu Dhabi Investment Authority or Norway’s Government Pension Fund Global operated under an unwritten truce with recipient Western markets: in exchange for unfettered access to blue-chip equities and sovereign debt, SWFs pledged strict adherence to commercial rate-of-return maximization, disavowing political intervention in boardrooms.\n\nThis depoliticized architecture has fractured amid intense multipolar rivalry. Major sovereign capital pools from the Gulf and East Asia increasingly bypass public market indexation, deploying bilateral equity checks directly into critical dual-use technologies: advanced semiconductors, AI compute clusters, satellite telecommunications, and rare-earth supply chains. By converting hydro-carbon windfalls into controlling stakes in frontier technological infrastructure, sovereign sponsors secure technological transfer and diplomatic leverage that traditional state diplomacy cannot achieve.\n\nHowever, this financialized statecraft provokes growing regulatory resistance in host nations. Western cross-border investment screening mechanisms, such as the Committee on Foreign Investment in the United States (CFIUS), increasingly treat sovereign capital as potential Trojan horses for foreign state influence. Western recipients face a difficult policy trade-off: rejecting sovereign equity starves domestic capital-intensive deep-tech ventures of funding, whereas accepting it risks transferring national strategic intellectual property to foreign state sponsors.",
-      "prompt": "The 'difficult policy trade-off' faced by Western host nations refers to the tension between:",
-      "options": [
-        "regulating social media platforms versus protecting free expression",
-        "balancing fiscal austerity with public healthcare spending",
-        "attracting vital capital for domestic deep-tech firms versus preventing the loss of strategic intellectual property to foreign states",
-        "lowering interest rates to spur growth versus raising them to control inflation"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Textual Dilemma Identification.\n\nStep-by-step:\n• The final sentence states the dilemma: 'rejecting sovereign equity starves domestic capital-intensive deep-tech ventures of funding, whereas accepting it risks transferring national strategic intellectual property to foreign state sponsors.'\n• Option A mirrors this exact balance between funding domestic tech and protecting strategic IP.\n\nExam Trap: Selecting standard macroeconomic dilemmas (inflation/interest rates) not present in the text.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-03": {
-      "id": "roh3-va-03",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "Sovereign wealth funds (SWFs)—state-owned investment vehicles funded by commodity royalties or foreign exchange surpluses—have evolved from passive asset-allocators into assertive instruments of geoeconomic statecraft. Historically, institutions like the Abu Dhabi Investment Authority or Norway’s Government Pension Fund Global operated under an unwritten truce with recipient Western markets: in exchange for unfettered access to blue-chip equities and sovereign debt, SWFs pledged strict adherence to commercial rate-of-return maximization, disavowing political intervention in boardrooms.\n\nThis depoliticized architecture has fractured amid intense multipolar rivalry. Major sovereign capital pools from the Gulf and East Asia increasingly bypass public market indexation, deploying bilateral equity checks directly into critical dual-use technologies: advanced semiconductors, AI compute clusters, satellite telecommunications, and rare-earth supply chains. By converting hydro-carbon windfalls into controlling stakes in frontier technological infrastructure, sovereign sponsors secure technological transfer and diplomatic leverage that traditional state diplomacy cannot achieve.\n\nHowever, this financialized statecraft provokes growing regulatory resistance in host nations. Western cross-border investment screening mechanisms, such as the Committee on Foreign Investment in the United States (CFIUS), increasingly treat sovereign capital as potential Trojan horses for foreign state influence. Western recipients face a difficult policy trade-off: rejecting sovereign equity starves domestic capital-intensive deep-tech ventures of funding, whereas accepting it risks transferring national strategic intellectual property to foreign state sponsors.",
-      "prompt": "Why does the author characterize sovereign capital as being viewed as 'potential Trojan horses'?",
-      "options": [
-        "Because foreign state investors refuse to pay local corporate taxes",
-        "Because sovereign wealth funds frequently declare bankruptcy without warning",
-        "Because commercial investments may conceal strategic, political, and intelligence objectives of foreign sponsor states",
-        "Because sovereign wealth funds only invest in outdated wooden manufacturing technology"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Metaphor Analysis in Context.\n\nStep-by-step:\n• A 'Trojan horse' denotes an ostensibly benign gift concealing an adversarial threat.\n• In Paragraph 3, CFIUS views foreign state equity as a Trojan horse because seemingly commercial investments could be used as vehicles to access sensitive national infrastructure and covert state influence.\n• Option A correctly captures this hidden strategic objective.\n\nExam Trap: Interpreting the metaphor literally or regarding tax compliance.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-04": {
-      "id": "roh3-va-04",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "Sovereign wealth funds (SWFs)—state-owned investment vehicles funded by commodity royalties or foreign exchange surpluses—have evolved from passive asset-allocators into assertive instruments of geoeconomic statecraft. Historically, institutions like the Abu Dhabi Investment Authority or Norway’s Government Pension Fund Global operated under an unwritten truce with recipient Western markets: in exchange for unfettered access to blue-chip equities and sovereign debt, SWFs pledged strict adherence to commercial rate-of-return maximization, disavowing political intervention in boardrooms.\n\nThis depoliticized architecture has fractured amid intense multipolar rivalry. Major sovereign capital pools from the Gulf and East Asia increasingly bypass public market indexation, deploying bilateral equity checks directly into critical dual-use technologies: advanced semiconductors, AI compute clusters, satellite telecommunications, and rare-earth supply chains. By converting hydro-carbon windfalls into controlling stakes in frontier technological infrastructure, sovereign sponsors secure technological transfer and diplomatic leverage that traditional state diplomacy cannot achieve.\n\nHowever, this financialized statecraft provokes growing regulatory resistance in host nations. Western cross-border investment screening mechanisms, such as the Committee on Foreign Investment in the United States (CFIUS), increasingly treat sovereign capital as potential Trojan horses for foreign state influence. Western recipients face a difficult policy trade-off: rejecting sovereign equity starves domestic capital-intensive deep-tech ventures of funding, whereas accepting it risks transferring national strategic intellectual property to foreign state sponsors.",
-      "prompt": "The author’s overarching tone throughout the passage can best be described as:",
-      "options": [
-        "triumphant and uncritical",
-        "moralistic and alarmist",
-        "analytically objective and politically realistic",
-        "cynical and dismissive"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Authorial Tone Synthesis.\n\nStep-by-step:\n• The passage explains institutional shifts, economic incentives, and national security trade-offs using measured, analytical language without hyperbole.\n• It provides a clear-eyed structural assessment of geoeconomic realism.\n• Tone: Analytically objective and politically realistic.\n\nExam Trap: Confusing serious geopolitical critique with alarmism.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-05": {
-      "id": "roh3-va-05",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In evolutionary anthropology, the 'social brain hypothesis' posits that the extraordinary expansion of the human neocortex was driven primarily by the cognitive computational demands of navigating complex social alliances, rather than ecological problem-solving. Formulated by Robin Dunbar, this hypothesis established a direct empirical correlation between primate neocortex volume and maximum cohesive social group size. Extrapolated to humans, this metric yields 'Dunbar’s Number'—a cognitive ceiling of roughly 150 individuals with whom an individual can maintain stable, reciprocated, and emotionally cohesive social relationships.\n\nThe explosive proliferation of algorithmic social media platforms over the past two decades appeared, at first glance, to render this evolutionary boundary obsolete. Online networks effortlessly allow users to amass thousands of asynchronous digital connections. Technologists heralded this hyper-connectivity as the dawn of unprecedented global community solidarity.\n\nHowever, contemporary social psychology reveals that digital platforms have expanded social reach while simultaneously degrading relational depth. While broadcast bandwidth is functionally limitless, human cognitive and emotional bandwidth—the time, empathetic energy, and shared vulnerability required to sustain genuine reciprocity—remains neurobiologically fixed at Dunbar's limit. As human attention is atomized across thousands of superficial parasocial nodes, social cohesion frays, giving rise to acute epidemics of loneliness and polarized affective tribalism.",
-      "prompt": "According to the passage, the 'social brain hypothesis' claims that human brain expansion was primarily propelled by:",
-      "options": [
-        "the biological requirement of navigating harsh climate variations",
-        "the mechanical necessity of fabricating stone hunting tools",
-        "the computational demands of managing complex social networks and group alliances",
-        "the evolutionary pressure to develop formal written languages"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Key Theory Premise.\n\nStep-by-step:\n• Paragraph 1 explicitly states: 'the extraordinary expansion of the human neocortex was driven primarily by the cognitive computational demands of navigating complex social alliances, rather than ecological problem-solving.'\n• Option A directly matches.\n\nExam Trap: Choosing physical toolmaking or climate navigation, which the text explicitly contrasts against social computation.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-06": {
-      "id": "roh3-va-06",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In evolutionary anthropology, the 'social brain hypothesis' posits that the extraordinary expansion of the human neocortex was driven primarily by the cognitive computational demands of navigating complex social alliances, rather than ecological problem-solving. Formulated by Robin Dunbar, this hypothesis established a direct empirical correlation between primate neocortex volume and maximum cohesive social group size. Extrapolated to humans, this metric yields 'Dunbar’s Number'—a cognitive ceiling of roughly 150 individuals with whom an individual can maintain stable, reciprocated, and emotionally cohesive social relationships.\n\nThe explosive proliferation of algorithmic social media platforms over the past two decades appeared, at first glance, to render this evolutionary boundary obsolete. Online networks effortlessly allow users to amass thousands of asynchronous digital connections. Technologists heralded this hyper-connectivity as the dawn of unprecedented global community solidarity.\n\nHowever, contemporary social psychology reveals that digital platforms have expanded social reach while simultaneously degrading relational depth. While broadcast bandwidth is functionally limitless, human cognitive and emotional bandwidth—the time, empathetic energy, and shared vulnerability required to sustain genuine reciprocity—remains neurobiologically fixed at Dunbar's limit. As human attention is atomized across thousands of superficial parasocial nodes, social cohesion frays, giving rise to acute epidemics of loneliness and polarized affective tribalism.",
-      "prompt": "Why does the author argue that social media platforms failed to overcome Dunbar’s Number?",
-      "options": [
-        "Because users deliberately choose to delete their online accounts every year.",
-        "Because internet infrastructure is incapable of supporting more than 150 simultaneous connections.",
-        "Because human emotional and cognitive bandwidth for reciprocal empathy remains neurobiologically constrained despite limitless digital connectivity.",
-        "Because algorithm engineers intentionally program social media apps to cap friend lists at 150."
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Mechanism of Failure.\n\nStep-by-step:\n• Paragraph 3 explains: 'While broadcast bandwidth is functionally limitless, human cognitive and emotional bandwidth—the time, empathetic energy, and shared vulnerability required to sustain genuine reciprocity—remains neurobiologically fixed at Dunbar's limit.'\n• Broad connectivity does not expand emotional/empathetic capacity.\n\nExam Trap: Conflating biological cognitive limits with technological server bandwidth.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-07": {
-      "id": "roh3-va-07",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In evolutionary anthropology, the 'social brain hypothesis' posits that the extraordinary expansion of the human neocortex was driven primarily by the cognitive computational demands of navigating complex social alliances, rather than ecological problem-solving. Formulated by Robin Dunbar, this hypothesis established a direct empirical correlation between primate neocortex volume and maximum cohesive social group size. Extrapolated to humans, this metric yields 'Dunbar’s Number'—a cognitive ceiling of roughly 150 individuals with whom an individual can maintain stable, reciprocated, and emotionally cohesive social relationships.\n\nThe explosive proliferation of algorithmic social media platforms over the past two decades appeared, at first glance, to render this evolutionary boundary obsolete. Online networks effortlessly allow users to amass thousands of asynchronous digital connections. Technologists heralded this hyper-connectivity as the dawn of unprecedented global community solidarity.\n\nHowever, contemporary social psychology reveals that digital platforms have expanded social reach while simultaneously degrading relational depth. While broadcast bandwidth is functionally limitless, human cognitive and emotional bandwidth—the time, empathetic energy, and shared vulnerability required to sustain genuine reciprocity—remains neurobiologically fixed at Dunbar's limit. As human attention is atomized across thousands of superficial parasocial nodes, social cohesion frays, giving rise to acute epidemics of loneliness and polarized affective tribalism.",
-      "prompt": "The author’s primary purpose in contrasting 'broadcast bandwidth' with 'emotional bandwidth' is to:",
-      "options": [
-        "demonstrate that primates have superior communication skills to humans",
-        "advocate for faster fiber-optic broadband speeds",
-        "distinguish between technological communication capacity and biological human relational limits",
-        "prove that language evolved after the invention of smartphones"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Rhetorical Distinction Function.\n\nStep-by-step:\n• Broadcast bandwidth refers to technology's ability to send data to millions.\n• Emotional bandwidth refers to the human biological limit of care and reciprocity (~150).\n• The contrast illustrates that technology cannot expand our evolutionary biology.\n\nExam Trap: Taking 'bandwidth' purely as an internet engineering term.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-08": {
-      "id": "roh3-va-08",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "In evolutionary anthropology, the 'social brain hypothesis' posits that the extraordinary expansion of the human neocortex was driven primarily by the cognitive computational demands of navigating complex social alliances, rather than ecological problem-solving. Formulated by Robin Dunbar, this hypothesis established a direct empirical correlation between primate neocortex volume and maximum cohesive social group size. Extrapolated to humans, this metric yields 'Dunbar’s Number'—a cognitive ceiling of roughly 150 individuals with whom an individual can maintain stable, reciprocated, and emotionally cohesive social relationships.\n\nThe explosive proliferation of algorithmic social media platforms over the past two decades appeared, at first glance, to render this evolutionary boundary obsolete. Online networks effortlessly allow users to amass thousands of asynchronous digital connections. Technologists heralded this hyper-connectivity as the dawn of unprecedented global community solidarity.\n\nHowever, contemporary social psychology reveals that digital platforms have expanded social reach while simultaneously degrading relational depth. While broadcast bandwidth is functionally limitless, human cognitive and emotional bandwidth—the time, empathetic energy, and shared vulnerability required to sustain genuine reciprocity—remains neurobiologically fixed at Dunbar's limit. As human attention is atomized across thousands of superficial parasocial nodes, social cohesion frays, giving rise to acute epidemics of loneliness and polarized affective tribalism.",
-      "prompt": "Which of the following scenarios best exemplifies the central paradox described in the final paragraph?",
-      "options": [
-        "A remote indigenous tribe with 120 members collaborating on communal farming.",
-        "A software engineer who has zero online accounts and maintains five lifelong childhood friendships.",
-        "A digital influencer with 500,000 online followers experiencing profound feelings of social isolation and lacking anyone to call in an emergency.",
-        "A corporate executive conducting a video conference with 20 colleagues."
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Conceptual Analogy Application.\n\nStep-by-step:\n• Paradox in Paragraph 3: Massive digital connectivity coexisting with emotional isolation and loneliness.\n• Option A perfectly illustrates this: half a million followers (limitless broadcast reach) coupled with acute personal loneliness (lack of deep reciprocal bond).\n\nExam Trap: Choosing scenarios that exhibit healthy offline relationships.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-09": {
-      "id": "roh3-va-09",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The clean energy transition faces an escalating spatial bottleneck: utility-scale solar photovoltaic farms require vast swathes of flat, sun-drenched terrain, frequently placing them in direct conflict with prime agricultural acreage and food security. In agrarian regions, converting fertile topsoil into fenced solar arrays displaces tenant farmers, fragments rural communities, and triggers fierce local political backlash.\n\nTo resolve this zero-sum land competition, environmental engineers have pioneered 'agri-photovoltaics' (agri-PV)—the deliberate co-location of agricultural cultivation beneath elevated, semi-transparent, or dynamically tracked solar panels. Rather than suffocating agricultural yield, field trials demonstrate that dual-use arrays create mutually beneficial microclimates. In arid zones, overhead solar panels shield crops from excessive solar irradiance, reducing soil evaporation by up to 30% and buffering tender crops against extreme heat stress. Simultaneously, the natural transpiration of crops cools the underside of the solar panels, enhancing photovoltaic conversion efficiency, which typically degrades at high ambient temperatures.\n\nHowever, scaling agri-PV requires overcoming significant capital and mechanical hurdles. Elevating mounting structures to permit combine harvesters and tractors to pass underneath increases steel capital expenditure by 25% to 40%. Furthermore, crop selection is constrained to shade-tolerant varieties, such as leafy greens, berries, and brassicas, excluding staple cereals like wheat and maize that require uninterrupted direct insolation.",
-      "prompt": "Agri-photovoltaics (agri-PV) is designed primarily to overcome which of the following challenges?",
-      "options": [
-        "The inability of tractors to operate on flat terrain",
-        "The rapid physical degradation of silicon panels exposed to rain",
-        "The zero-sum land competition between utility-scale solar generation and food agriculture",
-        "The lack of electrical transmission cables in coastal cities"
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Core Objective Identification.\n\nStep-by-step:\n• Paragraph 1 frames the problem: solar farms require flat land, conflicting with agriculture and food security.\n• Paragraph 2 introduces agri-PV to resolve this 'zero-sum land competition' by co-locating crops beneath elevated panels.\n• Matches Option A.\n\nExam Trap: Selecting technical panel durability or transmission lines.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-10": {
-      "id": "roh3-va-10",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The clean energy transition faces an escalating spatial bottleneck: utility-scale solar photovoltaic farms require vast swathes of flat, sun-drenched terrain, frequently placing them in direct conflict with prime agricultural acreage and food security. In agrarian regions, converting fertile topsoil into fenced solar arrays displaces tenant farmers, fragments rural communities, and triggers fierce local political backlash.\n\nTo resolve this zero-sum land competition, environmental engineers have pioneered 'agri-photovoltaics' (agri-PV)—the deliberate co-location of agricultural cultivation beneath elevated, semi-transparent, or dynamically tracked solar panels. Rather than suffocating agricultural yield, field trials demonstrate that dual-use arrays create mutually beneficial microclimates. In arid zones, overhead solar panels shield crops from excessive solar irradiance, reducing soil evaporation by up to 30% and buffering tender crops against extreme heat stress. Simultaneously, the natural transpiration of crops cools the underside of the solar panels, enhancing photovoltaic conversion efficiency, which typically degrades at high ambient temperatures.\n\nHowever, scaling agri-PV requires overcoming significant capital and mechanical hurdles. Elevating mounting structures to permit combine harvesters and tractors to pass underneath increases steel capital expenditure by 25% to 40%. Furthermore, crop selection is constrained to shade-tolerant varieties, such as leafy greens, berries, and brassicas, excluding staple cereals like wheat and maize that require uninterrupted direct insolation.",
-      "prompt": "According to the passage, how does agricultural cultivation beneath solar panels directly benefit the panels themselves?",
-      "options": [
-        "Tall crops physically anchor the mounting structures against hurricane winds.",
-        "Crop fertilizers generate chemical reactions that clean the panel glass.",
-        "Transpiration from crops cools the panels, preventing the efficiency degradation that occurs at high temperatures.",
-        "Soil microbes generate additional electrical current fed directly into the grid."
-      ],
-      "answer": 2,
-      "explanation": "Reading Comprehension - Symbiotic Mechanism Identification.\n\nStep-by-step:\n• Paragraph 2 explicitly notes: 'Simultaneously, the natural transpiration of crops cools the underside of the solar panels, enhancing photovoltaic conversion efficiency, which typically degrades at high ambient temperatures.'\n• Plant transpiration acts as natural evaporative cooling for the panels.\n\nExam Trap: Believing crops clean the panels or generate biological electricity.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-11": {
-      "id": "roh3-va-11",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The clean energy transition faces an escalating spatial bottleneck: utility-scale solar photovoltaic farms require vast swathes of flat, sun-drenched terrain, frequently placing them in direct conflict with prime agricultural acreage and food security. In agrarian regions, converting fertile topsoil into fenced solar arrays displaces tenant farmers, fragments rural communities, and triggers fierce local political backlash.\n\nTo resolve this zero-sum land competition, environmental engineers have pioneered 'agri-photovoltaics' (agri-PV)—the deliberate co-location of agricultural cultivation beneath elevated, semi-transparent, or dynamically tracked solar panels. Rather than suffocating agricultural yield, field trials demonstrate that dual-use arrays create mutually beneficial microclimates. In arid zones, overhead solar panels shield crops from excessive solar irradiance, reducing soil evaporation by up to 30% and buffering tender crops against extreme heat stress. Simultaneously, the natural transpiration of crops cools the underside of the solar panels, enhancing photovoltaic conversion efficiency, which typically degrades at high ambient temperatures.\n\nHowever, scaling agri-PV requires overcoming significant capital and mechanical hurdles. Elevating mounting structures to permit combine harvesters and tractors to pass underneath increases steel capital expenditure by 25% to 40%. Furthermore, crop selection is constrained to shade-tolerant varieties, such as leafy greens, berries, and brassicas, excluding staple cereals like wheat and maize that require uninterrupted direct insolation.",
-      "prompt": "Which of the following is identified in the passage as a major constraint on the widespread scaling of agri-PV?",
-      "options": [
-        "Government bans on all renewable energy subsidies",
-        "The complete refusal of farmers to eat vegetables grown under shade",
-        "A global shortage of copper wires for solar inverters",
-        "Higher capital costs for elevated steel mounting structures and agricultural limits to shade-tolerant crops"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Constraint Identification.\n\nStep-by-step:\n• Paragraph 3 details two major hurdles: (1) Elevating structures for tractors increases steel capex by 25–40%, and (2) crop selection is restricted to shade-tolerant varieties, excluding staple cereals.\n• Matches Option A directly.\n\nExam Trap: Choosing an option that invents cultural taboos or global wire shortages.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-12": {
-      "id": "roh3-va-12",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The clean energy transition faces an escalating spatial bottleneck: utility-scale solar photovoltaic farms require vast swathes of flat, sun-drenched terrain, frequently placing them in direct conflict with prime agricultural acreage and food security. In agrarian regions, converting fertile topsoil into fenced solar arrays displaces tenant farmers, fragments rural communities, and triggers fierce local political backlash.\n\nTo resolve this zero-sum land competition, environmental engineers have pioneered 'agri-photovoltaics' (agri-PV)—the deliberate co-location of agricultural cultivation beneath elevated, semi-transparent, or dynamically tracked solar panels. Rather than suffocating agricultural yield, field trials demonstrate that dual-use arrays create mutually beneficial microclimates. In arid zones, overhead solar panels shield crops from excessive solar irradiance, reducing soil evaporation by up to 30% and buffering tender crops against extreme heat stress. Simultaneously, the natural transpiration of crops cools the underside of the solar panels, enhancing photovoltaic conversion efficiency, which typically degrades at high ambient temperatures.\n\nHowever, scaling agri-PV requires overcoming significant capital and mechanical hurdles. Elevating mounting structures to permit combine harvesters and tractors to pass underneath increases steel capital expenditure by 25% to 40%. Furthermore, crop selection is constrained to shade-tolerant varieties, such as leafy greens, berries, and brassicas, excluding staple cereals like wheat and maize that require uninterrupted direct insolation.",
-      "prompt": "Based on the passage, which of the following agricultural crops would be LEAST suitable for cultivation within an agri-PV system?",
-      "options": [
-        "Broccoli and cabbage",
-        "Spinach and lettuce",
-        "Blueberries and raspberries",
-        "Wheat and maize"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Logical Exclusion Application.\n\nStep-by-step:\n• Paragraph 3 states: 'crop selection is constrained to shade-tolerant varieties, such as leafy greens, berries, and brassicas, excluding staple cereals like wheat and maize that require uninterrupted direct insolation.'\n• Wheat and maize are explicitly excluded staple cereals requiring uninterrupted sun.\n\nExam Trap: Selecting leafy greens or berries, which are explicitly cited as suitable.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-13": {
-      "id": "roh3-va-13",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The Sapir-Whorf hypothesis of linguistic relativity—the proposition that the semantic and grammatical structures of natural language shape cognitive conceptualization—has long divided linguists. While strong linguistic determinism (the claim that language imprisons thought) has been largely discredited, modern cognitive linguistics demonstrates that embedded metaphors exert subtle, subconscious influence over intellectual reasoning, particularly within the social sciences.\n\nNowhere is this metaphorical framing more consequential than in contemporary economic discourse. Mainstream neoclassical economics routinely borrows its core lexicon from nineteenth-century Newtonian physics and fluid thermodynamics: markets are described as seeking 'equilibrium,' capital 'flows' like hydraulic currents, and fiscal deficits are 'leaks' in a closed circulatory system. By framing human commercial exchange through the vocabulary of deterministic physical equilibria, economists inadvertently confer an aura of natural, immutable law onto contingent institutional arrangements.\n\nThis physicalist imagery carries profound ideological implications. When market outcomes are framed as gravitational equilibria, policy interventions are framed as unnatural 'distortions' or frictional drags. Alternative linguistic traditions that frame economic life through biological metaphors (viewing economies as evolving, adaptive ecosystems requiring continual stewardship) or sociological metaphors (viewing markets as power bargains shaped by legal contracts) generate radically different policy intuitions. Language does not merely describe the economic world; it actively constructs the boundaries of what is perceived as natural and possible.",
-      "prompt": "The author’s primary thesis is that the physicalist metaphors used in economics:",
-      "options": [
-        "have been entirely replaced by biological metaphors in modern universities",
-        "accurately reflect the mathematical certainty of financial markets",
-        "were deliberately invented by nineteenth-century physicists to colonize economic theory",
-        "inadvertently frame contingent institutional arrangements as immutable natural laws, shaping and constraining policy intuitions"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Core Thesis Synthesis.\n\nStep-by-step:\n• Paragraph 2 explains that using vocabulary from physics ('equilibrium', 'flows') confers an aura of natural, immutable law onto institutional arrangements.\n• Paragraph 3 explains the consequence: this framing treats policy interventions as 'distortions' and limits what is perceived as possible.\n• Matches Option A.\n\nExam Trap: Believing the author endorses physics metaphors as mathematically accurate.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-14": {
-      "id": "roh3-va-14",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The Sapir-Whorf hypothesis of linguistic relativity—the proposition that the semantic and grammatical structures of natural language shape cognitive conceptualization—has long divided linguists. While strong linguistic determinism (the claim that language imprisons thought) has been largely discredited, modern cognitive linguistics demonstrates that embedded metaphors exert subtle, subconscious influence over intellectual reasoning, particularly within the social sciences.\n\nNowhere is this metaphorical framing more consequential than in contemporary economic discourse. Mainstream neoclassical economics routinely borrows its core lexicon from nineteenth-century Newtonian physics and fluid thermodynamics: markets are described as seeking 'equilibrium,' capital 'flows' like hydraulic currents, and fiscal deficits are 'leaks' in a closed circulatory system. By framing human commercial exchange through the vocabulary of deterministic physical equilibria, economists inadvertently confer an aura of natural, immutable law onto contingent institutional arrangements.\n\nThis physicalist imagery carries profound ideological implications. When market outcomes are framed as gravitational equilibria, policy interventions are framed as unnatural 'distortions' or frictional drags. Alternative linguistic traditions that frame economic life through biological metaphors (viewing economies as evolving, adaptive ecosystems requiring continual stewardship) or sociological metaphors (viewing markets as power bargains shaped by legal contracts) generate radically different policy intuitions. Language does not merely describe the economic world; it actively constructs the boundaries of what is perceived as natural and possible.",
-      "prompt": "In the context of the passage, why are policy interventions often perceived as 'unnatural distortions'?",
-      "options": [
-        "Because physical scientists actively lobby against fiscal stimulus packages.",
-        "Because all government regulations are inherently corrupt.",
-        "Because economists refuse to study history.",
-        "Because market outcomes are framed through physical metaphors analogous to gravitational equilibria."
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Causal Inference from Text.\n\nStep-by-step:\n• Paragraph 3 explicitly explains: 'When market outcomes are framed as gravitational equilibria, policy interventions are framed as unnatural distortions or frictional drags.'\n• The physics metaphor of automatic mechanical balance makes outside action look like an unnatural interference.\n\nExam Trap: Choosing cynical political explanations not asserted by the author.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-15": {
-      "id": "roh3-va-15",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The Sapir-Whorf hypothesis of linguistic relativity—the proposition that the semantic and grammatical structures of natural language shape cognitive conceptualization—has long divided linguists. While strong linguistic determinism (the claim that language imprisons thought) has been largely discredited, modern cognitive linguistics demonstrates that embedded metaphors exert subtle, subconscious influence over intellectual reasoning, particularly within the social sciences.\n\nNowhere is this metaphorical framing more consequential than in contemporary economic discourse. Mainstream neoclassical economics routinely borrows its core lexicon from nineteenth-century Newtonian physics and fluid thermodynamics: markets are described as seeking 'equilibrium,' capital 'flows' like hydraulic currents, and fiscal deficits are 'leaks' in a closed circulatory system. By framing human commercial exchange through the vocabulary of deterministic physical equilibria, economists inadvertently confer an aura of natural, immutable law onto contingent institutional arrangements.\n\nThis physicalist imagery carries profound ideological implications. When market outcomes are framed as gravitational equilibria, policy interventions are framed as unnatural 'distortions' or frictional drags. Alternative linguistic traditions that frame economic life through biological metaphors (viewing economies as evolving, adaptive ecosystems requiring continual stewardship) or sociological metaphors (viewing markets as power bargains shaped by legal contracts) generate radically different policy intuitions. Language does not merely describe the economic world; it actively constructs the boundaries of what is perceived as natural and possible.",
-      "prompt": "Which of the following alternative metaphorical frameworks would, according to the author, suggest the need for continual regulatory stewardship?",
-      "options": [
-        "Viewing the economy as an immutable gravitational solar system",
-        "Viewing the economy as a Newtonian pendulum in perpetual motion",
-        "Viewing the economy as a hydraulic steam engine seeking thermodynamic balance",
-        "Viewing the economy as an evolving biological ecosystem"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Explicit Contrast Evaluation.\n\nStep-by-step:\n• Paragraph 3 explicitly contrasts: 'Alternative linguistic traditions that frame economic life through biological metaphors (viewing economies as evolving, adaptive ecosystems requiring continual stewardship)... generate radically different policy intuitions.'\n• Matches Option A.\n\nExam Trap: Selecting the Newtonian or hydraulic models, which are the physicalist ones critiqued.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-16": {
-      "id": "roh3-va-16",
-      "section": "VARC",
-      "topic": "Reading Comprehension",
-      "qtype": "mcq",
-      "passage": "The Sapir-Whorf hypothesis of linguistic relativity—the proposition that the semantic and grammatical structures of natural language shape cognitive conceptualization—has long divided linguists. While strong linguistic determinism (the claim that language imprisons thought) has been largely discredited, modern cognitive linguistics demonstrates that embedded metaphors exert subtle, subconscious influence over intellectual reasoning, particularly within the social sciences.\n\nNowhere is this metaphorical framing more consequential than in contemporary economic discourse. Mainstream neoclassical economics routinely borrows its core lexicon from nineteenth-century Newtonian physics and fluid thermodynamics: markets are described as seeking 'equilibrium,' capital 'flows' like hydraulic currents, and fiscal deficits are 'leaks' in a closed circulatory system. By framing human commercial exchange through the vocabulary of deterministic physical equilibria, economists inadvertently confer an aura of natural, immutable law onto contingent institutional arrangements.\n\nThis physicalist imagery carries profound ideological implications. When market outcomes are framed as gravitational equilibria, policy interventions are framed as unnatural 'distortions' or frictional drags. Alternative linguistic traditions that frame economic life through biological metaphors (viewing economies as evolving, adaptive ecosystems requiring continual stewardship) or sociological metaphors (viewing markets as power bargains shaped by legal contracts) generate radically different policy intuitions. Language does not merely describe the economic world; it actively constructs the boundaries of what is perceived as natural and possible.",
-      "prompt": "The author’s view on the 'Sapir-Whorf hypothesis' in the first paragraph is that:",
-      "options": [
-        "linguistics is the only valid scientific methodology for economic policy",
-        "language has zero impact on human thought or academic research",
-        "all thoughts are completely imprisoned by vocabulary",
-        "while rigid determinism is discredited, metaphorical linguistic framing still subtly influences intellectual reasoning"
-      ],
-      "answer": 3,
-      "explanation": "Reading Comprehension - Epistemological Nuance.\n\nStep-by-step:\n• Paragraph 1 carefully balances: 'While strong linguistic determinism... has been largely discredited, modern cognitive linguistics demonstrates that embedded metaphors exert subtle, subconscious influence over intellectual reasoning'.\n• Option A perfectly mirrors this nuanced distinction.\n\nExam Trap: Equating the author's position with radical linguistic determinism.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-17": {
-      "id": "roh3-va-17",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. This algorithmic selection isolates users in confirmatory information silos.\n2. Modern recommendation engines maximize user engagement by optimizing for sensational content.\n3. Polarization subsequently intensifies as contradictory evidence is systematically filtered out.\n4. Over time, nuanced democratic debate is supplanted by affective outrage.",
-      "options": [
-        "4-2-1-3",
-        "1-2-4-3",
-        "2-3-1-4",
-        "2-1-3-4"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Causal Narrative Flow in Social Technology.\n\nStep-by-step:\n• Sentence 2 introduces the engine: 'Modern recommendation engines maximize user engagement...'\n• Sentence 1 shows the immediate outcome: 'This algorithmic selection isolates users in confirmatory silos.'\n• Sentence 3 follows with ideological consequence: 'Polarization subsequently intensifies...'\n• Sentence 4 concludes with systemic societal impact: 'Over time, nuanced democratic debate is supplanted...'\nSequence: 2 → 1 → 3 → 4.\n\nShortcut: 2 opens; 1 links via 'This algorithmic selection'; 3 shows polarization; 4 concludes.\n\nTrap: Starting with 1.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-18": {
-      "id": "roh3-va-18",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. Consequently, clinical trials frequently fail when animal therapies are translated to human patients.\n2. In vitro cell cultures and murine models provide preliminary pharmacological indicators.\n3. However, mammalian evolutionary divergence means murine immune pathways differ significantly from human biology.\n4. Preclinical drug discovery relies heavily on model organisms.",
-      "options": [
-        "2-3-4-1",
-        "2-4-1-3",
-        "4-3-1-2",
-        "4-2-3-1"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Scientific Practice → Method → Discrepancy → Translation Failure.\n\nStep-by-step:\n• Sentence 4 introduces the topic: Preclinical discovery relies on model organisms.\n• Sentence 2 specifies the tools: In vitro cultures and murine models.\n• Sentence 3 introduces the limitation: 'However, mammalian evolutionary divergence...'\n• Sentence 1 concludes with 'Consequently, clinical trials frequently fail...'\nSequence: 4 → 2 → 3 → 1.\n\nShortcut: 4 opens; 2 elaborates; 3 pivots with 'However'; 1 concludes with 'Consequently'.\n\nTrap: Opening with 2 without the overarching statement in 4.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-19": {
-      "id": "roh3-va-19",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. These specialized craft guilds preserved tacit metalworking secrets across generations.\n2. The Industrial Revolution dismantled centuries of artisanal workshop traditions.\n3. Standardized steam-powered machinery replaced human judgment with mechanical precision.\n4. In their place arose massive mechanized factories staffed by deskilled wage laborers.",
-      "options": [
-        "3-2-1-4",
-        "1-2-4-3",
-        "2-4-1-3",
-        "2-1-3-4"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Historical Rupture → Traditional Baseline → Mechanism → Result.\n\nStep-by-step:\n• Sentence 2 establishes the historic shift: Industrial Revolution dismantled artisanal traditions.\n• Sentence 1 refers back to those traditions: 'These specialized craft guilds preserved tacit secrets...'\n• Sentence 3 introduces the mechanized replacement: 'Standardized steam-powered machinery replaced human judgment...'\n• Sentence 4 completes the transition: 'In their place arose massive mechanized factories...'\nSequence: 2 → 1 → 3 → 4.\n\nShortcut: 2 opens; 1 refers to 'These specialized craft guilds'; 3 shows machinery; 4 shows factories.\n\nTrap: Starting with 1.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-20": {
-      "id": "roh3-va-20",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. In international law, the sovereignty of coastal states is strictly delimited by maritime zones.\n2. Beyond these territorial waters lies the Exclusive Economic Zone extending two hundred nautical miles.\n3. Finally, the high seas represent a global commons governed by open navigation principles.\n4. Within the immediate twelve-mile boundary, coastal authorities exercise absolute domestic jurisdiction.",
-      "options": [
-        "2-1-4-3",
-        "1-2-4-3",
-        "4-1-2-3",
-        "1-4-2-3"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Spatial Progression: General Law → Immediate Zone → Extended Zone → High Seas.\n\nStep-by-step:\n• Sentence 1 introduces maritime sovereignty delimitation.\n• Sentence 4 begins with the closest zone: 'Within the immediate twelve-mile boundary...'\n• Sentence 2 moves to the next zone: 'Beyond these territorial waters lies the EEZ...'\n• Sentence 3 concludes with the outer ocean: 'Finally, the high seas represent a global commons...'\nSequence: 1 → 4 → 2 → 3.\n\nShortcut: 1 introduces; 4 is 12-mile; 2 is 200-mile; 3 concludes with 'Finally'.\n\nTrap: Placing 3 before 2.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-21": {
-      "id": "roh3-va-21",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. This systemic liquidity freeze forced central banks to act as emergency lenders of last resort.\n2. In interbank lending markets, short-term commercial paper underwrites daily corporate payrolls.\n3. When counterparty distrust spiked, institutional investors refused to roll over overnight credit.\n4. The financial crisis of 2008 revealed the fragility of wholesale shadow banking.",
-      "options": [
-        "2-3-1-4",
-        "2-4-3-1",
-        "4-3-1-2",
-        "4-2-3-1"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Event Anchor → Market Mechanism → Crisis Trigger → Policy Response.\n\nStep-by-step:\n• Sentence 4 anchors the event: 2008 crisis revealed shadow banking fragility.\n• Sentence 2 explains how the market works: Interbank lending underwrites payrolls.\n• Sentence 3 triggers the crisis: Counterparty distrust causes credit rollover refusal.\n• Sentence 1 delivers the consequence: 'This systemic liquidity freeze forced central banks...'\nSequence: 4 → 2 → 3 → 1.\n\nShortcut: 4 opens; 2 describes paper; 3 shows rollover freeze; 1 references 'This liquidity freeze'.\n\nTrap: Starting with 2.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-22": {
-      "id": "roh3-va-22",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Arrange the following sentences in a coherent logical sequence:\n1. Without rigorous peer review and reproducible replication, statistical noise masquerades as breakthrough.\n2. Empirical science advances through disciplined falsification rather than dogmatic validation.\n3. The ongoing replication crisis in behavioral psychology underscores this fundamental requirement.\n4. Every experimental hypothesis must withstand adversarial scrutiny from independent laboratories.",
-      "options": [
-        "3-1-2-4",
-        "2-1-4-3",
-        "4-2-3-1",
-        "2-4-3-1"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Scientific Epistemology → Procedural Standard → Contemporary Crisis → Methodological Warning.\n\nStep-by-step:\n• Sentence 2 introduces the epistemic principle: Science advances through falsification.\n• Sentence 4 specifies the procedure: Hypotheses must withstand adversarial scrutiny.\n• Sentence 3 introduces the modern failure: 'The ongoing replication crisis... underscores this requirement.'\n• Sentence 1 concludes with the warning: 'Without rigorous peer review, statistical noise masquerades as breakthrough.'\nSequence: 2 → 4 → 3 → 1.\n\nShortcut: 2 opens; 4 explains testing; 3 highlights crisis; 1 warns against noise.\n\nTrap: Putting 3 before 2.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-23": {
-      "id": "roh3-va-23",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The chief financial officer as well as the senior accountants were approving the quarterly audit.",
-        "The chief financial officer, as well as the senior accountants, have approved the quarterly audit.",
-        "The chief financial officer, as well as the senior accountants, are approving the quarterly audit.",
-        "The chief financial officer, as well as the senior accountants, has approved the quarterly audit."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Parenthetical Intervening Phrases ('As well as', 'Together with', 'In addition to').\n\nStep-by-step:\n• Rule: Phrases such as 'as well as', 'along with', 'accompanied by' are parenthetical prepositional phrases, NOT coordinating conjunctions like 'and'.\n• They do not compound the subject. The grammatical subject remains the singular 'The chief financial officer'.\n• Therefore, the verb must remain SINGULAR: 'has approved' (Option A).\n• Options B, C, and D incorrectly treat the phrase as plural ('have', 'are', 'were').\n\nShortcut: Ignore the parenthetical phrase: 'The CFO... has approved'.\n\nTrap: Pluralizing the verb due to proximity of 'senior accountants'.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-24": {
-      "id": "roh3-va-24",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "By the time the regulatory commission arrived at the headquarters, the firm will have destroyed the sensitive audit files.",
-        "By the time the regulatory commission arrived at the headquarters, the firm already destroyed the sensitive audit files.",
-        "By the time the regulatory commission has arrived at the headquarters, the firm had already destroyed the sensitive audit files.",
-        "By the time the regulatory commission arrived at the headquarters, the firm had already destroyed the sensitive audit files."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Past Perfect Tense with 'By the time + Simple Past'.\n\nStep-by-step:\n• Rule: When two actions occurred in the past, the action completed FIRST must be expressed in the Past Perfect tense ('had + past participle'). The later action is expressed in the Simple Past ('arrived').\n• Here, the destruction of files happened BEFORE the commission's arrival.\n• Correct: 'By the time the commission ARRIVED (Simple Past), the firm HAD ALREADY DESTROYED (Past Perfect)...' (Option A).\n• Option B incorrectly uses Simple Past for both actions.\n\nShortcut: 'By the time' + past event requires Past Perfect for the earlier event.\n\nTrap: Using Simple Past for both sequential past actions.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-25": {
-      "id": "roh3-va-25",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the sentence where the modifier 'only' is placed to mean that the committee made a single financial grant and nothing else:",
-      "options": [
-        "The committee approved one grant only for renewable energy research.",
-        "The committee only approved one grant for renewable energy research.",
-        "Only the committee approved one grant for renewable energy research.",
-        "The committee approved only one grant for renewable energy research."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Limiting Modifier Precision with 'Only'.\n\nStep-by-step:\n• Rule: The adverb 'only' must be placed immediately before the word it is intended to modify.\n• If the intended meaning is a single financial grant (modifying the number 'one grant'), 'only' must precede 'one grant': 'approved only one grant' (Option A).\n• In Option B, 'only approved' suggests it did nothing other than approving (modifying the verb).\n• In Option C, 'Only the committee' means no other body approved it (modifying the subject).\n• In Option D, 'only for' means the grant cannot be used for any other purpose.\n• Option A captures the exact intended meaning.\n\nShortcut: 'only' modifies what directly follows it: 'only one grant'.\n\nTrap: Misplacing 'only' before the verb 'approved'.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-26": {
-      "id": "roh3-va-26",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The researcher could scarcely not believe the breakthrough results from the clinical trial.",
-        "The researcher couldn't scarcely believe the breakthrough results from the clinical trial.",
-        "The researcher couldn't hardly believe the breakthrough results from the clinical trial.",
-        "The researcher could scarcely believe the breakthrough results from the clinical trial."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Elimination of Double Negatives with Semi-Negative Adverbs ('Scarcely', 'Hardly', 'Barely').\n\nStep-by-step:\n• Words like 'scarcely', 'hardly', and 'barely' have inherently negative meaning (meaning 'almost not').\n• Combining them with negative contractions like 'couldn't' or 'not' creates an erroneous double negative.\n• Correct: 'The researcher COULD scarcely believe...' (Option A).\n• Options B, C, and D commit the double negative error.\n\nShortcut: Never combine 'couldn't' with 'hardly' or 'scarcely'.\n\nTrap: Treating 'scarcely' as an affirmative adverb.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-27": {
-      "id": "roh3-va-27",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The computational throughput of modern quantum processors exceed traditional supercomputers.",
-        "The computational throughput of modern quantum processors exceeds traditional supercomputers.",
-        "The computational throughput of modern quantum processors exceeds those of traditional supercomputers.",
-        "The computational throughput of modern quantum processors exceeds that of traditional supercomputers."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Illogical Comparison (Apples to Oranges) & Pronoun of Replacement 'That of'.\n\nStep-by-step:\n• We are comparing the 'computational throughput' (a singular metric), NOT the processors to the supercomputers themselves!\n• Incorrect: 'throughput... exceeds traditional supercomputers' (Option B compares throughput to a physical machine).\n• To make a grammatically logical comparison, use the singular demonstrative pronoun 'that of' to represent 'the throughput of': 'exceeds THAT OF traditional supercomputers' (Option A).\n• Option C incorrectly uses plural 'those of' for singular throughput.\n\nShortcut: Compare quality to quality, not quality to machine: 'throughput exceeds that of...'.\n\nTrap: Comparing an abstract attribute directly to physical hardware.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-28": {
-      "id": "roh3-va-28",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Identify the grammatically correct sentence:",
-      "options": [
-        "The strategic merger will reduce not only overhead operating expenses but expanding international market share.",
-        "The strategic merger will not only reduce overhead operating expenses but it will also expand international market share.",
-        "Not only will the strategic merger reduce overhead operating expenses, but expand international market share.",
-        "The strategic merger will not only reduce overhead operating expenses but also expand international market share."
-      ],
-      "answer": 3,
-      "explanation": "Concept: Parallelism with Correlative Conjunctions 'Not only... but also'.\n\nStep-by-step:\n• Rule: Elements following 'not only' and 'but also' must be grammatically balanced.\n• In Option A: 'not only [reduce expenses] but also [expand market share]'. Both are base verb + noun phrase.\n• Flawless parallel balance!\n• In Option B, inserting 'it will' unbalances the verb phrase; in Option D, mixing 'reduce' with gerund 'expanding' breaks parallelism.\n\nShortcut: not only [verb] ... but also [verb].\n\nTrap: Adding unnecessary pronouns after 'but also'.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-29": {
-      "id": "roh3-va-29",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Although the economic forecast seemed _____ at the start of the fiscal year, robust consumer spending helped the nation avert a _____ recession.",
-      "options": [
-        "favorable; fleeting",
-        "propitious; severe",
-        "sanguine; mild",
-        "inauspicious; protracted"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Concession and Averted Negative Outcome ('Although X... helped avert Y').\n\nStep-by-step:\n• 'Although... seemed [X]... helped avert a [Y] recession'.\n• If consumer spending helped avert a recession, the initial forecast was gloomy/ominous.\n• Blank 1: 'inauspicious' (boding ill, unpromising).\n• Blank 2: A recession that was avoided would have been painful/long: 'protracted' (prolonged, extended).\n• Pair 'inauspicious; protracted' fits.\n\nExam Trap: Selecting words that reverse the concession.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-30": {
-      "id": "roh3-va-30",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The literary critic was notorious for her _____ reviews, rarely hesitating to deliver a _____ assessment of even celebrated novelists.",
-      "options": [
-        "effusive; desultory",
-        "laudatory; scathing",
-        "complaisant; rigorous",
-        "scathing; trenchant"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Parallel Valence of Critical Style.\n\nStep-by-step:\n• Both blanks describe a harsh, incisive critical style.\n• Blank 1: 'scathing' (severely critical, blistering).\n• Blank 2: 'trenchant' (sharp, piercing, incisive).\n• Pair 'scathing; trenchant' provides mutual reinforcement.\n\nExam Trap: Pairing praise ('laudatory') with condemnation ('scathing').",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-31": {
-      "id": "roh3-va-31",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "In an era of hyper-partisanship, unbiased judicial appointments are vital to ensure that court rulings remain _____ and free from ideological _____.",
-      "options": [
-        "equitable; objectivity",
-        "partisan; neutrality",
-        "dogmatic; prejudice",
-        "impartial; bias"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Semantic Parallelism of Legal Fairness.\n\nStep-by-step:\n• Unbiased judicial appointments ensure rulings remain fair and free from political tilt.\n• Blank 1: 'impartial' (fair, unbiased).\n• Blank 2: 'bias' (or 'prejudice', 'partisanship').\n• Pair 'impartial; bias' fits.\n\nExam Trap: Selecting 'partisan' for Blank 1.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-32": {
-      "id": "roh3-va-32",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The corporate whistleblower's testimony was so _____ and thoroughly documented that the defense attorneys were unable to _____ any of her claims.",
-      "options": [
-        "tenuous; contest",
-        "specious; substantiate",
-        "ambiguous; corroborate",
-        "compelling; refute"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Causal Coherence (Ironclad Evidence → Inability to Disprove).\n\nStep-by-step:\n• Thoroughly documented testimony is convincing and irrefutable.\n• Blank 1: 'compelling' (persuasive, forceful).\n• Blank 2: 'refute' (disprove, overturn).\n• Pair: 'compelling; refute'.\n\nExam Trap: Pairing weak evidence ('tenuous') with inability to contest.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-33": {
-      "id": "roh3-va-33",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "Faced with insurmountable manufacturing cost overruns, the aerospace consortium decided to _____ and write off its prototype investments.",
-      "options": [
-        "throw caution to the wind",
-        "burn its bridges",
-        "jump the gun",
-        "cut its losses"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Prudent Withdrawal from Loss-Making Ventures.\n\nStep-by-step:\n• 'To cut one's losses' means to abandon a failing enterprise before further losses are incurred.\n• Matches writing off prototype investments to prevent deeper financial distress.\n• Correct idiom: 'cut its losses'.\n\nExam Trap: Choosing 'burn its bridges' (destroying relationships permanently).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-34": {
-      "id": "roh3-va-34",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The diplomat’s calculated ambiguity allowed both negotiating parties to _____ and declare victory to their domestic electorates.",
-      "options": [
-        "spill the beans",
-        "lose their shirt",
-        "bite the dust",
-        "save face"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Preserving Dignity and Reputation.\n\nStep-by-step:\n• 'To save face' means to avoid humiliation or preserve public prestige.\n• Calculated ambiguity allowed both parties to avoid admitting defeat.\n• Correct idiom: 'save face'.\n\nExam Trap: Idioms involving financial ruin ('lose their shirt').",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-35": {
-      "id": "roh3-va-35",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "The investigative journalist’s exposé was so explosive that it promised to _____ on the corrupt bidding process.",
-      "options": [
-        "skate on thin ice",
-        "sweep under the carpet",
-        "beat around the bush",
-        "blow the lid off"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Public Revelation of Covert Scandal.\n\nStep-by-step:\n• 'To blow the lid off [something]' means to expose a scandal, crime, or cover-up to public scrutiny.\n• Perfectly matches an explosive exposé on corrupt bidding.\n• Correct idiom: 'blow the lid off'.\n\nExam Trap: 'Sweep under the carpet' (which means concealing, the exact opposite).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-36": {
-      "id": "roh3-va-36",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "In volatile foreign exchange markets, central bank governors must often _____ to prevent speculative capital flight.",
-      "options": [
-        "hit below the belt",
-        "cry wolf",
-        "bark up the wrong tree",
-        "walk a tightrope"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Idioms for Navigating Precarious, Delicate Balances.\n\nStep-by-step:\n• 'To walk a tightrope' means to navigate a precarious situation requiring extreme care and delicate balance.\n• Matches balancing interest rates against capital flight.\n• Correct idiom: 'walk a tightrope'.\n\nExam Trap: Idioms of false alarms ('cry wolf').",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-37": {
-      "id": "roh3-va-37",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "DESUETUDE : DISUSE ::",
-      "options": [
-        "celerity : delay",
-        "opulence : austerity",
-        "arrogance : humility",
-        "penury : poverty"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Synonymous Noun Pair (Archaic/Formal Term : Common Term).\n\nStep-by-step:\n• 'Desuetude' is a formal state of disuse or discontinuance.\n• Relationship: Exact synonyms.\n• 'Penury' means extreme poverty or destitution.\n• 'Penury' and 'poverty' are exact synonyms!\n• Other options (opulence:austerity, arrogance:humility, celerity:delay) are antonyms.\n\nShortcut: Desuetude = Disuse; Penury = Poverty.\n\nTrap: Selecting antonym pairs.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-38": {
-      "id": "roh3-va-38",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "PROLIFIC : OUTPUT ::",
-      "options": [
-        "morose : joy",
-        "reticent : volubility",
-        "frugal : luxury",
-        "eloquent : speech"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Adjective : High Proficiency/Abundance in Noun Domain.\n\nStep-by-step:\n• A 'prolific' creator produces an abundance of 'output'.\n• An 'eloquent' speaker displays high proficiency and fluency in 'speech'.\n• Relationship: Defining positive excellence in the corresponding mode of expression.\n• Matches ELOQUENT : SPEECH.\n\nShortcut: Prolific in output; Eloquent in speech.\n\nTrap: Choosing negative absence pairs (frugal : luxury).",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-39": {
-      "id": "roh3-va-39",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "METAPHOR : FIGURATIVE ::",
-      "options": [
-        "euphemism : offensive",
-        "parable : literal",
-        "hyperbole : understated",
-        "syllogism : logical"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Figure of Speech : Defining Essential Nature.\n\nStep-by-step:\n• A 'metaphor' is inherently 'figurative' in nature (non-literal).\n• A 'syllogism' is inherently 'logical' in nature (deductive reasoning).\n• Relationship: Form of discourse is characterized by its defining methodology.\n• Matches SYLLOGISM : LOGICAL.\n\nShortcut: Metaphor is figurative; Syllogism is logical.\n\nTrap: Selecting antonyms like hyperbole : understated.",
-      "difficulty": "exam-plus"
-    },
-    "roh3-va-40": {
-      "id": "roh3-va-40",
-      "section": "VARC",
-      "topic": "Verbal Ability",
-      "qtype": "mcq",
-      "prompt": "PARSIMONY : GENEROSITY ::",
-      "options": [
-        "torpor : lethargy",
-        "veracity : candor",
-        "audacity : courage",
-        "animosity : benevolence"
-      ],
-      "answer": 3,
-      "explanation": "Concept: Direct Moral Antonyms (Paucity vs Bounty).\n\nStep-by-step:\n• 'Parsimony' (stinginess, extreme unwillingness to spend) is the direct opposite of 'generosity' (willingness to give freely).\n• 'Animosity' (hostility, ill-will) is the direct opposite of 'benevolence' (goodwill, kindness).\n• Exact antonymous virtue/vice pairing!\n• Other options are synonyms.\n\nShortcut: Parsimony ↔ Generosity; Animosity ↔ Benevolence.\n\nTrap: Selecting synonyms like torpor : lethargy.",
-      "difficulty": "exam-plus"
     },
     "jip2-qa-01": {
       "id": "jip2-qa-01",
@@ -78874,6 +72262,6940 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "A paragraph that criticises two options in turn ends by declining to choose.",
       "trap": "Sentence 3's 'different problem' invites placing it before 2, but the problem is different from the one 2 and 5 describe.",
       "section": "VARC"
+    },
+    "roh1-qa-01": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average weight of 24 students in a class is 40 kg. If the teacher's weight is included, the average increases by 1 kg. What is the teacher's weight?",
+      "options": [
+        "65 kg",
+        "64 kg",
+        "66 kg",
+        "70 kg"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Teacher adds 1 kg to all 25 members => Weight = Old Average + 25 * (Increase) = 40 + 25 = 65 kg.\nStep-by-Step Solution: Total weight with teacher = 25 * 41 = 1,025 kg. Original = 24 * 40 = 960 kg. Teacher = 1,025 - 960 = 65 kg.",
+      "difficulty": "Medium",
+      "shortcut": "40 + 25 * 1 = 65 kg",
+      "trap": "Multiplying increase by 24 instead of 25",
+      "sourceId": "ama1-mcq-01",
+      "id": "roh1-qa-01",
+      "section": "QA"
+    },
+    "roh1-qa-02": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "In what ratio must tea worth Rs 60 per kg be mixed with tea worth Rs 65 per kg so that by selling the mixture at Rs 68.20 per kg, there is a profit of 10%?",
+      "options": [
+        "3 : 2",
+        "2 : 3",
+        "3 : 4",
+        "4 : 3"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Selling Price = 68.20 with 10% profit => Cost Price of mixture = 68.20 / 1.10 = Rs 62 per kg. Alligation: |65 - 62| : |62 - 60| = 3 : 2.\nStep-by-Step Solution: Mean CP = 62. Ratio = (65 - 62) / (62 - 60) = 3 / 2 = 3 : 2.",
+      "difficulty": "Medium",
+      "shortcut": "(65 - 62) : (62 - 60) = 3 : 2",
+      "trap": "Using SP (68.20) directly in alligation cross",
+      "sourceId": "ama1-mcq-02",
+      "id": "roh1-qa-02",
+      "section": "QA"
+    },
+    "roh1-qa-03": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A container contains 40 litres of pure milk. From this, 4 litres of milk was taken out and replaced with water. This process was repeated further two times. How much pure milk is now contained in the container?",
+      "options": [
+        "29.16 litres",
+        "26.24 litres",
+        "28.16 litres",
+        "30.00 litres"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Repeated dilution formula: Final = Initial * (1 - x / V) to the power n = 40 * (1 - 4/40)³ = 40 * (0.9)³ = 40 * 0.729 = 29.16 litres.\nStep-by-Step Solution: Fraction remaining each time = 36/40 = 9/10. After 3 cycles: 40 * 729/1000 = 29.16 litres.",
+      "difficulty": "Medium",
+      "shortcut": "40 * 0.729 = 29.16 L",
+      "trap": "Subtracting 12 litres linearly (answering 28 litres)",
+      "sourceId": "ama1-mcq-03",
+      "id": "roh1-qa-03",
+      "section": "QA"
+    },
+    "roh1-qa-04": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average score of 50 students in an exam is 65. If the average of boys is 60 and that of girls is 70, find the number of girls in the class.",
+      "options": [
+        "25",
+        "20",
+        "30",
+        "35"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: By alligation on boys (60) and girls (70) around mean (65): Ratio Boys : Girls = |70 - 65| : |65 - 60| = 5 : 5 = 1 : 1. Equal number of boys and girls = 50 / 2 = 25 girls.\nStep-by-Step Solution: Boys : Girls = 1 : 1 => Girls = 25.",
+      "difficulty": "Medium",
+      "shortcut": "(70 - 65) : (65 - 60) = 1 : 1 => 25",
+      "trap": "Misidentifying which side represents girls",
+      "sourceId": "ama1-mcq-04",
+      "id": "roh1-qa-04",
+      "section": "QA"
+    },
+    "roh1-qa-05": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A batsman has a certain average for 11 innings. In the 12th innings, he makes a score of 90 runs and thereby increases his average by 5 runs. What is his new average?",
+      "options": [
+        "35 runs",
+        "30 runs",
+        "40 runs",
+        "45 runs"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Increase across 12 innings = 12 * 5 = 60 runs. Old average = 90 - 60 = 30 runs. New average = 30 + 5 = 35 runs.\nStep-by-Step Solution: 11x + 90 = 12(x + 5) => 11x + 90 = 12x + 60 => x = 30. New average = 30 + 5 = 35 runs.",
+      "difficulty": "Medium",
+      "shortcut": "90 - 11 * 5 = 35 runs",
+      "trap": "Reporting old average (30 runs)",
+      "sourceId": "ama1-mcq-05",
+      "id": "roh1-qa-05",
+      "section": "QA"
+    },
+    "roh1-qa-06": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "Two vessels A and B contain milk and water in the ratio 4 : 3 and 2 : 3 respectively. In what ratio should the contents be mixed to get a mixture containing half milk and half water?",
+      "options": [
+        "7 : 5",
+        "5 : 7",
+        "3 : 4",
+        "4 : 5"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Concentration of milk in A = 4/7, in B = 2/5. Desired concentration = 1/2. Alligation: |2/5 - 1/2| : |4/7 - 1/2| = |1/10| : |1/14| = 14 : 10 = 7 : 5.\nStep-by-Step Solution: (1/2 - 2/5) : (4/7 - 1/2) = (1/10) : (1/14) = 7 : 5.",
+      "difficulty": "Medium",
+      "shortcut": "(1/10) / (1/14) = 7 : 5",
+      "trap": "Reversing ratio to 5 : 7",
+      "sourceId": "ama1-mcq-06",
+      "id": "roh1-qa-06",
+      "section": "QA"
+    },
+    "roh1-qa-07": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A warehouse stacks five crates in a row, each holding a multiple of 7 items, and the five loads are consecutive multiples of 7. The dispatch clerk weighs the whole row and records that the average load is 63 items, then needs the heaviest single crate for the loading plan. How many items does the heaviest crate hold?",
+      "options": [
+        "77",
+        "70",
+        "84",
+        "63"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: For an odd count of evenly spaced values the average is the middle value, so the middle crate holds 63 items and the others step by 7.\nStep-by-Step Solution: The five loads are 49, 56, 63, 70 and 77, so the heaviest is 77. The average of 49 and 77 is also 63, which checks the list.\nShortcut: Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.\nExam Trap: 63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.",
+      "trap": "63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it.",
+      "sourceId": "ama1-mcq-07",
+      "id": "roh1-qa-07",
+      "section": "QA"
+    },
+    "roh1-qa-08": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A trader has 100 kg of sugar, part of which he sells at 8% profit and the rest at 18% profit. He gains 14% on the whole. How much sugar was sold at 18% profit?",
+      "options": [
+        "40 kg",
+        "60 kg",
+        "50 kg",
+        "70 kg"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Alligation on profits: Ratio (8% : 18%) = |18 - 14| : |14 - 8| = 4 : 6 = 2 : 3. Sugar at 18% = 3/5 of 100 kg = 60 kg.\nStep-by-Step Solution: Ratio = 2 : 3. Part at 18% = (3/5) * 100 = 60 kg.",
+      "difficulty": "Medium",
+      "shortcut": "(14 - 8)/(10) * 100 = 60 kg",
+      "trap": "Calculating the 8% part (40 kg)",
+      "sourceId": "ama1-mcq-08",
+      "id": "roh1-qa-08",
+      "section": "QA"
+    },
+    "roh1-qa-09": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average age of a husband, wife, and their child 3 years ago was 27 years. The average age of wife and child 5 years ago was 20 years. What is the present age of the husband?",
+      "options": [
+        "36 years",
+        "40 years",
+        "42 years",
+        "45 years"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Present sum (H + W + C) = 3 * 27 + 3 * 3 = 81 + 9 = 90 years. Present sum (W + C) = 2 * 20 + 2 * 5 = 40 + 10 = 50 years. Present age of husband = 90 - 50 = 40 years.\nStep-by-Step Solution: Total now = 3 * 30 = 90. Wife + Child now = 2 * 25 = 50. Husband = 90 - 50 = 40 years.",
+      "difficulty": "Medium",
+      "shortcut": "90 - 50 = 40 years",
+      "trap": "Forgetting to add elapsed years to each person",
+      "sourceId": "ama1-mcq-09",
+      "id": "roh1-qa-09",
+      "section": "QA"
+    },
+    "roh1-qa-10": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "How many kg of rice at Rs 24 per kg should be mixed with 30 kg of rice at Rs 34 per kg to produce a mixture worth Rs 30 per kg?",
+      "options": [
+        "15 kg",
+        "20 kg",
+        "25 kg",
+        "30 kg"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Ratio = |34 - 30| : |30 - 24| = 4 : 6 = 2 : 3. Quantity of Rs 24 rice = (2/3) * 30 = 20 kg.\nStep-by-Step Solution: Ratio of Rs 24 to Rs 34 = 2 : 3. Q1 / 30 = 2 / 3 => Q1 = 20 kg.",
+      "difficulty": "Medium",
+      "shortcut": "30 * (4 / 6) = 20 kg",
+      "trap": "Setting ratio as 3 : 2 and getting 45 kg",
+      "sourceId": "ama1-mcq-10",
+      "id": "roh1-qa-10",
+      "section": "QA"
+    },
+    "roh1-qa-11": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A quality inspector takes eleven readings from a production line and records their average as 50 units. She then notices that the first six readings average 49 and the last six average 52, and the overlap of one reading between the two groups has to be reconciled before the report is signed. What is that overlapping sixth reading?",
+      "options": [
+        "56",
+        "50",
+        "52",
+        "49"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The first six and the last six together cover eleven readings with one reading counted twice, so the overlap is the difference of the two part-totals and the whole.\nStep-by-Step Solution: The first six total 294 and the last six total 312, so their sum is 606. The eleven readings total 550, and the reading counted in both groups is 606 − 550 = 56.\nShortcut: Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.\nExam Trap: Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.",
+      "trap": "Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading.",
+      "sourceId": "ama1-mcq-11",
+      "id": "roh1-qa-11",
+      "section": "QA"
+    },
+    "roh1-qa-12": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A jar contains 60 litres of a mixture of milk and water in the ratio 2 : 1. How much water must be added so that the ratio of milk to water becomes 1 : 2?",
+      "options": [
+        "50 litres",
+        "60 litres",
+        "70 litres",
+        "80 litres"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Initial milk = 40 litres, water = 20 litres. Water is added, milk stays constant at 40 litres. In new ratio 1 : 2, 1 part = 40 litres => water = 2 parts = 80 litres. Water added = 80 - 20 = 60 litres.\nStep-by-Step Solution: Milk = 40 L, Water = 20 L. New water = 2 * 40 = 80 L. Added = 80 - 20 = 60 litres.",
+      "difficulty": "Medium",
+      "shortcut": "40 * 2 - 20 = 60 litres",
+      "trap": "Adding 40 litres",
+      "sourceId": "ama1-mcq-12",
+      "id": "roh1-qa-12",
+      "section": "QA"
+    },
+    "roh1-qa-13": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average weight of 8 persons increases by 2.5 kg when a new person comes in place of one of them weighing 65 kg. What is the weight of the new person?",
+      "options": [
+        "75 kg",
+        "80 kg",
+        "85 kg",
+        "90 kg"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Total increase = 8 * 2.5 = 20 kg. Weight of new person = Replaced weight + Total increase = 65 + 20 = 85 kg.\nStep-by-Step Solution: New weight = 65 + 8 * 2.5 = 65 + 20 = 85 kg.",
+      "difficulty": "Medium",
+      "shortcut": "65 + 20 = 85 kg",
+      "trap": "Subtracting 20 kg (45 kg)",
+      "sourceId": "ama1-mcq-13",
+      "id": "roh1-qa-13",
+      "section": "QA"
+    },
+    "roh1-qa-14": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "In an alloy, zinc and copper are in the ratio 1 : 2. In the second alloy, the same elements are in the ratio 2 : 3. If these two alloys are mixed in the ratio 3 : 5, find ratio of zinc to copper in new alloy.",
+      "options": [
+        "5 : 3",
+        "4 : 5",
+        "3 : 5",
+        "2 : 3"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Zinc in alloy 1 = 3 * 1/3 = 1. Zinc in alloy 2 = 5 * 2/5 = 2. Total Zinc = 3. Total Copper = 2 + 3 = 5. Ratio = 3 : 5.\nStep-by-Step Solution: Total Zinc = 3, Total Copper = 5 => Ratio 3 : 5.",
+      "difficulty": "Medium",
+      "shortcut": "3 : 5",
+      "trap": "Inverting zinc and copper",
+      "sourceId": "ama1-mcq-14",
+      "id": "roh1-qa-14",
+      "section": "QA"
+    },
+    "roh1-qa-15": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average monthly expenditure of a family was Rs 2,200 for first 3 months, Rs 2,550 for next 4 months and Rs 3,120 for last 5 months. If total savings were Rs 1,260, find average monthly income.",
+      "options": [
+        "Rs 2,750",
+        "Rs 2,850",
+        "Rs 2,805",
+        "Rs 2,900"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Total expenditure = 3 * 2,200 + 4 * 2,550 + 5 * 3,120 = 6,600 + 10,200 + 15,600 = Rs 32,400. Total income = Expenditure + Savings = 32,400 + 1,260 = Rs 33,660. Monthly income = 33,660 / 12 = Rs 2,805.\nStep-by-Step Solution: Total Income = 33,660. Average = 33,660 / 12 = Rs 2,805.",
+      "difficulty": "Medium",
+      "shortcut": "(32,400 + 1,260)/12 = Rs 2,805",
+      "trap": "Dividing savings by 12 and adding to unweighted expenditure average",
+      "sourceId": "ama1-mcq-15",
+      "id": "roh1-qa-15",
+      "section": "QA"
+    },
+    "roh1-qa-16": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A milkman mixes 20 litres of water with 80 litres of milk. He sells one-fourth of this mixture and adds water to make the volume back to 100 litres. What is the current percentage of water?",
+      "options": [
+        "35%",
+        "45%",
+        "40%",
+        "50%"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Initially 80 L milk, 20 L water (20% water). Sells 1/4 (25 L) => remaining mixture is 75 L containing 80 * 0.75 = 60 L milk and 15 L water. Adds 25 L water => total water = 15 + 25 = 40 litres in 100 L total => 40% water.\nStep-by-Step Solution: Milk remaining = 60 L. Total volume = 100 L => Water = 40 L => 40%.",
+      "difficulty": "Medium",
+      "shortcut": "100 - 60 = 40%",
+      "trap": "Thinking water becomes 45%",
+      "sourceId": "ama1-mcq-16",
+      "id": "roh1-qa-16",
+      "section": "QA"
+    },
+    "roh1-qa-17": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average temperature for Monday, Tuesday and Wednesday was 40°C. The average for Tuesday, Wednesday and Thursday was 41°C. If temperature on Thursday was 42°C, what was it on Monday?",
+      "options": [
+        "38°C",
+        "40°C",
+        "39°C",
+        "41°C"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: (Tue + Wed + Thu) - (Mon + Tue + Wed) = 3 * 41 - 3 * 40 = 123 - 120 = 3°C. So Thu - Mon = 3°C => Mon = Thu - 3 = 42 - 3 = 39°C.\nStep-by-Step Solution: Mon = 42 - 3 = 39°C.",
+      "difficulty": "Medium",
+      "shortcut": "42 - 3*(41 - 40) = 39°C",
+      "trap": "Adding 3 instead of subtracting (45°C)",
+      "sourceId": "ama1-mcq-17",
+      "id": "roh1-qa-17",
+      "section": "QA"
+    },
+    "roh1-qa-18": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A merchant has 1,000 kg of wheat. He sells a part at 10% gain and the rest at 20% gain. Overall he gains 14%. How much was sold at 20% gain?",
+      "options": [
+        "450 kg",
+        "500 kg",
+        "400 kg",
+        "600 kg"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Alligation ratio (10% : 20%) = |20 - 14| : |14 - 10| = 6 : 4 = 3 : 2. Amount at 20% = (2/5) * 1,000 = 400 kg.\nStep-by-Step Solution: Ratio = 3 : 2. At 20% = 1,000 * 2/5 = 400 kg.",
+      "difficulty": "Medium",
+      "shortcut": "1,000 * 4 / 10 = 400 kg",
+      "trap": "Calculating 10% portion (600 kg)",
+      "sourceId": "ama1-mcq-18",
+      "id": "roh1-qa-18",
+      "section": "QA"
+    },
+    "roh1-qa-19": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A cricket coach records that a batsman's five completed innings average 27 runs. One of those innings is later ruled invalid and struck from the record, after which the remaining four average 25. To correct the scorebook the coach has to restore that innings' score. How many runs did the struck innings score?",
+      "options": [
+        "35",
+        "27",
+        "40",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The total of the five innings is the average times the count; removing one innings changes the count as well as the total.\nStep-by-Step Solution: The five innings total 5 × 27 = 135 runs, and the four that remain total 4 × 25 = 100. The struck innings scored 35.\nShortcut: Work with totals, not with averages: multiply each average by its count before subtracting.\nExam Trap: Answering 27 repeats the original average and ignores that removing an innings changes both the total and the count.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Work with totals, not with averages: multiply each average by its count before subtracting.",
+      "trap": "Answering 27 repeats the original average and ignores that removing an innings changes both the total and the count.",
+      "sourceId": "ama1-mcq-19",
+      "id": "roh1-qa-19",
+      "section": "QA"
+    },
+    "roh1-qa-20": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "Two liquids A and B are mixed in the ratio 5 : 3. Liquid A costs Rs 80 per litre and liquid B costs Rs 120 per litre. What is the cost price per litre of the mixture?",
+      "options": [
+        "Rs 90",
+        "Rs 100",
+        "Rs 105",
+        "Rs 95"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Weighted CP = (5 * 80 + 3 * 120) / (5 + 3) = (400 + 360) / 8 = 760 / 8 = Rs 95 per litre.\nStep-by-Step Solution: 760 / 8 = Rs 95.",
+      "difficulty": "Medium",
+      "shortcut": "80 + 3/8 * 40 = 80 + 15 = Rs 95",
+      "trap": "Simple average (100)",
+      "sourceId": "ama1-mcq-20",
+      "id": "roh1-qa-20",
+      "section": "QA"
+    },
+    "roh1-qa-21": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average of marks of 14 students was calculated as 71. But it was later found that mark of one student was wrongly entered as 42 instead of 56 and of another as 74 instead of 32. Correct average?",
+      "options": [
+        "70",
+        "71",
+        "72",
+        "69"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Net error = (56 - 42) + (32 - 74) = +14 - 42 = -28. Change in average = -28 / 14 = -2. Correct average = 71 - 2 = 69.\nStep-by-Step Solution: Net change = -28 / 14 = -2. Correct = 71 - 2 = 69.",
+      "difficulty": "Medium",
+      "shortcut": "71 + (-28/14) = 69",
+      "trap": "Adding 2 instead of subtracting",
+      "sourceId": "ama1-mcq-21",
+      "id": "roh1-qa-21",
+      "section": "QA"
+    },
+    "roh1-qa-22": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A cask contains 30 litres of wine. From this, 3 litres is withdrawn and replaced by water. This is done once more. Ratio of wine to water left in the cask?",
+      "options": [
+        "19 : 81",
+        "9 : 1",
+        "1 : 9",
+        "81 : 19"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Wine fraction remaining after 2 cycles = (1 - 3/30)² = (9/10)² = 81/100. Water fraction = 1 - 81/100 = 19/100. Ratio Wine : Water = 81 : 19.\nStep-by-Step Solution: Wine = 81%, Water = 19% => Ratio = 81 : 19.",
+      "difficulty": "Medium",
+      "shortcut": "9² : (10² - 9²) = 81 : 19",
+      "trap": "Inverting ratio (19 : 81)",
+      "sourceId": "ama1-mcq-22",
+      "id": "roh1-qa-22",
+      "section": "QA"
+    },
+    "roh1-qa-23": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average age of 30 students is 15 years. If the teacher's age is added, average age becomes 16 years. Teacher's age?",
+      "options": [
+        "45 years",
+        "47 years",
+        "48 years",
+        "46 years"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Teacher's age = 15 + 31 * (16 - 15) = 15 + 31 = 46 years.\nStep-by-Step Solution: Total with teacher = 31 * 16 = 496. Original = 30 * 15 = 450. Teacher = 496 - 450 = 46 years.",
+      "difficulty": "Medium",
+      "shortcut": "15 + 31 = 46 years",
+      "trap": "15 + 30 = 45 years",
+      "sourceId": "ama1-mcq-23",
+      "id": "roh1-qa-23",
+      "section": "QA"
+    },
+    "roh1-qa-24": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A mixture of 40 litres of milk and water contains 10% water. How much water must be added to make it 20% water in the new mixture?",
+      "options": [
+        "4 litres",
+        "6 litres",
+        "8 litres",
+        "5 litres"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Initial milk = 90% of 40 = 36 litres. In new mixture, milk is 80%. New total volume = 36 / 0.80 = 45 litres. Water to add = 45 - 40 = 5 litres.\nStep-by-Step Solution: Total = 36 / 0.8 = 45 L. Added water = 45 - 40 = 5 litres.",
+      "difficulty": "Medium",
+      "shortcut": "40 * (20 - 10) / (100 - 20) = 40 * 10 / 80 = 5 litres",
+      "trap": "Calculating 10% of 40 = 4 litres",
+      "sourceId": "ama1-mcq-24",
+      "id": "roh1-qa-24",
+      "section": "QA"
+    },
+    "roh1-qa-25": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average speed of a car over 4 hours is 60 km/h. If it covers 50 km in first hour, 65 km in second hour, 70 km in third hour, what distance did it cover in fourth hour?",
+      "options": [
+        "50 km",
+        "60 km",
+        "65 km",
+        "55 km"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Total distance = 4 * 60 = 240 km. Sum of first 3 hours = 50 + 65 + 70 = 185 km. Fourth hour distance = 240 - 185 = 55 km.\nStep-by-Step Solution: 240 - 185 = 55 km.",
+      "difficulty": "Medium",
+      "shortcut": "240 - 185 = 55 km",
+      "trap": "60 km",
+      "sourceId": "ama1-mcq-25",
+      "id": "roh1-qa-25",
+      "section": "QA"
+    },
+    "roh1-qa-26": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average of 25 observations is 36. If the average of first 13 observations is 32 and that of last 13 observations is 40, find the 13th observation.",
+      "options": [
+        "36",
+        "32",
+        "34",
+        "38"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Sum = 25 * 36 = 900. Sum of first 13 = 13 * 32 = 416. Sum of last 13 = 13 * 40 = 520. 13th observation = (416 + 520) - 900 = 936 - 900 = 36.\nStep-by-Step Solution: 936 - 900 = 36.",
+      "difficulty": "Medium",
+      "shortcut": "36 + 13*(32 - 36) + 13*(40 - 36) = 36 - 52 + 52 = 36",
+      "trap": "Miscalculating overlap sum",
+      "sourceId": "ama2-mcq-01",
+      "id": "roh1-qa-26",
+      "section": "QA"
+    },
+    "roh1-qa-27": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "A container contains 80 litres of milk. 8 litres of milk was taken out and replaced by water. This process was repeated once more. How much milk is left?",
+      "options": [
+        "64.8 litres",
+        "64.0 litres",
+        "65.2 litres",
+        "66.0 litres"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Final = 80 * (1 - 8/80)² = 80 * (0.9)² = 80 * 0.81 = 64.8 litres.\nStep-by-Step Solution: 80 * 0.81 = 64.8 litres.",
+      "difficulty": "Medium",
+      "shortcut": "80 * 0.81 = 64.8 L",
+      "trap": "Subtracting 16 litres directly (64.0 L)",
+      "sourceId": "ama2-mcq-02",
+      "id": "roh1-qa-27",
+      "section": "QA"
+    },
+    "roh1-qa-28": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "In what ratio must water be mixed with milk costing Rs 32 per litre to produce a mixture worth Rs 28 per litre?",
+      "options": [
+        "1 : 7",
+        "1 : 8",
+        "1 : 9",
+        "2 : 7"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Cost of water = Rs 0. Alligation: Ratio Water : Milk = |32 - 28| : |28 - 0| = 4 : 28 = 1 : 7.\nStep-by-Step Solution: Ratio = 4 : 28 = 1 : 7.",
+      "difficulty": "Medium",
+      "shortcut": "4 / 28 = 1 : 7",
+      "trap": "Reversing ratio to 7 : 1",
+      "sourceId": "ama2-mcq-03",
+      "id": "roh1-qa-28",
+      "section": "QA"
+    },
+    "roh1-qa-29": {
+      "topic": "Arithmetic — Averages, Mixtures & Alligations",
+      "qtype": "mcq",
+      "prompt": "The average age of 24 boys and their teacher is 15 years. When the teacher's age is excluded, the average decreases by 1 year. The teacher's age is?",
+      "options": [
+        "39 years",
+        "38 years",
+        "40 years",
+        "41 years"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Teacher's age = 15 + 24 * 1 = 15 + 24 = 39 years.\nStep-by-Step Solution: 25 * 15 - 24 * 14 = 375 - 336 = 39 years.",
+      "difficulty": "Medium",
+      "shortcut": "15 + 24 = 39 years",
+      "trap": "15 + 25 = 40 years",
+      "sourceId": "ama2-mcq-04",
+      "id": "roh1-qa-29",
+      "section": "QA"
+    },
+    "roh1-qa-30": {
+      "topic": "Geometry — Circles & Tangency",
+      "qtype": "mcq",
+      "prompt": "A laser rangefinder at P outside a circular silo sights a tangent of length 15 cm to the wall, and a second sightline cuts the wall first at A with PA = 9 cm. The survey sheet needs the far distance PB to close the plot. Find PB.",
+      "options": [
+        "9 cm",
+        "16 cm",
+        "24 cm",
+        "25 cm"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The tangent squared equals the external segment times the whole secant.\nStep-by-Step Solution: 15^2 = 9 x PB, so PB = 25.",
+      "difficulty": "Medium",
+      "shortcut": "Solve for the whole secant, not for the internal part AB",
+      "trap": "Reporting the external segment answers PA, which is already given",
+      "sourceId": "geo-cir-m1-q01",
+      "id": "roh1-qa-30",
+      "section": "QA"
+    },
+    "roh1-qa-31": {
+      "topic": "Geometry — Circles & Tangency",
+      "qtype": "mcq",
+      "prompt": "A survey tape from a peg P to a circular water tank runs as a secant, meeting the rim at A and B with PA = 8 cm and PB = 18 cm. The fitter must cut a tangent stay from the peg to the tank wall, so that length has to be worked out first. Find the length of the tangent from P.",
+      "options": [
+        "12 cm",
+        "10 cm",
+        "13 cm",
+        "26 cm"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The tangent is the geometric mean of the external segment and the whole secant.\nStep-by-Step Solution: PT^2 = 8 x 18 = 144, so PT = 12.",
+      "difficulty": "Medium",
+      "shortcut": "Square root last; do not average the two lengths",
+      "trap": "The difference of the segments is the internal part AB, not the tangent",
+      "sourceId": "geo-cir-m1-q02",
+      "id": "roh1-qa-31",
+      "section": "QA"
+    },
+    "roh1-qa-32": {
+      "topic": "Geometry — Circles & Tangency",
+      "qtype": "mcq",
+      "prompt": "A circular manhole cover of radius 13 cm carries a straight stiffening chord fixed 5 cm from the centre. The fabricator has to cut the bar to the chord's length before welding it in place. Find the chord's length.",
+      "options": [
+        "12 cm",
+        "24 cm",
+        "18 cm",
+        "13 cm"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The perpendicular from the centre bisects the chord, giving a right triangle.\nStep-by-Step Solution: Half the chord is sqrt(13^2 - 5^2) = 12, so the chord is 24.",
+      "difficulty": "Medium",
+      "shortcut": "Double the half-chord at the end",
+      "trap": "Reporting the half-chord answers half the question",
+      "sourceId": "geo-cir-m1-q03",
+      "id": "roh1-qa-32",
+      "section": "QA"
+    },
+    "roh1-qa-33": {
+      "topic": "Geometry — Circles & Tangency",
+      "qtype": "mcq",
+      "prompt": "A circular arch of radius 65 cm carries a tie chord of length 126 cm across its span. The mason must know how far that chord sits from the centre before sizing the hangers. How far is the chord from the centre?",
+      "options": [
+        "2 cm",
+        "16 cm",
+        "90.5207 cm",
+        "63 cm"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Half the chord with the radius forms a right triangle whose third side is the distance.\nStep-by-Step Solution: sqrt(65^2 - 63^2) = 16 cm.",
+      "difficulty": "Medium",
+      "shortcut": "Halve the chord before squaring",
+      "trap": "Adding the squares instead of subtracting gives a distance larger than the radius",
+      "sourceId": "geo-cir-m1-q04",
+      "id": "roh1-qa-33",
+      "section": "QA"
+    },
+    "roh1-qa-34": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many digits are used in writing every integer from 1 to 500?",
+      "options": [
+        "1392",
+        "1393",
+        "1493",
+        "1500"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Split the count by digit length: 1..9, 10..99, 100..499, then 500.\nStep-by-Step Solution: 1..9: 9 digits. 10..99: 90 × 2 = 180. 100..499: 400 × 3 = 1200. 500: 3 digits. Total 9 + 180 + 1200 + 3 = 1392.",
+      "difficulty": "Medium",
+      "shortcut": "9 + 180 + 1200 + 3 in one line",
+      "trap": "1500 assumes every number has three digits. 1393 is an off-by-one on the 500 above",
+      "sourceId": "nsx-dig-m1-q01",
+      "id": "roh1-qa-34",
+      "section": "QA"
+    },
+    "roh1-qa-35": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many times does the digit 7 appear when writing all integers from 1 to 1000?",
+      "options": [
+        "271",
+        "297",
+        "300",
+        "243"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Count by position: how many times 7 appears in the units place, the tens place and the hundreds place.\nStep-by-Step Solution: Units: 100 times (7, 17, …, 997). Tens: 100 times (70–79, 170–179, …). Hundreds: 100 times (700–799). Thousands: 1000 contributes none. Total 300.",
+      "difficulty": "Medium",
+      "shortcut": "Each of the three positions carries the digit 7 exactly 100 times in 1..1000",
+      "trap": "243 counts only complete blocks and misses the 7s inside 700–799. 271 omits one whole position, and 297 forgets 1000 contributes nothing but 999 does",
+      "sourceId": "nsx-dig-m1-q02",
+      "id": "roh1-qa-35",
+      "section": "QA"
+    },
+    "roh1-qa-36": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many three-digit positive integers have three distinct digits?",
+      "options": [
+        "504",
+        "648",
+        "576",
+        "720"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Choose position by position, remembering the hundreds digit cannot be 0.\nStep-by-Step Solution: Hundreds: 9 choices (1–9). Tens: 9 choices (0–9 minus the one used). Units: 8 choices. Total 9 × 9 × 8 = 648.",
+      "difficulty": "Medium",
+      "shortcut": "9 × 9 × 8 — the pattern 9, 9, 8 repeats for any 'distinct digits' three-digit count",
+      "trap": "9 × 9 × 9 counts repeats in the units place. 504 comes from forbidding 0 anywhere",
+      "sourceId": "nsx-dig-m1-q03",
+      "id": "roh1-qa-36",
+      "section": "QA"
+    },
+    "roh1-qa-37": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the value in base 10 of the base-5 numeral 1234₅?",
+      "options": [
+        "154",
+        "164",
+        "125",
+        "194"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Each digit is multiplied by a power of the base, counting from 0 on the right.\nStep-by-Step Solution: 1 × 125 + 2 × 25 + 3 × 5 + 4 × 1 = 125 + 50 + 15 + 4 = 194.",
+      "difficulty": "Medium",
+      "shortcut": "Powers of 5: 125, 25, 5, 1. Multiply and add",
+      "trap": "125 is just 5³. 164 uses 4 × 25 instead of 4 × 1 for the units digit, and 154 misplaces the middle digits",
+      "sourceId": "nsx-dig-m1-q04",
+      "id": "roh1-qa-37",
+      "section": "QA"
+    },
+    "roh1-qa-38": {
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "A workshop bills 4x + 7y = 47 for one job and 3x + 5y = 34 for a second, where x is the charge per hour and y the charge per part, both in hundreds of rupees. The owner needs the product xy for a variance note. What is xy?",
+      "options": [
+        "8",
+        "15",
+        "0.6",
+        "-2"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Solve the system once, then answer whatever the question asks - here the product.\nStep-by-Step Solution: Elimination gives x = 3 and y = 5, so xy = 15.",
+      "difficulty": "Medium",
+      "shortcut": "With a determinant of this size the values are small integers, so solve rather than estimate",
+      "trap": "Reporting x + y answers the sum, which is the more familiar question",
+      "sourceId": "alg-drill-q01",
+      "id": "roh1-qa-38",
+      "section": "QA"
+    },
+    "roh1-qa-39": {
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "A paint mixer fixes the pigments P and Q in the ratio P : Q = 5 : 7, and a second note gives Q : R = 7 : 4 for the third pigment. The batch sheet needs the direct ratio P : R so the recipe can be scaled. What is P : R?",
+      "options": [
+        "7 : 4",
+        "5 : 7",
+        "5 : 4",
+        "35 : 28"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Chain the ratios through the shared middle term; Q already matches in both.\nStep-by-Step Solution: P : Q = 5 : 7 and Q : R = 7 : 4, so P : R = 5 : 4.",
+      "difficulty": "Medium",
+      "shortcut": "When the middle term already agrees, read the two outer terms off directly",
+      "trap": "Multiplying the ratios is right in general but double-counts Q when it already cancels",
+      "sourceId": "alg-drill-q02",
+      "id": "roh1-qa-39",
+      "section": "QA"
+    },
+    "roh1-qa-40": {
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "A range table lists two launch angles a and b, in degrees, as the roots of x^2 - 11x + 24 = 0. The officer needs the sum of their squares to complete the firing note. What is a^2 + b^2?",
+      "options": [
+        "48",
+        "121",
+        "9",
+        "73"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both.\nStep-by-Step Solution: a + b = 11 and ab = 24, so a^2 + b^2 = 121 - 48 = 73.",
+      "difficulty": "Medium",
+      "shortcut": "Sum and product only; the roots are 3 and 8 but they are not needed",
+      "trap": "Squaring the sum alone overcounts by 2ab",
+      "sourceId": "alg-drill-q03",
+      "id": "roh1-qa-40",
+      "section": "QA"
+    },
+    "roh1-lr-01": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "How many people sit between B and A?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count the seats strictly between two positions, not the distance between them.\nStep-by-Step Solution: B is in seat 4 and A in seat 7. The seats strictly between them hold C and D, so the count is 2.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "Between-count = position difference minus one",
+      "trap": "3 is the position difference, not the count - the commonest slip in arrangement questions",
+      "sourceId": "lrdi-lin-m1-q03",
+      "id": "roh1-lr-01",
+      "section": "LR"
+    },
+    "roh1-lr-02": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately to the right of B?",
+      "options": [
+        "F",
+        "E",
+        "G",
+        "C"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: In a north-facing row, 'immediately right' means the next higher-numbered seat.\nStep-by-Step Solution: B is in seat 4, so the seat immediately right is 5, occupied by C.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "North-facing: right is a higher seat number, left is lower",
+      "trap": "Reading the pair the other way gives the seat to B's left - the mirror error that most often costs a whole set",
+      "sourceId": "lrdi-lin-m1-q04",
+      "id": "roh1-lr-02",
+      "section": "LR"
+    },
+    "roh1-lr-03": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which of the following pairs does NOT sit next to each other?",
+      "options": [
+        "E and B",
+        "G and E",
+        "F and G",
+        "F and E"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Test each offered pair against the solved row instead of trusting the clue wording.\nStep-by-Step Solution: The adjacent pairs are (F,G), (G,E), (E,B), (B,C), (C,D), (D,A). The other three offered pairs all appear in that list, so F and E is the one that does not.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "Read the row in order and tick off the pairs as they appear",
+      "trap": "Two people one seat apart are adjacent; only a gap of a full seat separates a non-adjacent pair",
+      "sourceId": "lrdi-lin-m1-q05",
+      "id": "roh1-lr-03",
+      "section": "LR"
+    },
+    "roh1-lr-04": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "What is G's position counted from the left end?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Number the seats from 1 and read the position off the solved row.\nStep-by-Step Solution: The row is F , G , E , B , C , D , A from left to right, so G is number 2.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "Number every seat before answering anything positional",
+      "trap": "3 is the position of the seat on G's right, which is what you get by reading the G-E pair backwards",
+      "sourceId": "lrdi-lin-m1-q06",
+      "id": "roh1-lr-04",
+      "section": "LR"
+    },
+    "roh1-lr-05": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits third from the right end?",
+      "options": [
+        "G",
+        "E",
+        "C",
+        "F"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Third from the right in a seven-seat row is seat 5.\nStep-by-Step Solution: Counting in from the right: seat 7 is A, seat 6 is D, seat 5 is C. So C is third from the right.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "Third from the right = fifth from the left in a row of seven",
+      "trap": "D is second from the right and B fourth from the left, so counting from the wrong end shifts every answer",
+      "sourceId": "lrdi-lin-m1-q07",
+      "id": "roh1-lr-05",
+      "section": "LR"
+    },
+    "roh1-lr-06": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "If C and D exchange seats, how many people separate D from A?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the swap to the solved row, then recount the gap.\nStep-by-Step Solution: Before the swap C is in 5 and D in 6. After it D is in 5 and A stays in 7, so 1 people sit between them.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "Redraw only the affected seats; the rest of the row never moves",
+      "trap": "2 is the position difference, one too many for a between-count",
+      "sourceId": "lrdi-lin-m1-q08",
+      "id": "roh1-lr-06",
+      "section": "LR"
+    },
+    "roh1-lr-07": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Who lives on floor 3?",
+      "options": [
+        "N",
+        "K",
+        "L",
+        "O"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Turn 'immediately above' into a floor-number difference of exactly one.\nStep-by-Step Solution: M is on floor 6. K is one floor above N, so they occupy consecutive floors. L, O and W must rise in that order. The only arrangement that satisfies every clue is L=1, O=2, N=3, K=4, W=5, M=6, so floor 3 belongs to N.",
+      "difficulty": "Medium",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W.",
+      "shortcut": "Start from the two floors the clues pin directly (M at 6) and work downward",
+      "trap": "Putting K and W adjacent but N and K apart breaks the strict L-O-W ascent; the blocks have to interlock",
+      "sourceId": "lrdi-rank-m1-q01",
+      "id": "roh1-lr-07",
+      "section": "LR"
+    },
+    "roh1-lr-08": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "How many floors are there between L and W?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Between-count is the floor difference minus one.\nStep-by-Step Solution: L is on floor 1 and W on floor 5, so 3 floors lie strictly between them.",
+      "difficulty": "Medium",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W.",
+      "shortcut": "Subtract one from the difference; never report the raw difference as a between-count",
+      "trap": "4 is the difference, which counts the two end floors as well",
+      "sourceId": "lrdi-rank-m1-q02",
+      "id": "roh1-lr-08",
+      "section": "LR"
+    },
+    "roh1-lr-09": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Who lives immediately below O?",
+      "options": [
+        "N",
+        "L",
+        "O",
+        "K"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: 'Immediately below' means the floor number one lower.\nStep-by-Step Solution: O is on floor 2, so the floor immediately below is 1, which belongs to L.",
+      "difficulty": "Medium",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W.",
+      "shortcut": "Below means a smaller floor number; above means a larger one",
+      "trap": "N lives immediately above O, the mirror error that reverses the whole building",
+      "sourceId": "lrdi-rank-m1-q03",
+      "id": "roh1-lr-09",
+      "section": "LR"
+    },
+    "roh1-lr-10": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which pair lives on adjacent floors?",
+      "options": [
+        "M and L (floors 6 and 1)",
+        "L and K (floors 1 and 4)",
+        "N and W (floors 3 and 5)",
+        "K and W (floors 4 and 5)"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Adjacent means floor numbers differing by exactly one.\nStep-by-Step Solution: K is on 4 and W on 5, which are consecutive as the clue states. M and L differ by 5, N and W by 2, and L and K by 3.",
+      "difficulty": "Medium",
+      "passage": "Six colleagues K, L, M, N, O and W live on six different floors of a building, floors 1 to 6 numbered from the bottom, one person per floor.\n- M lives on the top floor.\n- K lives on the floor immediately above N.\n- L lives below O, who lives below W.\n- K lives on a floor next to W.",
+      "shortcut": "Difference of one, in either direction",
+      "trap": "A small difference is not adjacency: two floors apart is still a gap",
+      "sourceId": "lrdi-rank-m1-q04",
+      "id": "roh1-lr-10",
+      "section": "LR"
+    },
+    "roh1-lr-11": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "Road X has more accidents per year than any other road in the county, and the council has voted to spend its entire safety budget on Road X.\n\nWhich of the following, if true, most undermines the council's decision?",
+      "options": [
+        "Road X was resurfaced last year.",
+        "The council's safety budget is small.",
+        "Most accidents on Road X happen at one junction.",
+        "Road X is the longest road in the county and carries six times the traffic of any other."
+      ],
+      "answer": 3,
+      "explanation": "Rule: a count without an exposure denominator says nothing about danger. D gives both the length and the traffic that produce the count, so Road X may be the safest road per vehicle-kilometre and the budget would be spent where the risk is lowest. A and B are context; C is the opposite kind of fact, since a single junction concentrates the problem and makes a targeted spending case stronger.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-02",
+      "id": "roh1-lr-11",
+      "section": "LR"
+    },
+    "roh1-lr-12": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A firm reports that the average salary of its employees rose by six per cent last year. The union replies that most employees received a rise of two per cent or less.\n\nWhich of the following best explains how both statements can be accurate?",
+      "options": [
+        "A small number of very senior employees received large increases, which raised the mean far more than the typical employee's rise.",
+        "The union counted only employees who are members.",
+        "The firm made an arithmetic error.",
+        "The firm hired many new employees during the year."
+      ],
+      "answer": 0,
+      "explanation": "Rule: a mean is pulled by the tail, and 'average' in the firm's statement need not be the median the union describes. A reconciles the two figures without either side being wrong. C is an accusation the arithmetic does not support; B changes the population slightly but not the shape of the distribution; D would affect the mean through the composition of the workforce, not through the size of anyone's rise.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-03",
+      "id": "roh1-lr-12",
+      "section": "LR"
+    },
+    "roh1-lr-13": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A hospital trust reports that the number of patients waiting more than a year for surgery fell by half. It attributes the fall to a new scheduling system.\n\nWhich of the following would be the most useful additional information in judging that attribution?",
+      "options": [
+        "Whether other trusts use scheduling software.",
+        "The cost of the scheduling system.",
+        "Whether the trust also changed the definition of a one-year wait during the year, so that more patients were reclassified as under a year.",
+        "How many surgeons the trust employs."
+      ],
+      "answer": 2,
+      "explanation": "Rule: when the outcome is a count defined by a threshold, the threshold is part of the measurement and must be checked before the cause is assigned. C tests whether the fall is a change in waiting or a change in who is counted as waiting. B and D are resources that the mechanism would use but do not test the number; A is about diffusion of practice elsewhere.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-04",
+      "id": "roh1-lr-13",
+      "section": "LR"
+    },
+    "roh1-lr-14": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A county's health department reports that smoking among adults fell from twenty-four per cent to twenty-one per cent over a decade, while the number of adults who smoke rose.\n\nWhich of the following must be true if both figures are correct?",
+      "options": [
+        "People who smoke now smoke fewer cigarettes each.",
+        "The adult population of the county grew faster than the smoking rate fell.",
+        "Taxes on tobacco rose during the decade.",
+        "The county's population aged during the decade."
+      ],
+      "answer": 1,
+      "explanation": "Rule: prevalence falling while a count rises means the base grew faster than the rate. B is the only statement the two figures force. A is a different measure, intensity, not prevalence, which the data do not mention; C is a plausible policy but the figures give no evidence for it; D could shift prevalence in either direction and is not entailed.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-05",
+      "id": "roh1-lr-14",
+      "section": "LR"
+    },
+    "roh1-lr-15": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A market research firm asked readers of a gardening magazine to rate four brands of secateurs. Brand K won with 61 per cent of the votes, and the magazine announced it as the readers' choice.\n\nWhich of the following is the most serious limitation of the announcement?",
+      "options": [
+        "The poll was conducted online.",
+        "Four brands is a small number to compare.",
+        "The magazine accepts advertising from garden-tool makers.",
+        "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs."
+      ],
+      "answer": 3,
+      "explanation": "Rule: a self-selected sample drawn from a special population cannot support a claim about buyers in general, and the magazine's wording overreaches on both counts. D names both defects. A describes the medium, which is not itself a bias; B is a complaint about the design the stimulus describes, not about the inference; C raises a conflict of interest without showing that the votes were misread.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-06",
+      "id": "roh1-lr-15",
+      "section": "LR"
+    },
+    "roh1-lr-16": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A pharmaceutical trial of a new painkiller enrolled 900 patients. Twenty per cent of those given the drug withdrew because of side effects, compared with five per cent of those given a placebo. At the end of the trial, pain scores among the patients who remained were slightly better on the drug.\n\nWhich of the following is the most serious problem in concluding that the drug relieves pain?",
+      "options": [
+        "The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.",
+        "Some patients in the placebo group also improved.",
+        "The trial did not last long enough.",
+        "Pain scores are subjective."
+      ],
+      "answer": 0,
+      "explanation": "Rule: differential dropout breaks randomisation, because the groups compared at the end are no longer the groups that were assigned. A is exactly that attrition bias, and it removes the comparison the conclusion needs. D would apply equally to both arms; C is about duration rather than the groups; B is expected in any trial and is the reason a comparison arm exists.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-07",
+      "id": "roh1-lr-16",
+      "section": "LR"
+    },
+    "roh1-lr-17": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A railway reports that in the last five years it has had no fatal accidents. Its safety director concludes that the network is now safer than that of any comparable operator.\n\nWhich of the following, if true, most weakens that conclusion?",
+      "options": [
+        "Its drivers receive regular training.",
+        "The railway runs far fewer train-kilometres than the operators it is being compared with, so no accident is what its exposure would predict.",
+        "The railway has replaced much of its rolling stock.",
+        "The railway carried fewer passengers last year than five years ago."
+      ],
+      "answer": 1,
+      "explanation": "Rule: the absence of accidents is a count, and a count must be judged against exposure. A small operator with a short network will have long clean runs without being safer per kilometre, which is B. D affects exposure too but far too weakly to explain a five-year run and is given without the comparison figure; C and A are measures the network takes, not objections to the inference from silence.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-08",
+      "id": "roh1-lr-17",
+      "section": "LR"
+    },
+    "roh1-lr-18": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n2, 4, 6, 10, 16, ___",
+      "options": [
+        "28",
+        "26",
+        "27",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "Each term is the sum of the two before it.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-lr-18",
+      "section": "LR"
+    },
+    "roh1-lr-19": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n5, 12, 31, 68, 129, ___",
+      "options": [
+        "221",
+        "219",
+        "222",
+        "220"
+      ],
+      "answer": 3,
+      "explanation": "The terms are n cubed plus 4, and the next n is 6.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-lr-19",
+      "section": "LR"
+    },
+    "roh1-lr-20": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Each term in the series below is formed by the same rule. Apply that rule and find the next term.\n\n19, 23, 29, 31, 37, ___",
+      "options": [
+        "43",
+        "41",
+        "42",
+        "40"
+      ],
+      "answer": 1,
+      "explanation": "These are consecutive primes.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-lr-20",
+      "section": "LR"
+    },
+    "roh1-lr-21": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n17, 37, 77, 157, 317, ___",
+      "options": [
+        "638",
+        "636",
+        "639",
+        "637"
+      ],
+      "answer": 3,
+      "explanation": "Each term is twice the one before plus 3: 317 x 2 + 3 = 637.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-lr-21",
+      "section": "LR"
+    },
+    "roh1-lr-22": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n30, 35, 42, 51, 62, ___",
+      "options": [
+        "75",
+        "76",
+        "74",
+        "77"
+      ],
+      "answer": 0,
+      "explanation": "The terms are n squared plus 26, and the next n is 7.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-lr-22",
+      "section": "LR"
+    },
+    "roh1-lr-23": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “war : famine” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "book : page",
+        "farmer : plough",
+        "war : famine",
+        "petal : flower"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh1-lr-23",
+      "section": "LR"
+    },
+    "roh1-lr-24": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “carpenter : saw” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "drought : crop failure",
+        "carpenter : saw",
+        "page : book",
+        "foot : toe"
+      ],
+      "answer": 1,
+      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh1-lr-24",
+      "section": "LR"
+    },
+    "roh1-lr-25": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “kitchen : cooking” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "brick : wall",
+        "hand : finger",
+        "exercise : fitness",
+        "kitchen : cooking"
+      ],
+      "answer": 3,
+      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh1-lr-25",
+      "section": "LR"
+    },
+    "roh1-lr-26": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “finger : hand” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "welder : torch",
+        "finger : hand",
+        "tree : branch",
+        "carelessness : accident"
+      ],
+      "answer": 1,
+      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh1-lr-26",
+      "section": "LR"
+    },
+    "roh1-lr-27": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: All pens are books. Some books are red. Which conclusion follows?",
+      "options": [
+        "No pens are red.",
+        "All red things are pens.",
+        "Some books are pens.",
+        "Some pens are red."
+      ],
+      "answer": 2,
+      "explanation": "Only “Some books are pens.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh1-lr-27",
+      "section": "LR"
+    },
+    "roh1-lr-28": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: All roses are flowers. No flowers are stones. Which conclusion follows?",
+      "options": [
+        "Some flowers are not roses.",
+        "No roses are stones.",
+        "Some roses are stones.",
+        "All stones are roses."
+      ],
+      "answer": 1,
+      "explanation": "Only “No roses are stones.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh1-lr-28",
+      "section": "LR"
+    },
+    "roh1-lr-29": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: Some doctors are women. All women are graduates. Which conclusion follows?",
+      "options": [
+        "Some doctors are graduates.",
+        "All doctors are graduates.",
+        "No doctors are graduates.",
+        "All graduates are doctors."
+      ],
+      "answer": 0,
+      "explanation": "Only “Some doctors are graduates.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh1-lr-29",
+      "section": "LR"
+    },
+    "roh1-lr-30": {
+      "topic": "Coding",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word CHAIR is written as FKDLU. Applying the same rule, how would RIAHC be written?",
+      "options": [
+        "GLEMV",
+        "ZEXFO",
+        "ULDKF",
+        "FKDLU"
+      ],
+      "answer": 3,
+      "explanation": "C becomes F, so every letter moves 3 places forward. Applying the same shift to the letters of RIAHC gives FKDLU reversed, which is the same string.",
+      "shortcut": "Find the shift from the first letter alone, then apply it.",
+      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "id": "roh1-lr-30",
+      "section": "LR"
+    },
+    "roh1-lr-31": {
+      "topic": "Coding",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word PLANT is written as TPERX. Applying the same rule, how would TNALP be written?",
+      "options": [
+        "LHWJP",
+        "XREPT",
+        "TPERX",
+        "UQFSY"
+      ],
+      "answer": 2,
+      "explanation": "P becomes T, so every letter moves 4 places forward. Applying the same shift to the letters of TNALP gives TPERX reversed, which is the same string.",
+      "shortcut": "Find the shift from the first letter alone, then apply it.",
+      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "id": "roh1-lr-31",
+      "section": "LR"
+    },
+    "roh1-lr-32": {
+      "topic": "Blood Relation",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Read the family details below and answer the question that follows. Sanjay is the father of Gauri. Gauri is the sister of Girish. What is the relationship of Sanjay to Girish?",
+      "options": [
+        "Uncle",
+        "Grandfather",
+        "Father",
+        "Brother"
+      ],
+      "answer": 2,
+      "explanation": "Gauri and Girish are siblings, so Sanjay, who is Gauri's father, is also Girish's father.",
+      "shortcut": "Draw the family as a tree for two generations before answering.",
+      "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+      "id": "roh1-lr-32",
+      "section": "LR"
+    },
+    "roh1-lr-33": {
+      "topic": "Blood Relation",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Read the family details below and answer the question that follows. Bhavesh is the father of Lata. Lata is the sister of Lokesh. What is the relationship of Bhavesh to Lokesh?",
+      "options": [
+        "Grandfather",
+        "Father",
+        "Brother",
+        "Uncle"
+      ],
+      "answer": 1,
+      "explanation": "Lata and Lokesh are siblings, so Bhavesh, who is Lata's father, is also Lokesh's father.",
+      "shortcut": "Draw the family as a tree for two generations before answering.",
+      "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+      "id": "roh1-lr-33",
+      "section": "LR"
+    },
+    "roh1-lr-34": {
+      "topic": "Direction",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 12 km north, 16 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "options": [
+        "21 km",
+        "28 km",
+        "19 km",
+        "20 km"
+      ],
+      "answer": 3,
+      "explanation": "Net displacement is 12 km north and 16 km east, so the straight-line distance is the square root of 144 + 256 = 20 km.",
+      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "id": "roh1-lr-34",
+      "section": "LR"
+    },
+    "roh1-lr-35": {
+      "topic": "Direction",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 3 km north, 4 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "options": [
+        "7 km",
+        "4 km",
+        "5 km",
+        "6 km"
+      ],
+      "answer": 2,
+      "explanation": "Net displacement is 3 km north and 4 km east, so the straight-line distance is the square root of 9 + 16 = 5 km.",
+      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "id": "roh1-lr-35",
+      "section": "LR"
+    },
+    "roh1-lr-36": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 2:25 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "72.5°",
+        "82.5°",
+        "102.5°",
+        "77.5°"
+      ],
+      "answer": 3,
+      "explanation": "At 2:25 the hour hand sits at 72.5 degrees and the minute hand at 150 degrees, so the angle is 77.5 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh1-lr-36",
+      "section": "LR"
+    },
+    "roh1-lr-37": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 3:35 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "107.5°",
+        "77.5°",
+        "102.5°",
+        "97.5°"
+      ],
+      "answer": 2,
+      "explanation": "At 3:35 the hour hand sits at 107.5 degrees and the minute hand at 210 degrees, so the angle is 102.5 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh1-lr-37",
+      "section": "LR"
+    },
+    "roh1-lr-38": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 4:45 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "52.5°",
+        "127.5°",
+        "122.5°",
+        "132.5°"
+      ],
+      "answer": 1,
+      "explanation": "At 4:45 the hour hand sits at 142.5 degrees and the minute hand at 270 degrees, so the angle is 127.5 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh1-lr-38",
+      "section": "LR"
+    },
+    "roh1-lr-39": {
+      "topic": "Ranking",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a class of 27 students arranged by marks, Priya stands 8th counting down from the highest mark. Counting the other way instead, from the lowest mark upward, what is her rank?",
+      "options": [
+        "21",
+        "19",
+        "8",
+        "20"
+      ],
+      "answer": 3,
+      "explanation": "Rank from the bottom = total - rank from the top + 1 = 27 - 8 + 1 = 20.",
+      "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
+      "trap": "Forgetting the +1 gives the rank of the person just below him.",
+      "id": "roh1-lr-39",
+      "section": "LR"
+    },
+    "roh1-lr-40": {
+      "topic": "Cubes & Dice",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "A solid wooden cube of side 4 cm is painted on all six faces and then cut up, with straight cuts parallel to its faces, into small cubes of side 1 cm. How many small cubes are produced in all?",
+      "options": [
+        "96",
+        "12",
+        "8",
+        "64"
+      ],
+      "answer": 3,
+      "explanation": "Cutting an 4 cm cube into 1 cm cubes gives 4 x 4 x 4 = 64 small cubes in all.",
+      "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
+      "trap": "The question asks for all the small cubes, not the ones with paint on them.",
+      "id": "roh1-lr-40",
+      "section": "LR"
+    },
+    "roh1-varc-01": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Cooper”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "A substitute, especially a person deputizing for another in a specific role or office",
+        "Having or showing a tendency to be quickly irritated or provoked",
+        "Cause or give rise to (a feeling, situation, or condition)",
+        "A maker or repairer of casks and barrels"
+      ],
+      "answer": 3,
+      "explanation": "“Cooper” means A maker or repairer of casks and barrels. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-01",
+      "section": "VARC"
+    },
+    "roh1-varc-02": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Expedite”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "Make (an action or process) happen sooner or be accomplished more quickly",
+        "A complex or unwelcome consequence of an action or event",
+        "Following a winding course",
+        "A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are..."
+      ],
+      "answer": 0,
+      "explanation": "“Expedite” means Make (an action or process) happen sooner or be accomplished more quickly. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-02",
+      "section": "VARC"
+    },
+    "roh1-varc-03": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Ordeal”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "The occurrence and development of events by chance in a happy or beneficial way",
+        "A very unpleasant and prolonged experience",
+        "Put (someone or something) into a situation in which there is a danger of loss, harm, or failure",
+        "Cause (a device) to function"
+      ],
+      "answer": 1,
+      "explanation": "“Ordeal” means A very unpleasant and prolonged experience. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-03",
+      "section": "VARC"
+    },
+    "roh1-varc-04": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Tyranny” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "Intended for or likely to be understood by only a small number of people with a specialized knowledge or interest",
+        "Cause to become unable to think clearly",
+        "Cruel and oppressive government or rule",
+        "Sullen and ill-tempered"
+      ],
+      "answer": 2,
+      "explanation": "“Tyranny” means Cruel and oppressive government or rule. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-04",
+      "section": "VARC"
+    },
+    "roh1-varc-05": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Prevalent”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "Move with a smooth wave-like motion",
+        "Cause (someone) to become perplexed and confused",
+        "Comically or repulsively ugly or distorted",
+        "Widespread in a particular area or at a particular time"
+      ],
+      "answer": 3,
+      "explanation": "“Prevalent” means Widespread in a particular area or at a particular time. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-05",
+      "section": "VARC"
+    },
+    "roh1-varc-06": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Substantial”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "Of considerable importance, size, or worth",
+        "Make (an action or process) happen sooner or be accomplished more quickly",
+        "The action of deluding or the state of being deluded",
+        "Characterized by severe self-discipline and abstention from all forms of indulgence, typically for religious reasons"
+      ],
+      "answer": 0,
+      "explanation": "“Substantial” means Of considerable importance, size, or worth. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-06",
+      "section": "VARC"
+    },
+    "roh1-varc-07": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Soar”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "Relating to or consisting of money",
+        "Fly or rise high in the air",
+        "A proverb or short statement expressing a general truth",
+        "A statement or assertion that expresses a judgement or opinion"
+      ],
+      "answer": 1,
+      "explanation": "“Soar” means Fly or rise high in the air. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-07",
+      "section": "VARC"
+    },
+    "roh1-varc-08": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Cohort”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "The process or result of joining two or more things together to form a single entity",
+        "Showing great attention to detail or correct behaviour",
+        "An ancient Roman military unit, comprising six centuries, equal to one tenth of a legion",
+        "Very weak or slight"
+      ],
+      "answer": 2,
+      "explanation": "“Cohort” means An ancient Roman military unit, comprising six centuries, equal to one tenth of a legion. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-08",
+      "section": "VARC"
+    },
+    "roh1-varc-09": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Consensus” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "Bold and without shame",
+        "Cruel and oppressive government or rule",
+        "A very young child or baby",
+        "A general agreement"
+      ],
+      "answer": 3,
+      "explanation": "“Consensus” means A general agreement. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-09",
+      "section": "VARC"
+    },
+    "roh1-varc-10": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Derelict”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "In a very poor condition as a result of disuse and neglect",
+        "intelligently analytical and clear-thinking",
+        "State emphatically or publicly",
+        "Feeling or expressing great happiness and triumph"
+      ],
+      "answer": 0,
+      "explanation": "“Derelict” means In a very poor condition as a result of disuse and neglect. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-10",
+      "section": "VARC"
+    },
+    "roh1-varc-11": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Assassination”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "The origin or mode of formation of something",
+        "The action of assassinating someone",
+        "A small quantity of a particular thing, especially something desirable or valuable",
+        "A person who boasts about their achievements or possessions"
+      ],
+      "answer": 1,
+      "explanation": "“Assassination” means The action of assassinating someone. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-11",
+      "section": "VARC"
+    },
+    "roh1-varc-12": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Enact”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "Not conforming to, permitted by, or recognized by law or rules",
+        "Of considerable importance, size, or worth",
+        "Make (a bill or other proposal) law",
+        "Ostentatiously costly and luxurious"
+      ],
+      "answer": 2,
+      "explanation": "“Enact” means Make (a bill or other proposal) law. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh1-varc-12",
+      "section": "VARC"
+    },
+    "roh1-varc-13": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The idiom “What will be will be” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "options": [
+        "If you're as healthy as a horse, you're very healthy",
+        "The expression what will be will be is used to describe the notion that fate will decide the outcome of a course of...",
+        "Someone who is experienced and knows how the system works know the ropes",
+        "Rule of thumb means approximately"
+      ],
+      "answer": 1,
+      "explanation": "“What will be will be” means The expression what will be will be is used to describe the notion that fate will decide the outcome of a course of events, even if action is taken to try to alter it. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh1-varc-13",
+      "section": "VARC"
+    },
+    "roh1-varc-14": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What does the idiom “Tears before bedtime” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "options": [
+        "(UK) This idiom is used when something seems certain to go wrong or cause trouble",
+        "When you are extremely irritated and fed up with something or someone, you are fed up to the back teeth",
+        "If someone has the Midas touch, they make a lot of money out of any scheme they try",
+        "If you play it by ear, you don't have a plan of action, but decide what to do as events take shape"
+      ],
+      "answer": 0,
+      "explanation": "“Tears before bedtime” means (UK) This idiom is used when something seems certain to go wrong or cause trouble. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh1-varc-14",
+      "section": "VARC"
+    },
+    "roh1-varc-15": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the meaning of the idiom “Run the show”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "options": [
+        "If someone buys a pig in a poke, they buy something without checking the condition it was in, usually finding out...",
+        "If someone upsets you greatly, they break your heart, especially if they end a relationship",
+        "If something is relatively easy and there are no problems doing it, it is plain sailing",
+        "If someone runs the show, they like to be in control and make all the decisions"
+      ],
+      "answer": 3,
+      "explanation": "“Run the show” means If someone runs the show, they like to be in control and make all the decisions. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh1-varc-15",
+      "section": "VARC"
+    },
+    "roh1-varc-16": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The idiom “Black and white” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "options": [
+        "If someone says they have to go back to the salt mine, they have to return to work",
+        "This idiom is used when someone has done something wrong, suggesting that they should be forgiven",
+        "When it is very clear who or what is right and wrong, then the situation is black and white",
+        "If something takes your breath away, it astonishes or surprises you"
+      ],
+      "answer": 2,
+      "explanation": "“Black and white” means When it is very clear who or what is right and wrong, then the situation is black and white. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh1-varc-16",
+      "section": "VARC"
+    },
+    "roh1-varc-17": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n   2. The next laboratory makes a different dozen, and the finding does not travel.\n   3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n   4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "1234",
+        "3421",
+        "1243",
+        "2143"
+      ],
+      "answer": 2,
+      "explanation": "'The next laboratory' in 2 is the consequence of the decisions catalogued in 1, and 'That' in 4 judges the consequence rather than the decisions. 'Fraud is not the interesting explanation' in 3 refuses the reading 4 has left open.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A dozen small decisions sit behind every…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“Fraud is not the interesting explanation. A…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-01",
+      "id": "roh1-varc-17",
+      "section": "VARC"
+    },
+    "roh1-varc-18": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. Peer review is defended as a filter. It works as a negotiation.\n   2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n   3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n   4. That is a real function, and it is not the one the word in the first sentence describes.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "1324",
+        "2431",
+        "1342",
+        "3142"
+      ],
+      "answer": 2,
+      "explanation": "'That is a real function' in 4 concedes the negotiation described in 3 while denying it is a filter, so 4 must follow 3. 2 reports what the negotiation selects, which 4 has just reframed.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “Peer review is defended as a filter.…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“What survives is not the most defensible…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-02",
+      "id": "roh1-varc-18",
+      "section": "VARC"
+    },
+    "roh1-varc-19": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n   2. The estimate is drawn from a population it no longer describes.\n   3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n   4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "1423",
+        "2341",
+        "1432",
+        "4132"
+      ],
+      "answer": 2,
+      "explanation": "'It is an arithmetic problem' in 4 corrects the filing in 1, and 'A laboratory that runs ten studies' in 3 answers the charge of dishonesty 4 has made irrelevant. 'The estimate is drawn from a population' in 2 states where the arithmetic lands.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “The file-drawer problem is filed under publishing…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“The estimate is drawn from a population…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-03",
+      "id": "roh1-varc-19",
+      "section": "VARC"
+    },
+    "roh1-varc-20": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. Not because the plan will be followed: because any departure from it becomes a visible event.\n   2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n   3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n   4. That is the most a procedure can do, and more than most attempt.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "3142",
+        "4213",
+        "3124",
+        "1324"
+      ],
+      "answer": 2,
+      "explanation": "'Not because the plan will be followed' in 1 states what the value in 3 consists of, and 'A researcher can still' in 2 concedes the loophole before pricing it. 'That is the most' in 4 summarises 2, not 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “Pre-registration fixes the outcomes before the data…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“That is the most a procedure can…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-04",
+      "id": "roh1-varc-20",
+      "section": "VARC"
+    },
+    "roh1-varc-21": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n   2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n   3. Journals publish the first and present it as the second.\n   4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "2134",
+        "3412",
+        "2143",
+        "1243"
+      ],
+      "answer": 2,
+      "explanation": "'The warning concerns' in 1 takes up the warning 2 ends on and names the two questions. 'Journals publish the first' in 3 names the substitution, which needs both answers to exist.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A significance threshold is a convention, and…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“Journals publish the first and present it…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-05",
+      "id": "roh1-varc-21",
+      "section": "VARC"
+    },
+    "roh1-varc-22": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. A better fit does not answer it; an experiment or an anomaly does.\n   2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n   3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n   4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "2314",
+        "1432",
+        "2341",
+        "3241"
+      ],
+      "answer": 2,
+      "explanation": "'The performance' in 3 refers back to the calibrated model in 2. 4 narrows to what is still testable after 3, and 'that' in 1 points at the structure 4 has just isolated.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “Replicating a historical record is not evidence…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“A better fit does not answer it;…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-06",
+      "id": "roh1-varc-22",
+      "section": "VARC"
+    },
+    "roh1-varc-23": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n6, 11, 21, 41, 81, ___",
+      "options": [
+        "160",
+        "163",
+        "161",
+        "162"
+      ],
+      "answer": 2,
+      "explanation": "Each term is twice the previous one, minus 1.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-varc-23",
+      "section": "VARC"
+    },
+    "roh1-varc-24": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “fleet : ship” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "fleet : ship",
+        "petal : rose",
+        "tree : branch",
+        "inflation : higher prices"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh1-varc-24",
+      "section": "VARC"
+    },
+    "roh1-varc-25": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n20, 25, 23, 28, 26, ___",
+      "options": [
+        "31",
+        "32",
+        "30",
+        "33"
+      ],
+      "answer": 0,
+      "explanation": "It alternates +5 and -2.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-varc-25",
+      "section": "VARC"
+    },
+    "roh1-varc-26": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “carelessness : accident” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "violin : string",
+        "carpenter : saw",
+        "carelessness : accident",
+        "petal : flower"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh1-varc-26",
+      "section": "VARC"
+    },
+    "roh1-varc-27": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n22, 26, 34, 46, 62, ___",
+      "options": [
+        "81",
+        "84",
+        "82",
+        "83"
+      ],
+      "answer": 2,
+      "explanation": "The gaps grow by 4 each time: 4, 8, 12, 16, so the next gap is 24 and the next term is 82.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-varc-27",
+      "section": "VARC"
+    },
+    "roh1-varc-28": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n21, 26, 33, 42, 53, ___",
+      "options": [
+        "66",
+        "67",
+        "65",
+        "68"
+      ],
+      "answer": 0,
+      "explanation": "The terms are n squared plus 17, and the next n is 7.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh1-varc-28",
+      "section": "VARC"
+    },
+    "roh-1-rc-R1-1": {
+      "prompt": "The author treats the shopkeepers' reports of congestion as",
+      "options": [
+        "evidence that pedestrianisation does not work.",
+        "a predictable consequence of where the improvement was measured.",
+        "proof that drivers ignore the new restrictions.",
+        "an exaggeration produced by commercial self-interest."
+      ],
+      "answer": 1,
+      "explanation": "The second paragraph opens 'None of this argues against pedestrianisation', and the first says the outcome is 'better understood as the predictable result of measuring success at the wrong boundary'. The reports are expected, not discrediting.",
+      "trap": "Option 1 is the reading the passage explicitly sets up and then refuses: 'This is usually reported as a failure. It is better understood as...'.",
+      "shortcut": "'Better understood as' signals that the preceding view is the common one and the following clause is the author's.",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-1-rc-R1-1",
+      "section": "VARC"
+    },
+    "roh-1-rc-R1-2": {
+      "prompt": "The school and hospital examples are used to show that",
+      "options": [
+        "public institutions routinely falsify their figures.",
+        "accurate measurement can support a false conclusion when the accounting stops too early.",
+        "competition between institutions lowers standards.",
+        "difficult applicants and sick patients are alike in being hard to count."
+      ],
+      "answer": 1,
+      "explanation": "The paragraph concludes: 'the measurement is accurate and the conclusion drawn from it is false, because the accounting stops where the effect does not.' Nothing is said about falsification.",
+      "trap": "Option 1 is tempting because both examples look like cheating, but the author insists the numbers themselves are accurate.",
+      "shortcut": "When an example is followed by a general sentence, the general sentence names what the example is for.",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-1-rc-R1-2",
+      "section": "VARC"
+    },
+    "roh-1-rc-R1-3": {
+      "prompt": "According to the passage, the honest measure is hard to collect because",
+      "options": [
+        "the data required are not collected by any agency.",
+        "it must follow effects beyond the area of the body being judged.",
+        "councils lack the staff to conduct long studies.",
+        "residents refuse to answer surveys about displacement."
+      ],
+      "answer": 1,
+      "explanation": "The third paragraph says it 'requires following people and effects out of the jurisdiction of the body being judged, which is exactly what that body has least incentive to do'.",
+      "trap": "Option 1 sounds like the same thing but the barrier the passage names is incentive and jurisdiction, not the existence of data.",
+      "shortcut": "Locate the causal word: 'because' points straight at the clause that answers a why-question.",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-1-rc-R1-3",
+      "section": "VARC"
+    },
+    "roh-1-rc-R1-4": {
+      "prompt": "The phrase 'displacing harm' in the fourth paragraph is used to suggest that",
+      "options": [
+        "moving a problem can be justified by where it is moved to.",
+        "all redistribution of harm is equally objectionable.",
+        "harm can be eliminated if it is moved far enough away.",
+        "bypasses are always preferable to town-centre roads."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph says the difference between a good and a bad redistribution 'is not whether the harm moved but who it moved towards', and the bypass example is offered as deliberate and defensible.",
+      "trap": "Option 2 reads 'displacing' as evasion; the passage spends the paragraph distinguishing acceptable from unacceptable moves.",
+      "shortcut": "A sentence of the form 'the difference is not X but Y' tells you the criterion the author wants applied.",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-1-rc-R1-4",
+      "section": "VARC"
+    },
+    "roh-1-rc-R1-5": {
+      "prompt": "The author's attitude to reports that begin 'we do not yet know' is best described as",
+      "options": [
+        "impatient, because such reports delay decisions.",
+        "approving, because unfinished counting can be more honest than early conclusions.",
+        "neutral, since the wording of a report does not affect its value.",
+        "sceptical, because councils may use uncertainty to avoid scrutiny."
+      ],
+      "answer": 1,
+      "explanation": "The passage says such a report 'is not weaker evidence than one that has stopped counting early; it is often the only honest kind'.",
+      "trap": "Option 4 is a real-world objection the passage never raises; the author's only comment on such reports is favourable.",
+      "shortcut": "For attitude questions, find the evaluative adjective the author attaches: here, 'honest'.",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-1-rc-R1-5",
+      "section": "VARC"
+    },
+    "roh-1-rc-R1-6": {
+      "prompt": "Which of the following best states the passage's central claim?",
+      "options": [
+        "Pedestrianisation schemes should be abandoned until traffic data improve.",
+        "Policies should be judged by the total distribution of effects, not by the place they targeted.",
+        "Councils should be required to publish all measurements they collect.",
+        "Displacing harm is acceptable only when it is unintentional."
+      ],
+      "answer": 1,
+      "explanation": "The passage moves from the square to the general rule that the boundary of measurement should match the boundary of the effect, and closes on asking 'who has it now'.",
+      "trap": "Option 3 is a plausible recommendation but the passage never argues for publication; it argues about what to count.",
+      "shortcut": "A central-claim option should cover every example, not just the first one.",
+      "passage": "A town that has decided to pedestrianise its market square always\ndiscovers, a few months in, that it has not solved a traffic problem so much as\nmoved one. The cars that used to park outside the shops now circle the streets\nbehind them, and the shopkeepers on those streets report the thing the\npedestrianisation was meant to end: congestion. This is usually reported as a\nfailure. It is better understood as the predictable result of measuring success\nat the wrong boundary. The square did not become emptier because drivers\nvanished; it became emptier because the cost of stopping there rose, and drivers\nwho still wanted to stop went looking for somewhere cheaper. A council that\ncounts only the square will always be able to claim a triumph. A council that\ncounts the whole town will sometimes find it has simply redistributed harm to\npeople with less power to object.\n\nNone of this argues against pedestrianisation. It argues against drawing the\nboundary at the edge of the thing you want to improve. The same error appears\nwherever a policy is judged by the state of the place the policy was aimed at.\nA school that raises its own results by declining difficult applicants has not\nraised anything except its own results. A hospital that shortens waiting times\nby sending patients to a different hospital has shortened its own waiting times.\nIn each case the measurement is accurate and the conclusion drawn from it is\nfalse, because the accounting stops where the effect does not.\n\nThe awkward implication is that the honest measure is usually the harder one to\ncollect. It requires following people and effects out of the jurisdiction of the\nbody being judged, which is exactly what that body has least incentive to do.\nSome councils do it anyway, and their reports read strangely to anyone used to\nthe ordinary genre, because they contain sentences that begin \"we do not yet\nknow\". A report that admits it has not finished counting is not weaker evidence\nthan one that has stopped counting early; it is often the only honest kind.\n\nThere is a further complication. Displacement is not always bad. A town that\npushes heavy vehicles off a street where children cross and onto a bypass is\ndisplacing harm, and doing it deliberately. The difference between a good\nredistribution and a bad one is not whether the harm moved but who it moved\ntowards. When the harm moves to people who can complain, bargain and vote, it\ntends to move again, which is roughly what a functioning politics is for. When\nit moves to people who cannot, it stays where it lands and quietly becomes part\nof the background. That is why the question a council should ask about any\nimprovement is not \"has the problem gone\" but \"who has it now\".\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-1-rc-R1-6",
+      "section": "VARC"
+    },
+    "roh1-varc-35": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the grammatically correct sentence.",
+      "options": [
+        "Neither the manager nor the analysts were aware of the discrepancy.",
+        "Neither the manager nor the analysts was aware of the discrepancy.",
+        "Neither the manager or the analysts were aware of the discrepancy.",
+        "Neither the manager nor the analysts is aware of the discrepancy."
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: With 'neither ... nor', the verb agrees with the nearer subject.\nStep-by-Step Solution: The nearer subject is 'analysts', which is plural, so the verb must be 'were'. 'Neither ... or' is not a valid pairing in standard English.",
+      "difficulty": "Medium",
+      "shortcut": "Find the subject closest to the verb and make the verb agree with that one",
+      "trap": "'Was' is tempting because the first subject is singular, but proximity decides, not order of mention",
+      "sourceId": "varc-gram-m1-q01",
+      "id": "roh1-varc-35",
+      "section": "VARC"
+    },
+    "roh1-varc-36": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Identify the error, if any, in: 'The committee have decided to postpone the meeting, which was scheduled for Monday.'",
+      "options": [
+        "'which was' should be 'that was'",
+        "'have decided' should be 'has decided' in all varieties of English",
+        "No error - a collective noun may take a plural verb when its members act individually",
+        "'postpone' should be 'postponing'"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Collective nouns take a singular or plural verb depending on whether the group acts as one body or as individuals.\nStep-by-Step Solution: British usage freely allows 'the committee have decided' where the members are understood to have deliberated individually. Nothing else in the sentence is faulty.",
+      "difficulty": "Medium",
+      "shortcut": "If the group is doing something its members could each do, a plural verb is defensible",
+      "trap": "Treating 'has' as the only correct form ignores a well-established variety distinction rather than a rule. 'Has decided' is not wrong in American usage, but the other three options contain real errors, which is what makes this item answerable",
+      "sourceId": "varc-gram-m1-q02",
+      "id": "roh1-varc-36",
+      "section": "VARC"
+    },
+    "roh1-varc-37": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the sentence with no error.",
+      "options": [
+        "The data suggests that the trend has reversed.",
+        "The data suggest that the trend has reversed.",
+        "The data is suggesting that the trend reversed itself.",
+        "The data suggest that the trend have reversed."
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: 'Data' is the plural of 'datum' in formal usage, so it takes a plural verb; 'trend', not 'data', governs the second verb.\nStep-by-Step Solution: 'Data suggest' is the careful form. The second clause's subject is 'the trend', singular, so 'has reversed' is right. The other options either make 'data' singular or force a plural verb onto 'trend'.",
+      "difficulty": "Medium",
+      "shortcut": "Check each clause for its own subject; a sentence can be half right",
+      "trap": "Mixing 'data suggests' with 'trend have' is the commonest version of this error - one clause correct, the other not",
+      "sourceId": "varc-gram-m1-q03",
+      "id": "roh1-varc-37",
+      "section": "VARC"
+    },
+    "roh1-varc-38": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Which sentence uses the modifier correctly?",
+      "options": [
+        "Having finished the report, the submission happened before the deadline.",
+        "Having finished the report, the deadline was met by her.",
+        "Having finished the report, it was submitted before the deadline.",
+        "Having finished the report, she submitted it before the deadline."
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: A participial phrase must describe the subject of the main clause.\nStep-by-Step Solution: In the correct option 'she' is the one who finished the report and submitted it. In the others the deadline or the submission appears to have finished the report - a dangling modifier.",
+      "difficulty": "Medium",
+      "shortcut": "Ask who performed the action in the opening phrase, then check that person is the main subject",
+      "trap": "The passive versions read smoothly, which is exactly why dangling modifiers survive proofreading",
+      "sourceId": "varc-gram-m1-q04",
+      "id": "roh1-varc-38",
+      "section": "VARC"
+    },
+    "roh1-varc-39": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the correct form: 'She is one of those managers who ______ their teams closely.'",
+      "options": [
+        "has monitored",
+        "monitors",
+        "monitoring",
+        "monitor"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: In 'one of those X who ...', the relative pronoun refers to X, not to 'one'.\nStep-by-Step Solution: 'Those managers' is plural, so the relative clause takes the plural verb 'monitor'. The 'one of' does not make it singular.",
+      "difficulty": "Medium",
+      "shortcut": "Delete 'one of' and read the sentence again: 'managers who monitor their teams'",
+      "trap": "'Monitors' feels right because the sentence begins with 'she is one', but the relative clause attaches to 'managers'",
+      "sourceId": "varc-gram-m1-q05",
+      "id": "roh1-varc-39",
+      "section": "VARC"
+    },
+    "roh1-varc-40": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Choose the sentence that avoids a faulty comparison.",
+      "options": [
+        "The new policy is more effective than last year.",
+        "The new policy is more effective than any policy.",
+        "The new policy is more effective than the old one.",
+        "The new policy is more effective than the old policy was effective."
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Compare like with like: a policy with a policy, not with a year or with an unspecified set.\nStep-by-Step Solution: 'Than the old one' compares policy with policy. 'Than last year' compares a policy with a time period, and 'than any policy' compares it with a set that includes itself.",
+      "difficulty": "Medium",
+      "shortcut": "Look at the word after 'than' and ask whether it is the same kind of thing as the word before it",
+      "trap": "'Than any policy' is subtly impossible: the new policy is itself a policy, so it cannot be more effective than itself",
+      "sourceId": "varc-gram-m1-q07",
+      "id": "roh1-varc-40",
+      "section": "VARC"
+    },
+    "roh2-qa-01": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A provident fund statement shows ₹520 after five years and ₹568 after seven years, both at simple interest, and the opening balance is not printed. The member needs the opening balance to reconcile a nomination form. What sum was originally deposited?",
+      "options": [
+        "₹400",
+        "₹480",
+        "₹448",
+        "₹520"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest adds a fixed amount each year, so two observations two years apart give one year's interest directly.\nStep-by-Step Solution: Two extra years bring ₹48, so one year is ₹24. Five years of interest is ₹120, and the opening balance is 520 − 120 = 400.\nShortcut: Find the yearly interest from the gap between the two balances, then strip the term's interest off the earlier balance.\nExam Trap: ₹448 subtracts only one year's interest instead of five, and ₹480 uses the ₹48 gap as if it were a single year.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Find the yearly interest from the gap between the two balances, then strip the term's interest off the earlier balance.",
+      "trap": "₹448 subtracts only one year's interest instead of five, and ₹480 uses the ₹48 gap as if it were a single year.",
+      "sourceId": "int2-mcq-12",
+      "id": "roh2-qa-01",
+      "section": "QA"
+    },
+    "roh2-qa-02": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A trust parks ₹16,000 for eighteen months at 10% a year compounded half-yearly, and has to report the interest as income for the period. The auditor needs the exact figure the account will show. What is the compound interest?",
+      "options": [
+        "₹2,522",
+        "₹2,400",
+        "₹2,764",
+        "₹2,104"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Half-yearly compounding halves the rate and doubles the number of periods.\nStep-by-Step Solution: 5% per half year over three half years gives 16,000 × (1.05³ − 1) = 16,000 × 0.157625 = 2,522.00.\nShortcut: Halve the rate and count half years; eighteen months is three of them.\nExam Trap: ₹2,400 uses simple interest for eighteen months. ₹2,104 counts only two half years and misses the last one.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Halve the rate and count half years; eighteen months is three of them.",
+      "trap": "₹2,400 uses simple interest for eighteen months. ₹2,104 counts only two half years and misses the last one.",
+      "sourceId": "int2-mcq-13",
+      "id": "roh2-qa-02",
+      "section": "QA"
+    },
+    "roh2-qa-03": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "An investor has ₹5,000 placed at 5% simple interest for three years and is offered the same rate compounded annually instead. Before switching he wants to know exactly how much more the compound option would return over the term. How much more is it?",
+      "options": [
+        "₹38",
+        "₹25",
+        "₹50",
+        "₹75"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The two schemes pay the same first-year interest and differ only on the interest the earlier years have already earned.\nStep-by-Step Solution: Simple interest is 5,000 × 0.05 × 3 = ₹750. Compound is 5,000 × (1.05³ − 1) = ₹788.13. The excess is ₹38.13.\nShortcut: Compute the two totals once and subtract; for three years there is no short cut worth the risk of a sign error.\nExam Trap: ₹25 is the first-year-only gain and forgets that the second year's gain also earns in the third.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Compute the two totals once and subtract; for three years there is no short cut worth the risk of a sign error.",
+      "trap": "₹25 is the first-year-only gain and forgets that the second year's gain also earns in the third.",
+      "sourceId": "int2-mcq-14",
+      "id": "roh2-qa-03",
+      "section": "QA"
+    },
+    "roh2-qa-04": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A shopkeeper borrows ₹1,100 at 20% a year compound interest and agrees to clear it in two equal annual instalments, the first a year from now. The moneylender wants the instalment fixed in writing. What should each instalment be?",
+      "options": [
+        "₹720",
+        "₹660",
+        "₹550",
+        "₹600"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Each instalment is discounted back to today at the compound rate, and the two present values must add to the amount borrowed.\nStep-by-Step Solution: The first instalment's present value is x/1.2 and the second's is x/1.44. Those sum to 1,100, so x × 1.527778 = 1,100 and x = 720.\nShortcut: Discount each instalment to today rather than adding interest forward; the instalment that comes later is discounted twice.\nExam Trap: ₹550 halves the loan and ignores interest. ₹600 adds simple interest on half the principal and understates the true instalment.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Discount each instalment to today rather than adding interest forward; the instalment that comes later is discounted twice.",
+      "trap": "₹550 halves the loan and ignores interest. ₹600 adds simple interest on half the principal and understates the true instalment.",
+      "sourceId": "int2-mcq-15",
+      "id": "roh2-qa-04",
+      "section": "QA"
+    },
+    "roh2-qa-05": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "The simple interest on a sum for 2 years at 8% per annum exceeds the simple interest on the same sum for 18 months at 10% per annum by ₹32. Find the sum.",
+      "options": [
+        "3200",
+        "3000",
+        "4000",
+        "2400"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest is P × r × t; put both periods into years and subtract.\nStep-by-Step Solution: Two years at 8% gives 0.16P, and 1.5 years at 10% gives 0.15P. Their difference is 0.01P = 32, so P = ₹3,200.",
+      "difficulty": "Medium",
+      "shortcut": "Both rates are on the same principal, so compare 16% and 15% of it directly",
+      "trap": "Treating 18 months as 18 years, which makes the second interest thirty times too large",
+      "sourceId": "int2-mcq-16",
+      "id": "roh2-qa-05",
+      "section": "QA"
+    },
+    "roh2-qa-06": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "Rs 30,000 earns simple interest for 2 years at r% per annum. A separate Rs 20,000 earns 10% compound interest annually for 2 years. If their total interest is Rs 9,000, find r.",
+      "options": [
+        "6%",
+        "8%",
+        "10%",
+        "12%"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Subtract the known compound-interest yield, then solve the simple-interest equation.\nStep-by-Step Solution: CI on Rs 20,000=20,000×(1.1²−1)=Rs 4,200. SI on Rs 30,000 for 2 years is 600r. Thus 600r+4,200=9,000, giving r=8%.",
+      "difficulty": "Medium",
+      "shortcut": "The SI portion must earn Rs 4,800; 30,000×2r/100=4,800",
+      "trap": "Using 20% instead of 21% for two years of annual compound interest",
+      "sourceId": "int2-mcq-17",
+      "id": "roh2-qa-06",
+      "section": "QA"
+    },
+    "roh2-qa-07": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A savings ledger records ₹2,000 after three years and ₹2,500 after five years on the same simple-interest account, and the passbook's rate column is illegible. The holder needs the rate for a tax declaration. What is the annual rate?",
+      "options": [
+        "12.5%",
+        "10%",
+        "25%",
+        "5%"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest adds the same amount every year, so the growth between two recorded balances is spread evenly over the years between them.\nStep-by-Step Solution: Two extra years bring ₹500, so one year brings ₹250 on a principal of ₹2,000, which is 12.5% a year.\nShortcut: Divide the balance gap by the number of years between the two entries before dividing by the principal.\nExam Trap: 25% treats the whole ₹500 as one year's interest and doubles the rate.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Divide the balance gap by the number of years between the two entries before dividing by the principal.",
+      "trap": "25% treats the whole ₹500 as one year's interest and doubles the rate.",
+      "sourceId": "int2-mcq-18",
+      "id": "roh2-qa-07",
+      "section": "QA"
+    },
+    "roh2-qa-08": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "The compound interest on a certain sum for 2 years at 10% is Rs 525. The simple interest on same sum at same rate for double the time?",
+      "options": [
+        "Rs 800",
+        "Rs 900",
+        "Rs 1,200",
+        "Rs 1,000"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: 2-year CI at 10% = 21% of P = 525 => P = 2,500. SI for 4 years at 10% = 40% of 2,500 = Rs 1,000.\nStep-by-Step Solution: 21% = 525 => 1% = 25 => P = 2500. 4-year SI = 4 * 10% * 2500 = Rs 1,000.",
+      "difficulty": "Medium",
+      "shortcut": "525 * (40 / 21) = 25 * 40 = Rs 1,000",
+      "trap": "Calculating SI for 2 years only",
+      "sourceId": "int2-mcq-19",
+      "id": "roh2-qa-08",
+      "section": "QA"
+    },
+    "roh2-qa-09": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A sum earns compound interest at 10% in each of the first two years and 20% in the third year. If the final amount is Rs 29,040, find the original principal.",
+      "options": [
+        "Rs 18,000",
+        "Rs 20,000",
+        "Rs 22,000",
+        "Rs 24,000"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Multiply the year-specific accumulation factors.\nStep-by-Step Solution: Final amount=P×1.10×1.10×1.20=1.452P. Thus P=29,040/1.452=Rs 20,000.",
+      "difficulty": "Medium",
+      "shortcut": "Reverse the product of the three yearly multipliers",
+      "trap": "Adding the rates to get a 40% total increase",
+      "sourceId": "int2-mcq-20",
+      "id": "roh2-qa-09",
+      "section": "QA"
+    },
+    "roh2-qa-10": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A man invested Rs 10,000 in a business. In 1st year profit is 5%, in 2nd year loss is 5%, in 3rd year profit is 10%. Net capital at end?",
+      "options": [
+        "Rs 10,850.50",
+        "Rs 11,000.00",
+        "Rs 11,025.00",
+        "Rs 10,972.50"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Multiplier = 1.05 * 0.95 * 1.10 = 0.9975 * 1.10 = 1.09725. 10,000 * 1.09725 = Rs 10,972.50.\nStep-by-Step Solution: 10000 * 1.09725 = Rs 10,972.50.",
+      "difficulty": "Medium",
+      "shortcut": "10000 * 1.09725 = 10,972.50",
+      "trap": "Assuming +5% and -5% cancel to give +10% (Rs 11,000)",
+      "sourceId": "int2-mcq-21",
+      "id": "roh2-qa-10",
+      "section": "QA"
+    },
+    "roh2-qa-11": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A principal at annual compound interest becomes 9 times itself in 2 years. At the same rate, how many times the principal will it become in 3 years?",
+      "options": [
+        "18 times",
+        "27 times",
+        "36 times",
+        "81 times"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Infer the annual multiplier from the two-year growth factor.\nStep-by-Step Solution: If the annual multiplier is m, m²=9, so m=3. After 3 years the amount is 3³=27 times principal.",
+      "difficulty": "Medium",
+      "shortcut": "The two-year factor 9 means a factor of 3 each year",
+      "trap": "Treating the 200% annual rate as a 200% total increase over three years",
+      "sourceId": "int2-mcq-22",
+      "id": "roh2-qa-11",
+      "section": "QA"
+    },
+    "roh2-qa-12": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A sum of money amounts to Rs 9,680 in 2 years and Rs 10,648 in 3 years at compound interest. The rate of interest is:",
+      "options": [
+        "8%",
+        "12%",
+        "15%",
+        "10%"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: r = (10648 - 9680)/9680 = 968 / 9680 = 10%.\nStep-by-Step Solution: 968 / 9680 = 1/10 = 10%.",
+      "difficulty": "Medium",
+      "shortcut": "10%",
+      "trap": "Subtracting simple interest",
+      "sourceId": "int2-mcq-23",
+      "id": "roh2-qa-12",
+      "section": "QA"
+    },
+    "roh2-qa-13": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A sum is split in the ratio 2:3. The first part earns 12% simple interest for 2 years and the second 10% compound interest annually for 2 years. If total interest is Rs 4,440, find the original sum.",
+      "options": [
+        "Rs 18,000",
+        "Rs 20,000",
+        "Rs 22,000",
+        "Rs 24,000"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Combine the two effective interest yields using the stated principal ratio.\nStep-by-Step Solution: Effective yields are 24% and 21%. Weighted interest rate=(2/5)×24%+(3/5)×21%=22.2%. Principal=4,440/0.222=Rs 20,000.",
+      "difficulty": "Medium",
+      "shortcut": "Each Rs 100 of total principal earns Rs 22.20; scale to Rs 4,440",
+      "trap": "Using 20% for two years of annual compound interest rather than 21%",
+      "sourceId": "int2-mcq-24",
+      "id": "roh2-qa-13",
+      "section": "QA"
+    },
+    "roh2-qa-14": {
+      "topic": "Arithmetic — Interest (SI & CI)",
+      "qtype": "mcq",
+      "prompt": "A housing society's corpus tripled itself in twelve years at simple interest, and the committee is projecting when the same corpus would quintuple so it can time a construction. The rate is unchanged. In how many years will the corpus have grown to five times its size?",
+      "options": [
+        "24 years",
+        "20 years",
+        "36 years",
+        "30 years"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Under simple interest the growth is proportional to the time, so the years scale with the number of times the original sum is added.\nStep-by-Step Solution: Tripling means adding twice the original in twelve years, so one original takes six years. Quintupling means adding four originals, which takes 4 × 6 = 24 years.\nShortcut: Count the number of originals added, not the final multiple: the first multiple is already there at time zero.\nExam Trap: 30 years multiplies 12 by 5 as if the corpus had to grow by five times rather than to five times.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Count the number of originals added, not the final multiple: the first multiple is already there at time zero.",
+      "trap": "30 years multiplies 12 by 5 as if the corpus had to grow by five times rather than to five times.",
+      "sourceId": "int2-mcq-25",
+      "id": "roh2-qa-14",
+      "section": "QA"
+    },
+    "roh2-qa-15": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "The price of crude oil increases by 20%. A logistics firm decides to cap its fuel budget increase to 8%. By what percentage must it reduce its fuel consumption?",
+      "options": [
+        "10%",
+        "8%",
+        "12%",
+        "15%"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: E = P * C => C' = 1.08 / 1.20 = 0.90 => -10%.\nStep-by-Step Solution: Consumption multiplier = 1.08 / 1.20 = 0.90. Reduction = (1 - 0.90) * 100% = 10%.",
+      "difficulty": "Medium",
+      "shortcut": "108 / 120 = 9 / 10 => 10% reduction",
+      "trap": "Subtracting 20% - 8% = 12%",
+      "sourceId": "pct1-mcq-01",
+      "id": "roh2-qa-15",
+      "section": "QA"
+    },
+    "roh2-qa-16": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A train increases its cruising speed by 25%. Its fuel consumption per km increases by 12%. Diesel price rises by 10%. By what percentage does total fuel cost for a 500 km trip increase?",
+      "options": [
+        "23.2%",
+        "21.2%",
+        "25.4%",
+        "28.0%"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Fuel cost = Distance * (litres/km) * (cost/litre). Speed change is a distractor.\nStep-by-Step Solution: Multiplier = 1.12 * 1.10 = 1.232 => 23.2% increase.",
+      "difficulty": "Medium",
+      "shortcut": "12 + 10 + 1.2 = 23.2%",
+      "trap": "Multiplying by the 25% speed increase as well",
+      "sourceId": "pct1-mcq-02",
+      "id": "roh2-qa-16",
+      "section": "QA"
+    },
+    "roh2-qa-17": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "In an election, 10% voters did not vote, and 10% polled votes were invalid. Winner got 54% of valid votes and won by 1,620 votes. Total registered voters?",
+      "options": [
+        "25,000",
+        "20,000",
+        "22,500",
+        "27,000"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Margin = 8% of Valid votes = 0.08 * (0.81 N).\nStep-by-Step Solution: 0.08 * 0.81 N = 1,620 => 0.0648 N = 1,620 => N = 25,000.",
+      "difficulty": "Medium",
+      "shortcut": "1620 / 0.08 = 20,250 valid votes. 20,250 / 0.81 = 25,000",
+      "trap": "Calculating winner percentage on total registered voters",
+      "sourceId": "pct1-mcq-03",
+      "id": "roh2-qa-17",
+      "section": "QA"
+    },
+    "roh2-qa-18": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "Two candidates sit the same recruitment test. One scores 32% and falls short of the qualifying mark by 16 marks; the other scores 44% and clears it by 32 marks. The recruiting board has mislaid the total and needs it before it can fix the qualifying mark. What are the paper's maximum marks?",
+      "options": [
+        "400",
+        "300",
+        "480",
+        "360"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The gap between the two candidates is the sum of the shortfall and the surplus, and that gap also equals the percentage difference applied to the maximum.\nStep-by-Step Solution: The marks between them are 16 + 32 = 48, which is 44% − 32% = 12% of the total. So the maximum is 48 ÷ 0.12 = 400.\nShortcut: Add the shortfall and the surplus to get the marks between the two candidates, then divide by the percentage gap.\nExam Trap: 300 divides by 16% by mistake, treating the shortfall alone as the percentage gap. 480 divides 48 by 10%, losing the 2%.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Add the shortfall and the surplus to get the marks between the two candidates, then divide by the percentage gap.",
+      "trap": "300 divides by 16% by mistake, treating the shortfall alone as the percentage gap. 480 divides 48 by 10%, losing the 2%.",
+      "sourceId": "pct1-mcq-04",
+      "id": "roh2-qa-18",
+      "section": "QA"
+    },
+    "roh2-qa-19": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "Executive gross income increases by 20%. Tax rate on gross rises from 15% to 20%. By what percentage does take-home pay change?",
+      "options": [
+        "Increases by 12.94%",
+        "Increases by 14.12%",
+        "Increases by 16.00%",
+        "Increases by 18.25%"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Net = Gross * (1 - Tax Rate).\nStep-by-Step Solution: Initial net = 100 * 0.85 = 85. New net = 120 * 0.80 = 96. Change = (96 - 85)/85 = 11/85 ≈ 12.94%.",
+      "difficulty": "Medium",
+      "shortcut": "1.20 * 0.80 / 0.85 = 96/85 = +12.94%",
+      "trap": "Subtracting tax rate 20% - 5% = 15%",
+      "sourceId": "pct1-mcq-05",
+      "id": "roh2-qa-19",
+      "section": "QA"
+    },
+    "roh2-qa-20": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "Fresh grapes have 80% water and raisins have 20% water. How many kg of raisins can be obtained from 120 kg of fresh grapes?",
+      "options": [
+        "30 kg",
+        "25 kg",
+        "36 kg",
+        "40 kg"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Dry pulp mass is invariant.\nStep-by-Step Solution: Pulp = 20% of 120 = 24 kg. In raisins, pulp is 80%: 0.80 R = 24 => R = 30 kg.",
+      "difficulty": "Medium",
+      "shortcut": "120 * (20/80) = 30 kg",
+      "trap": "Assuming water loss directly reduces grape mass by 60%",
+      "sourceId": "pct1-mcq-06",
+      "id": "roh2-qa-20",
+      "section": "QA"
+    },
+    "roh2-qa-21": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A town's population increases by 10% in year 1 and 20% in year 2, then drops by 15% in year 3. Net 3-year percentage change?",
+      "options": [
+        "+10.5%",
+        "+12.2%",
+        "+14.4%",
+        "+16.0%"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Successive multipliers.\nStep-by-Step Solution: 1.10 * 1.20 * 0.85 = 1.32 * 0.85 = 1.122 => +12.2%.",
+      "difficulty": "Medium",
+      "shortcut": "1.32 * 0.85 = 1.122",
+      "trap": "Simply adding 10 + 20 - 15 = 15%",
+      "sourceId": "pct1-mcq-07",
+      "id": "roh2-qa-21",
+      "section": "QA"
+    },
+    "roh2-qa-22": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A man spends 70% of his income. If income rises by 24% and expenditure rises by 20%, by what percentage do his savings rise?",
+      "options": [
+        "28%",
+        "33.33%",
+        "30%",
+        "36%"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Savings = Income - Expenditure.\nStep-by-Step Solution: Inc 100, Exp 70, Sav 30. New Inc 124, New Exp 84, New Sav 40. Change = (40 - 30)/30 = 10/30 = 33.33%.",
+      "difficulty": "Medium",
+      "shortcut": "Alligation on percentage growth: (24 - 20) / (x - 24) = 30 / 70 => x = 33.33%",
+      "trap": "Averaging 24% and 20%",
+      "sourceId": "pct1-mcq-08",
+      "id": "roh2-qa-22",
+      "section": "QA"
+    },
+    "roh2-qa-23": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A costing clerk at a factory is supposed to multiply a unit cost by 4 but divides it by 4 instead, and files the result before anyone checks. The auditor wants the percentage error in the filed figure, measured against the correct figure the clerk should have written. What is it?",
+      "options": [
+        "93.75%",
+        "75%",
+        "300%",
+        "150%"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Percentage error is measured against the correct value, so the denominator is 4x, not x.\nStep-by-Step Solution: Start from a cost of x. The correct figure is 4x and the filed one is x/4. The shortfall is 4x − x/4 = 15x/4, which as a share of 4x is (15/4)/4 = 15/16 = 93.75%.\nShortcut: Put the error over the correct value: (4 − 1/4)/4 is one fraction, then scale by 100.\nExam Trap: 75% measures the error against the original x rather than against the correct 4x, which is the mistake the item is built to catch.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Put the error over the correct value: (4 − 1/4)/4 is one fraction, then scale by 100.",
+      "trap": "75% measures the error against the original x rather than against the correct 4x, which is the mistake the item is built to catch.",
+      "sourceId": "pct1-mcq-09",
+      "id": "roh2-qa-23",
+      "section": "QA"
+    },
+    "roh2-qa-24": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "Candidate X got 20% more marks than Y, and Y got 25% less marks than Z. If Z scored 360, what did X score?",
+      "options": [
+        "340",
+        "324",
+        "360",
+        "380"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Chain ratios.\nStep-by-Step Solution: Z = 360. Y = 360 * 0.75 = 270. X = 270 * 1.20 = 324.",
+      "difficulty": "Medium",
+      "shortcut": "Multiplier = 0.75 * 1.20 = 0.90. 360 * 0.90 = 324",
+      "trap": "Assuming X and Z have equal marks because +20% and -25% seem reciprocal",
+      "sourceId": "pct1-mcq-10",
+      "id": "roh2-qa-24",
+      "section": "QA"
+    },
+    "roh2-qa-25": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A salesman earns Rs 8,000 basic plus 6% commission on sales over Rs 40,000. If he earned Rs 12,200, find total sales.",
+      "options": [
+        "Rs 95,000",
+        "Rs 110,000",
+        "Rs 105,000",
+        "Rs 120,000"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Commission on excess sales.\nStep-by-Step Solution: Commission = 12200 - 8000 = 4200. 0.06 * Excess = 4200 => Excess = 70,000. Total = 40,000 + 70,000 = 110,000.",
+      "difficulty": "Medium",
+      "shortcut": "4200 / 0.06 = 70,000 + 40,000 = Rs 110,000",
+      "trap": "Forgetting to add the base threshold Rs 40,000",
+      "sourceId": "pct1-mcq-12",
+      "id": "roh2-qa-25",
+      "section": "QA"
+    },
+    "roh2-qa-26": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "Price of coffee rises by 25%. A family reduces consumption so expenditure rises by only 5%. If earlier consumption was 25 kg, new consumption?",
+      "options": [
+        "20 kg",
+        "22 kg",
+        "21 kg",
+        "23 kg"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: C' = C * (E'/P').\nStep-by-Step Solution: C' = 25 * (1.05 / 1.25) = 25 * (21 / 25) = 21 kg.",
+      "difficulty": "Medium",
+      "shortcut": "Direct cancellation: 25 * 1.05 / 1.25 = 21 kg",
+      "trap": "Reducing consumption by 20% (giving 20 kg)",
+      "sourceId": "pct1-mcq-13",
+      "id": "roh2-qa-26",
+      "section": "QA"
+    },
+    "roh2-qa-27": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A coaching centre's mock results show 35% of students failing Quant, 45% failing Verbal and 15% failing both. The centre promises a remedial batch to everyone who clears both sections and needs its size as a share of the cohort. What percentage passed both?",
+      "options": [
+        "35%",
+        "20%",
+        "55%",
+        "65%"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Students failing at least one section are counted by inclusion-exclusion, and everyone else passed both.\nStep-by-Step Solution: Failing at least one is 35 + 45 − 15 = 65%, so 35% passed both. The 15% is subtracted because the students who failed both were counted in each of the two failure groups.\nShortcut: Add the two failure rates and subtract the overlap once, then take the remainder from 100.\nExam Trap: 20% is the share failing exactly one section. 65% adds the failures without removing the double count.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Add the two failure rates and subtract the overlap once, then take the remainder from 100.",
+      "trap": "20% is the share failing exactly one section. 65% adds the failures without removing the double count.",
+      "sourceId": "pct1-mcq-14",
+      "id": "roh2-qa-27",
+      "section": "QA"
+    },
+    "roh2-qa-28": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "A retailer buys an article for ₹2,720, marks it up, and then offers a 15% discount in a sale while still making a 25% profit on cost. The supplier has asked for the marked price the retailer quoted. What is it?",
+      "options": [
+        "₹4,000",
+        "₹3,400",
+        "₹3,450",
+        "₹4,250"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Work backwards through the two steps: the profit fixes the selling price, and the discount then fixes the marked price.\nStep-by-Step Solution: The selling price must be 2,720 × 1.25 = ₹3,400. Since 3,400 is 85% of the marked price, that price is 3,400/0.85 = ₹4,000.\nShortcut: Divide by (1 − discount) at the end, never multiply by (1 + discount): the discount is taken off the marked price, so the marked price is the larger quantity.\nExam Trap: ₹3,400 is the selling price and has not been marked up for the discount. ₹3,450 applies the discount and the profit to the cost in one step.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Divide by (1 − discount) at the end, never multiply by (1 + discount): the discount is taken off the marked price, so the marked price is the larger quantity.",
+      "trap": "₹3,400 is the selling price and has not been marked up for the discount. ₹3,450 applies the discount and the profit to the cost in one step.",
+      "sourceId": "pct1-mcq-15",
+      "id": "roh2-qa-28",
+      "section": "QA"
+    },
+    "roh2-qa-29": {
+      "topic": "Arithmetic — Percentages",
+      "qtype": "mcq",
+      "prompt": "Raw material cost rises by 25%, labour cost rises from 20% of raw material to 30% of new raw material. Production cost increase?",
+      "options": [
+        "31.25%",
+        "38.50%",
+        "35.42%",
+        "41.67%"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Track base values.\nStep-by-Step Solution: Initial: RM 100, Labour 20, Total 120. New: RM 125, Labour 37.5, Total 162.5. Change = 42.5 / 120 ≈ 35.42%.",
+      "difficulty": "Medium",
+      "shortcut": "42.5 / 120 = 35.42%",
+      "trap": "Calculating labour increase independently of raw material rise",
+      "sourceId": "pct1-mcq-16",
+      "id": "roh2-qa-29",
+      "section": "QA"
+    },
+    "roh2-qa-30": {
+      "topic": "Geometry — 2D Mensuration",
+      "qtype": "mcq",
+      "prompt": "A hall floor measures 12 m by 10 m and is to be covered with square tiles of side 2 m, with no cutting needed at the edges. The supplier takes orders in whole tiles, so the exact count is needed. How many tiles does the job require?",
+      "options": [
+        "120",
+        "60",
+        "30",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Divide the floor's area by one tile's area.\nStep-by-Step Solution: 120 / 4 = 30 tiles.",
+      "difficulty": "Medium",
+      "shortcut": "Both the floor and the tile are measured in square units",
+      "trap": "Dividing by the side rather than the square of the side counts a row, not a floor",
+      "sourceId": "geo-m2-m1-q15",
+      "id": "roh2-qa-30",
+      "section": "QA"
+    },
+    "roh2-qa-31": {
+      "topic": "Geometry — 2D Mensuration",
+      "qtype": "mcq",
+      "prompt": "A contractor is quoting for a wall measuring 15 m by 10 m. The rate is 25 rupees per square metre, and the client wants the total figure before signing. What does the job cost?",
+      "options": [
+        "150",
+        "1250",
+        "3750",
+        "625"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The cost is the area in square metres times the rate.\nStep-by-Step Solution: 15 x 10 = 150 m², at 25 each that is 3750.",
+      "difficulty": "Medium",
+      "shortcut": "Area first, then multiply by the rate",
+      "trap": "Using the perimeter charges for the edges of the wall instead of its surface",
+      "sourceId": "geo-m2-m1-q16",
+      "id": "roh2-qa-31",
+      "section": "QA"
+    },
+    "roh2-qa-32": {
+      "topic": "Geometry — 2D Mensuration",
+      "qtype": "mcq",
+      "prompt": "A road-roller's drum has a radius of 35 cm and is driven over 1100 m of new tarmac. The operator's log records complete turns of the drum, so the count of whole revolutions is needed. Taking pi as 22/7, how many complete revolutions does it make?",
+      "options": [
+        "500",
+        "1000",
+        "5",
+        "5000"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: One revolution covers the circumference, so divide the distance by it.\nStep-by-Step Solution: The circumference is 220 cm, and 1100 m is 110000 cm, so there are 500 revolutions.",
+      "difficulty": "Medium",
+      "shortcut": "Convert metres to centimetres before dividing",
+      "trap": "Using pi r instead of 2 pi r counts half-revolutions",
+      "sourceId": "geo-m2-m1-q17",
+      "id": "roh2-qa-32",
+      "section": "QA"
+    },
+    "roh2-qa-33": {
+      "topic": "Geometry — 2D Mensuration",
+      "qtype": "mcq",
+      "prompt": "A length of fencing is first bent into a circle of radius 7 m, then unpicked and re-bent into a square, using every centimetre both times. The crew needs the square's side before driving the posts. Taking pi as 22/7, how long is each side?",
+      "options": [
+        "11 cm",
+        "22 cm",
+        "5.5 cm",
+        "7 cm"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The wire keeps its length, so the circle's circumference becomes the square's perimeter.\nStep-by-Step Solution: Circumference = 2 x 22/7 x 7 = 44 cm, so each side is 11 cm.",
+      "difficulty": "Medium",
+      "shortcut": "Equate the two perimeters, not the two areas",
+      "trap": "Dividing the circumference by 2 gives half a square",
+      "sourceId": "geo-m2-m1-q18",
+      "id": "roh2-qa-33",
+      "section": "QA"
+    },
+    "roh2-qa-34": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "A set has 6 elements. How many subsets does it have?",
+      "options": [
+        "63",
+        "12",
+        "32",
+        "64"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Each element is either in or out, independently.\nStep-by-Step Solution: 2⁶ = 64 subsets, including the empty set and the set itself.",
+      "difficulty": "Medium",
+      "shortcut": "2 raised to the size of the set",
+      "trap": "63 excludes the empty set, which is still a subset. 32 is 2⁵ from counting one element short",
+      "sourceId": "nsx-set-m1-q04",
+      "id": "roh2-qa-34",
+      "section": "QA"
+    },
+    "roh2-qa-35": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many non-empty proper subsets does a set with 5 elements have?",
+      "options": [
+        "31",
+        "62",
+        "32",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Total subsets minus the two trivial ones (empty set and the whole set).\nStep-by-Step Solution: 2⁵ = 32; subtract the empty set and the full set: 32 − 2 = 30.",
+      "difficulty": "Medium",
+      "shortcut": "2⁵ − 2",
+      "trap": "31 removes only one of the two trivial subsets. 32 is every subset",
+      "sourceId": "nsx-set-m1-q05",
+      "id": "roh2-qa-35",
+      "section": "QA"
+    },
+    "roh2-qa-36": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many subsets of the set {1, 2, 3, 4, 5, 6} contain no two consecutive integers?",
+      "options": [
+        "34",
+        "21",
+        "28",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count by size: subsets of size k with no two adjacent follow a Fibonacci pattern.\nStep-by-Step Solution: Size 0: 1; size 1: 6; size 2: 10 (choose 2 of 6 minus 5 adjacent pairs); size 3: 4; larger sizes are impossible. Total 1 + 6 + 10 + 4 = 21.",
+      "difficulty": "Medium",
+      "shortcut": "For a set of n elements the answer is F(n+2) = 21 for n = 6",
+      "trap": "13 is the answer for n = 5. 34 counts the empty set twice or uses F(9)",
+      "sourceId": "nsx-set-m1-q06",
+      "id": "roh2-qa-36",
+      "section": "QA"
+    },
+    "roh2-qa-37": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "If |A| = 40, |B| = 30 and |A ∪ B| = 60, what is |A ∩ B|?",
+      "options": [
+        "0",
+        "70",
+        "10",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Rearrange the union formula to solve for the intersection.\nStep-by-Step Solution: 60 = 40 + 30 − x, so x = 10.",
+      "difficulty": "Medium",
+      "shortcut": "Intersection equals the sum of the sizes minus the union",
+      "trap": "70 adds instead of subtracting. 0 assumes the sets are disjoint, but then the union would be 70",
+      "sourceId": "nsx-set-m1-q07",
+      "id": "roh2-qa-37",
+      "section": "QA"
+    },
+    "roh2-qa-38": {
+      "topic": "Algebra — Linear Equations",
+      "qtype": "mcq",
+      "prompt": "A till can only dispense notes of 7 and 11 hundred rupees, and the manager has to pay exactly 242 hundred with both kinds showing. Every split of the 242 into the two denominations is one load the machine will accept. How many positive-integer ordered pairs (x, y) satisfy 7x + 11y = 242?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.\nStep-by-Step Solution: Modulo 11 the equation gives x = 33 mod 11. The pairs are (33, 1), (22, 8), (11, 15), so there are 3.",
+      "difficulty": "Medium",
+      "shortcut": "Find one solution by inspection, then step x by 11 and y down by 7 until a value reaches zero",
+      "trap": "Counting the pair whose second coordinate is 0 as positive adds exactly one",
+      "sourceId": "alg-lin-m1-q10",
+      "id": "roh2-qa-38",
+      "section": "QA"
+    },
+    "roh2-qa-39": {
+      "topic": "Algebra — Linear Equations",
+      "qtype": "mcq",
+      "prompt": "A till can only dispense notes of 5 and 12 hundred rupees, and the manager has to pay exactly 300 hundred with both kinds showing. Every split of the 300 into the two denominations is one load the machine will accept. How many positive-integer ordered pairs (x, y) satisfy 5x + 12y = 300?",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.\nStep-by-Step Solution: Modulo 12 the equation gives x = 48 mod 12. The pairs are (48, 5), (36, 10), (24, 15), (12, 20), so there are 4.",
+      "difficulty": "Medium",
+      "shortcut": "Find one solution by inspection, then step x by 12 and y down by 5 until a value reaches zero",
+      "trap": "Counting the pair whose second coordinate is 0 as positive adds exactly one",
+      "sourceId": "alg-lin-m1-q11",
+      "id": "roh2-qa-39",
+      "section": "QA"
+    },
+    "roh2-qa-40": {
+      "topic": "Algebra — Linear Equations",
+      "qtype": "mcq",
+      "prompt": "A workshop's three lines are tied by the quotas x + y + z = 12, x + 2y + 3z = 26 and 2x - y + z = 7, where x, y and z are the line outputs. The bonus sheet needs the sum of the squares of those outputs. What is x^2 + y^2 + z^2?",
+      "options": [
+        "144",
+        "50",
+        "25",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Three equations in three unknowns: eliminate one variable at a time, there is no shortcut that skips it.\nStep-by-Step Solution: The solution is x = 3, y = 4, z = 5, so the sum of squares is 9 + 16 + 25 = 50.",
+      "difficulty": "Medium",
+      "shortcut": "Combine the first two equations to kill z, which is the only variable with coefficient 3",
+      "trap": "Squaring the sum of the variables gives a much larger number than summing their squares",
+      "sourceId": "alg-lin-m1-q12",
+      "id": "roh2-qa-40",
+      "section": "QA"
+    },
+    "roh2-lr-01": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which talk is scheduled on Thursday?",
+      "options": [
+        "Drama",
+        "Botany",
+        "Physics",
+        "Chemistry"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Read Thursday's slot off the completed week.\nStep-by-Step Solution: The week runs Drama, Physics, Chemistry, Botany, Ethics, so Thursday holds Botany.",
+      "difficulty": "Medium",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair.",
+      "shortcut": "Number the days first, then place the talks against the numbers",
+      "trap": "Ethics is on Friday and Chemistry on Wednesday; an off-by-one in the day count gives either",
+      "sourceId": "lrdi-rank-m1-q06",
+      "id": "roh2-lr-01",
+      "section": "LR"
+    },
+    "roh2-lr-02": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "How many days separate the Physics talk from the Ethics talk?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Between-count again: difference minus one.\nStep-by-Step Solution: Physics is on Tuesday and Ethics on Friday, so 2 days lie strictly between them.",
+      "difficulty": "Medium",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair.",
+      "shortcut": "Subtract one from the day-number difference",
+      "trap": "3 is the difference in day numbers, which includes both named days",
+      "sourceId": "lrdi-rank-m1-q07",
+      "id": "roh2-lr-02",
+      "section": "LR"
+    },
+    "roh2-lr-03": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "If the Physics and Drama talks swap days, which talk is then scheduled on Monday?",
+      "options": [
+        "Physics",
+        "Botany",
+        "Chemistry",
+        "Drama"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the swap to the completed week and read Monday again.\nStep-by-Step Solution: Drama is on Monday and Physics on Tuesday. After the swap Physics is on Monday and Drama takes Tuesday.",
+      "difficulty": "Medium",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair.",
+      "shortcut": "Only the two swapped days change",
+      "trap": "Drama is the tempting answer because it held Monday before the swap; the question asks about the week after it",
+      "sourceId": "lrdi-rank-m1-q08",
+      "id": "roh2-lr-03",
+      "section": "LR"
+    },
+    "roh2-lr-04": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits directly opposite P?",
+      "options": [
+        "Q",
+        "S",
+        "P",
+        "U"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: With six seats, opposite means three places away.\nStep-by-Step Solution: Reading clockwise the ring is P , S , U , Q , R , T (clockwise). Three seats clockwise from P is Q, and three anticlockwise gives the same person, so Q is opposite P.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "In a ring of 6, opposite is always exactly 3 seats away in either direction",
+      "trap": "Counting three seats as three *people between* lands one seat short, the standard circular-seating slip",
+      "sourceId": "lrdi-circ-m1-q01",
+      "id": "roh2-lr-04",
+      "section": "LR"
+    },
+    "roh2-lr-05": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately to the left of Q?",
+      "options": [
+        "S",
+        "P",
+        "U",
+        "Q"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: 'Left' is anticlockwise when everyone faces the centre.\nStep-by-Step Solution: The seats either side of Q are R and U. Facing the centre, the left neighbour is the one anticlockwise of Q, which is U.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Facing the centre: right is clockwise, left is anticlockwise. For seats facing outward it is the reverse",
+      "trap": "R is Q's right-hand neighbour, the mirror answer",
+      "sourceId": "lrdi-circ-m1-q02",
+      "id": "roh2-lr-05",
+      "section": "LR"
+    },
+    "roh2-lr-06": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which pair sits opposite each other?",
+      "options": [
+        "T and U",
+        "R and S",
+        "P and Q",
+        "Q and P"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Opposite pairs are three seats apart; list all three of them once the ring is fixed.\nStep-by-Step Solution: Three seats from P is Q, three from S is R, and three from U is T. So the opposite pairs are (P,Q), (S,R) and (U,T).",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Walking the ring and jumping three each time lists every opposite pair quickly",
+      "trap": "Adjacent-looking pairs are often chosen because they read as a unit in the output, but adjacency is a different relation from opposition",
+      "sourceId": "lrdi-circ-m1-q03",
+      "id": "roh2-lr-06",
+      "section": "LR"
+    },
+    "roh2-lr-07": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits second to the right of R?",
+      "options": [
+        "S",
+        "U",
+        "Q",
+        "P"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Second to the right is two seats clockwise, counting the next seat as one.\nStep-by-Step Solution: From R, one seat clockwise is T and two is P. So the answer is P.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Count seats travelled, not people passed",
+      "trap": "S is three seats on, which is what happens when you count R itself as seat one",
+      "sourceId": "lrdi-circ-m1-q04",
+      "id": "roh2-lr-07",
+      "section": "LR"
+    },
+    "roh2-lr-08": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits adjacent to S?",
+      "options": [
+        "U and Q",
+        "S and U",
+        "P and S",
+        "P and U"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: In a circle every seat has two neighbours, including the first and last in the linear reading.\nStep-by-Step Solution: S sits next to P on one side and U on the other, so both are adjacent to S.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Close the ring before checking adjacency: the last and first entries are neighbours too",
+      "trap": "Reading the ring as a line and forgetting to close it leaves the first and last seat unconnected",
+      "sourceId": "lrdi-circ-m1-q05",
+      "id": "roh2-lr-08",
+      "section": "LR"
+    },
+    "roh2-lr-09": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "How many people sit between P and R going clockwise from P to R?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Count the seats strictly between them in the stated direction only.\nStep-by-Step Solution: Going clockwise from P, R is 4 seats away, passing through S, U, Q, so 3 people lie strictly between them.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Between-count in a ring = seats travelled minus one",
+      "trap": "4 is the number of seats travelled, one more than the number of people between",
+      "sourceId": "lrdi-circ-m1-q06",
+      "id": "roh2-lr-09",
+      "section": "LR"
+    },
+    "roh2-lr-10": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which of these is stated in the clues and needs no deduction?",
+      "options": [
+        "U is second to the left of P",
+        "S is opposite P",
+        "R is second to the left of P",
+        "Q is second to the left of P"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Recognise which statements the clue list gives directly and which require the full ring.\nStep-by-Step Solution: The clues state that Q is opposite P, R is second to the left of P, S is immediately right of P and U is immediately left of Q. Only the first option restates a clue; the others contradict the solved ring.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Before solving anything, note the facts you were handed - they are free answers to any question that quotes them",
+      "trap": "A statement can look plausible and still contradict the ring. Check it against the solved arrangement, not against intuition",
+      "sourceId": "lrdi-circ-m1-q07",
+      "id": "roh2-lr-10",
+      "section": "LR"
+    },
+    "roh2-lr-11": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A firm's annual report states that its energy use per unit of output fell by 15 per cent, that it produced less in total than the year before, and that its total energy use rose.\n\nWhich of the following best accounts for all three statements?",
+      "options": [
+        "The firm shut a plant.",
+        "The firm bought renewable energy.",
+        "The firm's output mix shifted toward products that need more energy per unit, so energy per unit of a mixed basket fell while the fixed energy of running the plants over a lower output raised total use.",
+        "The firm changed its accounting year."
+      ],
+      "answer": 2,
+      "explanation": "Rule: an intensity ratio and a total can move in opposite directions when the base falls and fixed costs do not, and the reconciliation must touch both. C does that. D is a bookkeeping change; B concerns the source of energy rather than the amount; A would normally lower both use and output, so it does not explain the rise.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-08-06",
+      "id": "roh2-lr-11",
+      "section": "LR"
+    },
+    "roh2-lr-12": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A campaign argues that because countries with stricter environmental rules have cleaner air, other countries should adopt those rules. A critic replies that countries adopt strict rules after they have become rich, and rich countries have cleaner air for many reasons.\n\nThe critic's reply is best characterised as",
+      "options": [
+        "an argument that the rules and the clean air are both consequences of wealth, so the observed association cannot show that the rules did the work.",
+        "a suggestion that poorer countries cannot afford clean air.",
+        "a claim that rules are unnecessary.",
+        "a denial that the air is cleaner."
+      ],
+      "answer": 0,
+      "explanation": "Rule: the reply supplies a prior cause of both variables, which is a confound argument rather than a denial of the evidence. A states it. D contradicts the premise; C is a policy conclusion the critic does not draw; B is a claim about affordability that the reply does not make.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-08-07",
+      "id": "roh2-lr-12",
+      "section": "LR"
+    },
+    "roh2-lr-13": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A study finds that students in classrooms with more daylight have higher test scores. A commentator says this shows that skylights raise attainment.\n\nWhich of the following criticisms is the strongest?",
+      "options": [
+        "Some students are shortsighted.",
+        "Classrooms with more daylight are typically in newer buildings in better-funded districts, so the daylight may be a marker of resources rather than their cause.",
+        "Skylights are expensive.",
+        "Test scores are noisy."
+      ],
+      "answer": 1,
+      "explanation": "Rule: the strongest criticism names a specific confound that tracks the treatment, rather than a cost or a generic measurement complaint. B does that with funding and building age. C is a cost objection that would survive even if the effect were real; A is a fact about individuals; D is true of all scores and would not by itself explain a systematic difference.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-08-08",
+      "id": "roh2-lr-13",
+      "section": "LR"
+    },
+    "roh2-lr-14": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "'The council must either raise parking charges or accept gridlock. It has refused to raise parking charges. So it has accepted gridlock.'\n\nThe argument's force depends on",
+      "options": [
+        "gridlock being undesirable.",
+        "the council having considered other options.",
+        "parking charges being currently low.",
+        "the disjunction being exhaustive, since if a third option exists the refusal to raise charges does not entail gridlock."
+      ],
+      "answer": 3,
+      "explanation": "Rule: a disjunctive syllogism is only as good as its exhaustiveness, and the first premise claims only two options. D names the condition. B points at the same weakness from the other side but is about process rather than logic; C and A are background facts the argument does not use.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-08-09",
+      "id": "roh2-lr-14",
+      "section": "LR"
+    },
+    "roh2-lr-15": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A firm says: 'Our customer satisfaction score is 92 per cent. We surveyed all customers who contacted support and resolved their issue in the same call.'\n\nThe firm's statement is best criticised on the ground that",
+      "options": [
+        "92 per cent is a high score.",
+        "some customers use email.",
+        "support calls are expensive.",
+        "the population surveyed consists only of customers whose problem was solved quickly, so the score measures that group rather than customers in general."
+      ],
+      "answer": 3,
+      "explanation": "Rule: the population defines what a percentage can mean, and a success-only sample cannot report on the whole. D states it. A accepts the figure; C and B are facts about the support channel that do not address the composition of the sample.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-08-10",
+      "id": "roh2-lr-15",
+      "section": "LR"
+    },
+    "roh2-lr-16": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A government announces that its reform will pay for itself because it will reduce hospital admissions. Asked for the basis of the reduction, it cites a pilot in one region that also introduced a new discharge policy in the same period.\n\nThe strongest criticism of the announcement is that",
+      "options": [
+        "the reform is expensive to administer.",
+        "the pilot cannot attribute the reduction to the reform, because a second change in the same period provides an equally good explanation.",
+        "one region is not the whole country.",
+        "hospital admissions are hard to measure."
+      ],
+      "answer": 1,
+      "explanation": "Rule: the internal validity of the pilot is prior to any question of scaling it, and the second change destroys the attribution. B states that as the strongest point. C is the external-validity objection, which is real but weaker here; D and A are practical concerns rather than defects in the evidence.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-08-11",
+      "id": "roh2-lr-16",
+      "section": "LR"
+    },
+    "roh2-lr-17": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A commentator writes: 'Nobody has proved that the new working practice is harmful. Therefore employers may safely adopt it.'\n\nThe commentator's reasoning is flawed because",
+      "options": [
+        "some practices are harmful.",
+        "the absence of proof of harm is not proof of safety, and the burden of showing that something is safe has been silently reversed.",
+        "the practice may be popular.",
+        "employers are not experts."
+      ],
+      "answer": 1,
+      "explanation": "Rule: an appeal to ignorance treats an unproved claim as disproved, and the criticism is to name the reversal. B does that. C is popularity; D is an authority point that does not address the logic; A is a generality that would apply to any practice without showing the error in this argument.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Name the gap between the evidence and the claim before reading the options.",
+      "trap": "A true statement about the topic is not the same as a criticism of the reasoning.",
+      "sourceId": "cr-08-12",
+      "id": "roh2-lr-17",
+      "section": "LR"
+    },
+    "roh2-lr-18": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n18, 23, 21, 26, 24, ___",
+      "options": [
+        "28",
+        "31",
+        "29",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "It alternates +5 and -2.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-lr-18",
+      "section": "LR"
+    },
+    "roh2-lr-19": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n18, 23, 32, 45, 62, ___",
+      "options": [
+        "83",
+        "84",
+        "82",
+        "85"
+      ],
+      "answer": 0,
+      "explanation": "The gaps grow by 4 each time: 5, 9, 13, 17, so the next gap is 25 and the next term is 83.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-lr-19",
+      "section": "LR"
+    },
+    "roh2-lr-20": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n14, 31, 65, 133, 269, ___",
+      "options": [
+        "543",
+        "541",
+        "542",
+        "540"
+      ],
+      "answer": 1,
+      "explanation": "Each term is twice the one before plus 3: 269 x 2 + 3 = 541.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-lr-20",
+      "section": "LR"
+    },
+    "roh2-lr-21": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Each term in the series below is formed by the same rule. Apply that rule and find the next term.\n\n26, 31, 38, 47, 58, ___",
+      "options": [
+        "70",
+        "73",
+        "71",
+        "72"
+      ],
+      "answer": 2,
+      "explanation": "The terms are n squared plus 22, and the next n is 7.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-lr-21",
+      "section": "LR"
+    },
+    "roh2-lr-22": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n19, 37, 73, 145, 289, ___",
+      "options": [
+        "577",
+        "578",
+        "576",
+        "579"
+      ],
+      "answer": 0,
+      "explanation": "Each term is twice the previous one, minus 1.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-lr-22",
+      "section": "LR"
+    },
+    "roh2-lr-23": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “tailor : needle” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "tailor : needle",
+        "page : book",
+        "foot : toe",
+        "drought : crop failure"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-lr-23",
+      "section": "LR"
+    },
+    "roh2-lr-24": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “library : reading” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "hand : finger",
+        "exercise : fitness",
+        "library : reading",
+        "brick : wall"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-lr-24",
+      "section": "LR"
+    },
+    "roh2-lr-25": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “pack : wolf” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "carelessness : accident",
+        "pack : wolf",
+        "branch : tree",
+        "tree : branch"
+      ],
+      "answer": 1,
+      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-lr-25",
+      "section": "LR"
+    },
+    "roh2-lr-26": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “page : book” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "page : book",
+        "tree : branch",
+        "carelessness : accident",
+        "welder : torch"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-lr-26",
+      "section": "LR"
+    },
+    "roh2-lr-27": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: All engineers are graduates. Some graduates are managers. Which conclusion follows?",
+      "options": [
+        "No engineers are managers.",
+        "Some graduates are engineers.",
+        "All managers are graduates.",
+        "Some engineers are managers."
+      ],
+      "answer": 1,
+      "explanation": "Only “Some graduates are engineers.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh2-lr-27",
+      "section": "LR"
+    },
+    "roh2-lr-28": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: No clerks are managers. All managers are graduates. Which conclusion follows?",
+      "options": [
+        "No clerks are graduates.",
+        "Some graduates are clerks.",
+        "All graduates are managers.",
+        "Some graduates are not clerks."
+      ],
+      "answer": 0,
+      "explanation": "Only “No clerks are graduates.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh2-lr-28",
+      "section": "LR"
+    },
+    "roh2-lr-29": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: All rivers are waters. Some waters are polluted. Which conclusion follows?",
+      "options": [
+        "All waters are rivers.",
+        "No rivers are polluted.",
+        "All rivers are waters.",
+        "Some rivers are polluted."
+      ],
+      "answer": 3,
+      "explanation": "Only “Some rivers are polluted.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh2-lr-29",
+      "section": "LR"
+    },
+    "roh2-lr-30": {
+      "topic": "Coding",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word PLANT is written as UQFSY. Applying the same rule, how would TNALP be written?",
+      "options": [
+        "KGVIO",
+        "YSFQU",
+        "UQFSY",
+        "VRGTZ"
+      ],
+      "answer": 2,
+      "explanation": "P becomes U, so every letter moves 5 places forward. Applying the same shift to the letters of TNALP gives UQFSY reversed, which is the same string.",
+      "shortcut": "Find the shift from the first letter alone, then apply it.",
+      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "id": "roh2-lr-30",
+      "section": "LR"
+    },
+    "roh2-lr-31": {
+      "topic": "Coding",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word STONE is written as TUPOF. Applying the same rule, how would ENOTS be written?",
+      "options": [
+        "FOPUT",
+        "TUPOF",
+        "UVQPG",
+        "RSNMD"
+      ],
+      "answer": 1,
+      "explanation": "S becomes T, so every letter moves 1 places forward. Applying the same shift to the letters of ENOTS gives TUPOF reversed, which is the same string.",
+      "shortcut": "Find the shift from the first letter alone, then apply it.",
+      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "id": "roh2-lr-31",
+      "section": "LR"
+    },
+    "roh2-lr-32": {
+      "topic": "Blood Relation",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Read the family details below and answer the question that follows. Suresh is the father of Sana. Sana is the sister of Ravi. What is the relationship of Suresh to Ravi?",
+      "options": [
+        "Father",
+        "Brother",
+        "Uncle",
+        "Grandfather"
+      ],
+      "answer": 0,
+      "explanation": "Sana and Ravi are siblings, so Suresh, who is Sana's father, is also Ravi's father.",
+      "shortcut": "Draw the family as a tree for two generations before answering.",
+      "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+      "id": "roh2-lr-32",
+      "section": "LR"
+    },
+    "roh2-lr-33": {
+      "topic": "Blood Relation",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Read the family details below and answer the question that follows. Zubin is the father of Zara. Zara is the sister of Yogesh. What is the relationship of Zubin to Yogesh?",
+      "options": [
+        "Brother",
+        "Uncle",
+        "Grandfather",
+        "Father"
+      ],
+      "answer": 3,
+      "explanation": "Zara and Yogesh are siblings, so Zubin, who is Zara's father, is also Yogesh's father.",
+      "shortcut": "Draw the family as a tree for two generations before answering.",
+      "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+      "id": "roh2-lr-33",
+      "section": "LR"
+    },
+    "roh2-lr-34": {
+      "topic": "Direction",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 7 km north, 24 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "options": [
+        "31 km",
+        "24 km",
+        "25 km",
+        "26 km"
+      ],
+      "answer": 2,
+      "explanation": "Net displacement is 7 km north and 24 km east, so the straight-line distance is the square root of 49 + 576 = 25 km.",
+      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "id": "roh2-lr-34",
+      "section": "LR"
+    },
+    "roh2-lr-35": {
+      "topic": "Direction",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 11 km north, 60 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "options": [
+        "61 km",
+        "62 km",
+        "71 km",
+        "60 km"
+      ],
+      "answer": 0,
+      "explanation": "Net displacement is 11 km north and 60 km east, so the straight-line distance is the square root of 121 + 3600 = 61 km.",
+      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "id": "roh2-lr-35",
+      "section": "LR"
+    },
+    "roh2-lr-36": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 3:40 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "135°",
+        "50°",
+        "130°",
+        "125°"
+      ],
+      "answer": 2,
+      "explanation": "At 3:40 the hour hand sits at 110 degrees and the minute hand at 240 degrees, so the angle is 130 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh2-lr-36",
+      "section": "LR"
+    },
+    "roh2-lr-37": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 4:00 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "60°",
+        "120°",
+        "115°",
+        "125°"
+      ],
+      "answer": 1,
+      "explanation": "At 4:00 the hour hand sits at 120 degrees and the minute hand at 0 degrees, so the angle is 120 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh2-lr-37",
+      "section": "LR"
+    },
+    "roh2-lr-38": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 5:20 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "40°",
+        "35°",
+        "45°",
+        "140°"
+      ],
+      "answer": 0,
+      "explanation": "At 5:20 the hour hand sits at 160 degrees and the minute hand at 120 degrees, so the angle is 40 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh2-lr-38",
+      "section": "LR"
+    },
+    "roh2-lr-39": {
+      "topic": "Ranking",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a class of 34 students arranged by marks, Kabir stands 11th counting down from the highest mark. Counting the other way instead, from the lowest mark upward, what is his rank?",
+      "options": [
+        "23",
+        "11",
+        "24",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Rank from the bottom = total - rank from the top + 1 = 34 - 11 + 1 = 24.",
+      "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
+      "trap": "Forgetting the +1 gives the rank of the person just below him.",
+      "id": "roh2-lr-39",
+      "section": "LR"
+    },
+    "roh2-lr-40": {
+      "topic": "Cubes & Dice",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "A solid wooden cube of side 5 cm is painted on all six faces and then cut up, with straight cuts parallel to its faces, into small cubes of side 1 cm. How many small cubes are produced in all?",
+      "options": [
+        "15",
+        "8",
+        "125",
+        "150"
+      ],
+      "answer": 2,
+      "explanation": "Cutting an 5 cm cube into 1 cm cubes gives 5 x 5 x 5 = 125 small cubes in all.",
+      "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
+      "trap": "The question asks for all the small cubes, not the ones with paint on them.",
+      "id": "roh2-lr-40",
+      "section": "LR"
+    },
+    "roh2-varc-01": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Debtor” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "Put (someone or something) into a situation in which there is a danger of loss, harm, or failure",
+        "Cause (a device) to function",
+        "A person, country, or organization that owes money",
+        "Special importance, value, or prominence given to something"
+      ],
+      "answer": 2,
+      "explanation": "“Debtor” means A person, country, or organization that owes money. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-01",
+      "section": "VARC"
+    },
+    "roh2-varc-02": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Genesis”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "A state of great disturbance, confusion, or uncertainty",
+        "Sullen and ill-tempered",
+        "Intended for or likely to be understood by only a small number of people with a specialized knowledge or interest",
+        "The origin or mode of formation of something"
+      ],
+      "answer": 3,
+      "explanation": "“Genesis” means The origin or mode of formation of something. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-02",
+      "section": "VARC"
+    },
+    "roh2-varc-03": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Ostensible”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "Stated or appearing to be true, but not necessarily so",
+        "Showy but cheap and of poor quality",
+        "Move with a smooth wave-like motion",
+        "Cause (someone) to become perplexed and confused"
+      ],
+      "answer": 0,
+      "explanation": "“Ostensible” means Stated or appearing to be true, but not necessarily so. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-03",
+      "section": "VARC"
+    },
+    "roh2-varc-04": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Zenith”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "The action of deluding or the state of being deluded",
+        "The time at which something is most powerful or successful",
+        "Filled with horror or shock",
+        "Make (an action or process) happen sooner or be accomplished more quickly"
+      ],
+      "answer": 1,
+      "explanation": "“Zenith” means The time at which something is most powerful or successful. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-04",
+      "section": "VARC"
+    },
+    "roh2-varc-05": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Erudite”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "A proverb or short statement expressing a general truth",
+        "A statement or assertion that expresses a judgement or opinion",
+        "Having or showing great knowledge or learning",
+        "Help (someone), typically by doing a share of the work"
+      ],
+      "answer": 2,
+      "explanation": "“Erudite” means Having or showing great knowledge or learning. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-05",
+      "section": "VARC"
+    },
+    "roh2-varc-06": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Misconstrue” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "Not yielding in strength, severity, or determination",
+        "Very weak or slight",
+        "The process or result of joining two or more things together to form a single entity",
+        "Interpret (a person's words or actions) wrongly"
+      ],
+      "answer": 3,
+      "explanation": "“Misconstrue” means Interpret (a person's words or actions) wrongly. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-06",
+      "section": "VARC"
+    },
+    "roh2-varc-07": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Exacerbate”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "Make (a problem, bad situation, or negative feeling) worse",
+        "Recover from illness or exertion",
+        "Bold and without shame",
+        "Cruel and oppressive government or rule"
+      ],
+      "answer": 0,
+      "explanation": "“Exacerbate” means Make (a problem, bad situation, or negative feeling) worse. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-07",
+      "section": "VARC"
+    },
+    "roh2-varc-08": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Acumen”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "State emphatically or publicly",
+        "The ability to make good judgements and take quick decisions",
+        "Causing horror or disgust",
+        "intelligently analytical and clear-thinking"
+      ],
+      "answer": 1,
+      "explanation": "“Acumen” means The ability to make good judgements and take quick decisions. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-08",
+      "section": "VARC"
+    },
+    "roh2-varc-09": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Enervate”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "A small quantity of a particular thing, especially something desirable or valuable",
+        "A person who boasts about their achievements or possessions",
+        "Make (someone) feel drained of energy or vitality",
+        "Give or grant someone (power, status, or recognition)"
+      ],
+      "answer": 2,
+      "explanation": "“Enervate” means Make (someone) feel drained of energy or vitality. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-09",
+      "section": "VARC"
+    },
+    "roh2-varc-10": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Trepidation”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "Unable to be attacked, questioned, or defeated",
+        "Ostentatiously costly and luxurious",
+        "Not conforming to, permitted by, or recognized by law or rules",
+        "A feeling of fear or anxiety about something that may happen"
+      ],
+      "answer": 3,
+      "explanation": "“Trepidation” means A feeling of fear or anxiety about something that may happen. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-10",
+      "section": "VARC"
+    },
+    "roh2-varc-11": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Tractable” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "easy to control or influence",
+        "Stated or appearing to be true, but not necessarily so",
+        "Describe or portray (something) precisely",
+        "The state of being in someone's power, or of having great power over someone"
+      ],
+      "answer": 0,
+      "explanation": "“Tractable” means (of a person) easy to control or influence. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-11",
+      "section": "VARC"
+    },
+    "roh2-varc-12": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Shoddy”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "A temporary stay",
+        "Badly made or done",
+        "Fly or rise high in the air",
+        "Cause (someone) to feel very embarrassed or ashamed"
+      ],
+      "answer": 1,
+      "explanation": "“Shoddy” means Badly made or done. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh2-varc-12",
+      "section": "VARC"
+    },
+    "roh2-varc-13": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the meaning of the idiom “Written all over your face”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "options": [
+        "If something has rough edges, it is still not a finished product and not all of a uniform standard",
+        "If something will take blood, sweat and tears, it will be very difficult and will require a lot of effort and sacrifice",
+        "If someone has done something wrong or secret, but cannot hide it in their expression, it is written all over their face",
+        "This idiom is used when someone has done something wrong, suggesting that they should be forgiven"
+      ],
+      "answer": 2,
+      "explanation": "“Written all over your face” means If someone has done something wrong or secret, but cannot hide it in their expression, it is written all over their face. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh2-varc-13",
+      "section": "VARC"
+    },
+    "roh2-varc-14": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The idiom “Thick and fast” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "options": [
+        "If people are in cahoots, they are conspiring together",
+        "If things are happening thick and fast, they are happening so fast they seemed to be joined together",
+        "If you jump the gun, you start doing something before the appropriate time",
+        "The expression what will be will be is used to describe the notion that fate will decide the outcome of a course of..."
+      ],
+      "answer": 1,
+      "explanation": "“Thick and fast” means If things are happening thick and fast, they are happening so fast they seemed to be joined together. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh2-varc-14",
+      "section": "VARC"
+    },
+    "roh2-varc-15": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What does the idiom “Pass muster” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "options": [
+        "If something passes muster, it meets the required standard",
+        "If you are out like a light, you fall fast asleep",
+        "If you know which side one's bread is buttered on, you know where your interests lie and will act accordingly to...",
+        "When something is in the making, it means it is in the process of being made"
+      ],
+      "answer": 0,
+      "explanation": "“Pass muster” means If something passes muster, it meets the required standard. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh2-varc-15",
+      "section": "VARC"
+    },
+    "roh2-varc-16": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the meaning of the idiom “Take the rough with the smooth”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "options": [
+        "If an issue is on the back burner, it is being given low priority",
+        "(UK) If something takes the biscuit, it is the absolute limit",
+        "(UK) This idiom is used when something seems certain to go wrong or cause trouble",
+        "People say that you have to take the rough with the smooth, meaning that you have to be prepared to accept the..."
+      ],
+      "answer": 3,
+      "explanation": "“Take the rough with the smooth” means People say that you have to take the rough with the smooth, meaning that you have to be prepared to accept the disadvantages as well of the advantages of something. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh2-varc-16",
+      "section": "VARC"
+    },
+    "roh2-varc-17": {
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. Cities that grew around a single industry face this problem most acutely.\nB. Economic resilience depends less on the size of an economy than on its variety.\nC. A diverse city can lose a sector and still function.\nD. A specialised one can lose everything at once.",
+      "options": [
+        "A B C D",
+        "B D C A",
+        "B A C D",
+        "B → C → D → A"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Keep the opposed pair together; the general claim sets them up.\nStep-by-Step Solution: B states the general principle. C and D form the contrast that makes it concrete, with 'A diverse' and 'A specialised' as matched subjects. A then applies the principle to a particular kind of city.",
+      "difficulty": "Medium",
+      "shortcut": "Antithetical pairs ('a diverse city ... a specialised one') belong adjacent",
+      "trap": "Opening with A attaches the application to nothing, since the principle it applies has not yet been stated",
+      "sourceId": "varc-pj-m1-q04",
+      "id": "roh2-varc-17",
+      "section": "VARC"
+    },
+    "roh2-varc-18": {
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. This is not because reviewers are lazy.\nB. Peer review is often described as the gatekeeper of scientific quality.\nC. It is because the task they are asked to perform is genuinely hard at the margins.\nD. In practice it detects gross error far more reliably than subtle error.",
+      "options": [
+        "B D C A",
+        "D B A C",
+        "B A D C",
+        "B → D → A → C"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Find the pair 'This is not because ... It is because' and keep them in that order.\nStep-by-Step Solution: B defines peer review, D states the practical limitation. A and C form a single construction: 'This is not because reviewers are lazy. It is because ...'. So B, D, A, C.",
+      "difficulty": "Medium",
+      "shortcut": "'This is not because X. It is because Y' is a two-sentence unit; treat it as one block",
+      "trap": "Splitting the because-pair breaks the cross-reference: 'This' in A has nothing to point at if D precedes it in the wrong slot",
+      "sourceId": "varc-pj-m1-q05",
+      "id": "roh2-varc-18",
+      "section": "VARC"
+    },
+    "roh2-varc-19": {
+      "topic": "Para-jumbles & Critical Reasoning",
+      "qtype": "mcq",
+      "prompt": "Arrange the sentences into a coherent paragraph.\nA. Measured over a decade, however, the picture reverses.\nB. Short-term studies suggest that remote work reduces commuting stress.\nC. Long-run evidence shows that it can erode the informal networks people rely on.\nD. Both findings can be true at once.",
+      "options": [
+        "A B C D",
+        "B → A → C → D",
+        "B A D C",
+        "B C A D"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Separate the two time horizons, then find the sentence that reconciles them.\nStep-by-Step Solution: B gives the short-term finding, A pivots to the long-run reversal with 'however', C states that finding, and D resolves the apparent conflict. So B, A, C, D.",
+      "difficulty": "Medium",
+      "shortcut": "A reconciling sentence ('Both findings can be true') closes the paragraph; nothing should follow it",
+      "trap": "Putting D before C leaves 'it' in C pointing at the reconciliation rather than at remote work",
+      "sourceId": "varc-pj-m1-q06",
+      "id": "roh2-varc-19",
+      "section": "VARC"
+    },
+    "roh2-varc-20": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n   2. The argument at the edges is not what threatens a consensus.\n   3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n   4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "3124",
+        "2413",
+        "3142",
+        "1342"
+      ],
+      "answer": 2,
+      "explanation": "'A division of labour is closer' in 1 replaces the description in 3, so 3 must come first. 'Disagreement at the edges' in 4 follows from that division, and 'it' in 2 is the consensus 4 has just called normal.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “Consensus in a science is described as…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“The argument at the edges is not…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-07",
+      "id": "roh2-varc-20",
+      "section": "VARC"
+    },
+    "roh2-varc-21": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. Nothing about the observation itself changed in that year.\n   2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n   3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n   4. The same observation can sit unnoticed for decades and then become decisive inside a year.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "3214",
+        "1423",
+        "3241",
+        "2341"
+      ],
+      "answer": 2,
+      "explanation": "'That decision' in 2 can only follow the decision described in 3. 4 depends on the social account in 2, and 1 forecloses the natural reading of 4, so it comes after it.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “An anomaly is not a fact that…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“Nothing about the observation itself changed in…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-08",
+      "id": "roh2-varc-21",
+      "section": "VARC"
+    },
+    "roh2-varc-22": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n   2. Retractions are disruptive out of proportion to the error for exactly that reason.\n   3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n   4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "4123",
+        "2314",
+        "4132",
+        "1432"
+      ],
+      "answer": 2,
+      "explanation": "'The difference' in 1 needs the two readings set out in 4. 3 describes the compounding 1 has named, and 'that reason' in 2 points back to the mechanism in 3.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A citation is read as evidence that…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“Retractions are disruptive out of proportion to…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-01-09",
+      "id": "roh2-varc-22",
+      "section": "VARC"
+    },
+    "roh2-varc-23": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “orchard : fruit growing” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "orchard : fruit growing",
+        "finger : hand",
+        "hand : finger",
+        "drought : crop failure"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-varc-23",
+      "section": "VARC"
+    },
+    "roh2-varc-24": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n19, 23, 29, 31, 37, ___",
+      "options": [
+        "42",
+        "40",
+        "43",
+        "41"
+      ],
+      "answer": 3,
+      "explanation": "These are consecutive primes.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-varc-24",
+      "section": "VARC"
+    },
+    "roh2-varc-25": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “string : violin” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "inflation : higher prices",
+        "welder : torch",
+        "string : violin",
+        "tree : branch"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-varc-25",
+      "section": "VARC"
+    },
+    "roh2-varc-26": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n24, 51, 105, 213, 429, ___",
+      "options": [
+        "863",
+        "861",
+        "862",
+        "860"
+      ],
+      "answer": 1,
+      "explanation": "Each term is twice the one before plus 3: 429 x 2 + 3 = 861.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-varc-26",
+      "section": "VARC"
+    },
+    "roh2-varc-27": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “surgeon : scalpel” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "surgeon : scalpel",
+        "page : book",
+        "car : wheel",
+        "fire : smoke"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh2-varc-27",
+      "section": "VARC"
+    },
+    "roh2-varc-28": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n4, 8, 12, 20, 32, ___",
+      "options": [
+        "53",
+        "51",
+        "54",
+        "52"
+      ],
+      "answer": 3,
+      "explanation": "Each term is the sum of the two before it.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh2-varc-28",
+      "section": "VARC"
+    },
+    "roh-2-rc-R2-1": {
+      "prompt": "The author says the public-access argument is 'hard to dispute and harder to implement' because",
+      "options": [
+        "the public has no interest in reading research.",
+        "publishing has real costs that someone must continue to meet.",
+        "researchers are unwilling to share their work.",
+        "subscription prices have fallen in recent years."
+      ],
+      "answer": 1,
+      "explanation": "The first paragraph concedes the principle and then names the obstacle: 'someone must pay for the machinery of publishing', which the subscription model did fund.",
+      "trap": "Option 3 contradicts the passage: researchers never face the walls themselves because their institutions buy access.",
+      "shortcut": "After a concession, the word 'what makes this awkward' introduces the real objection.",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-2-rc-R2-1",
+      "section": "VARC"
+    },
+    "roh-2-rc-R2-2": {
+      "prompt": "The 'uncomfortable possibility' in the second paragraph is that",
+      "options": [
+        "libraries will lose their budgets to publishing fees.",
+        "a scheme meant to broaden readership may narrow the range of authors.",
+        "funders will stop supporting research altogether.",
+        "articles will become free before the costs are covered."
+      ],
+      "answer": 1,
+      "explanation": "The sentence reads: 'a system designed to widen access to knowledge may end up narrowing who can produce it.'",
+      "trap": "Option 1 is mentioned as a transfer, but it is described as a descriptive observation, not the uncomfortable possibility.",
+      "shortcut": "When an author flags a possibility as uncomfortable, the next clause states it in the author's own words.",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-2-rc-R2-2",
+      "section": "VARC"
+    },
+    "roh-2-rc-R2-3": {
+      "prompt": "The author considers the two kinds of exclusion 'not symmetrical' because",
+      "options": [
+        "readers can often obtain a paper by asking its author.",
+        "readers are more numerous than authors.",
+        "subscription fees are higher than publication fees.",
+        "authors have always paid to publish."
+      ],
+      "answer": 0,
+      "explanation": "The passage contrasts a reader who 'can write to its author, and will often be sent a copy' with an author who 'has to choose between paying and not publishing'.",
+      "trap": "Option 3 is a cost comparison the passage declines to make; it says the fees are 'no worse', not lower.",
+      "shortcut": "For a contrast, check which side of the contrast carries the escape route the other side lacks.",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-2-rc-R2-3",
+      "section": "VARC"
+    },
+    "roh-2-rc-R2-4": {
+      "prompt": "The objection to waivers is that they",
+      "options": [
+        "are rarely offered by publishers.",
+        "leave the decision with an interested party and mark their recipients.",
+        "cost more to administer than they are worth.",
+        "are available only to authors in low-income countries."
+      ],
+      "answer": 1,
+      "explanation": "The fourth paragraph says waivers 'place the decision in the hands of the party with an interest in the answer' and 'carry a stigma that a fee paid in full does not'.",
+      "trap": "Option 1 is denied by the passage, which says the waivers 'do help'.",
+      "shortcut": "Two objections joined by 'and' usually each need to be present in the right option.",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-2-rc-R2-4",
+      "section": "VARC"
+    },
+    "roh-2-rc-R2-5": {
+      "prompt": "The final paragraph suggests that high fees now mainly pay for",
+      "options": [
+        "typesetting and distribution.",
+        "editorial labour and peer review.",
+        "prestige and selectivity valued by hiring committees.",
+        "archiving and permanent preservation."
+      ],
+      "answer": 2,
+      "explanation": "The passage lists typesetting and distribution as costs that have collapsed, then says the fee 'is paying for something else — prestige, selectivity, the maintenance of a brand'.",
+      "trap": "Option 2 sounds like the machinery named in paragraph one, but the author never claims it is expensive.",
+      "shortcut": "A dash after 'something else' introduces exactly the list the question asks for.",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-2-rc-R2-5",
+      "section": "VARC"
+    },
+    "roh-2-rc-R2-6": {
+      "prompt": "Which statement would the author most likely agree with?",
+      "options": [
+        "Publication fees should be abolished in favour of the subscription model.",
+        "The case for prestige publishing can be made, but not as a case for access.",
+        "Open access has failed and should be abandoned.",
+        "Waivers solve the fairness problem if administered generously."
+      ],
+      "answer": 1,
+      "explanation": "The closing sentence asks that prestige be 'defended in its own terms rather than smuggled in under the heading of dissemination' — a defence is possible, but not this one.",
+      "trap": "Option 4 is the remedy the passage examines and finds wanting on stigma and control, not on generosity.",
+      "shortcut": "An 'agree with' option must survive every paragraph; the author criticises the model, not open access itself.",
+      "passage": "The case for open access to scientific papers rests on an\nargument that is hard to dispute and harder to implement. If the public pays for\nresearch, the public should be able to read it. Most of the money is public, most\nof the reading is not, and the gap is filled by subscription walls that the\nresearchers themselves never have to climb, because their institutions buy them\nladders. What makes the argument awkward is that someone must pay for the\nmachinery of publishing — the editing, the typesetting, the archiving, the\npermanent record — and the subscription model, whatever its faults, did pay for\nit.\n\nThe open access movement has largely answered this by moving the payment rather\nthan removing it. Authors, or their funders, pay a fee to publish, and the\narticle is free to read afterwards. The result looks like a transfer from\nlibraries to funders. It is also a transfer from well-funded laboratories to\nbadly funded ones, because a fee of two thousand pounds is a rounding error to\none department and a season's fieldwork to another. There is an uncomfortable\npossibility here: a system designed to widen access to knowledge may end up\nnarrowing who can produce it.\n\nDefenders of the model reply that publication fees are no worse than the\nsubscription system they replace, and in one sense they are right. The old\nsystem also excluded people; it excluded readers rather than authors. But the\ntwo exclusions are not symmetrical in their effects. A reader who cannot reach a\npaper still knows it exists, can write to its author, and will often be sent a\ncopy. An author who cannot afford a fee has to choose between paying and not\npublishing, and the choice falls hardest on those with the least institutional\nsupport — early career researchers, scholars in poorer countries, and anyone\nworking outside a university.\n\nThe usual remedy proposed is a waiver. Publishers offer discretionary\nreductions to authors from low-income institutions, and these do help. They also\nplace the decision in the hands of the party with an interest in the answer, and\nthey carry a stigma that a fee paid in full does not. A system in which the\npoorest authors must apply for charity is not the same as a system in which they\ncompete on equal terms, even if both produce the same number of published\narticles.\n\nWhat the debate usually leaves out is that the real cost of publishing has\nfallen enormously and the price has not followed. Typesetting that once required\na workshop is now a template. Distribution that once meant printing and postage\nis now a server. That the fee has stayed high while the underlying cost has\ncollapsed suggests the fee is paying for something else — prestige, selectivity,\nthe maintenance of a brand that hiring committees are trained to recognise. That\nmay be a service worth paying for, but it is not the service the argument for\nopen access describes, and it should be defended in its own terms rather than\nsmuggled in under the heading of dissemination.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-2-rc-R2-6",
+      "section": "VARC"
+    },
+    "roh2-varc-35": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the option that is punctuated correctly.",
+      "options": [
+        "The team needed three things, namely a striker, a goalkeeper and a captain.",
+        "The team needed three things: a striker, a captain and a goalkeeper.",
+        "The team needed three things; it needed a striker, a captain and a goalkeeper.",
+        "The team needed three things and these were a striker a goalkeeper and a captain."
+      ],
+      "answer": 1,
+      "explanation": "A colon introduces a list that expands on the complete clause before it. Option 1 uses a comma before 'namely', which needs a colon or a dash; option 3 puts a full clause after the semicolon but has already listed the items in the first clause, so the two halves do not balance; option 4 is unpunctuated.",
+      "trap": "Option 1 is the version most candidates accept, since 'namely' feels like enough of a signal without a colon.",
+      "shortcut": "A finished clause followed by a list takes a colon, not a comma and not a semicolon.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-12",
+      "id": "roh2-varc-35",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh2-varc-36": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the option that corrects the underlined part.\n\n'Scarcely had she sat down when the telephone rang.' (Underlined part: 'when the telephone rang')",
+      "options": [
+        "than the telephone rang",
+        "when the telephone rang",
+        "then the telephone rang",
+        "that the telephone rang"
+      ],
+      "answer": 1,
+      "explanation": "The sentence is already correct. 'Scarcely' pairs with 'when', as 'no sooner' pairs with 'than'. Option 1 borrows the wrong partner and option 4 is used after 'so ... that'.",
+      "trap": "Candidates over-correct here because the sentence looks like it needs fixing; the underlined part is the correct one.",
+      "shortcut": "Underline questions sometimes have 'no change' as the key — test the other options before rejecting it.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-13",
+      "id": "roh2-varc-36",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh2-varc-37": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the grammatically correct sentence.",
+      "options": [
+        "He prefers coffee than tea.",
+        "He prefers coffee to tea.",
+        "He prefers coffee over than tea.",
+        "He prefers coffee more than tea is preferred."
+      ],
+      "answer": 1,
+      "explanation": "'Prefer' takes 'to', not 'than': 'prefers coffee to tea'. Option 1 uses the comparison word that belongs with 'rather', option 3 doubles the comparison, and option 4 is not English.",
+      "trap": "'More than' is the ordinary comparison and makes option 1 feel natural after 'prefers'.",
+      "shortcut": "Learn the verb pairs: prefer X to Y, superior to, inferior to, different from.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-14",
+      "id": "roh2-varc-37",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh2-varc-38": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the option that makes the sentence correct.\n\nThe manager insisted that the report ______ submitted by Friday.",
+      "options": [
+        "is",
+        "be",
+        "will be",
+        "was being"
+      ],
+      "answer": 1,
+      "explanation": "Verbs of insistence and demand take the subjunctive: 'insisted that the report be submitted'. The base form is used whatever the tense of the main verb.",
+      "trap": "Option 1 is grammatical in casual speech but the paper tests the formal subjunctive after 'insist', 'demand' and 'request'.",
+      "shortcut": "After insist, demand, request, suggest, recommend — use the base form of the verb, with no 'to'.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-15",
+      "id": "roh2-varc-38",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh2-varc-39": {
+      "topic": "Grammar & Usage",
+      "prompt": "In which sentence does a modifier fail to describe the right noun?",
+      "options": [
+        "Having finished the report, she sent it to the board.",
+        "Having finished the report, it was sent to the board.",
+        "She finished the report and sent it to the board.",
+        "After finishing the report, she sent it to the board."
+      ],
+      "answer": 1,
+      "explanation": "'Having finished the report' must describe the subject of the main clause. In option 2 the subject is 'it', the report, which did not finish itself.",
+      "trap": "The passive construction sounds formal and therefore correct, but it removes the person who did the finishing.",
+      "shortcut": "For a passive main clause, check whether the opening participle can describe the grammatical subject.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-16",
+      "id": "roh2-varc-39",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh2-varc-40": {
+      "topic": "Grammar & Usage",
+      "qtype": "mcq",
+      "prompt": "Identify the correct use of the subjunctive.",
+      "options": [
+        "The board recommended that he resign immediately.",
+        "The board recommended that he resigns immediately.",
+        "The board recommended that he is resigning immediately.",
+        "The board recommended that he resigned immediately."
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Verbs of demand, recommendation and request take 'that' plus the base form of the verb.\nStep-by-Step Solution: After 'recommended that', standard formal English uses 'resign' - the base form with no tense marking, even though the subject is third person singular.",
+      "difficulty": "Medium",
+      "shortcut": "Trigger words to watch: recommend, insist, demand, suggest, request, require",
+      "trap": "'Resigns' is what the ear expects from subject-verb agreement, but the subjunctive overrides it",
+      "sourceId": "varc-gram-m1-q08",
+      "id": "roh2-varc-40",
+      "section": "VARC"
+    },
+    "roh3-qa-01": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A, B, and C entered into a partnership investing Rs 35,000, Rs 45,000, and Rs 55,000 respectively. Out of total profit of Rs 40,500, find A's share.",
+      "options": [
+        "Rs 11,500",
+        "Rs 12,000",
+        "Rs 10,500",
+        "Rs 13,500"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Ratio of capitals = 35 : 45 : 55 = 7 : 9 : 11. Sum of parts = 27. A's share = (7 / 27) * 40,500 = 7 * 1,500 = Rs 10,500.\nStep-by-Step Solution: A's share = 7 * 1,500 = Rs 10,500.",
+      "difficulty": "Medium",
+      "shortcut": "7 * 1,500 = Rs 10,500",
+      "trap": "Dividing by 3 equally",
+      "sourceId": "rpv1-mcq-17",
+      "id": "roh3-qa-01",
+      "section": "QA"
+    },
+    "roh3-qa-02": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A shopkeeper has two jars of sweets whose counts are in the ratio 3 : 4. After she adds 6 sweets to each jar from a fresh packet, the two counts stand in the ratio 4 : 5, and she needs the original difference between the jars to settle a stock dispute. By how many sweets did the larger jar exceed the smaller one to begin with?",
+      "options": [
+        "6",
+        "18",
+        "24",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Write the two starting counts as 3k and 4k, apply the same addition to both, and solve the resulting proportion for k.\nStep-by-Step Solution: The condition is (3k + 6)/(4k + 6) = 4/5, so 15k + 30 = 16k + 24 and k = 6. The jars held 18 and 24 sweets, a difference of 6, and 24 : 30 does reduce to 4 : 5.\nShortcut: Cross-multiplying gives one linear equation in k, so there is no need to hunt for numbers by trial.\nExam Trap: The difference between the jars never changes when the same number is added to both, so 1 part of the original ratio is already the answer — adding 6 to each and expecting the gap to grow is the trap.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Cross-multiplying gives one linear equation in k, so there is no need to hunt for numbers by trial.",
+      "trap": "The difference between the jars never changes when the same number is added to both, so 1 part of the original ratio is already the answer — adding 6 to each and expecting the gap to grow is the trap.",
+      "sourceId": "rpv1-mcq-18",
+      "id": "roh3-qa-02",
+      "section": "QA"
+    },
+    "roh3-qa-03": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A and B subscribe Rs 50,000 for a business. A subscribes Rs 4,000 more than B and B Rs 5,000 more than C. Out of total profit of Rs 35,000, A receives?",
+      "options": [
+        "Rs 11,900",
+        "Rs 15,200",
+        "Rs 16,000",
+        "Rs 14,700"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Let C = x. B = x + 5,000. A = x + 9,000. Total = 3x + 14,000 = 50,000 => 3x = 36,000 => x = 12,000. Capitals: C = 12,000, B = 17,000, A = 21,000. Ratio = 21 : 17 : 12 (sum = 50). A's share = (21/50) * 35,000 = 21 * 700 = Rs 14,700.\nStep-by-Step Solution: A = 21/50 of 35,000 = Rs 14,700.",
+      "difficulty": "Medium",
+      "shortcut": "21 * 700 = Rs 14,700",
+      "trap": "Calculating B's share (Rs 11,900)",
+      "sourceId": "rpv1-mcq-19",
+      "id": "roh3-qa-03",
+      "section": "QA"
+    },
+    "roh3-qa-04": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A charity splits a donation of ₹2,100 across four relief camps, and the agreement records only the neighbouring shares: camp A to camp B as 2 : 3, camp B to camp C as 4 : 5, and camp C to camp D as 6 : 7. The trustee signing off needs camp B's share on its own. What is it?",
+      "options": [
+        "₹480",
+        "₹450",
+        "₹600",
+        "₹525"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Each neighbouring pair has to be carried into one chain, scaling every link until both of its terms agree with the links either side.\nStep-by-Step Solution: From A : B = 2 : 3 and B : C = 4 : 5, scaling gives A : B : C = 8 : 12 : 15. C is 15 here and must also be a multiple of 6 in the last link, so scale the chain by 2: A : B : C = 16 : 24 : 30, and C : D = 6 : 7 becomes 30 : 35. The four shares are 16 : 24 : 30 : 35, 105 parts for ₹2,100, so one part is ₹20 and B takes 24 parts = ₹480.\nShortcut: Carry the chain one link at a time and only divide the total at the very end; early division always loses the scale.\nExam Trap: ₹450 takes B : C as 12 : 15 and stops before the D link, so C is left standing at a value the fourth camp never agrees with.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Carry the chain one link at a time and only divide the total at the very end; early division always loses the scale.",
+      "trap": "₹450 takes B : C as 12 : 15 and stops before the D link, so C is left standing at a value the fourth camp never agrees with.",
+      "sourceId": "rpv1-mcq-20",
+      "id": "roh3-qa-04",
+      "section": "QA"
+    },
+    "roh3-qa-05": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A and B start a business. A is a working partner and receives 10% of total profit as salary. The remaining profit is divided in ratio of investments 2 : 3. If total profit is Rs 5,000, how much does B receive?",
+      "options": [
+        "Rs 2,500",
+        "Rs 2,800",
+        "Rs 3,000",
+        "Rs 2,700"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Salary = 10% of 5,000 = Rs 500. Remaining = Rs 4,500. B's investment share = (3/5) * 4,500 = Rs 2,700.\nStep-by-Step Solution: B = (3/5) * 4500 = Rs 2,700.",
+      "difficulty": "Medium",
+      "shortcut": "3 * 900 = Rs 2,700",
+      "trap": "Giving B 3/5 of 5,000 (Rs 3,000)",
+      "sourceId": "rpv1-mcq-21",
+      "id": "roh3-qa-05",
+      "section": "QA"
+    },
+    "roh3-qa-06": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "Seats for Mathematics, Physics, and Biology in a school are in ratio 5 : 7 : 8. There is a proposal to increase these seats by 40%, 50%, and 75% respectively. What will be ratio of increased seats?",
+      "options": [
+        "6 : 7 : 8",
+        "6 : 8 : 9",
+        "5 : 7 : 9",
+        "2 : 3 : 4"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: New seats: Math = 5 * 1.4 = 7; Physics = 7 * 1.5 = 10.5; Bio = 8 * 1.75 = 14. Ratio = 7 : 10.5 : 14 = 14 : 21 : 28 = 2 : 3 : 4.\nStep-by-Step Solution: Divide by 3.5: 2 : 3 : 4.",
+      "difficulty": "Medium",
+      "shortcut": "2 : 3 : 4",
+      "trap": "7 : 10 : 14",
+      "sourceId": "rpv1-mcq-22",
+      "id": "roh3-qa-06",
+      "section": "QA"
+    },
+    "roh3-qa-07": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "In a mixture of 28 litres, ratio of milk to water is 5 : 2. If 2 litres of water is added, ratio of milk to water becomes?",
+      "options": [
+        "5 : 3",
+        "5 : 4",
+        "3 : 2",
+        "2 : 1"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Milk = (5/7)*28 = 20 L, Water = 8 L. Add 2 L water => Water = 10 L. New ratio = 20 : 10 = 2 : 1.\nStep-by-Step Solution: Milk = 20 L, Water = 10 L. Ratio = 20 : 10 = 2 : 1.",
+      "difficulty": "Medium",
+      "shortcut": "2 : 1",
+      "trap": "5 : 3",
+      "sourceId": "rpv1-mcq-23",
+      "id": "roh3-qa-07",
+      "section": "QA"
+    },
+    "roh3-qa-08": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A, B, and C rent a pasture. A puts 10 oxen for 7 months, B puts 12 oxen for 5 months, and C puts 15 oxen for 3 months. If rent is Rs 175, find C's share of rent.",
+      "options": [
+        "Rs 50",
+        "Rs 55",
+        "Rs 60",
+        "Rs 45"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Oxen-months ratio: A = 10*7 = 70; B = 12*5 = 60; C = 15*3 = 45. Ratio = 70 : 60 : 45 = 14 : 12 : 9. Sum = 35 parts. C's share = (9 / 35) * 175 = 9 * 5 = Rs 45.\nStep-by-Step Solution: C's share = (45 / 175) * 175 = Rs 45.",
+      "difficulty": "Medium",
+      "shortcut": "45 * 1 = Rs 45",
+      "trap": "Dividing by 3",
+      "sourceId": "rpv1-mcq-24",
+      "id": "roh3-qa-08",
+      "section": "QA"
+    },
+    "roh3-qa-09": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "The fuel a pump uses varies directly with the hours it runs and inversely with the pressure it works at. With 5 hours at pressure 2 the pump uses 10 units; the operator now plans 8 hours at pressure 4 and needs the fuel figure for the log. How many units will it use?",
+      "options": [
+        "8 units",
+        "20 units",
+        "16 units",
+        "4 units"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Two variations act at once, so the single constant is k = x × z / y, not either ratio on its own.\nStep-by-Step Solution: k = 10 × 2 / 5 = 4, so at 8 hours and pressure 4 the use is 4 × 8 / 4 = 8 units.\nShortcut: Set the constant once from the given pair, then substitute the new pair into the same formula.\nExam Trap: 20 units applies the direct variation and forgets the pressure doubled, which cancels half of the increase.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Set the constant once from the given pair, then substitute the new pair into the same formula.",
+      "trap": "20 units applies the direct variation and forgets the pressure doubled, which cancels half of the increase.",
+      "sourceId": "rpv1-mcq-25",
+      "id": "roh3-qa-09",
+      "section": "QA"
+    },
+    "roh3-qa-10": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "Three partners divide the year's surplus in the ratio A : B : C, and the deed records the shares only pairwise: A to B as 3 : 5, and B to C as 10 : 7. The audited surplus for the year is ₹460, and the partner whose share is needed for the tax filing is the one with the middle holding. What is that partner's share?",
+      "answerText": "200",
+      "explanation": "Key Concept: The term that appears in both ratios, B, has to stand for the same quantity in each, so each ratio is scaled until its B matches the other's before the three are put on one scale.\nStep-by-Step Solution: Scale A : B by 10 and B : C by 5: A : B : C becomes 30 : 50 : 35, 115 parts in all. One part is ₹4 and the middle share is 50 parts, which is ₹200. Checking, the three shares add to ₹460.\nShortcut: Match the repeated middle term first, then divide the total by the sum of the three matching numbers.\nExam Trap: Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around.",
+      "difficulty": "Medium",
+      "options": [
+        "₹200",
+        "₹120",
+        "₹140",
+        "₹60"
+      ],
+      "answer": 0,
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Match the repeated middle term first, then divide the total by the sum of the three matching numbers.",
+      "trap": "Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around.",
+      "sourceId": "rpv1-sa-26",
+      "id": "roh3-qa-10",
+      "section": "QA"
+    },
+    "roh3-qa-11": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A broker consolidates four holdings whose sizes are only recorded pairwise: the first to the second as 3 : 4, the second to the third as 5 : 6, and the third to the fourth as 2 : 3. The client asks how the first holding compares with the fourth, which is the only comparison the regulator requires. What is first : fourth?",
+      "options": [
+        "5 : 12",
+        "6 : 5",
+        "5 : 8",
+        "3 : 8"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A chain of ratios is composed by multiplying the fractions, so the intermediate holdings cancel one after another.\nStep-by-Step Solution: A/D is (3/4) × (5/6) × (2/3) = 30/72, which reduces to 5 : 12. Carrying the chain term by term gives A : B : C : D = 30 : 40 : 48 : 72, and 30 : 72 reduces to the same thing.\nShortcut: Multiply the three fractions and reduce once at the end; carrying a full four-term chain is only worth it if the middle terms are needed.\nExam Trap: 6 : 5 inverts one link. 5 : 8 comes from stopping the chain after two links and never reaching D.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Multiply the three fractions and reduce once at the end; carrying a full four-term chain is only worth it if the middle terms are needed.",
+      "trap": "6 : 5 inverts one link. 5 : 8 comes from stopping the chain after two links and never reaching D.",
+      "sourceId": "rpv2-mcq-01",
+      "id": "roh3-qa-11",
+      "section": "QA"
+    },
+    "roh3-qa-12": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "Two warehouses hold stock in the ratio 3 : 4. A transfer brings 6 pallets into each warehouse, after which their holdings stand in the ratio 9 : 11. The auditor needs the original holding of the larger warehouse. How many pallets did it hold?",
+      "options": [
+        "16",
+        "12",
+        "22",
+        "24"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The same quantity is added to both sides of a ratio, so the equation is (3k + 6)/(4k + 6) = 9/11.\nStep-by-Step Solution: Cross-multiplying, 33k + 66 = 36k + 54, so k = 4 and the larger warehouse held 4k = 16 pallets. Checking after the transfer, 18 : 22 = 18 : 22 = 9 : 11, as the stem requires.\nShortcut: Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.\nExam Trap: Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.",
+      "trap": "Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added.",
+      "sourceId": "rpv2-mcq-02",
+      "id": "roh3-qa-12",
+      "section": "QA"
+    },
+    "roh3-qa-13": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A, B, and C invest capitals in ratio 2 : 3 : 5. The ratio of their profit sharing periods is 4 : 5 : 6. Ratio of their profits?",
+      "options": [
+        "8 : 15 : 30",
+        "12 : 15 : 20",
+        "8 : 12 : 25",
+        "10 : 15 : 30"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Profit ratio = (2 * 4) : (3 * 5) : (5 * 6) = 8 : 15 : 30.\nStep-by-Step Solution: 8 : 15 : 30.",
+      "difficulty": "Medium",
+      "shortcut": "8 : 15 : 30",
+      "trap": "Inverting multiplication",
+      "sourceId": "rpv2-mcq-03",
+      "id": "roh3-qa-13",
+      "section": "QA"
+    },
+    "roh3-qa-14": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A sum of Rs 427 is to be divided among A, B, and C such that 3 times A's share, 4 times B's share, and 7 times C's share are equal. What is C's share?",
+      "options": [
+        "Rs 84",
+        "Rs 72",
+        "Rs 96",
+        "Rs 108"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: 3A = 4B = 7C = k. A = k/3, B = k/4, C = k/7. Ratio A : B : C = 1/3 : 1/4 : 1/7 = 28 : 21 : 12. Sum of parts = 28 + 21 + 12 = 61. C's share = (12 / 61) * 427 = 12 * 7 = Rs 84.\nStep-by-Step Solution: C's share = 12 * 7 = Rs 84.",
+      "difficulty": "Medium",
+      "shortcut": "12 * (427 / 61) = Rs 84",
+      "trap": "Direct ratio 3 : 4 : 7",
+      "sourceId": "rpv2-mcq-04",
+      "id": "roh3-qa-14",
+      "section": "QA"
+    },
+    "roh3-qa-15": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "The ratio of ages of two persons is 4 : 7. 8 years ago, their ages were in ratio 2 : 5. Present age of older person?",
+      "options": [
+        "28 years",
+        "21 years",
+        "35 years",
+        "42 years"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: In both ratios, difference between parts is 3: (7 - 4) = 3 and (5 - 2) = 3. Difference in parts over 8 years = 4 - 2 = 2 parts = 8 years => 1 part = 4 years. Older person = 7 parts = 7 * 4 = 28 years.\nStep-by-Step Solution: 1 part = 4 years. Older = 7 * 4 = 28 years.",
+      "difficulty": "Medium",
+      "shortcut": "7 * 4 = 28 years",
+      "trap": "Younger person's age (16 years)",
+      "sourceId": "rpv2-mcq-05",
+      "id": "roh3-qa-15",
+      "section": "QA"
+    },
+    "roh3-qa-16": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A box has 210 coins of denominations Rs 1 and 50 paise only, in ratio 3 : 4 by count. Total amount of money in box?",
+      "options": [
+        "Rs 150",
+        "Rs 120",
+        "Rs 135",
+        "Rs 140"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Total count = 210. 7 parts = 210 => 1 part = 30 coins. Rs 1 coins = 3 * 30 = 90 coins (Rs 90). 50 paise coins = 4 * 30 = 120 coins (Rs 60). Total amount = 90 + 60 = Rs 150.\nStep-by-Step Solution: Amount = 90 + 60 = Rs 150.",
+      "difficulty": "Medium",
+      "shortcut": "90 + 60 = Rs 150",
+      "trap": "Answering coin count (210)",
+      "sourceId": "rpv2-mcq-06",
+      "id": "roh3-qa-16",
+      "section": "QA"
+    },
+    "roh3-qa-17": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A, B, and C started a business with capitals in ratio 1/2 : 1/3 : 1/4. After 2 months, A withdraws half his capital. If total annual profit is Rs 378, find B's share.",
+      "options": [
+        "Rs 120",
+        "Rs 144",
+        "Rs 150",
+        "Rs 168"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Normalize capitals: LCM(2, 3, 4) = 12 => Ratio = 6 : 4 : 3. Equivalent investments for 12 months: A = 6*2 + 3*10 = 12 + 30 = 42. B = 4 * 12 = 48. C = 3 * 12 = 36. Ratio = 42 : 48 : 36 = 7 : 8 : 6 (sum = 21 parts). B's share = (8 / 21) * 378 = 8 * 18 = Rs 144.\nStep-by-Step Solution: B = 8 * 18 = Rs 144.",
+      "difficulty": "Medium",
+      "shortcut": "8 * 18 = Rs 144",
+      "trap": "Forgetting A changed capital after 2 months",
+      "sourceId": "rpv2-mcq-07",
+      "id": "roh3-qa-17",
+      "section": "QA"
+    },
+    "roh3-qa-18": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "The expenditure of a hostel is partly fixed and partly varies directly as number of students. If expenditure is Rs 8,000 for 120 students and Rs 10,000 for 160 students, what is expenditure for 200 students?",
+      "options": [
+        "Rs 11,500",
+        "Rs 12,000",
+        "Rs 12,500",
+        "Rs 13,000"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Cost = F + n * v. (160 - 120) * v = 10,000 - 8,000 = 2,000 => 40v = 2,000 => v = Rs 50 per student. Fixed F = 8,000 - 120 * 50 = 8,000 - 6,000 = Rs 2,000. For 200 students: Cost = 2,000 + 200 * 50 = 2,000 + 10,000 = Rs 12,000.\nStep-by-Step Solution: Cost = 2000 + 200 * 50 = Rs 12,000.",
+      "difficulty": "Medium",
+      "shortcut": "10,000 + 40 * 50 = Rs 12,000",
+      "trap": "Direct proportionality (would give Rs 13,333)",
+      "sourceId": "rpv2-mcq-08",
+      "id": "roh3-qa-18",
+      "section": "QA"
+    },
+    "roh3-qa-19": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A geometry teacher sets a construction whose mean proportional between (3 + √2) and (12 − √32) turns out to be an integer, and asks the class to find it without a calculator. The construction is checked against that integer before it is graded. What is the mean proportional?",
+      "options": [
+        "√28",
+        "√20",
+        "√32",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The mean proportional between a and b is √(ab); the surds here are chosen so the product is rational.\nStep-by-Step Solution: (12 − √32) is 12 − 4√2. Multiplying, (3 + √2)(12 − 4√2) = 36 − 12√2 + 12√2 − 4(2) = 36 − 8 = 28, so the mean proportional is √28 = 2√7. The cross terms cancel exactly, which is why the answer has no surd of its own beyond √28.\nShortcut: Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.\nExam Trap: √20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.",
+      "trap": "√20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32.",
+      "sourceId": "rpv2-mcq-09",
+      "id": "roh3-qa-19",
+      "section": "QA"
+    },
+    "roh3-qa-20": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A librarian is redistributing two shelves whose books stand in the ratio 5 : 7. She adds 8 books to each shelf from a donation, after which the shelves hold books in the ratio 3 : 4. The catalogue needs the total number of books on the two shelves now. How many books is that?",
+      "options": [
+        "112",
+        "96",
+        "104",
+        "120"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The same number is added to both shelves, so both sides of the ratio move and the ratio is only correct after the addition.\nStep-by-Step Solution: (5k + 8)/(7k + 8) = 3/4 gives 20k + 32 = 21k + 24, so k = 8 and the shelves held 40 and 56 books. After the donation they hold 48 and 64, which is 112 in all.\nShortcut: Solve for k, then add the 8 to each shelf before totalling — the question asks for the total now, not before.\nExam Trap: 96 is the total before the donation. The question's 'now' is what makes the difference, and 8 books per shelf is 16 in all.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Solve for k, then add the 8 to each shelf before totalling — the question asks for the total now, not before.",
+      "trap": "96 is the total before the donation. The question's 'now' is what makes the difference, and 8 books per shelf is 16 in all.",
+      "sourceId": "rpv2-mcq-10",
+      "id": "roh3-qa-20",
+      "section": "QA"
+    },
+    "roh3-qa-21": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A, B, and C invest in business. A's capital is 2 times B's capital, and B's capital is 3 times C's capital. Ratio of their capitals?",
+      "options": [
+        "3 : 2 : 1",
+        "6 : 3 : 1",
+        "4 : 2 : 1",
+        "6 : 2 : 1"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Let C = 1 => B = 3 => A = 2 * 3 = 6. Ratio A : B : C = 6 : 3 : 1.\nStep-by-Step Solution: 6 : 3 : 1.",
+      "difficulty": "Medium",
+      "shortcut": "6 : 3 : 1",
+      "trap": "Inverting ratio (1 : 3 : 6)",
+      "sourceId": "rpv2-mcq-11",
+      "id": "roh3-qa-21",
+      "section": "QA"
+    },
+    "roh3-qa-22": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "Three contractors bid for the same stretch of road and their quoted rates work out such that 2 times A's cost equals 3 times B's and also 4 times C's. Their three costs together come to ₹390, and the tender committee needs to know how much cheaper A is than C. What is A − C?",
+      "options": [
+        "₹90",
+        "₹180",
+        "₹120",
+        "₹45"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 6, B = 4 and C = 3, so the ratio is 6 : 4 : 3, 13 parts for ₹390. A − C is 3 parts, which is ₹90.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.",
+      "trap": "Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
+      "sourceId": "rpv2-mcq-12",
+      "id": "roh3-qa-22",
+      "section": "QA"
+    },
+    "roh3-qa-23": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A variation problem: y varies as sum of two quantities, one of which varies directly as x and other varies inversely as x. If y = 6 when x = 1 and y = 10/3 when x = 3, what is y when x = 2?",
+      "options": [
+        "4.0",
+        "4.5",
+        "3.75",
+        "5.0"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: a = 0.5, b = 5.5. When x = 2: y = 0.5*2 + 5.5/2 = 1 + 2.75 = 3.75.\nStep-by-Step Solution: y = 1 + 2.75 = 3.75.",
+      "difficulty": "Medium",
+      "shortcut": "3.75",
+      "trap": "Arithmetic average",
+      "sourceId": "rpv2-mcq-13",
+      "id": "roh3-qa-23",
+      "section": "QA"
+    },
+    "roh3-qa-24": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A and B invest in ratio 3 : 5. After 6 months, C joins with an amount equal to B. At year end, ratio of profit of A : B : C?",
+      "options": [
+        "3 : 5 : 5",
+        "6 : 10 : 10",
+        "6 : 10 : 5",
+        "3 : 5 : 2.5"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A: 3 * 12 = 36. B: 5 * 12 = 60. C: 5 * 6 = 30. Ratio = 36 : 60 : 30 = 6 : 10 : 5.\nStep-by-Step Solution: Divide by 6: 6 : 10 : 5.",
+      "difficulty": "Medium",
+      "shortcut": "6 : 10 : 5",
+      "trap": "Counting C for 12 months",
+      "sourceId": "rpv2-mcq-14",
+      "id": "roh3-qa-24",
+      "section": "QA"
+    },
+    "roh3-qa-25": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "The ratio of milk to water in three containers of equal capacity is 2 : 1, 3 : 1, and 3 : 2. If all three are mixed, ratio of milk to water in mixture?",
+      "options": [
+        "121 : 60",
+        "119 : 61",
+        "121 : 59",
+        "115 : 65"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Capacities equal = LCM(3, 4, 5) = 60 litres each. C1: Milk = 40, Water = 20. C2: Milk = 45, Water = 15. C3: Milk = 36, Water = 24. Total Milk = 40 + 45 + 36 = 121 litres. Total Water = 20 + 15 + 24 = 59 litres. Ratio Milk : Water = 121 : 59.\nStep-by-Step Solution: Milk = 121, Water = 59 => 121 : 59.",
+      "difficulty": "Medium",
+      "shortcut": "121 : 59",
+      "trap": "Adding numerators and denominators directly",
+      "sourceId": "rpv2-mcq-15",
+      "id": "roh3-qa-25",
+      "section": "QA"
+    },
+    "roh3-qa-26": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A courier's three depots report loads in a way the head office finds awkward: the pairs (a + b), (b + c) and (c + a) are in the ratio 6 : 7 : 8, and the three loads together are 14 tonnes. The depot that is neither of the first pair is the one under audit, so head office needs c. What is c, in tonnes?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Adding the three pair-sums counts each load twice, so half their total is a + b + c; subtracting one pair-sum leaves the load it omits.\nStep-by-Step Solution: The pair-sums are 6k, 7k and 8k, and together they add to 21k. Every load appears in two of the three pair-sums, so that total is twice the loads: 21k = 28, giving k = 1.33. Then a + b = 6k = 8 tonnes, and c is the rest of the 14: 14 − 8 = 6 tonnes. Checking, b + c = 9.33 and c + a = 10.67, which are in the ratio 6 : 7 : 8 with a + b = 8.\nShortcut: Halve the sum of the three pair-terms to get the total load, then subtract the pair that leaves out the load you want.\nExam Trap: Dividing 14 by 21 instead of by 10.5 uses the pair-sum total as if it were the load total, and every share then comes out half size.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Halve the sum of the three pair-terms to get the total load, then subtract the pair that leaves out the load you want.",
+      "trap": "Dividing 14 by 21 instead of by 10.5 uses the pair-sum total as if it were the load total, and every share then comes out half size.",
+      "sourceId": "rpv2-mcq-16",
+      "id": "roh3-qa-26",
+      "section": "QA"
+    },
+    "roh3-qa-27": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A and B enter into a partnership. A supplies whole capital of Rs 45,000 on condition that profits are to be equally divided and B pays A interest on half capital at 10% per annum, but receives Rs 120 per month for carrying on the concern. If B's yearly income is half of A's income, total yearly profit is?",
+      "options": [
+        "Rs 8,400",
+        "Rs 9,600",
+        "Rs 9,120",
+        "Rs 10,200"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Interest paid by B to A = 10% of 22,500 = Rs 2,250. Salary to B = 12 * 120 = Rs 1,440. Let net profit be 2P (P each). B's income = P + 1,440 - 2,250 = P - 810. A's income = P + 2,250. Given A's income = 2 * B's income: P + 2,250 = 2(P - 810) = 2P - 1,620 => P = 3,870. Total business profit = 2P + 1,440 (salary deducted) = 7,740 + 1,440 = Rs 9,120.\nStep-by-Step Solution: P = 3,870. Total profit = 7,740 + 1,440 = Rs 9,120.",
+      "difficulty": "Medium",
+      "shortcut": "Rs 9,120",
+      "trap": "Forgetting B's salary deduction from net pool",
+      "sourceId": "rpv2-mcq-17",
+      "id": "roh3-qa-27",
+      "section": "QA"
+    },
+    "roh3-qa-28": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A courier firm splits a consignment among three depots A, B and C in a fixed ratio, but the agreement is written only as A to B is 2 : 5 and B to C is 3 : 4. The branch manager at C reports that C holds 280 more parcels than A, and the regional office needs the parcel count at B before it can send a vehicle. How many parcels are at B?",
+      "options": [
+        "300",
+        "120",
+        "400",
+        "600"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Both ratios must be put on one scale before any difference between two of the three quantities can be read off.\nStep-by-Step Solution: Scaling to A : B : C = 6 : 15 : 20, the gap between C and A is 14 parts and stands for 280 parcels, so one part is 20 parcels. B is 15 parts, or 300 parcels.\nShortcut: Work with the difference in parts, not with the given totals: C − A in parts is what the 280 parcels buys.\nExam Trap: Subtracting the raw ratio numbers (5 − 3 = 2) instead of the matched ones gives a part size five times too large.",
+      "difficulty": "Medium",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Work with the difference in parts, not with the given totals: C − A in parts is what the 280 parcels buys.",
+      "trap": "Subtracting the raw ratio numbers (5 − 3 = 2) instead of the matched ones gives a part size five times too large.",
+      "sourceId": "rpv2-mcq-18",
+      "id": "roh3-qa-28",
+      "section": "QA"
+    },
+    "roh3-qa-29": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "qtype": "mcq",
+      "prompt": "A 240 kg brass alloy has copper and zinc in the ratio 13:7. How many kilograms of pure zinc must be added to make zinc 40% of the final alloy?",
+      "options": [
+        "15 kg",
+        "20 kg",
+        "24 kg",
+        "30 kg"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Track the zinc mass and solve the target fraction after addition.\nStep-by-Step Solution: Initial zinc=240×7/20=84 kg. Let x be added zinc: (84+x)/(240+x)=0.40. Thus 84+x=96+0.4x, so x=20 kg.",
+      "difficulty": "Medium",
+      "shortcut": "The initial 35% zinc fraction must become 40%; solve the resulting mixture equation",
+      "trap": "Adding 5% of 240 kg ignores that added zinc also increases total mass",
+      "sourceId": "rpv2-mcq-19",
+      "id": "roh3-qa-29",
+      "section": "QA"
+    },
+    "roh3-qa-30": {
+      "topic": "Geometry — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A photocopier enlarges a triangular logo so that the perimeters run in the ratio 3 : 5, and the print shop measures the two printed areas as differing by 64 cm². The ink cost is quoted on the smaller one, so its area is needed. What is the area of the smaller triangle?",
+      "options": [
+        "36 cm²",
+        "100 cm²",
+        "64 cm²",
+        "18 cm²"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Perimeters follow the length ratio, areas its square; the difference fixes the size of one part.\nStep-by-Step Solution: The areas are in the ratio 9 : 25, a gap of 16 parts worth 64, so one part is 4 and the smaller area is 9 x 4 = 36 cm².",
+      "difficulty": "Medium",
+      "shortcut": "Square the perimeter ratio before doing anything with the areas",
+      "trap": "64 cm² is the gap between the two areas, not the smaller one",
+      "sourceId": "geo-master1-q17",
+      "id": "roh3-qa-30",
+      "section": "QA"
+    },
+    "roh3-qa-31": {
+      "topic": "Geometry — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A triangular bracket has two sides cut to 7 cm and 9 cm, and the third is to be an even length 2x cm with x a whole number. The designer wants the biggest such bracket that will still close on all three sides. What is the largest value x can take?",
+      "options": [
+        "6",
+        "8",
+        "16",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The third side is strictly less than the sum of the other two, and it is twice x, so the bound is halved.\nStep-by-Step Solution: 2x < 16, so x < 8 and the largest whole x is 7.",
+      "difficulty": "Medium",
+      "shortcut": "Halve the bound first, then round down - x is under half the sum, not under the sum",
+      "trap": "16 is the bound on the third side, which is 2x, not on x",
+      "sourceId": "geo-master1-q18",
+      "id": "roh3-qa-31",
+      "section": "QA"
+    },
+    "roh3-qa-32": {
+      "topic": "Geometry — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A kite-shaped paving slab has perimeter 40 cm, and one of its diagonals measures 12 cm. The order goes in by area, and the other diagonal has to come from the side and a right triangle first. Find its area.",
+      "options": [
+        "192 cm²",
+        "96 cm²",
+        "120 cm²",
+        "48 cm²"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The perimeter gives the side, half the known diagonal with Pythagoras gives half the other, and the area is half the product of the diagonals.\nStep-by-Step Solution: Side 10 and half-diagonal 6 give the other half-diagonal sqrt(10^2 - 36) = 8, so the second diagonal is 16 and the area is (12 x 16)/2 = 96 cm².",
+      "difficulty": "Medium",
+      "shortcut": "A rhombus's diagonals bisect each other at right angles - that is where the right triangle comes from",
+      "trap": "Multiplying the diagonals without halving doubles the area",
+      "sourceId": "geo-master1-q19",
+      "id": "roh3-qa-32",
+      "section": "QA"
+    },
+    "roh3-qa-33": {
+      "topic": "Geometry — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A rectangular notice board has perimeter 46 cm and one side 8 cm, and its four corners are fixed on a circular frame. The frame maker must cut the chord that the board's 8 cm side subtends at the centre. How long is that chord?",
+      "options": [
+        "17 cm",
+        "15 cm",
+        "8 cm",
+        "24 cm"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A rectangle's diagonals are diameters, so the rectangle's own sides are chords; the one asked for is the side given.\nStep-by-Step Solution: The other side is 23 - 8 = 15 cm and the diameter is sqrt(15^2 + 8^2) = 17 cm, but the chord wanted is the 8 cm side itself.",
+      "difficulty": "Medium",
+      "shortcut": "Half the perimeter gives the two sides; the diagonal is only needed to see it is the diameter",
+      "trap": "17 cm is the diameter, which is a chord only if it passes through the centre - it does, but it is not the chord this side subtends",
+      "sourceId": "geo-master1-q20",
+      "id": "roh3-qa-33",
+      "section": "QA"
+    },
+    "roh3-qa-34": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "The number 2310 is the product of five consecutive primes. What is the smallest prime not dividing it?",
+      "options": [
+        "17",
+        "13",
+        "7",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The five primes are 2, 3, 5, 7 and 11, so the next one is the answer.\nStep-by-Step Solution: 2 × 3 × 5 × 7 × 11 = 2310, and the next prime after 11 is 13.",
+      "difficulty": "Medium",
+      "shortcut": "2310 = 11!/8! and the largest prime in it is 11, so the smallest missing prime is 13",
+      "trap": "11 is already a factor. 17 is the second missing prime",
+      "sourceId": "nsx-pri-m1-q11",
+      "id": "roh3-qa-34",
+      "section": "QA"
+    },
+    "roh3-qa-35": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "How many positive integers below 20 are coprime to 20?",
+      "options": [
+        "9",
+        "12",
+        "10",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Coprime to 20 means odd and not a multiple of 5; equivalently count φ(20).\nStep-by-Step Solution: φ(20) = 20 × (1 − 1/2) × (1 − 1/5) = 8. The numbers are 1, 3, 7, 9, 11, 13, 17, 19.",
+      "difficulty": "Medium",
+      "shortcut": "Half are odd (10) and two of those are divisible by 5, leaving 8",
+      "trap": "9 includes 5, which shares a factor with 20. 10 counts only the odd numbers",
+      "sourceId": "nsx-pri-m1-q12",
+      "id": "roh3-qa-35",
+      "section": "QA"
+    },
+    "roh3-qa-36": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "N is the smallest positive integer with exactly 12 divisors. What is N?",
+      "options": [
+        "72",
+        "48",
+        "96",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: d(N) = 12 arises from patterns (11), (5,1), (3,2) and (2,1,1); the smallest comes from (2,1,1).\nStep-by-Step Solution: Pattern (2,1,1) gives 2²·3·5 = 60 with 3 × 2 × 2 = 12 divisors. Compare (3,2): 2³·3² = 72; (5,1): 2⁵·3 = 96. So 60 is smallest.",
+      "difficulty": "Medium",
+      "shortcut": "Assign exponents in descending order to ascending primes: 2², 3¹, 5¹",
+      "trap": "72 is a common answer but larger. 48 = 2⁴·3 has only 10 divisors",
+      "sourceId": "nsx-pri-m1-q13",
+      "id": "roh3-qa-36",
+      "section": "QA"
+    },
+    "roh3-qa-37": {
+      "topic": "Number System",
+      "qtype": "mcq",
+      "prompt": "What is the exponent of 2 in the prime factorisation of 300! ?",
+      "options": [
+        "295",
+        "296",
+        "148",
+        "150"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Legendre's formula for the exponent of 2 in a factorial.\nStep-by-Step Solution: 150 + 75 + 37 + 18 + 9 + 4 + 2 + 1 = 296.",
+      "difficulty": "Medium",
+      "shortcut": "Keep halving and summing; stop when the quotient hits 0",
+      "trap": "150 is only ⌊300/2⌋. 295 is the classic off-by-one from omitting the final 1, and 148 assumes 300 has an odd exponent of 2",
+      "sourceId": "nsx-pri-m1-q14",
+      "id": "roh3-qa-37",
+      "section": "QA"
+    },
+    "roh3-qa-38": {
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A taxi meter converts distance to fare by f(x) = 4x - 5 rupees, where x is in kilometres. A receipt shows 11 rupees and the distance column has faded. The office must recover the distance from the fare alone, which is f inverse of 11. How many kilometres was the trip?",
+      "options": [
+        "3",
+        "39",
+        "4",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The inverse undoes the function, so solve f(x) = 11 rather than applying f again.\nStep-by-Step Solution: 4x - 5 = 11 gives 4x = 16 and x = 4.",
+      "difficulty": "Medium",
+      "shortcut": "Add back what was subtracted, then divide - in that order",
+      "trap": "39 comes from applying the meter to 11 instead of inverting it",
+      "sourceId": "alg-mst-m02-q18",
+      "id": "roh3-qa-38",
+      "section": "QA"
+    },
+    "roh3-qa-39": {
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A packaging line's waste is f(x) = x^2 - 6x + 4 kilograms for a batch size x. The plant manager needs the least waste the line can ever produce, so that a target can be set. What is that least value?",
+      "options": [
+        "-9",
+        "4",
+        "0",
+        "-5"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Complete the square: the least value of a positive quadratic is the constant left over.\nStep-by-Step Solution: x^2 - 6x + 4 = (x - 3)^2 - 5, so the least value is -5, at x = 3.",
+      "difficulty": "Medium",
+      "shortcut": "Half the linear coefficient, square it, subtract it from the constant",
+      "trap": "4 is f(0), the value at the origin, which is not the minimum",
+      "sourceId": "alg-mst-m02-q19",
+      "id": "roh3-qa-39",
+      "section": "QA"
+    },
+    "roh3-qa-40": {
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A satellite dish's signal gain is f(x) = x^2 + 4x + 9 decibels for an aim offset x. The installation manual must state every gain the dish can reach, so the operator knows the floor. What is the range of the gain?",
+      "options": [
+        "y >= 0",
+        "y >= 9",
+        "y >= 5",
+        "y >= 13"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Complete the square; the vertex fixes the lowest value of a positive quadratic.\nStep-by-Step Solution: x^2 + 4x + 9 = (x + 2)^2 + 5, so the smallest value is 5 and the range is y >= 5.",
+      "difficulty": "Medium",
+      "shortcut": "Halve the linear coefficient, square it, and subtract it from the constant",
+      "trap": "9 is f(0), the value at the origin, not the minimum of the function",
+      "sourceId": "alg-mst-m02-q20",
+      "id": "roh3-qa-40",
+      "section": "QA"
+    },
+    "roh3-lr-01": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "If S and T exchange seats, who then sits immediately to the right of P?",
+      "options": [
+        "T",
+        "P",
+        "U",
+        "S"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Apply the swap, then read the neighbour of P again.\nStep-by-Step Solution: After the swap T occupies S's old seat, which is immediately clockwise of P. So the seat immediately right of P now holds T.",
+      "difficulty": "Medium",
+      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
+      "shortcut": "Only the two swapped seats change; every other adjacency is untouched",
+      "trap": "S is the tempting answer because S sat there before the swap - the question asks about the arrangement after it",
+      "sourceId": "lrdi-circ-m1-q08",
+      "id": "roh3-lr-01",
+      "section": "LR"
+    },
+    "roh3-lr-02": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits in seat 3?",
+      "options": [
+        "E",
+        "B",
+        "F",
+        "G"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Fix the seats the clues name outright, then fill the middle by elimination.\nStep-by-Step Solution: Seats 1 and 7 are F and A and seat 4 is B. C sits immediately left of D, so that pair takes 5-6 because seat 4 is occupied. E sits immediately right of G, which leaves 2-3: G in 2 and E in 3. The row is F , G , E , B , C , D , A.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "Anchor the two ends first; the remaining blocks then have only one place to sit",
+      "trap": "Putting C and D in 2-3 looks possible until the G-E pair has nowhere left, so work from both ends inward",
+      "sourceId": "lrdi-lin-m1-q01",
+      "id": "roh3-lr-02",
+      "section": "LR"
+    },
+    "roh3-lr-03": {
+      "topic": "Linear Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits at the extreme left end?",
+      "options": [
+        "G",
+        "B",
+        "F",
+        "E"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: One clue states this outright; the test is reading the whole list before deducing.\nStep-by-Step Solution: The clue list says F sits at the extreme left end, and solving confirms the row is F , G , E , B , C , D , A.",
+      "difficulty": "Medium",
+      "passage": "Seven students A, B, C, D, E, F and G sit in a single row of seven seats, all facing north. The seats are numbered 1 to 7 from the left.\n- A sits at the extreme right end.\n- B sits fourth from the left.\n- C sits immediately to the left of D.\n- E sits immediately to the right of G.\n- F sits at the extreme left end.\n- G does not sit next to B.",
+      "shortcut": "End positions are the cheapest deductions in a row puzzle - fix them first",
+      "trap": "A sits at the other end; choosing A abandons the anchor you need for everything else",
+      "sourceId": "lrdi-lin-m1-q02",
+      "id": "roh3-lr-03",
+      "section": "LR"
+    },
+    "roh3-lr-04": {
+      "topic": "Seating, Ranking & Scheduling",
+      "qtype": "mcq",
+      "prompt": "On which day is the Chemistry talk scheduled?",
+      "options": [
+        "Tuesday",
+        "Thursday",
+        "Monday",
+        "Wednesday"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Convert 'the day after Physics' into a one-day gap and anchor the two fixed days.\nStep-by-Step Solution: Drama is on Monday and Ethics on Friday. Chemistry must be the day after Physics, and Physics cannot be Friday (nothing follows) or Wednesday (stated). That leaves Tuesday for Physics and Wednesday for Chemistry, with Botany on Thursday. The week is Drama, Physics, Chemistry, Botany, Ethics.",
+      "difficulty": "Medium",
+      "passage": "A five-day scheduling passage with one fixed start, one fixed end and one consecutive pair.",
+      "shortcut": "Fix the named days first; the consecutive pair then has only one slot left",
+      "trap": "Placing Physics on Thursday leaves Chemistry on Friday, which Ethics already occupies - the constraint that usually catches people out",
+      "sourceId": "lrdi-rank-m1-q05",
+      "id": "roh3-lr-04",
+      "section": "LR"
+    },
+    "roh3-lr-05": {
+      "topic": "Linear Arrangement",
+      "prompt": "Six students - A, B, C, D, E and F - sit in a row of six seats, facing north. A sits third from the left end. C sits immediately to the right of A. B sits at the extreme left. D sits immediately to the right of B. F sits at the extreme right. Who sits second from the right end?",
+      "options": [
+        "E",
+        "F",
+        "C",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "Seats 1 to 6 from the left. B is at seat 1 and D immediately right of B at seat 2. A is third from the left, seat 3, and C occupies seat 4. F is at the extreme right, seat 6. Seat 5 is the only one left, so E takes it. The second seat from the right is seat 5, occupied by E.",
+      "trap": "Option 2 is the extreme-right seat; the question asks for the one before it.",
+      "shortcut": "Place both ends first, then fill inward; every other clue is then a single forced placement.",
+      "qtype": "mcq",
+      "id": "roh3-lr-05",
+      "section": "LR"
+    },
+    "roh3-lr-06": {
+      "topic": "Linear Arrangement",
+      "prompt": "Five people - P, Q, R, S and T - stand in a queue, one behind another. R is ahead of S but behind Q. T is ahead of P. S is ahead of T. Who is at the front of the queue?",
+      "options": [
+        "Q",
+        "R",
+        "S",
+        "T"
+      ],
+      "answer": 0,
+      "explanation": "The clues give Q before R, R before S, S before T and T before P, so the whole queue reads Q, R, S, T, P. Q is at the front.",
+      "trap": "R appears in two clues and looks central, but the second clue puts Q strictly ahead of R.",
+      "shortcut": "Chain the clues into one line before answering anything.",
+      "qtype": "mcq",
+      "id": "roh3-lr-06",
+      "section": "LR"
+    },
+    "roh3-lr-07": {
+      "topic": "Circular Arrangement",
+      "prompt": "Four friends - W, X, Y and Z - sit around a square table, one to each side, all facing the centre. W sits opposite Y. X sits to the immediate left of W. Who sits opposite X?",
+      "options": [
+        "W",
+        "Y",
+        "Z",
+        "No one; the arrangement is impossible"
+      ],
+      "answer": 2,
+      "explanation": "With four seats, opposite is a pairing: W opposite Y leaves X opposite Z. The clue fixing X immediately left of W places X and therefore fixes Z as the fourth seat, which is opposite X.",
+      "trap": "Option 4 is chosen by candidates who expect the left-hand clue to fix every seat; it only needs to fix the pairing.",
+      "shortcut": "In a four-seat circle, one opposite pair forces the other.",
+      "qtype": "mcq",
+      "id": "roh3-lr-07",
+      "section": "LR"
+    },
+    "roh3-lr-08": {
+      "topic": "Seating, Ranking & Scheduling",
+      "prompt": "Seven books are stacked one above another. History is above Geography. Civics is below Geography but above Economics. Economics is above Maths. Maths is above Physics. Art is at the bottom of the stack. Which book is at the top?",
+      "options": [
+        "History",
+        "Geography",
+        "Civics",
+        "Economics"
+      ],
+      "answer": 0,
+      "explanation": "The clues give a single chain, History above Geography above Civics above Economics above Maths above Physics, with Art at the bottom. No book is above History, so it is at the top.",
+      "trap": "Geography is named in two clues and looks central, but it sits below History.",
+      "shortcut": "Exactly one book is never the lower half of any pair; that book is at the top.",
+      "qtype": "mcq",
+      "id": "roh3-lr-08",
+      "section": "LR"
+    },
+    "roh3-lr-09": {
+      "topic": "Seating, Ranking & Scheduling",
+      "prompt": "Five meetings - Sales, Audit, Budget, Review and Planning - are scheduled from Monday to Friday, one a day. The budget meeting is on Wednesday. The review meeting is on the day immediately before the budget meeting. The sales meeting is two days after the review meeting. The audit meeting is on the day immediately after the sales meeting. On which day is the planning meeting?",
+      "options": [
+        "Monday",
+        "Thursday",
+        "Friday",
+        "Tuesday"
+      ],
+      "answer": 0,
+      "explanation": "Budget is Wednesday, so Review is Tuesday. Sales is two days after Review, which is Thursday, and Audit is the day immediately after Sales, which is Friday. The five days are now Wednesday, Tuesday, Thursday and Friday, leaving Monday for Planning.",
+      "trap": "Option 2 is the day of the audit meeting; the question asks about the one meeting no clue mentions.",
+      "shortcut": "In a five-day scheduling question, place every named day and then read off the single remaining slot.",
+      "qtype": "mcq",
+      "id": "roh3-lr-09",
+      "section": "LR"
+    },
+    "roh3-lr-10": {
+      "topic": "Seating, Ranking & Scheduling",
+      "prompt": "In a row of eight chairs numbered 1 to 8 from left to right, three people sit, leaving five chairs empty. Asha sits in chair 2. Bina sits four places to the right of Asha. Chitra sits somewhere between Asha and Bina. What is the smallest possible number of empty chairs between Asha and Chitra?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Asha is in chair 2 and Bina in chair 6. Chitra must sit in a chair strictly between them, so she takes chair 3, 4 or 5. Chair 3 is adjacent to chair 2, which leaves no empty chair between them, so the smallest number is 0.",
+      "trap": "Option 1 assumes 'between' guarantees a gap; it only requires Chitra to be inside the range, and the chair next to Asha is already inside it.",
+      "shortcut": "'Between' rules out the endpoints, not the neighbouring seat.",
+      "qtype": "mcq",
+      "id": "roh3-lr-10",
+      "section": "LR"
+    },
+    "roh3-lr-11": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A study found that children who ate breakfast every day scored higher on a standard test than children who skipped it. A newspaper concluded that eating breakfast raises test scores.\n\nWhich of the following, if true, would most weaken that conclusion?",
+      "options": [
+        "Breakfast cereals vary in their sugar content.",
+        "Some children dislike eating in the morning.",
+        "Families that can provide a reliable breakfast also tend to have more books at home, steadier routines and more time to help with homework.",
+        "The test was taken in the morning."
+      ],
+      "answer": 2,
+      "explanation": "Rule: a household characteristic that produces both the behaviour and the outcome is a rival cause, and a strong one when it acts through the same channel as the proposed cause. C supplies that cluster and shows breakfast is a marker of the household rather than a lever. A is about the content of the meal, which the study did not measure; B explains why some children skip; D is a scheduling detail with no bearing on the inference.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-09",
+      "id": "roh3-lr-11",
+      "section": "LR"
+    },
+    "roh3-lr-12": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A government reports that the proportion of households owning their home rose from 64 per cent to 68 per cent over a decade, and claims credit for its housing policy.\n\nWhich of the following, if true, most weakens the claim?",
+      "options": [
+        "The number of households in the country fell over the decade as the population aged.",
+        "The government spent more on housing than the previous administration.",
+        "House prices rose faster than incomes over the decade.",
+        "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share."
+      ],
+      "answer": 3,
+      "explanation": "Rule: a change in what counts as a unit changes the ratio without anything happening in the world. D alters the denominator by splitting households, which raises the share even if no one buys a home. A also moves the denominator but in the opposite direction, and does not by itself produce the rise; C makes ownership harder and so would need explaining, not dismissing; B describes spending, which is the claim rather than a test of it.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-10",
+      "id": "roh3-lr-12",
+      "section": "LR"
+    },
+    "roh3-lr-13": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A study of 2,000 people aged 55 to 70 found that those who drank two cups of coffee a day were less likely to develop a particular heart condition over ten years than those who drank none. The authors recommend that people in that age group start drinking coffee.\n\nWhich of the following is the strongest reason to hesitate before following the recommendation?",
+      "options": [
+        "Coffee contains caffeine.",
+        "People who already have a heart condition or a family history of one may have been advised to avoid coffee, so the abstainers were the higher-risk group from the start.",
+        "The study did not include people under 55.",
+        "Two cups is a modest amount."
+      ],
+      "answer": 1,
+      "explanation": "Rule: when a behaviour is medically discouraged for the people most at risk, abstention is a symptom of risk rather than a cause of it. B is that reverse causation, and it inverts the recommendation. A is a property of the drink rather than a defect in the study; D concerns dose and the study measured exactly that dose; C describes the population studied, which is the population advised.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Decide what the argument needs before reading the options, then look for exactly that.",
+      "trap": "Options that are true but irrelevant are the usual decoys.",
+      "sourceId": "cr-03-11",
+      "id": "roh3-lr-13",
+      "section": "LR"
+    },
+    "roh3-lr-14": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A retailer's sales of own-brand goods rose from 30 per cent of its total to 45 per cent in a year in which total sales fell. The retailer says customers are trading down because of the economy.\n\nWhich of the following, if true, most weakens that explanation?",
+      "options": [
+        "The retailer closed twelve of its largest stores during the year.",
+        "The retailer cut the price of own-brand goods and removed three national brands from its shelves.",
+        "Own-brand goods carry a higher margin than national brands.",
+        "Unemployment rose during the year."
+      ],
+      "answer": 1,
+      "explanation": "Rule: a share can rise because the numerator grew, because the denominator shrank, or because the menu changed. B changes the menu and the relative price, so the shift is the retailer's own doing rather than a change in customer behaviour. A shrinks the denominator too but does not explain why the mix moved; D supports the trading-down story; C is a margin fact that concerns profit, not the customers' reason.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-12",
+      "id": "roh3-lr-14",
+      "section": "LR"
+    },
+    "roh3-lr-15": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A city reports that cycling injuries rose by 30 per cent in the three years after it built twenty kilometres of protected cycle lanes, and a councillor concludes that the lanes made cycling more dangerous.\n\nWhich of the following, if true, most weakens the councillor's conclusion?",
+      "options": [
+        "Some cyclists ride on the pavement rather than in the lanes.",
+        "The number of people cycling daily more than doubled over the same three years, and injuries per million kilometres cycled fell.",
+        "The city's population grew over the same three years.",
+        "The lanes cost more per kilometre than expected."
+      ],
+      "answer": 1,
+      "explanation": "Rule: injury counts follow exposure, and a policy that increases cycling will increase counts while reducing risk per trip, the standard result, and the reason counts cannot answer the question. B gives the rate, which is the measure of danger, and it fell. D is a cost, A describes a minority behaviour, and C is a general population trend too small to explain a doubling of cyclists.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-13",
+      "id": "roh3-lr-15",
+      "section": "LR"
+    },
+    "roh3-lr-16": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A survey finds that 70 per cent of the graduates of a university's law programme are working in law within six months of graduating. The university advertises this as evidence that the programme is an effective route into the profession.\n\nWhich of the following, if true, would most weaken the advertisement's claim?",
+      "options": [
+        "Some graduates work in law part-time.",
+        "Law salaries vary between cities.",
+        "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.",
+        "The university's law programme is the largest in the country."
+      ],
+      "answer": 2,
+      "explanation": "Rule: a response rate that is correlated with the outcome makes the reported share an upper bound, not an estimate. C shows the missing graduates are disproportionately the ones whose answer would lower the figure. A would if anything lower the reported number rather than inflate it; D is scale; B concerns pay rather than employment.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-14",
+      "id": "roh3-lr-16",
+      "section": "LR"
+    },
+    "roh3-lr-17": {
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Medium",
+      "prompt": "A firm's customer complaints fell by 40 per cent in the year it introduced an automated complaints portal, and it concluded that service quality had improved.\n\nWhich of the following, if true, most seriously weakens that conclusion?",
+      "options": [
+        "The portal requires customers to select a category before submitting a complaint, and complaints that do not fit a category cannot be submitted.",
+        "The firm handled more orders in that year than in the previous one.",
+        "Some customers prefer to telephone.",
+        "The portal was expensive to build."
+      ],
+      "answer": 0,
+      "explanation": "Rule: a fall in recorded complaints is evidence about the recording system until the system is shown to be neutral. A builds a filter that discards exactly the complaints that are hardest to classify, so the count can fall while the experience worsens. D is a cost; C describes a preference, which affects channel not quality; B would if anything predict more complaints, which makes the fall more puzzling but does not identify its cause.",
+      "tags": [
+        "Critical Reasoning",
+        "Verbal Ability"
+      ],
+      "shortcut": "Ask what else changed in the same period, or which other cause explains the same evidence; the weakener names it.",
+      "trap": "An option that restates the conclusion, or that merely makes the opposite outcome less likely, does not weaken the argument.",
+      "sourceId": "cr-03-15",
+      "id": "roh3-lr-17",
+      "section": "LR"
+    },
+    "roh3-lr-18": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n11, 25, 53, 109, 221, ___",
+      "options": [
+        "446",
+        "444",
+        "447",
+        "445"
+      ],
+      "answer": 3,
+      "explanation": "Each term is twice the one before plus 3: 221 x 2 + 3 = 445.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-lr-18",
+      "section": "LR"
+    },
+    "roh3-lr-19": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n22, 27, 34, 43, 54, ___",
+      "options": [
+        "67",
+        "68",
+        "66",
+        "69"
+      ],
+      "answer": 0,
+      "explanation": "The terms are n squared plus 18, and the next n is 7.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-lr-19",
+      "section": "LR"
+    },
+    "roh3-lr-20": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n6, 3, 9, 12, 21, ___",
+      "options": [
+        "35",
+        "33",
+        "34",
+        "32"
+      ],
+      "answer": 1,
+      "explanation": "Each term is the sum of the two before it.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-lr-20",
+      "section": "LR"
+    },
+    "roh3-lr-21": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Each term in the series below is formed by the same rule. Apply that rule and find the next term.\n\n11, 18, 37, 74, 135, ___",
+      "options": [
+        "227",
+        "225",
+        "228",
+        "226"
+      ],
+      "answer": 3,
+      "explanation": "The terms are n cubed plus 10, and the next n is 6.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-lr-21",
+      "section": "LR"
+    },
+    "roh3-lr-22": {
+      "topic": "Series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n13, 17, 19, 23, 29, ___",
+      "options": [
+        "33",
+        "31",
+        "32",
+        "30"
+      ],
+      "answer": 1,
+      "explanation": "These are consecutive primes.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-lr-22",
+      "section": "LR"
+    },
+    "roh3-lr-23": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “handle : door” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "tree : branch",
+        "carelessness : accident",
+        "welder : torch",
+        "handle : door"
+      ],
+      "answer": 3,
+      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh3-lr-23",
+      "section": "LR"
+    },
+    "roh3-lr-24": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “inflation : higher prices” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "violin : string",
+        "carpenter : saw",
+        "inflation : higher prices",
+        "key : keyboard"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh3-lr-24",
+      "section": "LR"
+    },
+    "roh3-lr-25": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “author : pen” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "study : knowledge",
+        "author : pen",
+        "string : violin",
+        "car : wheel"
+      ],
+      "answer": 1,
+      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh3-lr-25",
+      "section": "LR"
+    },
+    "roh3-lr-26": {
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “stadium : sport” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "finger : hand",
+        "book : page",
+        "drought : crop failure",
+        "stadium : sport"
+      ],
+      "answer": 3,
+      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh3-lr-26",
+      "section": "LR"
+    },
+    "roh3-lr-27": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: All painters are artists. All artists are dreamers. Which conclusion follows?",
+      "options": [
+        "All painters are dreamers.",
+        "Some dreamers are painters.",
+        "All dreamers are painters.",
+        "No artists are painters."
+      ],
+      "answer": 0,
+      "explanation": "Only “All painters are dreamers.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh3-lr-27",
+      "section": "LR"
+    },
+    "roh3-lr-28": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: Some pens are blue. All blue things are cheap. Which conclusion follows?",
+      "options": [
+        "All pens are cheap.",
+        "No pens are cheap.",
+        "All cheap things are pens.",
+        "Some pens are cheap."
+      ],
+      "answer": 3,
+      "explanation": "Only “Some pens are cheap.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh3-lr-28",
+      "section": "LR"
+    },
+    "roh3-lr-29": {
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "Statements: No birds are reptiles. Some reptiles are lizards. Which conclusion follows?",
+      "options": [
+        "All lizards are reptiles.",
+        "Some birds are lizards.",
+        "Some lizards are not birds.",
+        "No lizards are birds."
+      ],
+      "answer": 2,
+      "explanation": "Only “Some lizards are not birds.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
+      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "id": "roh3-lr-29",
+      "section": "LR"
+    },
+    "roh3-lr-30": {
+      "topic": "Coding",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word STONE is written as UVQPG. Applying the same rule, how would ENOTS be written?",
+      "options": [
+        "GPQVU",
+        "UVQPG",
+        "VWRQH",
+        "QRMLC"
+      ],
+      "answer": 1,
+      "explanation": "S becomes U, so every letter moves 2 places forward. Applying the same shift to the letters of ENOTS gives UVQPG reversed, which is the same string.",
+      "shortcut": "Find the shift from the first letter alone, then apply it.",
+      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "id": "roh3-lr-30",
+      "section": "LR"
+    },
+    "roh3-lr-31": {
+      "topic": "Coding",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word RIVER is written as ULYHU. Applying the same rule, how would REVIR be written?",
+      "options": [
+        "ULYHU",
+        "VMZIV",
+        "OFSBO",
+        "UHYLU"
+      ],
+      "answer": 0,
+      "explanation": "R becomes U, so every letter moves 3 places forward. Applying the same shift to the letters of REVIR gives ULYHU reversed, which is the same string.",
+      "shortcut": "Find the shift from the first letter alone, then apply it.",
+      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "id": "roh3-lr-31",
+      "section": "LR"
+    },
+    "roh3-lr-32": {
+      "topic": "Blood Relation",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Read the family details below and answer the question that follows. Karan is the father of Neha. Neha is the sister of Manav. What is the relationship of Karan to Manav?",
+      "options": [
+        "Uncle",
+        "Grandfather",
+        "Father",
+        "Brother"
+      ],
+      "answer": 2,
+      "explanation": "Neha and Manav are siblings, so Karan, who is Neha's father, is also Manav's father.",
+      "shortcut": "Draw the family as a tree for two generations before answering.",
+      "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+      "id": "roh3-lr-32",
+      "section": "LR"
+    },
+    "roh3-lr-33": {
+      "topic": "Blood Relation",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Read the family details below and answer the question that follows. Rohan is the father of Ananya. Ananya is the sister of Aditya. What is the relationship of Rohan to Aditya?",
+      "options": [
+        "Grandfather",
+        "Father",
+        "Brother",
+        "Uncle"
+      ],
+      "answer": 1,
+      "explanation": "Ananya and Aditya are siblings, so Rohan, who is Ananya's father, is also Aditya's father.",
+      "shortcut": "Draw the family as a tree for two generations before answering.",
+      "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+      "id": "roh3-lr-33",
+      "section": "LR"
+    },
+    "roh3-lr-34": {
+      "topic": "Direction",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 28 km north, 45 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "options": [
+        "52 km",
+        "53 km",
+        "54 km",
+        "73 km"
+      ],
+      "answer": 1,
+      "explanation": "Net displacement is 28 km north and 45 km east, so the straight-line distance is the square root of 784 + 2025 = 53 km.",
+      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "id": "roh3-lr-34",
+      "section": "LR"
+    },
+    "roh3-lr-35": {
+      "topic": "Direction",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 33 km south, 56 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "options": [
+        "65 km",
+        "66 km",
+        "89 km",
+        "64 km"
+      ],
+      "answer": 0,
+      "explanation": "Net displacement is 33 km south and 56 km east, so the straight-line distance is the square root of 1089 + 3136 = 65 km.",
+      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "id": "roh3-lr-35",
+      "section": "LR"
+    },
+    "roh3-lr-36": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 4:15 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "142.5°",
+        "37.5°",
+        "32.5°",
+        "42.5°"
+      ],
+      "answer": 1,
+      "explanation": "At 4:15 the hour hand sits at 127.5 degrees and the minute hand at 90 degrees, so the angle is 37.5 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh3-lr-36",
+      "section": "LR"
+    },
+    "roh3-lr-37": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 5:25 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "12.5°",
+        "7.5°",
+        "17.5°",
+        "167.5°"
+      ],
+      "answer": 0,
+      "explanation": "At 5:25 the hour hand sits at 162.5 degrees and the minute hand at 150 degrees, so the angle is 12.5 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh3-lr-37",
+      "section": "LR"
+    },
+    "roh3-lr-38": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "At 6:35 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "options": [
+        "7.5°",
+        "17.5°",
+        "167.5°",
+        "12.5°"
+      ],
+      "answer": 3,
+      "explanation": "At 6:35 the hour hand sits at 197.5 degrees and the minute hand at 210 degrees, so the angle is 12.5 degrees.",
+      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh3-lr-38",
+      "section": "LR"
+    },
+    "roh3-lr-39": {
+      "topic": "Ranking",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "In a class of 41 students arranged by marks, Kavya stands 14th counting down from the highest mark. Counting the other way instead, from the lowest mark upward, what is her rank?",
+      "options": [
+        "14",
+        "28",
+        "29",
+        "27"
+      ],
+      "answer": 1,
+      "explanation": "Rank from the bottom = total - rank from the top + 1 = 41 - 14 + 1 = 28.",
+      "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
+      "trap": "Forgetting the +1 gives the rank of the person just below him.",
+      "id": "roh3-lr-39",
+      "section": "LR"
+    },
+    "roh3-lr-40": {
+      "topic": "Cubes & Dice",
+      "difficulty": "Medium",
+      "qtype": "mcq",
+      "prompt": "A solid wooden cube of side 3 cm is painted on all six faces and then cut up, with straight cuts parallel to its faces, into small cubes of side 1 cm. How many small cubes are produced in all?",
+      "options": [
+        "8",
+        "27",
+        "54",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "Cutting an 3 cm cube into 1 cm cubes gives 3 x 3 x 3 = 27 small cubes in all.",
+      "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
+      "trap": "The question asks for all the small cubes, not the ones with paint on them.",
+      "id": "roh3-lr-40",
+      "section": "LR"
+    },
+    "roh3-varc-01": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Dissemble”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "Move with a smooth wave-like motion",
+        "Conceal or disguise one's true feelings or beliefs",
+        "A humorous or malicious deception",
+        "Showy but cheap and of poor quality"
+      ],
+      "answer": 1,
+      "explanation": "“Dissemble” means Conceal or disguise one's true feelings or beliefs. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-01",
+      "section": "VARC"
+    },
+    "roh3-varc-02": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Stringent”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "Filled with horror or shock",
+        "Make (an action or process) happen sooner or be accomplished more quickly",
+        "strict, precise, and exacting",
+        "(especially of fabric) light, delicate, and translucent"
+      ],
+      "answer": 2,
+      "explanation": "“Stringent” means (of regulations, requirements, or conditions) strict, precise, and exacting. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-02",
+      "section": "VARC"
+    },
+    "roh3-varc-03": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Hatch” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "Defeat thoroughly",
+        "Help (someone), typically by doing a share of the work",
+        "A proverb or short statement expressing a general truth",
+        "Conspire to devise (a plot or plan)"
+      ],
+      "answer": 3,
+      "explanation": "“Hatch” means Conspire to devise (a plot or plan). The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-03",
+      "section": "VARC"
+    },
+    "roh3-varc-04": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Laconic”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "using very few words",
+        "(especially of a pipe or container, or bodily part such as an organ or membrane) break or burst suddenly",
+        "Not yielding in strength, severity, or determination",
+        "Very weak or slight"
+      ],
+      "answer": 0,
+      "explanation": "“Laconic” means (of a person, speech, or style of writing) using very few words. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-04",
+      "section": "VARC"
+    },
+    "roh3-varc-05": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Arbitrations”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "Bold and without shame",
+        "The use of an arbitrator to settle a dispute",
+        "Deceitful and untrustworthy",
+        "Recover from illness or exertion"
+      ],
+      "answer": 1,
+      "explanation": "“Arbitrations” means The use of an arbitrator to settle a dispute. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-05",
+      "section": "VARC"
+    },
+    "roh3-varc-06": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Feasibility”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "Causing horror or disgust",
+        "intelligently analytical and clear-thinking",
+        "The state or degree of being easily or conveniently done",
+        "A person, country, or organization that owes money"
+      ],
+      "answer": 2,
+      "explanation": "“Feasibility” means The state or degree of being easily or conveniently done. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-06",
+      "section": "VARC"
+    },
+    "roh3-varc-07": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Hail”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "Widespread in a particular area or at a particular time",
+        "Give or grant someone (power, status, or recognition)",
+        "A small quantity of a particular thing, especially something desirable or valuable",
+        "Pellets of frozen rain which fall in showers from cumulonimbus clouds"
+      ],
+      "answer": 3,
+      "explanation": "“Hail” means Pellets of frozen rain which fall in showers from cumulonimbus clouds. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-07",
+      "section": "VARC"
+    },
+    "roh3-varc-08": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Select the word or phrase that best matches the meaning of “Tangible” as a dictionary would give it, ignoring any figurative extension.",
+      "options": [
+        "Perceptible by touch",
+        "A person who preaches, especially a minister of religion",
+        "Unable to be attacked, questioned, or defeated",
+        "Ostentatiously costly and luxurious"
+      ],
+      "answer": 0,
+      "explanation": "“Tangible” means Perceptible by touch. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-08",
+      "section": "VARC"
+    },
+    "roh3-varc-09": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Quest”? Only one option matches the word's ordinary sense.",
+      "options": [
+        "Describe or portray (something) precisely",
+        "A long or arduous search for something",
+        "Having or showing deep religious feeling or commitment",
+        "Stated or appearing to be true, but not necessarily so"
+      ],
+      "answer": 1,
+      "explanation": "“Quest” means A long or arduous search for something. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-09",
+      "section": "VARC"
+    },
+    "roh3-varc-10": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Dissuade”. The other three describe different ideas and are not close paraphrases.",
+      "options": [
+        "Cause (someone) to feel very embarrassed or ashamed",
+        "A temporary stay",
+        "Persuade (someone) not to take a particular course of action",
+        "Fly or rise high in the air"
+      ],
+      "answer": 2,
+      "explanation": "“Dissuade” means Persuade (someone) not to take a particular course of action. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-10",
+      "section": "VARC"
+    },
+    "roh3-varc-11": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option closest in meaning to “Revive”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "options": [
+        "The process of becoming visible after being concealed",
+        "Translucently clear",
+        "Conceal or disguise one's true feelings or beliefs",
+        "Restore to life or consciousness"
+      ],
+      "answer": 3,
+      "explanation": "“Revive” means Restore to life or consciousness. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-11",
+      "section": "VARC"
+    },
+    "roh3-varc-12": {
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the option that comes closest in meaning to “Garrulity”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "options": [
+        "Excessive talkativeness, especially on trivial matters",
+        "Make or become less",
+        "Extremely tall, especially in comparison with the surroundings",
+        "Having or showing great knowledge or learning"
+      ],
+      "answer": 0,
+      "explanation": "“Garrulity” means Excessive talkativeness, especially on trivial matters. The other three options gloss different words entirely.",
+      "shortcut": "Cover the options and supply your own synonym first, then match.",
+      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "id": "roh3-varc-12",
+      "section": "VARC"
+    },
+    "roh3-varc-13": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What does the idiom “Hold your own” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "options": [
+        "(UK) This idiom is used when something seems certain to go wrong or cause trouble",
+        "If you are taken for a ride, you are deceived by someone",
+        "This means that we shouldn't spend or waste money, but try to save it",
+        "If you can hold your own, you can compete or perform equally with other people"
+      ],
+      "answer": 3,
+      "explanation": "“Hold your own” means If you can hold your own, you can compete or perform equally with other people. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh3-varc-13",
+      "section": "VARC"
+    },
+    "roh3-varc-14": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Choose the meaning of the idiom “Right up my alley”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "options": [
+        "'An elephant never forgets' is a saying, so if a person has a memory like an elephant, he or she has a very good...",
+        "If you take a rain check, you decline an offer now, suggesting you will accept it later. ('Raincheck' is also used.)",
+        "If something is right up your alley, it suits you perfectly",
+        "If trying to find something is like looking for a needle in a haystack, it means that it is very difficult, if not..."
+      ],
+      "answer": 2,
+      "explanation": "“Right up my alley” means If something is right up your alley, it suits you perfectly. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh3-varc-14",
+      "section": "VARC"
+    },
+    "roh3-varc-15": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The idiom “Fat chance!” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "options": [
+        "If you are placed in a situation that is completely new to you and confuses you, you are like a fish out of water",
+        "This idiom is a way of telling someone they have no chance",
+        "If something or someone goes to rack and ruin, they are utterly destroyed or wrecked",
+        "If someone runs the show, they like to be in control and make all the decisions"
+      ],
+      "answer": 1,
+      "explanation": "“Fat chance!” means This idiom is a way of telling someone they have no chance. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh3-varc-15",
+      "section": "VARC"
+    },
+    "roh3-varc-16": {
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What does the idiom “Draw a line in the sand” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "options": [
+        "If you draw a line in the sand, you establish a limit beyond which things will be unacceptable",
+        "(USA) If you beat someone to the draw, you do something before they do",
+        "Someone who is hale and hearty is in very good health",
+        "A babe in arms is a very young child, or a person who is very young to be holding a position"
+      ],
+      "answer": 0,
+      "explanation": "“Draw a line in the sand” means If you draw a line in the sand, you establish a limit beyond which things will be unacceptable. The other three options are definitions of unrelated idioms.",
+      "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
+      "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
+      "id": "roh3-varc-16",
+      "section": "VARC"
+    },
+    "roh3-varc-17": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n   2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n   3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n   4. The gap records past negotiation as much as present prejudice.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "2314",
+        "1432",
+        "2341",
+        "3241"
+      ],
+      "answer": 2,
+      "explanation": "3 re-reads the offer behind the gap in 2. 'The gap records past negotiation' in 4 can only follow that re-reading, and 1 draws a policy consequence from the inseparability 4 has established.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A pay gap between two people doing…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“Disclosure of pay bands changes less than…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-02-06",
+      "id": "roh3-varc-17",
+      "section": "VARC"
+    },
+    "roh3-varc-18": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n   2. It works only while the arrangement is credible, and credibility is political rather than legal.\n   3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n   4. Independence is a device for making a government bear a cost it would otherwise discount.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "3124",
+        "2413",
+        "3142",
+        "1342"
+      ],
+      "answer": 2,
+      "explanation": "'Not because bankers are wiser' in 1 corrects the defence in 3 without replacing it, so 3 must come first. 4 names the device that 1 has described, and 'It' in 2 is that device.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “Central-bank independence is defended on the ground…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“It works only while the arrangement is…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-02-07",
+      "id": "roh3-varc-18",
+      "section": "VARC"
+    },
+    "roh3-varc-19": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. Politics follows the concentration, and the aggregate case loses.\n   2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n   3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n   4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "3214",
+        "1423",
+        "3241",
+        "2341"
+      ],
+      "answer": 2,
+      "explanation": "'That is not a defect' in 2 answers the limitation 3 has conceded. 4 is the instance of diffusion that makes the politics of 1 intelligible, so it sits between them.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “The case for trade is a case…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“Politics follows the concentration, and the aggregate…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-02-08",
+      "id": "roh3-varc-19",
+      "section": "VARC"
+    },
+    "roh3-varc-20": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. The two properties that define the category are technological, and both can change.\n   2. The category describes the cost of exclusion at a particular moment.\n   3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n   4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "4123",
+        "2314",
+        "4132",
+        "1432"
+      ],
+      "answer": 2,
+      "explanation": "'The two properties' in 1 requires a definition to have been given, and 'A public good is hard to exclude' in 3 supplies it, so 3 precedes 1. 2 generalises the historical point in 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A lighthouse was the standard example of…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“The category describes the cost of exclusion…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-02-09",
+      "id": "roh3-varc-20",
+      "section": "VARC"
+    },
+    "roh3-varc-21": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n   2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n   3. Whether growth arrives is the one thing neither side knows.\n   4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "4213",
+        "1324",
+        "4231",
+        "2431"
+      ],
+      "answer": 2,
+      "explanation": "'The ratio that follows' in 2 is the conclusion of 4, not an independent remark. 3 supplies the unknown that 1 says the confidence is borrowed from.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A debt is a promise about the…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“The confidence with which such debts are…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-02-10",
+      "id": "roh3-varc-21",
+      "section": "VARC"
+    },
+    "roh3-varc-22": {
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "prompt": "1. A dictionary records what a word has been used to do, and the record is always behind the use.\n   2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n   3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n   4. An entry can be written only once the trail has had years to form.\n\nWhich option gives the correct order of the sentences?",
+      "options": [
+        "1234",
+        "3421",
+        "1243",
+        "2143"
+      ],
+      "answer": 2,
+      "explanation": "'That is not the editors' failure' in 2 defends the lag 1 describes, and 'An entry can be written only once' in 4 gives the mechanism. 'So the lag is structural' in 3 concludes from 4.",
+      "passage": null,
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "The paragraph opens on “A dictionary records what a word has…”, so look for the sentence with nothing to refer back to, then chain the pronouns and connectives forward.",
+      "trap": "“So the lag is structural, and complaining…” reads like a summary, and it is the close, but do not start from it: the sentences before it supply the nouns it refers to.",
+      "sourceId": "pj-03-01",
+      "id": "roh3-varc-22",
+      "section": "VARC"
+    },
+    "roh3-varc-23": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “team : player” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "tree : branch",
+        "inflation : higher prices",
+        "team : player",
+        "petal : rose"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh3-varc-23",
+      "section": "VARC"
+    },
+    "roh3-varc-24": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "What term comes next in the series given below?\n\n13, 18, 25, 34, 45, ___",
+      "options": [
+        "58",
+        "59",
+        "57",
+        "60"
+      ],
+      "answer": 0,
+      "explanation": "The terms are n squared plus 9, and the next n is 7.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-varc-24",
+      "section": "VARC"
+    },
+    "roh3-varc-25": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n16, 31, 61, 121, 241, ___",
+      "options": [
+        "480",
+        "483",
+        "481",
+        "482"
+      ],
+      "answer": 2,
+      "explanation": "Each term is twice the previous one, minus 1.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-varc-25",
+      "section": "VARC"
+    },
+    "roh3-varc-26": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n40, 45, 43, 48, 46, ___",
+      "options": [
+        "51",
+        "52",
+        "50",
+        "53"
+      ],
+      "answer": 0,
+      "explanation": "It alternates +5 and -2.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-varc-26",
+      "section": "VARC"
+    },
+    "roh3-varc-27": {
+      "topic": "Other Verbal - word analogy",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "The pair “bundle : stick” has a particular relationship between its two words. Choose, from the options below, the pair whose two words are related in the same way.",
+      "options": [
+        "bundle : stick",
+        "branch : tree",
+        "foot : toe",
+        "war : famine"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+      "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+      "id": "roh3-varc-27",
+      "section": "VARC"
+    },
+    "roh3-varc-28": {
+      "topic": "Other Verbal - series",
+      "difficulty": "Easy",
+      "qtype": "mcq",
+      "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n38, 41, 48, 59, 74, ___",
+      "options": [
+        "92",
+        "95",
+        "93",
+        "94"
+      ],
+      "answer": 2,
+      "explanation": "The gaps grow by 4 each time: 3, 7, 11, 15, so the next gap is 23 and the next term is 93.",
+      "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+      "trap": "One option continues the last difference without noticing the gap grows.",
+      "id": "roh3-varc-28",
+      "section": "VARC"
+    },
+    "roh-3-rc-R3-1": {
+      "prompt": "The author rejects the explanation that 'managers like meetings' because",
+      "options": [
+        "managers attend fewer meetings than other staff.",
+        "meetings serve a purpose that is not about information or preference.",
+        "meetings are usually shorter than they appear.",
+        "staff, not managers, schedule most meetings."
+      ],
+      "answer": 1,
+      "explanation": "The passage calls this 'the usual explanation' and offers 'a better one': a meeting produces a decision that those present treat as legitimate.",
+      "trap": "Option 4 is a factual claim about scheduling that the passage never makes.",
+      "shortcut": "'The usual explanation is X. A better one is Y' means the author endorses Y and not X.",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-3-rc-R3-1",
+      "section": "VARC"
+    },
+    "roh-3-rc-R3-2": {
+      "prompt": "According to the second paragraph, a written note is weakest at",
+      "options": [
+        "conveying information to people who must act.",
+        "establishing that the decision was properly authorised.",
+        "being remembered by the people who received it.",
+        "being stored for future reference."
+      ],
+      "answer": 1,
+      "explanation": "The passage grades the three requirements: a note 'can do the second' (being understood) but is 'poor at the first' — being made by someone entitled to make it.",
+      "trap": "Option 3 is a genuine weakness of notes, but the passage attaches it to the third requirement, after the first.",
+      "shortcut": "When a passage numbers requirements, match the ordinal in the question to the ordinal in the text.",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-3-rc-R3-2",
+      "section": "VARC"
+    },
+    "roh-3-rc-R3-3": {
+      "prompt": "A badly run meeting is hard to abolish because it",
+      "options": [
+        "produces no decision at all.",
+        "produces a decision that is authoritative and settled but not understood.",
+        "is required by the organisation's rules.",
+        "confuses the people who did not attend."
+      ],
+      "answer": 1,
+      "explanation": "The third paragraph says such a meeting 'has produced a decision that is authoritative and settled but not understood', having succeeded at the first and third requirements.",
+      "trap": "Option 1 is the intuitive reading of 'bad', but the passage says the meeting 'has not failed as a meeting'.",
+      "shortcut": "A 'but' inside the answer usually mirrors a 'but' in the passage.",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-3-rc-R3-3",
+      "section": "VARC"
+    },
+    "roh-3-rc-R3-4": {
+      "prompt": "The author's test of whether a meeting should end is whether",
+      "options": [
+        "a decision has been recorded in the minutes.",
+        "the most senior person present has spoken.",
+        "everyone who must act can say what they will do.",
+        "everyone present agrees with the decision."
+      ],
+      "answer": 2,
+      "explanation": "The fourth paragraph asks for 'meetings that end with the people who must act able to say what they are going to do'; silence after a decision is the warning sign.",
+      "trap": "Option 2 is explicitly named as the insufficient condition: 'the room can disperse once the senior person has spoken' describes the weaker purpose.",
+      "shortcut": "Two purposes are compared; the answer is the one the author prefers, not the one he describes first.",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-3-rc-R3-4",
+      "section": "VARC"
+    },
+    "roh-3-rc-R3-5": {
+      "prompt": "The phrase 'settled something nobody can repeat' is used to describe",
+      "options": [
+        "a decision reached without discussion.",
+        "a meeting that ended without the outcome being understood.",
+        "a decision that was later reversed.",
+        "a meeting that produced no written record."
+      ],
+      "answer": 1,
+      "explanation": "It closes the point that 'the meeting cannot end until the carrying-out is understood', with silence as the sign that the room has understood nothing it can pass on.",
+      "trap": "Option 4 mistakes the passage's concern; the problem is understanding, not documentation.",
+      "shortcut": "Read the sentence before a vivid phrase; it usually states the plain version of the same idea.",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-3-rc-R3-5",
+      "section": "VARC"
+    },
+    "roh-3-rc-R3-6": {
+      "prompt": "Which best captures the passage's overall position?",
+      "options": [
+        "Meetings should be replaced by written decisions wherever possible.",
+        "Meetings are inefficient but do work that documents cannot, so they should be improved rather than removed.",
+        "Meetings are an unavoidable cost of organisational life and nothing can be done about them.",
+        "Well-run meetings are always more efficient than written communication."
+      ],
+      "answer": 1,
+      "explanation": "The passage concedes that the meeting 'is slow, it rewards confidence over correctness' and still argues it 'persists because it solves a problem that documents do not'.",
+      "trap": "Option 3 overstates: the final paragraph offers a specific remedy, so the author does not treat the cost as unchangeable.",
+      "shortcut": "The correct summary carries both halves of the author's 'the argument is narrower' concession.",
+      "passage": "Every organisation that has tried to abolish meetings has\ndiscovered that the meetings come back. The announcement is made, the calendar\nis cleared, and within a quarter the weekly sync has returned under a new name\nand a shorter agenda. The usual explanation is that managers like meetings. A\nbetter one is that a meeting is not primarily a way of transmitting information.\nIt is a way of producing a decision that everyone present will afterwards treat\nas legitimate, and legitimacy is not something a document can supply on its own.\n\nConsider what a decision needs in order to hold. It needs to be made by someone\nentitled to make it, it needs to be understood by the people who must act on it,\nand it needs to be remembered as settled by the people who might otherwise\nreopen it. A written note can do the second. It is poor at the first, because\nauthority is performed rather than recorded, and it is poor at the third,\nbecause a note can always be answered with another note. What a meeting supplies\nthat a document cannot is the small social fact of having been in the room when\nit was decided.\n\nThis is also why bad meetings are so hard to kill. A badly run meeting fails at\nthe second requirement — the people who must act on it leave confused — while\nsucceeding at the first and third. It has produced a decision that is\nauthoritative and settled but not understood. Organisations respond by adding a\nfollow-up meeting to explain the first one, which produces another authoritative\nand settled decision, and the difficulty compounds. The meeting has not failed\nas a meeting. It has done exactly what meetings do, on bad inputs.\n\nThe remedy that follows is not fewer meetings but better ones, and specifically\nmeetings that end with the people who must act able to say what they are going\nto do. That sounds trivial and is not, because it changes what the meeting is\nfor. If the purpose is to have decided, the room can disperse once the senior\nperson has spoken. If the purpose is to have decided something the room can\ncarry out, the meeting cannot end until the carrying-out is understood, and the\nsilence that follows a decision is the thing to watch. A meeting that ends in\nsilence has usually settled something nobody can repeat.\n\nNone of this makes the meeting a good instrument. It is slow, it rewards\nconfidence over correctness, and it gives the most talkative person in the room\na weight they have not earned. The argument is narrower: the meeting persists\nbecause it solves a problem that documents do not, and an organisation that\nabolishes it without solving that problem will find itself holding meetings by\nanother name.\n",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "difficulty": "Moderate",
+      "id": "roh-3-rc-R3-6",
+      "section": "VARC"
+    },
+    "roh3-varc-35": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the option that corrects the sentence.\n\n'Hardly had the meeting begun when the power failed.'",
+      "options": [
+        "Hardly the meeting had begun when the power failed.",
+        "Hardly had the meeting begun than the power failed.",
+        "Hardly had the meeting begun when the power failed.",
+        "Hardly had begun the meeting when the power failed."
+      ],
+      "answer": 2,
+      "explanation": "The sentence as printed is already correct: 'hardly' in the inverted position takes 'when'. Option 2 pairs 'hardly' with 'than', which belongs to 'no sooner'.",
+      "trap": "Option 2 is tempting because 'hardly ... than' sounds parallel to 'no sooner ... than'.",
+      "shortcut": "Learn the pairings: 'no sooner ... than', 'hardly ... when', 'scarcely ... when'.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-08",
+      "id": "roh3-varc-35",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh3-varc-36": {
+      "topic": "Grammar & Usage",
+      "prompt": "Which sentence is free of error?",
+      "options": [
+        "Each of the proposals have merit and deserve a hearing.",
+        "Each of the proposals has merit and deserves a hearing.",
+        "Each of the proposals have merit and deserves a hearing.",
+        "Each of the proposal has merit and deserve a hearing."
+      ],
+      "answer": 1,
+      "explanation": "'Each' is singular, so both verbs are singular: 'has' and 'deserves'. Options 1 and 3 use a plural verb somewhere, and option 4 makes 'proposal' singular after 'of the' and then breaks agreement in the second verb.",
+      "trap": "'Of the proposals' is plural and pulls the verb the wrong way, which is why option 1 is the commonest answer given.",
+      "shortcut": "Cross out the prepositional phrase: 'Each ... has merit and deserves a hearing'.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-09",
+      "id": "roh3-varc-36",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh3-varc-37": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the correct option for the blank.\n\nThe report, together with its annexures, ______ been submitted to the board.",
+      "options": [
+        "have",
+        "has",
+        "having",
+        "are"
+      ],
+      "answer": 1,
+      "explanation": "'Together with its annexures' is a parenthetical phrase and does not change the number of the subject, which is the singular 'report'. The verb is therefore 'has'.",
+      "trap": "'Annexures' sits next to the blank and is plural, so 'have' looks right by proximity.",
+      "shortcut": "Phrases inside commas, like 'along with', 'as well as' and 'together with', never change the number of the subject.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-10",
+      "id": "roh3-varc-37",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh3-varc-38": {
+      "topic": "Grammar & Usage",
+      "prompt": "Choose the option that makes the sentence correct.\n\nNo sooner ______ the results arrived than the office filled with reporters.",
+      "options": [
+        "have",
+        "had",
+        "has",
+        "having"
+      ],
+      "answer": 1,
+      "explanation": "'No sooner ... than' takes the past perfect and inverts, giving 'No sooner had the results arrived'. The clause that follows is in the past simple.",
+      "trap": "The present tense of the second clause is not repeated in the first; the first action is completed before the second begins.",
+      "shortcut": "'No sooner had ... than' — the pair is fixed, and both halves are past.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-11",
+      "id": "roh3-varc-38",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh3-varc-39": {
+      "topic": "Grammar & Usage",
+      "prompt": "Which of the following sentences is grammatically correct?",
+      "options": [
+        "Neither the manager nor the clerks was aware of the change.",
+        "Neither the manager nor the clerks were aware of the change.",
+        "Neither the manager or the clerks were aware of the change.",
+        "Neither the manager nor the clerks was being aware of the change."
+      ],
+      "answer": 1,
+      "explanation": "With 'neither ... nor', the verb agrees with the nearer subject. 'Clerks' is plural, so the verb is 'were'. Option 3 uses 'or' after 'neither', and option 4 puts a stative verb in the progressive, which English does not do here.",
+      "trap": "Option 1 is the commonest error: the singular 'manager' is nearer the eye than the ear and pulls the verb to 'was'.",
+      "shortcut": "Find the subject nearest the verb after 'neither/nor' and match the verb to that one alone.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-01",
+      "id": "roh3-varc-39",
+      "difficulty": "Medium",
+      "section": "VARC"
+    },
+    "roh3-varc-40": {
+      "topic": "Grammar & Usage",
+      "prompt": "Identify the error, if any, in the sentence below.\n\n'The data collected over three years suggest that the trend is real.'",
+      "options": [
+        "No error",
+        "'data' should take a singular verb, 'suggests'",
+        "'collected' should be 'collecting'",
+        "'the trend' should be 'a trend'"
+      ],
+      "answer": 0,
+      "explanation": "In formal written English 'data' is the plural of 'datum' and takes a plural verb, so 'suggest' is correct. The sentence contains no fault.",
+      "trap": "Many candidates mark option 2 because 'data' feels like a mass noun; the paper follows the formal convention.",
+      "shortcut": "If a sentence has no obvious fault, check whether the apparent fault is a genuine rule or a habit of speech.",
+      "qtype": "mcq",
+      "sourceId": "roh-gram-02",
+      "id": "roh3-varc-40",
+      "difficulty": "Medium",
+      "section": "VARC"
     }
   },
   "papers": [
@@ -79830,549 +80152,6 @@ window.ORBIT_MOCK_DATA = {
       "blueprint": {
         "va": "4 RC sets (24 questions) + 26 standalone verbal items.",
         "qa": "25 standalone QA + 5 DI sets (25 questions)."
-      }
-    },
-    {
-      "id": "rohtak-01",
-      "kind": "full",
-      "patternKey": "rohtak",
-      "exam": "IPMAT Rohtak pattern",
-      "title": "IPMAT Rohtak — Advanced Mock 01",
-      "subtitle": "Full 120-question paper with 40-minute sectional locks.",
-      "durationMin": 120,
-      "questionCount": 120,
-      "sections": [
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Ability",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh-qa-01",
-            "roh-qa-02",
-            "roh-qa-03",
-            "roh-qa-04",
-            "roh-qa-05",
-            "roh-qa-06",
-            "roh-qa-07",
-            "roh-qa-08",
-            "roh-qa-09",
-            "roh-qa-10",
-            "roh-qa-11",
-            "roh-qa-12",
-            "roh-qa-13",
-            "roh-qa-14",
-            "roh-qa-15",
-            "roh-qa-16",
-            "roh-qa-17",
-            "roh-qa-18",
-            "roh-qa-19",
-            "roh-qa-20",
-            "roh-qa-21",
-            "roh-qa-22",
-            "roh-qa-23",
-            "roh-qa-24",
-            "roh-qa-25",
-            "roh-qa-26",
-            "roh-qa-27",
-            "roh-qa-28",
-            "roh-qa-29",
-            "roh-qa-30",
-            "di-roh-1-1",
-            "di-roh-1-2",
-            "di-roh-1-3",
-            "di-roh-1-4",
-            "di-roh-1-5",
-            "di-roh-2-1",
-            "di-roh-2-2",
-            "di-roh-2-3",
-            "di-roh-2-4",
-            "di-roh-2-5"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "lr-roh-1-1",
-            "lr-roh-1-2",
-            "lr-roh-1-3",
-            "lr-roh-1-4",
-            "lr-roh-1-5",
-            "lr-roh-2-1",
-            "lr-roh-2-2",
-            "lr-roh-2-3",
-            "lr-roh-2-4",
-            "lr-roh-2-5",
-            "lr-roh-3-1",
-            "lr-roh-3-2",
-            "lr-roh-3-3",
-            "lr-roh-3-4",
-            "lr-roh-3-5",
-            "lr-roh-4-1",
-            "lr-roh-4-2",
-            "lr-roh-4-3",
-            "lr-roh-4-4",
-            "lr-roh-4-5",
-            "lr-roh-5-1",
-            "lr-roh-5-2",
-            "lr-roh-5-3",
-            "lr-roh-5-4",
-            "lr-roh-5-5",
-            "lr-s-01",
-            "lr-s-02",
-            "lr-s-03",
-            "lr-s-04",
-            "lr-s-05",
-            "lr-s-06",
-            "lr-s-07",
-            "lr-s-08",
-            "lr-s-09",
-            "lr-s-10",
-            "lr-s-11",
-            "lr-s-12",
-            "lr-s-13",
-            "lr-s-14",
-            "lr-s-15"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "varc-p6-1",
-            "varc-p6-2",
-            "varc-p6-3",
-            "varc-p6-4",
-            "varc-p6-x1",
-            "varc-p6-x2",
-            "varc-p7-1",
-            "varc-p7-2",
-            "varc-p7-3",
-            "varc-p7-4",
-            "varc-p7-x1",
-            "varc-p7-x2",
-            "varc-p8-1",
-            "varc-p8-2",
-            "varc-p8-3",
-            "varc-p8-4",
-            "varc-p8-x1",
-            "varc-p8-x2",
-            "varc-p9-1",
-            "varc-p9-2",
-            "varc-p9-3",
-            "varc-p9-4",
-            "varc-p9-x1",
-            "varc-p9-x2",
-            "varc-hs16",
-            "varc-hs17",
-            "varc-hs18",
-            "varc-hs19",
-            "varc-hs20",
-            "varc-hs21",
-            "varc-hs22",
-            "varc-hs23",
-            "varc-hs24",
-            "varc-hs25",
-            "varc-hs26",
-            "varc-hs27",
-            "varc-hs28",
-            "varc-hs29",
-            "varc-hs30",
-            "varc-s1"
-          ]
-        }
-      ],
-      "notes": [
-        "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "Dedicated mock for IIM Rohtak.",
-        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
-      ],
-      "routes": [
-        "IIM Rohtak"
-      ],
-      "sourceIds": [
-        "rohtak",
-        "rohtak-faq"
-      ],
-      "difficulty": "Practice mock · not exam-calibrated",
-      "blueprint": {
-        "qa": "30 standalone QA + 2 DI sets (10 questions), class-10 ceiling but multi-step.",
-        "lr": "5 constraint sets (25 questions) + 15 standalone LR items.",
-        "varc": "4 RC sets (24 questions) + 16 standalone verbal items."
-      }
-    },
-    {
-      "id": "rohtak-02",
-      "kind": "full",
-      "patternKey": "rohtak",
-      "exam": "IPMAT Rohtak pattern",
-      "title": "IPMAT Rohtak — Advanced Mock 02",
-      "subtitle": "Full 120-question paper with 40-minute sectional locks (+4 / −1). E-commerce fulfillment DI, EV battery chemistry, and industrial policy.",
-      "durationMin": 120,
-      "questionCount": 120,
-      "sections": [
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Ability",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh2-qa-01",
-            "roh2-qa-02",
-            "roh2-qa-03",
-            "roh2-qa-04",
-            "roh2-qa-05",
-            "roh2-qa-06",
-            "roh2-qa-07",
-            "roh2-qa-08",
-            "roh2-qa-09",
-            "roh2-qa-10",
-            "roh2-qa-11",
-            "roh2-qa-12",
-            "roh2-qa-13",
-            "roh2-qa-14",
-            "roh2-qa-15",
-            "roh2-qa-16",
-            "roh2-qa-17",
-            "roh2-qa-18",
-            "roh2-qa-19",
-            "roh2-qa-20",
-            "roh2-qa-21",
-            "roh2-qa-22",
-            "roh2-qa-23",
-            "roh2-qa-24",
-            "roh2-qa-25",
-            "roh2-qa-26",
-            "roh2-qa-27",
-            "roh2-qa-28",
-            "roh2-qa-29",
-            "roh2-qa-30",
-            "roh2-qa-31",
-            "roh2-qa-32",
-            "roh2-qa-33",
-            "roh2-qa-34",
-            "roh2-qa-35",
-            "roh2-qa-36",
-            "roh2-qa-37",
-            "roh2-qa-38",
-            "roh2-qa-39",
-            "roh2-qa-40"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh2-lr-01",
-            "roh2-lr-02",
-            "roh2-lr-03",
-            "roh2-lr-04",
-            "roh2-lr-05",
-            "roh2-lr-06",
-            "roh2-lr-07",
-            "roh2-lr-08",
-            "roh2-lr-09",
-            "roh2-lr-10",
-            "roh2-lr-11",
-            "roh2-lr-12",
-            "roh2-lr-13",
-            "roh2-lr-14",
-            "roh2-lr-15",
-            "roh2-lr-16",
-            "roh2-lr-17",
-            "roh2-lr-18",
-            "roh2-lr-19",
-            "roh2-lr-20",
-            "roh2-lr-21",
-            "roh2-lr-22",
-            "roh2-lr-23",
-            "roh2-lr-24",
-            "roh2-lr-25",
-            "roh2-lr-26",
-            "roh2-lr-27",
-            "roh2-lr-28",
-            "roh2-lr-29",
-            "roh2-lr-30",
-            "roh2-lr-31",
-            "roh2-lr-32",
-            "roh2-lr-33",
-            "roh2-lr-34",
-            "roh2-lr-35",
-            "roh2-lr-36",
-            "roh2-lr-37",
-            "roh2-lr-38",
-            "roh2-lr-39",
-            "roh2-lr-40"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh2-va-01",
-            "roh2-va-02",
-            "roh2-va-03",
-            "roh2-va-04",
-            "roh2-va-05",
-            "roh2-va-06",
-            "roh2-va-07",
-            "roh2-va-08",
-            "roh2-va-09",
-            "roh2-va-10",
-            "roh2-va-11",
-            "roh2-va-12",
-            "roh2-va-13",
-            "roh2-va-14",
-            "roh2-va-15",
-            "roh2-va-16",
-            "roh2-va-17",
-            "roh2-va-18",
-            "roh2-va-19",
-            "roh2-va-20",
-            "roh2-va-21",
-            "roh2-va-22",
-            "roh2-va-23",
-            "roh2-va-24",
-            "roh2-va-25",
-            "roh2-va-26",
-            "roh2-va-27",
-            "roh2-va-28",
-            "roh2-va-29",
-            "roh2-va-30",
-            "roh2-va-31",
-            "roh2-va-32",
-            "roh2-va-33",
-            "roh2-va-34",
-            "roh2-va-35",
-            "roh2-va-36",
-            "roh2-va-37",
-            "roh2-va-38",
-            "roh2-va-39",
-            "roh2-va-40"
-          ]
-        }
-      ],
-      "notes": [
-        "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "Dedicated mock for IIM Rohtak.",
-        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
-      ],
-      "routes": [
-        "IIM Rohtak"
-      ],
-      "sourceIds": [
-        "rohtak",
-        "rohtak-faq"
-      ],
-      "difficulty": "Practice mock · not exam-calibrated",
-      "blueprint": {
-        "qa": "2 high-yield DI sets (E-commerce delivery logistics, EV battery chemistry costs) + 30 standalone arithmetic, algebra, geometry, modern math.",
-        "lr": "4 analytical puzzles (8-person inside/outside circular, 7-floor building, 8-person linear row, team sprint scheduling) + 20 standalone reasoning items.",
-        "varc": "4 RC passages (Chip subsidies & industrial policy, neuroplasticity & cognitive reserve, municipal carbon accounting, venture capital narrative fallacy) + 24 verbal items."
-      }
-    },
-    {
-      "id": "rohtak-03",
-      "kind": "full",
-      "patternKey": "rohtak",
-      "exam": "IPMAT Rohtak pattern",
-      "title": "IPMAT Rohtak — Advanced Mock 03",
-      "subtitle": "Full 120-question paper with 40-minute sectional locks (+4 / −1). Microgrid BESS DI, 5G spectrum auction, and sovereign wealth geoeconomics.",
-      "durationMin": 120,
-      "questionCount": 120,
-      "sections": [
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Ability",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh3-qa-01",
-            "roh3-qa-02",
-            "roh3-qa-03",
-            "roh3-qa-04",
-            "roh3-qa-05",
-            "roh3-qa-06",
-            "roh3-qa-07",
-            "roh3-qa-08",
-            "roh3-qa-09",
-            "roh3-qa-10",
-            "roh3-qa-11",
-            "roh3-qa-12",
-            "roh3-qa-13",
-            "roh3-qa-14",
-            "roh3-qa-15",
-            "roh3-qa-16",
-            "roh3-qa-17",
-            "roh3-qa-18",
-            "roh3-qa-19",
-            "roh3-qa-20",
-            "roh3-qa-21",
-            "roh3-qa-22",
-            "roh3-qa-23",
-            "roh3-qa-24",
-            "roh3-qa-25",
-            "roh3-qa-26",
-            "roh3-qa-27",
-            "roh3-qa-28",
-            "roh3-qa-29",
-            "roh3-qa-30",
-            "roh3-qa-31",
-            "roh3-qa-32",
-            "roh3-qa-33",
-            "roh3-qa-34",
-            "roh3-qa-35",
-            "roh3-qa-36",
-            "roh3-qa-37",
-            "roh3-qa-38",
-            "roh3-qa-39",
-            "roh3-qa-40"
-          ]
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh3-lr-01",
-            "roh3-lr-02",
-            "roh3-lr-03",
-            "roh3-lr-04",
-            "roh3-lr-05",
-            "roh3-lr-06",
-            "roh3-lr-07",
-            "roh3-lr-08",
-            "roh3-lr-09",
-            "roh3-lr-10",
-            "roh3-lr-11",
-            "roh3-lr-12",
-            "roh3-lr-13",
-            "roh3-lr-14",
-            "roh3-lr-15",
-            "roh3-lr-16",
-            "roh3-lr-17",
-            "roh3-lr-18",
-            "roh3-lr-19",
-            "roh3-lr-20",
-            "roh3-lr-21",
-            "roh3-lr-22",
-            "roh3-lr-23",
-            "roh3-lr-24",
-            "roh3-lr-25",
-            "roh3-lr-26",
-            "roh3-lr-27",
-            "roh3-lr-28",
-            "roh3-lr-29",
-            "roh3-lr-30",
-            "roh3-lr-31",
-            "roh3-lr-32",
-            "roh3-lr-33",
-            "roh3-lr-34",
-            "roh3-lr-35",
-            "roh3-lr-36",
-            "roh3-lr-37",
-            "roh3-lr-38",
-            "roh3-lr-39",
-            "roh3-lr-40"
-          ]
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability",
-          "qtype": "mcq",
-          "count": 40,
-          "durationMin": 40,
-          "questionIds": [
-            "roh3-va-01",
-            "roh3-va-02",
-            "roh3-va-03",
-            "roh3-va-04",
-            "roh3-va-05",
-            "roh3-va-06",
-            "roh3-va-07",
-            "roh3-va-08",
-            "roh3-va-09",
-            "roh3-va-10",
-            "roh3-va-11",
-            "roh3-va-12",
-            "roh3-va-13",
-            "roh3-va-14",
-            "roh3-va-15",
-            "roh3-va-16",
-            "roh3-va-17",
-            "roh3-va-18",
-            "roh3-va-19",
-            "roh3-va-20",
-            "roh3-va-21",
-            "roh3-va-22",
-            "roh3-va-23",
-            "roh3-va-24",
-            "roh3-va-25",
-            "roh3-va-26",
-            "roh3-va-27",
-            "roh3-va-28",
-            "roh3-va-29",
-            "roh3-va-30",
-            "roh3-va-31",
-            "roh3-va-32",
-            "roh3-va-33",
-            "roh3-va-34",
-            "roh3-va-35",
-            "roh3-va-36",
-            "roh3-va-37",
-            "roh3-va-38",
-            "roh3-va-39",
-            "roh3-va-40"
-          ]
-        }
-      ],
-      "notes": [
-        "120 MCQs · 480 marks · 120 minutes. 40 questions and 40 minutes per section.",
-        "+4 correct, −1 wrong, 0 unattempted.",
-        "Dedicated mock for IIM Rohtak.",
-        "Difficulty: practice. Written before the 2025 and 2026 papers had been read item by item. Use it for stamina and coverage, not for exam prediction."
-      ],
-      "routes": [
-        "IIM Rohtak"
-      ],
-      "sourceIds": [
-        "rohtak",
-        "rohtak-faq"
-      ],
-      "difficulty": "Practice mock · not exam-calibrated",
-      "blueprint": {
-        "qa": "2 high-yield DI sets (Microgrid storage BESS cycles, 5G spectrum auction capex) + 30 standalone arithmetic, algebra, coordinate geometry, modern math.",
-        "lr": "4 analytical puzzles (8-person circular table, 8-person bi-directional parallel rows, 7-box vertical stack, keynote conference scheduling) + 20 standalone reasoning items.",
-        "varc": "4 RC passages (Sovereign wealth funds & geoeconomics, Dunbar’s number in digital networks, agri-photovoltaics dual land use, economic metaphors & linguistic relativity) + 24 verbal items."
       }
     },
     {
@@ -82522,6 +82301,546 @@ window.ORBIT_MOCK_DATA = {
         "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (algebra 6, higher maths 6, arithmetic 4, geometry 2, P&C and probability 2, Venn 1), then the five-question caselet. The standalone set is the hardest part of the paper; the caselet is the easiest.",
         "varc": "Three passages of six, then six fillers, three phrasal verbs, three idioms, five error correction, five paragraph completion, and five typed jumbles."
       }
+    },
+    {
+      "id": "rohtak-04",
+      "kind": "full",
+      "patternKey": "rohtak",
+      "exam": "IPMAT Rohtak pattern",
+      "title": "IPMAT Rohtak Pattern - Exam Mock 01",
+      "subtitle": "Built to the published shape: 120 MCQs in three 40-question sections with no sectional lock, arithmetic-led QA, arrangement-and-device LR, and a verbal section that is vocabulary-heavy with one short reading set and six jumbles.",
+      "durationMin": 120,
+      "questionCount": 120,
+      "notes": [
+        "120 MCQs · 480 marks · 120 minutes across three 40-question sections.",
+        "+4 for a correct answer, −1 for a wrong one, 0 for unattempted.",
+        "No sectional lock: you may move between QA, LR and VARC at any point, as on the real paper.",
+        "Section mix follows the 2025/26 analyses: QA arithmetic-led, LR arrangement-led, VARC vocabulary-heavy."
+      ],
+      "routes": [
+        "IIM Rohtak"
+      ],
+      "sourceIds": [
+        "rohtak"
+      ],
+      "difficulty": "Exam standard · calibrated to the 2025/26 Rohtak papers",
+      "blueprint": {
+        "qa": "40 MCQs, arithmetic-led (percentages, profit & loss, SI-CI, ratio, time & work, TSD, mixtures, mensuration) with a short algebra, geometry and number-system tail. No DI: on Rohtak that sits in LR.",
+        "lr": "40 MCQs: arrangements and critical reasoning carry the section, then series, analogy, syllogisms, coding, blood relations, directions, clocks and calendars, ranking, cubes and symbol substitution.",
+        "varc": "40 MCQs: one short reading set, twelve vocabulary, six para-jumbles, six grammar and four idioms."
+      },
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh1-qa-01",
+            "roh1-qa-02",
+            "roh1-qa-03",
+            "roh1-qa-04",
+            "roh1-qa-05",
+            "roh1-qa-06",
+            "roh1-qa-07",
+            "roh1-qa-08",
+            "roh1-qa-09",
+            "roh1-qa-10",
+            "roh1-qa-11",
+            "roh1-qa-12",
+            "roh1-qa-13",
+            "roh1-qa-14",
+            "roh1-qa-15",
+            "roh1-qa-16",
+            "roh1-qa-17",
+            "roh1-qa-18",
+            "roh1-qa-19",
+            "roh1-qa-20",
+            "roh1-qa-21",
+            "roh1-qa-22",
+            "roh1-qa-23",
+            "roh1-qa-24",
+            "roh1-qa-25",
+            "roh1-qa-26",
+            "roh1-qa-27",
+            "roh1-qa-28",
+            "roh1-qa-29",
+            "roh1-qa-30",
+            "roh1-qa-31",
+            "roh1-qa-32",
+            "roh1-qa-33",
+            "roh1-qa-34",
+            "roh1-qa-35",
+            "roh1-qa-36",
+            "roh1-qa-37",
+            "roh1-qa-38",
+            "roh1-qa-39",
+            "roh1-qa-40"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh1-lr-01",
+            "roh1-lr-02",
+            "roh1-lr-03",
+            "roh1-lr-04",
+            "roh1-lr-05",
+            "roh1-lr-06",
+            "roh1-lr-07",
+            "roh1-lr-08",
+            "roh1-lr-09",
+            "roh1-lr-10",
+            "roh1-lr-11",
+            "roh1-lr-12",
+            "roh1-lr-13",
+            "roh1-lr-14",
+            "roh1-lr-15",
+            "roh1-lr-16",
+            "roh1-lr-17",
+            "roh1-lr-18",
+            "roh1-lr-19",
+            "roh1-lr-20",
+            "roh1-lr-21",
+            "roh1-lr-22",
+            "roh1-lr-23",
+            "roh1-lr-24",
+            "roh1-lr-25",
+            "roh1-lr-26",
+            "roh1-lr-27",
+            "roh1-lr-28",
+            "roh1-lr-29",
+            "roh1-lr-30",
+            "roh1-lr-31",
+            "roh1-lr-32",
+            "roh1-lr-33",
+            "roh1-lr-34",
+            "roh1-lr-35",
+            "roh1-lr-36",
+            "roh1-lr-37",
+            "roh1-lr-38",
+            "roh1-lr-39",
+            "roh1-lr-40"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh1-varc-01",
+            "roh1-varc-02",
+            "roh1-varc-03",
+            "roh1-varc-04",
+            "roh1-varc-05",
+            "roh1-varc-06",
+            "roh1-varc-07",
+            "roh1-varc-08",
+            "roh1-varc-09",
+            "roh1-varc-10",
+            "roh1-varc-11",
+            "roh1-varc-12",
+            "roh1-varc-13",
+            "roh1-varc-14",
+            "roh1-varc-15",
+            "roh1-varc-16",
+            "roh1-varc-17",
+            "roh1-varc-18",
+            "roh1-varc-19",
+            "roh1-varc-20",
+            "roh1-varc-21",
+            "roh1-varc-22",
+            "roh1-varc-23",
+            "roh1-varc-24",
+            "roh1-varc-25",
+            "roh1-varc-26",
+            "roh1-varc-27",
+            "roh1-varc-28",
+            "roh-1-rc-R1-1",
+            "roh-1-rc-R1-2",
+            "roh-1-rc-R1-3",
+            "roh-1-rc-R1-4",
+            "roh-1-rc-R1-5",
+            "roh-1-rc-R1-6",
+            "roh1-varc-35",
+            "roh1-varc-36",
+            "roh1-varc-37",
+            "roh1-varc-38",
+            "roh1-varc-39",
+            "roh1-varc-40"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rohtak-05",
+      "kind": "full",
+      "patternKey": "rohtak",
+      "exam": "IPMAT Rohtak pattern",
+      "title": "IPMAT Rohtak Pattern - Exam Mock 02",
+      "subtitle": "Built to the published shape: 120 MCQs in three 40-question sections with no sectional lock, arithmetic-led QA, arrangement-and-device LR, and a verbal section that is vocabulary-heavy with one short reading set and six jumbles.",
+      "durationMin": 120,
+      "questionCount": 120,
+      "notes": [
+        "120 MCQs · 480 marks · 120 minutes across three 40-question sections.",
+        "+4 for a correct answer, −1 for a wrong one, 0 for unattempted.",
+        "No sectional lock: you may move between QA, LR and VARC at any point, as on the real paper.",
+        "Section mix follows the 2025/26 analyses: QA arithmetic-led, LR arrangement-led, VARC vocabulary-heavy."
+      ],
+      "routes": [
+        "IIM Rohtak"
+      ],
+      "sourceIds": [
+        "rohtak"
+      ],
+      "difficulty": "Exam standard · calibrated to the 2025/26 Rohtak papers",
+      "blueprint": {
+        "qa": "40 MCQs, arithmetic-led (percentages, profit & loss, SI-CI, ratio, time & work, TSD, mixtures, mensuration) with a short algebra, geometry and number-system tail. No DI: on Rohtak that sits in LR.",
+        "lr": "40 MCQs: arrangements and critical reasoning carry the section, then series, analogy, syllogisms, coding, blood relations, directions, clocks and calendars, ranking, cubes and symbol substitution.",
+        "varc": "40 MCQs: one short reading set, twelve vocabulary, six para-jumbles, six grammar and four idioms."
+      },
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh2-qa-01",
+            "roh2-qa-02",
+            "roh2-qa-03",
+            "roh2-qa-04",
+            "roh2-qa-05",
+            "roh2-qa-06",
+            "roh2-qa-07",
+            "roh2-qa-08",
+            "roh2-qa-09",
+            "roh2-qa-10",
+            "roh2-qa-11",
+            "roh2-qa-12",
+            "roh2-qa-13",
+            "roh2-qa-14",
+            "roh2-qa-15",
+            "roh2-qa-16",
+            "roh2-qa-17",
+            "roh2-qa-18",
+            "roh2-qa-19",
+            "roh2-qa-20",
+            "roh2-qa-21",
+            "roh2-qa-22",
+            "roh2-qa-23",
+            "roh2-qa-24",
+            "roh2-qa-25",
+            "roh2-qa-26",
+            "roh2-qa-27",
+            "roh2-qa-28",
+            "roh2-qa-29",
+            "roh2-qa-30",
+            "roh2-qa-31",
+            "roh2-qa-32",
+            "roh2-qa-33",
+            "roh2-qa-34",
+            "roh2-qa-35",
+            "roh2-qa-36",
+            "roh2-qa-37",
+            "roh2-qa-38",
+            "roh2-qa-39",
+            "roh2-qa-40"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh2-lr-01",
+            "roh2-lr-02",
+            "roh2-lr-03",
+            "roh2-lr-04",
+            "roh2-lr-05",
+            "roh2-lr-06",
+            "roh2-lr-07",
+            "roh2-lr-08",
+            "roh2-lr-09",
+            "roh2-lr-10",
+            "roh2-lr-11",
+            "roh2-lr-12",
+            "roh2-lr-13",
+            "roh2-lr-14",
+            "roh2-lr-15",
+            "roh2-lr-16",
+            "roh2-lr-17",
+            "roh2-lr-18",
+            "roh2-lr-19",
+            "roh2-lr-20",
+            "roh2-lr-21",
+            "roh2-lr-22",
+            "roh2-lr-23",
+            "roh2-lr-24",
+            "roh2-lr-25",
+            "roh2-lr-26",
+            "roh2-lr-27",
+            "roh2-lr-28",
+            "roh2-lr-29",
+            "roh2-lr-30",
+            "roh2-lr-31",
+            "roh2-lr-32",
+            "roh2-lr-33",
+            "roh2-lr-34",
+            "roh2-lr-35",
+            "roh2-lr-36",
+            "roh2-lr-37",
+            "roh2-lr-38",
+            "roh2-lr-39",
+            "roh2-lr-40"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh2-varc-01",
+            "roh2-varc-02",
+            "roh2-varc-03",
+            "roh2-varc-04",
+            "roh2-varc-05",
+            "roh2-varc-06",
+            "roh2-varc-07",
+            "roh2-varc-08",
+            "roh2-varc-09",
+            "roh2-varc-10",
+            "roh2-varc-11",
+            "roh2-varc-12",
+            "roh2-varc-13",
+            "roh2-varc-14",
+            "roh2-varc-15",
+            "roh2-varc-16",
+            "roh2-varc-17",
+            "roh2-varc-18",
+            "roh2-varc-19",
+            "roh2-varc-20",
+            "roh2-varc-21",
+            "roh2-varc-22",
+            "roh2-varc-23",
+            "roh2-varc-24",
+            "roh2-varc-25",
+            "roh2-varc-26",
+            "roh2-varc-27",
+            "roh2-varc-28",
+            "roh-2-rc-R2-1",
+            "roh-2-rc-R2-2",
+            "roh-2-rc-R2-3",
+            "roh-2-rc-R2-4",
+            "roh-2-rc-R2-5",
+            "roh-2-rc-R2-6",
+            "roh2-varc-35",
+            "roh2-varc-36",
+            "roh2-varc-37",
+            "roh2-varc-38",
+            "roh2-varc-39",
+            "roh2-varc-40"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rohtak-06",
+      "kind": "full",
+      "patternKey": "rohtak",
+      "exam": "IPMAT Rohtak pattern",
+      "title": "IPMAT Rohtak Pattern - Exam Mock 03",
+      "subtitle": "Built to the published shape: 120 MCQs in three 40-question sections with no sectional lock, arithmetic-led QA, arrangement-and-device LR, and a verbal section that is vocabulary-heavy with one short reading set and six jumbles.",
+      "durationMin": 120,
+      "questionCount": 120,
+      "notes": [
+        "120 MCQs · 480 marks · 120 minutes across three 40-question sections.",
+        "+4 for a correct answer, −1 for a wrong one, 0 for unattempted.",
+        "No sectional lock: you may move between QA, LR and VARC at any point, as on the real paper.",
+        "Section mix follows the 2025/26 analyses: QA arithmetic-led, LR arrangement-led, VARC vocabulary-heavy."
+      ],
+      "routes": [
+        "IIM Rohtak"
+      ],
+      "sourceIds": [
+        "rohtak"
+      ],
+      "difficulty": "Exam standard · calibrated to the 2025/26 Rohtak papers",
+      "blueprint": {
+        "qa": "40 MCQs, arithmetic-led (percentages, profit & loss, SI-CI, ratio, time & work, TSD, mixtures, mensuration) with a short algebra, geometry and number-system tail. No DI: on Rohtak that sits in LR.",
+        "lr": "40 MCQs: arrangements and critical reasoning carry the section, then series, analogy, syllogisms, coding, blood relations, directions, clocks and calendars, ranking, cubes and symbol substitution.",
+        "varc": "40 MCQs: one short reading set, twelve vocabulary, six para-jumbles, six grammar and four idioms."
+      },
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh3-qa-01",
+            "roh3-qa-02",
+            "roh3-qa-03",
+            "roh3-qa-04",
+            "roh3-qa-05",
+            "roh3-qa-06",
+            "roh3-qa-07",
+            "roh3-qa-08",
+            "roh3-qa-09",
+            "roh3-qa-10",
+            "roh3-qa-11",
+            "roh3-qa-12",
+            "roh3-qa-13",
+            "roh3-qa-14",
+            "roh3-qa-15",
+            "roh3-qa-16",
+            "roh3-qa-17",
+            "roh3-qa-18",
+            "roh3-qa-19",
+            "roh3-qa-20",
+            "roh3-qa-21",
+            "roh3-qa-22",
+            "roh3-qa-23",
+            "roh3-qa-24",
+            "roh3-qa-25",
+            "roh3-qa-26",
+            "roh3-qa-27",
+            "roh3-qa-28",
+            "roh3-qa-29",
+            "roh3-qa-30",
+            "roh3-qa-31",
+            "roh3-qa-32",
+            "roh3-qa-33",
+            "roh3-qa-34",
+            "roh3-qa-35",
+            "roh3-qa-36",
+            "roh3-qa-37",
+            "roh3-qa-38",
+            "roh3-qa-39",
+            "roh3-qa-40"
+          ]
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh3-lr-01",
+            "roh3-lr-02",
+            "roh3-lr-03",
+            "roh3-lr-04",
+            "roh3-lr-05",
+            "roh3-lr-06",
+            "roh3-lr-07",
+            "roh3-lr-08",
+            "roh3-lr-09",
+            "roh3-lr-10",
+            "roh3-lr-11",
+            "roh3-lr-12",
+            "roh3-lr-13",
+            "roh3-lr-14",
+            "roh3-lr-15",
+            "roh3-lr-16",
+            "roh3-lr-17",
+            "roh3-lr-18",
+            "roh3-lr-19",
+            "roh3-lr-20",
+            "roh3-lr-21",
+            "roh3-lr-22",
+            "roh3-lr-23",
+            "roh3-lr-24",
+            "roh3-lr-25",
+            "roh3-lr-26",
+            "roh3-lr-27",
+            "roh3-lr-28",
+            "roh3-lr-29",
+            "roh3-lr-30",
+            "roh3-lr-31",
+            "roh3-lr-32",
+            "roh3-lr-33",
+            "roh3-lr-34",
+            "roh3-lr-35",
+            "roh3-lr-36",
+            "roh3-lr-37",
+            "roh3-lr-38",
+            "roh3-lr-39",
+            "roh3-lr-40"
+          ]
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 40,
+          "durationMin": 40,
+          "questionIds": [
+            "roh3-varc-01",
+            "roh3-varc-02",
+            "roh3-varc-03",
+            "roh3-varc-04",
+            "roh3-varc-05",
+            "roh3-varc-06",
+            "roh3-varc-07",
+            "roh3-varc-08",
+            "roh3-varc-09",
+            "roh3-varc-10",
+            "roh3-varc-11",
+            "roh3-varc-12",
+            "roh3-varc-13",
+            "roh3-varc-14",
+            "roh3-varc-15",
+            "roh3-varc-16",
+            "roh3-varc-17",
+            "roh3-varc-18",
+            "roh3-varc-19",
+            "roh3-varc-20",
+            "roh3-varc-21",
+            "roh3-varc-22",
+            "roh3-varc-23",
+            "roh3-varc-24",
+            "roh3-varc-25",
+            "roh3-varc-26",
+            "roh3-varc-27",
+            "roh3-varc-28",
+            "roh-3-rc-R3-1",
+            "roh-3-rc-R3-2",
+            "roh-3-rc-R3-3",
+            "roh-3-rc-R3-4",
+            "roh-3-rc-R3-5",
+            "roh-3-rc-R3-6",
+            "roh3-varc-35",
+            "roh3-varc-36",
+            "roh3-varc-37",
+            "roh3-varc-38",
+            "roh3-varc-39",
+            "roh3-varc-40"
+          ]
+        }
+      ]
     }
   ],
   "topics": [

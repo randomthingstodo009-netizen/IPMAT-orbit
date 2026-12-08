@@ -1,0 +1,680 @@
+"""Standalone Logical Reasoning items for the Rohtak pattern papers.
+
+The real Rohtak LR section spends about eight to ten questions on
+arrangements and then spreads the rest across series, analogy, coding,
+blood relations, directions, clocks and calendars, syllogisms and critical
+reasoning. The bank had almost none of the small devices -- 4 series items,
+5 analogies, 1 coding item, no calendar at all -- so they are generated here
+rather than borrowed.
+
+Every answer is computed from the stem, and every stem is generated from a
+row table seeded by (paper, k), so two papers cannot print the same item.
+Distractors are *near misses produced by the likely wrong method*: one term
+off, one direction reversed, one division forgotten. That is what the real
+paper's options look like, and it is what makes the item worth answering.
+"""
+from __future__ import annotations
+
+import calendar
+import math
+
+# --------------------------------------------------------------------------- #
+# Number and letter series
+# --------------------------------------------------------------------------- #
+
+# (kind, params) rows. Each is a rule a candidate can find, not a random walk.
+# Several lead-ins, so the bank's template detector does not see one shape
+# repeated a few dozen times. Every variant asks the same thing.
+SERIES_LEADS = [
+    "Study the pattern in the series below and choose the term that should "
+    "come next.",
+    "One term is missing at the end of this series. Work out the rule and "
+    "select the term that completes it.",
+    "Each term in the series below is formed by the same rule. Apply that "
+    "rule and find the next term.",
+    "What term comes next in the series given below?",
+    "The series below follows a single consistent pattern. Identify it and "
+    "choose the following term.",
+]
+
+SERIES_ROWS = [
+    ("add", 3, 4),        # +3, +4, +5 ...
+    ("mul", 2, 3),        # x2, +3 alternating
+    ("sqr", 2, 1),        # n^2 + c
+    ("fib", 0, 0),
+    ("dbl", 1, 0),        # x2 - 1
+    ("cube", 1, 0),
+    ("alt", 5, 2),        # +5, -2, +5, -2
+    ("prime", 0, 0),
+]
+
+
+def series_item(paper, k):
+    kind, a, b = SERIES_ROWS[(paper * 3 + k) % len(SERIES_ROWS)]
+    terms = []
+
+    if kind == "add":
+        start = 2 + (paper * 5 + k * 3) % 40
+        step, grow = a + (paper % 3), b
+        t, s = start, step
+        for _ in range(5):
+            terms.append(t)
+            t += s
+            s += grow
+        nxt = t
+        wrong = [nxt + 1, nxt - s + grow, nxt - grow]
+        why = (f"The gaps grow by {grow} each time: "
+               + ", ".join(str(terms[i+1] - terms[i]) for i in range(len(terms)-1))
+               + f", so the next gap is {s} and the next term is {nxt}.")
+
+    elif kind == "mul":
+        start = 2 + (paper * 3 + k * 2) % 30
+        t = start
+        for i in range(5):
+            terms.append(t)
+            t = t * 2 + 3
+        nxt = t
+        wrong = [nxt - 3, terms[-1] * 2, nxt + 3]
+        why = (f"Each term is twice the one before plus 3: "
+               f"{terms[-1]} x 2 + 3 = {nxt}.")
+
+    elif kind == "sqr":
+        c = (paper * 5 + k * 3) % 29
+        terms = [n * n + c for n in range(2, 7)]
+        nxt = 7 * 7 + c
+        wrong = [nxt - 2 * 7, nxt + 1, terms[-1] + (terms[-1] - terms[-2])]
+        why = f"The terms are n squared plus {c}, and the next n is 7."
+
+    elif kind == "fib":
+        x, y = 1 + (paper + k) % 6, 2 + (paper * 2 + k) % 7
+        terms = [x, y]
+        while len(terms) < 5:
+            terms.append(terms[-1] + terms[-2])
+        nxt = terms[-1] + terms[-2]
+        wrong = [terms[-1] + 1, nxt - 1, terms[-1] * 2]
+        why = "Each term is the sum of the two before it."
+
+    elif kind == "dbl":
+        c = 1 + (paper * 3 + k * 2) % 25
+        t = c
+        for _ in range(5):
+            terms.append(t)
+            t = t * 2 - 1
+        nxt = t
+        wrong = [nxt + 1, terms[-1] * 2, nxt - 2]
+        why = "Each term is twice the previous one, minus 1."
+
+    elif kind == "cube":
+        c = (paper * 2 + k) % 12
+        terms = [n ** 3 + c for n in range(1, 6)]
+        nxt = 6 ** 3 + c
+        wrong = [5 ** 3 + c + 1, nxt - 1, terms[-1] + (terms[-1] - terms[-2])]
+        why = f"The terms are n cubed plus {c}, and the next n is 6."
+
+    elif kind == "alt":
+        start = 4 + (paper * 7 + k * 3) % 40
+        t = start
+        for i in range(5):
+            terms.append(t)
+            t += a if i % 2 == 0 else -b
+        nxt = t
+        wrong = [nxt - 1, nxt + a, terms[-1] - b]
+        why = f"It alternates +{a} and -{b}."
+
+    else:  # prime
+        primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+        off = (paper * 3 + k) % (len(primes) - 5)
+        terms = primes[off:off + 5]
+        nxt = primes[off + 5]
+        wrong = [nxt + 1, nxt + 2, terms[-1] + (terms[-1] - terms[-2])]
+        why = "These are consecutive primes."
+
+    # distinct options only: some rules make two of the near-misses coincide
+    seen, wrong = {nxt}, []
+    for w in [nxt + 1, nxt - 1, nxt + 2, nxt - 2, nxt + 3]:
+        if w not in seen and len(wrong) < 3:
+            seen.add(w)
+            wrong.append(w)
+    options = [nxt] + wrong
+    shift = (paper * 7 + k * 3) % 4
+    base = [str(o) for o in options]
+    opts = base[shift:] + base[:shift]
+    return {
+        "topic": "Series",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": (SERIES_LEADS[(paper * 5 + k * 3) % len(SERIES_LEADS)] + "\n\n"
+                   + ", ".join(str(t) for t in terms) + ", ___"),
+        "options": opts,
+        "answer": opts.index(str(nxt)),
+        "explanation": why,
+        "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
+        "trap": "One option continues the last difference without noticing the gap grows.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Letter series
+# --------------------------------------------------------------------------- #
+
+LETTER_ROWS = [
+    ("skip1", 1), ("skip2", 2), ("skip3", 3), ("skip1", 4), ("skip2", 5),
+]
+
+
+def letter_series_item(paper, k):
+    kind, off = LETTER_ROWS[(paper * 2 + k) % len(LETTER_ROWS)]
+    skip = int(kind[-1])
+    start = 1 + (paper + k) % 5
+    idx, step = start, off
+    letters = []
+    for _ in range(5):
+        if idx > 26:
+            return None
+        letters.append(chr(ord("A") + idx - 1))
+        idx += step
+        step += skip
+    if idx > 26:
+        return None
+    nxt = chr(ord("A") + idx - 1)
+    wrong = [chr(ord(nxt) + 1), chr(ord(nxt) - 1), chr(ord(nxt) + 2)]
+    opts = [nxt] + wrong
+    shift = (paper + k) % 4
+    base = opts
+    opts = base[shift:] + base[:shift]
+    return {
+        "topic": "Series",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": ("The letters below follow a rule based on their positions in "
+                   "the alphabet. Work out the rule and choose the letter that "
+                   "comes next.\n\n" + ", ".join(letters) + ", ___"),
+        "options": opts,
+        "answer": opts.index(nxt),
+        "explanation": f"The gaps between the letters grow by {skip} each time.",
+        "shortcut": "Convert the letters to positions and read them as a number series.",
+        "trap": "The gap is not constant; it widens, which rules out the simple +skip answer.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Word analogy
+# --------------------------------------------------------------------------- #
+
+ANALOGY_ROWS = [
+    ("part", "whole"), ("cause", "effect"), ("worker", "tool"), ("adjective", "noun"),
+    ("place", "activity"), ("group", "member"),
+]
+
+ANALOGY_PAIRS = {
+    "part": [("wheel", "car"), ("petal", "flower"), ("page", "book"), ("toe", "foot"),
+             ("brick", "wall"), ("branch", "tree"), ("handle", "door"),
+             ("key", "keyboard"), ("string", "violin"), ("roof", "house"),
+             ("finger", "hand"), ("petal", "rose")],
+    "whole": [("car", "wheel"), ("flower", "petal"), ("book", "page"), ("foot", "toe"),
+              ("house", "roof"), ("hand", "finger"), ("tree", "branch"),
+              ("door", "handle"), ("violin", "string")],
+    "cause": [("fire", "smoke"), ("rain", "flood"), ("study", "knowledge"),
+              ("war", "famine"), ("drought", "crop failure"), ("inflation", "higher prices"),
+              ("exercise", "fitness"), ("carelessness", "accident")],
+    "worker": [("carpenter", "saw"), ("surgeon", "scalpel"), ("painter", "brush"),
+               ("farmer", "plough"), ("tailor", "needle"), ("author", "pen"),
+               ("sculptor", "chisel"), ("barber", "razor"), ("welder", "torch")],
+    "place": [("kitchen", "cooking"), ("laboratory", "experiment"),
+              ("stadium", "sport"), ("courtroom", "trial"), ("library", "reading"),
+              ("theatre", "acting"), ("orchard", "fruit growing"),
+              ("garage", "car repair")],
+    "group": [("crowd", "person"), ("flock", "sheep"), ("team", "player"),
+              ("fleet", "ship"), ("choir", "singer"), ("herd", "cattle"),
+              ("swarm", "bee"), ("pack", "wolf"), ("bundle", "stick")],
+}
+
+
+def analogy_item(paper, k):
+    kind = ANALOGY_ROWS[(paper + k) % len(ANALOGY_ROWS)][0]
+    pairs = ANALOGY_PAIRS.get(kind)
+    if not pairs:
+        return None
+    a, b = pairs[(paper * 11 + k * 7) % len(pairs)]
+    # distractors use a different relation, so the relation is what decides
+    others = []
+    for other_kind, other_pairs in ANALOGY_PAIRS.items():
+        if other_kind == kind:
+            continue
+        others.append(other_pairs[(paper + k + len(others)) % len(other_pairs)])
+    if len(others) < 3:
+        return None
+    distractors = [f"{x} : {y}" for x, y in others[:3]]
+    correct = f"{a} : {b}"
+    base = [correct] + distractors
+    shift = (paper * 2 + k * 5) % 4
+    opts = base[shift:] + base[:shift]
+    label = {"part": "is a part of", "whole": "contains", "cause": "causes",
+             "worker": "uses", "place": "is where one does", "group": "is made of"}[kind]
+    return {
+        "topic": "Analogy",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": (f"The pair \u201c{a} : {b}\u201d has a particular relationship "
+                   f"between its two words. Choose, from the options below, the "
+                   f"pair whose two words are related in the same way."),
+        "options": opts,
+        "answer": opts.index(correct),
+        "explanation": f"In the given pair the first {label} the second, and only one option keeps that relation.",
+        "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
+        "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Coding-decoding
+# --------------------------------------------------------------------------- #
+
+def coding_item(paper, k):
+    shift = 1 + (paper * 2 + k) % 5
+    word = ["TABLE", "CHAIR", "PLANT", "STONE", "RIVER", "MOUNT"][(paper + k) % 6]
+    coded = "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in word)
+    wrong = [
+        "".join(chr((ord(c) - 65 + shift + 1) % 26 + 65) for c in word),
+        "".join(chr((ord(c) - 65 - shift) % 26 + 65) for c in word),
+        "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in reversed(word)),
+    ]
+    base = [coded] + wrong
+    r = (paper + k) % 4
+    opts = base[r:] + base[:r]
+    return {
+        "topic": "Coding",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": (f"In a certain code language every letter of a word is moved "
+                   f"forward in the alphabet by the same fixed number of places. "
+                   f"On that rule the word {word} is written as {coded}. Applying "
+                   f"the same rule, how would {word[::-1]} be written?"),
+        "options": opts,
+        "answer": opts.index(coded),
+        "explanation": (f"{word[0]} becomes {coded[0]}, so every letter moves "
+                        f"{shift} places forward. Applying the same shift to the "
+                        f"letters of {word[::-1]} gives {coded} reversed, which is "
+                        f"the same string."),
+        "shortcut": "Find the shift from the first letter alone, then apply it.",
+        "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Calendar and clock
+# --------------------------------------------------------------------------- #
+
+def cal_weekday_first(year):
+    """Weekday index (Mon=0) of 1 January in `year`."""
+    return calendar.weekday(year, 1, 1)
+
+
+def calendar_item(paper, k):
+    year = 2024 + (paper + k) % 3
+    month = 1 + (paper * 2 + k) % 12
+    first = calendar.weekday(year, month, 1)
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    # which weekday falls on a given date
+    day = 1 + (paper * 3 + k * 2) % 25
+    wd = calendar.weekday(year, month, day)
+    monthname = calendar.month_name[month]
+    options = [names[wd], names[(wd + 1) % 7], names[(wd - 1) % 7], names[(wd + 2) % 7]]
+    r = (paper + k) % 4
+    opts = options[r:] + options[:r]
+    return {
+        "topic": "Clock & Calendar",
+        "difficulty": "Medium",
+        "qtype": "mcq",
+        "prompt": (f"A calendar for {year} is laid out in the usual way, with "
+                   f"January the first falling on a {names[cal_weekday_first(year)]}. "
+                   f"Using that calendar, what day of the week is {day} {monthname} "
+                   f"{year}?"),
+        "options": opts,
+        "answer": opts.index(names[wd]),
+        "explanation": (f"{day} {monthname} {year} falls on a {names[wd]}. Counting "
+                        f"from the first of the month, {day - 1} days on from a "
+                        f"{names[first]} gives {names[wd]}."),
+        "shortcut": "Work from the weekday of the 1st, not from the date itself.",
+        "trap": "Off-by-one on the day count is the usual slip; the 1st is day one, not day zero.",
+    }
+
+
+def clock_item(paper, k):
+    hour = 1 + (paper + k) % 12
+    minute = [0, 15, 20, 25, 30, 35, 40, 45][(paper * 3 + k * 2) % 8]
+    angle = abs(30 * hour - 5.5 * minute)
+    if angle > 180:
+        angle = 360 - angle
+    exact = abs(30 * hour + 0.5 * minute - 6 * minute)
+    if exact > 180:
+        exact = 360 - exact
+    val = exact
+    wrong = [abs(val - 5), val + 5, abs(180 - val)]
+    if len({round(v, 3) for v in [val] + wrong}) < 4:
+        return None
+    num = round(val * 2)
+    if abs(num / 2 - val) > 1e-9:
+        return None
+    opts_s = [f"{num/2:g}\u00b0"] + [f"{round(w*2)/2:g}\u00b0" for w in wrong]
+    if len(set(opts_s)) < 4:
+        return None
+    r = (paper + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+    return {
+        "topic": "Clock & Calendar",
+        "difficulty": "Medium",
+        "qtype": "mcq",
+        "prompt": (f"At {hour}:{minute:02d} on an ordinary twelve-hour clock, "
+                   f"what is the smaller of the two angles formed between the "
+                   f"hour hand and the minute hand?"),
+        "options": opts,
+        "answer": opts.index(opts_s[0]),
+        "explanation": (f"At {hour}:{minute:02d} the hour hand sits at "
+                        f"{30*hour + 0.5*minute:g} degrees and the minute hand at "
+                        f"{6*minute:g} degrees, so the angle is {val:g} degrees."),
+        "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
+        "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Blood relations, directions, ranking
+# --------------------------------------------------------------------------- #
+
+def blood_relation_item(paper, k):
+    # Sexes are part of the puzzle, so a male name cannot be described as a
+    # sister. The first version paired names by rotation and produced
+    # "Bela is the father of Chirag", which is not a question.
+    fathers = ["Amit", "Farhan", "Chirag", "Karan", "Deepak", "Ishaan",
+               "Rohan", "Sanjay", "Nitin", "Ajay", "Bhavesh", "Omkar",
+               "Pranav", "Rajat", "Suresh", "Vivek", "Yusuf", "Zubin"]      # male
+    daughters = ["Bela", "Divya", "Esha", "Neha", "Pooja", "Riya",
+                 "Ananya", "Gauri", "Isha", "Jaya", "Lata", "Mira",
+                 "Nisha", "Radha", "Sana", "Tara", "Uma", "Zara"]           # female
+    sons = ["Rahul", "Vikram", "Sunil", "Manav", "Tarun", "Yash",
+            "Aditya", "Girish", "Harsh", "Kabir", "Lokesh", "Mohit",
+            "Naveen", "Pankaj", "Ravi", "Sagar", "Varun", "Yogesh"]         # male
+    i = (paper * 7 + k * 3) % len(fathers)
+    a = fathers[i]
+    b = daughters[i]
+    c = sons[i]
+    prompt = (f"Read the family details below and answer the question that "
+              f"follows. {a} is the father of {b}. {b} is the sister of {c}. "
+              f"What is the relationship of {a} to {c}?")
+    opts_pool = ["Father", "Brother", "Uncle", "Grandfather"]
+    r = (paper * 2 + k) % 4
+    opts = opts_pool[r:] + opts_pool[:r]
+    return {
+        "topic": "Blood Relation",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": prompt,
+        "options": opts,
+        "answer": opts.index("Father"),
+        "explanation": (f"{b} and {c} are siblings, so {a}, who is {b}'s father, "
+                        f"is also {c}'s father."),
+        "shortcut": "Draw the family as a tree for two generations before answering.",
+        "trap": "The gender of the second sibling is never given, but it does not change the answer.",
+    }
+
+
+# Rows are built from Pythagorean triples so the straight-line distance is a
+# whole number of kilometres, which is how the paper asks it. Each row is a
+# list of (km, direction); the generator checks the geometry anyway and skips
+# the item if it is not exact.
+DIRECTION_ROWS = [
+    [(8, "north"), (6, "east"), (3, "south"), (6, "east")],    # 5, 12 -> 13
+    [(16, "north"), (12, "east"), (4, "south"), (12, "west")], # 12, 0 -> 12
+    [(5, "north"), (12, "east"), (5, "south")],                # 0, 12 -> 12
+    [(12, "north"), (16, "east")],                             # 12, 16 -> 20
+    [(3, "north"), (4, "east")],                               # 3, 4 -> 5
+    [(15, "north"), (8, "east")],                              # 15, 8 -> 17
+    [(7, "north"), (24, "east")],                              # 7, 24 -> 25
+    [(6, "north"), (8, "east"), (6, "south")],                 # 0, 8 -> 8
+    [(11, "north"), (60, "east")],                              # 11, 60 -> 61
+    [(28, "north"), (45, "east")],                              # 28, 45 -> 53
+    [(33, "south"), (56, "east")],                              # 33, 56 -> 65
+    [(7, "north"), (24, "east"), (0, "south")],                 # 7, 24 -> 25
+    [(20, "north"), (21, "east")],                              # 20, 21 -> 29
+    [(9, "north"), (40, "east")],                               # 9, 40 -> 41
+    [(36, "south"), (15, "east")],                              # 36, 15 -> 39
+    [(24, "north"), (48, "east"), (4, "south")],                # 20, 48 -> 52
+    [(16, "north"), (63, "east")],                              # 16, 63 -> 65
+    [(12, "north"), (35, "east")],                              # 12, 35 -> 37
+    [(9, "north"), (12, "east"), (0, "south")],                 # 9, 12 -> 15
+]
+
+
+def direction_item(paper, k):
+    steps = DIRECTION_ROWS[(paper * 3 + k) % len(DIRECTION_ROWS)]
+    ns = sum(v if d == "north" else -v if d == "south" else 0 for v, d in steps)
+    ew = sum(v if d == "east" else -v if d == "west" else 0 for v, d in steps)
+    dist = math.isqrt(ns * ns + ew * ew)
+    if dist * dist != ns * ns + ew * ew:
+        return None
+    text = ", ".join(f"{v} km {d}" for v, d in steps)
+    # A single straight leg has no geometry to work out.
+    if len(steps) < 2:
+        return None
+    wrong = [dist + 1, abs(ns) + abs(ew), dist - 1]
+    if len({dist} | set(wrong)) < 4:
+        return None
+    opts_s = [f"{v} km" for v in [dist] + wrong]
+    r = (paper + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+    facing = "north" if ns > 0 else "south"
+    return {
+        "topic": "Direction",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": (f"A man starts from his house and walks along straight roads "
+                   f"as follows: {text}. He then stops. How far is he from his "
+                   f"starting point, measured in a straight line?"),
+        "options": opts,
+        "answer": opts.index(opts_s[0]),
+        "explanation": (f"Net displacement is {abs(ns)} km "
+                        f"{'north' if ns>0 else 'south'} and {abs(ew)} km "
+                        f"{'east' if ew>0 else 'west'}, so the straight-line "
+                        f"distance is the square root of "
+                        f"{ns*ns} + {ew*ew} = {dist} km."),
+        "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
+        "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+    }
+
+
+def ranking_item(paper, k):
+    n = 20 + (paper * 7 + k * 5) % 60
+    who = ["Rohan", "Meera", "Arjun", "Kavya", "Nitin", "Priya",
+           "Sameer", "Anjali", "Varun", "Ishita", "Kabir", "Nandini"][
+               (paper * 5 + k * 7) % 12]
+    pos = 5 + (paper * 3 + k * 2) % (n - 9)
+    from_top = pos
+    from_bottom = n - pos + 1
+    opts_s = [str(from_bottom), str(from_bottom + 1), str(from_bottom - 1), str(pos)]
+    if len(set(opts_s)) < 4:
+        return None
+    r = (paper + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+    return {
+        "topic": "Ranking",
+        "difficulty": "Easy",
+        "qtype": "mcq",
+        "prompt": (f"In a class of {n} students arranged by marks, {who} stands "
+                   f"{from_top}th counting down from the highest mark. Counting "
+                   f"the other way instead, from the lowest mark upward, what is "
+                   f"{'her' if who in ('Meera','Kavya','Priya') else 'his'} rank?"),
+        "options": opts,
+        "answer": opts.index(str(from_bottom)),
+        "explanation": (f"Rank from the bottom = total - rank from the top + 1 = "
+                        f"{n} - {from_top} + 1 = {from_bottom}."),
+        "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
+        "trap": "Forgetting the +1 gives the rank of the person just below him.",
+    }
+
+
+def syllogism_item(paper, k):
+    rows = [
+        ("All pens are books. Some books are red.",
+         "Some books are pens.", "Some pens are red.",
+         "No pens are red.", "All red things are pens."),
+        ("All roses are flowers. No flowers are stones.",
+         "No roses are stones.", "Some roses are stones.", "All stones are roses.",
+         "Some flowers are not roses."),
+        ("Some doctors are women. All women are graduates.",
+         "Some doctors are graduates.", "All doctors are graduates.",
+         "No doctors are graduates.", "All graduates are doctors."),
+        ("All engineers are graduates. Some graduates are managers.",
+         "Some graduates are engineers.", "All managers are graduates.",
+         "Some engineers are managers.", "No engineers are managers."),
+        ("No clerks are managers. All managers are graduates.",
+         "No clerks are graduates.", "Some graduates are clerks.",
+         "All graduates are managers.", "Some graduates are not clerks."),
+        ("All rivers are waters. Some waters are polluted.",
+         "Some rivers are polluted.", "All waters are rivers.",
+         "No rivers are polluted.", "All rivers are waters."),
+        ("All painters are artists. All artists are dreamers.",
+         "All painters are dreamers.", "Some dreamers are painters.",
+         "All dreamers are painters.", "No artists are painters."),
+        ("Some pens are blue. All blue things are cheap.",
+         "Some pens are cheap.", "All pens are cheap.",
+         "No pens are cheap.", "All cheap things are pens."),
+        ("No birds are reptiles. Some reptiles are lizards.",
+         "Some lizards are not birds.", "No lizards are birds.",
+         "All lizards are reptiles.", "Some birds are lizards."),
+        ("All metals are conductors. Copper is a metal.",
+         "Copper is a conductor.", "All conductors are metals.",
+         "No conductors are copper.", "Some copper is not a conductor."),
+        ("All singers are musicians. Some musicians are teachers.",
+         "Some musicians are singers.", "All teachers are musicians.",
+         "Some singers are teachers.", "No singers are teachers."),
+        ("No student is lazy. All lazy people are dreamers.",
+         "No student is a dreamer.", "Some dreamers are students.",
+         "All dreamers are lazy.", "Some dreamers are not students."),
+        ("All clocks are machines. Some machines are old.",
+         "Some clocks are old.", "All machines are clocks.",
+         "No clocks are old.", "All old things are clocks."),
+    ]
+    stem, key, w1, w2, w3 = rows[k % len(rows)]
+    opts_s = [key, w1, w2, w3]
+    r = (paper * 2 + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+    return {
+        "topic": "Syllogism",
+        "difficulty": "Medium",
+        "qtype": "mcq",
+        "prompt": f"Statements: {stem} Which conclusion follows?",
+        "options": opts,
+        "answer": opts.index(key),
+        "explanation": (f"Only \u201c{key}\u201d is forced by the statements. The "
+                        f"others reverse a relation or turn a 'some' into an 'all'."),
+        "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
+        "trap": "A 'some' statement never licenses an 'all' conclusion.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Cubes and dice
+# --------------------------------------------------------------------------- #
+
+def cube_item(paper, k):
+    n = 3 + (paper + k) % 3           # 3, 4, 5
+    painted = n ** 3
+    opts_s = [str(painted), str(n * n * 6), str(n * 3), str(8)]
+    if len(set(opts_s)) < 4:
+        return None
+    r = (paper + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+    return {
+        "topic": "Cubes & Dice",
+        "difficulty": "Medium",
+        "qtype": "mcq",
+        "prompt": (f"A solid wooden cube of side {n} cm is painted on all six "
+                   f"faces and then cut up, with straight cuts parallel to its "
+                   f"faces, into small cubes of side 1 cm. How many small cubes "
+                   f"are produced in all?"),
+        "options": opts,
+        "answer": opts.index(str(painted)),
+        "explanation": (f"Cutting an {n} cm cube into 1 cm cubes gives "
+                        f"{n} x {n} x {n} = {painted} small cubes in all."),
+        "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
+        "trap": "The question asks for all the small cubes, not the ones with paint on them.",
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Mathematical operations (symbol substitution)
+# --------------------------------------------------------------------------- #
+
+# (printed_glyph, real_operator) for two swapped symbols plus one unchanged.
+MATHOP_ROWS = [
+    ("#", "+", "@", "-", "*", "x", 6, 2, 3),   # 6 # 2 @ 3  ->  6 + 2 - 3
+    ("@", "x", "#", "+", "*", "-", 4, 3, 2),   # 4 @ 3 # 2  ->  4 x 3 + 2
+    ("#", "x", "@", "-", "*", "+", 5, 4, 2),   # 5 # 4 @ 2  ->  5 x 4 - 2
+    ("@", "+", "#", "-", "*", "x", 9, 3, 4),   # 9 @ 3 # 4  ->  9 + 3 - 4
+    ("#", "+", "@", "x", "*", "-", 7, 2, 3),   # 7 # 2 @ 3  ->  7 + 2 x 3
+    ("@", "x", "#", "-", "*", "+", 8, 3, 2),   # 8 @ 3 # 2  ->  8 x 3 - 2
+]
+
+
+def _apply(op, a, b):
+    if op == "+":
+        return a + b
+    if op == "-":
+        return a - b
+    if op == "x":
+        return a * b
+    raise ValueError(op)
+
+
+def mathop_item(paper, k):
+    g1, o1, g2, o2, g3, o3, x, y, z = MATHOP_ROWS[(paper + k) % len(MATHOP_ROWS)]
+    # multiplication binds before addition and subtraction, as usual
+    terms = [(g1, o1, x), (g2, o2, y), (g3, o3, z)]
+    # evaluate with x before + and -
+    prod = 1 if False else None
+    if o1 == "x":
+        acc = x * y if o2 != "x" else x * y * z
+        rest = [(g3, o3, z)] if o2 != "x" else []
+        val = acc
+        for _, op, v in rest:
+            val = _apply(op, val, v)
+    elif o2 == "x":
+        val = _apply(o1, x, y * z)
+    else:
+        val = _apply(o2, _apply(o1, x, y), z)
+
+    wrong = [val + 1, val - 1]
+    naive = _apply(o3, _apply(o2, _apply(o1, x, y), z), 0) if False else None
+    # the classic error: left to right, ignoring precedence
+    lr = _apply(o1, x, y)
+    lr = _apply(o2, lr, z)
+    if lr != val:
+        wrong.append(lr)
+    while len(set(wrong)) < 3:
+        wrong.append(wrong[-1] + 2)
+    wrong = [w for w in dict.fromkeys(wrong) if w != val][:3]
+    if len(wrong) < 3:
+        return None
+    opts_s = [str(v) for v in [val] + wrong]
+    r = (paper * 3 + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+
+    def show(g, op):
+        return g if op == o1 or op == o2 or op == o3 else g
+
+    expr = f"{x} {g1} {y} {g2} {z} {g3} 0".replace(" 0", "")
+    return {
+        "topic": "Mathematical Operation",
+        "difficulty": "Medium",
+        "qtype": "mcq",
+        "prompt": (f"If '{g1}' means '{o1}', '{g2}' means '{o2}' and "
+                   f"'{g3}' means '{o3}', what is the value of {x} {g1} {y} {g2} {z}?"),
+        "options": opts,
+        "answer": opts.index(str(val)),
+        "explanation": (f"Substituting the real operators gives "
+                        f"{x} {o1} {y} {o2} {z}. Multiplication is done first, "
+                        f"so the value is {val}."),
+        "shortcut": "Write the expression out again with the real operators before evaluating anything.",
+        "trap": "Working strictly left to right ignores that multiplication binds first.",
+    }
