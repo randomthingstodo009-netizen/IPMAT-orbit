@@ -65,11 +65,19 @@ PAPERS = {
     },
 }
 
+# (paper section key, short label, long label, qtype, count, minutes).
+# The key must be the kebab-case form the rest of the bank uses -- the sat
+# screen looks the pattern's per-section marking rules up by this key, so a
+# label like "QA (SA)" silently loses the pattern and falls back to defaults.
 SECTIONS = [
-    ("QA (SA)", "QA (SA)", "Quantitative Ability — Short Answer", "sa", 15, 40),
-    ("QA (MCQ)", "QA (MCQ)", "Quantitative Ability — MCQ", "mcq", 30, 40),
-    ("VARC", "VARC", "Verbal Ability & Reading Comprehension", "mixed", 45, 40),
+    ("qa-sa", "QA (SA)", "Quantitative Ability — Short Answer", "sa", 15, 40),
+    ("qa-mcq", "QA (MCQ)", "Quantitative Ability — MCQ", "mcq", 30, 40),
+    ("varc", "VARC", "Verbal Ability & Reading Comprehension", "mixed", 45, 40),
 ]
+
+# The item's own coarse `section` field, which the rest of the bank sets to
+# QA or VARC and build_pages.py counts on.
+ITEM_SECTION = {"qa-sa": "QA", "qa-mcq": "QA", "varc": "VARC"}
 
 
 def norm(text: str) -> str:
@@ -120,10 +128,8 @@ def build_items(paper: int):
     items = qa + varc
     for it in items:
         # qa_engine sets its own section labels; varc_engine's are already right.
-        if it["id"].startswith(f"ind{paper}-sa") or it["id"].startswith(f"ind{paper}-mcq"):
-            it["section"] = "QA (SA)" if "-sa-" in it["id"] else "QA (MCQ)"
-        else:
-            it["section"] = "VARC"
+        it["section"] = ("qa-sa" if "-sa-" in it["id"]
+                         else "qa-mcq" if "-mcq-" in it["id"] else "varc")
     return items
 
 
@@ -131,6 +137,18 @@ def validate(paper: int, items, existing_prompts, existing_ids):
     problems = []
     if len(items) != 90:
         problems.append(f"{len(items)} items, expected 90")
+
+    # A jumble must be typed 'pj', not 'sa': the runner gives 'pj' the
+    # five-digit prompt and no negative marking, and 'sa' the number pad and
+    # the SA penalty. The two look identical in the review screen, so guard it.
+    jumbles = [i for i in items if "Para-jumbles" in i.get("tags", [])]
+    if len(jumbles) != 5:
+        problems.append(f"{len(jumbles)} para-jumbles, expected 5")
+    for j in jumbles:
+        if j["qtype"] != "pj":
+            problems.append(f"{j['id']}: jumble typed {j['qtype']!r}, expected 'pj'")
+        if not re.fullmatch(r"\d{5}", str(j.get("answerText", ""))):
+            problems.append(f"{j['id']}: jumble key {j.get('answerText')!r} is not five digits")
 
     by_sec = Counter(i["section"] for i in items)
     for key, _s, _l, _q, want, _d in SECTIONS:
@@ -151,7 +169,9 @@ def validate(paper: int, items, existing_prompts, existing_ids):
         if not it.get("explanation", "").strip():
             problems.append(f"{qid}: empty explanation")
 
-        if it["qtype"] == "sa":
+        if it["qtype"] in ("sa", "pj"):
+            # 'pj' is a typed answer exactly like 'sa' -- a five-digit order --
+            # and carries no options, so it belongs on this branch.
             key = str(it.get("answerText", "")).strip()
             if not key.isdigit():
                 problems.append(f"{qid}: short-answer key {key!r} is not digits")
@@ -174,7 +194,7 @@ def validate(paper: int, items, existing_prompts, existing_ids):
     # The caselet: exactly five items in QA (MCQ) share one passage. Reading
     # comprehension items carry passages too, so restrict the count to the
     # quant section or the check means nothing.
-    di = [i for i in items if i.get("passage") and i["section"] == "QA (MCQ)"]
+    di = [i for i in items if i.get("passage") and i["section"] == "qa-mcq"]
     if len(di) != 5:
         problems.append(f"{len(di)} items carry a caselet, expected 5")
     if len({i["passage"] for i in di}) > 1:
@@ -319,9 +339,8 @@ def main() -> int:
                     data["bank"].pop(qid, None)
         data["papers"] = [p for p in data["papers"] if p["id"] not in old_ids]
     for it in new_items:
-        coarse = "VARC" if it["section"] == "VARC" else "QA"
         bank[it["id"]] = {k: v for k, v in it.items() if k != "section"}
-        bank[it["id"]]["section"] = coarse
+        bank[it["id"]]["section"] = ITEM_SECTION[it["section"]]
     data["papers"].extend(new_papers)
     DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
                     encoding="utf-8")

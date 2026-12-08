@@ -1240,7 +1240,12 @@ def build_varc(paper: int) -> list[dict]:
         items.append({
             "id": f"ind{paper}-varc-{len(items) + 1:02d}",
             "section": "VARC",
-            "qtype": "sa" if "answerText" in spec else "mcq",
+            # A paragraph jumble is its own qtype in this app: 'pj' gives the
+            # candidate the "type the five-digit order" prompt and, crucially,
+            # no negative marking. Typing it as 'sa' looks identical in the
+            # review screen but means a blank jumble costs -1 on Save & Next.
+            "qtype": ("pj" if kind == "jumble"
+                      else "sa" if "answerText" in spec else "mcq"),
             "topic": spec["topic"],
             "difficulty": "medium",
             "prompt": spec["prompt"],
