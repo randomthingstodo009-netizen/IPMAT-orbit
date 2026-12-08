@@ -37502,7 +37502,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q01",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 3 and g(x) = x^2, what is f(g(3))?",
+      "prompt": "A courier firm charges a base fee of Rs 3 per parcel and then Rs 2 for every kilometre the parcel travels, so the charge on a run of x kilometres is f(x) = 2x + 3. A second rule applies first: local deliveries are pooled into blocks of length g(x) = x^2 kilometres before the charge is worked out. For a run of 3 kilometres, what does the firm charge, f(g(3))?",
       "options": [
         "81",
         "21",
@@ -37510,7 +37510,7 @@ window.ORBIT_CONFIG = {
         "12"
       ],
       "answer": 1,
-      "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 2 x 9 + 3 = 21.\nShortcut: Right-to-left: the inner function acts first.\nExam Trap: 81 is g(f(3)), which is a different composition.",
+      "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 2 x 9 + 3 = 21.\nShortcut: Right-to-left: the pooling rule acts first.\nExam Trap: 81 is g(f(3)), which applies the rules in the wrong order.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37518,7 +37518,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q02",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 3 and g(x) = x^2, what is g(f(3))?",
+      "prompt": "A workshop bills by the hour: the first rule sets the hours worked from a job number as h(x) = 2x + 3, and a second rule converts hours to a flat charge by squaring them, s(h) = h^2. A supervisor who applies the two rules in that order to a job numbered 3 is computing s(h(3)). What is that value?",
       "options": [
         "21",
         "81",
@@ -37526,7 +37526,7 @@ window.ORBIT_CONFIG = {
         "24"
       ],
       "answer": 1,
-      "explanation": "Key Concept: g(f(3)) applies f first, then squares the result.\nStep-by-Step Solution: f(3) = 9, then g of that is 81.\nShortcut: Left function outermost: f acts first here.\nExam Trap: 21 is the reverse composition f(g(3)).",
+      "explanation": "Key Concept: s(h(3)) applies h first, then squares the result.\nStep-by-Step Solution: h(3) = 9, then s of that is 81.\nShortcut: The outer rule is named first but acts last.\nExam Trap: 21 is the reverse order, squaring the job number before converting it to hours.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37534,7 +37534,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q03",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 3, what is f inverse of 13?",
+      "prompt": "A taxi tariff charges f(x) = 2x + 3 rupees for a trip of x kilometres. A passenger's receipt shows a total of 13 rupees and the fare was recorded without the distance. Working back from the receipt, how many kilometres was the trip?",
       "options": [
         "8",
         "13",
@@ -37542,7 +37542,7 @@ window.ORBIT_CONFIG = {
         "10"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving y = 2x + 3 for x gives x = (y - 3)/2; at y = 13, x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 13 is the input, not the output - the inverse question swaps them.",
+      "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving 2x + 3 = 13 gives x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 13 is the receipt total, not the distance - the question runs the tariff backwards.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37550,7 +37550,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q04",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^2 for x >= 0, what is f inverse of 9?",
+      "prompt": "A cooling fan's output is modelled as f(x) = x^2 for x >= 0, where x is the setting in whole units. The measured output is 9. Because the model only ever reports non-negative outputs, the reading has a single setting behind it. Which setting produces that output?",
       "options": [
         "3",
         "9",
@@ -37558,7 +37558,7 @@ window.ORBIT_CONFIG = {
         "-3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: f inverse of 9 is the non-negative number whose square is 9, which is 3.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
+      "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: The setting whose square is 9 is 3.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37566,7 +37566,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q05",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 3, what is f(f(1))?",
+      "prompt": "A phone plan charges f(x) = 2x + 3 rupees where x is the number of top-ups already bought, and every new top-up is itself priced by the same rule applied to the previous bill. Starting from one top-up, the bill is f(f(1)). What is that amount, in rupees?",
       "options": [
         "13",
         "5",
@@ -37582,7 +37582,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q06",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^3 + 4 x, then f is",
+      "prompt": "A signal's distortion is modelled as f(x) = x^3 + 4x, where x is the signed offset of the carrier in kilohertz. The engineers must know how the distortion behaves when the offset is reversed, because a mirror-image channel will carry the same signal. Under that reversal the distortion function is",
       "options": [
         "both even and odd",
         "even",
@@ -37590,7 +37590,7 @@ window.ORBIT_CONFIG = {
         "odd"
       ],
       "answer": 3,
-      "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 3x = -f(x), so the function is odd.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
+      "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 4x = -f(x), so the distortion simply flips sign.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37598,7 +37598,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q07",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^4 - 2x^2 + 9, then f(-x) - f(x) equals",
+      "prompt": "A bridge's load deflection is f(x) = x^4 - 2x^2 + 9 millimetres, where x is the distance from the centre measured either way along the span. An inspector compares the reading taken 1 metre to the left of the centre with the reading at the same distance to the right, and records the difference f(-x) - f(x). What must that difference be?",
       "options": [
         "2",
         "14",
@@ -37614,7 +37614,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q08",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the domain of f(x) = sqrt(x - 5)?",
+      "prompt": "A sensor outputs f(x) = sqrt(x - 5) volts, where x is the ambient temperature in degrees. Physically the sensor cannot report an imaginary reading, so only those temperatures that leave the quantity under the root non-negative are usable. Over what set of temperatures does the sensor work?",
       "options": [
         "x > 5",
         "x >= 5",
@@ -37622,7 +37622,7 @@ window.ORBIT_CONFIG = {
         "all real x"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 5 >= 0, so x >= 5.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 5 excludes the endpoint, where the root is exactly zero.",
+      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 5 >= 0, so x >= 5.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 5 excludes the endpoint, where the root is exactly zero and the sensor still reads.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37630,7 +37630,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q09",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the domain of f(x) = 1/(x - 9)?",
+      "prompt": "A gauge reports f(x) = 1/(x - 9) units of pressure for a dial reading x. At one particular reading the division cannot be carried out at all, so the instrument must be blanked there. Over what set of readings does the gauge give a number?",
       "options": [
         "x >= 9",
         "all real x",
@@ -37638,7 +37638,7 @@ window.ORBIT_CONFIG = {
         "all real x except 9"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 9 is zero at x = 9, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 9 discards half the line, which the function happily accepts.",
+      "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 9 is zero at x = 9, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 9 discards half the readings, which the gauge happily reports.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37646,7 +37646,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q10",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the range of f(x) = x^2 - 4x + 7?",
+      "prompt": "A delivery drone's flight time in minutes is modelled as f(x) = x^2 - 4x + 7, where x is the payload index. Operations need the floor of this model, because a flight cannot be scheduled for less time than the model ever predicts. What is the range of achievable flight times?",
       "options": [
         "y > 3",
         "y >= 7",
@@ -37662,7 +37662,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q11",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "For what value of k is f(x) = 2x + k a one-to-one function from the reals to the reals?",
+      "prompt": "A toll system charges f(x) = 2x + k rupees for a trip of x kilometres, where k is a fixed levy that the authority may set to any real value. Auditors require that no two different distances ever produce the same charge, so that a receipt identifies a trip uniquely. For which values of k does the tariff meet that requirement?",
       "options": [
         "only k > 0",
         "only k = 0",
@@ -37678,15 +37678,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q12",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x + 3 and g(x) = x - 3, what is f(g(x))?",
+      "prompt": "Two deductions are applied to a salary of x rupees. The first is a flat g(x) = x - 3 for a welfare fund, and the second takes 2 times whatever remains, f(y) = 2y + 3. The payroll software applies the welfare deduction first and the percentage second, which is f(g(x)). What expression does the net figure follow?",
       "options": [
-        "2x - 6 + 3",
-        "2x + 3",
         "2x - 3",
-        "2x - 6 - 3"
+        "2x + 3",
+        "2x - 6",
+        "2x - 9"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 2(x - 3) + 3 = 2x - 6 + 3.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 2x + 3 forgets to distribute the coefficient over the inner subtraction.",
+      "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 2(x - 3) + 3 = 2x - 6 + 3 = 2x - 3.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 2x + 3 forgets to distribute the coefficient over the inner subtraction.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37694,7 +37694,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q13",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^2 and g(x) = 2x + 3, what is f(g(x))?",
+      "prompt": "A packaging line first converts a carton count to a weight by g(x) = 2x + 3 kilograms, and a pricing rule then squares that weight to give a shipping band, f(w) = w^2. The clerk applies the conversion and then the pricing, which is f(g(x)). What is the resulting expression?",
       "options": [
         "4x^2 + 9",
         "2x^2 + 3",
@@ -37702,7 +37702,7 @@ window.ORBIT_CONFIG = {
         "2x + 3"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: f(g(x)) = (2x + 3)^2, which expands to 4x^2 + 12x + 9.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 4x^2 + 9 drops the cross term, which is not zero here.",
+      "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: The band is (2x + 3)^2, which expands to 4x^2 + 12x + 9.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 4x^2 + 9 drops the cross term, which is not zero here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37710,7 +37710,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q14",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "A function is defined by f(x) = 2x for x < 0 and f(x) = x + 3 for x >= 0. What is f(-2) + f(2)?",
+      "prompt": "A conveyor's speed is defined in two ranges: below zero the belt reverses and the speed is f(x) = 2x, while at or above zero the reading is f(x) = x + 3, both in units per minute. A maintenance log records the readings at x = -2 and at x = 2. What is the sum of the two recorded speeds, f(-2) + f(2)?",
       "options": [
         "1",
         "9",
@@ -37726,7 +37726,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q15",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 4 - x, what is f(f(x))?",
+      "prompt": "A locker's combination step is f(x) = 4 - x: it takes the current dial value and subtracts it from a fixed number. A trainee turns the same step twice in a row and is asked what the dial reads afterwards. The result of the two turns, f(f(x)), is",
       "options": [
         "3 + x",
         "0",
@@ -37742,7 +37742,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q16",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^2 - 2x, what is f(x + 1) - f(x)?",
+      "prompt": "A cost model is f(x) = x^2 - 2x rupees for x units. The finance team needs the extra cost of making one more unit, which is the difference f(x + 1) - f(x) between consecutive order sizes. What is that marginal cost?",
       "options": [
         "2x + 1",
         "2x - 2",
@@ -37758,7 +37758,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q17",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x + 3) = x^2, what is f(0)?",
+      "prompt": "A billing rule is written only in the shifted form f(x + 3) = x^2, because the meter always starts 3 units into the cycle. The auditor needs the tariff at a reading of zero. What is f(0)?",
       "options": [
         "0",
         "9",
@@ -37774,7 +37774,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q18",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If [x] denotes the greatest integer not exceeding x, what is [7/2] + [-3/2]?",
+      "prompt": "A till rounds every transaction down to whole rupees: if [x] denotes the greatest whole number not exceeding x, the amount banked is [x]. A day's two closing balances are 7/2 and -3/2, and the accountant needs the total actually banked from them. What is [7/2] + [-3/2]?",
       "options": [
         "1",
         "2",
@@ -37790,7 +37790,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q19",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = (x - 3)/2, what is f inverse of 3?",
+      "prompt": "A workshop's hourly rate is quoted through a two-step scale: the rate for a job taking x hours is f(x) = (x - 3)/2. A customer was charged a rate of 3 units and wants to know the job length that produced it. Working backwards, how many hours did the job take?",
       "options": [
         "9",
         "3",
@@ -37798,7 +37798,7 @@ window.ORBIT_CONFIG = {
         "1.5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving y = (x - 3)/2 gives x = 2y + 3; at y = 3 that is 6 + 3 = 9.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 3 assumes f fixes that input, which it does not.",
+      "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving 3 = (x - 3)/2 gives x = 2(3) + 3 = 9.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 3 assumes the scale fixes that input, which it does not.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37806,7 +37806,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q20",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the range of f(x) = |x - 2|?",
+      "prompt": "A weighing scale reports the error of a parcel as f(x) = |x - 2| grams, where x is the true weight and 2 grams is the calibration weight the scale was set against. The quality team needs to know what error readings the scale can ever display. What is their range?",
       "options": [
         "y > 0",
         "y >= 0",
@@ -37814,7 +37814,7 @@ window.ORBIT_CONFIG = {
         "y >= 2"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest value is 0 at x = 2, and every larger value is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 2 confuses the centre of the modulus with its minimum value.",
+      "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest reading is 0, at the calibration weight x = 2, and every larger reading is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 2 confuses the calibration weight with the smallest error reading.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37822,7 +37822,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q21",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 2x and g(x) = x + 3, what is f(g(x)) - g(f(x))?",
+      "prompt": "Two clerks total an invoice in different orders. The first doubles the amount and then adds a Rs 3 fee, giving f(g(x)); the second adds the fee and then doubles, giving g(f(x)), where g(x) = x + 3 and f(x) = 2x. The supervisor wants the gap between the two totals recorded as a check. What is f(g(x)) - g(f(x))?",
       "options": [
         "3",
         "0",
@@ -37830,7 +37830,7 @@ window.ORBIT_CONFIG = {
         "6"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 2(x + 3) = 2x + 6, and g(f(x)) = 2x + 3, so the difference is 3.\nShortcut: Expand both compositions and subtract.\nExam Trap: Zero would mean the two functions commute, which is exactly what this tests.",
+      "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 2(x + 3) = 2x + 6, and g(f(x)) = 2x + 3, so the gap is 3.\nShortcut: Expand both orders and subtract.\nExam Trap: Zero would mean the two orders always agree, which is exactly what this tests.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37838,7 +37838,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q22",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(n) = n + 2 for every integer n, and f(f(n)) = 13, what is n?",
+      "prompt": "A loyalty scheme adds 2 points each time a card is presented, so after n presentations the card holds f(n) = n + 2 points. A card that has been presented n times is then presented again as part of a promotion that applies the same rule to the total, giving f(f(n)) = 13. How many presentations had the card already had?",
       "options": [
         "2",
         "13",
@@ -37854,7 +37854,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q23",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^3 + 1 x^2, then f(x) + f(-x) equals",
+      "prompt": "A lens's aberration is modelled as f(x) = x^3 + 1x^2 for a signed offset x. A test rig measures the aberration at +x and at -x and adds the two readings to remove any dependence on direction. What is f(x) + f(-x)?",
       "options": [
         "0",
         "2x^3",
@@ -37870,7 +37870,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q24",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = sqrt(x) and g(x) = 9 - x, for what values of x is f(g(x)) defined?",
+      "prompt": "A thermometer feeds a square-root gauge: the gauge reports sqrt(x) volts, and the probe converts temperature to a raw reading of g(x) = 9 - x. The gauge can only be connected where its own input is real, so the technician has to state the temperature range over which f(g(x)) is defined. Which range is it?",
       "options": [
         "x <= 9",
         "x >= 9",
@@ -37878,7 +37878,7 @@ window.ORBIT_CONFIG = {
         "x >= 0"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 9 - x must be non-negative, so x <= 9.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to f alone and ignores what g produces.",
+      "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 9 - x must be non-negative, so x <= 9.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to the gauge alone and ignores what the probe produces.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37886,7 +37886,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q25",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "How many values of x satisfy x^2 - 4x + 4 = 9?",
+      "prompt": "A sound desk's loudness curve is f(x) = x^2 - 4x + 4 decibels for a dial setting x. An engineer wants the trigger threshold of 9 decibels, and the desk will arm at every dial setting that produces it. How many such settings are there?",
       "options": [
         "0",
         "1",
@@ -37894,7 +37894,7 @@ window.ORBIT_CONFIG = {
         "4"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 2)^2 = 9 gives x = 2 + 3 and x = 2 - 3: two distinct solutions.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One solution would need the right-hand side to be zero.",
+      "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 2)^2 = 9 gives x = 2 + 3 and x = 2 - 3: two distinct settings.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One setting would need the threshold to sit exactly at the curve's minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37902,9 +37902,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q26",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = 2x + 3, what is f(f(2))?",
+      "prompt": "A parking app charges f(x) = 2x + 3 rupees for x hours and applies the same tariff again to the first bill as an evening surcharge, so a two-hour stay costs f(f(2)). What does the app charge, in rupees?",
       "answerText": "17",
-      "explanation": "Key Concept: Compose the function with itself: evaluate the inner call, then feed it back.\nStep-by-Step Solution: f(2) = 7, then f of that is 17.\nShortcut: Two evaluations, not one.\nExam Trap: 7 is f(2) alone.",
+      "explanation": "Key Concept: Compose the function with itself: evaluate the inner call, then feed it back.\nStep-by-Step Solution: f(2) = 7, then f of that is 17.\nShortcut: Two evaluations, not one.\nExam Trap: 7 is the first bill alone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37912,9 +37912,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q27",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = 2x + 3, for what value of x is f(x) = 11?",
+      "prompt": "A courier bills f(x) = 2x + 3 rupees for a run of x kilometres. A receipt shows 11 rupees and the distance column is blank. How many kilometres was the run?",
       "answerText": "4",
-      "explanation": "Key Concept: Solve the linear equation rather than guessing at inputs.\nStep-by-Step Solution: 2x + 3 = 11 gives 2x = 8, so x = 4.\nShortcut: Subtract the constant, then divide by the coefficient.\nExam Trap: Entering 11 confuses the output with the input.",
+      "explanation": "Key Concept: Solve the linear equation rather than guessing at inputs.\nStep-by-Step Solution: 2x + 3 = 11 gives 2x = 8, so x = 4.\nShortcut: Subtract the constant, then divide by the coefficient.\nExam Trap: Entering 11 confuses the bill with the distance.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37922,7 +37922,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q28",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "What is the smallest value of f(x) = x^2 - 4x + 7?",
+      "prompt": "A factory's daily output is modelled as f(x) = x^2 - 4x + 7 units for a staffing level x. The planning sheet asks for the lowest output the model ever predicts, so a floor can be set. What is that smallest value?",
       "answerText": "3",
       "explanation": "Key Concept: Complete the square to read the vertex value directly.\nStep-by-Step Solution: f(x) = (x - 2)^2 + 3, whose smallest value is 3.\nShortcut: The vertex value is the constant left after completing the square.\nExam Trap: The constant term of the original expression is not the minimum.",
       "section": "QA",
@@ -37932,9 +37932,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q29",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = x^2 for x >= 0 and g(x) = x + 3, what is f(g(-3))?",
+      "prompt": "A pump's flow is f(x) = x^2 litres per minute for x >= 0, where x is the dial setting, and a filter delays the dial by g(x) = x + 3. A technician sets the dial to -3 to compensate. What flow, in litres per minute, does the pump deliver, f(g(-3))?",
       "answerText": "0",
-      "explanation": "Key Concept: Evaluate the inner function first, then apply the outer one.\nStep-by-Step Solution: g(-3) = 0, and f(0) = 0.\nShortcut: Inner first, and note that zero is inside the stated domain.\nExam Trap: 9 is f evaluated at the shift rather than at g's output.",
+      "explanation": "Key Concept: Evaluate the inner function first, then apply the outer one.\nStep-by-Step Solution: g(-3) = 0, and f(0) = 0.\nShortcut: Inner first, and note that zero is inside the stated domain.\nExam Trap: 9 is f evaluated at the delay rather than at the delay's output.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37942,9 +37942,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m1-q30",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = 2 - x, what is f(f(2))?",
+      "prompt": "A vending machine's change drawer applies the step f(x) = 2 - x to the balance every time a note is inserted, where x is the current balance. A note is inserted, bringing the balance to 2, and the same step is then applied to the result. What balance does the drawer hold afterwards, f(f(2))?",
       "answerText": "2",
-      "explanation": "Key Concept: This function is its own inverse, so composing it twice returns the input.\nStep-by-Step Solution: f(2) = 0, then f(0) = 2.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Returning zero stops after the inner evaluation.",
+      "explanation": "Key Concept: This function is its own inverse, so composing it twice returns the input.\nStep-by-Step Solution: f(2) = 0, then f(0) = 2.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Returning zero stops after the inner step.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37952,7 +37952,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q01",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 3x + 4 and g(x) = x^2, what is f(g(3))?",
+      "prompt": "A courier firm charges a base fee of Rs 4 per parcel and then Rs 3 for every kilometre the parcel travels, so the charge on a run of x kilometres is f(x) = 3x + 4. A second rule applies first: local deliveries are pooled into blocks of length g(x) = x^2 kilometres before the charge is worked out. For a run of 3 kilometres, what does the firm charge, f(g(3))?",
       "options": [
         "31",
         "169",
@@ -37960,7 +37960,7 @@ window.ORBIT_CONFIG = {
         "27"
       ],
       "answer": 0,
-      "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 3 x 9 + 4 = 31.\nShortcut: Right-to-left: the inner function acts first.\nExam Trap: 169 is g(f(3)), which is a different composition.",
+      "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 3 x 9 + 4 = 31.\nShortcut: Right-to-left: the pooling rule acts first.\nExam Trap: 169 is g(f(3)), which applies the rules in the wrong order.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37968,7 +37968,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q02",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 3x + 4 and g(x) = x^2, what is g(f(3))?",
+      "prompt": "A workshop bills by the hour: the first rule sets the hours worked from a job number as h(x) = 3x + 4, and a second rule converts hours to a flat charge by squaring them, s(h) = h^2. A supervisor who applies the two rules in that order to a job numbered 3 is computing s(h(3)). What is that value?",
       "options": [
         "31",
         "169",
@@ -37976,7 +37976,7 @@ window.ORBIT_CONFIG = {
         "39"
       ],
       "answer": 1,
-      "explanation": "Key Concept: g(f(3)) applies f first, then squares the result.\nStep-by-Step Solution: f(3) = 13, then g of that is 169.\nShortcut: Left function outermost: f acts first here.\nExam Trap: 31 is the reverse composition f(g(3)).",
+      "explanation": "Key Concept: s(h(3)) applies h first, then squares the result.\nStep-by-Step Solution: h(3) = 13, then s of that is 169.\nShortcut: The outer rule is named first but acts last.\nExam Trap: 31 is the reverse order, squaring the job number before converting it to hours.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -37984,7 +37984,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q03",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 3x + 4, what is f inverse of 19?",
+      "prompt": "A taxi tariff charges f(x) = 3x + 4 rupees for a trip of x kilometres. A passenger's receipt shows a total of 19 rupees and the fare was recorded without the distance. Working back from the receipt, how many kilometres was the trip?",
       "options": [
         "5",
         "19",
@@ -37992,7 +37992,7 @@ window.ORBIT_CONFIG = {
         "15"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving y = 3x + 4 for x gives x = (y - 4)/3; at y = 19, x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 19 is the input, not the output - the inverse question swaps them.",
+      "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving 3x + 4 = 19 gives x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 19 is the receipt total, not the distance - the question runs the tariff backwards.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38000,7 +38000,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q04",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^2 for x >= 0, what is f inverse of 16?",
+      "prompt": "A cooling fan's output is modelled as f(x) = x^2 for x >= 0, where x is the setting in whole units. The measured output is 16. Because the model only ever reports non-negative outputs, the reading has a single setting behind it. Which setting produces that output?",
       "options": [
         "8",
         "16",
@@ -38008,7 +38008,7 @@ window.ORBIT_CONFIG = {
         "-4"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: f inverse of 16 is the non-negative number whose square is 16, which is 4.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
+      "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: The setting whose square is 16 is 4.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38016,7 +38016,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q05",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 3x + 4, what is f(f(1))?",
+      "prompt": "A phone plan charges f(x) = 3x + 4 rupees where x is the number of top-ups already bought, and every new top-up is itself priced by the same rule applied to the previous bill. Starting from one top-up, the bill is f(f(1)). What is that amount, in rupees?",
       "options": [
         "7",
         "25",
@@ -38032,7 +38032,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q06",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^3 + 5 x, then f is",
+      "prompt": "A signal's distortion is modelled as f(x) = x^3 + 5x, where x is the signed offset of the carrier in kilohertz. The engineers must know how the distortion behaves when the offset is reversed, because a mirror-image channel will carry the same signal. Under that reversal the distortion function is",
       "options": [
         "neither even nor odd",
         "even",
@@ -38040,7 +38040,7 @@ window.ORBIT_CONFIG = {
         "both even and odd"
       ],
       "answer": 2,
-      "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 3x = -f(x), so the function is odd.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
+      "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 5x = -f(x), so the distortion simply flips sign.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38048,7 +38048,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q07",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^4 - 4x^2 + 16, then f(-x) - f(x) equals",
+      "prompt": "A bridge's load deflection is f(x) = x^4 - 4x^2 + 16 millimetres, where x is the distance from the centre measured either way along the span. An inspector compares the reading taken 1 metre to the left of the centre with the reading at the same distance to the right, and records the difference f(-x) - f(x). What must that difference be?",
       "options": [
         "24",
         "0",
@@ -38064,7 +38064,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q08",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the domain of f(x) = sqrt(x - 7)?",
+      "prompt": "A sensor outputs f(x) = sqrt(x - 7) volts, where x is the ambient temperature in degrees. Physically the sensor cannot report an imaginary reading, so only those temperatures that leave the quantity under the root non-negative are usable. Over what set of temperatures does the sensor work?",
       "options": [
         "all real x",
         "x > 7",
@@ -38072,7 +38072,7 @@ window.ORBIT_CONFIG = {
         "x >= 7"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 7 >= 0, so x >= 7.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 7 excludes the endpoint, where the root is exactly zero.",
+      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 7 >= 0, so x >= 7.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 7 excludes the endpoint, where the root is exactly zero and the sensor still reads.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38080,7 +38080,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q09",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the domain of f(x) = 1/(x - 16)?",
+      "prompt": "A gauge reports f(x) = 1/(x - 16) units of pressure for a dial reading x. At one particular reading the division cannot be carried out at all, so the instrument must be blanked there. Over what set of readings does the gauge give a number?",
       "options": [
         "x > 16",
         "all real x",
@@ -38088,7 +38088,7 @@ window.ORBIT_CONFIG = {
         "x >= 16"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 16 is zero at x = 16, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 16 discards half the line, which the function happily accepts.",
+      "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 16 is zero at x = 16, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 16 discards half the readings, which the gauge happily reports.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38096,7 +38096,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q10",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the range of f(x) = x^2 - 6x + 13?",
+      "prompt": "A delivery drone's flight time in minutes is modelled as f(x) = x^2 - 6x + 13, where x is the payload index. Operations need the floor of this model, because a flight cannot be scheduled for less time than the model ever predicts. What is the range of achievable flight times?",
       "options": [
         "y >= 13",
         "y >= 4",
@@ -38112,7 +38112,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q11",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "For what value of k is f(x) = 3x + k a one-to-one function from the reals to the reals?",
+      "prompt": "A toll system charges f(x) = 3x + k rupees for a trip of x kilometres, where k is a fixed levy that the authority may set to any real value. Auditors require that no two different distances ever produce the same charge, so that a receipt identifies a trip uniquely. For which values of k does the tariff meet that requirement?",
       "options": [
         "only k > 0",
         "only k = 0",
@@ -38128,15 +38128,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q12",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 3x + 4 and g(x) = x - 4, what is f(g(x))?",
+      "prompt": "Two deductions are applied to a salary of x rupees. The first is a flat g(x) = x - 4 for a welfare fund, and the second takes 3 times whatever remains, f(y) = 3y + 4. The payroll software applies the welfare deduction first and the percentage second, which is f(g(x)). What expression does the net figure follow?",
       "options": [
-        "3x - 12 + 4",
+        "3x - 8",
         "3x + 4",
-        "3x - 4",
-        "3x - 12 - 4"
+        "3x - 12",
+        "3x - 16"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 3(x - 4) + 4 = 3x - 12 + 4.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 3x + 4 forgets to distribute the coefficient over the inner subtraction.",
+      "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 3(x - 4) + 4 = 3x - 12 + 4 = 3x - 8.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 3x + 4 forgets to distribute the coefficient over the inner subtraction.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38144,7 +38144,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q13",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^2 and g(x) = 3x + 4, what is f(g(x))?",
+      "prompt": "A packaging line first converts a carton count to a weight by g(x) = 3x + 4 kilograms, and a pricing rule then squares that weight to give a shipping band, f(w) = w^2. The clerk applies the conversion and then the pricing, which is f(g(x)). What is the resulting expression?",
       "options": [
         "9x^2 + 16",
         "3x^2 + 4",
@@ -38152,7 +38152,7 @@ window.ORBIT_CONFIG = {
         "3x + 4"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: f(g(x)) = (3x + 4)^2, which expands to 9x^2 + 24x + 16.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 9x^2 + 16 drops the cross term, which is not zero here.",
+      "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: The band is (3x + 4)^2, which expands to 9x^2 + 24x + 16.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 9x^2 + 16 drops the cross term, which is not zero here.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38160,7 +38160,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q14",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "A function is defined by f(x) = 3x for x < 0 and f(x) = x + 4 for x >= 0. What is f(-2) + f(2)?",
+      "prompt": "A conveyor's speed is defined in two ranges: below zero the belt reverses and the speed is f(x) = 3x, while at or above zero the reading is f(x) = x + 4, both in units per minute. A maintenance log records the readings at x = -2 and at x = 2. What is the sum of the two recorded speeds, f(-2) + f(2)?",
       "options": [
         "6",
         "12",
@@ -38176,7 +38176,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q15",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 5 - x, what is f(f(x))?",
+      "prompt": "A locker's combination step is f(x) = 5 - x: it takes the current dial value and subtracts it from a fixed number. A trainee turns the same step twice in a row and is asked what the dial reads afterwards. The result of the two turns, f(f(x)), is",
       "options": [
         "3 + x",
         "0",
@@ -38192,7 +38192,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q16",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^2 - 4x, what is f(x + 1) - f(x)?",
+      "prompt": "A cost model is f(x) = x^2 - 4x rupees for x units. The finance team needs the extra cost of making one more unit, which is the difference f(x + 1) - f(x) between consecutive order sizes. What is that marginal cost?",
       "options": [
         "2x + 1 - 4",
         "2x - 4",
@@ -38208,7 +38208,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q17",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x + 4) = x^2, what is f(0)?",
+      "prompt": "A billing rule is written only in the shifted form f(x + 4) = x^2, because the meter always starts 4 units into the cycle. The auditor needs the tariff at a reading of zero. What is f(0)?",
       "options": [
         "8",
         "0",
@@ -38224,7 +38224,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q18",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If [x] denotes the greatest integer not exceeding x, what is [9/2] + [-5/2]?",
+      "prompt": "A till rounds every transaction down to whole rupees: if [x] denotes the greatest whole number not exceeding x, the amount banked is [x]. A day's two closing balances are 9/2 and -5/2, and the accountant needs the total actually banked from them. What is [9/2] + [-5/2]?",
       "options": [
         "-12",
         "2",
@@ -38240,7 +38240,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q19",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = (x - 4)/3, what is f inverse of 4?",
+      "prompt": "A workshop's hourly rate is quoted through a two-step scale: the rate for a job taking x hours is f(x) = (x - 4)/3. A customer was charged a rate of 4 units and wants to know the job length that produced it. Working backwards, how many hours did the job take?",
       "options": [
         "4/3",
         "4",
@@ -38248,7 +38248,7 @@ window.ORBIT_CONFIG = {
         "16"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving y = (x - 4)/3 gives x = 3y + 4; at y = 4 that is 12 + 4 = 16.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 4 assumes f fixes that input, which it does not.",
+      "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving 4 = (x - 4)/3 gives x = 3(4) + 4 = 16.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 4 assumes the scale fixes that input, which it does not.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38256,7 +38256,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q20",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "What is the range of f(x) = |x - 3|?",
+      "prompt": "A weighing scale reports the error of a parcel as f(x) = |x - 3| grams, where x is the true weight and 3 grams is the calibration weight the scale was set against. The quality team needs to know what error readings the scale can ever display. What is their range?",
       "options": [
         "y > 0",
         "y >= 0",
@@ -38264,7 +38264,7 @@ window.ORBIT_CONFIG = {
         "y >= 3"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest value is 0 at x = 3, and every larger value is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 3 confuses the centre of the modulus with its minimum value.",
+      "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest reading is 0, at the calibration weight x = 3, and every larger reading is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 3 confuses the calibration weight with the smallest error reading.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38272,7 +38272,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q21",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = 3x and g(x) = x + 4, what is f(g(x)) - g(f(x))?",
+      "prompt": "Two clerks total an invoice in different orders. The first doubles the amount and then adds a Rs 4 fee, giving f(g(x)); the second adds the fee and then doubles, giving g(f(x)), where g(x) = x + 4 and f(x) = 3x. The supervisor wants the gap between the two totals recorded as a check. What is f(g(x)) - g(f(x))?",
       "options": [
         "16",
         "0",
@@ -38280,7 +38280,7 @@ window.ORBIT_CONFIG = {
         "4"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 3(x + 4) = 3x + 12, and g(f(x)) = 3x + 4, so the difference is 8.\nShortcut: Expand both compositions and subtract.\nExam Trap: Zero would mean the two functions commute, which is exactly what this tests.",
+      "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 3(x + 4) = 3x + 12, and g(f(x)) = 3x + 4, so the gap is 8.\nShortcut: Expand both orders and subtract.\nExam Trap: Zero would mean the two orders always agree, which is exactly what this tests.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38288,7 +38288,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q22",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(n) = n + 4 for every integer n, and f(f(n)) = 19, what is n?",
+      "prompt": "A loyalty scheme adds 4 points each time a card is presented, so after n presentations the card holds f(n) = n + 4 points. A card that has been presented n times is then presented again as part of a promotion that applies the same rule to the total, giving f(f(n)) = 19. How many presentations had the card already had?",
       "options": [
         "19",
         "11",
@@ -38304,7 +38304,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q23",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = x^3 + 2 x^2, then f(x) + f(-x) equals",
+      "prompt": "A lens's aberration is modelled as f(x) = x^3 + 2x^2 for a signed offset x. A test rig measures the aberration at +x and at -x and adds the two readings to remove any dependence on direction. What is f(x) + f(-x)?",
       "options": [
         "2x^3",
         "4x^2",
@@ -38320,7 +38320,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q24",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "If f(x) = sqrt(x) and g(x) = 16 - x, for what values of x is f(g(x)) defined?",
+      "prompt": "A thermometer feeds a square-root gauge: the gauge reports sqrt(x) volts, and the probe converts temperature to a raw reading of g(x) = 16 - x. The gauge can only be connected where its own input is real, so the technician has to state the temperature range over which f(g(x)) is defined. Which range is it?",
       "options": [
         "x <= 16",
         "x >= 16",
@@ -38328,7 +38328,7 @@ window.ORBIT_CONFIG = {
         "x >= 0"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 16 - x must be non-negative, so x <= 16.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to f alone and ignores what g produces.",
+      "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 16 - x must be non-negative, so x <= 16.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to the gauge alone and ignores what the probe produces.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38336,7 +38336,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q25",
       "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "prompt": "How many values of x satisfy x^2 - 6x + 9 = 16?",
+      "prompt": "A sound desk's loudness curve is f(x) = x^2 - 6x + 9 decibels for a dial setting x. An engineer wants the trigger threshold of 16 decibels, and the desk will arm at every dial setting that produces it. How many such settings are there?",
       "options": [
         "4",
         "1",
@@ -38344,7 +38344,7 @@ window.ORBIT_CONFIG = {
         "2"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 3)^2 = 16 gives x = 3 + 4 and x = 3 - 4: two distinct solutions.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One solution would need the right-hand side to be zero.",
+      "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 3)^2 = 16 gives x = 3 + 4 and x = 3 - 4: two distinct settings.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One setting would need the threshold to sit exactly at the curve's minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38352,9 +38352,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q26",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = 3x + 4, what is f(f(2))?",
+      "prompt": "A parking app charges f(x) = 3x + 4 rupees for x hours and applies the same tariff again to the first bill as an evening surcharge, so a two-hour stay costs f(f(2)). What does the app charge, in rupees?",
       "answerText": "34",
-      "explanation": "Key Concept: Compose the function with itself: evaluate the inner call, then feed it back.\nStep-by-Step Solution: f(2) = 10, then f of that is 34.\nShortcut: Two evaluations, not one.\nExam Trap: 10 is f(2) alone.",
+      "explanation": "Key Concept: Compose the function with itself: evaluate the inner call, then feed it back.\nStep-by-Step Solution: f(2) = 10, then f of that is 34.\nShortcut: Two evaluations, not one.\nExam Trap: 10 is the first bill alone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38362,9 +38362,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q27",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = 3x + 4, for what value of x is f(x) = 16?",
+      "prompt": "A courier bills f(x) = 3x + 4 rupees for a run of x kilometres. A receipt shows 16 rupees and the distance column is blank. How many kilometres was the run?",
       "answerText": "4",
-      "explanation": "Key Concept: Solve the linear equation rather than guessing at inputs.\nStep-by-Step Solution: 3x + 4 = 16 gives 3x = 12, so x = 4.\nShortcut: Subtract the constant, then divide by the coefficient.\nExam Trap: Entering 16 confuses the output with the input.",
+      "explanation": "Key Concept: Solve the linear equation rather than guessing at inputs.\nStep-by-Step Solution: 3x + 4 = 16 gives 3x = 12, so x = 4.\nShortcut: Subtract the constant, then divide by the coefficient.\nExam Trap: Entering 16 confuses the bill with the distance.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38372,7 +38372,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q28",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "What is the smallest value of f(x) = x^2 - 6x + 13?",
+      "prompt": "A factory's daily output is modelled as f(x) = x^2 - 6x + 13 units for a staffing level x. The planning sheet asks for the lowest output the model ever predicts, so a floor can be set. What is that smallest value?",
       "answerText": "4",
       "explanation": "Key Concept: Complete the square to read the vertex value directly.\nStep-by-Step Solution: f(x) = (x - 3)^2 + 4, whose smallest value is 4.\nShortcut: The vertex value is the constant left after completing the square.\nExam Trap: The constant term of the original expression is not the minimum.",
       "section": "QA",
@@ -38382,9 +38382,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q29",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = x^2 for x >= 0 and g(x) = x + 4, what is f(g(-4))?",
+      "prompt": "A pump's flow is f(x) = x^2 litres per minute for x >= 0, where x is the dial setting, and a filter delays the dial by g(x) = x + 4. A technician sets the dial to -4 to compensate. What flow, in litres per minute, does the pump deliver, f(g(-4))?",
       "answerText": "0",
-      "explanation": "Key Concept: Evaluate the inner function first, then apply the outer one.\nStep-by-Step Solution: g(-4) = 0, and f(0) = 0.\nShortcut: Inner first, and note that zero is inside the stated domain.\nExam Trap: 16 is f evaluated at the shift rather than at g's output.",
+      "explanation": "Key Concept: Evaluate the inner function first, then apply the outer one.\nStep-by-Step Solution: g(-4) = 0, and f(0) = 0.\nShortcut: Inner first, and note that zero is inside the stated domain.\nExam Trap: 16 is f evaluated at the delay rather than at the delay's output.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -38392,9 +38392,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-fun-m2-q30",
       "topic": "Algebra — Functions",
       "qtype": "sa",
-      "prompt": "If f(x) = 4 - x, what is f(f(4))?",
+      "prompt": "A vending machine's change drawer applies the step f(x) = 4 - x to the balance every time a note is inserted, where x is the current balance. A note is inserted, bringing the balance to 4, and the same step is then applied to the result. What balance does the drawer hold afterwards, f(f(4))?",
       "answerText": "4",
-      "explanation": "Key Concept: This function is its own inverse, so composing it twice returns the input.\nStep-by-Step Solution: f(4) = 0, then f(0) = 4.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Returning zero stops after the inner evaluation.",
+      "explanation": "Key Concept: This function is its own inverse, so composing it twice returns the input.\nStep-by-Step Solution: f(4) = 0, then f(0) = 4.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Returning zero stops after the inner step.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },

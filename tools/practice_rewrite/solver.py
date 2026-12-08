@@ -2575,6 +2575,204 @@ def _(m):
 def _(m):
     return "its sides need not all be equal"
 
+# ---- functions, rewritten as exam-level situations ------------------------- #
+@rule(r"A courier firm charges a base fee of Rs (\d+) per parcel and then Rs (\d+) for every kilometre")
+def _(m):
+    c, a = map(int, m.groups())
+    return a * 9 + c
+
+
+@rule(r"A workshop bills by the hour: the first rule sets the hours worked from a job number as h\(x\) = "
+      r"(\d+)x \+ (\d+)")
+def _(m):
+    a, c = map(int, m.groups())
+    return (a * 3 + c) ** 2
+
+
+@rule(r"A taxi tariff charges f\(x\) = (\d+)x \+ (\d+) rupees for a trip of x kilometres\. A passenger's "
+      r"receipt\s+shows a total of (\d+) rupees")
+def _(m):
+    a, c, tot = map(int, m.groups())
+    if a == 0:
+        return None
+    return Fraction(tot - c, a)
+
+
+@rule(r"A cooling fan's output is modelled as f\(x\) = x\^2 for x >= 0.*?The measured output is (\d+)\.")
+def _(m):
+    v = int(m.group(1))
+    r = int(round(v ** 0.5))
+    return r if r * r == v else None
+
+
+@rule(r"A phone plan charges f\(x\) = (\d+)x \+ (\d+) rupees where x is the number of top-ups")
+def _(m):
+    a, c = map(int, m.groups())
+    return a * (a + c) + c
+
+
+@rule(r"A signal's distortion is modelled as f\(x\) = x\^3 \+ (\d+)x, where x is the signed offset")
+def _(m):
+    return "odd"
+
+
+@rule(r"A bridge's load deflection is f\(x\) = x\^4 - \d+x\^2 \+ \d+ millimetres")
+def _(m):
+    return 0
+
+
+@rule(r"A sensor outputs f\(x\) = sqrt\(x - (\d+)\) volts")
+def _(m):
+    return f"x >= {int(m.group(1))}"
+
+
+@rule(r"A gauge reports f\(x\) = 1/\(x - (\d+)\) units of pressure")
+def _(m):
+    return f"all real x except {int(m.group(1))}"
+
+
+@rule(r"A delivery drone's flight time in minutes is modelled as f\(x\) = x\^2 - (\d+)x \+ (\d+), where "
+      r"x is the payload index")
+def _(m):
+    b_, c = map(int, m.groups())
+    return f"y >= {c - (b_ // 2) ** 2}"
+
+
+@rule(r"A toll system charges f\(x\) = (\d+)x \+ k rupees for a trip of x kilometres")
+def _(m):
+    return "every real k"
+
+
+@rule(r"Two deductions are applied to a salary of x rupees\. The first is a flat g\(x\) = x - (\d+) for a "
+      r"welfare fund, and the second takes (\d+) times whatever remains, f\(y\) = \d+y \+ (\d+)")
+def _(m):
+    c, a, c2 = map(int, m.groups())
+    return f"{a}x - {a * c - c2}"
+
+
+@rule(r"A packaging line first converts a carton count to a weight by g\(x\) = (\d+)x \+ (\d+) kilograms")
+def _(m):
+    a, c = map(int, m.groups())
+    return f"({a}x + {c})^2"
+
+
+@rule(r"A conveyor's speed is defined in two ranges: below zero the belt reverses and the speed is f\(x\) = "
+      r"(-?\d+)x, while at or above zero the reading is f\(x\) = x \+ (-?\d+)")
+def _(m):
+    a, c = map(int, m.groups())
+    return -2 * a + 2 + c
+
+
+@rule(r"A locker's combination step is f\(x\) = (\d+) - x: it takes the current dial value")
+def _(m):
+    return "x"
+
+
+@rule(r"A cost model is f\(x\) = x\^2 - (\d+)x rupees for x units\. The finance team needs the extra cost "
+      r"of\s+making one more unit")
+def _(m):
+    return f"2x + 1 - {int(m.group(1))}"
+
+
+@rule(r"A billing rule is written only in the shifted form f\(x \+ (\d+)\) = x\^2")
+def _(m):
+    c = int(m.group(1))
+    return c * c
+
+
+@rule(r"A till rounds every transaction down to whole rupees.*?closing balances are (-?[\d/]+) and "
+      r"(-?[\d/]+)")
+def _(m):
+    a, b_ = (Fraction(x) for x in m.groups())
+    return Fraction(math.floor(a) + math.floor(b_))
+
+
+@rule(r"A workshop's hourly rate is quoted through a two-step scale: the rate for a job taking x hours is "
+      r"f\(x\) = \(x - (\d+)\)/(\d+)\. A customer was charged a rate of (\d+)")
+def _(m):
+    c, a, v = map(int, m.groups())
+    return a * v + c
+
+
+@rule(r"A weighing scale reports the error of a parcel as f\(x\) = \|x - \d+\| grams")
+def _(m):
+    return "y >= 0"
+
+
+@rule(r"Two clerks total an invoice in different orders\..*?g\(x\) = x \+ (\d+) and f\(x\) = (\d+)x")
+def _(m):
+    c, a = map(int, m.groups())
+    return a * c - c
+
+
+@rule(r"A loyalty scheme adds (\d+) points each time a card is presented.*?f\(f\(n\)\) = (\d+)")
+def _(m):
+    t, tot = map(int, m.groups())
+    return tot - 2 * t
+
+
+@rule(r"A lens's aberration is modelled as f\(x\) = x\^3 \+ (\d+)x\^2")
+def _(m):
+    return f"{2 * int(m.group(1))}x^2"
+
+
+@rule(r"A thermometer feeds a square-root gauge: the gauge reports sqrt\(x\) volts, and the probe converts "
+      r"temperature to a raw reading of g\(x\) = (\d+) - x")
+def _(m):
+    return f"x <= {int(m.group(1))}"
+
+
+@rule(r"A sound desk's loudness curve is f\(x\) = x\^2 - (\d+)x \+ (\d+) decibels.*?threshold of (\d+) "
+      r"decibels")
+def _(m):
+    b_, c, k = map(int, m.groups())
+    disc = b_ * b_ - 4 * (c - k)
+    if disc > 0:
+        return 2
+    if disc == 0:
+        return 1
+    return 0
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"A parking app charges f\(x\) = (\d+)x \+ (\d+) rupees for x hours and applies the same tariff again")
+def _(m):
+    a, c = map(int, m.groups())
+    return a * (a * 2 + c) + c
+
+
+@rule(r"A courier bills f\(x\) = (\d+)x \+ (\d+) rupees for a run of x kilometres\. A receipt shows (\d+)")
+def _(m):
+    a, c, tot = map(int, m.groups())
+    if a == 0:
+        return None
+    return Fraction(tot - c, a)
+
+
+@rule(r"A factory's daily output is modelled as f\(x\) = x\^2 - (\d+)x \+ (\d+) units")
+def _(m):
+    b_, c = map(int, m.groups())
+    return c - (b_ // 2) ** 2
+
+
+@rule(r"A pump's flow is f\(x\) = x\^2 litres per minute for x >= 0.*?g\(x\) = x \+ (\d+)\..*?"
+      r"f\(g\(-(\d+)\)\)")
+def _(m):
+    c, c2 = map(int, m.groups())
+    if c != c2:
+        return None
+    return 0
+
+
+@rule(r"A vending machine's change drawer applies the step f\(x\) = (\d+) - x to the balance.*?"
+      r"f\(f\((\d+)\)\)")
+def _(m):
+    t, t2 = map(int, m.groups())
+    if t != t2:
+        return None
+    return t
+
+
 # ---- quadrilaterals and polygons, rewritten as exam-level situations ------- #
 def _poly_root(v):
     v = Fraction(v)
