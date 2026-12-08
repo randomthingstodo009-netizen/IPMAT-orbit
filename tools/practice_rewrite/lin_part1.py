@@ -119,8 +119,9 @@ def build(paper: int):
     for (c, (xv, yv)) in sums:
         a1, b1, a2, b2 = c
         b.mcq(
-            f"The pair (x, y) satisfies {a1}x + {b1}y = {a1 * xv + b1 * yv} and "
-            f"{a2}x + {b2}y = {a2 * xv + b2 * yv}. What is x + y?",
+            f"A hotel quotes two packages: {a1}x + {b1}y = {a1 * xv + b1 * yv} rupees for one booking "
+            f"and {a2}x + {b2}y = {a2 * xv + b2 * yv} for a second, where x is the nightly rate and y the "
+            f"meal charge. The accountant needs the two added together for the ledger. What is x + y?",
             xv + yv,
             [xv - yv, xv * yv, a1 * xv + b1 * yv],
             "The sum of the variables sits between the two equations; adding them is enough when the coefficients are close.",
@@ -134,7 +135,9 @@ def build(paper: int):
     # ------------------------------------------------------------------ #
     for (a1, b1), (xv, yv) in syms:
         b.mcq(
-            f"If {a1}x + {b1}y = {a1 * xv + b1 * yv} and {b1}x + {a1}y = {b1 * xv + a1 * yv}, what is x - y?",
+            f"A courier bills two routes at {a1}x + {b1}y = {a1 * xv + b1 * yv} hundred rupees and the "
+            f"mirrored {b1}x + {a1}y = {b1 * xv + a1 * yv}, with x and y the fixed and the variable part. "
+            f"The auditor only needs the gap between those two parts. What is x - y?",
             xv - yv,
             [yv - xv, xv + yv, xv * yv],
             "Subtracting the two equations gives (a - b)(x - y) directly, so neither variable needs to be found.",
@@ -149,7 +152,9 @@ def build(paper: int):
     p, q = (5, 2) if paper == 1 else (7, 1)
     s, t = p + q, p * p + q * q
     b.mcq(
-        f"Two positive numbers have sum {s} and the sum of their squares is {t}. What is their product?",
+        f"Two square floor tiles have sides adding to {s} and squares adding to {t} square units. The "
+        f"tiler must cut a rectangle to the two side lengths, so the product of those lengths is needed. "
+        f"What is their product?",
         p * q,
         [s * s - t, t - s * s if t > s * s else s * s - t + 1, t - s],
         "(x + y)^2 = x^2 + 2xy + y^2, so the cross term is recoverable from the other two.",
@@ -163,7 +168,8 @@ def build(paper: int):
     # ------------------------------------------------------------------ #
     for d_, pr in dp:
         b.mcq(
-            f"Two numbers have difference {d_} and product {pr}. What is the sum of their squares?",
+            f"Two gear settings differ by {d_} and their product is fixed at {pr}. The vibration note "
+            f"needs the sum of their squares to size the damper. What is the sum of their squares?",
             d_ * d_ + 2 * pr,
             [d_ * d_ + pr, d_ * d_, 2 * pr],
             "x^2 + y^2 = (x - y)^2 + 2xy.",
@@ -178,7 +184,9 @@ def build(paper: int):
     a, b1, c1, a2, c2 = nosol
     k_nosol = Fraction(a2 * b1, a)
     b.mcq(
-        f"For what value of k does the system {a}x + {b1}y = {c1} and {a2}x + ky = {c2} have no solution?",
+        f"A planner works with the rules {a}x + {b1}y = {c1} and {a2}x + ky = {c2}, where k is a setting "
+        f"still to be chosen. The board asks for the k that makes the two rules contradict each other, "
+        f"so that no solution exists. For what value of k does the system have no solution?",
         k_nosol,
         [b1, a2, Fraction(a * b1, a2)],
         "No solution means the lines are parallel and distinct: the coefficients are proportional, the constants are not.",
@@ -189,7 +197,10 @@ def build(paper: int):
     )
     pa, pb, pr_ = inf
     b.mcq(
-        f"For what value of k do the equations {pa}x + {pb}y = {pr_} and {pa * 3}x + ky = {pr_ * 3} have infinitely many solutions?",
+        f"A worksheet lists {pa}x + {pb}y = {pr_} and a second rule {pa * 3}x + ky = {pr_ * 3}, with k "
+        f"left as a blank. The instructor wants the blank filled so that the second rule says nothing "
+        f"new and every solution of the first satisfies both. For what value of k do the equations have "
+        f"infinitely many solutions?",
         pb * 3,
         [pb, pa * 3, pa + pb],
         "Infinitely many solutions means the second equation is a multiple of the first, constants included.",
@@ -205,7 +216,10 @@ def build(paper: int):
         sols = pair_solutions(a1, bb1, cc1)
         n = len(sols)
         b.mcq(
-            f"How many positive-integer ordered pairs (x, y) satisfy {a1}x + {bb1}y = {cc1}?",
+            f"A till can only dispense notes of {a1} and {bb1} hundred rupees, and the manager has to pay "
+            f"exactly {cc1} hundred with both kinds showing. Every split of the {cc1} into the two "
+            f"denominations is one load the machine will accept. How many positive-integer ordered "
+            f"pairs (x, y) satisfy {a1}x + {bb1}y = {cc1}?",
             n,
             [n + 1, n - 1, n + 2] if n > 2 else [n + 1, n + 2, n + 3],
             "One variable steps by the other's coefficient, so the count is the number of steps that keep both positive.",
@@ -220,8 +234,10 @@ def build(paper: int):
     # ------------------------------------------------------------------ #
     x3, y3, z3 = trip
     b.mcq(
-        f"If x + y + z = {x3 + y3 + z3}, x + 2y + 3z = {x3 + 2 * y3 + 3 * z3} and "
-        f"2x - y + z = {2 * x3 - y3 + z3}, what is x^2 + y^2 + z^2?",
+        f"A workshop's three lines are tied by the quotas x + y + z = {x3 + y3 + z3}, "
+        f"x + 2y + 3z = {x3 + 2 * y3 + 3 * z3} and 2x - y + z = {2 * x3 - y3 + z3}, where x, y and z are "
+        f"the line outputs. The bonus sheet needs the sum of the squares of those outputs. What is "
+        f"x^2 + y^2 + z^2?",
         x3 ** 2 + y3 ** 2 + z3 ** 2,
         [(x3 + y3 + z3) ** 2, x3 ** 2 + y3 ** 2, 3 * (x3 + y3 + z3)],
         "Three equations in three unknowns: eliminate one variable at a time, there is no shortcut that skips it.",
@@ -235,7 +251,9 @@ def build(paper: int):
     # 12. three unknowns where two are given as differences
     # ------------------------------------------------------------------ #
     b.mcq(
-        f"The system x + y + z = {x3 + y3 + z3}, x - y = {x3 - y3} and y - z = {y3 - z3} has a solution. What is z?",
+        f"Three tanks hold x, y and z hundred litres, with x + y + z = {x3 + y3 + z3}. The gauges also "
+        f"record that x - y = {x3 - y3} and y - z = {y3 - z3}. The delivery note is made out for the "
+        f"third tank alone. What is z?",
         z3,
         [x3, y3, z3 + 1],
         "Substitute the two difference relations into the sum; the variable left over is the one with no equation of its own.",
@@ -254,8 +272,9 @@ def build(paper: int):
     son = (ak * ap + al * aq - ap - aq) / det
     fat = ak * son - ak * ap + ap
     b.mcq(
-        f"{ap} years ago a father was {ak} times as old as his son. In {aq} years he will be {al} times as old. "
-        "What is the father's present age?",
+        f"A personnel file records that {ap} years ago a father was {ak} times as old as his son, and "
+        f"that in {aq} years he will be {al} times as old. The pension form needs the father's age today, "
+        f"not the son's. What is the father's present age?",
         _num(round(fat)),
         [_num(round(son)), _num(round(fat + aq)), _num(round(fat - ap))],
         "Each time clause is its own equation; the pair is solved afterwards.",
@@ -271,7 +290,8 @@ def build(paper: int):
     lp, hp, vol, tgt = mix
     litres = Fraction((tgt - lp) * vol, hp - lp)
     b.mcq(
-        f"A chemist mixes a {lp}% solution with a {hp}% solution to obtain {vol} litres of a {tgt}% solution. "
+        f"A plant blends {vol} litres at {tgt}% strength from two stock tanks, one at {lp}% and the other "
+        f"at {hp}%. The batch record lists both volumes, and the stronger tank is the one being metered. "
         f"How many litres of the {hp}% solution are used?",
         _num(litres),
         [_num(vol - litres), Fraction(vol, 2), tgt - lp],
@@ -287,8 +307,9 @@ def build(paper: int):
     principal, r1, r2, interest = si
     at_high = Fraction(interest * 100 - r1 * principal, r2 - r1)
     b.mcq(
-        f"A sum of {principal} is split between two schemes paying {r1}% and {r2}% simple interest. "
-        f"The total annual interest is {interest}. How much is invested at {r2}%?",
+        f"An investor places {principal} rupees across two fixed deposits paying {r1}% and {r2}% simple "
+        f"interest, and the passbook shows {interest} rupees of interest for the year. The tax return "
+        f"needs the amount in the better-paying deposit. How much is invested at {r2}%?",
         _num(at_high),
         [_num(principal - at_high), int(principal) // 2, interest * 100 // r2],
         "The two amounts add to the principal and their interest adds to the stated total.",
@@ -307,8 +328,9 @@ def build(paper: int):
     invU = Fraction(d1 * t2 - d2 * t1, det_b)
     still = (1 / invD + 1 / invU) / 2
     b.mcq(
-        f"A boat covers {d1} km downstream and {u1} km upstream in {t1} hours, and {d2} km downstream and "
-        f"{u2} km upstream in {t2} hours. What is its speed in still water, in km/h?",
+        f"A ferry's log shows {d1} km downstream and {u1} km upstream covered in {t1} hours, and {d2} km "
+        f"downstream with {u2} km upstream in {t2} hours on the same river. The harbour office needs the "
+        f"ferry's own speed, with the current taken out. What is its speed in still water, in km/h?",
         _num(still),
         [_num(1 / invD), _num(1 / invU), _num(still * 2)],
         "Substitute u = 1/D and v = 1/U to turn the distance equations into linear ones in the reciprocals.",
@@ -323,7 +345,9 @@ def build(paper: int):
     # ------------------------------------------------------------------ #
     aa, ab, ac = area
     b.mcq(
-        f"The line {aa}x + {ab}y = {ac} cuts the axes at A and B. What is the area of triangle OAB, O being the origin?",
+        f"A triangular plot has one edge along the line {aa}x + {ab}y = {ac}, which cuts the two survey "
+        f"axes at A and B, and its third corner at the origin O. The valuer charges by area, so triangle "
+        f"OAB has to be measured. What is its area?",
         _num(Fraction(ac * ac, 2 * aa * ab)),
         [aa * ab, aa + ab, 2 * (aa + ab)],
         "The intercepts are where the other variable is zero, so the triangle is right-angled at O.",
@@ -334,7 +358,9 @@ def build(paper: int):
     )
     ia, ib, ic = isum
     b.mcq(
-        f"The line {ia}x + {ib}y = {ic} meets the axes at A and B. Find the sum of the x-intercept and the y-intercept.",
+        f"A fence line follows {ia}x + {ib}y = {ic} and meets the north and east boundaries of a site "
+        f"at A and B. The boundary survey records the two intercepts added together as one figure. Find "
+        f"the sum of the x-intercept and the y-intercept.",
         _num(Fraction(ic, ia) + Fraction(ic, ib)),
         [_num(Fraction(ic, ia) * Fraction(ic, ib)), _num(Fraction(ic, ia)), _num(Fraction(ic, ib))],
         "Each intercept is found by setting the other variable to zero.",
@@ -349,8 +375,9 @@ def build(paper: int):
     # ------------------------------------------------------------------ #
     pa1, pb1, pc1 = par
     b.mcq(
-        f"The lines {pa1}x + {pb1}y = {pc1} and {2 * pa1}x + {2 * pb1}y = {2 * pc1 + 3} are drawn. "
-        "How many points of intersection do the two lines have in the plane?",
+        f"A surveyor plots two roads, {pa1}x + {pb1}y = {pc1} and {2 * pa1}x + {2 * pb1}y = "
+        f"{2 * pc1 + 3}, and must say whether they meet before the junctions are drawn. How many points "
+        f"of intersection do the two lines have in the plane?",
         0,
         [1, 2, 3],
         "Two lines meet exactly once unless their coefficients are proportional; then they are parallel or identical.",
@@ -369,8 +396,9 @@ def build(paper: int):
     xm = (y3 - y1 - m2_ * x3 + m1 * x1) / (m1 - m2_)
     ym = y1 + m1 * (xm - x1)
     b.mcq(
-        f"The line through ({x1}, {y1}) and ({x2}, {y2}) meets the line through ({x3}, {y3}) and ({x4}, {y4}) "
-        "at (a, b). What is a + b?",
+        f"A road runs straight through the survey points ({x1}, {y1}) and ({x2}, {y2}), and a second road "
+        f"runs through ({x3}, {y3}) and ({x4}, {y4}). Their junction falls at (a, b), and the sign board is "
+        f"ordered by the sum of its coordinates. What is a + b?",
         _num(xm + ym),
         [_num(xm - ym), _num(xm), _num(m1 + m2_)],
         "Two points fix a line; two lines fix their intersection.",
@@ -385,8 +413,9 @@ def build(paper: int):
     # ------------------------------------------------------------------ #
     kf_b, kf_c, kf_d, kf_one, kf_f = kfail
     b.mcq(
-        f"The system kx + {kf_b}y = {kf_c} and {kf_d}x + (k + {kf_one})y = {kf_f} fails to have a unique solution "
-        "for two values of k. What is their sum?",
+        f"A control panel sets a gain k in the rules kx + {kf_b}y = {kf_c} and {kf_d}x + (k + {kf_one})y = "
+        f"{kf_f}. At two settings of that gain the pair stops pinning down a single operating point, and "
+        f"the technician must quote the two settings as one figure. What is their sum?",
         -kf_one,
         [kf_one, kf_b * kf_d, -kf_b * kf_d],
         "Uniqueness fails exactly when the determinant vanishes; that gives a quadratic in k.",
@@ -402,8 +431,9 @@ def build(paper: int):
     pen, note, nitems, paid = shop
     notebooks = Fraction(paid - pen * nitems, note - pen)
     b.mcq(
-        f"A shop sells pens at {pen} each and notebooks at {note} each. A customer buys {nitems} items and pays "
-        f"{paid}. How many notebooks did the customer buy?",
+        f"A stationery shop sells pens at {pen} rupees each and notebooks at {note}, and a school order of "
+        f"{nitems} items comes to {paid} rupees. The invoice has to list each kind separately, so the "
+        f"notebooks must be counted. How many notebooks were bought?",
         _num(notebooks),
         [_num(nitems - notebooks), paid // note, _num(notebooks) - 1],
         "Two unknowns, one count equation and one money equation.",
@@ -419,7 +449,9 @@ def build(paper: int):
     rs, rnum, rden = recip
     rprod = Fraction(rs, Fraction(rnum, rden))
     b.mcq(
-        f"The sum of two numbers is {rs} and the sum of their reciprocals is {rnum}/{rden}. What is their product?",
+        f"Two resistors in parallel combine by reciprocals: their values sum to {rs} and the sum of their "
+        f"reciprocals is {rnum}/{rden}. The technician needs the product of the two values before fixing "
+        f"the power rating. What is their product?",
         _num(rprod),
         [_num(rs), _num(Fraction(rs * rnum, rden)), _num(Fraction(rs, rden))],
         "1/a + 1/b = (a + b)/ab, so the product is the sum divided by the reciprocal sum.",
@@ -434,8 +466,9 @@ def build(paper: int):
     pp1, pp2, pd = pipes
     rate = Fraction(1, pp1) + Fraction(1, pp2) - Fraction(1, pd)
     b.mcq(
-        f"Two pipes fill a tank in {pp1} and {pp2} minutes. A drain empties it in {pd} minutes. "
-        "If both pipes and the drain are open, how long does the tank take to fill?",
+        f"A reservoir is fed by two inlets that would each fill it alone in {pp1} and {pp2} minutes, and "
+        f"drained by an outlet that would empty it in {pd} minutes. The shift engineer must report how "
+        f"long the reservoir takes to fill with all three open at once. How long does it take?",
         _num(1 / rate),
         [_num(Fraction(pp1 * pp2, pp1 + pp2)), pp1, pd],
         "Rates add: each pipe contributes its own fraction of the tank per minute, and the drain subtracts.",
@@ -452,7 +485,9 @@ def build(paper: int):
     sa_x = Fraction(qc1 * qb2 - qb1 * qc2, det_sa)
     sa_y = Fraction(qa1 * qc2 - qc1 * qa2, det_sa)
     b.sa(
-        f"Find x + y, given {qa1}x + {qb1}y = {qc1} and {qa2}x + {qb2}y = {qc2}.",
+        f"A canteen's two takings satisfy {qa1}x + {qb1}y = {qc1} and {qa2}x + {qb2}y = {qc2}, where x "
+        f"and y are the meal and drink prices in rupees. The owner wants the two prices added for the "
+        f"board outside. Find x + y.",
         _num(sa_x + sa_y),
         "Eliminate one variable; the determinant here is small so the values are exact.",
         f"x = {_num(sa_x)} and y = {_num(sa_y)}, so x + y = {_num(sa_x + sa_y)}.",
@@ -461,8 +496,9 @@ def build(paper: int):
     )
     tk_cheap, tk_dear, tk_n, tk_total = (250, 400, 30, 9000) if paper == 1 else (150, 300, 40, 9600)
     b.sa(
-        f"Tickets for a show cost {tk_cheap} and {tk_dear}. {tk_n} tickets are sold for {tk_total} in all. "
-        f"How many of the {tk_dear} tickets were sold?",
+        f"A benefit show sells two kinds of ticket, at {tk_cheap} and {tk_dear} rupees. The box office "
+        f"records {tk_n} tickets and {tk_total} rupees for the evening. The organiser has to report the "
+        f"premium seats sold. How many of the {tk_dear} tickets were sold?",
         Fraction(tk_total - tk_cheap * tk_n, tk_dear - tk_cheap),
         "Two unknowns, one count equation and one money equation.",
         f"c + d = {tk_n} and {tk_cheap}c + {tk_dear}d = {tk_total} give ({tk_dear} - {tk_cheap})d = "
@@ -474,7 +510,8 @@ def build(paper: int):
     prod = Fraction(ss_sum * ss_sum - ss_sq, 2)
     dsquare = ss_sum * ss_sum - 4 * prod
     b.sa(
-        f"Two numbers have sum {ss_sum} and the sum of their squares is {ss_sq}. Find the positive difference between them.",
+        f"A pair of survey readings has sum {ss_sum} and squares summing to {ss_sq}. The note must record "
+        f"how far apart the two readings lie, as a positive difference. Find it.",
         _num(Fraction(int(dsquare ** Fraction(1, 2)), 1)),
         "(x - y)^2 = (x + y)^2 - 4xy, and xy follows from the sum and the sum of squares.",
         f"xy = ({ss_sum * ss_sum} - {ss_sq})/2 = {_num(prod)}. Then (x - y)^2 = {ss_sum * ss_sum} - "
@@ -484,7 +521,8 @@ def build(paper: int):
     )
     zs_s, zs_t, zs_u = sa_z
     b.sa(
-        f"The system x + y + z = {zs_s}, x + 2y + 3z = {zs_t} and x + 4y + 9z = {zs_u} has a unique solution. Find z.",
+        f"Three machines' hourly rates x, y and z satisfy x + y + z = {zs_s}, x + 2y + 3z = {zs_t} and "
+        f"x + 4y + 9z = {zs_u}. The cost sheet needs the third machine's rate on its own. Find z.",
         _num(solve_z(zs_s, zs_t, zs_u)),
         "The coefficients 1, 2, 3 and 1, 4, 9 make consecutive elimination clean.",
         f"Eliminating x gives y + 2z = {zs_t - zs_s} and 3y + 8z = {zs_u - zs_s}; three times the first "
@@ -496,7 +534,9 @@ def build(paper: int):
     tens = Fraction(dsum + ddiff // 9, 2)
     units = dsum - tens
     b.sa(
-        f"A two-digit number has digits summing to {dsum} and equals the reversed number plus {ddiff}. Find the number.",
+        f"A licence plate carries a two-digit number whose digits sum to {dsum}, and the plate reads "
+        f"{ddiff} more than the same two digits taken backwards. The clerk must write the number down. "
+        f"Find the number.",
         _num(10 * tens + units),
         "A two-digit number is 10a + b and its reverse is 10b + a, so the difference is 9(a - b).",
         f"The digit difference is {ddiff // 9}, and the sum is {dsum}, so the digits are {_num(tens)} and "

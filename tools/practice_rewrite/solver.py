@@ -297,6 +297,256 @@ def _(m):
     return root if root * root == sq else None
 
 
+# ---- linear systems, rewritten as the jobs they model ---------------------- #
+def _solve3(rows, rhs):
+    """3x3 solve for the rules below; solve_n exists but reads awkwardly here."""
+    return solve_n(rows, rhs)
+
+
+# Every stem now opens with the situation - a hotel's tariff, a till's notes,
+# a reservoir with an outlet - so these rules read the situation and the
+# figure asked for instead of the old "The pair (x, y) satisfies".
+@rule(r"A hotel quotes two packages: (\d+)x \+ (\d+)y = (-?\d+) rupees for one booking and (\d+)x \+ (\d+)y = (-?\d+) for a second")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    x = Fraction(c1 * b2 - b1 * c2, det)
+    y = Fraction(a1 * c2 - c1 * a2, det)
+    return x + y
+
+
+@rule(r"A courier bills two routes at (\d+)x \+ (\d+)y = (-?\d+) hundred rupees and the mirrored (\d+)x \+ (\d+)y = (-?\d+)")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    x = Fraction(c1 * b2 - b1 * c2, det)
+    y = Fraction(a1 * c2 - c1 * a2, det)
+    return x - y
+
+
+@rule(r"Two square floor tiles have sides adding to (\d+) and squares adding to (\d+)")
+def _(m):
+    s, t = map(int, m.groups())
+    return Fraction(s * s - t, 2)
+
+
+@rule(r"Two gear settings differ by (\d+) and their product is fixed at (\d+)")
+def _(m):
+    d, p = map(int, m.groups())
+    return d * d + 2 * p
+
+
+@rule(r"A planner works with the rules (\d+)x \+ (\d+)y = (-?\d+) and (\d+)x \+ ky = (-?\d+)")
+def _(m):
+    a, b1, c1, a2, c2 = map(int, m.groups())
+    # parallel and distinct: coefficients proportional, constants not
+    k = Fraction(a2 * b1, a)
+    if Fraction(c2, c1) == Fraction(a2, a):
+        return None
+    return k
+
+
+@rule(r"A worksheet lists (\d+)x \+ (\d+)y = (-?\d+) and a second rule (\d+)x \+ ky = (-?\d+)")
+def _(m):
+    a, b, c, a2, c2 = map(int, m.groups())
+    if Fraction(c2, c) != Fraction(a2, a):
+        return None
+    return b * Fraction(a2, a)
+
+
+@rule(r"A till can only dispense notes of (\d+) and (\d+) hundred rupees, and the manager has to pay exactly (\d+) hundred")
+def _(m):
+    a, b, total = map(int, m.groups())
+    count = 0
+    for y in range(1, total // b + 1):
+        rem = total - b * y
+        if rem > 0 and rem % a == 0:
+            count += 1
+    return count
+
+
+@rule(r"A workshop's three lines are tied by the quotas x \+ y \+ z = (\d+), x \+ 2y \+ 3z = (\d+) and 2x - y \+ z = (\d+)")
+def _(m):
+    s1, s2, s3 = map(int, m.groups())
+    sol = _solve3([[1, 1, 1], [1, 2, 3], [2, -1, 1]], [s1, s2, s3])
+    if sol is None:
+        return None
+    return sum(v * v for v in sol)
+
+
+@rule(r"Three tanks hold x, y and z hundred litres, with x \+ y \+ z = (\d+)\. The gauges also record that x - y = (-?\d+) and y - z = (-?\d+)")
+def _(m):
+    total, d1, d2 = map(int, m.groups())
+    # x = y + d1 ; z = y - d2
+    # (y + d1) + y + (y - d2) = total
+    return Fraction(total - d1 + d2, 3) - d2
+
+
+@rule(r"A personnel file records that (\d+) years ago a father was (\d+) times as old as his son, and that in (\d+) years he will be (\d+) times as old")
+def _(m):
+    ap, ak, aq, al = map(int, m.groups())
+    # f - ap = ak (s - ap) ; f + aq = al (s + aq)
+    if ak == al:
+        return None
+    son = Fraction(ak * ap + al * aq - ap - aq, ak - al)
+    return ak * son - ak * ap + ap
+
+
+@rule(r"A plant blends (\d+) litres at (\d+)% strength from two stock tanks, one at (\d+)% and the other at (\d+)%")
+def _(m):
+    vol, tgt, lp, hp = map(int, m.groups())
+    if hp == lp:
+        return None
+    return Fraction((tgt - lp) * vol, hp - lp)
+
+
+@rule(r"An investor places (\d+) rupees across two fixed deposits paying (\d+)% and (\d+)% simple interest, and the passbook shows (\d+) rupees")
+def _(m):
+    principal, r1, r2, interest = map(int, m.groups())
+    if r2 == r1:
+        return None
+    return Fraction(interest * 100 - r1 * principal, r2 - r1)
+
+
+@rule(r"A ferry's log shows (\d+) km downstream and (\d+) km upstream covered in (\d+) hours, and (\d+) km downstream with (\d+) km upstream in (\d+) hours")
+def _(m):
+    d1, u1, t1, d2, u2, t2 = map(int, m.groups())
+    det = d1 * u2 - d2 * u1
+    if det == 0:
+        return None
+    invD = Fraction(t1 * u2 - t2 * u1, det)
+    invU = Fraction(d1 * t2 - d2 * t1, det)
+    if invD == 0 or invU == 0:
+        return None
+    return (1 / invD + 1 / invU) / 2
+
+
+@rule(r"A triangular plot has one edge along the line (\d+)x \+ (\d+)y = (-?\d+), which cuts the two survey axes at A and B")
+def _(m):
+    a, b, c = map(int, m.groups())
+    if a == 0 or b == 0:
+        return None
+    return Fraction(c * c, 2 * a * b)
+
+
+@rule(r"A fence line follows (\d+)x \+ (\d+)y = (-?\d+) and meets the north and east boundaries")
+def _(m):
+    a, b, c = map(int, m.groups())
+    if a == 0 or b == 0:
+        return None
+    return Fraction(c, a) + Fraction(c, b)
+
+
+@rule(r"A surveyor plots two roads, (\d+)x \+ (\d+)y = (-?\d+) and (\d+)x \+ (\d+)y = (-?\d+)")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    same_dir = a1 * b2 == a2 * b1
+    if not same_dir:
+        return 1
+    # identical or parallel
+    if a1 * c2 == a2 * c1 and b1 * c2 == b2 * c1:
+        return None   # infinitely many points, not a count of 0
+    return 0
+
+
+@rule(r"A road runs straight through the survey points \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\), and a second road runs through \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\)")
+def _(m):
+    x1, y1, x2, y2, x3, y3, x4, y4 = map(int, m.groups())
+    if x2 == x1 or x4 == x3:
+        return None
+    m1 = Fraction(y2 - y1, x2 - x1)
+    m2 = Fraction(y4 - y3, x4 - x3)
+    if m1 == m2:
+        return None
+    xm = (y3 - y1 - m2 * x3 + m1 * x1) / (m1 - m2)
+    ym = y1 + m1 * (xm - x1)
+    return xm + ym
+
+
+@rule(r"A control panel sets a gain k in the rules kx \+ (\d+)y = (-?\d+) and (\d+)x \+ \(k \+ (\d+)\)y = (-?\d+)")
+def _(m):
+    b, c, d, one, f = map(int, m.groups())
+    # determinant k(k+one) - bd = 0 -> k^2 + one*k - bd = 0 ; sum of roots = -one
+    return -one
+
+
+@rule(r"A stationery shop sells pens at (\d+) rupees each and notebooks at (\d+), and a school order of (\d+) items comes to (\d+) rupees")
+def _(m):
+    pen, note, n, paid = map(int, m.groups())
+    if note == pen:
+        return None
+    return Fraction(paid - pen * n, note - pen)
+
+
+@rule(r"Two resistors in parallel combine by reciprocals: their values sum to (\d+) and the sum of their reciprocals is (\d+)/(\d+)")
+def _(m):
+    s, num, den = map(int, m.groups())
+    if num == 0:
+        return None
+    return Fraction(s, Fraction(num, den))
+
+
+@rule(r"A reservoir is fed by two inlets that would each fill it alone in (\d+) and (\d+) minutes, and drained by an outlet that would empty it in (\d+) minutes")
+def _(m):
+    a, b, d = map(int, m.groups())
+    rate = Fraction(1, a) + Fraction(1, b) - Fraction(1, d)
+    if rate <= 0:
+        return None
+    return 1 / rate
+
+
+@rule(r"A canteen's two takings satisfy (\d+)x \+ (\d+)y = (-?\d+) and (\d+)x \+ (\d+)y = (-?\d+), where x and y are the meal and drink prices")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    return Fraction(c1 * b2 - b1 * c2 + a1 * c2 - c1 * a2, det)
+
+
+@rule(r"A benefit show sells two kinds of ticket, at (\d+) and (\d+) rupees\. The box office records (\d+) tickets and (\d+) rupees")
+def _(m):
+    cheap, dear, n, total = map(int, m.groups())
+    if dear == cheap:
+        return None
+    return Fraction(total - cheap * n, dear - cheap)
+
+
+@rule(r"A pair of survey readings has sum (\d+) and squares summing to (\d+)")
+def _(m):
+    s, sq = map(int, m.groups())
+    prod = Fraction(s * s - sq, 2)
+    d2 = s * s - 4 * prod
+    if d2 < 0:
+        return None
+    return _m2_root(d2)
+
+
+@rule(r"Three machines' hourly rates x, y and z satisfy x \+ y \+ z = (\d+), x \+ 2y \+ 3z = (\d+) and x \+ 4y \+ 9z = (\d+)")
+def _(m):
+    s, t, u = map(int, m.groups())
+    sol = _solve3([[1, 1, 1], [1, 2, 3], [1, 4, 9]], [s, t, u])
+    return None if sol is None else sol[2]
+
+
+@rule(r"A licence plate carries a two-digit number whose digits sum to (\d+), and the plate reads (-?\d+) more than the same two digits taken backwards")
+def _(m):
+    s, diff = map(int, m.groups())
+    if diff % 9:
+        return None
+    tens = Fraction(s + diff // 9, 2)
+    units = s - tens
+    if tens.denominator != 1 or units.denominator != 1:
+        return None
+    if not (1 <= tens <= 9 and 0 <= units <= 9):
+        return None
+    return 10 * tens + units
+
+
 # ---- quadratics ------------------------------------------------------------ #
 @rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, find a\^2 \+ b\^2\.")
 def _(m):
