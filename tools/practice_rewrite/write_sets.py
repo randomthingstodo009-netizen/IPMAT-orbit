@@ -66,6 +66,8 @@ REGISTRY: list[tuple[str, int, str]] = [
     ("geo_m3", 2, "topic-qa-geo-m3-02"),
     ("geo_trig", 1, "topic-qa-geo-trig-01"),
     ("geo_trig", 2, "topic-qa-geo-trig-02"),
+    ("geo_master", 1, "topic-qa-geo-master-01"),
+    ("geo_master", 2, "topic-qa-geo-master-02"),
     ("drills", 1, "drill-algebra"),
     ("drills", 2, "drill-modern"),
 ]
@@ -73,6 +75,10 @@ REGISTRY: list[tuple[str, int, str]] = [
 # Drills are ten items, not thirty, and have no short answers. A module says so
 # with EXPECT = (items, short_answers); everything else is a topic mock.
 DRILL_SETS = {"drill-algebra", "drill-modern"}
+# Master mocks are the cumulative papers: 20 MCQ + 10 SA, interleaved a short
+# answer every third question. Two of them now - algebra and geometry - so the
+# rule keys on the family name rather than on a single set id.
+MASTER_SETS = re.compile(r"^topic-qa-(?:algebra|geo)-master-")
 
 
 def load():
@@ -115,7 +121,7 @@ def main(argv=None) -> int:
     import verify
     papers = build_all()
     for set_id, (items, builder) in papers.items():
-        want = (10, 0) if set_id in DRILL_SETS else (30, 10 if set_id.endswith("-master-02") else 5)
+        want = (10, 0) if set_id in DRILL_SETS else (30, 10 if MASTER_SETS.match(set_id) else 5)
         verify.check_structure(set_id, items, *want)
         verify.check_solver(set_id, items)
         if builder.filler:
@@ -163,7 +169,7 @@ def main(argv=None) -> int:
         else:
             # The master mock is 20 MCQ + 10 SA; the topic mocks are 25 + 5.
             # A short answer every third question either way.
-            want_sa = 10 if set_id.endswith("-master-02") else 5
+            want_sa = 10 if MASTER_SETS.match(set_id) else 5
             slots = ((2, 5, 8, 11, 14, 17, 20, 23, 26, 29) if want_sa == 10
                      else (5, 10, 15, 20, 25))
             order = builder.record(
