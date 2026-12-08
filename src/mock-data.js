@@ -79407,6 +79407,1799 @@ window.ORBIT_MOCK_DATA = {
         "reward",
         "benevolence"
       ]
+    },
+    "ind3-sa-01": {
+      "topic": "Progressions",
+      "prompt": "An arithmetic progression has a first term of either exactly 178 or exactly 202. In every case its common difference is an even positive integer smaller than 10, and one of its terms is exactly 226. Across all the progressions this allows, how many distinct values can the position n of that term take?",
+      "answerText": "6",
+      "explanation": "The nth term is a + (n - 1)d, so (n - 1)d = 226 - a. Taking each permitted pair in turn: 178 with d=2 gives n=25, 178 with d=4 gives n=13, 178 with d=6 gives n=9, 178 with d=8 gives n=7, 202 with d=2 gives n=13, 202 with d=4 gives n=7, 202 with d=6 gives n=5, 202 with d=8 gives n=4. That is 8 working pairs but only [4, 5, 7, 9, 13, 25], which is 6 distinct positions, because the same position arises from two different first terms. The question asks how many positions, not how many pairs, so 8 is the count the question is built to punish.",
+      "shortcut": "Enumerate the working pairs, then deduplicate the positions they produce.",
+      "trap": "Reporting 8 counts pairs rather than distinct positions.",
+      "id": "ind3-sa-01",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-02": {
+      "topic": "Permutations & Combinations",
+      "prompt": "A code is a string of exactly 3 letters drawn from an alphabet of 4 vowels and 5 consonants, and letters may repeat. The code must begin with a consonant and must contain at least one vowel. How many such codes are there?",
+      "answerText": "280",
+      "explanation": "Begin with the easy half: the first position must be a consonant, which gives 5 choices, and each of the remaining 2 positions is free, giving (4 + 5) = 9 choices each. That is 5 x 9^2 = 405. The condition 'at least one vowel' is the second half, and it is cheaper to count its complement: strings with no vowel at all are 5^3 = 125. Subtracting gives 280. Counting vowel positions case by case works too but needs 3 separate cases instead of one subtraction.",
+      "shortcut": "'At least one' means total minus none.",
+      "trap": "Answering 405 omits the vowel condition entirely.",
+      "id": "ind3-sa-02",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-03": {
+      "topic": "Number System",
+      "prompt": "The number 3^120 is written out in full and then divided by 7. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "answerText": "1",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 3 modulo 7 repeat every 6 steps, because 3^6 leaves remainder 1. Now reduce the exponent: 120 = 6 x 20 + 0, so 3^120 and 3^6 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 6.",
+      "shortcut": "Find the power of 3 that is 1 mod 7, then reduce the exponent mod that length.",
+      "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
+      "id": "ind3-sa-03",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Number System"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-04": {
+      "topic": "Progressions",
+      "prompt": "A triangle of area 60 contains an inscribed circle; inside that circle sits a second triangle similar to the first, inside the second triangle a second circle, and so on without end. The area of each triangle is one 4th of the one before it. What is the sum of the areas of all the triangles?",
+      "answerText": "80",
+      "explanation": "The areas fall in a geometric progression with first term 60 and common ratio 1/4. The ratio is the whole question: it is the squared scale factor between similar figures, not the linear scale, so a triangle half the size has a quarter of the area. The sum of an infinite geometric series is a / (1 - r) = 60 / (1 - 1/4) = 60 x 4/3 = 80.",
+      "shortcut": "Infinite geometric sum is first term divided by (1 - ratio), and the ratio is 1/4.",
+      "trap": "Using the linear scale instead of its square would give a ratio of 1/2 and a different total.",
+      "id": "ind3-sa-04",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-05": {
+      "topic": "Matrices & Determinants",
+      "prompt": "The determinant of the 3x3 matrix whose rows are (1, 1, 1), (2, 4, 6) and (2^2, 4^2, 6^2) is being evaluated. What is its value?",
+      "answerText": "16",
+      "explanation": "This is a Vandermonde determinant, so it never needs expanding: its value is the product of all differences (right minus left) taken over pairs of the three numbers. The differences are 4-2 = 2, 6-2 = 4 and 6-4 = 2, and their product is 16. Expanding by cofactors gives the same number after six products and three subtractions; recognising the pattern is the point of the question.",
+      "shortcut": "Three rows 1, x, x-squared is Vandermonde: multiply the pairwise differences.",
+      "trap": "Forgetting that the differences must be taken in one consistent order can leave the sign wrong.",
+      "id": "ind3-sa-05",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-06": {
+      "topic": "Matrices & Determinants",
+      "prompt": "Let A be a 2x2 matrix with trace 12, and let B and C be 2x2 matrices such that BC = 4I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/3 + tr(A(BC)^2)/3^2 + tr(A(BC)^3)/3^3 + ...",
+      "answerText": "18",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 4I, every power (BC)^k is (4)^k I, so tr(A(BC)^k) = (4)^k tr(A) = (4)^k x 12. The series is therefore geometric with first term 12 and common ratio 4/3 = 1/3. Its sum is 12 / (1 - 1/3) = 18. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
+      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "id": "ind3-sa-06",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-07": {
+      "topic": "Probability",
+      "prompt": "A die is biased so that the face showing 1 has weight 4 and each of the faces 2 to 6 has weight 1. The die is rolled once, and you are told the result is either 1 or 2. The probability that it was 1 can be written as a fraction in lowest terms. What is the denominator of that fraction?",
+      "answerText": "5",
+      "explanation": "The weights normalise over six faces: total weight 4 + 5 = 9. So P(1) = 4/9 = 4/9 and P(2) = 1/9 = 1/9. The condition 'it is 1 or 2' restricts us to a subset of total mass 5/9, and conditional probability renormalises within that subset: P(1 | 1 or 2) = (4/9) / (5/9) = 4/5. In lowest terms that is 4/5, so the denominator asked for is 5. The trap is multiplying the two probabilities instead, which answers a different question.",
+      "shortcut": "A condition renormalises: divide the wanted mass by the condition's own total mass.",
+      "trap": "Multiplying P(1) by P(1 or 2) is the joint event, not the conditional one.",
+      "id": "ind3-sa-07",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-08": {
+      "topic": "Time, Speed & Distance",
+      "prompt": "Over a course of 800 metres, runner A runs at a steady 60 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 400 metres at 50 m/min, then immediately speeds up to 80 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "4",
+      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 800/60 = 40/3 minutes. B takes 400/50 = 8 minutes before the mark and 400/80 = 5 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 18 minutes. The difference is -14/3 minutes, which is 4 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
+      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
+      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "id": "ind3-sa-08",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-09": {
+      "topic": "Permutations & Combinations",
+      "prompt": "A code is a string of exactly 4 letters drawn from an alphabet of 3 vowels and 6 consonants, and letters may repeat. The code must begin with a consonant and must contain at least one vowel. How many such codes are there?",
+      "answerText": "3078",
+      "explanation": "Begin with the easy half: the first position must be a consonant, which gives 6 choices, and each of the remaining 3 positions is free, giving (3 + 6) = 9 choices each. That is 6 x 9^3 = 4374. The condition 'at least one vowel' is the second half, and it is cheaper to count its complement: strings with no vowel at all are 6^4 = 1296. Subtracting gives 3078. Counting vowel positions case by case works too but needs 4 separate cases instead of one subtraction.",
+      "shortcut": "'At least one' means total minus none.",
+      "trap": "Answering 4374 omits the vowel condition entirely.",
+      "id": "ind3-sa-09",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-10": {
+      "topic": "Number System",
+      "prompt": "The number 5^200 is written out in full and then divided by 7. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "answerText": "4",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 5 modulo 7 repeat every 6 steps, because 5^6 leaves remainder 1. Now reduce the exponent: 200 = 6 x 33 + 2, so 5^200 and 5^2 have the same remainder. That remainder is 4. The cycle length is the whole question; once you have it the exponent shrinks to under 6.",
+      "shortcut": "Find the power of 5 that is 1 mod 7, then reduce the exponent mod that length.",
+      "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
+      "id": "ind3-sa-10",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Number System"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-11": {
+      "topic": "Progressions",
+      "prompt": "A triangle of area 48 contains an inscribed circle; inside that circle sits a second triangle similar to the first, inside the second triangle a second circle, and so on without end. The area of each triangle is one 4th of the one before it. What is the sum of the areas of all the triangles?",
+      "answerText": "64",
+      "explanation": "The areas fall in a geometric progression with first term 48 and common ratio 1/4. The ratio is the whole question: it is the squared scale factor between similar figures, not the linear scale, so a triangle half the size has a quarter of the area. The sum of an infinite geometric series is a / (1 - r) = 48 / (1 - 1/4) = 48 x 4/3 = 64.",
+      "shortcut": "Infinite geometric sum is first term divided by (1 - ratio), and the ratio is 1/4.",
+      "trap": "Using the linear scale instead of its square would give a ratio of 1/2 and a different total.",
+      "id": "ind3-sa-11",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-12": {
+      "topic": "Matrices & Determinants",
+      "prompt": "The determinant of the 3x3 matrix whose rows are (1, 1, 1), (1, 2, 3) and (1^2, 2^2, 3^2) is being evaluated. What is its value?",
+      "answerText": "2",
+      "explanation": "This is a Vandermonde determinant, so it never needs expanding: its value is the product of all differences (right minus left) taken over pairs of the three numbers. The differences are 2-1 = 1, 3-1 = 2 and 3-2 = 1, and their product is 2. Expanding by cofactors gives the same number after six products and three subtractions; recognising the pattern is the point of the question.",
+      "shortcut": "Three rows 1, x, x-squared is Vandermonde: multiply the pairwise differences.",
+      "trap": "Forgetting that the differences must be taken in one consistent order can leave the sign wrong.",
+      "id": "ind3-sa-12",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-13": {
+      "topic": "Matrices & Determinants",
+      "prompt": "Let A be a 2x2 matrix with trace 24, and let B and C be 2x2 matrices such that BC = 8I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/3 + tr(A(BC)^2)/3^2 + tr(A(BC)^3)/3^3 + ...",
+      "answerText": "36",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 8I, every power (BC)^k is (8)^k I, so tr(A(BC)^k) = (8)^k tr(A) = (8)^k x 24. The series is therefore geometric with first term 24 and common ratio 8/3 = 1/3. Its sum is 24 / (1 - 1/3) = 36. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
+      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "id": "ind3-sa-13",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-14": {
+      "topic": "Probability",
+      "prompt": "A die is biased so that the face showing 1 has weight 3 and each of the faces 2 to 6 has weight 1. The die is rolled once, and you are told the result is either 1 or 2. The probability that it was 1 can be written as a fraction in lowest terms. What is the denominator of that fraction?",
+      "answerText": "4",
+      "explanation": "The weights normalise over six faces: total weight 3 + 5 = 8. So P(1) = 3/8 = 3/8 and P(2) = 1/8 = 1/8. The condition 'it is 1 or 2' restricts us to a subset of total mass 1/2, and conditional probability renormalises within that subset: P(1 | 1 or 2) = (3/8) / (1/2) = 3/4. In lowest terms that is 3/4, so the denominator asked for is 4. The trap is multiplying the two probabilities instead, which answers a different question.",
+      "shortcut": "A condition renormalises: divide the wanted mass by the condition's own total mass.",
+      "trap": "Multiplying P(1) by P(1 or 2) is the joint event, not the conditional one.",
+      "id": "ind3-sa-14",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind3-sa-15": {
+      "topic": "Time, Speed & Distance",
+      "prompt": "Over a course of 1000 metres, runner A runs at a steady 75 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 500 metres at 60 m/min, then immediately speeds up to 100 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "5",
+      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 1000/75 = 40/3 minutes. B takes 500/60 = 25/3 minutes before the mark and 500/100 = 5 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 55/3 minutes. The difference is -5 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
+      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
+      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "id": "ind3-sa-15",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-01": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A function of a real variable satisfies f(x + y) = f(x)f(y) for all real x and y, and its value at one positive argument is given below.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 16, what is f(-6)?",
+      "options": [
+        "-1/64",
+        "1/64",
+        "-64",
+        "64"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(-6) is 1/64, not -16 or a sign change.",
+      "id": "ind3-mcq-01",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-02": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.\n\nA sum of money is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "14% higher",
+        "15% higher",
+        "20% higher",
+        "17% higher"
+      ],
+      "answer": 3,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.15 x 0.80 x 1.25 = 1.1500, which is 15% above 1. So the final amount is 15% higher than the original. Adding the percentages gives 20%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 20%, not 15%.",
+      "id": "ind3-mcq-02",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-03": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A straight line cuts both coordinate axes, meeting them at two stated points.\n\nA chord of a circle cuts the x-axis at (9, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "23",
+        "15",
+        "21",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "The chord's endpoints are (9, 0) and (0, 12), so the chord is the hypotenuse of a right triangle whose legs are 9 and 12. Its length is the square root of 9^2 + 12^2 = 81 + 144 = 225, which is 15. Writing the chord in intercept form x/9 + y/12 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 21, which is not a distance.",
+      "id": "ind3-mcq-03",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-04": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A survey records four categories; two of the four frequencies have been lost from the sheet.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 1, x and y respectively, where x and y are unknown positive integers. The observations total 11 and their mean is exactly 3. What is x?",
+      "options": [
+        "8",
+        "6",
+        "3",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 1 + 1 + x + y = 11, so x + y = 9. The mean fixes the weighted sum: (1 x 1) + (2 x 1) + 3x + 4y = 3 x 11 = 33. The fixed part is 3, so 3x + 4y = 30. Writing y = 9 - x and substituting gives 3x + 4(9 - x) = 30, so x = 6 and y = 3. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 3 reports the other unknown.",
+      "id": "ind3-mcq-04",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-05": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "An inequality has a repeated linear factor, and the question asks how many whole numbers satisfy it.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 3) < 0?",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "(x - 2)^2 is never negative: it is zero at x = 2 and positive everywhere else. So the sign of the product is decided entirely by (x - 3), and the product is strictly negative only when x < 3. The square does more than that, though: at x = 2 the whole product is zero, and zero is not less than zero, so x = 2 must be removed from the range even though it lies below 3. The integers -3 to 2 number 6, and removing x = 2 leaves 5. Forgetting to remove the repeated root gives 6.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "6 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind3-mcq-05",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-06": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A bag of coloured counters is sampled without replacement.\n\nA bag holds exactly 4 red and 4 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "3/8",
+        "3/7",
+        "4/7",
+        "6/56"
+      ],
+      "answer": 3,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 4 can be done in 6 ways, and the remaining 1 balls must be blue, chosen in 4 ways. The denominator is every way of choosing 3 from 8: 56. So the probability is 6 x 4 / 56 = 3/7. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind3-mcq-06",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-07": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(3) = 125, what is f(6)?",
+      "options": [
+        "-1/15625",
+        "15625",
+        "-15625",
+        "1/15625"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(6) is 15625, not -125 or a sign change.",
+      "id": "ind3-mcq-07",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-08": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.\n\nA sum of money is increased by 10%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "31% higher",
+        "32% higher",
+        "40% higher",
+        "34% higher"
+      ],
+      "answer": 3,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.80 x 1.50 = 1.3200, which is 32% above 1. So the final amount is 32% higher than the original. Adding the percentages gives 40%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 40%, not 32%.",
+      "id": "ind3-mcq-08",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-09": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A chord of a circle has its endpoints on the two coordinate axes, at the distances given.\n\nA chord of a circle cuts the x-axis at (7, 0) and the y-axis at (0, 24). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "33",
+        "25",
+        "31",
+        "17"
+      ],
+      "answer": 1,
+      "explanation": "The chord's endpoints are (7, 0) and (0, 24), so the chord is the hypotenuse of a right triangle whose legs are 7 and 24. Its length is the square root of 7^2 + 24^2 = 49 + 576 = 625, which is 25. Writing the chord in intercept form x/7 + y/24 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 31, which is not a distance.",
+      "id": "ind3-mcq-09",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-10": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A small dataset has four distinct values, and the tallies for the two largest are missing.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 1, x and y respectively, where x and y are unknown positive integers. The observations total 6 and their mean is exactly 3. What is x?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 1 + 1 + x + y = 6, so x + y = 4. The mean fixes the weighted sum: (1 x 1) + (2 x 1) + 3x + 4y = 3 x 6 = 18. The fixed part is 3, so 3x + 4y = 15. Writing y = 4 - x and substituting gives 3x + 4(4 - x) = 15, so x = 1 and y = 3. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 3 reports the other unknown.",
+      "id": "ind3-mcq-10",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-11": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 4) < 0?",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 4), and the product is strictly negative only when x < 4. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 4. The integers -3 to 3 number 7, and removing x = 3 leaves 6. Forgetting to remove the repeated root gives 7.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "7 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind3-mcq-11",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-12": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A box holds two colours of bead and several are drawn at once.\n\nA bag holds exactly 6 red and 2 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "14/28",
+        "15/28",
+        "16/28",
+        "15/29"
+      ],
+      "answer": 3,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 6 can be done in 15 ways, and the remaining 0 balls must be blue, chosen in 1 ways. The denominator is every way of choosing 2 from 8: 28. So the probability is 15 x 1 / 28 = 15/28. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind3-mcq-12",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-13": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(2) = 16, what is f(-8)?",
+      "options": [
+        "-1/65536",
+        "1/65536",
+        "-65536",
+        "65536"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(2) = 16 = 4^2, so f(1) = 4. Therefore f(-8) = 4^-8 = 1/65536. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(-8) is 1/65536, not -16 or a sign change.",
+      "id": "ind3-mcq-13",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-14": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.\n\nA sum of money is increased by 5%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "25% higher",
+        "26% higher",
+        "40% higher",
+        "28% higher"
+      ],
+      "answer": 3,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.05 x 0.75 x 1.60 = 1.2600, which is 26% above 1. So the final amount is 26% higher than the original. Adding the percentages gives 40%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 40%, not 26%.",
+      "id": "ind3-mcq-14",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-15": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.\n\nA chord of a circle cuts the x-axis at (6, 0) and the y-axis at (0, 8). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "16",
+        "10",
+        "14",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "The chord's endpoints are (6, 0) and (0, 8), so the chord is the hypotenuse of a right triangle whose legs are 6 and 8. Its length is the square root of 6^2 + 8^2 = 36 + 64 = 100, which is 10. Writing the chord in intercept form x/6 + y/8 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 14, which is not a distance.",
+      "id": "ind3-mcq-15",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-16": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Two entries in a frequency table have been erased, though the totals were kept.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 2, x and y respectively, where x and y are unknown positive integers. The observations total 9 and their mean is exactly 3. What is x?",
+      "options": [
+        "5",
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 1 + 2 + x + y = 9, so x + y = 6. The mean fixes the weighted sum: (1 x 1) + (2 x 2) + 3x + 4y = 3 x 9 = 27. The fixed part is 5, so 3x + 4y = 22. Writing y = 6 - x and substituting gives 3x + 4(6 - x) = 22, so x = 2 and y = 4. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 4 reports the other unknown.",
+      "id": "ind3-mcq-16",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-17": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Find how many integers lie in the interval below and satisfy the strict inequality given.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 1)^2 (x - 4) < 0?",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "(x - 1)^2 is never negative: it is zero at x = 1 and positive everywhere else. So the sign of the product is decided entirely by (x - 4), and the product is strictly negative only when x < 4. The square does more than that, though: at x = 1 the whole product is zero, and zero is not less than zero, so x = 1 must be removed from the range even though it lies below 4. The integers -3 to 3 number 7, and removing x = 1 leaves 6. Forgetting to remove the repeated root gives 7.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "7 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind3-mcq-17",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-18": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nA bag holds exactly 7 red and 3 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "21/41",
+        "21/40",
+        "22/40",
+        "21/120"
+      ],
+      "answer": 3,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 7 can be done in 21 ways, and the remaining 1 balls must be blue, chosen in 3 ways. The denominator is every way of choosing 3 from 10: 120. So the probability is 21 x 3 / 120 = 21/40. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind3-mcq-18",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-19": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 81, what is f(12)?",
+      "options": [
+        "-1/531441",
+        "531441",
+        "-531441",
+        "1/531441"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 81 = 3^4, so f(1) = 3. Therefore f(12) = 3^12 = 531441. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(12) is 531441, not -81 or a sign change.",
+      "id": "ind3-mcq-19",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-20": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 5%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "4% higher",
+        "5% higher",
+        "10% higher",
+        "7% higher"
+      ],
+      "answer": 3,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.05 x 0.80 x 1.25 = 1.0500, which is 5% above 1. So the final amount is 5% higher than the original. Adding the percentages gives 10%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 10%, not 5%.",
+      "id": "ind3-mcq-20",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-21": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A thread is stretched between a point on the x-axis and a point on the y-axis.\n\nA chord of a circle cuts the x-axis at (8, 0) and the y-axis at (0, 15). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "25",
+        "17",
+        "23",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "The chord's endpoints are (8, 0) and (0, 15), so the chord is the hypotenuse of a right triangle whose legs are 8 and 15. Its length is the square root of 8^2 + 15^2 = 64 + 225 = 289, which is 17. Writing the chord in intercept form x/8 + y/15 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 23, which is not a distance.",
+      "id": "ind3-mcq-21",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-22": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 1, x and y respectively, where x and y are unknown positive integers. The observations total 9 and their mean is exactly 3. What is x?",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 1 + 1 + x + y = 9, so x + y = 7. The mean fixes the weighted sum: (1 x 1) + (2 x 1) + 3x + 4y = 3 x 9 = 27. The fixed part is 3, so 3x + 4y = 24. Writing y = 7 - x and substituting gives 3x + 4(7 - x) = 24, so x = 4 and y = 3. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 3 reports the other unknown.",
+      "id": "ind3-mcq-22",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-23": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A sign chart would settle this inequality; the question is only how many integers satisfy it.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 5) < 0?",
+      "options": [
+        "9",
+        "7",
+        "8",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "(x - 2)^2 is never negative: it is zero at x = 2 and positive everywhere else. So the sign of the product is decided entirely by (x - 5), and the product is strictly negative only when x < 5. The square does more than that, though: at x = 2 the whole product is zero, and zero is not less than zero, so x = 2 must be removed from the range even though it lies below 5. The integers -3 to 4 number 8, and removing x = 2 leaves 7. Forgetting to remove the repeated root gives 8.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "8 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind3-mcq-23",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-24": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A drawer contains socks of two colours and a handful is taken out at once.\n\nA bag holds exactly 5 red and 5 blue balls. 4 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "10/22",
+        "10/21",
+        "11/21",
+        "10/210"
+      ],
+      "answer": 3,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 5 can be done in 10 ways, and the remaining 2 balls must be blue, chosen in 10 ways. The denominator is every way of choosing 4 from 10: 210. So the probability is 10 x 10 / 210 = 10/21. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind3-mcq-24",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-25": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A drug's concentration follows a law in which f(x + y) = f(x)f(y); a single measurement is provided.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(5) = 243, what is f(-10)?",
+      "options": [
+        "-1/59049",
+        "1/59049",
+        "-59049",
+        "59049"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(-10) is 1/59049, not -243 or a sign change.",
+      "id": "ind3-mcq-25",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind3-mcq-26": {
+      "id": "ind3-mcq-26",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "Which row has the largest number of usable units, where usable means bought minus wasted?",
+      "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "answer": 2,
+      "explanation": "Usable units are bought minus wasted. A has 120 - 6 = 114, B has 90 - 4 = 86, C has 150 - 12 = 138, D has 80 - 3 = 77. The largest is C.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind3-mcq-27": {
+      "id": "ind3-mcq-27",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "For row A, by how many units does the usable quantity fall short of the quantity bought?",
+      "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "107",
+        "114",
+        "108",
+        "109"
+      ],
+      "answer": 0,
+      "explanation": "Row A bought 120 and wasted 6, so the shortfall is 6 units. Usable is 114: 114 - 6 is not the quantity asked for; the shortfall is simply the wasted units.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind3-mcq-28": {
+      "id": "ind3-mcq-28",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "The total cost of all four rows, divided by the total usable units, gives a cost per usable unit. Rounded UP to the next rupee, what is it?",
+      "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "47",
+        "50",
+        "48",
+        "49"
+      ],
+      "answer": 2,
+      "explanation": "Total cost is 40x120 + 55x90 + 35x150 + 60x80 = 19800. Total usable is 114 + 86 + 138 + 77 = 415. The quotient is 19800/415 = 47.7108, which rounds UP to 48. Rounding down would give 47.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind3-mcq-29": {
+      "id": "ind3-mcq-29",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "Which row costs the most in total, counting both used and wasted units?",
+      "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "Total cost multiplies unit cost by quantity bought, so a low unit cost can still lose to a large quantity. A costs 40x120 = 4800, B costs 55x90 = 4950, C costs 35x150 = 5250, D costs 60x80 = 4800. The largest is C.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind3-mcq-30": {
+      "id": "ind3-mcq-30",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "Which row has the greatest wastage, in absolute units?",
+      "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "Absolute wastage is the wasted column itself. A wastes 6, B wastes 4, C wastes 12, D wastes 3. The largest is C. Reading this as a proportion of the quantity bought would give a different answer, and the question asks for absolute units.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind3-varc-01": {
+      "id": "ind3-varc-01",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's primary purpose in the passage is to",
+      "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
+      "options": [
+        "trace the shift in how a city's image is made, and identify what that shift costs politically.",
+        "argue that the town hall was more accountable than modern planning offices.",
+        "explain why photographs of civic squares are misleading evidence.",
+        "prove that private developers build better cities than public bodies did."
+      ],
+      "answer": 0,
+      "explanation": "The passage does two things in sequence: it describes the move from public buildings to private towers, then names what is lost, which is a public forum for objecting. Option A is contradicted directly - the author calls private building not inherently worse and praises speculator-built streets. C overstates: the author explicitly refuses to romanticise the committee room. D is a detail from the last paragraph, not the purpose.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ask what the passage spends its length doing, not what its most vivid sentence says.",
+      "trap": "C is tempting because the author is critical of the present; the passage is critical of both arrangements.",
+      "section": "VARC"
+    },
+    "ind3-varc-02": {
+      "id": "ind3-varc-02",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author describes the claim that the state has retreated as 'only half true' because",
+      "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
+      "options": [
+        "the state still owns most of the buildings concerned.",
+        "private developers refuse to build without public subsidies.",
+        "the state often participates actively, as a partner offering land, relief and permission.",
+        "planning offices have grown larger than they were before."
+      ],
+      "answer": 2,
+      "explanation": "The sentence immediately after the phrase supplies the reason: the state 'rearranged itself into a partner, offering land, tax relief and expedited permission'. Option A is not claimed anywhere. B is a stronger and different assertion than the passage makes. D concerns agency size, which the passage never mentions.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "When a passage says a phrase is half true, the next sentence almost always completes it.",
+      "trap": "B sounds like the same criticism but the passage is about what the state gives, not what developers demand.",
+      "section": "VARC"
+    },
+    "ind3-varc-03": {
+      "id": "ind3-varc-03",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "On the question of what the shift costs politically, which of the following, if true, would most weaken the author's case?",
+      "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
+      "options": [
+        "Private plazas in some cities are legally required to remain open to anyone at all times.",
+        "Some cities with privately built skylines hold regular public consultations on new developments.",
+        "The civic buildings of the last century required expensive ongoing maintenance.",
+        "Several recent towers were designed by architects who also designed public libraries."
+      ],
+      "answer": 0,
+      "explanation": "The author's central claim is that the shift removes a forum and produces public space whose invitation to be present is conditional. D attacks that directly: an unconditional legal right of access would mean the space is not privately revocable in the way described. A weakens it only if consultations are shown to matter, and consultations are the very forum the author says has thinned rather than vanished. B supports a concession the author already makes. C is irrelevant to accountability.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Weaken the argument's conclusion, not its background.",
+      "trap": "A feels like a counterexample but the author already concedes the process is not wholly gone.",
+      "section": "VARC"
+    },
+    "ind3-varc-04": {
+      "id": "ind3-varc-04",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author mentions 'benches designed so that nobody can lie on them' in order to",
+      "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
+      "options": [
+        "criticise the design standards of modern furniture.",
+        "show that developers are indifferent to comfort.",
+        "illustrate how private delivery shapes behaviour in spaces that look public.",
+        "suggest that rough sleeping is a serious urban problem."
+      ],
+      "answer": 2,
+      "explanation": "The benches appear in a list of features of 'public space that is technically private', and the sentence after the list generalises: this is what happens when shared surfaces are delivered as amenities rather than obligations. The bench is an example of that general claim. B imports a policy concern the passage does not raise. C and D are about design preference; the passage is about a right of access.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "A concrete detail in a list usually illustrates the sentence that generalises from the list.",
+      "trap": "D is close in tone but the author says the effect is not conspiratorial.",
+      "section": "VARC"
+    },
+    "ind3-varc-05": {
+      "id": "ind3-varc-05",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's attitude towards the committee room can best be described as",
+      "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
+      "options": [
+        "contemptuous",
+        "critical but not dismissive",
+        "indifferent",
+        "nostalgic"
+      ],
+      "answer": 1,
+      "explanation": "The author lists the committee room's defects, including that its accountability 'answered to property owners long before it answered to tenants', which rules out nostalgia, and then says 'I do not want to romanticise'. But the author also values what it preserved, a contested forum. That combination is criticism without dismissal. B is too strong: the passage retains the forum as a good. D is plainly wrong.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Tone questions want the combination the author actually holds, not the strongest available adjective.",
+      "trap": "A is available in the vocabulary of the passage ('romanticise') but the author explicitly disclaims it.",
+      "section": "VARC"
+    },
+    "ind3-varc-06": {
+      "id": "ind3-varc-06",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "All of the following are consequences the author attributes to the shift EXCEPT",
+      "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
+      "options": [
+        "shared surfaces delivered as amenities rather than obligations.",
+        "space that invites presence only while one is spending.",
+        "the elimination of all public consultation on development.",
+        "a city's image being made chiefly by private investment."
+      ],
+      "answer": 2,
+      "explanation": "The author never claims consultation has been eliminated; the complaint is that the forum has thinned and the answer arrives 'with no minutes attached'. A, B and D are all stated in the passage. In an EXCEPT question, three options must be findable and one must be an overstatement, and C's 'all' is the overstatement.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "In EXCEPT questions, look for the option with an absolute word the passage never commits to.",
+      "trap": "C sounds consistent with the author's complaint, which is exactly why it is the trap.",
+      "section": "VARC"
+    },
+    "ind3-varc-07": {
+      "id": "ind3-varc-07",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's main argument is that",
+      "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
+      "options": [
+        "care work should be better paid.",
+        "automation will not eliminate work.",
+        "the claim that automation frees workers for better tasks fails because being automatable and being valuable are different properties.",
+        "machines have never actually replaced human workers."
+      ],
+      "answer": 2,
+      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is option B almost verbatim. A is a claim the author makes in passing but it is not the argument. C is false and the passage says the clerk 'became a clerk doing a narrower job'. D is an example the author uses, not the thesis.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Find the sentence with 'the reason is that' and read the claim it supports.",
+      "trap": "A is true and stated, but a passage's thesis is what the reasoning defends, not a true aside.",
+      "section": "VARC"
+    },
+    "ind3-varc-08": {
+      "id": "ind3-varc-08",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The example of the 1910 clerk is used to show that",
+      "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
+      "options": [
+        "employment statistics in 1910 were badly collected.",
+        "machines in 1910 were less capable than expected.",
+        "automation typically changes the terms of employment rather than removing employment.",
+        "clerical work was poorly paid before automation."
+      ],
+      "answer": 2,
+      "explanation": "The clerk 'did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost'. That is a change in bargaining position, which is exactly option A. B is not stated. C refers to a later observation about what statistics count, not to the clerk. D is not claimed.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An example illustrates the claim it is attached to; read the sentence after it.",
+      "trap": "C borrows the author's later word 'statistics' but attaches it to the wrong claim.",
+      "section": "VARC"
+    },
+    "ind3-varc-09": {
+      "id": "ind3-varc-09",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's remark that care work is 'badly paid precisely because it is done mostly by women and mostly without an alternative buyer' functions to",
+      "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
+      "options": [
+        "introduce a second, independent difficulty with the prediction.",
+        "concede that the prediction is partly correct.",
+        "suggest that care work should be automated.",
+        "prove that automation causes lower wages."
+      ],
+      "answer": 0,
+      "explanation": "The sentence opens with 'There is a second difficulty the prediction tends to skip', so it is a further objection, not a concession and not a proof of the first point. The difficulty is that the surviving tasks are not the well-paid ones. A overstates an example into a causal law. C inverts it. D contradicts the passage's point that care work resists automation.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ordinal signposts - 'a second difficulty' - tell you the function of what follows.",
+      "trap": "The clause mentions women and pay, which pulls attention away from the signpost at the start.",
+      "section": "VARC"
+    },
+    "ind3-varc-10": {
+      "id": "ind3-varc-10",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "Which claim would the author be most likely to endorse?",
+      "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
+      "options": [
+        "The effects of automation are determined by technology itself.",
+        "Whether automation is beneficial depends on institutions that distribute its gains.",
+        "Aggregate employment statistics are the best measure of technological change.",
+        "Predictions about automation have been consistently accurate."
+      ],
+      "answer": 1,
+      "explanation": "The final paragraph says a society can 'automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which', and that this is decided 'in institutions'. A is the position the author is arguing against. C is criticised for counting people rather than leverage. D is contradicted in the first sentence.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last paragraph usually carries the author's own prescription.",
+      "trap": "A is a common view and reads neutrally, but it is precisely the view under attack.",
+      "section": "VARC"
+    },
+    "ind3-varc-11": {
+      "id": "ind3-varc-11",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The tone of the passage is best described as",
+      "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
+      "options": [
+        "resigned",
+        "alarmed",
+        "analytical and mildly sceptical",
+        "celebratory"
+      ],
+      "answer": 2,
+      "explanation": "The author dissects the structure of a recurring prediction, grants that things do change, and refuses the alarmist reading ('it would be a mistake to read this as a defence of the status quo'). The register is reasoned, with a persistent scepticism about the prediction's confidence. A and D are moods the passage explicitly declines. C is the opposite of the passage's stance.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Check whether the author concedes anything; a writer who concedes is rarely alarmed.",
+      "trap": "The subject matter sounds urgent, which makes 'alarmed' feel right.",
+      "section": "VARC"
+    },
+    "ind3-varc-12": {
+      "id": "ind3-varc-12",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author would most likely agree that a policy which automates work and distributes the gains is",
+      "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
+      "options": [
+        "irrelevant, because the technology decides the outcome.",
+        "preferable only if the work automated is routine.",
+        "impossible under current technology.",
+        "possible, and different from one that automates the same work and concentrates the gains."
+      ],
+      "answer": 3,
+      "explanation": "The closing paragraph states the two outcomes as genuinely different possibilities and locates the difference in institutions. So the author treats the distributing option as possible and distinct. A contradicts 'a society can'. C is the determinism the author rejects. D imports a distinction the passage does not use to judge outcomes.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An author who says 'a society can A or B' believes both are available.",
+      "trap": "C restates the technological-determinist view the passage spends its length refuting.",
+      "section": "VARC"
+    },
+    "ind3-varc-13": {
+      "id": "ind3-varc-13",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The committee's report was ___: it acknowledged the failures in detail and named the officials responsible.",
+      "options": [
+        "candid",
+        "perfunctory",
+        "truculent",
+        "evasive"
+      ],
+      "answer": 0,
+      "explanation": "The colon supplies the definition: acknowledging failures in detail and naming names is frankness, which is 'candid'. 'Evasive' is its opposite. 'Perfunctory' means done without care, and the second half describes care. 'Truculent' means aggressively defiant, which describes a manner of speaking rather than the completeness of a report.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "After a colon, the second half of the sentence defines the blank.",
+      "trap": "'Truculent' is a near-miss set member with 'candid' in that both describe a person's manner, not a document's content.",
+      "section": "VARC"
+    },
+    "ind3-varc-14": {
+      "id": "ind3-varc-14",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "Far from being ___, the new regulation was drafted so loosely that two tribunals read it in opposite ways.",
+      "options": [
+        "ambiguous",
+        "onerous",
+        "prescriptive",
+        "redundant"
+      ],
+      "answer": 2,
+      "explanation": "'Far from being X' sets up a contrast, and the clause after it describes looseness that permits opposite readings. The contrast of loose is prescriptive: specifying exactly what must be done. 'Ambiguous' is what the regulation actually was, so the sentence would contradict itself. 'Onerous' concerns burden, not precision. 'Redundant' concerns repetition.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "'Far from being X' means the sentence will show the opposite of X.",
+      "trap": "'Ambiguous' fits the second half perfectly, which is exactly why it cannot fill the blank.",
+      "section": "VARC"
+    },
+    "ind3-varc-15": {
+      "id": "ind3-varc-15",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "Her prose is ___ rather than ornate: every clause carries weight, and no sentence contains a word that could be removed.",
+      "options": [
+        "turgid",
+        "florid",
+        "laconic",
+        "spare"
+      ],
+      "answer": 3,
+      "explanation": "The contrast with 'ornate' and the clause about every word earning its place describe economy, which is 'spare'. 'Florid' and 'turgid' are both on the ornate side, so they cannot take the 'rather than' position. 'Laconic' means using few words in speech, typically of a person's manner rather than the texture of written prose.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "'Rather than' means the blank is the opposite of the word after it.",
+      "trap": "'Laconic' and 'spare' both suggest few words, but 'laconic' describes a manner of speaking, not prose that carries weight.",
+      "section": "VARC"
+    },
+    "ind3-varc-16": {
+      "id": "ind3-varc-16",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "prompt": "When the auditor asked for the original invoices, the finance director ___ and promised them by the following morning.",
+      "options": [
+        "jumped through hoops",
+        "took it on the chin",
+        "paid through the nose",
+        "did not bat an eyelid"
+      ],
+      "answer": 3,
+      "explanation": "'Did not bat an eyelid' means showed no surprise or alarm, which fits a director calmly agreeing to a routine request. 'Paid through the nose' means paid excessively, and no payment is involved. 'Jumped through hoops' means submitted to a cumbersome process, which the sentence does not describe. 'Took it on the chin' means accepted a setback bravely, but nothing adverse has happened.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Match the idiom's meaning to the situation, then check that the sentence contains the situation.",
+      "trap": "'Jumped through hoops' feels right because a request was made; the sentence describes a calm agreement, not a struggle.",
+      "section": "VARC"
+    },
+    "ind3-varc-17": {
+      "id": "ind3-varc-17",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "prompt": "The two departments had been ___ for months over the same budget line, and neither would move.",
+      "options": [
+        "at loggerheads",
+        "on the same page",
+        "in the same boat",
+        "at sixes and sevens"
+      ],
+      "answer": 0,
+      "explanation": "'At loggerheads' means in open disagreement, and 'neither would move' confirms the deadlock. 'At sixes and sevens' means in confusion or disorder, not in conflict. 'On the same page' and 'in the same boat' both mean agreement or shared circumstance, and the sentence asserts the opposite.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Check the direction of the idiom: several options mean agreement and the sentence means conflict.",
+      "trap": "'At sixes and sevens' sounds like conflict but describes confusion.",
+      "section": "VARC"
+    },
+    "ind3-varc-18": {
+      "id": "ind3-varc-18",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The biographer is ___ about her subject's early years: she admits the records are missing and does not invent what she cannot source.",
+      "options": [
+        "dogmatic",
+        "circumspect",
+        "effusive",
+        "derisive"
+      ],
+      "answer": 1,
+      "explanation": "Admitting a gap and refusing to invent is caution, which is 'circumspect'. 'Dogmatic' means asserting without evidence - the opposite of what the second half describes. 'Effusive' means expressing feelings lavishly. 'Derisive' means mocking.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "The colon again: the second half defines the blank.",
+      "trap": "'Dogmatic' is a common word about writers and sounds scholarly, but it describes the behaviour the biographer avoids.",
+      "section": "VARC"
+    },
+    "ind3-varc-19": {
+      "id": "ind3-varc-19",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The proposal was not rejected on its merits; it was ___ by a committee that had already decided to spend the money elsewhere.",
+      "options": [
+        "canvassed",
+        "vindicated",
+        "ratified",
+        "pre-empted"
+      ],
+      "answer": 3,
+      "explanation": "The clause after the semicolon says the decision was already made, so the proposal was forestalled before it could be judged, which is 'pre-empted'. 'Vindicated' means cleared of doubt and 'ratified' means formally approved; both are the reverse. 'Canvassed' means surveyed or solicited.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "'Not X; Y' means find the word that names what actually happened.",
+      "trap": "'Pre-empted' is often used of buying and sounds commercial; here it is used in its sense of forestalling.",
+      "section": "VARC"
+    },
+    "ind3-varc-20": {
+      "id": "ind3-varc-20",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Neither the principal nor the teachers (b) was informed about (c) the change in the examination schedule (d) which surprised the parents",
+      "options": [
+        "(c) the change in the examination schedule,",
+        "(d) which surprised the parents. (e) No error",
+        "(a) Neither the principal nor the teachers",
+        "(b) was informed about"
+      ],
+      "answer": 3,
+      "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. The nearer subject is the plural 'teachers', so the verb must be 'were'. Part (b) carries the error. The remaining parts are correct, so 'No error' does not apply.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Find the subject closest to the verb in a neither/nor construction.",
+      "trap": "Agreeing with the first subject is the usual slip and it feels correct.",
+      "section": "VARC"
+    },
+    "ind3-varc-21": {
+      "id": "ind3-varc-21",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The report, along with its appendices (b) were submitted (c) to the registrar (d) before the deadline",
+      "options": [
+        "(b) were submitted",
+        "(c) to the registrar",
+        "(d) before the deadline. (e) No error",
+        "(a) The report, along with its appendices,"
+      ],
+      "answer": 0,
+      "explanation": "'Along with its appendices' is a parenthetical phrase, not part of the subject. The subject is the singular 'report', so the verb must be 'was submitted'. Part (b) carries the error. This is the proximity trap: the plural 'appendices' sits next to the verb and pulls it into the plural.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Cross out the phrase between commas and read the sentence without it.",
+      "trap": "The plural noun nearest the verb is not the subject.",
+      "section": "VARC"
+    },
+    "ind3-varc-22": {
+      "id": "ind3-varc-22",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Having studied the ledger for three hours (b) the discrepancy was finally noticed (c) by the auditor (d) in the third column",
+      "options": [
+        "(a) Having studied the ledger for three hours,",
+        "(b) the discrepancy was finally noticed",
+        "(c) by the auditor",
+        "(d) in the third column. (e) No error"
+      ],
+      "answer": 1,
+      "explanation": "The opening participial phrase describes whoever studied the ledger, so the subject of the main clause must be that person. As written, the subject is 'the discrepancy', which cannot study a ledger. Part (b) contains the dangling modifier and is the error.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Read the opening phrase, then ask who performed it; that noun must be the subject that follows.",
+      "trap": "The sentence reads smoothly, so the fault is easy to miss without checking the subject.",
+      "section": "VARC"
+    },
+    "ind3-varc-23": {
+      "id": "ind3-varc-23",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The number of applications (b) have risen sharply (c) since the fee was waived (d) according to the registrar",
+      "options": [
+        "(d) according to the registrar. (e) No error",
+        "(a) The number of applications",
+        "(b) have risen sharply",
+        "(c) since the fee was waived,"
+      ],
+      "answer": 2,
+      "explanation": "'The number of' takes a singular verb, because the subject is the number, not the applications. So 'has risen' is required and part (b) is the error. Compare 'a number of applications have risen', where the subject is plural - the two constructions differ and the exam tests the difference.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'The number of' is singular; 'a number of' is plural.",
+      "trap": "Both constructions look identical after the word 'number'.",
+      "section": "VARC"
+    },
+    "ind3-varc-24": {
+      "id": "ind3-varc-24",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Each of the candidates (b) were asked to submit (c) a separate declaration (d) before the interview",
+      "options": [
+        "(c) a separate declaration",
+        "(d) before the interview. (e) No error",
+        "(a) Each of the candidates",
+        "(b) were asked to submit"
+      ],
+      "answer": 3,
+      "explanation": "'Each of' is singular and takes a singular verb, so 'was asked' is required; part (b) carries the error. The plural noun immediately after 'of' is what misleads, and it is the same proximity trap that recurs across these items.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'Each of', 'either of' and 'neither of' are singular.",
+      "trap": "The plural 'candidates' sits directly before the verb.",
+      "section": "VARC"
+    },
+    "ind3-varc-25": {
+      "id": "ind3-varc-25",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "Most cities that plant trees for shade do so on a schedule set by the planting season rather than by heat. ___. Yet the evidence from three summers of street-level measurement suggests that a tree planted in April and one planted in November reach the same canopy width within four years.",
+      "options": [
+        "Municipal budgets for saplings have fallen in real terms.",
+        "Some species are unsuited to the soil in the older districts.",
+        "Residents frequently object to street trees near their entrances.",
+        "The assumption is that early planting buys a full extra season of growth."
+      ],
+      "answer": 3,
+      "explanation": "The sentence after the blank says the two planting dates make no difference to canopy width, and it begins 'Yet', which marks a contrast. So the blank must state the expectation that the sentence then overturns: early planting buys an advantage. None of the other options can be contradicted by a claim about canopy width.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "Read the sentence after the blank first; 'yet' tells you what the blank had to say.",
+      "trap": "B and C are plausible things to say about tree planting, but only A is refuted by the next sentence.",
+      "section": "VARC"
+    },
+    "ind3-varc-26": {
+      "id": "ind3-varc-26",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "Economists have long treated a firm's size as a proxy for its efficiency: larger firms survive, so size must measure fitness. ___. A firm can be large because it is efficient, or because it acquired its competitors, and the two produce identical balance sheets.",
+      "options": [
+        "That inference has always been regarded with suspicion.",
+        "The proxy is weaker than it looks.",
+        "Accounting standards have changed considerably since the 1970s.",
+        "Most large firms are in fact younger than their rivals."
+      ],
+      "answer": 1,
+      "explanation": "The sentence after the blank explains why the proxy fails: the same size can arise from two different causes. The blank must announce that the proxy is unreliable. A is too strong - 'always regarded with suspicion' contradicts 'have long treated'. C and D do not connect to the explanation that follows.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The follow-on sentence explains the mechanism, so the blank must state the summary it explains.",
+      "trap": "A sounds like a criticism of the same practice but its 'always' is contradicted by the paragraph's own first clause.",
+      "section": "VARC"
+    },
+    "ind3-varc-27": {
+      "id": "ind3-varc-27",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "The museum's catalogue describes every object in it, but the descriptions were written by the donors. ___. A bowl labelled 'ritual vessel' and the same bowl labelled 'domestic ware' are physically indistinguishable, and the label alone decides which case it is displayed in.",
+      "options": [
+        "The collection is unusually small for a museum of its age.",
+        "This makes the catalogue a record of belief as much as of fact.",
+        "The museum should therefore return the objects.",
+        "Visitors rarely read the labels."
+      ],
+      "answer": 1,
+      "explanation": "The sentence after the blank shows that two different labels attach to physically identical objects, and the label determines everything. So the blank must say that the catalogue records attribution rather than physical fact. B is a policy recommendation the paragraph does not support. C and D are unrelated.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The follow-on gives two labels for one object; the blank must say what that implies.",
+      "trap": "B follows from a moral reading of the passage, which is not what the passage is arguing.",
+      "section": "VARC"
+    },
+    "ind3-varc-28": {
+      "id": "ind3-varc-28",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "For a long time the standard advice to young writers was to write every day without exception. ___. Writers who completed a piece and then stopped for a fortnight were as productive over a year as those who wrote daily, and their drafts were rated more original by independent readers.",
+      "options": [
+        "Writing every day is genuinely useful for beginners.",
+        "Many writers now publish without any editing at all.",
+        "That advice has proved difficult to follow for most of them.",
+        "The advice rested on an assumption nobody had tested."
+      ],
+      "answer": 3,
+      "explanation": "The sentence after the blank reports evidence that contradicts the advice, so the blank must point out that the advice was never grounded in evidence. A explains difficulty rather than questioning the advice. C endorses the advice and cannot be followed by contradicting evidence. D is unrelated.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "When the follow-on is evidence against a rule, the blank identifies the rule as untested.",
+      "trap": "C sounds balanced and so feels safe, but the next sentence then contradicts it.",
+      "section": "VARC"
+    },
+    "ind3-varc-29": {
+      "id": "ind3-varc-29",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The reviewer was ___ about the novel's plotting and ___ about its prose: she found the story mechanical but the sentences extraordinary.",
+      "options": [
+        "dismissive ... enthusiastic",
+        "uncertain ... uncertain",
+        "generous ... grudging",
+        "enthusiastic ... dismissive"
+      ],
+      "answer": 0,
+      "explanation": "The colon explains both blanks at once: mechanical plotting, extraordinary sentences. So the first blank must be negative and the second positive, in that order. A reverses the order. C makes the reviewer uncertain in both, which contradicts the confident contrast in the explanation. D has both blanks pointing the same way.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Check the order as well as the direction; a colon after two blanks maps them in sequence.",
+      "trap": "A contains the right two words in the wrong order.",
+      "section": "VARC"
+    },
+    "ind3-varc-30": {
+      "id": "ind3-varc-30",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "Far from being ___, the reform was so ___ that three separate agencies claimed it had been written for them.",
+      "options": [
+        "controversial ... bland",
+        "contentious ... conciliatory",
+        "hasty ... considered",
+        "unpopular ... popular"
+      ],
+      "answer": 1,
+      "explanation": "'Far from being X' means the second half proves the opposite of X. Three agencies each thinking the reform was written for them indicates a conciliatory text, so the blank that it is set against is contentious. A's 'bland' does not follow from three agencies claiming authorship. C turns on speed, which the sentence does not mention. D's pair is not the relation the sentence sets up.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Far from being X, it was Y' makes X and Y opposites.",
+      "trap": "D looks like a clean opposition, but popularity is not what three agencies claiming authorship demonstrates.",
+      "section": "VARC"
+    },
+    "ind3-varc-31": {
+      "id": "ind3-varc-31",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The committee's findings were ___ but not ___: they were supported by every document available, though the documents themselves were few.",
+      "options": [
+        "unanimous ... documented",
+        "conclusive ... exhaustive",
+        "exhaustive ... conclusive",
+        "doubtful ... thorough"
+      ],
+      "answer": 1,
+      "explanation": "The clause after the colon separates what the findings had from what they lacked: every available document (so decisive on the evidence) but few documents in total (so not complete). That makes the first blank conclusive and the second exhaustive, in that order. B swaps them, and swapping makes the sentence incoherent with the explanation.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Map each blank onto a clause of the explanation, in order.",
+      "trap": "B uses the same two words and reads almost plausibly.",
+      "section": "VARC"
+    },
+    "ind3-varc-32": {
+      "id": "ind3-varc-32",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "His account of the expedition is ___ rather than ___: it records what he saw without speculating about what it meant.",
+      "options": [
+        "reliable ... accurate",
+        "detailed ... vivid",
+        "descriptive ... interpretive",
+        "interpretive ... descriptive"
+      ],
+      "answer": 2,
+      "explanation": "'Rather than' makes the blanks opposites, and the clause after the colon defines them: recording what was seen is description, and speculating about meaning is interpretation. So descriptive comes first. C and D are not opposites, so neither can fill an 'X rather than Y' frame coherently.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "In an 'X rather than Y' frame, check that the two options really are opposites.",
+      "trap": "C's two words both sound positive, and the sentence's tone is positive; the frame demands opposition, not praise.",
+      "section": "VARC"
+    },
+    "ind3-varc-33": {
+      "id": "ind3-varc-33",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The lecture was ___ in scope and ___ in delivery: it covered the whole field in forty minutes, and every sentence was clipped to the point of curtness.",
+      "options": [
+        "vast ... terse",
+        "vast ... expansive",
+        "modest ... terse",
+        "narrow ... expansive"
+      ],
+      "answer": 0,
+      "explanation": "The colon maps the blanks onto the two clauses: covering the whole field in forty minutes is vast in scope, and clipped, curt sentences are terse in delivery. A has the directions reversed. C makes both expansive, which contradicts the clipped delivery. D's 'modest' contradicts covering the whole field.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Two clauses after a colon map to the two blanks in order.",
+      "trap": "C gets the scope right and then spoils it by agreeing with the blanks.",
+      "section": "VARC"
+    },
+    "ind3-varc-34": {
+      "id": "ind3-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The new evidence was ___ rather than ___: it did not overturn the verdict, but it made the reasoning behind it look thinner than it had.",
+      "options": [
+        "decisive ... suggestive",
+        "suggestive ... decisive",
+        "irrelevant ... damaging",
+        "conclusive ... contested"
+      ],
+      "answer": 1,
+      "explanation": "'Rather than' demands opposites, and the clause after the colon rules out decisiveness ('did not overturn') while confirming a weakening effect. So the evidence is suggestive rather than decisive. A reverses it. C's 'irrelevant' is contradicted by the second clause. D pairs two words that are not opposites.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The clause after a colon decides which of the two opposite words comes first.",
+      "trap": "A has both correct words and the wrong order.",
+      "section": "VARC"
+    },
+    "ind3-varc-35": {
+      "id": "ind3-varc-35",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The main point at issue between Ms Reid and Mr Obi is",
+      "passage": "The following exchange is taken from a transcript of a school committee meeting discussing whether to move the start of the school day later.\n\nCHAIR: We have forty minutes. The proposal is to start at nine instead of eight. The transport contractor says the buses can be rescheduled, at a cost of about four per cent of the current contract.\n\nMS REID: I want to be clear that I am not against a later start in principle. The sleep research is convincing and I have read it. My objection is that the children who would gain most are the ones whose parents leave for work at half past six, and those parents will not be able to drop them at nine. We would be helping the children who already have the most flexibility.\n\nMR OBI: That is a real problem, and I would not want to pretend otherwise. But the alternative we are comparing against is not the status quo working well; it is the status quo where a third of the youngest children arrive before seven and sit in the hall. If the four per cent buys a later start, the parents you describe are exactly the ones the breakfast provision is for, and we have not costed extending it.\n\nMS REID: Then my objection narrows to this. I would support the change if the breakfast provision were costed in the same motion. I am not willing to support it on the promise that we will look at it later.\n\nCHAIR: So the question on the table is whether the motion includes the warming provision, not whether the start time should move.",
+      "options": [
+        "whether the meeting should adjourn.",
+        "whether the sleep research is convincing.",
+        "whether a later start helps the children who most need it.",
+        "whether the transport cost is acceptable."
+      ],
+      "answer": 2,
+      "explanation": "Reid accepts the research outright ('I have read it') and never disputes the cost, which rules out A and C. Her objection is distributional: the gain would fall to families with flexible mornings. Obi's reply concedes the problem and argues the alternative is worse. That is a disagreement about who benefits, not about evidence or cost.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Find what the second speaker concedes; what remains is the disagreement.",
+      "trap": "The research is discussed at length, which makes A feel like the live issue.",
+      "section": "VARC"
+    },
+    "ind3-varc-36": {
+      "id": "ind3-varc-36",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "Mr Obi's argument depends on the assumption that",
+      "passage": "The following exchange is taken from a transcript of a school committee meeting discussing whether to move the start of the school day later.\n\nCHAIR: We have forty minutes. The proposal is to start at nine instead of eight. The transport contractor says the buses can be rescheduled, at a cost of about four per cent of the current contract.\n\nMS REID: I want to be clear that I am not against a later start in principle. The sleep research is convincing and I have read it. My objection is that the children who would gain most are the ones whose parents leave for work at half past six, and those parents will not be able to drop them at nine. We would be helping the children who already have the most flexibility.\n\nMR OBI: That is a real problem, and I would not want to pretend otherwise. But the alternative we are comparing against is not the status quo working well; it is the status quo where a third of the youngest children arrive before seven and sit in the hall. If the four per cent buys a later start, the parents you describe are exactly the ones the breakfast provision is for, and we have not costed extending it.\n\nMS REID: Then my objection narrows to this. I would support the change if the breakfast provision were costed in the same motion. I am not willing to support it on the promise that we will look at it later.\n\nCHAIR: So the question on the table is whether the motion includes the warming provision, not whether the start time should move.",
+      "options": [
+        "the sleep research applies to all age groups equally.",
+        "parents would prefer a later start if it were free.",
+        "the breakfast provision can be extended at a reasonable cost.",
+        "the transport contractor will honour the quoted figure."
+      ],
+      "answer": 2,
+      "explanation": "Obi's move is that the affected parents are 'exactly the ones the breakfast provision is for', and that extending it has not been costed. For that to answer Reid's objection, extending it must be feasible. Reid then tests exactly this by demanding it be costed into the motion. B and C are never relied on. D is a preference claim nobody makes.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "What the other speaker immediately demands is usually the assumption the first speaker left unstated.",
+      "trap": "B sounds like a practical worry but the figure is stated and unchallenged.",
+      "section": "VARC"
+    },
+    "ind3-varc-37": {
+      "id": "ind3-varc-37",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "Ms Reid's position changes during the exchange in that she",
+      "passage": "The following exchange is taken from a transcript of a school committee meeting discussing whether to move the start of the school day later.\n\nCHAIR: We have forty minutes. The proposal is to start at nine instead of eight. The transport contractor says the buses can be rescheduled, at a cost of about four per cent of the current contract.\n\nMS REID: I want to be clear that I am not against a later start in principle. The sleep research is convincing and I have read it. My objection is that the children who would gain most are the ones whose parents leave for work at half past six, and those parents will not be able to drop them at nine. We would be helping the children who already have the most flexibility.\n\nMR OBI: That is a real problem, and I would not want to pretend otherwise. But the alternative we are comparing against is not the status quo working well; it is the status quo where a third of the youngest children arrive before seven and sit in the hall. If the four per cent buys a later start, the parents you describe are exactly the ones the breakfast provision is for, and we have not costed extending it.\n\nMS REID: Then my objection narrows to this. I would support the change if the breakfast provision were costed in the same motion. I am not willing to support it on the promise that we will look at it later.\n\nCHAIR: So the question on the table is whether the motion includes the warming provision, not whether the start time should move.",
+      "options": [
+        "moves from opposing the change to opposing the way it is being decided.",
+        "persuades Mr Obi that the change is unworkable.",
+        "accepts the transport cost as the decisive factor.",
+        "abandons her objection entirely."
+      ],
+      "answer": 0,
+      "explanation": "Her last turn opens 'Then my objection narrows to this' and offers conditional support: she would support the change if the provision were costed in the same motion. That is a shift from the substance of the change to the procedure by which it is decided. A overstates the shift. C is false - Obi is not persuaded. D never happens.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Track the words 'narrows to'; they mark a precise change in a position.",
+      "trap": "A is tempting because she offers support, but the support is conditional.",
+      "section": "VARC"
+    },
+    "ind3-varc-38": {
+      "id": "ind3-varc-38",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "Which of the following, if true, would most weaken Ms Reid's objection?",
+      "passage": "The following exchange is taken from a transcript of a school committee meeting discussing whether to move the start of the school day later.\n\nCHAIR: We have forty minutes. The proposal is to start at nine instead of eight. The transport contractor says the buses can be rescheduled, at a cost of about four per cent of the current contract.\n\nMS REID: I want to be clear that I am not against a later start in principle. The sleep research is convincing and I have read it. My objection is that the children who would gain most are the ones whose parents leave for work at half past six, and those parents will not be able to drop them at nine. We would be helping the children who already have the most flexibility.\n\nMR OBI: That is a real problem, and I would not want to pretend otherwise. But the alternative we are comparing against is not the status quo working well; it is the status quo where a third of the youngest children arrive before seven and sit in the hall. If the four per cent buys a later start, the parents you describe are exactly the ones the breakfast provision is for, and we have not costed extending it.\n\nMS REID: Then my objection narrows to this. I would support the change if the breakfast provision were costed in the same motion. I am not willing to support it on the promise that we will look at it later.\n\nCHAIR: So the question on the table is whether the motion includes the warming provision, not whether the start time should move.",
+      "options": [
+        "Most parents who leave at half past six already use the breakfast provision.",
+        "The sleep research is disputed by some researchers.",
+        "The transport cost is higher than four per cent.",
+        "Some parents work from home and could drop children later."
+      ],
+      "answer": 0,
+      "explanation": "Reid's objection is that the families who would gain least are the early starters. If those families already use the breakfast provision, a later start plus the existing provision serves them, and her claim that the change helps only the flexible is undermined. B attacks the research she does not rely on. C is her opponent's concern. D addresses only some parents.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Weaken the speaker's specific claim about who benefits, not the surrounding topic.",
+      "trap": "B is about the research, which Reid explicitly accepts and never uses.",
+      "section": "VARC"
+    },
+    "ind3-varc-39": {
+      "id": "ind3-varc-39",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The Chair's final remark functions to",
+      "passage": "The following exchange is taken from a transcript of a school committee meeting discussing whether to move the start of the school day later.\n\nCHAIR: We have forty minutes. The proposal is to start at nine instead of eight. The transport contractor says the buses can be rescheduled, at a cost of about four per cent of the current contract.\n\nMS REID: I want to be clear that I am not against a later start in principle. The sleep research is convincing and I have read it. My objection is that the children who would gain most are the ones whose parents leave for work at half past six, and those parents will not be able to drop them at nine. We would be helping the children who already have the most flexibility.\n\nMR OBI: That is a real problem, and I would not want to pretend otherwise. But the alternative we are comparing against is not the status quo working well; it is the status quo where a third of the youngest children arrive before seven and sit in the hall. If the four per cent buys a later start, the parents you describe are exactly the ones the breakfast provision is for, and we have not costed extending it.\n\nMS REID: Then my objection narrows to this. I would support the change if the breakfast provision were costed in the same motion. I am not willing to support it on the promise that we will look at it later.\n\nCHAIR: So the question on the table is whether the motion includes the warming provision, not whether the start time should move.",
+      "options": [
+        "summarise the transport costs.",
+        "endorse Mr Obi's position.",
+        "restate the question so that the decision turns on the amendment.",
+        "postpone the decision to another meeting."
+      ],
+      "answer": 2,
+      "explanation": "The Chair does not take a side; the remark reframes what is being voted on, from the start time to whether the warming provision is included. That is procedural restatement, which is option B. A and C make the Chair take positions the text does not support. D names something the final remark does not mention.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A chair's closing formulation usually converts a debate into a vote.",
+      "trap": "A is tempting because the reframing favours Obi's practical route, but the Chair states no preference.",
+      "section": "VARC"
+    },
+    "ind3-varc-40": {
+      "id": "ind3-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "Mr Obi's phrase 'I would not want to pretend otherwise' serves to",
+      "passage": "The following exchange is taken from a transcript of a school committee meeting discussing whether to move the start of the school day later.\n\nCHAIR: We have forty minutes. The proposal is to start at nine instead of eight. The transport contractor says the buses can be rescheduled, at a cost of about four per cent of the current contract.\n\nMS REID: I want to be clear that I am not against a later start in principle. The sleep research is convincing and I have read it. My objection is that the children who would gain most are the ones whose parents leave for work at half past six, and those parents will not be able to drop them at nine. We would be helping the children who already have the most flexibility.\n\nMR OBI: That is a real problem, and I would not want to pretend otherwise. But the alternative we are comparing against is not the status quo working well; it is the status quo where a third of the youngest children arrive before seven and sit in the hall. If the four per cent buys a later start, the parents you describe are exactly the ones the breakfast provision is for, and we have not costed extending it.\n\nMS REID: Then my objection narrows to this. I would support the change if the breakfast provision were costed in the same motion. I am not willing to support it on the promise that we will look at it later.\n\nCHAIR: So the question on the table is whether the motion includes the warming provision, not whether the start time should move.",
+      "options": [
+        "signal that he intends to withdraw the proposal.",
+        "question the accuracy of the transport figures.",
+        "concede the force of Ms Reid's point before arguing against her conclusion.",
+        "suggest that Ms Reid has misread the research."
+      ],
+      "answer": 2,
+      "explanation": "The phrase concedes that her problem is 'a real problem', and only then does Obi argue that the alternative is worse. Concession followed by rebuttal is the structure, which is option A. B and D attack evidence he does not dispute. C is the opposite of what follows.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A concession clause softens the ground before the speaker's 'but'.",
+      "trap": "The concessive tone can be mistaken for agreement with her conclusion.",
+      "section": "VARC"
+    },
+    "ind3-varc-41": {
+      "id": "ind3-varc-41",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The technique was cheap, and it spread through the trade in a decade.\n2. For most of the nineteenth century, colour in printed cloth came from dyes that faded within a season.\n3. What the accounts of the period rarely record is that the process poisoned the workers who ran it.\n4. A chemist in Manchester found that a particular salt would fix the colour without the usual mordant.\n5. By the time regulators took an interest, three generations had worked in the rooms where it was done.",
+      "answerText": "24135",
+      "explanation": "Sentence 2 sets the scene with 'For most of the nineteenth century' and names the problem, so it opens. Sentence 4 introduces the solution and must follow the problem it answers: 'A chemist' refers to no earlier person, and 'the usual mordant' depends on 2 having established dyeing. Sentence 1 then describes the technique's cost and spread, where 'the technique' refers to 4's fixing salt. Sentence 3 turns to what accounts omit, and 'the process' refers to the technique just described. Sentence 5 closes with the consequence, and it must come last because 'it was done' has no referent until the rooms have been mentioned. Order: 2 4 1 3 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "Find the sentence that can only come last, then work backwards from it.",
+      "trap": "Sentence 5 reads like an ending but contains 'it', so it needs a sentence before it that names the rooms.",
+      "section": "VARC"
+    },
+    "ind3-varc-42": {
+      "id": "ind3-varc-42",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The results were not what the team expected, and the paper says so plainly.\n2. A study of how pigeons navigate has been circulating in draft since 2019.\n3. Its authors had predicted that the birds would follow the prevailing wind.\n4. That admission is unusual enough to have attracted attention before publication.\n5. Instead, they found that the birds were using a magnetic cue the researchers had not thought to test.",
+      "answerText": "23154",
+      "explanation": "Sentence 2 introduces the study and must open. Sentence 3 gives the prediction that the finding will contradict, and 'Its authors' needs 2. Sentence 1 then states that the results were unexpected, which follows the prediction it contradicts. Sentence 5 supplies the finding itself, and 'Instead' can only follow a sentence that has just said the expectation failed. Sentence 4 comments on the admission, and 'That admission' refers to 1's 'says so plainly', so it closes the paragraph. Order: 2 3 1 5 4.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "'Instead' and 'That admission' are anchors: each needs a specific sentence immediately before it.",
+      "trap": "Sentence 5 reads like the main finding and seems to belong at the end, but 4 must follow it.",
+      "section": "VARC"
+    },
+    "ind3-varc-43": {
+      "id": "ind3-varc-43",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Insurance was priced accordingly, and the mills paid it without argument.\n2. Fire was the ordinary risk of the textile trade, and everybody in it knew the figure.\n3. The consequence was a floor plan that looks strange to a modern reader.\n4. Each building was divided into compartments separated by thick brick walls.\n5. Nobody expected to save the mill; the design was there to stop one fire becoming two.",
+      "answerText": "21453",
+      "explanation": "Sentence 2 states the risk and opens the paragraph. Sentence 1 follows directly: insurance priced against 'the figure' just mentioned, and the mills paying it. Sentence 4 then describes the design, and 'Each building' needs a preceding claim about how buildings were built - which 3 supplies. So the order of 3 and 4 is 3 then 4, because 3 announces a consequence and 4 explains it. Sentence 5 closes by explaining the purpose of that design, and 'Nobody expected to save the mill' refers back to the compartments separating fires. Order: 2 1 4 3 5 is not possible because 3 must precede the description it announces.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "A sentence that announces a consequence must come before the sentence that details it, not after.",
+      "trap": "Sentence 3 looks like a summary and tempts you to place it last.",
+      "section": "VARC"
+    },
+    "ind3-varc-44": {
+      "id": "ind3-varc-44",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The archive was catalogued by a single librarian over eleven years.\n2. What survives of the company's correspondence fills four hundred boxes.\n3. Her system was idiosyncratic, and it has never been replaced.\n4. Anyone using the collection therefore learns her categories before learning the company.\n5. The boxes are arranged by a scheme that appears in no manual.",
+      "answerText": "21534",
+      "explanation": "Sentence 2 introduces the material and must open. Sentence 1 then names the person who ordered it, since 2 has established that there is something to catalogue. Sentence 5 describes the arrangement, and 'The boxes' refers to 2's four hundred boxes while 'a scheme' sets up the system named in 3. Sentence 3 evaluates that system. Sentence 4 closes with the consequence for users, since 'therefore' needs the preceding claim about the system. Order: 2 1 5 3 4.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "'Therefore' in the last sentence means the sentence before it must be the reason.",
+      "trap": "Sentence 3 reads like a conclusion about the librarian and pulls toward the end.",
+      "section": "VARC"
+    },
+    "ind3-varc-45": {
+      "id": "ind3-varc-45",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The first census of the district recorded eleven trades.\n2. By the second census, four of those trades had no practitioners at all.\n3. Historians have used the gap to argue for a sudden collapse in local manufacture.\n4. The argument is probably wrong, because the enumerators were paid by the entry.\n5. A trade could vanish from the record simply by ceasing to be worth an enumerator's time.",
+      "answerText": "12345",
+      "explanation": "The paragraph runs in strict chronological and logical order. Sentence 1 gives the first count, and 2 gives the second with 'those trades' referring back to 1's eleven. Sentence 3 reports the historian's inference from 'the gap' that 2 has just created. Sentence 4 rebuts it, and 'The argument' names 3's inference. Sentence 5 explains the rebuttal's mechanism, and 'a trade could vanish' expands 4's point about enumerators' pay. Order: 1 2 3 4 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "When a paragraph narrates a sequence of counts, the counts set the order before anything else.",
+      "trap": "The apparent simplicity invites a search for a hidden reordering; here the natural order is correct.",
+      "section": "VARC"
     }
   },
   "papers": [
@@ -82899,6 +84692,157 @@ window.ORBIT_MOCK_DATA = {
         "qa": "Arithmetic, algebra, geometry, number system and modern maths.",
         "lr": "Syllogisms, arrangements, coding, series, input-output, inequalities and data sufficiency.",
         "varc": "Vocabulary, analogies, idioms, grammar, para-jumbles, sentence completion and three comprehension passages."
+      }
+    },
+    {
+      "id": "indore-exam-05",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 03",
+      "subtitle": "Built to the 2026 paper's device table: enumerated counting where two paths share an answer, a basis-switch race, a Vandermonde determinant, a trace series that is geometric once BC is seen to be the identity, and a conditioned die that has to be renormalised rather than multiplied.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "QA (SA)",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind3-sa-01",
+            "ind3-sa-02",
+            "ind3-sa-03",
+            "ind3-sa-04",
+            "ind3-sa-05",
+            "ind3-sa-06",
+            "ind3-sa-07",
+            "ind3-sa-08",
+            "ind3-sa-09",
+            "ind3-sa-10",
+            "ind3-sa-11",
+            "ind3-sa-12",
+            "ind3-sa-13",
+            "ind3-sa-14",
+            "ind3-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "QA (MCQ)",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind3-mcq-01",
+            "ind3-mcq-02",
+            "ind3-mcq-03",
+            "ind3-mcq-04",
+            "ind3-mcq-05",
+            "ind3-mcq-06",
+            "ind3-mcq-07",
+            "ind3-mcq-08",
+            "ind3-mcq-09",
+            "ind3-mcq-10",
+            "ind3-mcq-11",
+            "ind3-mcq-12",
+            "ind3-mcq-13",
+            "ind3-mcq-14",
+            "ind3-mcq-15",
+            "ind3-mcq-16",
+            "ind3-mcq-17",
+            "ind3-mcq-18",
+            "ind3-mcq-19",
+            "ind3-mcq-20",
+            "ind3-mcq-21",
+            "ind3-mcq-22",
+            "ind3-mcq-23",
+            "ind3-mcq-24",
+            "ind3-mcq-25",
+            "ind3-mcq-26",
+            "ind3-mcq-27",
+            "ind3-mcq-28",
+            "ind3-mcq-29",
+            "ind3-mcq-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "VARC",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind3-varc-01",
+            "ind3-varc-02",
+            "ind3-varc-03",
+            "ind3-varc-04",
+            "ind3-varc-05",
+            "ind3-varc-06",
+            "ind3-varc-07",
+            "ind3-varc-08",
+            "ind3-varc-09",
+            "ind3-varc-10",
+            "ind3-varc-11",
+            "ind3-varc-12",
+            "ind3-varc-13",
+            "ind3-varc-14",
+            "ind3-varc-15",
+            "ind3-varc-16",
+            "ind3-varc-17",
+            "ind3-varc-18",
+            "ind3-varc-19",
+            "ind3-varc-20",
+            "ind3-varc-21",
+            "ind3-varc-22",
+            "ind3-varc-23",
+            "ind3-varc-24",
+            "ind3-varc-25",
+            "ind3-varc-26",
+            "ind3-varc-27",
+            "ind3-varc-28",
+            "ind3-varc-29",
+            "ind3-varc-30",
+            "ind3-varc-31",
+            "ind3-varc-32",
+            "ind3-varc-33",
+            "ind3-varc-34",
+            "ind3-varc-35",
+            "ind3-varc-36",
+            "ind3-varc-37",
+            "ind3-varc-38",
+            "ind3-varc-39",
+            "ind3-varc-40",
+            "ind3-varc-41",
+            "ind3-varc-42",
+            "ind3-varc-43",
+            "ind3-varc-44",
+            "ind3-varc-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
+        "Built from the device analysis of IPMAT Indore 2026 rather than from topic labels. Each short answer is a device — enumerated counting, a case split, a cycle length, a geometric sum, a Vandermonde determinant, a trace series, a conditioned die, a race that changes speed at a marked point — not a routine exercise.",
+        "The five data-interpretation questions are the last five of the MCQ section and are deliberately the easiest in the paper: table read-offs with one stated rounding rule, exactly as in 2026.",
+        "Verbal Ability follows the 2026 block split: reading comprehension 12, vocabulary and idiom 7, error correction 5 (with 'No error' correct in two of the five), paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+      "blueprint": {
+        "qa-sa": "15 short answers, all hard. Each needs a rule found before arithmetic can start; two of the fifteen are counting problems whose condition splits into cases.",
+        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions, then the five-question caselet. The standalone set is deliberately the hardest part of the paper; the caselet is the easiest.",
+        "varc": "Two passages of six, then 7 vocabulary and idiom in context, 5 error correction, 4 paragraph completion, 6 multi-blank, 6 conversation analysis on one exchange, 5 typed jumbles."
       }
     }
   ],

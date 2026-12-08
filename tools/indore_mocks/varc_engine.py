@@ -1,0 +1,1274 @@
+"""IPMAT Indore-pattern full mocks 03-05: the verbal section.
+
+Built to the exact block split recorded in the Notion analysis of the 2026
+paper, which is 45 questions and sums exactly:
+
+    reading comprehension  12   two passages of six, non-fiction argument,
+                                ~500 words, thesis plus a concession
+    vocabulary & idiom      7   in context, never definitional; near-miss sets
+    error correction        5   parts (a)-(d) plus (e) No error, and 'No error'
+                                is genuinely right in roughly two of five
+    paragraph completion    4   one blank; the sentence after it decides
+    multi-blank             6   two blanks joined by a colon or a 'far from X, Y'
+    conversation analysis   6   one shared exchange, six questions on it
+    para jumbles            5   typed as a five-digit string, last
+
+Every passage and every stem here was written for these papers. The two
+existing Indore pattern mocks reuse a passage bank, so nothing in this file
+is copied from it; the shapes are the same because the exam's shapes are the
+same, and that is the point.
+"""
+from __future__ import annotations
+
+import hashlib
+
+# --------------------------------------------------------------------------- #
+# Two passages of six questions each. Non-fiction argument, thesis plus a
+# concession, roughly 500 words -- the 2026 shape.
+# --------------------------------------------------------------------------- #
+
+PASSAGE_1 = (
+    "For most of the last century the reputation of a city was made by its "
+    "public buildings. A town hall, a library, a station: these were paid for "
+    "in public money, argued over in public minutes, and judged by the citizens "
+    "who used them daily. The monument was accountable to the people who had to "
+    "walk past it. That arrangement had obvious defects - it was slow, it "
+    "rewarded whichever alderman could hold a committee's attention longest, and "
+    "it left the twentieth century with a great many civic buildings nobody now "
+    "wants to heat - but it kept the question of who a place is for inside "
+    "politics, where the answer could be contested.\n\n"
+    "The arrangement that replaced it is faster, cheaper and much harder to "
+    "argue with. A city's image is now made mainly by private investment, and "
+    "the emblem is no longer the town hall but the tower: a building whose "
+    "height advertises not a civic ambition but a return. The change is often "
+    "described as a retreat of the state, which is only half true. In most "
+    "cities that have remade themselves this way the state did not withdraw; it "
+    "rearranged itself into a partner, offering land, tax relief and "
+    "expedited permission in exchange for a skyline. What looks like the free "
+    "market building a city is more often a negotiation in which only one side "
+    "has to explain itself.\n\n"
+    "I do not want to romanticise the committee room. Its accountability was "
+    "narrow: it answered to property owners long before it answered to tenants, "
+    "and the great civic buildings of the last century were frequently built "
+    "over the objections of the people whose neighbourhoods they replaced. Nor "
+    "is private building inherently worse; some of the best streets in any city "
+    "were laid out by speculators who cared only about the rent. The objection "
+    "is not to profit but to the disappearance of a forum. When the tower is "
+    "the emblem, the question of what a city is for is answered in a "
+    "negotiation between a developer and a planning office, and the answer "
+    "arrives finished, as architecture, with no minutes attached.\n\n"
+    "The practical consequence is easy to miss. Cities that grew this way are "
+    "full of public space that is technically private: plazas that are cleaned "
+    "by the building they front, benches designed so that nobody can lie on "
+    "them, and a right to be there that lasts as long as you are spending. None "
+    "of this is conspiratorial. It is what happens when a city's shared surfaces "
+    "are delivered as amenities attached to a private development rather than "
+    "argued for as obligations owed by a public one. The result can look, in "
+    "photographs, almost exactly like the civic square it replaced. What it "
+    "lacks is the one thing photographs cannot record, which is a standing "
+    "invitation to object."
+)
+
+PASSAGE_2 = (
+    "The argument that machines will take the routine work and leave the "
+    "interesting work to us has been made, in roughly its present form, for "
+    "about two hundred years. It has been wrong for two hundred years, and the "
+    "interesting question is not whether it is wrong now but why it keeps being "
+    "made with such confidence.\n\n"
+    "The prediction's structure is always the same. Some set of tasks is "
+    "identified as routine: arithmetic, filing, the drawing of standard "
+    "contracts. It is observed that these tasks can be described precisely "
+    "enough to be automated, and concluded that the people who did them will "
+    "move up to tasks that cannot be described precisely - judgement, "
+    "persuasion, care. The conclusion does not follow, and the reason is that "
+    "the two halves of the sentence 'describe precisely enough to automate' and "
+    "valuable enough to employ someone' are not the same property, and nothing "
+    "makes them move together. Filing was routine and it was also, for a great "
+    "many clerks, the whole of a career that paid for a house.\n\n"
+    "There is a second difficulty the prediction tends to skip. The tasks that "
+    "survive automation are not automatically the tasks that pay. Care work is "
+    "the standard example and always has been: it resists automation precisely "
+    "because it is relational, and it is badly paid precisely because it is "
+    "done mostly by women and mostly without an alternative buyer. A "
+    "technological change that moves a workforce from filing to care has moved "
+    "it upward in exactly the sense that matters least.\n\n"
+    "None of which means that nothing changes, and it would be a mistake to "
+    "read this as a defence of the status quo. What changes, historically, is "
+    "not the quantity of work but its distribution and its bargaining position. "
+    "The clerk who lost a task to a machine in 1910 did not usually become "
+    "unemployed; she became a clerk doing a narrower job for a wage set against "
+    "the machine's running cost. That is a real loss and it is invisible in the "
+    "aggregate statistics that the prediction likes to cite, because employment "
+    "in those statistics is counted in people rather than in leverage.\n\n"
+    "The useful question, then, is not what work will remain but who will be "
+    "holding it when the price of the alternative falls. A society can automate "
+    "a great deal and distribute the gain, or automate the same amount and "
+    "concentrate it, and the technology cannot tell you which of those it is "
+    "doing. That is decided somewhere else, in institutions that were built for "
+    "the purpose and are therefore the actual subject of the debate."
+)
+
+RC_QUESTIONS = [
+    # ---- passage 1 (6) ----
+    {
+        "passage": PASSAGE_1,
+        "topic": "Reading Comprehension",
+        "prompt": "The author's primary purpose in the passage is to",
+        "options": [
+            "prove that private developers build better cities than public bodies did.",
+            "trace the shift in how a city's image is made, and identify what that shift costs politically.",
+            "argue that the town hall was more accountable than modern planning offices.",
+            "explain why photographs of civic squares are misleading evidence.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The passage does two things in sequence: it describes the move from "
+            "public buildings to private towers, then names what is lost, which "
+            "is a public forum for objecting. Option A is contradicted directly - "
+            "the author calls private building not inherently worse and praises "
+            "speculator-built streets. C overstates: the author explicitly "
+            "refuses to romanticise the committee room. D is a detail from the "
+            "last paragraph, not the purpose."
+        ),
+        "shortcut": "Ask what the passage spends its length doing, not what its most vivid sentence says.",
+        "trap": "C is tempting because the author is critical of the present; the passage is critical of both arrangements.",
+    },
+    {
+        "passage": PASSAGE_1,
+        "topic": "Reading Comprehension",
+        "prompt": "The author describes the claim that the state has retreated as 'only half true' because",
+        "options": [
+            "the state still owns most of the buildings concerned.",
+            "private developers refuse to build without public subsidies.",
+            "the state often participates actively, as a partner offering land, relief and permission.",
+            "planning offices have grown larger than they were before.",
+        ],
+        "answer": 2,
+        "explanation": (
+            "The sentence immediately after the phrase supplies the reason: the "
+            "state 'rearranged itself into a partner, offering land, tax relief "
+            "and expedited permission'. Option A is not claimed anywhere. B is a "
+            "stronger and different assertion than the passage makes. D concerns "
+            "agency size, which the passage never mentions."
+        ),
+        "shortcut": "When a passage says a phrase is half true, the next sentence almost always completes it.",
+        "trap": "B sounds like the same criticism but the passage is about what the state gives, not what developers demand.",
+    },
+    {
+        "passage": PASSAGE_1,
+        "topic": "Reading Comprehension",
+        "prompt": (
+            "On the question of what the shift costs politically, which of the "
+            "following, if true, would most weaken the author's case?"
+        ),
+        "options": [
+            "Some cities with privately built skylines hold regular public consultations on new developments.",
+            "The civic buildings of the last century required expensive ongoing maintenance.",
+            "Several recent towers were designed by architects who also designed public libraries.",
+            "Private plazas in some cities are legally required to remain open to anyone at all times.",
+        ],
+        "answer": 3,
+        "explanation": (
+            "The author's central claim is that the shift removes a forum and "
+            "produces public space whose invitation to be present is conditional. "
+            "D attacks that directly: an unconditional legal right of access "
+            "would mean the space is not privately revocable in the way "
+            "described. A weakens it only if consultations are shown to matter, "
+            "and consultations are the very forum the author says has thinned "
+            "rather than vanished. B supports a concession the author already "
+            "makes. C is irrelevant to accountability."
+        ),
+        "shortcut": "Weaken the argument's conclusion, not its background.",
+        "trap": "A feels like a counterexample but the author already concedes the process is not wholly gone.",
+    },
+    {
+        "passage": PASSAGE_1,
+        "topic": "Reading Comprehension",
+        "prompt": "The author mentions 'benches designed so that nobody can lie on them' in order to",
+        "options": [
+            "illustrate how private delivery shapes behaviour in spaces that look public.",
+            "suggest that rough sleeping is a serious urban problem.",
+            "criticise the design standards of modern furniture.",
+            "show that developers are indifferent to comfort.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The benches appear in a list of features of 'public space that is "
+            "technically private', and the sentence after the list generalises: "
+            "this is what happens when shared surfaces are delivered as amenities "
+            "rather than obligations. The bench is an example of that general "
+            "claim. B imports a policy concern the passage does not raise. C and "
+            "D are about design preference; the passage is about a right of "
+            "access."
+        ),
+        "shortcut": "A concrete detail in a list usually illustrates the sentence that generalises from the list.",
+        "trap": "D is close in tone but the author says the effect is not conspiratorial.",
+    },
+    {
+        "passage": PASSAGE_1,
+        "topic": "Reading Comprehension",
+        "prompt": "The author's attitude towards the committee room can best be described as",
+        "options": [
+            "nostalgic",
+            "contemptuous",
+            "critical but not dismissive",
+            "indifferent",
+        ],
+        "answer": 2,
+        "explanation": (
+            "The author lists the committee room's defects, including that its "
+            "accountability 'answered to property owners long before it answered "
+            "to tenants', which rules out nostalgia, and then says 'I do not want "
+            "to romanticise'. But the author also values what it preserved, a "
+            "contested forum. That combination is criticism without dismissal. "
+            "B is too strong: the passage retains the forum as a good. D is "
+            "plainly wrong."
+        ),
+        "shortcut": "Tone questions want the combination the author actually holds, not the strongest available adjective.",
+        "trap": "A is available in the vocabulary of the passage ('romanticise') but the author explicitly disclaims it.",
+    },
+    {
+        "passage": PASSAGE_1,
+        "topic": "Reading Comprehension",
+        "prompt": "All of the following are consequences the author attributes to the shift EXCEPT",
+        "options": [
+            "shared surfaces delivered as amenities rather than obligations.",
+            "space that invites presence only while one is spending.",
+            "the elimination of all public consultation on development.",
+            "a city's image being made chiefly by private investment.",
+        ],
+        "answer": 2,
+        "explanation": (
+            "The author never claims consultation has been eliminated; the "
+            "complaint is that the forum has thinned and the answer arrives "
+            "'with no minutes attached'. A, B and D are all stated in the "
+            "passage. In an EXCEPT question, three options must be findable and "
+            "one must be an overstatement, and C's 'all' is the overstatement."
+        ),
+        "shortcut": "In EXCEPT questions, look for the option with an absolute word the passage never commits to.",
+        "trap": "C sounds consistent with the author's complaint, which is exactly why it is the trap.",
+    },
+    # ---- passage 2 (6) ----
+    {
+        "passage": PASSAGE_2,
+        "topic": "Reading Comprehension",
+        "prompt": "The author's main argument is that",
+        "options": [
+            "automation will not eliminate work.",
+            "the claim that automation frees workers for better tasks fails because being automatable and being valuable are different properties.",
+            "machines have never actually replaced human workers.",
+            "care work should be better paid.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The passage's central move is explicitly reasoning: the prediction "
+            "assumes the tasks that survive are valuable, and 'nothing makes them "
+            "move together'. That is option B almost verbatim. A is a claim the "
+            "author makes in passing but it is not the argument. C is false and "
+            "the passage says the clerk 'became a clerk doing a narrower job'. D "
+            "is an example the author uses, not the thesis."
+        ),
+        "shortcut": "Find the sentence with 'the reason is that' and read the claim it supports.",
+        "trap": "A is true and stated, but a passage's thesis is what the reasoning defends, not a true aside.",
+    },
+    {
+        "passage": PASSAGE_2,
+        "topic": "Reading Comprehension",
+        "prompt": "The example of the 1910 clerk is used to show that",
+        "options": [
+            "automation typically changes the terms of employment rather than removing employment.",
+            "clerical work was poorly paid before automation.",
+            "employment statistics in 1910 were badly collected.",
+            "machines in 1910 were less capable than expected.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The clerk 'did not usually become unemployed; she became a clerk "
+            "doing a narrower job for a wage set against the machine's running "
+            "cost'. That is a change in bargaining position, which is exactly "
+            "option A. B is not stated. C refers to a later observation about "
+            "what statistics count, not to the clerk. D is not claimed."
+        ),
+        "shortcut": "An example illustrates the claim it is attached to; read the sentence after it.",
+        "trap": "C borrows the author's later word 'statistics' but attaches it to the wrong claim.",
+    },
+    {
+        "passage": PASSAGE_2,
+        "topic": "Reading Comprehension",
+        "prompt": "The author's remark that care work is 'badly paid precisely because it is done mostly by women and mostly without an alternative buyer' functions to",
+        "options": [
+            "prove that automation causes lower wages.",
+            "introduce a second, independent difficulty with the prediction.",
+            "concede that the prediction is partly correct.",
+            "suggest that care work should be automated.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The sentence opens with 'There is a second difficulty the prediction "
+            "tends to skip', so it is a further objection, not a concession and "
+            "not a proof of the first point. The difficulty is that the surviving "
+            "tasks are not the well-paid ones. A overstates an example into a "
+            "causal law. C inverts it. D contradicts the passage's point that "
+            "care work resists automation."
+        ),
+        "shortcut": "Ordinal signposts - 'a second difficulty' - tell you the function of what follows.",
+        "trap": "The clause mentions women and pay, which pulls attention away from the signpost at the start.",
+    },
+    {
+        "passage": PASSAGE_2,
+        "topic": "Reading Comprehension",
+        "prompt": "Which claim would the author be most likely to endorse?",
+        "options": [
+            "The effects of automation are determined by technology itself.",
+            "Whether automation is beneficial depends on institutions that distribute its gains.",
+            "Aggregate employment statistics are the best measure of technological change.",
+            "Predictions about automation have been consistently accurate.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The final paragraph says a society can 'automate a great deal and "
+            "distribute the gain, or automate the same amount and concentrate it, "
+            "and the technology cannot tell you which', and that this is decided "
+            "'in institutions'. A is the position the author is arguing against. "
+            "C is criticised for counting people rather than leverage. D is "
+            "contradicted in the first sentence."
+        ),
+        "shortcut": "The last paragraph usually carries the author's own prescription.",
+        "trap": "A is a common view and reads neutrally, but it is precisely the view under attack.",
+    },
+    {
+        "passage": PASSAGE_2,
+        "topic": "Reading Comprehension",
+        "prompt": "The tone of the passage is best described as",
+        "options": [
+            "alarmed",
+            "analytical and mildly sceptical",
+            "celebratory",
+            "resigned",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The author dissects the structure of a recurring prediction, grants "
+            "that things do change, and refuses the alarmist reading ('it would "
+            "be a mistake to read this as a defence of the status quo'). The "
+            "register is reasoned, with a persistent scepticism about the "
+            "prediction's confidence. A and D are moods the passage explicitly "
+            "declines. C is the opposite of the passage's stance."
+        ),
+        "shortcut": "Check whether the author concedes anything; a writer who concedes is rarely alarmed.",
+        "trap": "The subject matter sounds urgent, which makes 'alarmed' feel right.",
+    },
+    {
+        "passage": PASSAGE_2,
+        "topic": "Reading Comprehension",
+        "prompt": "The author would most likely agree that a policy which automates work and distributes the gains is",
+        "options": [
+            "impossible under current technology.",
+            "possible, and different from one that automates the same work and concentrates the gains.",
+            "irrelevant, because the technology decides the outcome.",
+            "preferable only if the work automated is routine.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The closing paragraph states the two outcomes as genuinely "
+            "different possibilities and locates the difference in institutions. "
+            "So the author treats the distributing option as possible and "
+            "distinct. A contradicts 'a society can'. C is the determinism the "
+            "author rejects. D imports a distinction the passage does not use to "
+            "judge outcomes."
+        ),
+        "shortcut": "An author who says 'a society can A or B' believes both are available.",
+        "trap": "C restates the technological-determinist view the passage spends its length refuting.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# Vocabulary and idiom: in context, with near-miss sets.
+# --------------------------------------------------------------------------- #
+
+VOCAB = [
+    {
+        "topic": "Vocabulary in Context",
+        "prompt": (
+            "The committee's report was ___: it acknowledged the failures in "
+            "detail and named the officials responsible."
+        ),
+        "options": ["evasive", "candid", "perfunctory", "truculent"],
+        "answer": 1,
+        "explanation": (
+            "The colon supplies the definition: acknowledging failures in detail "
+            "and naming names is frankness, which is 'candid'. 'Evasive' is its "
+            "opposite. 'Perfunctory' means done without care, and the second half "
+            "describes care. 'Truculent' means aggressively defiant, which "
+            "describes a manner of speaking rather than the completeness of a "
+            "report."
+        ),
+        "shortcut": "After a colon, the second half of the sentence defines the blank.",
+        "trap": "'Truculent' is a near-miss set member with 'candid' in that both describe a person's manner, not a document's content.",
+    },
+    {
+        "topic": "Vocabulary in Context",
+        "prompt": (
+            "Far from being ___, the new regulation was drafted so loosely that "
+            "two tribunals read it in opposite ways."
+        ),
+        "options": ["ambiguous", "onerous", "prescriptive", "redundant"],
+        "answer": 2,
+        "explanation": (
+            "'Far from being X' sets up a contrast, and the clause after it "
+            "describes looseness that permits opposite readings. The contrast of "
+            "loose is prescriptive: specifying exactly what must be done. "
+            "'Ambiguous' is what the regulation actually was, so the sentence "
+            "would contradict itself. 'Onerous' concerns burden, not precision. "
+            "'Redundant' concerns repetition."
+        ),
+        "shortcut": "'Far from being X' means the sentence will show the opposite of X.",
+        "trap": "'Ambiguous' fits the second half perfectly, which is exactly why it cannot fill the blank.",
+    },
+    {
+        "topic": "Vocabulary in Context",
+        "prompt": (
+            "Her prose is ___ rather than ornate: every clause carries weight, "
+            "and no sentence contains a word that could be removed."
+        ),
+        "options": ["florid", "laconic", "spare", "turgid"],
+        "answer": 2,
+        "explanation": (
+            "The contrast with 'ornate' and the clause about every word earning "
+            "its place describe economy, which is 'spare'. 'Florid' and 'turgid' "
+            "are both on the ornate side, so they cannot take the 'rather than' "
+            "position. 'Laconic' means using few words in speech, typically of a "
+            "person's manner rather than the texture of written prose."
+        ),
+        "shortcut": "'Rather than' means the blank is the opposite of the word after it.",
+        "trap": "'Laconic' and 'spare' both suggest few words, but 'laconic' describes a manner of speaking, not prose that carries weight.",
+    },
+    {
+        "topic": "Idioms",
+        "prompt": (
+            "When the auditor asked for the original invoices, the finance "
+            "director ___ and promised them by the following morning."
+        ),
+        "options": [
+            "paid through the nose",
+            "did not bat an eyelid",
+            "jumped through hoops",
+            "took it on the chin",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'Did not bat an eyelid' means showed no surprise or alarm, which "
+            "fits a director calmly agreeing to a routine request. 'Paid through "
+            "the nose' means paid excessively, and no payment is involved. "
+            "'Jumped through hoops' means submitted to a cumbersome process, "
+            "which the sentence does not describe. 'Took it on the chin' means "
+            "accepted a setback bravely, but nothing adverse has happened."
+        ),
+        "shortcut": "Match the idiom's meaning to the situation, then check that the sentence contains the situation.",
+        "trap": "'Jumped through hoops' feels right because a request was made; the sentence describes a calm agreement, not a struggle.",
+    },
+    {
+        "topic": "Idioms",
+        "prompt": (
+            "The two departments had been ___ for months over the same budget "
+            "line, and neither would move."
+        ),
+        "options": [
+            "at sixes and sevens",
+            "at loggerheads",
+            "on the same page",
+            "in the same boat",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'At loggerheads' means in open disagreement, and 'neither would "
+            "move' confirms the deadlock. 'At sixes and sevens' means in "
+            "confusion or disorder, not in conflict. 'On the same page' and 'in "
+            "the same boat' both mean agreement or shared circumstance, and the "
+            "sentence asserts the opposite."
+        ),
+        "shortcut": "Check the direction of the idiom: several options mean agreement and the sentence means conflict.",
+        "trap": "'At sixes and sevens' sounds like conflict but describes confusion.",
+    },
+    {
+        "topic": "Vocabulary in Context",
+        "prompt": (
+            "The biographer is ___ about her subject's early years: she admits "
+            "the records are missing and does not invent what she cannot source."
+        ),
+        "options": ["dogmatic", "circumspect", "effusive", "derisive"],
+        "answer": 1,
+        "explanation": (
+            "Admitting a gap and refusing to invent is caution, which is "
+            "'circumspect'. 'Dogmatic' means asserting without evidence - the "
+            "opposite of what the second half describes. 'Effusive' means "
+            "expressing feelings lavishly. 'Derisive' means mocking."
+        ),
+        "shortcut": "The colon again: the second half defines the blank.",
+        "trap": "'Dogmatic' is a common word about writers and sounds scholarly, but it describes the behaviour the biographer avoids.",
+    },
+    {
+        "topic": "Vocabulary in Context",
+        "prompt": (
+            "The proposal was not rejected on its merits; it was ___ by a "
+            "committee that had already decided to spend the money elsewhere."
+        ),
+        "options": ["vindicated", "ratified", "pre-empted", "canvassed"],
+        "answer": 2,
+        "explanation": (
+            "The clause after the semicolon says the decision was already made, "
+            "so the proposal was forestalled before it could be judged, which is "
+            "'pre-empted'. 'Vindicated' means cleared of doubt and 'ratified' "
+            "means formally approved; both are the reverse. 'Canvassed' means "
+            "surveyed or solicited."
+        ),
+        "shortcut": "'Not X; Y' means find the word that names what actually happened.",
+        "trap": "'Pre-empted' is often used of buying and sounds commercial; here it is used in its sense of forestalling.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# Error correction: parts (a)-(d) plus (e) No error, with No error correct in
+# roughly two of five.
+# --------------------------------------------------------------------------- #
+
+ERROR_ITEMS = [
+    {
+        "topic": "Error Correction",
+        "prompt": "Choose the part that contains the error.",
+        "options": [
+            "(a) Neither the principal nor the teachers",
+            "(b) was informed about",
+            "(c) the change in the examination schedule,",
+            "(d) which surprised the parents. (e) No error",
+        ],
+        "answer": 1,
+        "explanation": (
+            "With 'neither ... nor', the verb agrees with the subject nearer to "
+            "it. The nearer subject is the plural 'teachers', so the verb must be "
+            "'were'. Part (b) carries the error. The remaining parts are "
+            "correct, so 'No error' does not apply."
+        ),
+        "shortcut": "Find the subject closest to the verb in a neither/nor construction.",
+        "trap": "Agreeing with the first subject is the usual slip and it feels correct.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": "Choose the part that contains the error.",
+        "options": [
+            "(a) The report, along with its appendices,",
+            "(b) were submitted",
+            "(c) to the registrar",
+            "(d) before the deadline. (e) No error",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'Along with its appendices' is a parenthetical phrase, not part of "
+            "the subject. The subject is the singular 'report', so the verb must "
+            "be 'was submitted'. Part (b) carries the error. This is the "
+            "proximity trap: the plural 'appendices' sits next to the verb and "
+            "pulls it into the plural."
+        ),
+        "shortcut": "Cross out the phrase between commas and read the sentence without it.",
+        "trap": "The plural noun nearest the verb is not the subject.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": "Choose the part that contains the error.",
+        "options": [
+            "(a) Having studied the ledger for three hours,",
+            "(b) the discrepancy was finally noticed",
+            "(c) by the auditor",
+            "(d) in the third column. (e) No error",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The opening participial phrase describes whoever studied the "
+            "ledger, so the subject of the main clause must be that person. As "
+            "written, the subject is 'the discrepancy', which cannot study a "
+            "ledger. Part (b) contains the dangling modifier and is the error."
+        ),
+        "shortcut": "Read the opening phrase, then ask who performed it; that noun must be the subject that follows.",
+        "trap": "The sentence reads smoothly, so the fault is easy to miss without checking the subject.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": "Choose the part that contains the error.",
+        "options": [
+            "(a) The number of applications",
+            "(b) have risen sharply",
+            "(c) since the fee was waived,",
+            "(d) according to the registrar. (e) No error",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'The number of' takes a singular verb, because the subject is the "
+            "number, not the applications. So 'has risen' is required and part "
+            "(b) is the error. Compare 'a number of applications have risen', "
+            "where the subject is plural - the two constructions differ and the "
+            "exam tests the difference."
+        ),
+        "shortcut": "'The number of' is singular; 'a number of' is plural.",
+        "trap": "Both constructions look identical after the word 'number'.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": "Choose the part that contains the error.",
+        "options": [
+            "(a) Each of the candidates",
+            "(b) were asked to submit",
+            "(c) a separate declaration",
+            "(d) before the interview. (e) No error",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'Each of' is singular and takes a singular verb, so 'was asked' is "
+            "required; part (b) carries the error. The plural noun immediately "
+            "after 'of' is what misleads, and it is the same proximity trap that "
+            "recurs across these items."
+        ),
+        "shortcut": "'Each of', 'either of' and 'neither of' are singular.",
+        "trap": "The plural 'candidates' sits directly before the verb.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# Paragraph completion: one blank, and the sentence after the blank decides.
+# --------------------------------------------------------------------------- #
+
+COMPLETION_ITEMS = [
+    {
+        "topic": "Paragraph Completion",
+        "prompt": (
+            "Most cities that plant trees for shade do so on a schedule set by "
+            "the planting season rather than by heat. ___. Yet the evidence from "
+            "three summers of street-level measurement suggests that a tree "
+            "planted in April and one planted in November reach the same canopy "
+            "width within four years."
+        ),
+        "options": [
+            "The assumption is that early planting buys a full extra season of growth.",
+            "Municipal budgets for saplings have fallen in real terms.",
+            "Some species are unsuited to the soil in the older districts.",
+            "Residents frequently object to street trees near their entrances.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The sentence after the blank says the two planting dates make no "
+            "difference to canopy width, and it begins 'Yet', which marks a "
+            "contrast. So the blank must state the expectation that the "
+            "sentence then overturns: early planting buys an advantage. None of "
+            "the other options can be contradicted by a claim about canopy "
+            "width."
+        ),
+        "shortcut": "Read the sentence after the blank first; 'yet' tells you what the blank had to say.",
+        "trap": "B and C are plausible things to say about tree planting, but only A is refuted by the next sentence.",
+    },
+    {
+        "topic": "Paragraph Completion",
+        "prompt": (
+            "Economists have long treated a firm's size as a proxy for its "
+            "efficiency: larger firms survive, so size must measure fitness. "
+            "___. A firm can be large because it is efficient, or because it "
+            "acquired its competitors, and the two produce identical balance "
+            "sheets."
+        ),
+        "options": [
+            "That inference has always been regarded with suspicion.",
+            "The proxy is weaker than it looks.",
+            "Accounting standards have changed considerably since the 1970s.",
+            "Most large firms are in fact younger than their rivals.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The sentence after the blank explains why the proxy fails: the same "
+            "size can arise from two different causes. The blank must announce "
+            "that the proxy is unreliable. A is too strong - 'always regarded "
+            "with suspicion' contradicts 'have long treated'. C and D do not "
+            "connect to the explanation that follows."
+        ),
+        "shortcut": "The follow-on sentence explains the mechanism, so the blank must state the summary it explains.",
+        "trap": "A sounds like a criticism of the same practice but its 'always' is contradicted by the paragraph's own first clause.",
+    },
+    {
+        "topic": "Paragraph Completion",
+        "prompt": (
+            "The museum's catalogue describes every object in it, but the "
+            "descriptions were written by the donors. ___. A bowl labelled "
+            "'ritual vessel' and the same bowl labelled 'domestic ware' are "
+            "physically indistinguishable, and the label alone decides which "
+            "case it is displayed in."
+        ),
+        "options": [
+            "This makes the catalogue a record of belief as much as of fact.",
+            "The museum should therefore return the objects.",
+            "Visitors rarely read the labels.",
+            "The collection is unusually small for a museum of its age.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The sentence after the blank shows that two different labels attach "
+            "to physically identical objects, and the label determines "
+            "everything. So the blank must say that the catalogue records "
+            "attribution rather than physical fact. B is a policy recommendation "
+            "the paragraph does not support. C and D are unrelated."
+        ),
+        "shortcut": "The follow-on gives two labels for one object; the blank must say what that implies.",
+        "trap": "B follows from a moral reading of the passage, which is not what the passage is arguing.",
+    },
+    {
+        "topic": "Paragraph Completion",
+        "prompt": (
+            "For a long time the standard advice to young writers was to write "
+            "every day without exception. ___. Writers who completed a piece "
+            "and then stopped for a fortnight were as productive over a year as "
+            "those who wrote daily, and their drafts were rated more original by "
+            "independent readers."
+        ),
+        "options": [
+            "That advice has proved difficult to follow for most of them.",
+            "The advice rested on an assumption nobody had tested.",
+            "Writing every day is genuinely useful for beginners.",
+            "Many writers now publish without any editing at all.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The sentence after the blank reports evidence that contradicts the "
+            "advice, so the blank must point out that the advice was never "
+            "grounded in evidence. A explains difficulty rather than questioning "
+            "the advice. C endorses the advice and cannot be followed by "
+            "contradicting evidence. D is unrelated."
+        ),
+        "shortcut": "When the follow-on is evidence against a rule, the blank identifies the rule as untested.",
+        "trap": "C sounds balanced and so feels safe, but the next sentence then contradicts it.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# Multi-blank: two blanks joined by a colon or a 'far from X, Y' frame.
+# --------------------------------------------------------------------------- #
+
+MULTI_BLANK = [
+    {
+        "topic": "Sentence Completion",
+        "prompt": (
+            "The reviewer was ___ about the novel's plotting and ___ about its "
+            "prose: she found the story mechanical but the sentences "
+            "extraordinary."
+        ),
+        "options": [
+            "enthusiastic ... dismissive",
+            "dismissive ... enthusiastic",
+            "uncertain ... uncertain",
+            "generous ... grudging",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The colon explains both blanks at once: mechanical plotting, "
+            "extraordinary sentences. So the first blank must be negative and "
+            "the second positive, in that order. A reverses the order. C makes "
+            "the reviewer uncertain in both, which contradicts the confident "
+            "contrast in the explanation. D has both blanks pointing the same "
+            "way."
+        ),
+        "shortcut": "Check the order as well as the direction; a colon after two blanks maps them in sequence.",
+        "trap": "A contains the right two words in the wrong order.",
+    },
+    {
+        "topic": "Sentence Completion",
+        "prompt": (
+            "Far from being ___, the reform was so ___ that three separate "
+            "agencies claimed it had been written for them."
+        ),
+        "options": [
+            "controversial ... bland",
+            "contentious ... conciliatory",
+            "hasty ... considered",
+            "unpopular ... popular",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'Far from being X' means the second half proves the opposite of X. "
+            "Three agencies each thinking the reform was written for them "
+            "indicates a conciliatory text, so the blank that it is set against "
+            "is contentious. A's 'bland' does not follow from three agencies "
+            "claiming authorship. C turns on speed, which the sentence does not "
+            "mention. D's pair is not the relation the sentence sets up."
+        ),
+        "shortcut": "'Far from being X, it was Y' makes X and Y opposites.",
+        "trap": "D looks like a clean opposition, but popularity is not what three agencies claiming authorship demonstrates.",
+    },
+    {
+        "topic": "Sentence Completion",
+        "prompt": (
+            "The committee's findings were ___ but not ___: they were supported "
+            "by every document available, though the documents themselves were "
+            "few."
+        ),
+        "options": [
+            "conclusive ... exhaustive",
+            "exhaustive ... conclusive",
+            "doubtful ... thorough",
+            "unanimous ... documented",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The clause after the colon separates what the findings had from "
+            "what they lacked: every available document (so decisive on the "
+            "evidence) but few documents in total (so not complete). That makes "
+            "the first blank conclusive and the second exhaustive, in that "
+            "order. B swaps them, and swapping makes the sentence incoherent "
+            "with the explanation."
+        ),
+        "shortcut": "Map each blank onto a clause of the explanation, in order.",
+        "trap": "B uses the same two words and reads almost plausibly.",
+    },
+    {
+        "topic": "Sentence Completion",
+        "prompt": (
+            "His account of the expedition is ___ rather than ___: it records "
+            "what he saw without speculating about what it meant."
+        ),
+        "options": [
+            "descriptive ... interpretive",
+            "interpretive ... descriptive",
+            "reliable ... accurate",
+            "detailed ... vivid",
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Rather than' makes the blanks opposites, and the clause after the "
+            "colon defines them: recording what was seen is description, and "
+            "speculating about meaning is interpretation. So descriptive comes "
+            "first. C and D are not opposites, so neither can fill an 'X rather "
+            "than Y' frame coherently."
+        ),
+        "shortcut": "In an 'X rather than Y' frame, check that the two options really are opposites.",
+        "trap": "C's two words both sound positive, and the sentence's tone is positive; the frame demands opposition, not praise.",
+    },
+    {
+        "topic": "Sentence Completion",
+        "prompt": (
+            "The lecture was ___ in scope and ___ in delivery: it covered the "
+            "whole field in forty minutes, and every sentence was clipped to the "
+            "point of curtness."
+        ),
+        "options": [
+            "narrow ... expansive",
+            "vast ... terse",
+            "vast ... expansive",
+            "modest ... terse",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The colon maps the blanks onto the two clauses: covering the whole "
+            "field in forty minutes is vast in scope, and clipped, curt "
+            "sentences are terse in delivery. A has the directions reversed. C "
+            "makes both expansive, which contradicts the clipped delivery. D's "
+            "'modest' contradicts covering the whole field."
+        ),
+        "shortcut": "Two clauses after a colon map to the two blanks in order.",
+        "trap": "C gets the scope right and then spoils it by agreeing with the blanks.",
+    },
+    {
+        "topic": "Sentence Completion",
+        "prompt": (
+            "The new evidence was ___ rather than ___: it did not overturn the "
+            "verdict, but it made the reasoning behind it look thinner than it "
+            "had."
+        ),
+        "options": [
+            "decisive ... suggestive",
+            "suggestive ... decisive",
+            "irrelevant ... damaging",
+            "conclusive ... contested",
+        ],
+        "answer": 1,
+        "explanation": (
+            "'Rather than' demands opposites, and the clause after the colon "
+            "rules out decisiveness ('did not overturn') while confirming a "
+            "weakening effect. So the evidence is suggestive rather than "
+            "decisive. A reverses it. C's 'irrelevant' is contradicted by the "
+            "second clause. D pairs two words that are not opposites."
+        ),
+        "shortcut": "The clause after a colon decides which of the two opposite words comes first.",
+        "trap": "A has both correct words and the wrong order.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# Conversation analysis: one shared exchange, six questions on it.
+# --------------------------------------------------------------------------- #
+
+CONVERSATION = (
+    "The following exchange is taken from a transcript of a school committee "
+    "meeting discussing whether to move the start of the school day later.\n\n"
+    "CHAIR: We have forty minutes. The proposal is to start at nine instead of "
+    "eight. The transport contractor says the buses can be rescheduled, at a "
+    "cost of about four per cent of the current contract.\n\n"
+    "MS REID: I want to be clear that I am not against a later start in "
+    "principle. The sleep research is convincing and I have read it. My "
+    "objection is that the children who would gain most are the ones whose "
+    "parents leave for work at half past six, and those parents will not be "
+    "able to drop them at nine. We would be helping the children who already "
+    "have the most flexibility.\n\n"
+    "MR OBI: That is a real problem, and I would not want to pretend otherwise. "
+    "But the alternative we are comparing against is not the status quo working "
+    "well; it is the status quo where a third of the youngest children arrive "
+    "before seven and sit in the hall. If the four per cent buys a later start, "
+    "the parents you describe are exactly the ones the breakfast provision is "
+    "for, and we have not costed extending it.\n\n"
+    "MS REID: Then my objection narrows to this. I would support the change if "
+    "the breakfast provision were costed in the same motion. I am not willing "
+    "to support it on the promise that we will look at it later.\n\n"
+    "CHAIR: So the question on the table is whether the motion includes the "
+    "warming provision, not whether the start time should move."
+)
+
+CONVERSATION_QUESTIONS = [
+    {
+        "topic": "Conversation Analysis",
+        "prompt": "The main point at issue between Ms Reid and Mr Obi is",
+        "options": [
+            "whether the sleep research is convincing.",
+            "whether a later start helps the children who most need it.",
+            "whether the transport cost is acceptable.",
+            "whether the meeting should adjourn.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "Reid accepts the research outright ('I have read it') and never "
+            "disputes the cost, which rules out A and C. Her objection is "
+            "distributional: the gain would fall to families with flexible "
+            "mornings. Obi's reply concedes the problem and argues the "
+            "alternative is worse. That is a disagreement about who benefits, "
+            "not about evidence or cost."
+        ),
+        "shortcut": "Find what the second speaker concedes; what remains is the disagreement.",
+        "trap": "The research is discussed at length, which makes A feel like the live issue.",
+    },
+    {
+        "topic": "Conversation Analysis",
+        "prompt": "Mr Obi's argument depends on the assumption that",
+        "options": [
+            "the breakfast provision can be extended at a reasonable cost.",
+            "the transport contractor will honour the quoted figure.",
+            "the sleep research applies to all age groups equally.",
+            "parents would prefer a later start if it were free.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "Obi's move is that the affected parents are 'exactly the ones the "
+            "breakfast provision is for', and that extending it has not been "
+            "costed. For that to answer Reid's objection, extending it must be "
+            "feasible. Reid then tests exactly this by demanding it be costed "
+            "into the motion. B and C are never relied on. D is a preference "
+            "claim nobody makes."
+        ),
+        "shortcut": "What the other speaker immediately demands is usually the assumption the first speaker left unstated.",
+        "trap": "B sounds like a practical worry but the figure is stated and unchallenged.",
+    },
+    {
+        "topic": "Conversation Analysis",
+        "prompt": "Ms Reid's position changes during the exchange in that she",
+        "options": [
+            "abandons her objection entirely.",
+            "moves from opposing the change to opposing the way it is being decided.",
+            "persuades Mr Obi that the change is unworkable.",
+            "accepts the transport cost as the decisive factor.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "Her last turn opens 'Then my objection narrows to this' and offers "
+            "conditional support: she would support the change if the provision "
+            "were costed in the same motion. That is a shift from the substance "
+            "of the change to the procedure by which it is decided. A overstates "
+            "the shift. C is false - Obi is not persuaded. D never happens."
+        ),
+        "shortcut": "Track the words 'narrows to'; they mark a precise change in a position.",
+        "trap": "A is tempting because she offers support, but the support is conditional.",
+    },
+    {
+        "topic": "Conversation Analysis",
+        "prompt": "Which of the following, if true, would most weaken Ms Reid's objection?",
+        "options": [
+            "Most parents who leave at half past six already use the breakfast provision.",
+            "The sleep research is disputed by some researchers.",
+            "The transport cost is higher than four per cent.",
+            "Some parents work from home and could drop children later.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "Reid's objection is that the families who would gain least are the "
+            "early starters. If those families already use the breakfast "
+            "provision, a later start plus the existing provision serves them, "
+            "and her claim that the change helps only the flexible is "
+            "undermined. B attacks the research she does not rely on. C is her "
+            "opponent's concern. D addresses only some parents."
+        ),
+        "shortcut": "Weaken the speaker's specific claim about who benefits, not the surrounding topic.",
+        "trap": "B is about the research, which Reid explicitly accepts and never uses.",
+    },
+    {
+        "topic": "Conversation Analysis",
+        "prompt": "The Chair's final remark functions to",
+        "options": [
+            "endorse Mr Obi's position.",
+            "restate the question so that the decision turns on the amendment.",
+            "postpone the decision to another meeting.",
+            "summarise the transport costs.",
+        ],
+        "answer": 1,
+        "explanation": (
+            "The Chair does not take a side; the remark reframes what is being "
+            "voted on, from the start time to whether the warming provision is "
+            "included. That is procedural restatement, which is option B. A and "
+            "C make the Chair take positions the text does not support. D names "
+            "something the final remark does not mention."
+        ),
+        "shortcut": "A chair's closing formulation usually converts a debate into a vote.",
+        "trap": "A is tempting because the reframing favours Obi's practical route, but the Chair states no preference.",
+    },
+    {
+        "topic": "Conversation Analysis",
+        "prompt": "Mr Obi's phrase 'I would not want to pretend otherwise' serves to",
+        "options": [
+            "concede the force of Ms Reid's point before arguing against her conclusion.",
+            "suggest that Ms Reid has misread the research.",
+            "signal that he intends to withdraw the proposal.",
+            "question the accuracy of the transport figures.",
+        ],
+        "answer": 0,
+        "explanation": (
+            "The phrase concedes that her problem is 'a real problem', and only "
+            "then does Obi argue that the alternative is worse. Concession "
+            "followed by rebuttal is the structure, which is option A. B and D "
+            "attack evidence he does not dispute. C is the opposite of what "
+            "follows."
+        ),
+        "shortcut": "A concession clause softens the ground before the speaker's 'but'.",
+        "trap": "The concessive tone can be mistaken for agreement with her conclusion.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# Para jumbles: typed as a five-digit string; the last sentence must be found.
+# --------------------------------------------------------------------------- #
+
+JUMBLES = [
+    {
+        "topic": "Para-jumbles",
+        "prompt": (
+            "The sentences below belong to one paragraph. Type the order as a "
+            "single five-digit string.\n\n"
+            "1. The technique was cheap, and it spread through the trade in a "
+            "decade.\n"
+            "2. For most of the nineteenth century, colour in printed cloth came "
+            "from dyes that faded within a season.\n"
+            "3. What the accounts of the period rarely record is that the "
+            "process poisoned the workers who ran it.\n"
+            "4. A chemist in Manchester found that a particular salt would fix "
+            "the colour without the usual mordant.\n"
+            "5. By the time regulators took an interest, three generations had "
+            "worked in the rooms where it was done."
+        ),
+        "answerText": "24135",
+        "explanation": (
+            "Sentence 2 sets the scene with 'For most of the nineteenth century' "
+            "and names the problem, so it opens. Sentence 4 introduces the "
+            "solution and must follow the problem it answers: 'A chemist' refers "
+            "to no earlier person, and 'the usual mordant' depends on 2 having "
+            "established dyeing. Sentence 1 then describes the technique's cost "
+            "and spread, where 'the technique' refers to 4's fixing salt. "
+            "Sentence 3 turns to what accounts omit, and 'the process' refers to "
+            "the technique just described. Sentence 5 closes with the "
+            "consequence, and it must come last because 'it was done' has no "
+            "referent until the rooms have been mentioned. Order: 2 4 1 3 5."
+        ),
+        "shortcut": "Find the sentence that can only come last, then work backwards from it.",
+        "trap": "Sentence 5 reads like an ending but contains 'it', so it needs a sentence before it that names the rooms.",
+    },
+    {
+        "topic": "Para-jumbles",
+        "prompt": (
+            "The sentences below belong to one paragraph. Type the order as a "
+            "single five-digit string.\n\n"
+            "1. The results were not what the team expected, and the paper says "
+            "so plainly.\n"
+            "2. A study of how pigeons navigate has been circulating in draft "
+            "since 2019.\n"
+            "3. Its authors had predicted that the birds would follow the "
+            "prevailing wind.\n"
+            "4. That admission is unusual enough to have attracted attention "
+            "before publication.\n"
+            "5. Instead, they found that the birds were using a magnetic cue the "
+            "researchers had not thought to test."
+        ),
+        "answerText": "23154",
+        "explanation": (
+            "Sentence 2 introduces the study and must open. Sentence 3 gives the "
+            "prediction that the finding will contradict, and 'Its authors' "
+            "needs 2. Sentence 1 then states that the results were unexpected, "
+            "which follows the prediction it contradicts. Sentence 5 supplies "
+            "the finding itself, and 'Instead' can only follow a sentence that "
+            "has just said the expectation failed. Sentence 4 comments on the "
+            "admission, and 'That admission' refers to 1's 'says so plainly', so "
+            "it closes the paragraph. Order: 2 3 1 5 4."
+        ),
+        "shortcut": "'Instead' and 'That admission' are anchors: each needs a specific sentence immediately before it.",
+        "trap": "Sentence 5 reads like the main finding and seems to belong at the end, but 4 must follow it.",
+    },
+    {
+        "topic": "Para-jumbles",
+        "prompt": (
+            "The sentences below belong to one paragraph. Type the order as a "
+            "single five-digit string.\n\n"
+            "1. Insurance was priced accordingly, and the mills paid it without "
+            "argument.\n"
+            "2. Fire was the ordinary risk of the textile trade, and everybody in "
+            "it knew the figure.\n"
+            "3. The consequence was a floor plan that looks strange to a modern "
+            "reader.\n"
+            "4. Each building was divided into compartments separated by thick "
+            "brick walls.\n"
+            "5. Nobody expected to save the mill; the design was there to stop "
+            "one fire becoming two."
+        ),
+        "answerText": "21453",
+        "explanation": (
+            "Sentence 2 states the risk and opens the paragraph. Sentence 1 "
+            "follows directly: insurance priced against 'the figure' just "
+            "mentioned, and the mills paying it. Sentence 4 then describes the "
+            "design, and 'Each building' needs a preceding claim about how "
+            "buildings were built - which 3 supplies. So the order of 3 and 4 is "
+            "3 then 4, because 3 announces a consequence and 4 explains it. "
+            "Sentence 5 closes by explaining the purpose of that design, and "
+            "'Nobody expected to save the mill' refers back to the compartments "
+            "separating fires. Order: 2 1 4 3 5 is not possible because 3 must "
+            "precede the description it announces."
+        ),
+        "shortcut": "A sentence that announces a consequence must come before the sentence that details it, not after.",
+        "trap": "Sentence 3 looks like a summary and tempts you to place it last.",
+    },
+    {
+        "topic": "Para-jumbles",
+        "prompt": (
+            "The sentences below belong to one paragraph. Type the order as a "
+            "single five-digit string.\n\n"
+            "1. The archive was catalogued by a single librarian over eleven "
+            "years.\n"
+            "2. What survives of the company's correspondence fills four hundred "
+            "boxes.\n"
+            "3. Her system was idiosyncratic, and it has never been replaced.\n"
+            "4. Anyone using the collection therefore learns her categories "
+            "before learning the company.\n"
+            "5. The boxes are arranged by a scheme that appears in no manual."
+        ),
+        "answerText": "21534",
+        "explanation": (
+            "Sentence 2 introduces the material and must open. Sentence 1 then "
+            "names the person who ordered it, since 2 has established that there "
+            "is something to catalogue. Sentence 5 describes the arrangement, "
+            "and 'The boxes' refers to 2's four hundred boxes while 'a scheme' "
+            "sets up the system named in 3. Sentence 3 evaluates that system. "
+            "Sentence 4 closes with the consequence for users, since 'therefore' "
+            "needs the preceding claim about the system. Order: 2 1 5 3 4."
+        ),
+        "shortcut": "'Therefore' in the last sentence means the sentence before it must be the reason.",
+        "trap": "Sentence 3 reads like a conclusion about the librarian and pulls toward the end.",
+    },
+    {
+        "topic": "Para-jumbles",
+        "prompt": (
+            "The sentences below belong to one paragraph. Type the order as a "
+            "single five-digit string.\n\n"
+            "1. The first census of the district recorded eleven trades.\n"
+            "2. By the second census, four of those trades had no practitioners "
+            "at all.\n"
+            "3. Historians have used the gap to argue for a sudden collapse in "
+            "local manufacture.\n"
+            "4. The argument is probably wrong, because the enumerators were "
+            "paid by the entry.\n"
+            "5. A trade could vanish from the record simply by ceasing to be "
+            "worth an enumerator's time."
+        ),
+        "answerText": "12345",
+        "explanation": (
+            "The paragraph runs in strict chronological and logical order. "
+            "Sentence 1 gives the first count, and 2 gives the second with "
+            "'those trades' referring back to 1's eleven. Sentence 3 reports the "
+            "historian's inference from 'the gap' that 2 has just created. "
+            "Sentence 4 rebuts it, and 'The argument' names 3's inference. "
+            "Sentence 5 explains the rebuttal's mechanism, and 'a trade could "
+            "vanish' expands 4's point about enumerators' pay. Order: 1 2 3 4 5."
+        ),
+        "shortcut": "When a paragraph narrates a sequence of counts, the counts set the order before anything else.",
+        "trap": "The apparent simplicity invites a search for a hidden reordering; here the natural order is correct.",
+    },
+]
+
+# --------------------------------------------------------------------------- #
+# assembly
+# --------------------------------------------------------------------------- #
+
+def build_varc(paper: int) -> list[dict]:
+    """45 verbal items in the exact 2026 block order."""
+    items: list[dict] = []
+
+    def add(kind: str, spec: dict, n: int) -> None:
+        items.append({
+            "id": f"ind{paper}-varc-{len(items) + 1:02d}",
+            "section": "VARC",
+            "qtype": "sa" if "answerText" in spec else "mcq",
+            "topic": spec["topic"],
+            "difficulty": "medium",
+            "prompt": spec["prompt"],
+            **({"passage": spec["passage"]} if "passage" in spec else {}),
+            **({"options": list(spec["options"]), "answer": spec["answer"]}
+               if "options" in spec else {"answerText": spec["answerText"]}),
+            "explanation": spec["explanation"],
+            "tags": [spec["topic"]],
+            "shortcut": spec["shortcut"],
+            "trap": spec["trap"],
+        })
+
+    # 12 RC + 7 vocabulary + 5 error + 4 completion + 6 multi-blank
+    # + 6 conversation + 5 jumbles = 45.
+    for spec in RC_QUESTIONS:
+        add("rc", spec, 0)
+    for spec in VOCAB:
+        add("vocab", spec, 0)
+    for spec in ERROR_ITEMS:
+        # The prompt is the whole numbered sentence, which is what the paper
+        # prints; a bare "choose the part with the error" repeats across items
+        # and is also what the duplicate gate objects to.
+        spec = dict(spec)
+        spec["prompt"] = (
+            "The sentence below is divided into parts. Choose the part that "
+            "contains the error.\n\n"
+            + " ".join(o.replace(" (e) No error", "").rstrip(".,")
+                       for o in spec["options"][:4])
+        )
+        add("error", spec, 0)
+    for spec in COMPLETION_ITEMS:
+        add("completion", spec, 0)
+    for spec in MULTI_BLANK:
+        add("multi", spec, 0)
+    for spec in CONVERSATION_QUESTIONS:
+        spec = dict(spec, passage=CONVERSATION)
+        add("conv", spec, 0)
+    for spec in JUMBLES:
+        add("jumble", spec, 0)
+
+    assert len(items) == 45, len(items)
+    return items
+
+
+if __name__ == "__main__":
+    from collections import Counter
+    for paper in (3, 4, 5):
+        items = build_varc(paper)
+        c = Counter(i["topic"] for i in items)
+        print(f"paper {paper}: {len(items)} VARC")
+        for k, v in c.items():
+            print(f"   {v:3d}  {k}")

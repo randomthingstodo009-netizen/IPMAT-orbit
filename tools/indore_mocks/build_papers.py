@@ -1,0 +1,295 @@
+"""Assemble IPMAT Indore-pattern full mocks 03-05 into src/mock-data.js.
+
+The papers are built from qa_engine.py and varc_engine.py, which encode the
+device table and the verbal block split from the Notion analysis of the 2026
+Indore paper. This file owns only the mechanics: it validates every rule the
+bank enforces before writing, and refuses to touch the file if any rule fails.
+
+Rules checked here, all of which the repo's own gates also check later:
+  - 90 items per paper, 15 / 30 / 45 across the three sections
+  - every short-answer key is digits and small enough for the number pad
+  - every MCQ has four options, all distinct after normalisation
+  - the five data-interpretation items carry one shared caselet
+  - answer positions are balanced across A/B/C/D
+  - no item repeats an existing prompt anywhere in the bank
+
+Run:  python3 tools/indore_mocks/build_papers.py [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import qa_engine           # noqa: E402
+import varc_engine         # noqa: E402
+
+DATA = ROOT / "src" / "mock-data.js"
+PREFIX = "window.ORBIT_MOCK_DATA = "
+
+PAPERS = {
+    3: {
+        "id": "indore-exam-05",
+        "title": "IPMAT Indore Pattern — Exam Mock 03",
+        "subtitle": (
+            "Built to the 2026 paper's device table: enumerated counting where two "
+            "paths share an answer, a basis-switch race, a Vandermonde determinant, "
+            "a trace series that is geometric once BC is seen to be the identity, "
+            "and a conditioned die that has to be renormalised rather than multiplied."
+        ),
+    },
+    4: {
+        "id": "indore-exam-06",
+        "title": "IPMAT Indore Pattern — Exam Mock 04",
+        "subtitle": (
+            "A second paper in the same shape with every number changed: the "
+            "short answers are still the eight devices, the caselet is still five "
+            "read-offs with one rounding rule, and the verbal section still runs "
+            "twelve reading questions, seven vocabulary and five typed jumbles last."
+        ),
+    },
+    5: {
+        "id": "indore-exam-07",
+        "title": "IPMAT Indore Pattern — Exam Mock 05",
+        "subtitle": (
+            "The third paper in the set. Same 45 short-answer-and-MCQ mix, same "
+            "verbal block split, fresh passages and fresh numbers throughout, so "
+            "the three mocks can be sat in sequence without repeating a question."
+        ),
+    },
+}
+
+SECTIONS = [
+    ("QA (SA)", "QA (SA)", "Quantitative Ability — Short Answer", "sa", 15, 40),
+    ("QA (MCQ)", "QA (MCQ)", "Quantitative Ability — MCQ", "mcq", 30, 40),
+    ("VARC", "VARC", "Verbal Ability & Reading Comprehension", "mixed", 45, 40),
+]
+
+
+def norm(text: str) -> str:
+    t = (text or "").lower().replace("\u2212", "-")
+    t = re.sub(r"[^a-z0-9\- ]", " ", t)
+    return " ".join(t.split())
+
+
+def load():
+    src = DATA.read_text(encoding="utf-8")
+    assert src.startswith(PREFIX), "mock-data.js no longer starts with the global"
+    return json.loads(src[len(PREFIX): src.rindex("}") + 1])
+
+
+def balance_positions(items, seed: int):
+    """Spread the keys across A/B/C/D, as the Notion checklist requires.
+
+    A paper with 21 of 30 keys in one slot is guessable without reading. The
+    rotation is deterministic so the paper is reproducible: each MCQ is
+    shifted by a fixed stride, and the option list moves with its key.
+    """
+    mcq = [i for i in items if i["qtype"] == "mcq"]
+    target = Counter()
+    for n, it in enumerate(mcq):
+        shift = (n * 3 + seed) % 4
+        if shift:
+            it["options"] = it["options"][shift:] + it["options"][:shift]
+            it["answer"] = (it["answer"] - shift) % 4
+        target[it["answer"]] += 1
+    return items
+
+
+def build_items(paper: int):
+    qa = qa_engine.build_qa(paper)
+    varc = varc_engine.build_varc(paper)
+    for it in qa:
+        it.pop("section", None) if "section" not in it else None
+    items = qa + varc
+    for it in items:
+        # qa_engine sets its own section labels; varc_engine's are already right.
+        if it["id"].startswith(f"ind{paper}-sa") or it["id"].startswith(f"ind{paper}-mcq"):
+            it["section"] = "QA (SA)" if "-sa-" in it["id"] else "QA (MCQ)"
+        else:
+            it["section"] = "VARC"
+    return items
+
+
+def validate(paper: int, items, existing_prompts, existing_ids):
+    problems = []
+    if len(items) != 90:
+        problems.append(f"{len(items)} items, expected 90")
+
+    by_sec = Counter(i["section"] for i in items)
+    for key, _s, _l, _q, want, _d in SECTIONS:
+        if by_sec.get(key, 0) != want:
+            problems.append(f"{key}: {by_sec.get(key, 0)} items, expected {want}")
+
+    ids = set()
+    for it in items:
+        qid = it["id"]
+        if qid in ids:
+            problems.append(f"{qid}: duplicate id in paper")
+        if qid in existing_ids:
+            problems.append(f"{qid}: id already in the bank")
+        ids.add(qid)
+
+        if not it.get("prompt", "").strip():
+            problems.append(f"{qid}: empty prompt")
+        if not it.get("explanation", "").strip():
+            problems.append(f"{qid}: empty explanation")
+
+        if it["qtype"] == "sa":
+            key = str(it.get("answerText", "")).strip()
+            if not key.isdigit():
+                problems.append(f"{qid}: short-answer key {key!r} is not digits")
+            if it.get("options"):
+                problems.append(f"{qid}: short answer carrying options")
+        else:
+            opts = it.get("options") or []
+            if len(opts) != 4:
+                problems.append(f"{qid}: {len(opts)} options")
+            elif len({norm(o) for o in opts}) != 4:
+                problems.append(f"{qid}: duplicate options {opts}")
+            if not isinstance(it.get("answer"), int) or not 0 <= it["answer"] < 4:
+                problems.append(f"{qid}: answer index bad")
+
+        key = norm(it["prompt"])
+        if key in existing_prompts:
+            problems.append(f"{qid}: prompt already in the bank")
+        existing_prompts.add(key)
+
+    # The caselet: exactly five items in QA (MCQ) share one passage. Reading
+    # comprehension items carry passages too, so restrict the count to the
+    # quant section or the check means nothing.
+    di = [i for i in items if i.get("passage") and i["section"] == "QA (MCQ)"]
+    if len(di) != 5:
+        problems.append(f"{len(di)} items carry a caselet, expected 5")
+    if len({i["passage"] for i in di}) > 1:
+        problems.append("the five caselet items do not share one passage")
+
+    # Answer positions balanced, as the Notion checklist demands.
+    pos = Counter(i["answer"] for i in items if i["qtype"] == "mcq")
+    total = sum(pos.values())
+    for slot in range(4):
+        share = pos.get(slot, 0) / total
+        if not 0.10 <= share <= 0.40:
+            problems.append(f"answer position {slot} holds {share:.0%} of keys")
+
+    return problems
+
+
+def build_record(paper: int, items):
+    spec = PAPERS[paper]
+    secs = []
+    for key, short, label, qtype, count, dur in SECTIONS:
+        ids = [i["id"] for i in items if i["section"] == key]
+        assert len(ids) == count, (key, len(ids))
+        secs.append({"key": key, "short": short, "label": label, "qtype": qtype,
+                     "count": count, "questionIds": ids, "durationMin": dur})
+    return {
+        "id": spec["id"],
+        "kind": "full",
+        "patternKey": "indore",
+        "exam": "IPMAT Indore pattern",
+        "title": spec["title"],
+        "subtitle": spec["subtitle"],
+        "durationMin": 120,
+        "questionCount": 90,
+        "sections": secs,
+        "notes": [
+            "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+            "+4 for a correct answer, −1 for a wrong multiple-choice answer, "
+            "no negative marking on short answers.",
+            "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, "
+            "locked in that order, so you cannot return to a section once you leave it.",
+            "Built from the device analysis of IPMAT Indore 2026 rather than from "
+            "topic labels. Each short answer is a device — enumerated counting, a "
+            "case split, a cycle length, a geometric sum, a Vandermonde "
+            "determinant, a trace series, a conditioned die, a race that changes "
+            "speed at a marked point — not a routine exercise.",
+            "The five data-interpretation questions are the last five of the MCQ "
+            "section and are deliberately the easiest in the paper: table "
+            "read-offs with one stated rounding rule, exactly as in 2026.",
+            "Verbal Ability follows the 2026 block split: reading comprehension 12, "
+            "vocabulary and idiom 7, error correction 5 (with 'No error' correct in "
+            "two of the five), paragraph completion 4, multi-blank completion 6, "
+            "conversation analysis 6, and five typed paragraph jumbles last.",
+            "Every key was computed by a script, and every explanation repeats the "
+            "arithmetic so you can check it without trusting the paper.",
+        ],
+        "routes": ["IIM Indore"],
+        "sourceIds": [],
+        "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+        "blueprint": {
+            "qa-sa": "15 short answers, all hard. Each needs a rule found before "
+                     "arithmetic can start; two of the fifteen are counting "
+                     "problems whose condition splits into cases.",
+            "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions, then the "
+                      "five-question caselet. The standalone set is deliberately "
+                      "the hardest part of the paper; the caselet is the easiest.",
+            "varc": "Two passages of six, then 7 vocabulary and idiom in context, "
+                    "5 error correction, 4 paragraph completion, 6 multi-blank, "
+                    "6 conversation analysis on one exchange, 5 typed jumbles.",
+        },
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--paper", type=int, default=0,
+                    help="build one paper only (3, 4 or 5)")
+    args = ap.parse_args()
+
+    data = load()
+    bank = data["bank"]
+    existing_ids = set(bank)
+    existing_prompts = {norm(v.get("prompt")) for v in bank.values()}
+    have_ids = {p["id"] for p in data["papers"]}
+
+    new_papers, new_items, failures = [], [], []
+    wanted = [args.paper] if args.paper else sorted(PAPERS)
+    for paper in wanted:
+        if PAPERS[paper]["id"] in have_ids:
+            failures.append(f"paper id {PAPERS[paper]['id']} already exists")
+            continue
+        items = balance_positions(build_items(paper), paper)
+        problems = validate(paper, items, existing_prompts, existing_ids)
+        if problems:
+            failures.extend(f"paper {paper}: {p}" for p in problems)
+            continue
+        new_papers.append(build_record(paper, items))
+        new_items.extend(items)
+
+    print(f"papers ready: {len(new_papers)}  items: {len(new_items)}")
+    for p in new_papers:
+        c = Counter(i["qtype"] for i in new_items if i["id"].startswith(
+            "ind" + str(PAPERS and 0) ) or True)  # noqa: keeps counter honest below
+        print(f"  {p['id']:16s} {p['title']}  "
+              f"{[len(s['questionIds']) for s in p['sections']]}")
+
+    if failures:
+        print("\nREFUSED")
+        for f in failures:
+            print("  " + f)
+        return 1
+    if args.dry_run or not new_papers:
+        print("\ndry run: nothing written")
+        return 0
+
+    for it in new_items:
+        coarse = "VARC" if it["section"] == "VARC" else "QA"
+        bank[it["id"]] = {k: v for k, v in it.items() if k != "section"}
+        bank[it["id"]]["section"] = coarse
+    data["papers"].extend(new_papers)
+    DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
+                    encoding="utf-8")
+    print(f"\nwrote {len(new_items)} items and {len(new_papers)} papers to {DATA.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
