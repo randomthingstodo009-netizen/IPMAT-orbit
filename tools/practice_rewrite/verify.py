@@ -33,7 +33,7 @@ if HERE not in sys.path:
 TIERS = ("Key Concept:", "Step-by-Step Solution:", "Shortcut:", "Exam Trap:")
 
 # Modules that expose mock01()/mock02(). Grep this line to see what is done.
-MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills"]
+MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills", "master"]
 
 failures: list[str] = []
 
@@ -178,7 +178,9 @@ def main(argv: list[str]) -> int:
     seen: dict[str, str] = {}
     for name in mods:
         mod = importlib.import_module(name)
-        for suffix in ("01", "02"):
+        # A module builds one paper per registered paper; the master mock is a
+        # single cumulative paper, not a pair, and says so with PAPERS = 1.
+        for suffix in ("01", "02")[:(getattr(mod, "PAPERS", 2))]:
             fn = getattr(mod, "mock" + suffix, None)
             if fn is None:
                 fail(name, f"no mock{suffix}()")

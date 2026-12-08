@@ -1093,7 +1093,7 @@ def _(m):
     return a + (n - 1) * d
 
 
-@rule(r"An arithmetic progression has (\d+)th term (-?\d+) and common difference (\d+)\. What is its first term\?")
+@rule(r"An arithmetic progression has (\d+)(?:st|nd|rd|th) term (-?\d+) and common difference (\d+)\. What is its first term\?")
 def _(m):
     n, t, d = map(int, m.groups())
     return t - (n - 1) * d
@@ -1627,6 +1627,212 @@ def _(m):
     n = r + bl
     none = Fraction(bl, n) * Fraction(bl - 1, n - 1)
     return "1 - (%d/%d x %d/%d)" % (bl, n, bl - 1, n - 1)
+
+# ---- algebra master mock --------------------------------------------------- #
+@rule(r"If (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+), what is x \+ y\?")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    return Fraction(c1 * b2 - b1 * c2, det) + Fraction(a1 * c2 - c1 * a2, det)
+
+
+@rule(r"A stationer sells pens at (\d+) each and notebooks at (\d+) each\. A customer buys (\d+) items and pays (\d+) in all\. How many notebooks did the customer buy\?")
+def _(m):
+    p, n, total_items, spend = map(int, m.groups())
+    # p*x + n*(items - x) = spend  =>  x = (spend - p*items) / (n - p)  (pens)
+    if n == p:
+        return None
+    pens = Fraction(spend - p * total_items, n - p)
+    return total_items - pens
+
+
+@rule(r"The numbers x and y satisfy (\d+)x ([-+]) (\d+)y = (-?\d+) and (\d+)x \+ (\d+)y = (-?\d+)\. What is xy\?")
+def _(m):
+    a1, sgn, b1, c1, a2, b2, c2 = m.groups()
+    a1, b1, c1, a2, b2, c2 = int(a1), int(b1), int(c1), int(a2), int(b2), int(c2)
+    b1 = b1 if sgn == "+" else -b1
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    x = Fraction(c1 * b2 - b1 * c2, det)
+    y = Fraction(a1 * c2 - c1 * a2, det)
+    return x * y
+
+
+@rule(r"Solve for x: (\d+)x - (\d+) = (\d+)x \+ (\d+)\.")
+def _(m):
+    a, k, b_, l = map(int, m.groups())
+    if a == b_:
+        return None
+    return Fraction(k + l, a - b_)
+
+
+@rule(r"Find the discriminant of (\d+)x\^2 - (\d+)x \+ (\d+) = 0\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return b_ * b_ - 4 * a * c
+
+
+@rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, find a\^2 b \+ a b\^2\.")
+def _(m):
+    s, p = map(int, m.groups())
+    return s * p
+
+
+@rule(r"How many non-negative integers satisfy (\d+)x - (\d+) <= (\d+)\?")
+def _(m):
+    a, k, lim = map(int, m.groups())
+    n = Fraction(lim + k, a)
+    if n.denominator != 1 or n < 0:
+        return None
+    return int(n) + 1
+
+
+@rule(r"How many positive integers satisfy (\d+)x \+ (\d+) < (\d+)\?")
+def _(m):
+    a, k, lim = map(int, m.groups())
+    n = Fraction(lim - k, a)
+    return max(0, -((-n.numerator) // n.denominator) - 1) if n > 0 else 0
+
+
+@rule(r"What is the value of log_(\d+)\((\d+)\) \+ log_(\d+)\((\d+)\)\?")
+def _(m):
+    b1, x1, b2, x2 = map(int, m.groups())
+    if b1 != b2:
+        return None
+    v1 = v2 = None
+    for e in range(0, 30):
+        if b1 ** e == x1:
+            v1 = e
+        if b2 ** e == x2:
+            v2 = e
+    if v1 is None or v2 is None:
+        return None
+    return v1 + v2
+
+
+@rule(r"What is the value of log_(\d+)\((\d+)\) - log_(\d+)\((\d+)\)\?")
+def _(m):
+    b1, x1, b2, x2 = map(int, m.groups())
+    if b1 != b2 or x1 <= x2:
+        return None
+    v1 = v2 = None
+    for e in range(0, 30):
+        if b1 ** e == x1:
+            v1 = e
+        if b2 ** e == x2:
+            v2 = e
+    if v1 is None or v2 is None:
+        return None
+    return v1 - v2
+
+
+@rule(r"If log_(\d+)\(y\) = (\d+) and log_(\d+)\(z\) = (\d+), what is log_(\d+)\(y z\)\?")
+def _(m):
+    b1, e1, b2, e2, b3 = map(int, m.groups())
+    if not (b1 == b2 == b3):
+        return None
+    return e1 + e2
+
+
+@rule(r"An arithmetic progression has first term (-?\d+) and common difference (-?\d+)\. What is its (\d+)th term\?")
+def _(m):
+    a, d, n = map(int, m.groups())
+    return a + (n - 1) * d
+
+
+@rule(r"What is the sum of the first (\d+) terms of the arithmetic progression ([-0-9, \.]+), \.\.\.\?")
+def _(m):
+    n = int(m.group(1))
+    seq = [int(t) for t in m.group(2).replace(" ", "").split(",") if t]
+    if len(seq) < 2:
+        return None
+    d = seq[1] - seq[0]
+    if any(seq[i + 1] - seq[i] != d for i in range(len(seq) - 1)):
+        return None
+    return Fraction(n * (2 * seq[0] + (n - 1) * d), 2)
+
+
+@rule(r"A geometric progression has first term (-?\d+) and common ratio (-?\d+)\. What is its (\d+)th term\?")
+def _(m):
+    a, r, n = map(int, m.groups())
+    return a * r ** (n - 1)
+
+
+@rule(r"What is the sum to infinity of the geometric series ([0-9 /+\-\.]+?)\.\.\.\?")
+def _(m):
+    raw = m.group(1).replace("+", " ").replace(",", " ")
+    seq = [Fraction(t) for t in raw.split() if t]
+    if len(seq) < 2 or seq[0] == 0:
+        return None
+    r = seq[1] / seq[0]
+    if abs(r) >= 1:
+        return None
+    for i in range(len(seq) - 1):
+        if seq[i + 1] != seq[i] * r:
+            return None
+    return seq[0] / (1 - r)
+
+
+@rule(r"The (\d+)(?:st|nd|rd|th) term of an arithmetic progression is (\d+) and its (\d+)(?:st|nd|rd|th) term is (\d+)\. What is its first term\?")
+def _(m):
+    n1, t1, n2, t2 = map(int, m.groups())
+    if n1 == n2:
+        return None
+    d = Fraction(t2 - t1, n2 - n1)
+    return t1 - (n1 - 1) * d
+
+
+@rule(r"The (\d+)(?:st|nd|rd|th) term of a geometric progression is (\d+) and its (\d+)(?:st|nd|rd|th) term is (\d+)\. What is its first term\?")
+def _(m):
+    n1, t1, n2, t2 = map(int, m.groups())
+    if n1 == n2 or 0 in (t1, t2):
+        return None
+    gap = n2 - n1
+    target = Fraction(t2, t1)
+    r = None
+    for cand in (Fraction(2), Fraction(-2), Fraction(3), Fraction(-3),
+                 Fraction(1, 2), Fraction(-1, 2), Fraction(1, 3), Fraction(3, 2)):
+        if cand ** gap == target:
+            r = cand
+            break
+    if r is None:
+        return None
+    return Fraction(t1) / (r ** (n1 - 1))
+
+
+@rule(r"If f\(x\) = (\d+)x - (\d+) and g\(x\) = x\^2 \+ (\d+), what is f\(g\((\d+)\)\)\?")
+def _(m):
+    a, k, c, x = map(int, m.groups())
+    return a * (x * x + c) - k
+
+
+@rule(r"If f\(x\) = (\d+)x - (\d+), what is f inverse of (\d+)\?")
+def _(m):
+    a, k, y = map(int, m.groups())
+    return Fraction(y + k, a)
+
+
+@rule(r"If f\(x\) = \(x \+ (\d+)\)/(\d+), what is f inverse of (\d+)\?")
+def _(m):
+    c, a, y = map(int, m.groups())
+    return a * y - c
+
+@rule(r"How many negative integers satisfy x\^2 < (\d+)\?")
+def _(m):
+    bound = int(m.group(1))
+    n = 0
+    while (n + 1) ** 2 < bound:
+        n += 1
+    return n
+
+
+@rule(r"What is the range of f\(x\) = x\^2 \+ (\d+)x \+ (\d+)\?")
+def _(m):
+    b_, c_ = map(int, m.groups())
+    return "y >= %d" % (c_ - (b_ // 2) ** 2)
 
 
 def normalise(prompt: str) -> str:

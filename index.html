@@ -90260,6 +90260,426 @@ window.ORBIT_CONFIG = {
       "explanation": "Key Concept: 'At least one' is usually fastest as one minus 'none'.\nStep-by-Step Solution: The chance of no red is 5/8 x 4/7 = 20/56, so the answer is 1 - 20/56 = 36/56.\nShortcut: Complement first whenever the question says at least one.\nExam Trap: 3/8 x 2/7 is the chance that both are red, which is a different event.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q01": {
+      "id": "alg-mst-m02-q01",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If 4x + 9y = 62 and 3x + 7y = 48, what is x + y?",
+      "options": [
+        "8",
+        "2",
+        "6",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Solve the pair once, then add the values; the determinant here is 1, so both come out whole.\nStep-by-Step Solution: Elimination gives x = 2 and y = 6, so x + y = 8.\nShortcut: Add the equations first: 7x + 16y = 110 is no help, so a determinant of 1 is the cue to just solve.\nExam Trap: Reporting x alone (2) or y alone (6) answers a question that was not asked.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q02": {
+      "id": "alg-mst-m02-q02",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "A stationer sells pens at 15 each and notebooks at 40 each. A customer buys 20 items and pays 550 in all. How many notebooks did the customer buy?",
+      "options": [
+        "8",
+        "10",
+        "6",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Two unknowns and two facts: a count equation and a value equation.\nStep-by-Step Solution: With n notebooks and 20 - n pens, 40n + 15(20 - n) = 550, so 25n = 250 and n = 10.\nShortcut: Check the extremes first: all pens would be 300 and all notebooks 800, so the answer sits between.\nExam Trap: Answering the number of pens (10 too) hides the fact that this paper needs the notebooks.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q03": {
+      "id": "alg-mst-m02-q03",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "The numbers x and y satisfy 5x - 2y = 56 and 2x + 5y = 5. What is xy?",
+      "options": [
+        "-30",
+        "30",
+        "-3",
+        "-20"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: One determinant of 29 makes the pair awkward, so eliminate rather than guess at whole numbers.\nStep-by-Step Solution: Eliminating gives x = 10 and y = -3, so xy = -30.\nShortcut: Multiply the first by 5 and the second by 2 to kill y: 25x - 10y = 280 and 4x + 10y = 10.\nExam Trap: A negative product is easy to lose; check the sign of y before multiplying.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s01": {
+      "id": "alg-mst-m02-s01",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "Solve for x: 7x - 11 = 3x + 25.",
+      "answerText": "9",
+      "explanation": "Key Concept: Collect the variables on one side and the numbers on the other.\nStep-by-Step Solution: 4x = 36, so x = 9.\nShortcut: Subtract the smaller coefficient so the variable stays positive.\nExam Trap: Adding 11 to the right instead of subtracting it from 25 gives 36 the wrong way round.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q04": {
+      "id": "alg-mst-m02-q04",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If a and b are the roots of x^2 - 13x + 30 = 0, what is a^2 + b^2?",
+      "options": [
+        "109",
+        "169",
+        "60",
+        "49"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both sums.\nStep-by-Step Solution: a + b = 13 and ab = 30, so a^2 + b^2 = 169 - 60 = 109.\nShortcut: Never find the roots when the symmetric sum is asked for.\nExam Trap: Squaring the sum gives 169, which double-counts 2ab.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q05": {
+      "id": "alg-mst-m02-q05",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If a + b = 9 and ab = 20, what is a^3 + b^3?",
+      "options": [
+        "540",
+        "729",
+        "249",
+        "189"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: a^3 + b^3 = (a + b)^3 - 3ab(a + b).\nStep-by-Step Solution: 729 - 3 x 20 x 9 = 729 - 540 = 189.\nShortcut: Cube the sum, then subtract three copies of the product times the sum.\nExam Trap: 729 is the cube of the sum, which counts the cross terms as if they were cubes.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q06": {
+      "id": "alg-mst-m02-q06",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If a and b are the roots of x^2 - 9x + 14 = 0, what is 1/a + 1/b?",
+      "options": [
+        "9",
+        "14/9",
+        "9/2",
+        "9/14"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Combine the fractions: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: a + b = 9 and ab = 14, so the sum is 9/14.\nShortcut: Only the sum and the product are needed, and both are read off the coefficients.\nExam Trap: Inverting the ratio to 14/9 is the reciprocal of the answer, not the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s02": {
+      "id": "alg-mst-m02-s02",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "Find the discriminant of 3x^2 - 7x + 2 = 0.",
+      "answerText": "25",
+      "explanation": "Key Concept: The discriminant is b^2 - 4ac, taken as a whole with its sign.\nStep-by-Step Solution: (-7)^2 - 4 x 3 x 2 = 49 - 24 = 25.\nShortcut: A positive square discriminant means rational roots, so the factors will be clean.\nExam Trap: Forgetting the factor of 4 in front of ac gives 49 - 6 = 43.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s03": {
+      "id": "alg-mst-m02-s03",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "If a and b are the roots of x^2 - 6x + 4 = 0, find a^2 b + a b^2.",
+      "answerText": "24",
+      "explanation": "Key Concept: Factor out ab: a^2 b + a b^2 = ab(a + b).\nStep-by-Step Solution: ab = 4 and a + b = 6, so the value is 24.\nShortcut: Both required quantities are coefficients, so the roots never need to be found.\nExam Trap: Adding ab and a + b instead of multiplying them gives 10.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q07": {
+      "id": "alg-mst-m02-q07",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "How many integers satisfy x^2 - 10x + 21 < 0?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A monic quadratic is negative strictly between its two roots.\nStep-by-Step Solution: The roots are 3 and 7, so the integers 4, 5 and 6 satisfy it: three of them.\nShortcut: Factor, then count the integers strictly inside the interval.\nExam Trap: Counting the roots as solutions adds two, and at the roots the expression is zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s04": {
+      "id": "alg-mst-m02-s04",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "How many non-negative integers satisfy 3x - 5 <= 16?",
+      "answerText": "8",
+      "explanation": "Key Concept: Solve the inequality, then count from zero - non-negative includes zero.\nStep-by-Step Solution: 3x <= 21, so x <= 7 and x is 0, 1, ..., 7: eight values.\nShortcut: The count is the largest value plus one when the counting starts at zero.\nExam Trap: Starting at 1 gives seven and drops x = 0.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q08": {
+      "id": "alg-mst-m02-q08",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "How many negative integers satisfy x^2 < 40?",
+      "options": [
+        "12",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A square bound gives a symmetric interval, and the question asks for one side of it only.\nStep-by-Step Solution: x^2 < 40 holds for -6 <= x <= 6, so the negative values are -6 to -1: six of them.\nShortcut: Solve the symmetric interval, then keep only the sign that was asked for.\nExam Trap: Including zero gives seven, but zero is not negative.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q09": {
+      "id": "alg-mst-m02-q09",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "How many positive integers satisfy 2x + 5 < 21?",
+      "options": [
+        "8",
+        "10",
+        "6",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Strict inequality excludes the boundary value.\nStep-by-Step Solution: 2x < 16, so x < 8 and the positive integers are 1 to 7: seven of them.\nShortcut: Solve for the boundary and then drop it because the inequality is strict.\nExam Trap: Including x = 8 gives eight, but 21 is not less than 21.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q10": {
+      "id": "alg-mst-m02-q10",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "What is the value of log_2(64) + log_2(16)?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "1024"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Same base, so the arguments multiply and the exponents add.\nStep-by-Step Solution: log_2(64) = 6 and log_2(16) = 4, so the sum is 10.\nShortcut: Read each logarithm off as an exponent of two.\nExam Trap: 1024 is 64 x 16, the value the sum describes rather than the sum itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q11": {
+      "id": "alg-mst-m02-q11",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "What is the value of log_3(243) - log_3(9)?",
+      "options": [
+        "2",
+        "5",
+        "27",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Subtracting logarithms of the same base divides the arguments.\nStep-by-Step Solution: log_3(243) = 5 and log_3(9) = 2, so the difference is 3.\nShortcut: The answer is the logarithm of 243/9 = 27 to base 3.\nExam Trap: 27 is the quotient of the arguments, not its logarithm.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s05": {
+      "id": "alg-mst-m02-s05",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "If log_5(x) = 3, what is x?",
+      "answerText": "125",
+      "explanation": "Key Concept: A logarithm is an exponent: log base b of x = k means b^k = x.\nStep-by-Step Solution: x = 5^3 = 125.\nShortcut: Rewrite as an exponential before doing anything else.\nExam Trap: Multiplying 5 by 3 gives 15, which confuses the exponent with a factor.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s06": {
+      "id": "alg-mst-m02-s06",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "What is log_6(216)?",
+      "answerText": "3",
+      "explanation": "Key Concept: Ask what power of the base gives the argument.\nStep-by-Step Solution: 6^3 = 216, so the logarithm is 3.\nShortcut: Cube the base mentally: 36 x 6 = 216.\nExam Trap: Reporting 36 is the square of the base, not the exponent that reaches 216.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q12": {
+      "id": "alg-mst-m02-q12",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If log_4(y) = 2 and log_4(z) = 3, what is log_4(y z)?",
+      "options": [
+        "5",
+        "7",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A product inside one logarithm is the sum of the logarithms.\nStep-by-Step Solution: 2 + 3 = 5, so log_4(y z) = 5.\nShortcut: Add the exponents; the base never enters the calculation.\nExam Trap: Multiplying 2 and 3 gives 6, but products of arguments add their logarithms.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q13": {
+      "id": "alg-mst-m02-q13",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "An arithmetic progression has first term 7 and common difference 5. What is its 20th term?",
+      "options": [
+        "95",
+        "107",
+        "100",
+        "102"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The nth term is the first term plus n - 1 steps, not n steps.\nStep-by-Step Solution: 7 + 19 x 5 = 7 + 95 = 102.\nShortcut: Nineteen steps separate the first and twentieth terms.\nExam Trap: Adding twenty steps gives 107, one term too far.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q14": {
+      "id": "alg-mst-m02-q14",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "What is the sum of the first 15 terms of the arithmetic progression 4, 9, 14, ...?",
+      "options": [
+        "570",
+        "555",
+        "585",
+        "390"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The sum is the count times the average of the first and last terms.\nStep-by-Step Solution: The 15th term is 4 + 14 x 5 = 74, so the sum is 15 x (4 + 74)/2 = 585.\nShortcut: Average the ends, then multiply by how many terms there are.\nExam Trap: Using the 15th term as 79 (one step too far) gives 570.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s07": {
+      "id": "alg-mst-m02-s07",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "A geometric progression has first term 3 and common ratio 2. What is its 6th term?",
+      "answerText": "96",
+      "explanation": "Key Concept: The nth term of a GP is a r^(n-1).\nStep-by-Step Solution: 3 x 2^5 = 3 x 32 = 96.\nShortcut: Five doublings separate the first and sixth terms.\nExam Trap: Using 2^6 gives 192, one doubling too many.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s08": {
+      "id": "alg-mst-m02-s08",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "What is the sum to infinity of the geometric series 4 + 2 + 1 + ...?",
+      "answerText": "8",
+      "explanation": "Key Concept: An infinite GP converges when the ratio is between -1 and 1, and sums to a/(1 - r).\nStep-by-Step Solution: a = 4 and r = 1/2, so the sum is 4 / (1/2) = 8.\nShortcut: The sum is twice the first term whenever the ratio is one half.\nExam Trap: Adding the infinite series term by term approaches 8 but never passes it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q15": {
+      "id": "alg-mst-m02-q15",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "The 5th term of an arithmetic progression is 23 and its 8th term is 38. What is its first term?",
+      "options": [
+        "15",
+        "5",
+        "8",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Three steps separate the two given terms, which fixes the common difference.\nStep-by-Step Solution: 38 - 23 = 15 over three steps gives d = 5, so the first term is 23 - 4 x 5 = 3.\nShortcut: Divide the difference by the number of gaps, not by the number of terms.\nExam Trap: Using four steps gives d = 3.75 and a first term that is not in the options.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q16": {
+      "id": "alg-mst-m02-q16",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "The 4th term of a geometric progression is 24 and its 3rd term is 12. What is its first term?",
+      "options": [
+        "12",
+        "3",
+        "6",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: The ratio is the quotient of consecutive terms.\nStep-by-Step Solution: r = 24/12 = 2, so the first term is 12 / 2^2 = 3.\nShortcut: Step back two places from the third term, dividing by the ratio twice.\nExam Trap: Dividing by the ratio once gives 6, the second term rather than the first.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q17": {
+      "id": "alg-mst-m02-q17",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 3x - 2 and g(x) = x^2 + 1, what is f(g(2))?",
+      "options": [
+        "9",
+        "25",
+        "11",
+        "13"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Composition works from the inside out: g(2) is the input to f.\nStep-by-Step Solution: g(2) = 5, then f(5) = 13.\nShortcut: Inner function first, always.\nExam Trap: 25 is g(f(2)), which is the composition in the other order.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s09": {
+      "id": "alg-mst-m02-s09",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "If f(x) = 5x + 2, what is f(f(1))?",
+      "answerText": "37",
+      "explanation": "Key Concept: Apply the rule twice: the output of the first application is the input to the second.\nStep-by-Step Solution: f(1) = 7, then f(7) = 37.\nShortcut: Substitute the expression into itself: 5(5x + 2) + 2 at x = 1.\nExam Trap: Squaring the first output gives 49, which confuses f(f(x)) with (f(x))^2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q18": {
+      "id": "alg-mst-m02-q18",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 4x - 5, what is f inverse of 11?",
+      "options": [
+        "39",
+        "3",
+        "11",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The inverse undoes the function, so solve f(x) = 11 rather than applying f again.\nStep-by-Step Solution: 4x - 5 = 11 gives 4x = 16 and x = 4.\nShortcut: Add back what was subtracted, then divide - in that order.\nExam Trap: 39 comes from applying f to 11 instead of inverting it.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-s10": {
+      "id": "alg-mst-m02-s10",
+      "topic": "Algebra — Master Mock",
+      "qtype": "sa",
+      "prompt": "If f(x) = (x + 3)/2, what is f inverse of 10?",
+      "answerText": "17",
+      "explanation": "Key Concept: Set the expression equal to the output and solve for the input.\nStep-by-Step Solution: (x + 3)/2 = 10 gives x + 3 = 20 and x = 17.\nShortcut: Multiply by the denominator, then undo the addition.\nExam Trap: Dividing by 2 before undoing the addition gives 8.5.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q19": {
+      "id": "alg-mst-m02-q19",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "What is the domain of f(x) = sqrt(x - 8)?",
+      "options": [
+        "all real x",
+        "x <= 8",
+        "x >= 8",
+        "x > 8"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 8 >= 0, so x >= 8.\nShortcut: The endpoint belongs, because the square root of zero is defined.\nExam Trap: Excluding 8 removes the one input where the function is exactly zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-mst-m02-q20": {
+      "id": "alg-mst-m02-q20",
+      "topic": "Algebra — Master Mock",
+      "qtype": "mcq",
+      "prompt": "What is the range of f(x) = x^2 + 4x + 9?",
+      "options": [
+        "y >= 13",
+        "y >= 5",
+        "y >= 9",
+        "y >= 0"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Complete the square; the vertex fixes the lowest value of a positive quadratic.\nStep-by-Step Solution: x^2 + 4x + 9 = (x + 2)^2 + 5, so the smallest value is 5 and the range is y >= 5.\nShortcut: Halve the linear coefficient, square it, and subtract it from the constant.\nExam Trap: 9 is f(0), the value at the origin, not the minimum of the function.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     }
   },
   "papers": [
@@ -96294,36 +96714,36 @@ window.ORBIT_CONFIG = {
                   "qtype": "mixed",
                   "count": 30,
                   "questionIds": [
-                    "alg-lin-m1-q01",
-                    "alg-lin-m1-q02",
-                    "alg-lin-m1-q03",
-                    "alg-lin-m1-q04",
-                    "alg-quad-m1-q01",
-                    "alg-quad-m1-q02",
-                    "alg-quad-m1-q03",
-                    "alg-quad-m1-q04",
-                    "alg-ineq-m1-q01",
-                    "alg-ineq-m1-q02",
-                    "alg-ineq-m1-q03",
-                    "alg-log-m1-q01",
-                    "alg-log-m1-q02",
-                    "alg-log-m1-q03",
-                    "alg-seq-m1-q01",
-                    "alg-seq-m1-q02",
-                    "alg-seq-m1-q03",
-                    "alg-fun-m1-q01",
-                    "alg-fun-m1-q02",
-                    "alg-fun-m1-q03",
-                    "alg-lin-m1-q26",
-                    "alg-quad-m1-q26",
-                    "alg-ineq-m1-q26",
-                    "alg-log-m1-q26",
-                    "alg-seq-m1-q26",
-                    "alg-fun-m1-q26",
-                    "alg-lin-m1-q27",
-                    "alg-quad-m1-q27",
-                    "alg-ineq-m1-q27",
-                    "alg-log-m1-q27"
+                    "alg-mst-m02-q01",
+                    "alg-mst-m02-q02",
+                    "alg-mst-m02-s01",
+                    "alg-mst-m02-q03",
+                    "alg-mst-m02-q04",
+                    "alg-mst-m02-s02",
+                    "alg-mst-m02-q05",
+                    "alg-mst-m02-q06",
+                    "alg-mst-m02-s03",
+                    "alg-mst-m02-q07",
+                    "alg-mst-m02-q08",
+                    "alg-mst-m02-s04",
+                    "alg-mst-m02-q09",
+                    "alg-mst-m02-q10",
+                    "alg-mst-m02-s05",
+                    "alg-mst-m02-q11",
+                    "alg-mst-m02-q12",
+                    "alg-mst-m02-s06",
+                    "alg-mst-m02-q13",
+                    "alg-mst-m02-q14",
+                    "alg-mst-m02-s07",
+                    "alg-mst-m02-q15",
+                    "alg-mst-m02-q16",
+                    "alg-mst-m02-s08",
+                    "alg-mst-m02-q17",
+                    "alg-mst-m02-q18",
+                    "alg-mst-m02-s09",
+                    "alg-mst-m02-q19",
+                    "alg-mst-m02-q20",
+                    "alg-mst-m02-s10"
                   ]
                 }
               ],

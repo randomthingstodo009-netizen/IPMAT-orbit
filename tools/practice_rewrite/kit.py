@@ -263,7 +263,8 @@ class Builder:
         })
         return ident
 
-    def record(self, set_id, title, subtitle, note, duration=45) -> dict:
+    def record(self, set_id, title, subtitle, note, duration=45,
+               want_sa: int = 5, sa_slots: tuple[int, ...] = (5, 10, 15, 20, 25)) -> dict:
         """The practice-set record, with the SA items spread through the paper.
 
         The bank's other 30-question sets put the five short answers at slots
@@ -274,13 +275,15 @@ class Builder:
             raise ValueError(f"{self.prefix}: a set is 30 items, got {len(self.items)}")
         ids = [i["id"] for i in self.items]
         sa_ids = [i["id"] for i in self.items if i["qtype"] == "sa"]
-        if len(sa_ids) != 5:
-            raise ValueError(f"{self.prefix}: a set is 25 MCQ + 5 SA, got {len(sa_ids)} SA")
+        if len(sa_ids) != want_sa:
+            raise ValueError(
+                f"{self.prefix}: this set wants {want_sa} SA, got {len(sa_ids)}"
+            )
         rest = [q for q in ids if q not in sa_ids]
         order = []
         ri = 0
-        for slot in range(30):
-            if slot in (5, 10, 15, 20, 25):
+        for slot in range(len(ids)):
+            if slot in sa_slots:
                 order.append(sa_ids.pop(0))
             else:
                 order.append(rest[ri]); ri += 1

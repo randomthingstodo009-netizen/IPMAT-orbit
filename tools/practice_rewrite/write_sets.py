@@ -51,6 +51,7 @@ REGISTRY: list[tuple[str, int, str]] = [
     ("seq", 2, "topic-qa-algebra-seq-02"),
     ("fun", 1, "topic-qa-algebra-fun-01"),
     ("fun", 2, "topic-qa-algebra-fun-02"),
+    ("master", 1, "topic-qa-algebra-master-02"),
     ("drills", 1, "drill-algebra"),
     ("drills", 2, "drill-modern"),
 ]
@@ -100,7 +101,7 @@ def main(argv=None) -> int:
     import verify
     papers = build_all()
     for set_id, (items, builder) in papers.items():
-        want = (10, 0) if set_id in DRILL_SETS else (30, 5)
+        want = (10, 0) if set_id in DRILL_SETS else (30, 10 if set_id.endswith("-master-02") else 5)
         verify.check_structure(set_id, items, *want)
         verify.check_solver(set_id, items)
         if builder.filler:
@@ -146,8 +147,14 @@ def main(argv=None) -> int:
             from drills import drill_record
             order = drill_record(builder, set_id, rec)["sections"][0]["questionIds"]
         else:
+            # The master mock is 20 MCQ + 10 SA; the topic mocks are 25 + 5.
+            # A short answer every third question either way.
+            want_sa = 10 if set_id.endswith("-master-02") else 5
+            slots = ((2, 5, 8, 11, 14, 17, 20, 23, 26, 29) if want_sa == 10
+                     else (5, 10, 15, 20, 25))
             order = builder.record(
                 set_id, rec["title"], rec.get("subtopicGroup", ""), rec.get("note", "")
+                , want_sa=want_sa, sa_slots=slots
             )["sections"][0]["questionIds"]
         if len(rec["sections"]) != 1:
             print(f"  ! {set_id} has {len(rec['sections'])} sections; updating the first only")
