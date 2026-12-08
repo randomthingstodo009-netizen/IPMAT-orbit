@@ -82986,6 +82986,326 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "A paragraph that criticises two options in turn ends by declining to choose.",
       "trap": "Sentence 3's 'different problem' invites placing it before 1, but the problem is different from the one 1 and 2 describe.",
       "section": "VARC"
+    },
+    "alg-drill-q01": {
+      "id": "alg-drill-q01",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "The pair (x, y) satisfies 4x + 7y = 47 and 3x + 5y = 34. What is xy?",
+      "options": [
+        "8",
+        "15",
+        "3/5",
+        "-2"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Solve the system once, then answer whatever the question asks - here the product.\nStep-by-Step Solution: Elimination gives x = 3 and y = 5, so xy = 15.\nShortcut: With a determinant of this size the values are small integers, so solve rather than estimate.\nExam Trap: Reporting x + y answers the sum, which is the more familiar question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q02": {
+      "id": "alg-drill-q02",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "If P : Q = 5 : 7 and Q : R = 7 : 4, what is P : R?",
+      "options": [
+        "5 : 4",
+        "7 : 4",
+        "35 : 28",
+        "5 : 7"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Chain the ratios through the shared middle term; Q already matches in both.\nStep-by-Step Solution: P : Q = 5 : 7 and Q : R = 7 : 4, so P : R = 5 : 4.\nShortcut: When the middle term already agrees, read the two outer terms off directly.\nExam Trap: Multiplying the ratios is right in general but double-counts Q when it already cancels.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q03": {
+      "id": "alg-drill-q03",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "If a and b are the roots of x^2 - 11x + 24 = 0, what is a^2 + b^2?",
+      "options": [
+        "73",
+        "48",
+        "9",
+        "121"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both.\nStep-by-Step Solution: a + b = 11 and ab = 24, so a^2 + b^2 = 121 - 48 = 73.\nShortcut: Sum and product only; the roots are 3 and 8 but they are not needed.\nExam Trap: Squaring the sum alone overcounts by 2ab.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q04": {
+      "id": "alg-drill-q04",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "Find the rank of the 3 x 3 matrix whose rows are all multiples of the first row (1, 2, 3).",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The rank is the number of linearly independent rows.\nStep-by-Step Solution: Every row is a scalar multiple of (1, 2, 3), so there is one independent row and the rank is 1.\nShortcut: Rows that are multiples carry no new information, however many of them there are.\nExam Trap: Rank 3 would need three independent rows, and none of the others adds anything.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q05": {
+      "id": "alg-drill-q05",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "Let A be the 2 x 2 matrix with a(1,2) = 3 and all other entries zero. What is the a(1,2) entry of (I + A)^14?",
+      "options": [
+        "42",
+        "28",
+        "14",
+        "4782969"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A nilpotent matrix squares to zero, so the binomial expansion stops after the linear term.\nStep-by-Step Solution: (I + A)^14 = I + 14A, because every higher power of A vanishes. The entry is 14 x 3 = 42.\nShortcut: Check A^2 first: if it is zero, the expansion is just two terms.\nExam Trap: 4782969 assumes the power applies to the entry, which is not how matrix powers work.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q06": {
+      "id": "alg-drill-q06",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "An arithmetic progression starts at 4 and increases by 5. What is the sum of its first 12 terms?",
+      "options": [
+        "59",
+        "48",
+        "60",
+        "378"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Sum is the count times the average of the first and last terms.\nStep-by-Step Solution: The last term is 59, so the sum is 12 x (4 + 59)/2 = 378.\nShortcut: Average the ends and multiply by the count.\nExam Trap: Multiplying the first term by the count gives 48, which ignores the growth.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q07": {
+      "id": "alg-drill-q07",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "How many integers satisfy x^2 - 12x + 32 < 0?",
+      "options": [
+        "4",
+        "5",
+        "2",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The quadratic is (x - 6)^2 - 4 = (x - 8)(x - 4), so the inequality holds for 4 < x < 8. The integers are 5, 6 and 7: three of them.\nShortcut: Factor, then count strictly inside.\nExam Trap: Including the roots adds two, and they make the expression zero rather than negative.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q08": {
+      "id": "alg-drill-q08",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "What is log base 2 of 8 plus log base 2 of 4?",
+      "options": [
+        "5",
+        "12",
+        "6",
+        "32"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Same base, so the logarithms add by multiplying the arguments.\nStep-by-Step Solution: log base 2 of 8 is 3 and log base 2 of 4 is 2, so the sum is 5.\nShortcut: Read each logarithm off as an exponent, then add.\nExam Trap: Multiplying the arguments gives 32, which is the value the sum of logs describes, not the sum itself.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q09": {
+      "id": "alg-drill-q09",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 2x + 1 and g(x) = x^2, what is f(g(2))?",
+      "options": [
+        "5",
+        "9",
+        "25",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Composition is right to left: g acts first.\nStep-by-Step Solution: g(2) = 4, then f(4) = 9.\nShortcut: Inner function first.\nExam Trap: 25 is g(f(2)), which is the other order.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-drill-q10": {
+      "id": "alg-drill-q10",
+      "topic": "Algebra & Functions",
+      "qtype": "mcq",
+      "prompt": "For what value of c does x^2 - 6x + c = 0 have exactly one real root?",
+      "options": [
+        "3",
+        "36",
+        "6",
+        "9"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Exactly one real root means the discriminant is zero.\nStep-by-Step Solution: 36 - 4c = 0, so c = 9.\nShortcut: Halve the middle coefficient and square it.\nExam Trap: 3 is half the coefficient, which is the root itself once c = 9, not the value of c.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q01": {
+      "id": "mdr-drill-q01",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In how many ways can 5 people be seated in 5 numbered chairs?",
+      "options": [
+        "24",
+        "10",
+        "120",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Distinct people in distinct chairs is a permutation: n! for n people.\nStep-by-Step Solution: 5! = 120.\nShortcut: Multiply down from 5: 5 x 4 x 3 x 2 x 1.\nExam Trap: 5 squared treats each chair as an independent choice, which double-counts.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q02": {
+      "id": "mdr-drill-q02",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A committee of 3 is chosen from 7 people. In how many ways can it be chosen?",
+      "options": [
+        "21",
+        "35",
+        "6",
+        "210"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A committee has no internal order, so this is a combination.\nStep-by-Step Solution: 7 choose 3 = 7 x 6 x 5 / 6 = 35.\nShortcut: Divide by 3! to remove the orderings the committee does not have.\nExam Trap: 7 x 6 x 5 counts every committee six times, once per ordering.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q03": {
+      "id": "mdr-drill-q03",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two cards are drawn one after another from a standard 52-card deck without replacement. What is the probability that both are aces?",
+      "options": [
+        "4/52 x 3/51",
+        "4/52 x 1/51",
+        "4/52 x 4/51",
+        "4/52 x 4/52"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: The second draw happens with one ace and one card already gone.\nStep-by-Step Solution: The first card is an ace with probability 4/52, and the second with 3/51.\nShortcut: Both the numerator and the denominator shrink.\nExam Trap: Replacing the first card would keep 4/52 for the second, and that is a different question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q04": {
+      "id": "mdr-drill-q04",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In a class of 40 students, 25 study mathematics, 20 study physics and 8 study both. How many study neither?",
+      "options": [
+        "2",
+        "5",
+        "37",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Inclusion-exclusion counts the overlap twice, so subtract it once.\nStep-by-Step Solution: The union is 25 + 20 - 8 = 37, so 3 study neither.\nShortcut: Add the two sets, subtract the overlap, then subtract from the total.\nExam Trap: 37 is the number who study at least one, which is the complement of what is asked.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q05": {
+      "id": "mdr-drill-q05",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many distinct arrangements are there of the letters in the word LEVEL?",
+      "options": [
+        "60",
+        "30",
+        "120",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Dividing by the factorial of each repeat count removes the arrangements that look identical.\nStep-by-Step Solution: 5 letters with L twice and E twice, so 5!/(2! x 2!) = 30.\nShortcut: Count the letters, then divide by each repeated letter's factorial.\nExam Trap: 5! treats the two Ls and the two Es as distinct, counting each arrangement four times.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q06": {
+      "id": "mdr-drill-q06",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "In the expansion of (x + 2)^4, what is the coefficient of x^3?",
+      "options": [
+        "6",
+        "4",
+        "16",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The coefficient of x^3 comes from choosing the constant once from four brackets.\nStep-by-Step Solution: The term is C(4,1) x x^3 x 2 = 8x^3, so the coefficient is 8.\nShortcut: The binomial coefficient is the count of brackets and the power is the constant's exponent.\nExam Trap: 16 is the constant term, which comes from choosing 2 in all four brackets.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q07": {
+      "id": "mdr-drill-q07",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "Two fair dice are rolled. What is the probability that the total is 7?",
+      "options": [
+        "1/12",
+        "7/36",
+        "6/36",
+        "6/12"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: Independent rolls: count the favourable pairs out of all 36.\nStep-by-Step Solution: The pairs summing to 7 are (1,6), (2,5), (3,4) and their reversals: 6 of them, so 6/36.\nShortcut: There are more pairs than the number itself because order matters.\nExam Trap: 1/12 would be the answer for a single die yielding one specific value.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q08": {
+      "id": "mdr-drill-q08",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "If A is 2 x 3 and B is 3 x 4, what is the order of the matrix AB?",
+      "options": [
+        "3 x 4",
+        "2 x 3",
+        "3 x 3",
+        "2 x 4"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The product is defined when the inner dimensions agree, and its order is outer by outer.\nStep-by-Step Solution: A's rows are 2 and B's columns are 4, and the shared 3 disappears, giving 2 x 4.\nShortcut: Outer dimensions, provided the inner ones match.\nExam Trap: 3 x 4 is B's own order, which the product does not inherit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q09": {
+      "id": "mdr-drill-q09",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "How many three-digit numbers have all digits odd and no digit repeated?",
+      "options": [
+        "125",
+        "20",
+        "504",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: Five odd digits, and each place needs one that has not been used.\nStep-by-Step Solution: 5 choices for the hundreds, 4 for the tens and 3 for the units: 60.\nShortcut: Multiply down from five; the restriction removes one choice per step.\nExam Trap: With repetition allowed the answer would be 125.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "mdr-drill-q10": {
+      "id": "mdr-drill-q10",
+      "topic": "Modern Maths",
+      "qtype": "mcq",
+      "prompt": "A bag has 3 red and 5 blue balls. Two are drawn without replacement. What is the probability that at least one is red?",
+      "options": [
+        "1 - (5/8 x 4/7)",
+        "5/8 x 4/7",
+        "3/8 + 3/8",
+        "3/8 x 2/7"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: 'At least one' is usually fastest as one minus 'none'.\nStep-by-Step Solution: The chance of no red is 5/8 x 4/7 = 20/56, so the answer is 1 - 20/56 = 36/56.\nShortcut: Complement first whenever the question says at least one.\nExam Trap: 3/8 x 2/7 is the chance that both are red, which is a different event.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     }
   },
   "papers": [
@@ -89072,16 +89392,16 @@ window.ORBIT_MOCK_DATA = {
                   "count": 10,
                   "durationMin": 15,
                   "questionIds": [
-                    "iimb2-qa-20",
-                    "iimb2-qa-25",
-                    "iimb3-qa-17",
-                    "iimb3-qa-20",
-                    "iimb3-qa-24",
-                    "iimb3-qa-28",
-                    "jip-qa-11",
-                    "jip-qa-12",
-                    "koz-qa-01",
-                    "koz-qa-02"
+                    "alg-drill-q01",
+                    "alg-drill-q02",
+                    "alg-drill-q03",
+                    "alg-drill-q04",
+                    "alg-drill-q05",
+                    "alg-drill-q06",
+                    "alg-drill-q07",
+                    "alg-drill-q08",
+                    "alg-drill-q09",
+                    "alg-drill-q10"
                   ]
                 }
               ]
@@ -90420,16 +90740,16 @@ window.ORBIT_MOCK_DATA = {
                   "count": 10,
                   "durationMin": 15,
                   "questionIds": [
-                    "iimb2-qa-16",
-                    "iimb2-qa-19",
-                    "iimb2-qa-21",
-                    "iimb2-qa-26",
-                    "iimb2-qa-30",
-                    "iimb3-qa-16",
-                    "iimb3-qa-19",
-                    "iimb3-qa-21",
-                    "iimb3-qa-29",
-                    "sa-p1-q13"
+                    "mdr-drill-q01",
+                    "mdr-drill-q02",
+                    "mdr-drill-q03",
+                    "mdr-drill-q04",
+                    "mdr-drill-q05",
+                    "mdr-drill-q06",
+                    "mdr-drill-q07",
+                    "mdr-drill-q08",
+                    "mdr-drill-q09",
+                    "mdr-drill-q10"
                   ]
                 }
               ]

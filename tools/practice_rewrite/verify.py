@@ -33,7 +33,7 @@ if HERE not in sys.path:
 TIERS = ("Key Concept:", "Step-by-Step Solution:", "Shortcut:", "Exam Trap:")
 
 # Modules that expose mock01()/mock02(). Grep this line to see what is done.
-MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun"]
+MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills"]
 
 failures: list[str] = []
 
@@ -45,16 +45,17 @@ def fail(where: str, msg: str) -> None:
 # --------------------------------------------------------------------------- #
 # structural
 # --------------------------------------------------------------------------- #
-def check_structure(name: str, items: list[dict]) -> None:
-    if len(items) != 30:
-        fail(name, f"has {len(items)} items, want 30")
+def check_structure(name: str, items: list[dict], want_items: int = 30,
+                    want_sa: int = 5) -> None:
+    if len(items) != want_items:
+        fail(name, f"has {len(items)} items, want {want_items}")
     ids = [i["id"] for i in items]
     if len(set(ids)) != len(ids):
         dupes = sorted({x for x in ids if ids.count(x) > 1})
         fail(name, f"duplicate ids {dupes}")
     sa = [i for i in items if i["qtype"] == "sa"]
-    if len(sa) != 5:
-        fail(name, f"has {len(sa)} short answers, want 5")
+    if len(sa) != want_sa:
+        fail(name, f"has {len(sa)} short answers, want {want_sa}")
 
     for it in items:
         qid = it["id"]
@@ -185,7 +186,8 @@ def main(argv: list[str]) -> int:
             items, builder = fn()
             label = f"{name}.mock{suffix}"
             total += len(items)
-            check_structure(label, items)
+            want_items, want_sa = getattr(mod, "EXPECT", (30, 5))
+            check_structure(label, items, want_items, want_sa)
             check_solver(label, items)
             check_shapes(label, items, seen)
             filler = getattr(builder, "filler", None)

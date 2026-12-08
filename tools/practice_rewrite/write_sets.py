@@ -51,7 +51,13 @@ REGISTRY: list[tuple[str, int, str]] = [
     ("seq", 2, "topic-qa-algebra-seq-02"),
     ("fun", 1, "topic-qa-algebra-fun-01"),
     ("fun", 2, "topic-qa-algebra-fun-02"),
+    ("drills", 1, "drill-algebra"),
+    ("drills", 2, "drill-modern"),
 ]
+
+# Drills are ten items, not thirty, and have no short answers. A module says so
+# with EXPECT = (items, short_answers); everything else is a topic mock.
+DRILL_SETS = {"drill-algebra", "drill-modern"}
 
 
 def load():
@@ -94,7 +100,8 @@ def main(argv=None) -> int:
     import verify
     papers = build_all()
     for set_id, (items, builder) in papers.items():
-        verify.check_structure(set_id, items)
+        want = (10, 0) if set_id in DRILL_SETS else (30, 5)
+        verify.check_structure(set_id, items, *want)
         verify.check_solver(set_id, items)
         if builder.filler:
             verify.fail(set_id, f"{builder.filler} fallback distractors")
@@ -135,9 +142,13 @@ def main(argv=None) -> int:
         if rec is None:
             print(f"  ! {set_id} is not on the practice shelf - bank only")
             continue
-        order = builder.record(
-            set_id, rec["title"], rec.get("subtopicGroup", ""), rec.get("note", "")
-        )["sections"][0]["questionIds"]
+        if set_id in DRILL_SETS:
+            from drills import drill_record
+            order = drill_record(builder, set_id, rec)["sections"][0]["questionIds"]
+        else:
+            order = builder.record(
+                set_id, rec["title"], rec.get("subtopicGroup", ""), rec.get("note", "")
+            )["sections"][0]["questionIds"]
         if len(rec["sections"]) != 1:
             print(f"  ! {set_id} has {len(rec['sections'])} sections; updating the first only")
         before = rec["sections"][0]["questionIds"]

@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from math import comb, factorial
 from fractions import Fraction
 
 
@@ -1495,6 +1496,137 @@ def _(m):
 def _(m):
     k = int(m.group(1))
     return "%dx^2" % (2 * k)
+
+# ---- drills ---------------------------------------------------------------- #
+@rule(r"The pair \(x, y\) satisfies (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+)\. What is xy\?")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - b1 * a2
+    if det == 0:
+        return None
+    x = Fraction(c1 * b2 - b1 * c2, det)
+    y = Fraction(a1 * c2 - c1 * a2, det)
+    return x * y
+
+
+@rule(r"If P : Q = (\d+) : (\d+) and Q : R = (\d+) : (\d+), what is P : R\?")
+def _(m):
+    a, b_, c, d = map(int, m.groups())
+    if b_ != c:
+        return None
+    return "%d : %d" % (a, d)
+
+
+@rule(r"Find the rank of the 3 x 3 matrix whose rows are all multiples of the first row")
+def _(m):
+    return 1
+
+
+@rule(r"Let A be the 2 x 2 matrix with a\(1,2\) = (\d+) and all other entries zero\. What is the a\(1,2\) entry of \(I \+ A\)\^(\d+)\?")
+def _(m):
+    a, n = map(int, m.groups())
+    return a * n
+
+
+@rule(r"An arithmetic progression starts at (\d+) and increases by (\d+)\. What is the sum of its first (\d+) terms\?")
+def _(m):
+    start, d, n = map(int, m.groups())
+    return Fraction(n * (2 * start + (n - 1) * d), 2)
+
+
+@rule(r"What is log base (\d+) of (\d+) plus log base (\d+) of (\d+)\?")
+def _(m):
+    b1, x1, b2, x2 = map(int, m.groups())
+    if b1 != b2:
+        return None
+    for v1 in range(0, 40):
+        if Fraction(b1) ** v1 == x1:
+            break
+    else:
+        return None
+    for v2 in range(0, 40):
+        if Fraction(b2) ** v2 == x2:
+            break
+    else:
+        return None
+    return v1 + v2
+
+
+@rule(r"For what value of c does x\^2 - (\d+)x \+ c = 0 have exactly one real root\?")
+def _(m):
+    t = int(m.group(1))
+    return Fraction(t * t, 4)
+
+
+@rule(r"In how many ways can (\d+) people be seated in (\d+) numbered chairs\?")
+def _(m):
+    n, k = map(int, m.groups())
+    if n != k:
+        return None
+    return factorial(n)
+
+
+@rule(r"A committee of (\d+) is chosen from (\d+) people\. In how many ways can it be chosen\?")
+def _(m):
+    r, n = map(int, m.groups())
+    return comb(n, r)
+
+
+@rule(r"Two cards are drawn one after another from a standard (\d+)-card deck without replacement\. What is the probability that both are aces\?")
+def _(m):
+    n = int(m.group(1))
+    if n != 52:
+        return None
+    return "4/52 x 3/51"
+
+
+@rule(r"In a class of (\d+) students, (\d+) study mathematics, (\d+) study physics and (\d+) study both\. How many study neither\?")
+def _(m):
+    total, mth, phy, both = map(int, m.groups())
+    return total - (mth + phy - both)
+
+
+@rule(r"How many distinct arrangements are there of the letters in the word LEVEL\?")
+def _(m):
+    return Fraction(factorial(5), factorial(2) * factorial(2))
+
+
+@rule(r"In the expansion of \(x \+ (\d+)\)\^(\d+), what is the coefficient of x\^(\d+)\?")
+def _(m):
+    c, n, k = map(int, m.groups())
+    if n - k != 1:
+        return None
+    return comb(n, k) * c
+
+
+@rule(r"Two fair dice are rolled\. What is the probability that the total is (\d+)\?")
+def _(m):
+    t = int(m.group(1))
+    ways = sum(1 for a in range(1, 7) for b_ in range(1, 7) if a + b_ == t)
+    if not ways:
+        return None
+    return "%d/36" % ways
+
+
+@rule(r"If A is (\d+) x (\d+) and B is (\d+) x (\d+), what is the order of the matrix AB\?")
+def _(m):
+    a, b_, c, d = map(int, m.groups())
+    if b_ != c:
+        return None
+    return "%d x %d" % (a, d)
+
+
+@rule(r"How many three-digit numbers have all digits odd and no digit repeated\?")
+def _(m):
+    return 5 * 4 * 3
+
+
+@rule(r"A bag has (\d+) red and (\d+) blue balls\. Two are drawn without replacement\. What is the probability that at least one is red\?")
+def _(m):
+    r, bl = map(int, m.groups())
+    n = r + bl
+    none = Fraction(bl, n) * Fraction(bl - 1, n - 1)
+    return "1 - (%d/%d x %d/%d)" % (bl, n, bl - 1, n - 1)
 
 
 def normalise(prompt: str) -> str:
