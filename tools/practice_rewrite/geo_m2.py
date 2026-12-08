@@ -38,7 +38,9 @@ def build(paper: int):
     # ---- 1. triangle, half base times height ----------------------------- #
     tb, th = [(18, 11), (24, 17)][o]
     b.mcq(
-        f"A triangle has base {tb} cm and the corresponding altitude {th} cm. Find its area.",
+        f"A triangular banner is cut with a base of {tb} cm measured along its lower edge and a "
+        f"perpendicular height of {th} cm to that edge. The print shop charges by area, so the exact area "
+        f"must go on the order. What is the area of the banner?",
         Fraction(tb * th, 2),
         pick(Fraction(tb * th, 2), tb * th, tb + th, tb, th, Fraction(tb * th, 4)),
         "Area of a triangle is half the base times the height drawn to it.",
@@ -51,7 +53,9 @@ def build(paper: int):
     # ---- 2. circle area -------------------------------------------------- #
     r2 = [7, 14][o]
     b.mcq(
-        f"Find the area of a circle of radius {r2} cm, using pi = 22/7.",
+        f"A circular garden bed has a radius of {r2} m, and bark chippings are sold in bags that each "
+        f"cover one square metre. The gardener needs the exact area to order, taking pi as 22/7. What is "
+        f"the area of the bed?",
         PI * r2 * r2,
         pick(PI * r2 * r2, 2 * PI * r2, PI * r2, r2 * r2, 4 * PI * r2, Fraction(r2 * r2, 1)),
         "Area is pi times the square of the radius.",
@@ -64,7 +68,9 @@ def build(paper: int):
     # ---- 3. circumference ------------------------------------------------- #
     r3 = [21, 35][o]
     b.mcq(
-        f"Find the circumference of a circle of radius {r3} cm, using pi = 22/7.",
+        f"A circular running track has a radius of {r3} m. A groundskeeper must order edging strip to run "
+        f"once round the outside, and the supplier works from the circumference. Taking pi as 22/7, what "
+        f"length of strip is needed?",
         2 * PI * r3,
         pick(2 * PI * r3, PI * r3 * r3, PI * r3, 4 * PI * r3, r3 * r3, 8 * PI * r3),
         "Circumference is 2 pi r.",
@@ -77,7 +83,9 @@ def build(paper: int):
     # ---- 4. semicircle perimeter ----------------------------------------- #
     r4 = [7, 14][o]
     b.mcq(
-        f"A semicircle has radius {r4} cm. Using pi = 22/7, find its perimeter including the diameter.",
+        f"A semicircular window has its straight edge on the sill and a radius of {r4} cm. A frame is "
+        f"needed around the whole edge, the straight bottom included. Taking pi as 22/7, how much framing "
+        f"strip does the window need?",
         PI * r4 + 2 * r4,
         pick(PI * r4 + 2 * r4, PI * r4, 2 * PI * r4, PI * r4 + r4, 2 * r4, PI * r4 * 2 + 2 * r4),
         "The boundary is half a circumference plus the diameter.",
@@ -92,7 +100,9 @@ def build(paper: int):
     # this asks for its boundary instead, which is a different quantity.
     r5 = [14, 28][o]
     b.mcq(
-        f"A quarter circle has radius {r5} cm. Using pi = 22/7, find its perimeter.",
+        f"A quarter-circle concrete apron is laid in a workshop corner, with its two straight sides along "
+        f"the walls and a radius of {r5} m. A safety stripe is painted along the whole outer edge, which "
+        f"is the curved arc plus the two walls it meets. Taking pi as 22/7, how long is that stripe?",
         PI * r5 / 2 + 2 * r5,
         pick(PI * r5 / 2 + 2 * r5, PI * r5 / 2, PI * r5 + 2 * r5, PI * r5 / 2 + r5),
         "A quarter circle's boundary is a quarter of the circumference plus the two radii.",
@@ -106,7 +116,8 @@ def build(paper: int):
     # ---- 6. sector area with a stated angle ------------------------------ #
     r6, ang6 = [(14, 90), (21, 120)][o]
     b.mcq(
-        f"A sector of radius {r6} cm has central angle {ang6} degrees. Using pi = 22/7, find its area.",
+        f"A pizza slice is cut as a sector of radius {r6} cm with an angle of {ang6} degrees at the point. "
+        f"The kitchen prices each slice by area, taking pi as 22/7. What is the area of one such slice?",
         PI * r6 * r6 * Fraction(ang6, 360),
         pick(PI * r6 * r6 * Fraction(ang6, 360), PI * r6 * r6, PI * r6 * Fraction(ang6, 180),
              Fraction(r6 * r6, 2), r6 * r6, PI * r6 * r6 * Fraction(ang6, 720)),
@@ -120,7 +131,9 @@ def build(paper: int):
     # ---- 7. annulus ------------------------------------------------------- #
     ro, ri = [(14, 7), (21, 14)][o]
     b.mcq(
-        f"An annulus has outer radius {ro} cm and inner radius {ri} cm. Using pi = 22/7, find its area.",
+        f"A washer is stamped from sheet metal as a ring with an outer radius of {ro} mm and a hole of "
+        f"radius {ri} mm. The metal is bought by mass proportional to area, so the ring's area is needed. "
+        f"Taking pi as 22/7, what is that area?",
         PI * (ro * ro - ri * ri),
         pick(PI * (ro * ro - ri * ri), PI * (ro * ro + ri * ri), PI * ro * ro, PI * (ro - ri) ** 2,
              PI * ri * ri, 2 * PI * (ro + ri)),
@@ -134,8 +147,9 @@ def build(paper: int):
     # ---- 8. circular track ------------------------------------------------ #
     a8, b8 = [(42, 56), (35, 70)][o]
     b.mcq(
-        f"A circular track has inner radius {a8} m and outer radius {b8} m. Using pi = 22/7, find the area "
-        f"of the track.",
+        f"An athletics track is laid as a ring: the inside edge of the running surface is at radius {a8} m "
+        f"and the outside edge at {b8} m. The surface is ordered by area, taking pi as 22/7. What area of "
+        f"tracking has to be supplied?",
         PI * (b8 * b8 - a8 * a8),
         pick(PI * (b8 * b8 - a8 * a8), PI * (b8 * b8 + a8 * a8), PI * b8 * b8, 2 * PI * (b8 - a8),
              PI * a8 * a8, PI * (b8 - a8) ** 2),
@@ -150,8 +164,9 @@ def build(paper: int):
     L9, B9, w9 = [(20, 12, 2), (24, 15, 3)][o]
     path = (L9 + 2 * w9) * (B9 + 2 * w9) - L9 * B9
     b.mcq(
-        f"A rectangular lawn measures {L9} m by {B9} m. A uniform path {w9} m wide runs around it. Find the "
-        f"area of the path.",
+        f"A rectangular lawn measures {L9} m by {B9} m, and a paved path of constant width {w9} m runs "
+        f"right around it, along all four sides. The paving contractor prices by area, so the path's own "
+        f"area is needed. What is it?",
         path,
         pick(path, 2 * w9 * (L9 + B9), (L9 + w9) * (B9 + w9) - L9 * B9, L9 * B9, 4 * w9 * w9,
              (L9 + w9) * (B9 + w9)),
@@ -166,8 +181,9 @@ def build(paper: int):
     L10, B10, w10 = [(30, 20, 4), (36, 24, 5)][o]
     inner = (L10 - 2 * w10) * (B10 - 2 * w10)
     b.mcq(
-        f"A rectangular garden {L10} m by {B10} m has a uniform flower bed {w10} m wide running inside its "
-        f"edge. Find the area of the flower bed.",
+        f"A rectangular garden measuring {L10} m by {B10} m has a flower bed of constant width {w10} m "
+        f"running all the way round inside its boundary, with lawn in the middle. The nursery supplies "
+        f"plants per square metre of bed, so the bed's area is needed. What is it?",
         L10 * B10 - inner,
         pick(L10 * B10 - inner, L10 * B10, 2 * w10 * (L10 + B10), inner, 4 * w10 * w10, L10 * B10 - 2 * inner),
         "Subtract the inner rectangle, which is smaller by twice the width in each direction.",
@@ -180,8 +196,9 @@ def build(paper: int):
     # ---- 11. circle in a square ------------------------------------------ #
     s11 = [14, 28][o]
     b.mcq(
-        f"A circle is inscribed in a square of side {s11} cm. Using pi = 22/7, find the total area of the four "
-        f"corners outside the circle.",
+        f"A round table top is cut from a square sheet of side {s11} cm, and the four corners are thrown "
+        f"away as offcuts. The workshop records waste by area, so the total area of those four corners is "
+        f"needed. Taking pi as 22/7, what is that area?",
         Fraction(s11 * s11) - PI * Fraction(s11, 2) ** 2,
         pick(Fraction(s11 * s11) - PI * Fraction(s11, 2) ** 2, Fraction(s11 * s11) - PI * s11 * s11,
              PI * Fraction(s11, 2) ** 2, Fraction(s11 * s11, 4), Fraction(s11 * s11, 2),
@@ -196,7 +213,9 @@ def build(paper: int):
     # ---- 12. square in a circle ------------------------------------------ #
     r12 = [7, 14][o]
     b.mcq(
-        f"A square is inscribed in a circle of radius {r12} cm. Find the area of the square.",
+        f"A square tile is cut to fit exactly inside a circular recess of radius {r12} cm, with all four "
+        f"corners touching the rim. The tile is ordered by area, so the square's area is needed. What is "
+        f"it?",
         2 * r12 * r12,
         pick(2 * r12 * r12, 4 * r12 * r12, r12 * r12, Fraction(r12 * r12, 2), 2 * r12, 8 * r12 * r12),
         "The circle's diameter is the square's diagonal, so the square's area is half the square of the "
@@ -211,8 +230,9 @@ def build(paper: int):
     up, down = [(20, 10), (25, 20)][o]
     factor = (1 + Fraction(up, 100)) * (1 - Fraction(down, 100))
     b.mcq(
-        f"The length of a rectangle increases by {up}% and its breadth decreases by {down}%. What is the "
-        f"percentage change in its area?",
+        f"A plot is surveyed twice. Between the surveys its length has increased by {up}% and its breadth "
+        f"has decreased by {down}%, and the land registry needs the net effect recorded. What is the "
+        f"percentage change in the plot's area?",
         tidy((factor - 1) * 100),
         pick(tidy((factor - 1) * 100), up - down, up + down, 0, 100 - up - down, up),
         "Multiply the two scale factors; the percentage change is the product minus one.",
@@ -230,8 +250,9 @@ def build(paper: int):
     # check against the "to two decimal places" wording instead of trusting it.
     r14 = Fraction(2 * side14, 1) / PI
     b.mcq(
-        f"A square and a circle have equal perimeters. If the side of the square is {side14} cm, find the "
-        f"radius of the circle, to two decimal places.",
+        f"A length of fence is to be re-used as a circular enclosure instead of a square one. The square it "
+        f"formerly made had a side of {side14} m, and the same total length of fence will go round the "
+        f"circle. Taking pi as 22/7, what radius should the new enclosure be given, to two decimal places?",
         r14,
         pick(r14, Fraction(4 * side14, 1) / (2 * PI), Fraction(side14, 1) / PI, side14,
              Fraction(side14, 2), Fraction(side14, 1) * 2),
@@ -245,7 +266,9 @@ def build(paper: int):
     # ---- 15. tiles -------------------------------------------------------- #
     L15, B15, t15 = [(12, 10, 2), (18, 16, 2)][o]
     b.mcq(
-        f"A floor {L15} m by {B15} m is tiled with square tiles of side {t15} m. How many tiles are needed?",
+        f"A hall floor measures {L15} m by {B15} m and is to be covered with square tiles of side {t15} m, "
+        f"with no cutting needed at the edges. The supplier takes orders in whole tiles, so the exact count "
+        f"is needed. How many tiles does the job require?",
         Fraction(L15 * B15, t15 * t15),
         pick(Fraction(L15 * B15, t15 * t15), Fraction(L15 * B15, t15), L15 * B15, Fraction(L15 + B15, t15),
              t15 * t15, L15 * B15 * t15),
@@ -259,7 +282,8 @@ def build(paper: int):
     L16, B16 = [(15, 10), (20, 12)][o]
     rate = [25, 30][o]
     b.mcq(
-        f"A wall measures {L16} m by {B16} m. Painting costs {rate} per square metre. Find the total cost.",
+        f"A contractor is quoting for a wall measuring {L16} m by {B16} m. The rate is {rate} rupees per "
+        f"square metre, and the client wants the total figure before signing. What does the job cost?",
         L16 * B16 * rate,
         pick(L16 * B16 * rate, 2 * (L16 + B16) * rate, L16 * B16, (L16 + B16) * rate, L16 * rate, B16 * rate),
         "The cost is the area in square metres times the rate.",
@@ -272,8 +296,9 @@ def build(paper: int):
     wr = [35, 70][o]
     dist = [1100, 2200][o]
     b.mcq(
-        f"A wheel of radius {wr} cm covers {dist} m in a given time. Using pi = 22/7, how many complete "
-        f"revolutions does it make?",
+        f"A road-roller's drum has a radius of {wr} cm and is driven over {dist} m of new tarmac. The "
+        f"operator's log records complete turns of the drum, so the count of whole revolutions is needed. "
+        f"Taking pi as 22/7, how many complete revolutions does it make?",
         Fraction(dist * 100, int(2 * PI * wr)),
         pick(Fraction(dist * 100, int(2 * PI * wr)), Fraction(dist * 100, int(PI * wr)),
              Fraction(dist, int(2 * PI * wr)), Fraction(dist * 1000, int(2 * PI * wr)), dist, int(2 * PI * wr)),
@@ -287,8 +312,9 @@ def build(paper: int):
     # ---- 18. wire bent into another shape --------------------------------- #
     wr2 = [7, 14][o]
     b.mcq(
-        f"A wire is bent into a circle of radius {wr2} cm, then straightened and bent into a square. Using "
-        f"pi = 22/7, find the side of the square.",
+        f"A length of fencing is first bent into a circle of radius {wr2} m, then unpicked and re-bent into "
+        f"a square, using every centimetre both times. The crew needs the square's side before driving the "
+        f"posts. Taking pi as 22/7, how long is each side?",
         Fraction(int(2 * PI * wr2), 4),
         pick(Fraction(int(2 * PI * wr2), 4), Fraction(int(2 * PI * wr2), 2), Fraction(int(PI * wr2), 4),
              Fraction(int(2 * PI * wr2), 8), wr2, wr2 * 2),
@@ -304,7 +330,9 @@ def build(paper: int):
     a19, b19 = [(40, 30), (48, 36)][o]
     diag = (a19 * a19 + b19 * b19) ** 0.5
     b.mcq(
-        f"A rectangular field measures {a19} m by {b19} m. Find the length of its diagonal.",
+        f"A rectangular playing field measures {a19} m by {b19} m. A groundsman plans a straight run from "
+        f"one corner to the opposite one and must order a hose that reaches. How long is that corner-to-"
+        f"corner distance?",
         diag,
         pick(diag, a19 + b19, Fraction(a19 + b19, 2), a19 * b19, a19, b19),
         "The diagonal of a rectangle is the hypotenuse of a right triangle on its sides.",
@@ -317,7 +345,9 @@ def build(paper: int):
     # ---- 20. area between two concentric squares ------------------------- #
     out20, in20 = [(10, 6), (16, 10)][o]
     b.mcq(
-        f"Two concentric squares have sides {out20} cm and {in20} cm. Find the area between them.",
+        f"A square paving slab of side {out20} cm has a square hole of side {in20} cm cut centrally through "
+        f"it. The remaining frame is weighed by area, so the area between the two squares is needed. What "
+        f"is it?",
         out20 * out20 - in20 * in20,
         pick(out20 * out20 - in20 * in20, out20 * out20, 4 * (out20 - in20), Fraction(out20 * out20, 2),
              in20 * in20, out20 * out20 - in20),
@@ -331,8 +361,9 @@ def build(paper: int):
     # ---- 21. cut corners -------------------------------------------------- #
     L21, B21, c21 = [(20, 14, 4), (30, 20, 5)][o]
     b.mcq(
-        f"A rectangle {L21} cm by {B21} cm has a square of side {c21} cm cut from each corner. Find the "
-        f"remaining area.",
+        f"A rectangular card {L21} cm by {B21} cm has an identical square of side {c21} cm removed from "
+        f"every one of its four corners, so that it can be folded into a tray. The card's remaining area "
+        f"determines how much is thrown away. What is that remaining area?",
         L21 * B21 - 4 * c21 * c21,
         pick(L21 * B21 - 4 * c21 * c21, L21 * B21 - c21 * c21, L21 * B21, L21 * B21 - 2 * c21 * c21,
              L21 * B21 - 4 * c21, c21 * c21),
@@ -346,7 +377,8 @@ def build(paper: int):
     # ---- 22. perimeter from area and one side ----------------------------- #
     area22, side22 = [(216, 18), (384, 24)][o]
     b.mcq(
-        f"A rectangle has area {area22} cm² and one side {side22} cm. Find its perimeter.",
+        f"A rectangular poster is known to cover {area22} square centimetres, and one of its edges is "
+        f"{side22} cm long. The framer quotes by the distance round the poster. What is its perimeter?",
         2 * (side22 + area22 // side22),
         pick(2 * (side22 + area22 // side22), side22 + area22 // side22, area22 // side22, 4 * side22,
              side22, area22),
@@ -361,8 +393,9 @@ def build(paper: int):
     # ---- 23. area of a trapezium-shaped field ---------------------------- #
     a23, b23, h23 = [(30, 50, 20), (24, 40, 30)][o]
     b.mcq(
-        f"A field is a trapezium with parallel sides {a23} m and {b23} m and the distance between them "
-        f"{h23} m. Find its area.",
+        f"A farmer's field is trapezium-shaped, with two parallel boundaries of {a23} m and {b23} m and "
+        f"{h23} m measured square across between them. Fertiliser is bought per square metre, so the field's "
+        f"area must be quoted. What is that area?",
         Fraction((a23 + b23) * h23, 2),
         pick(Fraction((a23 + b23) * h23, 2), (a23 + b23) * h23, a23 * h23, Fraction(a23 * b23, 2),
              b23 * h23, a23 * b23),
@@ -376,8 +409,9 @@ def build(paper: int):
     # ---- 24. shaded region: square minus quadrant ------------------------ #
     s24 = [14, 28][o]
     b.mcq(
-        f"A square has side {s24} cm. A quarter circle of radius {s24} cm is drawn inside it with one corner "
-        f"as centre. Using pi = 22/7, find the area of the region outside the quarter circle.",
+        f"A square lawn of side {s24} m has a quarter-circle sprinkler zone drawn from one corner, reaching "
+        f"the two far corners. The owner wants the area the sprinkler cannot reach. Taking pi as 22/7, what "
+        f"is that area?",
         Fraction(s24 * s24) - PI * s24 * s24 / 4,
         pick(Fraction(s24 * s24) - PI * s24 * s24 / 4, Fraction(s24 * s24) - PI * s24 * s24,
              PI * s24 * s24 / 4, Fraction(s24 * s24, 2), Fraction(s24 * s24, 4),
@@ -392,7 +426,9 @@ def build(paper: int):
     # ---- 25. ratio of areas, similar figures ----------------------------- #
     r25 = [2, 3][o]
     b.mcq(
-        f"A circle's radius is multiplied by {r25}. By what factor does its area grow?",
+        f"A circular tank is replaced by a larger one whose radius is exactly {r25} times the old radius. "
+        f"The paint order is based on surface area, so the factor by which the area grows has to be quoted. "
+        f"What is that factor?",
         r25 * r25,
         pick(r25 * r25, r25, 2 * r25, r25 * r25 * r25, r25 + 1, 2 * r25 * r25),
         "Area scales with the square of a linear dimension.",
@@ -407,7 +443,9 @@ def build(paper: int):
     # revolutions, the side of a triangle from the square it shares a
     # perimeter with, and a percentage change where only one dimension moves.
     b.sa(
-        f"A circle has area {tidy(PI * r2 * r2)} cm². Using pi = 22/7, give its circumference.",
+        f"A circular table top is quoted in a catalogue as covering {tidy(PI * r2 * r2)} square centimetres. "
+        f"An edging strip is to be bought for its rim, and the radius is not printed. Taking pi as 22/7, "
+        f"give the circumference that the strip must cover.",
         f"{tidy(2 * PI * r2)}",
         "Recover the radius from the area, then double pi r.",
         f"r^2 = {tidy(PI * r2 * r2)} x 7/22 = {r2 * r2}, so r = {r2} and the circumference is {tidy(2 * PI * r2)} cm.",
@@ -416,8 +454,9 @@ def build(paper: int):
     )
 
     b.sa(
-        f"A wheel of radius {wr} cm makes {dist * 100 // int(2 * PI * wr)} complete revolutions. Using pi = 22/7, "
-        f"give the distance covered in metres.",
+        f"A roller's log records {dist * 100 // int(2 * PI * wr)} complete revolutions of a drum whose radius "
+        f"is {wr} cm. The site diary needs the ground covered, in metres. Taking pi as 22/7, give that "
+        f"distance.",
         f"{dist}",
         "Multiply the circumference by the number of revolutions, then convert to metres.",
         f"{tidy(2 * PI * wr)} cm per revolution x {dist * 100 // int(2 * PI * wr)} = {dist * 100} cm, which is "
@@ -428,7 +467,9 @@ def build(paper: int):
 
     pb_sa, ph_sa = [(16, 9), (22, 13)][o]
     b.sa(
-        f"A parallelogram has base {pb_sa} cm and perpendicular height {ph_sa} cm. Give its area.",
+        f"A parallelogram-shaped solar panel has a base of {pb_sa} cm and a perpendicular height of "
+        f"{ph_sa} cm. The installer quotes by area, so the panel's area is needed. Give the area, in square "
+        f"centimetres.",
         f"{pb_sa * ph_sa}",
         "Base times perpendicular height, with no halving.",
         f"{pb_sa} x {ph_sa} = {pb_sa * ph_sa} cm².",
@@ -438,8 +479,9 @@ def build(paper: int):
 
     sq_sa = [12, 18][o]
     b.sa(
-        f"A square and an equilateral triangle have equal perimeters. If the side of the square is {sq_sa} cm, "
-        f"give the side of the triangle.",
+        f"A length of craft wire is bent into a square of side {sq_sa} cm, then straightened and bent into "
+        f"an equilateral triangle with nothing left over. The pattern needs the triangle's side. Give that "
+        f"side, in centimetres.",
         f"{4 * sq_sa // 3}",
         "Equate the two perimeters, then divide the triangle's by three.",
         f"The perimeter is {4 * sq_sa} cm, so the triangle's side is {4 * sq_sa}/3 = {4 * sq_sa // 3} cm.",
@@ -449,8 +491,9 @@ def build(paper: int):
 
     up_sa = [25, 40][o]
     b.sa(
-        f"The length of a rectangle increases by {up_sa}% while its breadth is unchanged. Give the percentage "
-        f"increase in its area.",
+        f"A rectangular field is extended along one side only: its length grows by {up_sa}% while its breadth "
+        f"stays exactly as it was. The parish record must state the effect on the area. Give the percentage "
+        f"increase in the area.",
         f"{up_sa}",
         "Only one dimension moves, so the area moves by exactly that factor.",
         f"The area scales by 1 + {up_sa}/100, so the increase is {up_sa}%.",

@@ -4270,6 +4270,209 @@ def _(m):
     b_, h = map(int, m.groups())
     return b_ * h
 
+# ---- 2D mensuration, rewritten as exam-level situations -------------------- #
+_M2_PI = Fraction(22, 7)
+
+
+def _m2_root(v):
+    v = Fraction(v)
+    if v < 0:
+        return None
+    r = int(round(float(v) ** 0.5))
+    return r if r * r == v else round(float(v) ** 0.5, 4)
+
+
+@rule(r"A triangular banner is cut with a base of (\d+) cm measured along its lower edge and a\s+"
+      r"perpendicular height of (\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a * b_, 2)
+
+
+@rule(r"A circular garden bed has a radius of (\d+) m")
+def _(m):
+    r = int(m.group(1))
+    return _M2_PI * r * r
+
+
+@rule(r"A circular running track has a radius of (\d+) m")
+def _(m):
+    return 2 * _M2_PI * int(m.group(1))
+
+
+@rule(r"A semicircular window has its straight edge on the sill and a radius of (\d+) cm")
+def _(m):
+    r = int(m.group(1))
+    return _M2_PI * r + 2 * r
+
+
+@rule(r"A quarter-circle concrete apron is laid in a workshop corner.*?radius of (\d+) m")
+def _(m):
+    r = int(m.group(1))
+    return _M2_PI * r / 2 + 2 * r
+
+
+@rule(r"A pizza slice is cut as a sector of radius (\d+) cm with an angle of (\d+) degrees")
+def _(m):
+    r, a = map(int, m.groups())
+    return Fraction(_M2_PI * r * r * a, 360)
+
+
+@rule(r"A washer is stamped from sheet metal as a ring with an outer radius of (\d+) mm and a hole of\s+"
+      r"radius (\d+) mm")
+def _(m):
+    ro, ri = map(int, m.groups())
+    return _M2_PI * (ro * ro - ri * ri)
+
+
+@rule(r"inside edge of the running surface is at radius (\d+) m\s+and the outside edge at (\d+) m")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _M2_PI * (b_ * b_ - a * a)
+
+
+@rule(r"lawn measures (\d+) m by (\d+) m, and a paved path of constant width (\d+) m")
+def _(m):
+    L, B, w = map(int, m.groups())
+    return (L + 2 * w) * (B + 2 * w) - L * B
+
+
+@rule(r"garden measuring (\d+) m by (\d+) m has a flower bed of constant width (\d+) m")
+def _(m):
+    L, B, w = map(int, m.groups())
+    return L * B - (L - 2 * w) * (B - 2 * w)
+
+
+@rule(r"round table top is cut from a square sheet of side (\d+) cm")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(s * s) - _M2_PI * Fraction(s, 2) ** 2
+
+
+@rule(r"square tile is cut to fit exactly inside a circular recess of radius (\d+) cm")
+def _(m):
+    r = int(m.group(1))
+    return 2 * r * r
+
+
+@rule(r"length has increased by (\d+)% and its breadth\s+has decreased by (\d+)%")
+def _(m):
+    up, dn = map(int, m.groups())
+    f = (1 + Fraction(up, 100)) * (1 - Fraction(dn, 100))
+    return (f - 1) * 100
+
+
+@rule(r"square it\s+formerly made had a side of (\d+) m, and the same total length of fence")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(4 * s) / (2 * _M2_PI)
+
+
+@rule(r"A hall floor measures (\d+) m by (\d+) m and is to be covered with square tiles of side (\d+) m")
+def _(m):
+    L, B, t = map(int, m.groups())
+    return Fraction(L * B, t * t)
+
+
+@rule(r"A contractor is quoting for a wall measuring (\d+) m by (\d+) m\. The rate is (\d+) rupees")
+def _(m):
+    L, B, r = map(int, m.groups())
+    return L * B * r
+
+
+@rule(r"A road-roller's drum has a radius of (\d+) cm and is driven over (\d+) m")
+def _(m):
+    wr, d = map(int, m.groups())
+    circ = int(2 * _M2_PI * wr)
+    return Fraction(d * 100, circ)
+
+
+@rule(r"bent into a circle of radius (\d+) m, then unpicked and re-bent into\s+a square")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(int(2 * _M2_PI * r), 4)
+
+
+@rule(r"A rectangular playing field measures (\d+) m by (\d+) m\. A groundsman")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _m2_root(a * a + b_ * b_)
+
+
+@rule(r"A square paving slab of side (\d+) cm has a square hole of side (\d+) cm")
+def _(m):
+    o, i = map(int, m.groups())
+    return o * o - i * i
+
+
+@rule(r"A rectangular card (\d+) cm by (\d+) cm has an identical square of side (\d+) cm")
+def _(m):
+    L, B, c = map(int, m.groups())
+    return L * B - 4 * c * c
+
+
+@rule(r"A rectangular poster is known to cover (\d+) square centimetres, and one of its edges is\s+"
+      r"(\d+) cm")
+def _(m):
+    A, s = map(int, m.groups())
+    if s == 0 or A % s:
+        return None
+    return 2 * (s + A // s)
+
+
+@rule(r"parallel boundaries of (\d+) m and (\d+) m and\s+(\d+) m measured square")
+def _(m):
+    a, b_, h = map(int, m.groups())
+    return Fraction((a + b_) * h, 2)
+
+
+@rule(r"A square lawn of side (\d+) m has a quarter-circle")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(s * s) - Fraction(_M2_PI * s * s, 4)
+
+
+@rule(r"A circular tank is replaced by a larger one whose radius is exactly (\d+) times the old radius")
+def _(m):
+    k = int(m.group(1))
+    return k * k
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"circular table top is quoted in a catalogue as covering (\d+) square centimetres")
+def _(m):
+    A = Fraction(int(m.group(1)))
+    r2 = A * 7 / 22
+    r = _m2_root(r2)
+    if r is None:
+        return None
+    return 2 * _M2_PI * Fraction(r)
+
+
+@rule(r"A roller's log records (\d+) complete revolutions of a drum whose radius\s+is (\d+) cm")
+def _(m):
+    n, wr = map(int, m.groups())
+    return Fraction(n * int(2 * _M2_PI * wr), 100)
+
+
+@rule(r"A parallelogram-shaped solar panel has a base of (\d+) cm and a perpendicular height of\s+(\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return a * b_
+
+
+@rule(r"A length of craft wire is bent into a square of side (\d+) cm, then straightened and bent into\s+"
+      r"an equilateral triangle")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(4 * s, 3)
+
+
+@rule(r"its length grows by (\d+)% while its breadth\s+stays exactly as it was")
+def _(m):
+    return int(m.group(1))
+
+
 # ---- geometry: 3D mensuration ---------------------------------------------- #
 @rule(r"A cylinder has radius (\d+) cm and height (\d+) cm\. Using pi = 22/7, (?:find|give) its volume\.")
 def _(m):
