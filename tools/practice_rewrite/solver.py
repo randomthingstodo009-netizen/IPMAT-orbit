@@ -520,6 +520,204 @@ WORDS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve".split())}
 _MULT = {"twice": 2, "thrice": 3, "half": 2}
 
+# ---- inequalities ---------------------------------------------------------- #
+def _roots(a, b, c):
+    """Integer roots of x^2 - bx + c, or None."""
+    disc = b * b - 4 * c
+    if disc < 0:
+        return None
+    r = int(disc ** 0.5)
+    if r * r != disc:
+        return None
+    return ((b - r) // 2, (b + r) // 2)
+
+
+def _ints(lo, hi, strict_lo=True, strict_hi=True):
+    """Count integers in an interval whose ends may be excluded."""
+    import math
+    low = math.floor(lo) + 1 if (strict_lo and float(lo).is_integer()) else math.ceil(lo)
+    high = math.ceil(hi) - 1 if (strict_hi and float(hi).is_integer()) else math.floor(hi)
+    return max(0, high - low + 1)
+
+
+@rule(r"How many integers satisfy x\^2 - (\d+)x \+ (\d+) (<=|<) 0\?")
+def _(m):
+    b_, c_, op = int(m.group(1)), int(m.group(2)), m.group(3)
+    roots = _roots(1, b_, c_)
+    if roots is None:
+        return None
+    return _ints(roots[0], roots[1], op == "<", op == "<")
+
+
+@rule(r"How many positive integers satisfy x\^2 - (\d+)x \+ (\d+) <= 0\?")
+def _(m):
+    b_, c_ = map(int, m.groups())
+    roots = _roots(1, b_, c_)
+    if roots is None:
+        return None
+    return len([v for v in range(roots[0], roots[1] + 1) if v > 0])
+
+
+@rule(r"How many non-negative integers satisfy (\d+)x - (\d+) < (\d+)\?")
+def _(m):
+    a, b_, c_ = map(int, m.groups())
+    return len([v for v in range(0, 10000) if a * v - b_ < c_])
+
+
+@rule(r"How many positive integers satisfy (\d+)x - (\d+) < (\d+)\?")
+def _(m):
+    a, b_, c_ = map(int, m.groups())
+    return len([v for v in range(1, 10000) if a * v - b_ < c_])
+
+
+@rule(r"How many integers satisfy \|x - (\d+)\| < (\d+)\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _ints(a - b_, a + b_, True, True)
+
+
+@rule(r"How many integers satisfy \|2x - (\d+)\| <= (\d+)\?")
+def _(m):
+    centre, d = map(int, m.groups())
+    return len([v for v in range(-100000, 100000) if abs(2 * v - centre) <= d])
+
+
+@rule(r"How many integers satisfy x\^2 <= (\d+)\?")
+def _(m):
+    k = int(int(m.group(1)) ** 0.5)
+    return _ints(-k, k, False, False)
+
+
+@rule(r"What is the largest integer satisfying (\d+)x \+ (\d+) (<|<=) (\d+)\?")
+def _(m):
+    import math
+    a, b_, op, c_ = int(m.group(1)), int(m.group(2)), m.group(3), int(m.group(4))
+    bound = Fraction(c_ - b_, a)
+    return math.ceil(bound) - 1 if op == "<" else math.floor(bound)
+
+
+@rule(r"How many integers satisfy \(x - (\d+)\)/\(x - (\d+)\) < 0\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _ints(min(a, b_), max(a, b_), True, True)
+
+
+@rule(r"What is the smallest value of \|x - (\d+)\| \+ \|x - (\d+)\| over all real x\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return abs(a - b_)
+
+
+@rule(r"How many integers x satisfy \|x - (\d+)\| \+ \|x - (\d+)\| = (\d+)\?")
+def _(m):
+    a, b_, t = map(int, m.groups())
+    return None if t != abs(a - b_) else _ints(min(a, b_), max(a, b_), False, False)
+
+
+@rule(r"How many integers satisfy both x > (-?\d+) and x < (-?\d+)\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _ints(min(a, b_), max(a, b_), True, True)
+
+
+@rule(r"How many integers v satisfy (-?\d+) < (\d+)v - (\d+) < (\d+)\?")
+def _(m):
+    lo, a, b_, hi = map(int, m.groups())
+    return len([v for v in range(-100000, 100000) if lo < a * v - b_ < hi])
+
+
+@rule(r"Over the integers from (-?\d+) to (-?\d+), for how many values is \(x - (\d+)\)\(x - (\d+)\)\(x - (\d+)\) > 0\?")
+def _(m):
+    lo, hi, p1, p2, p3 = map(int, m.groups())
+    return len([v for v in range(lo, hi + 1) if (v - p1) * (v - p2) * (v - p3) > 0])
+
+
+@rule(r"How many positive integers satisfy \(x - (\d+)\)\(x - (\d+)\) < 0\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return len([v for v in range(min(a, b_) + 1, max(a, b_)) if v > 0])
+
+
+@rule(r"What is the smallest integer k for which x\^2 - (\d+)x \+ k > 0 for every real x\?")
+def _(m):
+    b_ = int(m.group(1))
+    return (b_ * b_) // 4 + 1
+
+
+@rule(r"What is the smallest integer k for which x\^2 - (\d+)x \+ k >= 0 for every real x\?")
+def _(m):
+    b_ = int(m.group(1))
+    return (b_ * b_) // 4
+
+
+@rule(r"The inequality x\^2 - (\d+)x \+ (\d+) <= 0 holds for which integers\. Over exactly those, what is the largest value of x\^2 - 4x\?")
+def _(m):
+    b_, c_ = map(int, m.groups())
+    roots = _roots(1, b_, c_)
+    if roots is None:
+        return None
+    return max(v * v - 4 * v for v in range(roots[0], roots[1] + 1))
+
+
+@rule(r"What is the smallest integer satisfying (\d+)x - (\d+) >= (\d+)\?")
+def _(m):
+    import math
+    a, b_, c_ = map(int, m.groups())
+    return math.ceil(Fraction(c_ + b_, a))
+
+
+@rule(r"If (-?\d+) <= x <= (-?\d+), what is the largest possible value of x\^2 - 2x\?")
+def _(m):
+    lo, hi = map(int, m.groups())
+    return max(v * v - 2 * v for v in range(lo, hi + 1))
+
+
+@rule(r"How many integers satisfy x\^2 < (\d+)\?")
+def _(m):
+    n = int(m.group(1))
+    return len([v for v in range(-100000, 100000) if v * v < n])
+
+
+@rule(r"How many negative integers satisfy \|x \+ (\d+)\| < (\d+)\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return len([v for v in range(-100000, 0) if abs(v + a) < b_])
+
+@rule(r"How many integers satisfy \(x - (\d+)\)\(x - (\d+)\) <= 0\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _ints(min(a, b_), max(a, b_), False, False)
+
+
+@rule(r"What is the smallest positive integer satisfying \|x - (\d+)\| > (\d+)\?")
+def _(m):
+    a, n = map(int, m.groups())
+    return a + n + 1
+
+
+@rule(r"For how many integers k with (-?\d+) <= k <= (-?\d+) does x\^2 \+ kx \+ (\d+) = 0 have real roots\?")
+def _(m):
+    lo, hi, c_ = map(int, m.groups())
+    return len([k for k in range(lo, hi + 1) if k * k - 4 * c_ >= 0])
+
+
+@rule(r"What is the largest integer satisfying \|x - (\d+)\| < (\d+)\?")
+def _(m):
+    a, n = map(int, m.groups())
+    return a + n - 1
+
+
+@rule(r"Over the integers from (-?\d+) to (-?\d+), for how many values is x\^2 - (\d+)x \+ (\d+) > 0\?")
+def _(m):
+    lo, hi, b_, c_ = map(int, m.groups())
+    return len([v for v in range(lo, hi + 1) if v * v - b_ * v + c_ > 0])
+
+
+@rule(r"How many non-negative integers satisfy (\d+)x - (\d+) < (\d+)\?")
+def _(m):
+    a, b_, c_ = map(int, m.groups())
+    return len([v for v in range(0, 10000) if a * v - b_ < c_])
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""

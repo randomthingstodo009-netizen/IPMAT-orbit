@@ -30,6 +30,28 @@ def _clean(s) -> str:
     return re.sub(r"\s+", " ", str(s)).strip()
 
 
+def pick(answer, *candidates):
+    """The first three named errors that are distinct from the answer and each other.
+
+    Authoring a distractor list by hand fails in a specific way: the errors
+    overlap. "Include both endpoints" and "the closed count" are often the same
+    number, so the pool silently shrinks below three and the kit falls back to a
+    perturbation, which is the guessable kind. Listing the errors in order of
+    how likely they are, then taking the first three that survive, keeps the
+    distractors meaningful without hand-checking collisions in 30 items.
+    """
+    out = []
+    for c in candidates:
+        if c is None or abs(c - answer) < 1e-9 or c in out:
+            continue
+        out.append(c)
+        if len(out) == 3:
+            return out
+    raise ValueError(
+        f"only {len(out)} distinct named errors for answer {answer}: {candidates}"
+    )
+
+
 def tiered(concept: str, steps: str, shortcut: str, trap: str) -> str:
     """The four-tier explanation the review screen expects."""
     return (

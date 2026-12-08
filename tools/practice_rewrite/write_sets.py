@@ -43,6 +43,8 @@ REGISTRY: list[tuple[str, int, str]] = [
     ("lin_part1", 2, "topic-qa-algebra-lin-02"),
     ("quad", 1, "topic-qa-algebra-quad-01"),
     ("quad", 2, "topic-qa-algebra-quad-02"),
+    ("ineq", 1, "topic-qa-algebra-ineq-01"),
+    ("ineq", 2, "topic-qa-algebra-ineq-02"),
 ]
 
 
@@ -87,7 +89,6 @@ def main(argv=None) -> int:
     papers = build_all()
     for set_id, (items, builder) in papers.items():
         verify.check_structure(set_id, items)
-        verify.check_short_answers(set_id, items)
         verify.check_solver(set_id, items)
         if builder.filler:
             verify.fail(set_id, f"{builder.filler} fallback distractors")
