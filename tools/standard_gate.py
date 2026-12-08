@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -275,7 +276,8 @@ def profile(items) -> dict:
     }
 
 
-def calibration_report(data: dict) -> None:
+def calibration_report(data: dict) -> dict:
+    """Print the calibration table and return the figures behind the verdict."""
     reals = [q for q in real_questions(data)]
     mocks = mock_questions(data)
     real_mcq = [q for q in reals if data["bank"][q["id"]].get("qtype") == "mcq"]
@@ -329,6 +331,9 @@ def calibration_report(data: dict) -> None:
             state = "below real"
         print(f"  {paper:44s} {pr['median']:6d} {pr['multi_step_pct']:5d}% {state:>10s}")
 
+    return {"real": rp, "mock": mp, "above_real": above_real,
+            "at_target": at_target, "below_real": not above_real}
+
 
 # --------------------------------------------------------------------------- #
 # main
@@ -338,6 +343,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", action="store_true", help="list every flagged item")
     ap.add_argument("--json", help="write full findings as JSON")
+    ap.add_argument("--assert-real", action="store_true",
+                    help="exit non-zero unless the mocks are tougher than the real papers")
     ap.add_argument("--calibration", action="store_true",
                     help="compare the mocks' difficulty profile with the real papers")
     args = ap.parse_args()
@@ -416,8 +423,16 @@ def main() -> int:
             print(f"{f['id']:18s} {','.join(f['flags'])[:56]:58s} j={f['jaccard']:.2f} "
                   f"run={f['phrase_run']:2d} ~{f['closest']}  {f['prompt'][:60]}")
 
-    if args.calibration:
-        calibration_report(data)
+    figures = None
+    if args.calibration or args.assert_real:
+        figures = calibration_report(data)
+
+    if args.assert_real and figures and not figures["above_real"]:
+        print()
+        print("  the mocks must be tougher than the real papers", file=sys.stderr)
+        print(f"  real {figures['real']}", file=sys.stderr)
+        print(f"  mock {figures['mock']}", file=sys.stderr)
+        return 1
 
     if args.json:
         Path(args.json).write_text(json.dumps(findings, indent=1))

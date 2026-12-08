@@ -279,6 +279,43 @@ REUSED_REWRITES = {
 }
 
 
+def repair_malformed_subjects(data) -> int:
+    """Rebuild any stem whose subject was rendered as a Python tuple.
+
+    An earlier version of tools/harden_depth.py looked its subject phrase up
+    with the wrong key, got a tuple back, and interpolated it, so the bank
+    shipped questions reading "Consider ('three terms P, Q and R of a
+    sequence', 'P', 'Q', 'R')." The generator is fixed; this repairs the
+    stems already written, and it is idempotent so it stays correct on a
+    re-run.
+    """
+    import re
+    import sys
+    from pathlib import Path as _P
+    sys.path.insert(0, str(_P(__file__).resolve().parent))
+    import harden_depth as depth
+
+    bank = data["bank"]
+    fixed = 0
+    for item in bank.values():
+        prompt = item.get("prompt") or ""
+        if "('" not in prompt:
+            continue
+        m = re.match(r"^Consider \('((?:[^'\\]|\\.)*)'.*?\)\.(.*)$", prompt, re.S)
+        if not m:
+            print(f"  unparsed malformed stem: {prompt[:70]!r}")
+            continue
+        _dropped, rest = m.group(1), m.group(2)
+        subject = depth.CONTEXT.get(item.get("topic"))
+        if isinstance(subject, tuple):
+            subject = subject[0]
+        if not subject:
+            subject = depth.CONTEXT.get("Quantitative Ability")[0]
+        item["prompt"] = f"Consider {subject}.{rest}"
+        fixed += 1
+    return fixed
+
+
 def load():
     src = DATA.read_text(encoding="utf-8")
     assert src.startswith(PREFIX), "mock-data.js no longer starts with the global"
@@ -319,10 +356,13 @@ def main() -> int:
         print(f"  {qid:12s} {item['prompt'][:44]!r}")
         print(f"  {'':12s} -> {plan[qid]['prompt'][:64]!r}")
 
+    malformed = sum(1 for v in bank.values() if "('" in (v.get("prompt") or ""))
+    print(f"stems to repair (subject rendered as a tuple): {malformed}")
+
     if args.check:
         print("\ncheck only: nothing written")
         return 0
-    if not plan:
+    if not plan and not malformed:
         return 1
 
     for qid, spec in plan.items():
@@ -339,9 +379,11 @@ def main() -> int:
             item["options"] = list(spec["options"])
             item["answer"] = spec["answer"]
         item.setdefault("tags", [])
+    repaired = repair_malformed_subjects(data)
     DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
                     encoding="utf-8")
-    print(f"\nwrote {DATA.name} with {len(plan)} repaired items")
+    print(f"\nwrote {DATA.name} with {len(plan)} rewritten and "
+          f"{repaired} malformed stems repaired")
     return 0
 
 

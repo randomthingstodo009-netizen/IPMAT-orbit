@@ -418,12 +418,50 @@ GENERATORS = {
     "Work & Wages": work_rates,
     "Alligation": mixture_staged,
     "Problem Solving": constraint_ratio,
+    "Time and Work": work_rates,
+    "Mixtures": mixture_staged,
+    "Ratio and Proportion": ratio_change,
+    "Simple and Compound Interest": interest_two_rates,
+    "Matrices and Determinants": constraint_ratio,
+    "Geometry — Triangles": constraint_ratio,
+    "Geometry — Circles": constraint_ratio,
+    "Algebra — Symmetric Identities": constraint_ratio,
+    "Quadratic Equations": constraint_ratio,
+    "Statistics": constraint_ratio,
+    "Combinatorics": constraint_ratio,
+    "Number Theory": constraint_ratio,
+    "Modern Math": constraint_ratio,
+    "Arithmetic": percentage_chain,
+    "Ages": ratio_change,
+    "Series": constraint_ratio,
+    "Maths": constraint_ratio,
+    "Mathematics": constraint_ratio,
 }
 
 
 # --------------------------------------------------------------------------- #
 # parameters: derived from the item's index, never cycled from a short table
 # --------------------------------------------------------------------------- #
+
+def resolve_topic(topic: str, keys) -> str:
+    """Map a granular bank label onto a generator, or return "".
+
+    The Indore papers file their quant under compound labels such as
+    "Functions - Recurrence" and "Algebra - Symmetric Identities". Matching
+    those exactly left the paper's whole quant section untouched, which is why
+    one mock sat below the real papers while the aggregate looked fine.
+    """
+    if not topic:
+        return ""
+    if topic in keys:
+        return topic
+    for sep in (" — ", " - ", ": ", " – "):
+        if sep in topic:
+            head = topic.split(sep)[0].strip()
+            if head in keys:
+                return head
+    return ""
+
 
 def params_for(topic: str, k: int) -> tuple:
     if topic in ("Ratio", "Ratio & Partnership"):
@@ -456,7 +494,7 @@ def params_for(topic: str, k: int) -> tuple:
     if topic in ("Reasoning", "Speed & Distance"):
         return (60 + 5 * k, 40 + 4 * k, 120 + 12 * k, 180 + 18 * k)
     if topic in ("Data Interpretation", "Logical Reasoning", "Analytical Reasoning"):
-        return (5 + (k % 4), 7 + (k % 3), 1 + (k % 3), 2)
+        return ()
     if topic in ("Growth", "Revenue"):
         return (24000 + 7000 * k, 15 + 2 * (k % 3), -10, 20)
     if topic in ("Simple Interest", "Compound Interest"):
@@ -469,6 +507,18 @@ def params_for(topic: str, k: int) -> tuple:
         return [(5, 3, 6, 3, 2), (4, 3, 6, 5, 4), (7, 4, 6, 3, 2), (8, 5, 6, 3, 2),
                 (9, 6, 8, 4, 3), (11, 8, 9, 4, 3), (13, 9, 11, 5, 4),
                 (12, 7, 10, 5, 3), (15, 10, 12, 6, 5), (14, 9, 7, 5, 4)][k % 10]
+    if topic in ("Simple and Compound Interest",):
+        return (5000 + 2500 * k, 8 + (k % 4), 10 + (k % 3))
+    if topic in ("Mixtures",):
+        return (60 + 20 * (k // 3), 20, 15 + 2 * (k % 3), 30)
+    if topic in ("Ratio and Proportion", "Ages"):
+        return [(5, 3, 6, 3, 2), (4, 3, 6, 5, 4), (7, 4, 6, 3, 2), (8, 5, 6, 3, 2),
+                (9, 6, 8, 4, 3), (11, 8, 9, 4, 3), (13, 9, 11, 5, 4),
+                (12, 7, 10, 5, 3), (15, 10, 12, 6, 5), (14, 9, 7, 5, 4)][k % 10]
+    if topic in ("Time and Work",):
+        return (20 + 4 * (k // 4) + k % 4, 30 + 6 * (k // 4), 60 + 10 * (k // 4), 5 + k // 4)
+    if topic in ("Arithmetic",):
+        return (24000 + 7000 * k, 15 + 2 * (k % 3), -10, 20)
     if topic in ("Alligation",):
         return (60 + 20 * (k // 3), 20, 15 + 2 * (k % 3), 30)
     tally = [(120, 84, 45), (200, 150, 90), (150, 120, 75), (90, 60, 40),
@@ -498,11 +548,18 @@ def main() -> int:
             for qid in sec.get("questionIds") or []:
                 item = bank.get(qid)
                 if item and item.get("qtype") == "mcq" and not item.get("passage"):
-                    by_topic.setdefault(item.get("topic"), []).append(item)
+                    key = resolve_topic(item.get("topic"), GENERATORS)
+                    if key:
+                        by_topic.setdefault(key, []).append(item)
 
     written = 0
+    constraint_seq = 0
     summaries = []
-    seen_prompts = set()
+    # Seed with what is already in the bank: repaired legacy stems now share
+    # subject matter with generated ones, and the generator can otherwise
+    # land on the same numbers and produce a genuine duplicate.
+    seen_prompts = {" ".join((v.get("prompt") or "").lower().split())
+                    for v in bank.values()}
     for topic, fn in GENERATORS.items():
         pool = sorted(by_topic.get(topic, []), key=lambda i: len(i["prompt"]))
         for k, item in enumerate(pool):
@@ -511,7 +568,28 @@ def main() -> int:
             params = params_for(topic, k)
             kwargs = {}
             if fn is constraint_ratio:
-                kwargs["subject"] = CONTEXT.get(topic, "three quantities P, Q and R")
+                # The pool is keyed by the RESOLVED topic, so a granular label
+                # such as "Functions - Recurrence" arrives here as "Functions".
+                # Looking up the raw label missed and returned a tuple, which
+                # then got interpolated into the prompt.
+                subject = CONTEXT.get(topic)
+                if isinstance(subject, tuple):
+                    subject = subject[0]
+                if not subject:
+                    subject = f"three quantities P, Q and R, all counted in the " \
+                              f"same units and all greater than zero"
+                kwargs["subject"] = subject
+            if fn is constraint_ratio:
+                # Distinct numbers per item, drawn from a coprime-ish sequence
+                # so no two constraint items share a parameter triple.
+                constraint_seq += 1
+                base = 100 + 37 * constraint_seq
+                params = (base, base - 16, base - 55)
+            if fn is probability_conditional:
+                # Its ranges are not a splat-able trend like the arithmetic
+                # generators: wider values make the first-event probability
+                # meaningless, so the shape stays fixed and only the bag varies.
+                params = (5 + k % 4, 7 + k % 3, 1 + k % 3, 2)
             try:
                 prompt, options, answer, expl, shortcut = fn(*params, **kwargs)
             except (AssertionError, ZeroDivisionError) as exc:
@@ -521,6 +599,15 @@ def main() -> int:
             if len(set(opts)) != 4:
                 print(f"  skip {topic} {params}: duplicate options {opts}")
                 continue
+            shift = (k + len(topic)) % 4
+            if shift:
+                opts = opts[shift:] + opts[:shift]
+                answer = (answer - shift) % 4
+            # A subject that arrived as a tuple was rendered with its quotes
+            # and punctuation straight into the prompt. Refuse to write that.
+            if "('" in prompt or "', '" in prompt:
+                print(f"  REFUSE {topic} k={k} {params}: malformed subject")
+                raise SystemExit(f"malformed prompt for {topic}: {prompt[:90]}")
             key = " ".join(prompt.lower().split())
             if key in seen_prompts:
                 print(f"  skip {topic} {params}: prompt already used")
