@@ -2575,6 +2575,265 @@ def _(m):
 def _(m):
     return "its sides need not all be equal"
 
+# ---- algebra master mock, rewritten as exam-level situations --------------- #
+@rule(r"day-tallies satisfy 4x \+ 9y = (\d+) and 3x \+ 7y = (\d+)")
+def _(m):
+    c1, c2 = map(int, m.groups())
+    det = 4 * 7 - 9 * 3
+    if det == 0:
+        return None
+    x = Fraction(c1 * 7 - 9 * c2, det)
+    y = Fraction(4 * c2 - 3 * c1, det)
+    return x + y
+
+
+@rule(r"A stationer sells pens at (\d+) rupees each and notebooks at (\d+) rupees each\. A customer buys "
+      r"(\d+) items\s+in all and pays (\d+) rupees")
+def _(m):
+    pp, nn, tot, paid = map(int, m.groups())
+    if nn == pp:
+        return None
+    return Fraction(paid - pp * tot, nn - pp)
+
+
+@rule(r"An electrical circuit's two branch currents, in milliamps, satisfy 5x - 2y = (-?\d+) and "
+      r"2x \+ 5y = (-?\d+)")
+def _(m):
+    c1, c2 = map(int, m.groups())
+    det = 5 * 5 + 2 * 2
+    x = Fraction(c1 * 5 + 2 * c2, det)
+    y = Fraction(5 * c2 - 2 * c1, det)
+    return x * y
+
+
+@rule(r"A courier's van and a rented truck are compared on a long delivery run\. The van's cost, in "
+      r"hundreds of rupees, follows (\d+)x - (\d+), and the truck's follows (\d+)x \+ (\d+)")
+def _(m):
+    a1, c1, a2, c2 = map(int, m.groups())
+    if a1 == a2:
+        return None
+    return Fraction(c2 + c1, a1 - a2)
+
+
+@rule(r"Two warning lamps are fitted at the roots of the profile x\^2 - (\d+)x \+ (\d+) = 0 metres")
+def _(m):
+    s, pr = map(int, m.groups())
+    return s * s - 4 * pr
+
+
+@rule(r"ratings a and b satisfying a \+ b = (\d+) and ab = (\d+), both in "
+      r"kilohms")
+def _(m):
+    s, pr = map(int, m.groups())
+    if pr == 0:
+        return None
+    return Fraction(s * s - 2 * pr, pr * pr)
+
+
+@rule(r"break-even output levels are the roots of x\^2 - (\d+)x \+ (\d+) = 0\. A new "
+      r"production\s+line moves both break-even points (\d+) units higher")
+def _(m):
+    s, _pr, k = map(int, m.groups())
+    return s + 2 * k
+
+
+@rule(r"A spring balance's extension is modelled by (\d+)x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return b_ * b_ - 4 * a * c
+
+
+@rule(r"A bridge's two support reactions, in tonnes, are the roots a and b of x\^2 - (\d+)x \+ (\d+) = 0")
+def _(m):
+    s, pr = map(int, m.groups())
+    return pr * s
+
+
+@rule(r"A machine runs at a loss whenever its output x, in hundreds of units, satisfies\s+"
+      r"x\^2 - (\d+)x \+ (\d+) < 0")
+def _(m):
+    s, pr = map(int, m.groups())
+    disc = s * s - 4 * pr
+    if disc < 0:
+        return None
+    root = int(round(disc ** 0.5))
+    if root * root != disc:
+        return None
+    lo, hi = Fraction(s - root, 2), Fraction(s + root, 2)
+    if lo.denominator != 1 or hi.denominator != 1:
+        return None
+    return f"{int(lo)} < x < {int(hi)}"
+
+
+@rule(r"A lift's overload alarm stays silent while the passenger count x keeps (\d+)x - (\d+) <= (\d+)")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    if a == 0:
+        return None
+    return Fraction(c + b_, a) + 1
+
+
+@rule(r"A laboratory's tolerance rule is x\^2 < (\d+), where x is the reading in whole units")
+def _(m):
+    lim = int(m.group(1))
+    top = int(lim ** 0.5)
+    while (top + 1) ** 2 < lim:
+        top += 1
+    return len(range(-top, 0))
+
+
+@rule(r"A vending machine's stock reorder rule is (\d+)x \+ (\d+) < (\d+), where x is the number of items "
+      r"already\s+loaded")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    if a == 0:
+        return None
+    top = (c - b_ - 1) // a
+    return max(0, top)
+
+
+@rule(r"A hard disk's free space is reported on a logarithmic scale: one reading is log base (\d+) of "
+      r"(\d+)\s+megabytes and a second is log base \d+ of (\d+) megabytes")
+def _(m):
+    base, a, b_ = map(int, m.groups())
+    if base <= 1:
+        return None
+    ea = round(math.log(a, base))
+    eb = round(math.log(b_, base))
+    if base ** ea != a or base ** eb != b_:
+        return None
+    return ea + eb
+
+
+@rule(r"A sound engineer compares two levels on a base-(\d+) scale: one source is log base \d+ of (\d+) "
+      r"units\s+and a quieter one is log base \d+ of (\d+) units")
+def _(m):
+    base, a, b_ = map(int, m.groups())
+    if base <= 1:
+        return None
+    ea = round(math.log(a, base))
+    eb = round(math.log(b_, base))
+    if base ** ea != a or base ** eb != b_:
+        return None
+    return ea - eb
+
+
+@rule(r"A storage archive is indexed base (\d+), and the index of a file is (\d+), meaning its shelf "
+      r"position\s+solves log_\d+\(x\) = \d+")
+def _(m):
+    base, idx = map(int, m.groups())
+    return base ** idx
+
+
+@rule(r"A power grid's load is measured on a base-(\d+) logarithmic dial, and the dial reads the logarithm "
+      r"of (\d+) megawatts")
+def _(m):
+    base, v = map(int, m.groups())
+    if base <= 1:
+        return None
+    e = round(math.log(v, base))
+    return e if base ** e == v else None
+
+
+@rule(r"Two amplifiers are measured on a base-(\d+) logarithmic scale\. The first reads log_\d+\(y\) = "
+      r"(\d+) and the\s+second log_\d+\(z\) = (\d+)")
+def _(m):
+    base, e1, e2 = map(int, m.groups())
+    return e1 + e2
+
+
+@rule(r"A savings scheme credits a fixed increment each month: the first month brings (\d+) units and "
+      r"every\s+later month brings (\d+) more than the one before")
+def _(m):
+    a, d = map(int, m.groups())
+    return a + 19 * d
+
+
+@rule(r"A theatre's first row has (\d+) seats, the next has (\d+), the next (\d+), and the rows continue")
+def _(m):
+    a1, a2, a3 = map(int, m.groups())
+    d = a2 - a1
+    if a3 - a2 != d:
+        return None
+    n = 15
+    return n * (a1 + (a1 + (n - 1) * d)) // 2
+
+
+@rule(r"A culture's mass is (\d+) grams at the first reading and doubles at every later reading\. The "
+      r"laboratory needs the total mass handled over the first (\d+) readings")
+def _(m):
+    a, n = map(int, m.groups())
+    return a * (2 ** n - 1)
+
+
+@rule(r"A ball is dropped and rebounds to half its previous height each time, with the first drop\s+"
+      r"covering (\d+) metres")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"A quarry's output follows an arithmetic pattern: the fifth year yields (\d+) thousand tonnes and\s+"
+      r"the eighth year (\d+) thousand tonnes")
+def _(m):
+    a5, a8 = map(int, m.groups())
+    if (a8 - a5) % 3:
+        return None
+    d = (a8 - a5) // 3
+    return a5 - 4 * d
+
+
+@rule(r"A telescope's magnification is quoted only at two settings: the fourth setting gives (\d+) and the\s+"
+      r"third gives (\d+)")
+def _(m):
+    a4, a3 = map(int, m.groups())
+    if a3 == 0 or a4 % a3:
+        return None
+    r = a4 // a3
+    return Fraction(a3, r * r)
+
+
+@rule(r"A courier's delivery time is set by two rules in sequence: a sorting rule s\(x\) = x\^2 \+ (\d+) "
+      r"minutes\s+for a batch of x parcels, and a driving rule d\(x\) = (\d+)x - (\d+) minutes")
+def _(m):
+    k, a, c = map(int, m.groups())
+    return a * (4 + k) - c
+
+
+@rule(r"A factory prices a part by first applying a machining rule f\(x\) = (\d+)x - (\d+) rupees to the "
+      r"raw size\s+x, and then a finishing rule g\(y\) = y\^2")
+def _(m):
+    a, c = map(int, m.groups())
+    return (a * 2 - c) ** 2
+
+
+@rule(r"A taxi meter converts distance to fare by f\(x\) = (\d+)x - (\d+) rupees, where x is in "
+      r"kilometres\. A\s+receipt shows (\d+) rupees")
+def _(m):
+    a, c, v = map(int, m.groups())
+    if a == 0:
+        return None
+    return Fraction(v + c, a)
+
+
+@rule(r"A workshop's quote is produced by the rule f\(x\) = \(x \+ (\d+)\)/(\d+) hundred rupees for a job "
+      r"of size x\.\s+A customer was quoted (\d+) hundred rupees")
+def _(m):
+    c, a, v = map(int, m.groups())
+    return a * v - c
+
+
+@rule(r"A packaging line's waste is f\(x\) = x\^2 - (\d+)x \+ (\d+) kilograms")
+def _(m):
+    b_, c = map(int, m.groups())
+    return c - (b_ // 2) ** 2
+
+
+@rule(r"A satellite dish's signal gain is f\(x\) = x\^2 \+ (\d+)x \+ (\d+) decibels")
+def _(m):
+    b_, c = map(int, m.groups())
+    return f"y >= {c - (b_ // 2) ** 2}"
+
+
 # ---- functions, rewritten as exam-level situations ------------------------- #
 @rule(r"A courier firm charges a base fee of Rs (\d+) per parcel and then Rs (\d+) for every kilometre")
 def _(m):
