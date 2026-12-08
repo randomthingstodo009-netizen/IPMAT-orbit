@@ -30546,1203 +30546,903 @@ window.ORBIT_MOCK_DATA = {
     },
     "alg-fun-m1-q01": {
       "id": "alg-fun-m1-q01",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=10x+25 for all real x. Find f(4).",
+      "prompt": "If f(x) = 2x + 3 and g(x) = x^2, what is f(g(3))?",
       "options": [
-        "41",
-        "44",
-        "38",
-        "47"
+        "12",
+        "81",
+        "21",
+        "9"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 4: 3f(4) + 2f(-3) = 65. At x = -3: 3f(-3) + 2f(4) = -5. Eliminating f(-3) gives (3² − 2²)f(4) = 3·65 − 2·-5 = 205, so f(4) = 41.\nShortcut: Newton-style elimination: f(4) = (3·65 − 2·-5)/(3² − 2²) = 41.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 2 x 9 + 3 = 21.\nShortcut: Right-to-left: the inner function acts first.\nExam Trap: 81 is g(f(3)), which is a different composition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q02": {
       "id": "alg-fun-m1-q02",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=15x+40 for all real x. Find f(7).",
+      "prompt": "If f(x) = 2x + 3 and g(x) = x^2, what is g(f(3))?",
       "options": [
-        "110",
-        "107",
-        "104",
-        "113"
+        "21",
+        "9",
+        "81",
+        "24"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 7: 3f(7) + 2f(-6) = 145. At x = -6: 3f(-6) + 2f(7) = -50. Eliminating f(-6) gives (3² − 2²)f(7) = 3·145 − 2·-50 = 535, so f(7) = 107.\nShortcut: Newton-style elimination: f(7) = (3·145 − 2·-50)/(3² − 2²) = 107.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: g(f(3)) applies f first, then squares the result.\nStep-by-Step Solution: f(3) = 9, then g of that is 81.\nShortcut: Left function outermost: f acts first here.\nExam Trap: 21 is the reverse composition f(g(3)).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q03": {
       "id": "alg-fun-m1-q03",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=20x+55 for all real x. Find f(3).",
+      "prompt": "If f(x) = 2x + 3, what is f inverse of 13?",
       "options": [
-        "66",
-        "60",
-        "63",
-        "69"
+        "8",
+        "13",
+        "10",
+        "5"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 3: 3f(3) + 2f(-2) = 115. At x = -2: 3f(-2) + 2f(3) = 15. Eliminating f(-2) gives (3² − 2²)f(3) = 3·115 − 2·15 = 315, so f(3) = 63.\nShortcut: Newton-style elimination: f(3) = (3·115 − 2·15)/(3² − 2²) = 63.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving y = 2x + 3 for x gives x = (y - 3)/2; at y = 13, x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 13 is the input, not the output - the inverse question swaps them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q04": {
       "id": "alg-fun-m1-q04",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=25x+80 for all real x. Find f(6).",
+      "prompt": "If f(x) = x^2 for x >= 0, what is f inverse of 9?",
       "options": [
-        "159",
-        "153",
-        "162",
-        "156"
+        "9",
+        "4",
+        "3",
+        "-3"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 6: 3f(6) + 2f(-5) = 230. At x = -5: 3f(-5) + 2f(6) = -45. Eliminating f(-5) gives (3² − 2²)f(6) = 3·230 − 2·-45 = 780, so f(6) = 156.\nShortcut: Newton-style elimination: f(6) = (3·230 − 2·-45)/(3² − 2²) = 156.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: f inverse of 9 is the non-negative number whose square is 9, which is 3.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q05": {
       "id": "alg-fun-m1-q05",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=30x+95 for all real x. Find f(8).",
+      "prompt": "If f(x) = 2x + 3, what is f(f(1))?",
       "options": [
-        "247",
-        "250",
-        "244",
-        "253"
+        "8",
+        "13",
+        "25",
+        "5"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 8: 3f(8) + 2f(-7) = 335. At x = -7: 3f(-7) + 2f(8) = -115. Eliminating f(-7) gives (3² − 2²)f(8) = 3·335 − 2·-115 = 1235, so f(8) = 247.\nShortcut: Newton-style elimination: f(8) = (3·335 − 2·-115)/(3² − 2²) = 247.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Nest the function: evaluate the inner one, then feed it back in.\nStep-by-Step Solution: f(1) = 5, then f(5) = 2 x 5 + 3 = 13.\nShortcut: One evaluation, then another; do not square the outer formula.\nExam Trap: 5 is f(1), not f(f(1)).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q06": {
       "id": "alg-fun-m1-q06",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−2(x−3)²+12 for x in [0,8].",
+      "prompt": "If f(x) = x^3 + 4 x, then f is",
       "options": [
-        "15",
-        "12",
-        "9",
-        "18"
+        "neither even nor odd",
+        "both even and odd",
+        "odd",
+        "even"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -2(x − 3)² + 12 opens down with vertex (3, 12); the vertex x = 3 lies inside [0, 8]. Evaluating the candidates x = 3, x = 0, x = 8 gives 12.\nShortcut: Vertex value 12; compare it with the endpoint values F(0) = -6 and F(8) = -38.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 3x = -f(x), so the function is odd.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q07": {
       "id": "alg-fun-m1-q07",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−3(x−5)²+17 for x in [1,9].",
+      "prompt": "If f(x) = x^4 - 2x^2 + 9, then f(-x) - f(x) equals",
       "options": [
-        "20",
+        "0",
+        "2",
         "14",
-        "17",
-        "23"
+        "9"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -3(x − 5)² + 17 opens down with vertex (5, 17); the vertex x = 5 lies inside [1, 9]. Evaluating the candidates x = 5, x = 1, x = 9 gives 17.\nShortcut: Vertex value 17; compare it with the endpoint values F(1) = -31 and F(9) = -31.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Only even powers appear, so the function takes the same value at x and -x.\nStep-by-Step Solution: f(-x) = f(x) for every x, so the difference is zero.\nShortcut: Even powers are insensitive to the sign of the input.\nExam Trap: A nonzero answer would mean an odd power is present, and there is none.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q08": {
       "id": "alg-fun-m1-q08",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−4(x−7)²+21 for x in [2,12].",
+      "prompt": "What is the domain of f(x) = sqrt(x - 5)?",
       "options": [
-        "24",
-        "18",
-        "27",
-        "21"
+        "x <= 5",
+        "x > 5",
+        "all real x",
+        "x >= 5"
       ],
       "answer": 3,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -4(x − 7)² + 21 opens down with vertex (7, 21); the vertex x = 7 lies inside [2, 12]. Evaluating the candidates x = 7, x = 2, x = 12 gives 21.\nShortcut: Vertex value 21; compare it with the endpoint values F(2) = -79 and F(12) = -79.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 5 >= 0, so x >= 5.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 5 excludes the endpoint, where the root is exactly zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q09": {
       "id": "alg-fun-m1-q09",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−5(x−8)²+23 for x in [3,13].",
+      "prompt": "What is the domain of f(x) = 1/(x - 9)?",
       "options": [
-        "23",
-        "26",
-        "20",
-        "29"
+        "x > 9",
+        "x >= 9",
+        "all real x",
+        "all real x except 9"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -5(x − 8)² + 23 opens down with vertex (8, 23); the vertex x = 8 lies inside [3, 13]. Evaluating the candidates x = 8, x = 3, x = 13 gives 23.\nShortcut: Vertex value 23; compare it with the endpoint values F(3) = -102 and F(13) = -102.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 9 is zero at x = 9, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 9 discards half the line, which the function happily accepts.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q10": {
       "id": "alg-fun-m1-q10",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−6(x−9)²+29 for x in [4,14].",
+      "prompt": "What is the range of f(x) = x^2 - 4x + 7?",
       "options": [
-        "32",
-        "29",
-        "26",
-        "35"
+        "y > 3",
+        "y >= 3",
+        "all real y",
+        "y >= 7"
       ],
       "answer": 1,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -6(x − 9)² + 29 opens down with vertex (9, 29); the vertex x = 9 lies inside [4, 14]. Evaluating the candidates x = 9, x = 4, x = 14 gives 29.\nShortcut: Vertex value 29; compare it with the endpoint values F(4) = -121 and F(14) = -121.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Completing the square shows the smallest value directly.\nStep-by-Step Solution: f(x) = (x - 2)^2 + 3, whose smallest value is 3, so the range is y >= 3.\nShortcut: Complete the square; the vertex value is the floor.\nExam Trap: The constant term of the original expression is not the minimum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q11": {
       "id": "alg-fun-m1-q11",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 4/x².",
+      "prompt": "For what value of k is f(x) = 2x + k a one-to-one function from the reals to the reals?",
       "options": [
-        "7",
-        "1",
-        "4",
-        "10"
+        "every real k",
+        "no value of k",
+        "only k > 0",
+        "only k = 0"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k raised to the power (1/4).\nStep-by-Step Solution: x² + 4/x² ≥ 2√(x² · 4/x²) = 2√4 = 4, with equality when x² = 4/x², i.e. x² = 2.\nShortcut: Minimum = 2√4 = 4.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: A linear function with a nonzero slope is one-to-one for every constant term.\nStep-by-Step Solution: The slope is 2, which is nonzero, so the line never repeats a value whatever k is.\nShortcut: One-to-one is about the slope, not the intercept.\nExam Trap: Setting k = 0 restricts the case for no reason.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q12": {
       "id": "alg-fun-m1-q12",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 9/x².",
+      "prompt": "If f(x) = 2x + 3 and g(x) = x - 3, what is f(g(x))?",
       "options": [
-        "9",
-        "3",
-        "12",
-        "6"
+        "2x - 3",
+        "2x + 3",
+        "2x - 6 - 3",
+        "2x - 6 + 3"
       ],
       "answer": 3,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k raised to the power (1/4).\nStep-by-Step Solution: x² + 9/x² ≥ 2√(x² · 9/x²) = 2√9 = 6, with equality when x² = 9/x², i.e. x² = 3.\nShortcut: Minimum = 2√9 = 6.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 2(x - 3) + 3 = 2x - 6 + 3.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 2x + 3 forgets to distribute the coefficient over the inner subtraction.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q13": {
       "id": "alg-fun-m1-q13",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 16/x².",
+      "prompt": "If f(x) = x^2 and g(x) = 2x + 3, what is f(g(x))?",
       "options": [
-        "8",
-        "11",
-        "5",
-        "14"
+        "(2x + 3)^2",
+        "4x^2 + 9",
+        "2x + 3",
+        "2x^2 + 3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k raised to the power (1/4).\nStep-by-Step Solution: x² + 16/x² ≥ 2√(x² · 16/x²) = 2√16 = 8, with equality when x² = 16/x², i.e. x² = 4.\nShortcut: Minimum = 2√16 = 8.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: f(g(x)) = (2x + 3)^2, which expands to 4x^2 + 12x + 9.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 4x^2 + 9 drops the cross term, which is not zero here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q14": {
       "id": "alg-fun-m1-q14",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 25/x².",
+      "prompt": "A function is defined by f(x) = 2x for x < 0 and f(x) = x + 3 for x >= 0. What is f(-2) + f(2)?",
       "options": [
-        "13",
-        "10",
-        "7",
-        "16"
+        "1",
+        "9",
+        "6",
+        "5"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k raised to the power (1/4).\nStep-by-Step Solution: x² + 25/x² ≥ 2√(x² · 25/x²) = 2√25 = 10, with equality when x² = 25/x², i.e. x² = 5.\nShortcut: Minimum = 2√25 = 10.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Each value is fed to the branch whose condition it satisfies.\nStep-by-Step Solution: f(-2) = 2 x (-2) = -4, using the first branch; f(2) = 2 + 3 = 5, using the second. The sum is 1.\nShortcut: Check the condition before choosing the branch.\nExam Trap: Using the first branch for both values ignores the definition at x = 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q15": {
       "id": "alg-fun-m1-q15",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 36/x².",
+      "prompt": "If f(x) = 4 - x, what is f(f(x))?",
       "options": [
-        "15",
-        "9",
-        "12",
-        "18"
+        "x",
+        "3 - x",
+        "0",
+        "3 + x"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: AM ≥ GM on x² and k/x²: the minimum of x² + k/x² is 2√k, attained at x = k raised to the power (1/4).\nStep-by-Step Solution: x² + 36/x² ≥ 2√(x² · 36/x²) = 2√36 = 12, with equality when x² = 36/x², i.e. x² = 6.\nShortcut: Minimum = 2√36 = 12.\nExam Trap: Minimising x² and k/x² separately, which happens at different values of x.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: A function of this form is its own inverse, so composing it with itself returns the input.\nStep-by-Step Solution: f(f(x)) = 3 - (3 - x) = x.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Stopping at the inner value leaves the composition unfinished.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q16": {
       "id": "alg-fun-m1-q16",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+3. Find f composed with itself 4 times, evaluated at 0.",
+      "prompt": "If f(x) = x^2 - 2x, what is f(x + 1) - f(x)?",
       "options": [
-        "48",
-        "42",
-        "51",
-        "45"
+        "2x + 1",
+        "1",
+        "2x - 2",
+        "2x + 1 - 2"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 3, f²(0) = 9, … and after 4 applications the value is 45.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁴)(0) + 3(2⁴ − 1)/(2 − 1) = 45.\nExam Trap: Applying f only 3 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Expand f(x + 1) and subtract; the x^2 terms cancel.\nStep-by-Step Solution: f(x + 1) = (x + 1)^2 - 2(x + 1) = x^2 + 2x + 1 - 2x - 2, and subtracting f(x) leaves 2x + 1 - 2.\nShortcut: The difference of a quadratic at consecutive points is linear.\nExam Trap: Dropping the constant of the expansion loses the 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q17": {
       "id": "alg-fun-m1-q17",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+5. Find f composed with itself 5 times, evaluated at 0.",
+      "prompt": "If f(x + 3) = x^2, what is f(0)?",
       "options": [
-        "155",
-        "158",
-        "152",
-        "161"
+        "0",
+        "6",
+        "9",
+        "3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 5, f²(0) = 15, … and after 5 applications the value is 155.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁵)(0) + 5(2⁵ − 1)/(2 − 1) = 155.\nExam Trap: Applying f only 4 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Set the argument equal to the value asked for, then solve for x.\nStep-by-Step Solution: f(0) needs x + 3 = 0, so x = -3 and f(0) = (-3)^2 = 9.\nShortcut: Solve for the inner input; do not substitute zero into x.\nExam Trap: Substituting x = 0 gives f(3), not f(0).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q18": {
       "id": "alg-fun-m1-q18",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+7. Find f composed with itself 6 times, evaluated at 0.",
+      "prompt": "If [x] denotes the greatest integer not exceeding x, what is [7/2] + [-3/2]?",
       "options": [
-        "444",
-        "441",
-        "438",
-        "447"
+        "2",
+        "1",
+        "-6",
+        "0"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 7, f²(0) = 21, … and after 6 applications the value is 441.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁶)(0) + 7(2⁶ − 1)/(2 − 1) = 441.\nExam Trap: Applying f only 5 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The greatest integer function rounds towards negative infinity, not towards zero.\nStep-by-Step Solution: [7/2] = 3 and [-3/2] = -2, so the sum is 1.\nShortcut: Round down in both directions; negative inputs go further from zero.\nExam Trap: Truncating towards zero instead of down gives 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q19": {
       "id": "alg-fun-m1-q19",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+9. Find f composed with itself 7 times, evaluated at 0.",
+      "prompt": "If f(x) = (x - 3)/2, what is f inverse of 3?",
       "options": [
-        "1146",
-        "1140",
-        "1143",
-        "1149"
+        "9",
+        "0",
+        "3/2",
+        "3"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 9, f²(0) = 27, … and after 7 applications the value is 1143.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁷)(0) + 9(2⁷ − 1)/(2 − 1) = 1143.\nExam Trap: Applying f only 6 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving y = (x - 3)/2 gives x = 2y + 3; at y = 3 that is 6 + 3 = 9.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 3 assumes f fixes that input, which it does not.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q20": {
       "id": "alg-fun-m1-q20",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+11. Find f composed with itself 8 times, evaluated at 0.",
+      "prompt": "What is the range of f(x) = |x - 2|?",
       "options": [
-        "2808",
-        "2802",
-        "2811",
-        "2805"
+        "y > 0",
+        "all real y",
+        "y >= 0",
+        "y >= 2"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 11, f²(0) = 33, … and after 8 applications the value is 2805.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁸)(0) + 11(2⁸ − 1)/(2 − 1) = 2805.\nExam Trap: Applying f only 7 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest value is 0 at x = 2, and every larger value is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 2 confuses the centre of the modulus with its minimum value.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q21": {
       "id": "alg-fun-m1-q21",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+4) is 1/m. Find m.",
+      "prompt": "If f(x) = 2x and g(x) = x + 3, what is f(g(x)) - g(f(x))?",
       "options": [
-        "4",
-        "7",
-        "1",
-        "10"
+        "3",
+        "9",
+        "6",
+        "0"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 4/x ≥ 2√4 = 4, so x/(x² + 4) ≤ 1/4. Hence m = 4.\nShortcut: m = 2√4 = 4.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 2(x + 3) = 2x + 6, and g(f(x)) = 2x + 3, so the difference is 3.\nShortcut: Expand both compositions and subtract.\nExam Trap: Zero would mean the two functions commute, which is exactly what this tests.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q22": {
       "id": "alg-fun-m1-q22",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+9) is 1/m. Find m.",
+      "prompt": "If f(n) = n + 2 for every integer n, and f(f(n)) = 13, what is n?",
       "options": [
+        "7",
+        "2",
         "9",
-        "6",
-        "3",
-        "12"
+        "13"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 9/x ≥ 2√9 = 6, so x/(x² + 9) ≤ 1/6. Hence m = 6.\nShortcut: m = 2√9 = 6.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Composing the function with itself applies the shift twice.\nStep-by-Step Solution: f(f(n)) = n + 4, so n = 13 - 4 = 9.\nShortcut: Add the shift once per composition.\nExam Trap: Subtracting a single shift instead of two is the error that gives the wrong n.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q23": {
       "id": "alg-fun-m1-q23",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+16) is 1/m. Find m.",
+      "prompt": "If f(x) = x^3 + 1 x^2, then f(x) + f(-x) equals",
       "options": [
-        "11",
-        "5",
-        "8",
-        "14"
+        "2x^3 + 2x^2",
+        "2x^3",
+        "2x^2",
+        "0"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 16/x ≥ 2√16 = 8, so x/(x² + 16) ≤ 1/8. Hence m = 8.\nShortcut: m = 2√16 = 8.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Adding f(-x) cancels the odd powers and doubles the even ones.\nStep-by-Step Solution: f(-x) = -x^3 + 1x^2, so the sum is 2x^2.\nShortcut: The symmetric sum isolates the even part of the function.\nExam Trap: The odd terms cancel, so a nonzero odd power in the answer is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q24": {
       "id": "alg-fun-m1-q24",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+25) is 1/m. Find m.",
+      "prompt": "If f(x) = sqrt(x) and g(x) = 9 - x, for what values of x is f(g(x)) defined?",
       "options": [
-        "13",
-        "7",
-        "16",
-        "10"
+        "x >= 0",
+        "all real x",
+        "x <= 9",
+        "x >= 9"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 25/x ≥ 2√25 = 10, so x/(x² + 25) ≤ 1/10. Hence m = 10.\nShortcut: m = 2√25 = 10.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 9 - x must be non-negative, so x <= 9.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to f alone and ignores what g produces.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q25": {
       "id": "alg-fun-m1-q25",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+36) is 1/m. Find m.",
+      "prompt": "How many values of x satisfy x^2 - 4x + 4 = 9?",
       "options": [
-        "12",
-        "15",
-        "9",
-        "18"
+        "1",
+        "0",
+        "2",
+        "4"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 36/x ≥ 2√36 = 12, so x/(x² + 36) ≤ 1/12. Hence m = 12.\nShortcut: m = 2√36 = 12.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 2)^2 = 9 gives x = 2 + 3 and x = 2 - 3: two distinct solutions.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One solution would need the right-hand side to be zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q26": {
       "id": "alg-fun-m1-q26",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=10t+35 for every real t. Find f(5).",
-      "answerText": "53",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 5: 3f(5) + 2f(-4) = 85. At x = -4: 3f(-4) + 2f(5) = -5. Eliminating f(-4) gives (3² − 2²)f(5) = 3·85 − 2·-5 = 265, so f(5) = 53.\nShortcut: Newton-style elimination: f(5) = (3·85 − 2·-5)/(3² − 2²) = 53.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = 2x + 3, what is f(f(2))?",
+      "answerText": "17",
+      "explanation": "Key Concept: Compose the function with itself: evaluate the inner call, then feed it back.\nStep-by-Step Solution: f(2) = 7, then f of that is 17.\nShortcut: Two evaluations, not one.\nExam Trap: 7 is f(2) alone.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q27": {
       "id": "alg-fun-m1-q27",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=15t+50 for every real t. Find f(4).",
-      "answerText": "64",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 4: 3f(4) + 2f(-3) = 110. At x = -3: 3f(-3) + 2f(4) = 5. Eliminating f(-3) gives (3² − 2²)f(4) = 3·110 − 2·5 = 320, so f(4) = 64.\nShortcut: Newton-style elimination: f(4) = (3·110 − 2·5)/(3² − 2²) = 64.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = 2x + 3, for what value of x is f(x) = 11?",
+      "answerText": "4",
+      "explanation": "Key Concept: Solve the linear equation rather than guessing at inputs.\nStep-by-Step Solution: 2x + 3 = 11 gives 2x = 8, so x = 4.\nShortcut: Subtract the constant, then divide by the coefficient.\nExam Trap: Entering 11 confuses the output with the input.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q28": {
       "id": "alg-fun-m1-q28",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=20t+65 for every real t. Find f(6).",
-      "answerText": "125",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 6: 3f(6) + 2f(-5) = 185. At x = -5: 3f(-5) + 2f(6) = -35. Eliminating f(-5) gives (3² − 2²)f(6) = 3·185 − 2·-35 = 625, so f(6) = 125.\nShortcut: Newton-style elimination: f(6) = (3·185 − 2·-35)/(3² − 2²) = 125.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "What is the smallest value of f(x) = x^2 - 4x + 7?",
+      "answerText": "3",
+      "explanation": "Key Concept: Complete the square to read the vertex value directly.\nStep-by-Step Solution: f(x) = (x - 2)^2 + 3, whose smallest value is 3.\nShortcut: The vertex value is the constant left after completing the square.\nExam Trap: The constant term of the original expression is not the minimum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q29": {
       "id": "alg-fun-m1-q29",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=25t+90 for every real t. Find f(3).",
-      "answerText": "83",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 3: 3f(3) + 2f(-2) = 165. At x = -2: 3f(-2) + 2f(3) = 40. Eliminating f(-2) gives (3² − 2²)f(3) = 3·165 − 2·40 = 415, so f(3) = 83.\nShortcut: Newton-style elimination: f(3) = (3·165 − 2·40)/(3² − 2²) = 83.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = x^2 for x >= 0 and g(x) = x + 3, what is f(g(-3))?",
+      "answerText": "0",
+      "explanation": "Key Concept: Evaluate the inner function first, then apply the outer one.\nStep-by-Step Solution: g(-3) = 0, and f(0) = 0.\nShortcut: Inner first, and note that zero is inside the stated domain.\nExam Trap: 9 is f evaluated at the shift rather than at g's output.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m1-q30": {
       "id": "alg-fun-m1-q30",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=30t+100 for every real t. Find f(7).",
-      "answerText": "218",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 7: 3f(7) + 2f(-6) = 310. At x = -6: 3f(-6) + 2f(7) = -80. Eliminating f(-6) gives (3² − 2²)f(7) = 3·310 − 2·-80 = 1090, so f(7) = 218.\nShortcut: Newton-style elimination: f(7) = (3·310 − 2·-80)/(3² − 2²) = 218.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = 2 - x, what is f(f(2))?",
+      "answerText": "2",
+      "explanation": "Key Concept: This function is its own inverse, so composing it twice returns the input.\nStep-by-Step Solution: f(2) = 0, then f(0) = 2.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Returning zero stops after the inner evaluation.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q01": {
       "id": "alg-fun-m2-q01",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=12x+29 for all real x. Find f(5).",
+      "prompt": "If f(x) = 3x + 4 and g(x) = x^2, what is f(g(3))?",
       "options": [
-        "61",
-        "64",
-        "58",
-        "67"
+        "13",
+        "27",
+        "31",
+        "169"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 5: 3f(5) + 2f(-4) = 89. At x = -4: 3f(-4) + 2f(5) = -19. Eliminating f(-4) gives (3² − 2²)f(5) = 3·89 − 2·-19 = 305, so f(5) = 61.\nShortcut: Newton-style elimination: f(5) = (3·89 − 2·-19)/(3² − 2²) = 61.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: f(g(3)) means g first, then f applied to the result.\nStep-by-Step Solution: g(3) = 9, then f(9) = 3 x 9 + 4 = 31.\nShortcut: Right-to-left: the inner function acts first.\nExam Trap: 169 is g(f(3)), which is a different composition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q02": {
       "id": "alg-fun-m2-q02",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=18x+41 for all real x. Find f(3).",
+      "prompt": "If f(x) = 3x + 4 and g(x) = x^2, what is g(f(3))?",
       "options": [
-        "58",
-        "55",
-        "52",
-        "61"
+        "39",
+        "31",
+        "13",
+        "169"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 3: 3f(3) + 2f(-2) = 95. At x = -2: 3f(-2) + 2f(3) = 5. Eliminating f(-2) gives (3² − 2²)f(3) = 3·95 − 2·5 = 275, so f(3) = 55.\nShortcut: Newton-style elimination: f(3) = (3·95 − 2·5)/(3² − 2²) = 55.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: g(f(3)) applies f first, then squares the result.\nStep-by-Step Solution: f(3) = 13, then g of that is 169.\nShortcut: Left function outermost: f acts first here.\nExam Trap: 31 is the reverse composition f(g(3)).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q03": {
       "id": "alg-fun-m2-q03",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=22x+54 for all real x. Find f(8).",
+      "prompt": "If f(x) = 3x + 4, what is f inverse of 19?",
       "options": [
-        "181",
-        "175",
-        "178",
-        "184"
+        "15",
+        "19",
+        "5",
+        "9"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 8: 3f(8) + 2f(-7) = 230. At x = -7: 3f(-7) + 2f(8) = -100. Eliminating f(-7) gives (3² − 2²)f(8) = 3·230 − 2·-100 = 890, so f(8) = 178.\nShortcut: Newton-style elimination: f(8) = (3·230 − 2·-100)/(3² − 2²) = 178.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The inverse undoes the function: subtract the constant, then divide by the coefficient.\nStep-by-Step Solution: Solving y = 3x + 4 for x gives x = (y - 4)/3; at y = 19, x = 5.\nShortcut: Undo the operations in reverse order.\nExam Trap: 19 is the input, not the output - the inverse question swaps them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q04": {
       "id": "alg-fun-m2-q04",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=28x+61 for all real x. Find f(4).",
+      "prompt": "If f(x) = x^2 for x >= 0, what is f inverse of 16?",
       "options": [
-        "116",
-        "110",
-        "119",
-        "113"
+        "-4",
+        "4",
+        "8",
+        "16"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 4: 3f(4) + 2f(-3) = 173. At x = -3: 3f(-3) + 2f(4) = -23. Eliminating f(-3) gives (3² − 2²)f(4) = 3·173 − 2·-23 = 565, so f(4) = 113.\nShortcut: Newton-style elimination: f(4) = (3·173 − 2·-23)/(3² − 2²) = 113.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: A square has two roots, but the stated domain keeps the non-negative one.\nStep-by-Step Solution: f inverse of 16 is the non-negative number whose square is 16, which is 4.\nShortcut: Restating the domain is what makes the inverse a function.\nExam Trap: The negative root is the other solution of the equation, excluded by the domain.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q05": {
       "id": "alg-fun-m2-q05",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(x)+2f(1−x)=32x+74 for all real x. Find f(6).",
+      "prompt": "If f(x) = 3x + 4, what is f(f(1))?",
       "options": [
-        "194",
-        "197",
-        "191",
-        "200"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 6: 3f(6) + 2f(-5) = 266. At x = -5: 3f(-5) + 2f(6) = -86. Eliminating f(-5) gives (3² − 2²)f(6) = 3·266 − 2·-86 = 970, so f(6) = 194.\nShortcut: Newton-style elimination: f(6) = (3·266 − 2·-86)/(3² − 2²) = 194.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q06": {
-      "id": "alg-fun-m2-q06",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−2(x−4)²+16 for x in [0,10].",
-      "options": [
-        "19",
-        "16",
-        "13",
-        "22"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -2(x − 4)² + 16 opens down with vertex (4, 16); the vertex x = 4 lies inside [0, 10]. Evaluating the candidates x = 4, x = 0, x = 10 gives 16.\nShortcut: Vertex value 16; compare it with the endpoint values F(0) = -16 and F(10) = -56.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q07": {
-      "id": "alg-fun-m2-q07",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−3(x−6)²+20 for x in [1,11].",
-      "options": [
-        "23",
-        "17",
-        "20",
-        "26"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -3(x − 6)² + 20 opens down with vertex (6, 20); the vertex x = 6 lies inside [1, 11]. Evaluating the candidates x = 6, x = 1, x = 11 gives 20.\nShortcut: Vertex value 20; compare it with the endpoint values F(1) = -55 and F(11) = -55.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q08": {
-      "id": "alg-fun-m2-q08",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−4(x−8)²+24 for x in [2,14].",
-      "options": [
-        "27",
-        "21",
-        "30",
-        "24"
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -4(x − 8)² + 24 opens down with vertex (8, 24); the vertex x = 8 lies inside [2, 14]. Evaluating the candidates x = 8, x = 2, x = 14 gives 24.\nShortcut: Vertex value 24; compare it with the endpoint values F(2) = -120 and F(14) = -120.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q09": {
-      "id": "alg-fun-m2-q09",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−5(x−10)²+28 for x in [3,15].",
-      "options": [
-        "28",
-        "31",
+        "11",
         "25",
-        "34"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -5(x − 10)² + 28 opens down with vertex (10, 28); the vertex x = 10 lies inside [3, 15]. Evaluating the candidates x = 10, x = 3, x = 15 gives 28.\nShortcut: Vertex value 28; compare it with the endpoint values F(3) = -217 and F(15) = -97.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q10": {
-      "id": "alg-fun-m2-q10",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Find the maximum of F(x)=−6(x−12)²+32 for x in [4,16].",
-      "options": [
-        "35",
-        "32",
-        "29",
-        "38"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: For a downward parabola on a closed interval, the maximum is at the vertex if it is inside, otherwise at the nearer endpoint.\nStep-by-Step Solution: F(x) = -6(x − 12)² + 32 opens down with vertex (12, 32); the vertex x = 12 lies inside [4, 16]. Evaluating the candidates x = 12, x = 4, x = 16 gives 32.\nShortcut: Vertex value 32; compare it with the endpoint values F(4) = -352 and F(16) = -64.\nExam Trap: Quoting the vertex value k without checking that the vertex lies in the stated interval.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q11": {
-      "id": "alg-fun-m2-q11",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 36/x².",
-      "options": [
-        "6",
-        "9",
-        "12",
-        "18"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 36/x² ≥ 2√(x² · 36/x²) = 2√36 = 12, attained at x = √6.\nShortcut: x² + k²/x² has minimum 2k, so the answer is twice the square root of the constant.\nExam Trap: Answering √6, the position of the minimum, rather than the minimum itself.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-fun-m2-q12": {
-      "id": "alg-fun-m2-q12",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 49/x².",
-      "options": [
         "7",
-        "14",
-        "24.5",
         "49"
       ],
       "answer": 1,
-      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 49/x² ≥ 2√49 = 14, attained at x = √7.\nShortcut: x² + k²/x² has minimum 2k.\nExam Trap: Halving the constant (24.5) instead of doubling its square root.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Nest the function: evaluate the inner one, then feed it back in.\nStep-by-Step Solution: f(1) = 7, then f(7) = 3 x 7 + 4 = 25.\nShortcut: One evaluation, then another; do not square the outer formula.\nExam Trap: 7 is f(1), not f(f(1)).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q06": {
+      "id": "alg-fun-m2-q06",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x^3 + 5 x, then f is",
+      "options": [
+        "both even and odd",
+        "even",
+        "neither even nor odd",
+        "odd"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: An odd function satisfies f(-x) = -f(x); an even one satisfies f(-x) = f(x).\nStep-by-Step Solution: f(-x) = -x^3 - 3x = -f(x), so the function is odd.\nShortcut: Only odd powers with no constant term give an odd function.\nExam Trap: A function with no even powers is not automatically even - check f(-x) directly.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q07": {
+      "id": "alg-fun-m2-q07",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "If f(x) = x^4 - 4x^2 + 16, then f(-x) - f(x) equals",
+      "options": [
+        "16",
+        "0",
+        "4",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Only even powers appear, so the function takes the same value at x and -x.\nStep-by-Step Solution: f(-x) = f(x) for every x, so the difference is zero.\nShortcut: Even powers are insensitive to the sign of the input.\nExam Trap: A nonzero answer would mean an odd power is present, and there is none.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q08": {
+      "id": "alg-fun-m2-q08",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "What is the domain of f(x) = sqrt(x - 7)?",
+      "options": [
+        "x <= 7",
+        "x >= 7",
+        "all real x",
+        "x > 7"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 7 >= 0, so x >= 7.\nShortcut: Non-negative, not positive: zero has a square root.\nExam Trap: x > 7 excludes the endpoint, where the root is exactly zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q09": {
+      "id": "alg-fun-m2-q09",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "What is the domain of f(x) = 1/(x - 16)?",
+      "options": [
+        "x >= 16",
+        "x > 16",
+        "all real x",
+        "all real x except 16"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: A denominator cannot be zero, so the single excluded value is the one that makes it so.\nStep-by-Step Solution: x - 16 is zero at x = 16, so that one point is excluded and nothing else.\nShortcut: A reciprocal excludes a point, not an interval.\nExam Trap: x > 16 discards half the line, which the function happily accepts.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q10": {
+      "id": "alg-fun-m2-q10",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "What is the range of f(x) = x^2 - 6x + 13?",
+      "options": [
+        "all real y",
+        "y >= 4",
+        "y >= 13",
+        "y > 4"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Completing the square shows the smallest value directly.\nStep-by-Step Solution: f(x) = (x - 3)^2 + 4, whose smallest value is 4, so the range is y >= 4.\nShortcut: Complete the square; the vertex value is the floor.\nExam Trap: The constant term of the original expression is not the minimum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q11": {
+      "id": "alg-fun-m2-q11",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "For what value of k is f(x) = 3x + k a one-to-one function from the reals to the reals?",
+      "options": [
+        "no value of k",
+        "only k = 0",
+        "only k > 0",
+        "every real k"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: A linear function with a nonzero slope is one-to-one for every constant term.\nStep-by-Step Solution: The slope is 3, which is nonzero, so the line never repeats a value whatever k is.\nShortcut: One-to-one is about the slope, not the intercept.\nExam Trap: Setting k = 0 restricts the case for no reason.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-fun-m2-q12": {
+      "id": "alg-fun-m2-q12",
+      "topic": "Algebra — Functions",
+      "qtype": "mcq",
+      "prompt": "If f(x) = 3x + 4 and g(x) = x - 4, what is f(g(x))?",
+      "options": [
+        "3x - 12 + 4",
+        "3x - 4",
+        "3x + 4",
+        "3x - 12 - 4"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Substitute the whole expression for g(x) into f, then simplify.\nStep-by-Step Solution: f(g(x)) = 3(x - 4) + 4 = 3x - 12 + 4.\nShortcut: Substitute first and simplify afterwards; the two constants do not cancel unless the numbers say so.\nExam Trap: 3x + 4 forgets to distribute the coefficient over the inner subtraction.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q13": {
       "id": "alg-fun-m2-q13",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 64/x².",
+      "prompt": "If f(x) = x^2 and g(x) = 3x + 4, what is f(g(x))?",
       "options": [
-        "8",
-        "16",
-        "32",
-        "64"
+        "3x + 4",
+        "9x^2 + 16",
+        "(3x + 4)^2",
+        "3x^2 + 4"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 64/x² ≥ 2√64 = 16, attained at x = 8.\nShortcut: x² + k²/x² has minimum 2k, so twice the square root of the constant.\nExam Trap: Answering 8, the point where the minimum occurs, instead of 16.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Composing squares the entire inner expression.\nStep-by-Step Solution: f(g(x)) = (3x + 4)^2, which expands to 9x^2 + 24x + 16.\nShortcut: Keep the bracket; the coefficient is inside the square.\nExam Trap: 9x^2 + 16 drops the cross term, which is not zero here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q14": {
       "id": "alg-fun-m2-q14",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 100/x².",
+      "prompt": "A function is defined by f(x) = 3x for x < 0 and f(x) = x + 4 for x >= 0. What is f(-2) + f(2)?",
       "options": [
-        "10",
-        "20",
-        "50",
-        "100"
+        "0",
+        "8",
+        "12",
+        "6"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 100/x² ≥ 2√100 = 20, attained at x = 10.\nShortcut: x² + k²/x² has minimum 2k.\nExam Trap: Halving 100 to get 50, which is the arithmetic-mean value of the two terms, not the minimum.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Each value is fed to the branch whose condition it satisfies.\nStep-by-Step Solution: f(-2) = 3 x (-2) = -6, using the first branch; f(2) = 2 + 4 = 6, using the second. The sum is 0.\nShortcut: Check the condition before choosing the branch.\nExam Trap: Using the first branch for both values ignores the definition at x = 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q15": {
       "id": "alg-fun-m2-q15",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, find the minimum value of x² + 144/x².",
+      "prompt": "If f(x) = 5 - x, what is f(f(x))?",
       "options": [
-        "12",
-        "24",
-        "72",
-        "144"
+        "0",
+        "x",
+        "3 - x",
+        "3 + x"
       ],
       "answer": 1,
-      "explanation": "Key Concept: By AM–GM, x² + k²/x² ≥ 2k for x > 0, with equality when x² = k.\nStep-by-Step Solution: x² + 144/x² ≥ 2√144 = 24, attained at x = 12.\nShortcut: x² + k²/x² has minimum 2k.\nExam Trap: Answering 12, the position of the minimum.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A function of this form is its own inverse, so composing it with itself returns the input.\nStep-by-Step Solution: f(f(x)) = 3 - (3 - x) = x.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Stopping at the inner value leaves the composition unfinished.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q16": {
       "id": "alg-fun-m2-q16",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+2. Find f composed with itself 5 times, evaluated at 0.",
+      "prompt": "If f(x) = x^2 - 4x, what is f(x + 1) - f(x)?",
       "options": [
-        "65",
-        "59",
-        "68",
-        "62"
+        "1",
+        "2x + 1 - 4",
+        "2x + 1",
+        "2x - 4"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 2, f²(0) = 6, … and after 5 applications the value is 62.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁵)(0) + 2(2⁵ − 1)/(2 − 1) = 62.\nExam Trap: Applying f only 4 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Expand f(x + 1) and subtract; the x^2 terms cancel.\nStep-by-Step Solution: f(x + 1) = (x + 1)^2 - 4(x + 1) = x^2 + 2x + 1 - 4x - 4, and subtracting f(x) leaves 2x + 1 - 4.\nShortcut: The difference of a quadratic at consecutive points is linear.\nExam Trap: Dropping the constant of the expansion loses the 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q17": {
       "id": "alg-fun-m2-q17",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+3. Find f composed with itself 7 times, evaluated at 0.",
+      "prompt": "If f(x + 4) = x^2, what is f(0)?",
       "options": [
-        "381",
-        "384",
-        "378",
-        "387"
+        "4",
+        "16",
+        "0",
+        "8"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 3, f²(0) = 9, … and after 7 applications the value is 381.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁷)(0) + 3(2⁷ − 1)/(2 − 1) = 381.\nExam Trap: Applying f only 6 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Set the argument equal to the value asked for, then solve for x.\nStep-by-Step Solution: f(0) needs x + 4 = 0, so x = -4 and f(0) = (-4)^2 = 16.\nShortcut: Solve for the inner input; do not substitute zero into x.\nExam Trap: Substituting x = 0 gives f(4), not f(0).",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q18": {
       "id": "alg-fun-m2-q18",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+4. Find f composed with itself 9 times, evaluated at 0.",
+      "prompt": "If [x] denotes the greatest integer not exceeding x, what is [9/2] + [-5/2]?",
       "options": [
-        "2047",
-        "2044",
-        "2041",
-        "2050"
+        "1",
+        "-12",
+        "0",
+        "2"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 4, f²(0) = 12, … and after 9 applications the value is 2044.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2⁹)(0) + 4(2⁹ − 1)/(2 − 1) = 2044.\nExam Trap: Applying f only 8 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The greatest integer function rounds towards negative infinity, not towards zero.\nStep-by-Step Solution: [9/2] = 4 and [-5/2] = -3, so the sum is 1.\nShortcut: Round down in both directions; negative inputs go further from zero.\nExam Trap: Truncating towards zero instead of down gives 2.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q19": {
       "id": "alg-fun-m2-q19",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+5. Find f composed with itself 11 times, evaluated at 0.",
+      "prompt": "If f(x) = (x - 4)/3, what is f inverse of 4?",
       "options": [
-        "10238",
-        "10232",
-        "10235",
-        "10241"
+        "16",
+        "0",
+        "4",
+        "4/3"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 5, f²(0) = 15, … and after 11 applications the value is 10235.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2¹¹)(0) + 5(2¹¹ − 1)/(2 − 1) = 10235.\nExam Trap: Applying f only 10 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Inverting multiplies by the coefficient and adds the constant, in that order.\nStep-by-Step Solution: Solving y = (x - 4)/3 gives x = 3y + 4; at y = 4 that is 12 + 4 = 16.\nShortcut: Undo the division, then undo the subtraction.\nExam Trap: Returning 4 assumes f fixes that input, which it does not.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q20": {
       "id": "alg-fun-m2-q20",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let f(x)=2x+7. Find f composed with itself 13 times, evaluated at 0.",
+      "prompt": "What is the range of f(x) = |x - 3|?",
       "options": [
-        "57340",
-        "57334",
-        "57343",
-        "57337"
+        "y >= 0",
+        "y > 0",
+        "all real y",
+        "y >= 3"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Repeated composition is just repeated substitution — or use the closed form for an affine map.\nStep-by-Step Solution: f(0) = 7, f²(0) = 21, … and after 13 applications the value is 57337.\nShortcut: Closed form: aⁿx + b(aⁿ − 1)/(a − 1) = (2¹³)(0) + 7(2¹³ − 1)/(2 − 1) = 57337.\nExam Trap: Applying f only 12 times.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: A modulus is never negative, and it reaches zero at its centre.\nStep-by-Step Solution: The smallest value is 0 at x = 3, and every larger value is attained.\nShortcut: Absolute value has a floor at zero, not at the shift.\nExam Trap: y >= 3 confuses the centre of the modulus with its minimum value.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q21": {
       "id": "alg-fun-m2-q21",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+49) is 1/m. Find m.",
+      "prompt": "If f(x) = 3x and g(x) = x + 4, what is f(g(x)) - g(f(x))?",
       "options": [
-        "14",
-        "17",
-        "11",
-        "20"
+        "4",
+        "16",
+        "0",
+        "8"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 49/x ≥ 2√49 = 14, so x/(x² + 49) ≤ 1/14. Hence m = 14.\nShortcut: m = 2√49 = 14.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Composition order matters unless the functions commute, and these do not.\nStep-by-Step Solution: f(g(x)) = 3(x + 4) = 3x + 12, and g(f(x)) = 3x + 4, so the difference is 8.\nShortcut: Expand both compositions and subtract.\nExam Trap: Zero would mean the two functions commute, which is exactly what this tests.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q22": {
       "id": "alg-fun-m2-q22",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+64) is 1/m. Find m.",
+      "prompt": "If f(n) = n + 4 for every integer n, and f(f(n)) = 19, what is n?",
       "options": [
+        "7",
+        "11",
         "19",
-        "16",
-        "13",
-        "22"
+        "4"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 64/x ≥ 2√64 = 16, so x/(x² + 64) ≤ 1/16. Hence m = 16.\nShortcut: m = 2√64 = 16.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Composing the function with itself applies the shift twice.\nStep-by-Step Solution: f(f(n)) = n + 8, so n = 19 - 8 = 11.\nShortcut: Add the shift once per composition.\nExam Trap: Subtracting a single shift instead of two is the error that gives the wrong n.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q23": {
       "id": "alg-fun-m2-q23",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+81) is 1/m. Find m.",
+      "prompt": "If f(x) = x^3 + 2 x^2, then f(x) + f(-x) equals",
       "options": [
-        "21",
-        "15",
-        "18",
-        "24"
+        "2x^3",
+        "4x^2",
+        "2x^3 + 4x^2",
+        "0"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 81/x ≥ 2√81 = 18, so x/(x² + 81) ≤ 1/18. Hence m = 18.\nShortcut: m = 2√81 = 18.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Adding f(-x) cancels the odd powers and doubles the even ones.\nStep-by-Step Solution: f(-x) = -x^3 + 2x^2, so the sum is 4x^2.\nShortcut: The symmetric sum isolates the even part of the function.\nExam Trap: The odd terms cancel, so a nonzero odd power in the answer is impossible.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q24": {
       "id": "alg-fun-m2-q24",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+100) is 1/m. Find m.",
+      "prompt": "If f(x) = sqrt(x) and g(x) = 16 - x, for what values of x is f(g(x)) defined?",
       "options": [
-        "23",
-        "17",
-        "26",
-        "20"
+        "all real x",
+        "x <= 16",
+        "x >= 0",
+        "x >= 16"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 100/x ≥ 2√100 = 20, so x/(x² + 100) ≤ 1/20. Hence m = 20.\nShortcut: m = 2√100 = 20.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The inner function's output has to satisfy the outer function's domain.\nStep-by-Step Solution: g(x) = 16 - x must be non-negative, so x <= 16.\nShortcut: Impose the outer domain on the inner output, not on x directly.\nExam Trap: The condition x >= 0 belongs to f alone and ignores what g produces.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q25": {
       "id": "alg-fun-m2-q25",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "mcq",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "For x>0, the maximum value of x/(x²+144) is 1/m. Find m.",
+      "prompt": "How many values of x satisfy x^2 - 6x + 9 = 16?",
       "options": [
-        "24",
-        "27",
-        "21",
-        "30"
+        "0",
+        "4",
+        "2",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Divide numerator and denominator by x to see x/(x² + k) = 1/(x + k/x), then apply AM ≥ GM.\nStep-by-Step Solution: x + 144/x ≥ 2√144 = 24, so x/(x² + 144) ≤ 1/24. Hence m = 24.\nShortcut: m = 2√144 = 24.\nExam Trap: Maximising the numerator and denominator independently.",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A quadratic equation has two roots unless the two sides are tangent.\nStep-by-Step Solution: (x - 3)^2 = 16 gives x = 3 + 4 and x = 3 - 4: two distinct solutions.\nShortcut: Write both sides as squares and take both signs.\nExam Trap: One solution would need the right-hand side to be zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q26": {
       "id": "alg-fun-m2-q26",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=12t+44 for every real t. Find f(6).",
-      "answerText": "76",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 6: 3f(6) + 2f(-5) = 116. At x = -5: 3f(-5) + 2f(6) = -16. Eliminating f(-5) gives (3² − 2²)f(6) = 3·116 − 2·-16 = 380, so f(6) = 76.\nShortcut: Newton-style elimination: f(6) = (3·116 − 2·-16)/(3² − 2²) = 76.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = 3x + 4, what is f(f(2))?",
+      "answerText": "34",
+      "explanation": "Key Concept: Compose the function with itself: evaluate the inner call, then feed it back.\nStep-by-Step Solution: f(2) = 10, then f of that is 34.\nShortcut: Two evaluations, not one.\nExam Trap: 10 is f(2) alone.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q27": {
       "id": "alg-fun-m2-q27",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=18t+56 for every real t. Find f(5).",
-      "answerText": "94",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 5: 3f(5) + 2f(-4) = 146. At x = -4: 3f(-4) + 2f(5) = -16. Eliminating f(-4) gives (3² − 2²)f(5) = 3·146 − 2·-16 = 470, so f(5) = 94.\nShortcut: Newton-style elimination: f(5) = (3·146 − 2·-16)/(3² − 2²) = 94.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = 3x + 4, for what value of x is f(x) = 16?",
+      "answerText": "4",
+      "explanation": "Key Concept: Solve the linear equation rather than guessing at inputs.\nStep-by-Step Solution: 3x + 4 = 16 gives 3x = 12, so x = 4.\nShortcut: Subtract the constant, then divide by the coefficient.\nExam Trap: Entering 16 confuses the output with the input.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q28": {
       "id": "alg-fun-m2-q28",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=22t+74 for every real t. Find f(7).",
-      "answerText": "160",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 7: 3f(7) + 2f(-6) = 228. At x = -6: 3f(-6) + 2f(7) = -58. Eliminating f(-6) gives (3² − 2²)f(7) = 3·228 − 2·-58 = 800, so f(7) = 160.\nShortcut: Newton-style elimination: f(7) = (3·228 − 2·-58)/(3² − 2²) = 160.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "What is the smallest value of f(x) = x^2 - 6x + 13?",
+      "answerText": "4",
+      "explanation": "Key Concept: Complete the square to read the vertex value directly.\nStep-by-Step Solution: f(x) = (x - 3)^2 + 4, whose smallest value is 4.\nShortcut: The vertex value is the constant left after completing the square.\nExam Trap: The constant term of the original expression is not the minimum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q29": {
       "id": "alg-fun-m2-q29",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=28t+106 for every real t. Find f(4).",
-      "answerText": "122",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 4: 3f(4) + 2f(-3) = 218. At x = -3: 3f(-3) + 2f(4) = 22. Eliminating f(-3) gives (3² − 2²)f(4) = 3·218 − 2·22 = 610, so f(4) = 122.\nShortcut: Newton-style elimination: f(4) = (3·218 − 2·22)/(3² − 2²) = 122.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = x^2 for x >= 0 and g(x) = x + 4, what is f(g(-4))?",
+      "answerText": "0",
+      "explanation": "Key Concept: Evaluate the inner function first, then apply the outer one.\nStep-by-Step Solution: g(-4) = 0, and f(0) = 0.\nShortcut: Inner first, and note that zero is inside the stated domain.\nExam Trap: 16 is f evaluated at the shift rather than at g's output.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-fun-m2-q30": {
       "id": "alg-fun-m2-q30",
-      "section": "QA",
+      "topic": "Algebra — Functions",
       "qtype": "sa",
-      "topic": "Algebra — Functions & Extrema",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "A function f satisfies 3f(t)+2f(1−t)=32t+114 for every real t. Find f(8).",
-      "answerText": "266",
-      "explanation": "Key Concept: Swap the argument with its partner to obtain a second equation, then solve the 2×2 system in f(z) and f(shift − z).\nStep-by-Step Solution: At x = 8: 3f(8) + 2f(-7) = 370. At x = -7: 3f(-7) + 2f(8) = -110. Eliminating f(-7) gives (3² − 2²)f(8) = 3·370 − 2·-110 = 1330, so f(8) = 266.\nShortcut: Newton-style elimination: f(8) = (3·370 − 2·-110)/(3² − 2²) = 266.\nExam Trap: Substituting only one value and stopping — a single equation cannot separate f(x) from f(shift − x).",
-      "tags": [
-        "Algebra",
-        "Functions & Extrema",
-        "IIM Indore focus"
-      ]
+      "prompt": "If f(x) = 4 - x, what is f(f(4))?",
+      "answerText": "4",
+      "explanation": "Key Concept: This function is its own inverse, so composing it twice returns the input.\nStep-by-Step Solution: f(4) = 0, then f(0) = 4.\nShortcut: Substitute and simplify; the constants cancel.\nExam Trap: Returning zero stops after the inner evaluation.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q01": {
       "id": "geo-tri-m1-q01",
@@ -89207,31 +88907,31 @@ window.ORBIT_MOCK_DATA = {
                     "alg-fun-m1-q03",
                     "alg-fun-m1-q04",
                     "alg-fun-m1-q05",
+                    "alg-fun-m1-q26",
                     "alg-fun-m1-q06",
                     "alg-fun-m1-q07",
                     "alg-fun-m1-q08",
                     "alg-fun-m1-q09",
+                    "alg-fun-m1-q27",
                     "alg-fun-m1-q10",
                     "alg-fun-m1-q11",
                     "alg-fun-m1-q12",
                     "alg-fun-m1-q13",
+                    "alg-fun-m1-q28",
                     "alg-fun-m1-q14",
                     "alg-fun-m1-q15",
                     "alg-fun-m1-q16",
                     "alg-fun-m1-q17",
+                    "alg-fun-m1-q29",
                     "alg-fun-m1-q18",
                     "alg-fun-m1-q19",
                     "alg-fun-m1-q20",
                     "alg-fun-m1-q21",
+                    "alg-fun-m1-q30",
                     "alg-fun-m1-q22",
                     "alg-fun-m1-q23",
                     "alg-fun-m1-q24",
-                    "alg-fun-m1-q25",
-                    "alg-fun-m1-q26",
-                    "alg-fun-m1-q27",
-                    "alg-fun-m1-q28",
-                    "alg-fun-m1-q29",
-                    "alg-fun-m1-q30"
+                    "alg-fun-m1-q25"
                   ]
                 }
               ],
@@ -89266,31 +88966,31 @@ window.ORBIT_MOCK_DATA = {
                     "alg-fun-m2-q03",
                     "alg-fun-m2-q04",
                     "alg-fun-m2-q05",
+                    "alg-fun-m2-q26",
                     "alg-fun-m2-q06",
                     "alg-fun-m2-q07",
                     "alg-fun-m2-q08",
                     "alg-fun-m2-q09",
+                    "alg-fun-m2-q27",
                     "alg-fun-m2-q10",
                     "alg-fun-m2-q11",
                     "alg-fun-m2-q12",
                     "alg-fun-m2-q13",
+                    "alg-fun-m2-q28",
                     "alg-fun-m2-q14",
                     "alg-fun-m2-q15",
                     "alg-fun-m2-q16",
                     "alg-fun-m2-q17",
+                    "alg-fun-m2-q29",
                     "alg-fun-m2-q18",
                     "alg-fun-m2-q19",
                     "alg-fun-m2-q20",
                     "alg-fun-m2-q21",
+                    "alg-fun-m2-q30",
                     "alg-fun-m2-q22",
                     "alg-fun-m2-q23",
                     "alg-fun-m2-q24",
-                    "alg-fun-m2-q25",
-                    "alg-fun-m2-q26",
-                    "alg-fun-m2-q27",
-                    "alg-fun-m2-q28",
-                    "alg-fun-m2-q29",
-                    "alg-fun-m2-q30"
+                    "alg-fun-m2-q25"
                   ]
                 }
               ],

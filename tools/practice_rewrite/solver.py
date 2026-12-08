@@ -1302,6 +1302,200 @@ def _(m):
     return "-1 / %d < r < 1 / %d" % (ratio, ratio)
 
 
+# ---- functions ------------------------------------------------------------- #
+@rule(r"If f\(x\) = (\d+)x \+ (\d+) and g\(x\) = x\^2, what is f\(g\((\d+)\)\)\?")
+def _(m):
+    a, c, k = map(int, m.groups())
+    return a * k * k + c
+
+
+@rule(r"If f\(x\) = (\d+)x \+ (\d+) and g\(x\) = x\^2, what is g\(f\((\d+)\)\)\?")
+def _(m):
+    a, c, k = map(int, m.groups())
+    return (a * k + c) ** 2
+
+
+@rule(r"If f\(x\) = (\d+)x \+ (\d+), what is f inverse of (\d+)\?")
+def _(m):
+    a, c, y = map(int, m.groups())
+    return Fraction(y - c, a)
+
+
+@rule(r"If f\(x\) = x\^2 for x >= 0, what is f inverse of (\d+)\?")
+def _(m):
+    y = int(m.group(1))
+    r = int(y ** 0.5)
+    return r if r * r == y else None
+
+
+@rule(r"If f\(x\) = (\d+)x \+ (\d+), what is f\(f\((\d+)\)\)\?")
+def _(m):
+    a, c, k = map(int, m.groups())
+    return a * (a * k + c) + c
+
+
+@rule(r"If f\(x\) = x\^3 \+ (\d+) x, then f is")
+def _(m):
+    return "odd"
+
+
+@rule(r"If f\(x\) = x\^4 - (\d+)x\^2 \+ (\d+), then f\(-x\) - f\(x\) equals")
+def _(m):
+    return 0
+
+
+@rule(r"What is the domain of f\(x\) = sqrt\(x - (\d+)\)\?")
+def _(m):
+    return "x >= %s" % m.group(1)
+
+
+@rule(r"What is the domain of f\(x\) = 1/\(x - (\d+)\)\?")
+def _(m):
+    return "all real x except %s" % m.group(1)
+
+
+@rule(r"What is the range of f\(x\) = x\^2 - (\d+)x \+ (\d+)\?")
+def _(m):
+    b_, c_ = map(int, m.groups())
+    return "y >= %d" % (c_ - b_ * b_ // 4)
+
+
+@rule(r"For what value of k is f\(x\) = (\d+)x \+ k a one-to-one function from the reals to the reals\?")
+def _(m):
+    return "every real k"
+
+
+@rule(r"If f\(x\) = (\d+)x \+ (\d+) and g\(x\) = x - (\d+), what is f\(g\(x\)\)\?")
+def _(m):
+    a, c, k = map(int, m.groups())
+    if c != k:
+        return None
+    # f(g(x)) = a(x - c) + c = ax - ac + c
+    return "%dx - %d + %d" % (a, a * c, c)
+
+
+@rule(r"If f\(x\) = x\^2 and g\(x\) = (\d+)x \+ (\d+), what is f\(g\(x\)\)\?")
+def _(m):
+    a, c = map(int, m.groups())
+    return "(%dx + %d)^2" % (a, c)
+
+
+@rule(r"A function is defined by f\(x\) = (\d+)x for x < 0 and f\(x\) = x \+ (\d+) for x >= 0\. What is f\(-2\) \+ f\(2\)\?")
+def _(m):
+    a, c = map(int, m.groups())
+    return -2 * a + 2 + c
+
+
+@rule(r"If f\(x\) = (\d+) - x, what is f\(f\(x\)\)\?")
+def _(m):
+    return "x"
+
+
+@rule(r"If f\(x\) = x\^2 - (\d+)x, what is f\(x \+ 1\) - f\(x\)\?")
+def _(m):
+    t = int(m.group(1))
+    return "2x + 1 - %d" % t if t != 1 else "2x"
+
+
+@rule(r"If f\(x \+ (\d+)\) = x\^2, what is f\(0\)\?")
+def _(m):
+    c = int(m.group(1))
+    return c * c
+
+
+@rule(r"If \[x\] denotes the greatest integer not exceeding x, what is \[7/2\] \+ \[-3/2\]\?")
+def _(m):
+    import math
+    return math.floor(Fraction(7, 2)) + math.floor(Fraction(-3, 2))
+
+
+@rule(r"If f\(x\) = \(x - (\d+)\)/(\d+), what is f inverse of (\d+)\?")
+def _(m):
+    c, a, y = map(int, m.groups())
+    return a * y + c
+
+
+@rule(r"What is the range of f\(x\) = \|x - (\d+)\|\?")
+def _(m):
+    return "y >= 0"
+
+
+@rule(r"If f\(x\) = (\d+)x and g\(x\) = x \+ (\d+), what is f\(g\(x\)\) - g\(f\(x\)\)\?")
+def _(m):
+    a, c = map(int, m.groups())
+    return a * c - c
+
+
+@rule(r"If f\(n\) = n \+ (\d+) for every integer n, and f\(f\(n\)\) = (\d+), what is n\?")
+def _(m):
+    t, val = map(int, m.groups())
+    return val - 2 * t
+
+
+@rule(r"If f\(x\) = x\^3 \+ x\^2, then f\(x\) \+ f\(-x\) equals")
+def _(m):
+    return "2x^2"
+
+
+@rule(r"If f\(x\) = sqrt\(x\) and g\(x\) = (\d+) - x, for what values of x is f\(g\(x\)\) defined\?")
+def _(m):
+    return "x <= %s" % m.group(1)
+
+
+@rule(r"How many values of x satisfy x\^2 - (\d+)x \+ (\d+) = (\d+)\?")
+def _(m):
+    b_, c_, rhs = map(int, m.groups())
+    disc = b_ * b_ - 4 * (c_ - rhs)
+    if disc < 0:
+        return 0
+    return 1 if disc == 0 else 2
+
+
+@rule(r"If f\(x\) = (\d+)x \+ (\d+), for what value of x is f\(x\) = (-?\d+)\?")
+def _(m):
+    a, c, y = map(int, m.groups())
+    return Fraction(y - c, a)
+
+
+@rule(r"What is the smallest value of f\(x\) = x\^2 - (\d+)x \+ (\d+)\?")
+def _(m):
+    b_, c_ = map(int, m.groups())
+    return c_ - b_ * b_ // 4
+
+
+@rule(r"If f\(x\) = x\^2 for x >= 0 and g\(x\) = x \+ (\d+), what is f\(g\(-(\d+)\)\)\?")
+def _(m):
+    c, c2 = map(int, m.groups())
+    return (c2 - c) ** 2
+
+
+@rule(r"If f\(x\) = (\d+) - x, what is f\(f\((\d+)\)\)\?")
+def _(m):
+    t, k = map(int, m.groups())
+    return t - (t - k)
+
+@rule(r"If f\(x\) = x\^3 \+ (\d+) x, then f is")
+def _(m):
+    return "odd"
+
+
+@rule(r"If f\(x\) = (\d+) - x, what is f\(f\(x\)\)\?")
+def _(m):
+    return "x"
+
+
+@rule(r"If \[x\] denotes the greatest integer not exceeding x, what is \[(\d+)/(\d+)\] \+ \[(-?\d+)/(\d+)\]\\?")
+def _(m):
+    import math
+    a, b_, c, d = map(int, m.groups())
+    return math.floor(Fraction(a, b_)) + math.floor(Fraction(c, d))
+
+
+@rule(r"If f\(x\) = x\^3 \+ (\d+) x\^2, then f\(x\) \+ f\(-x\) equals")
+def _(m):
+    k = int(m.group(1))
+    return "%dx^2" % (2 * k)
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""

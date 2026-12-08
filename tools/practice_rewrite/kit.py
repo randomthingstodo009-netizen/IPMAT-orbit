@@ -42,7 +42,14 @@ def pick(answer, *candidates):
     """
     out = []
     for c in candidates:
-        if c is None or abs(c - answer) < 1e-9 or c in out:
+        if c is None or c in out:
+            continue
+        # Numeric candidates are compared by value, so 3 and 3.0 collide as they
+        # should; symbolic ones (an expression in x) are compared as text.
+        if isinstance(c, (int, float)) and isinstance(answer, (int, float)):
+            if abs(c - answer) < 1e-9:
+                continue
+        elif str(c) == str(answer):
             continue
         out.append(c)
         if len(out) == 3:

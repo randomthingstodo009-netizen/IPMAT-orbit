@@ -49,6 +49,8 @@ REGISTRY: list[tuple[str, int, str]] = [
     ("log", 2, "topic-qa-algebra-log-02"),
     ("seq", 1, "topic-qa-algebra-seq-01"),
     ("seq", 2, "topic-qa-algebra-seq-02"),
+    ("fun", 1, "topic-qa-algebra-fun-01"),
+    ("fun", 2, "topic-qa-algebra-fun-02"),
 ]
 
 
