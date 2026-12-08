@@ -521,203 +521,289 @@ WORDS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve".split())}
 _MULT = {"twice": 2, "thrice": 3, "half": 2}
 
-# ---- inequalities ---------------------------------------------------------- #
-def _roots(a, b, c):
-    """Integer roots of x^2 - bx + c, or None."""
-    disc = b * b - 4 * c
-    if disc < 0:
+@rule(r"A courier firm pays each rider a fixed (\d+) hundred rupees a month and then loses (\d+) hundred "
+      r"rupees for every hour a rider is idle\. If the rider's monthly take is negative for h idle "
+      r"hours, modelled as h\^2 - (\d+)h \+ (\d+), for how many whole-number idle hours is the take "
+      r"negative\?")
+def _(m):
+    fixed, loss, S, P = map(int, m.groups())
+    return len([h for h in range(0, 400) if h * h - S * h + P < 0])
+
+# ---- inequalities, rewritten as exam-level situations ---------------------- #
+@rule(r"A batsman's strike-rate index, read after each completed over of an innings, is modelled by "
+      r"n\^2 - (\d+)n \+ (\d+), where n is the number of overs bowled so far\. .*?For how many overs is "
+      r"the innings in a slump\?")
+def _(m):
+    S, P = map(int, m.groups())
+    disc = S * S - 4 * P
+    root = int(round(disc ** 0.5))
+    if root * root != disc or (S - root) % 2:
         return None
-    r = int(disc ** 0.5)
-    if r * r != disc:
+    r1, r2 = (S - root) // 2, (S + root) // 2
+    # negative strictly between the roots, counted at whole-number n
+    return len([n for n in range(0, 200) if n * n - S * n + P < 0])
+
+
+@rule(r"An entrance test has (\d+) questions\. A correct answer earns (\d+) marks, a wrong answer costs "
+      r"(\d+) mark, and every question has to be attempted\..*?at least (\d+) marks\?")
+def _(m):
+    N, right, wrong, target = map(int, m.groups())
+    if right + wrong == 0:
         return None
-    return ((b - r) // 2, (b + r) // 2)
+    # right*x - wrong*(N - x) >= target
+    step = right + wrong
+    need = target + wrong * N
+    return -(-need // step)
 
 
-def _ints(lo, hi, strict_lo=True, strict_hi=True):
-    """Count integers in an interval whose ends may be excluded."""
-    import math
-    low = math.floor(lo) + 1 if (strict_lo and float(lo).is_integer()) else math.ceil(lo)
-    high = math.ceil(hi) - 1 if (strict_hi and float(hi).is_integer()) else math.floor(hi)
-    return max(0, high - low + 1)
-
-
-@rule(r"How many integers satisfy x\^2 - (\d+)x \+ (\d+) (<=|<) 0\?")
+@rule(r"A rectangular vegetable plot is (\d+) metres longer than it is wide, and its area has to be at "
+      r"least (\d+) square metres\. What is the least whole-number width")
 def _(m):
-    b_, c_, op = int(m.group(1)), int(m.group(2)), m.group(3)
-    roots = _roots(1, b_, c_)
-    if roots is None:
+    d, A = map(int, m.groups())
+    w = 0
+    while w * (w + d) < A:
+        w += 1
+    return w
+
+
+@rule(r"A machine is set to cut metal rods to (\d+) mm\. A rod passes inspection when its length differs "
+      r"from (\d+) mm by strictly less than (\d+) mm\. How many whole-number lengths")
+def _(m):
+    L, L2, tol = map(int, m.groups())
+    if L != L2:
         return None
-    return _ints(roots[0], roots[1], op == "<", op == "<")
+    return len([x for x in range(0, 1000) if abs(x - L) < tol])
 
 
-@rule(r"How many positive integers satisfy x\^2 - (\d+)x \+ (\d+) <= 0\?")
+@rule(r"A goods train has to cover (\d+) km in less than (\d+) hours to make its connection\. What is the "
+      r"least whole-number average speed")
 def _(m):
-    b_, c_ = map(int, m.groups())
-    roots = _roots(1, b_, c_)
-    if roots is None:
+    D, H = map(int, m.groups())
+    if H == 0:
         return None
-    return len([v for v in range(roots[0], roots[1] + 1) if v > 0])
+    return -(-D // H) if D % H else D // H + 1
 
 
-@rule(r"How many non-negative integers satisfy (\d+)x - (\d+) < (\d+)\?")
+@rule(r"A caterer sets aside Rs (\d+) for supplies\. Packets of tea cost Rs (\d+) each and packets of "
+      r"coffee cost Rs (\d+) each\. She has promised at least (\d+) packets of tea.*?largest number of "
+      r"coffee packets")
 def _(m):
-    a, b_, c_ = map(int, m.groups())
-    return len([v for v in range(0, 10000) if a * v - b_ < c_])
-
-
-@rule(r"How many positive integers satisfy (\d+)x - (\d+) < (\d+)\?")
-def _(m):
-    a, b_, c_ = map(int, m.groups())
-    return len([v for v in range(1, 10000) if a * v - b_ < c_])
-
-
-@rule(r"How many integers satisfy \|x - (\d+)\| < (\d+)\?")
-def _(m):
-    a, b_ = map(int, m.groups())
-    return _ints(a - b_, a + b_, True, True)
-
-
-@rule(r"How many integers satisfy \|2x - (\d+)\| <= (\d+)\?")
-def _(m):
-    centre, d = map(int, m.groups())
-    return len([v for v in range(-100000, 100000) if abs(2 * v - centre) <= d])
-
-
-@rule(r"How many integers satisfy x\^2 <= (\d+)\?")
-def _(m):
-    k = int(int(m.group(1)) ** 0.5)
-    return _ints(-k, k, False, False)
-
-
-@rule(r"What is the largest integer satisfying (\d+)x \+ (\d+) (<|<=) (\d+)\?")
-def _(m):
-    import math
-    a, b_, op, c_ = int(m.group(1)), int(m.group(2)), m.group(3), int(m.group(4))
-    bound = Fraction(c_ - b_, a)
-    return math.ceil(bound) - 1 if op == "<" else math.floor(bound)
-
-
-@rule(r"How many integers satisfy \(x - (\d+)\)/\(x - (\d+)\) < 0\?")
-def _(m):
-    a, b_ = map(int, m.groups())
-    return _ints(min(a, b_), max(a, b_), True, True)
-
-
-@rule(r"What is the smallest value of \|x - (\d+)\| \+ \|x - (\d+)\| over all real x\?")
-def _(m):
-    a, b_ = map(int, m.groups())
-    return abs(a - b_)
-
-
-@rule(r"How many integers x satisfy \|x - (\d+)\| \+ \|x - (\d+)\| = (\d+)\?")
-def _(m):
-    a, b_, t = map(int, m.groups())
-    return None if t != abs(a - b_) else _ints(min(a, b_), max(a, b_), False, False)
-
-
-@rule(r"How many integers satisfy both x > (-?\d+) and x < (-?\d+)\?")
-def _(m):
-    a, b_ = map(int, m.groups())
-    return _ints(min(a, b_), max(a, b_), True, True)
-
-
-@rule(r"How many integers v satisfy (-?\d+) < (\d+)v - (\d+) < (\d+)\?")
-def _(m):
-    lo, a, b_, hi = map(int, m.groups())
-    return len([v for v in range(-100000, 100000) if lo < a * v - b_ < hi])
-
-
-@rule(r"Over the integers from (-?\d+) to (-?\d+), for how many values is \(x - (\d+)\)\(x - (\d+)\)\(x - (\d+)\) > 0\?")
-def _(m):
-    lo, hi, p1, p2, p3 = map(int, m.groups())
-    return len([v for v in range(lo, hi + 1) if (v - p1) * (v - p2) * (v - p3) > 0])
-
-
-@rule(r"How many positive integers satisfy \(x - (\d+)\)\(x - (\d+)\) < 0\?")
-def _(m):
-    a, b_ = map(int, m.groups())
-    return len([v for v in range(min(a, b_) + 1, max(a, b_)) if v > 0])
-
-
-@rule(r"What is the smallest integer k for which x\^2 - (\d+)x \+ k > 0 for every real x\?")
-def _(m):
-    b_ = int(m.group(1))
-    return (b_ * b_) // 4 + 1
-
-
-@rule(r"What is the smallest integer k for which x\^2 - (\d+)x \+ k >= 0 for every real x\?")
-def _(m):
-    b_ = int(m.group(1))
-    return (b_ * b_) // 4
-
-
-@rule(r"The inequality x\^2 - (\d+)x \+ (\d+) <= 0 holds for which integers\. Over exactly those, what is the largest value of x\^2 - 4x\?")
-def _(m):
-    b_, c_ = map(int, m.groups())
-    roots = _roots(1, b_, c_)
-    if roots is None:
+    B, p, q, k = map(int, m.groups())
+    if q == 0:
         return None
-    return max(v * v - 4 * v for v in range(roots[0], roots[1] + 1))
+    return (B - k * p) // q
 
 
-@rule(r"What is the smallest integer satisfying (\d+)x - (\d+) >= (\d+)\?")
+@rule(r"A plant's cost-efficiency ratio, when n machines are running, is \(n - (\d+)\)/\(n - (\d+)\)\..*?"
+      r"For how many values of n is the plant flagged\?")
 def _(m):
-    import math
-    a, b_, c_ = map(int, m.groups())
-    return math.ceil(Fraction(c_ + b_, a))
+    a, b = map(int, m.groups())
+    if a == b:
+        return None
+    return len([n for n in range(-400, 600) if n != b and (n - a) / (n - b) < 0])
 
 
-@rule(r"If (-?\d+) <= x <= (-?\d+), what is the largest possible value of x\^2 - 2x\?")
+@rule(r"A depot is to be built on a straight highway at kilometre mark x, to supply two outlets that "
+      r"stand at kilometre marks (\d+) and (\d+)\..*?least possible daily travel")
 def _(m):
-    lo, hi = map(int, m.groups())
-    return max(v * v - 2 * v for v in range(lo, hi + 1))
+    a, b = map(int, m.groups())
+    return abs(b - a)
 
 
-@rule(r"How many integers satisfy x\^2 < (\d+)\?")
+@rule(r"The expression x\^2 - (\d+)x \+ k takes a value that is never negative, whatever real number x "
+      r"is substituted\. What is the least whole number k")
+def _(m):
+    b = int(m.group(1))
+    return -(-(b * b) // 4)
+
+
+@rule(r"A reaction proceeds only while the temperature T degrees satisfies (\d+) < 2T - (\d+) < (\d+)\. "
+      r"How many whole-number temperatures")
+def _(m):
+    lo, c, hi = map(int, m.groups())
+    return len([T for T in range(-600, 600) if lo < 2 * T - c < hi])
+
+
+@rule(r"A community hall lays its chairs out in a square of s rows with s chairs in each row, so it "
+      r"seats s\^2 people\..*?at least (\d+) people\. What is the least whole-number value of s")
 def _(m):
     n = int(m.group(1))
-    return len([v for v in range(-100000, 100000) if v * v < n])
+    s = 0
+    while s * s < n:
+        s += 1
+    return s
 
 
-@rule(r"How many negative integers satisfy \|x \+ (\d+)\| < (\d+)\?")
+@rule(r"A lift is rated to carry at most (\d+) kg\. A delivery of (\d+) identical crates is loaded into "
+      r"it along with a driver who weighs (\d+) kg\. What is the greatest whole-number weight")
 def _(m):
-    a, b_ = map(int, m.groups())
-    return len([v for v in range(-100000, 0) if abs(v + a) < b_])
+    W, n, drv = map(int, m.groups())
+    if n == 0:
+        return None
+    return (W - drv) // n
 
-@rule(r"How many integers satisfy \(x - (\d+)\)\(x - (\d+)\) <= 0\?")
+
+@rule(r"A quality score is calculated as \(x - (\d+)\)\(x - (\d+)\)\(x - (\d+)\), where x is a whole "
+      r"number from 0 to (\d+) inclusive\. For how many of those values of x is the score positive\?")
 def _(m):
-    a, b_ = map(int, m.groups())
-    return _ints(min(a, b_), max(a, b_), False, False)
+    a, b, c, lim = map(int, m.groups())
+    return len([x for x in range(0, lim + 1) if (x - a) * (x - b) * (x - c) > 0])
 
 
-@rule(r"What is the smallest positive integer satisfying \|x - (\d+)\| > (\d+)\?")
+@rule(r"A sensor reports a normal reading while \|x - (\d+)\| <= (\d+), and raises an alarm for any "
+      r"reading outside that band\. What is the smallest whole-number reading greater than (\d+) that "
+      r"raises the alarm\?")
 def _(m):
-    a, n = map(int, m.groups())
-    return a + n + 1
+    cen, band, cen2 = map(int, m.groups())
+    if cen != cen2:
+        return None
+    return cent + band + 1 if (cent := cen) is not None else None
 
 
-@rule(r"For how many integers k with (-?\d+) <= k <= (-?\d+) does x\^2 \+ kx \+ (\d+) = 0 have real roots\?")
+@rule(r"For a class project the whole numbers from (\d+) to (\d+) are each substituted into "
+      r"x\^2 - 4x, and the largest result is recorded\. What is that largest result\?")
 def _(m):
-    lo, hi, c_ = map(int, m.groups())
-    return len([k for k in range(lo, hi + 1) if k * k - 4 * c_ >= 0])
+    lo, hi = map(int, m.groups())
+    return max(x * x - 4 * x for x in range(lo, hi + 1))
 
 
-@rule(r"What is the largest integer satisfying \|x - (\d+)\| < (\d+)\?")
+@rule(r"A consignment is accepted only if it arrives after day (\d+) and before day (\d+), with no "
+      r"delivery possible on a part day\. How many whole-number arrival days")
 def _(m):
-    a, n = map(int, m.groups())
-    return a + n - 1
+    a, b = map(int, m.groups())
+    return len([d for d in range(0, 800) if a < d < b])
 
 
-@rule(r"Over the integers from (-?\d+) to (-?\d+), for how many values is x\^2 - (\d+)x \+ (\d+) > 0\?")
+@rule(r"Three consecutive whole numbers are written down, and their sum is at most (\d+)\. What is the "
+      r"largest value the greatest of the three numbers can take\?")
 def _(m):
-    lo, hi, b_, c_ = map(int, m.groups())
-    return len([v for v in range(lo, hi + 1) if v * v - b_ * v + c_ > 0])
+    cap = int(m.group(1))
+    return max(g for g in range(0, 800) if (g - 2) + (g - 1) + g <= cap)
 
 
-@rule(r"How many non-negative integers satisfy (\d+)x - (\d+) < (\d+)\?")
+@rule(r"A cleaning fluid is mixed with (\d+) parts water to (\d+) parts concentrate, and the ratio can "
+      r"only be made up in whole batches\. At least (\d+) parts of water have to go into the drum\. What "
+      r"is the smallest total number of parts")
 def _(m):
-    a, b_, c_ = map(int, m.groups())
-    return len([v for v in range(0, 10000) if a * v - b_ < c_])
+    w, c, need = map(int, m.groups())
+    if w == 0:
+        return None
+    batches = -(-need // w)
+    return batches * (w + c)
+
+
+@rule(r"A stallholder pays a fixed (\d+) rupees for a pitch and then (\d+) rupees for each item she "
+      r"displays, and she cannot spend more than (\d+) rupees in all\. What is the greatest number of "
+      r"items")
+def _(m):
+    fixed, price, budget = map(int, m.groups())
+    if price == 0:
+        return None
+    return (budget - fixed) // price
+
+
+@rule(r"A machine's operating range is listed as more than (\d+) units and fewer than (\d+) units, and "
+      r"the setting can only be a whole number of units\. How many settings")
+def _(m):
+    a, b = map(int, m.groups())
+    return len([n for n in range(0, 800) if a < n < b])
+
+
+@rule(r"A candidate has already scored (\d+) marks across (\d+) tests\. There is one test left, and the "
+      r"final average over all (\d+) tests must be at least (\d+)\. What is the lowest whole number of "
+      r"marks the last test has to yield\?")
+def _(m):
+    known, done, total, avg = map(int, m.groups())
+    if total != done + 1:
+        return None
+    return max(0, total * avg - known)
+
+
+@rule(r"A courier rides (\d+) km at a steady (\d+) km/h, and then has to cover a further (\d+) km, "
+      r"wanting the whole journey to take less than (\d+) hours\. What is the least whole-number speed")
+def _(m):
+    d1, s1, d2, hours = map(int, m.groups())
+    if s1 == 0:
+        return None
+    left = Fraction(hours) - Fraction(d1, s1)
+    if left <= 0:
+        return None
+    v = 0
+    while Fraction(d2, v + 1) >= left:
+        v += 1
+        if v > 100000:
+            return None
+    return v + 1
+
+
+@rule(r"A school group is buying tickets for a trip\. Adult tickets cost (\d+) rupees and child tickets "
+      r"(\d+) rupees, and the group must include at least (\d+) adults\. The total budget is (\d+) "
+      r"rupees\. Taking exactly \d+ adults, what is the greatest number of children")
+def _(m):
+    adult, child, minad, budget = map(int, m.groups())
+    if child == 0:
+        return None
+    return (budget - minad * adult) // child
+
+
+@rule(r"A workshop completes (\d+) units a day before anyone is hired\. Each worker adds (\d+) units a "
+      r"day, and the owner needs at least (\d+) units a day in all\. What is the least number of workers")
+def _(m):
+    fixed, per, target = map(int, m.groups())
+    if per == 0:
+        return None
+    return -(-(target - fixed) // per)
+
+
+@rule(r"Every whole number from (-?\d+) to (-?\d+) is substituted into x\^2 - (\d+)x \+ (\d+)\. For how "
+      r"many of them is the result positive\?")
+def _(m):
+    lo, hi, S, P = map(int, m.groups())
+    return len([x for x in range(lo, hi + 1) if x * x - S * x + P > 0])
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"A trader's daily profit in hundreds of rupees is modelled as x\^2 - (\d+)x \+ (\d+), where x is "
+      r"the number of hours the shop stays open\. For how many whole-number opening hours is the profit "
+      r"negative\?")
+def _(m):
+    S, P = map(int, m.groups())
+    return len([x for x in range(0, 400) if x * x - S * x + P < 0])
+
+
+@rule(r"A scooter travels (\d+) km and has to arrive in less than (\d+) hours\. What is the least "
+      r"whole-number speed")
+def _(m):
+    D, H = map(int, m.groups())
+    if H == 0:
+        return None
+    return -(-D // H) if D % H else D // H + 1
+
+
+@rule(r"A storage room holds at most (\d+) kg\. It already contains equipment weighing (\d+) kg, and "
+      r"(\d+) identical boxes are to be added\. What is the greatest whole-number weight")
+def _(m):
+    W, drv, n = map(int, m.groups())
+    if n == 0:
+        return None
+    return (W - drv) // n
+
+
+@rule(r"A thermometer is accurate to within (\d+) degrees of the true reading x, meaning \|x - (\d+)\| "
+      r"<= (\d+)\. What is the smallest whole-number reading above \d+ that the thermometer cannot "
+      r"register\?")
+def _(m):
+    band, cen, band2 = map(int, m.groups())
+    if band != band2:
+        return None
+    return cen + band + 1
+
+
+@rule(r"Two consecutive whole numbers are multiplied together and the product has to be at most (\d+)\. "
+      r"What is the largest whole number the smaller of the two can be\?")
+def _(m):
+    lim = int(m.group(1))
+    return max(n for n in range(0, 800) if n * (n + 1) <= lim)
 
 # ---- logarithms ------------------------------------------------------------ #
 import math as _math

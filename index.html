@@ -34802,15 +34802,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q01",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 - 8x + 12 < 0?",
+      "prompt": "A batsman's strike-rate index, read after each completed over of an innings, is modelled by n^2 - 9n + 14, where n is the number of overs bowled so far. The team analyst marks the innings as a slump for exactly those whole-number values of n at which the index is negative. For how many overs is the innings in a slump?",
       "options": [
-        "2",
         "5",
-        "3",
-        "8"
+        "6",
+        "4",
+        "9"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The roots are 2 and 6, so the inequality holds for 2 < x < 6. The integers there are 3, 4, 5, so there are 3.\nShortcut: Factor, then count only what lies strictly inside - the roots make the expression zero, not negative.\nExam Trap: Counting the endpoints gives 5, which is the answer to the non-strict version.",
+      "explanation": "Key Concept: The index is a monic quadratic, so it dips below zero strictly between its two roots.\nStep-by-Step Solution: The index factors as (n - 2)(n - 7), so it is negative for 2 < n < 7. The whole numbers there are 3, 4, 5, 6, which is 4 overs.\nShortcut: Factor, then count only the integers strictly inside - the roots give zero, not a negative index.\nExam Trap: Counting both roots as slumps gives 6; the index is exactly zero at each of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34818,15 +34818,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q02",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many positive integers satisfy x^2 - 6x + 5 <= 0?",
+      "prompt": "An entrance test has 40 questions. A correct answer earns 4 marks, a wrong answer costs 1 mark, and every question has to be attempted. If a candidate answers x questions correctly and the rest wrongly, what is the least value of x that still earns at least 100 marks?",
       "options": [
-        "5",
-        "4",
-        "1",
-        "6"
+        "28",
+        "29",
+        "27",
+        "25"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A non-strict inequality includes both roots; the word positive then trims the interval.\nStep-by-Step Solution: x lies in [1, 5], and the positive integers in that range number 5.\nShortcut: Non-strict keeps the roots; positive drops anything at or below zero.\nExam Trap: Counting the whole closed interval gives 5, which ignores the word positive.",
+      "explanation": "Key Concept: Turn the marking scheme into one inequality in x, remembering that the wrong answers number N - x.\nStep-by-Step Solution: 4x - (40 - x) >= 100 becomes 5x - 40 >= 100, so x >= 140/5 = 28.\nShortcut: Every wrong answer costs a mark that a right answer would have earned, so each swap is worth five marks, not four.\nExam Trap: 25 comes from ignoring the penalty and is 3 short of what is needed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34834,15 +34834,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q03",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many positive integers satisfy 3x - 7 < 25?",
+      "prompt": "A rectangular vegetable plot is 3 metres longer than it is wide, and its area has to be at least 88 square metres. What is the least whole-number width the plot can have, in metres?",
       "options": [
-        "22",
-        "11",
-        "25",
-        "10"
+        "3",
+        "7",
+        "9",
+        "8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Rearrange to a bound on x, then count the positive integers below it.\nStep-by-Step Solution: 3x < 32, so x < 32/3. The positive integers are 1 to 10, giving 10.\nShortcut: Divide by the coefficient and keep the strict inequality.\nExam Trap: Including the value at the boundary adds exactly one.",
+      "explanation": "Key Concept: Write the area as w(w + d) and find the first whole number where it clears the target.\nStep-by-Step Solution: w(w + 3) = w^2 + 3w must reach 88. At w = 7 the area is 70, short of 88; at w = 8 it is 88, which clears it.\nShortcut: Try the square root of the area as a first guess, then step up until the width clears it.\nExam Trap: w = 7 gives 70 square metres, which is below the 88 required.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34850,15 +34850,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q04",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy |x - 3| < 5?",
+      "prompt": "A machine is set to cut metal rods to 50 mm. A rod passes inspection when its length differs from 50 mm by strictly less than 3 mm. How many whole-number lengths, in millimetres, pass inspection?",
       "options": [
-        "9",
-        "11",
-        "10",
-        "5"
+        "5",
+        "7",
+        "6",
+        "3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The modulus strips to the open interval between the two boundary points.\nStep-by-Step Solution: The inequality means -2 < x < 8, which holds for 9 integers.\nShortcut: The span is twice the right-hand side, but both ends are excluded.\nExam Trap: Using the closed interval gives 11, larger by the two ends.",
+      "explanation": "Key Concept: A tolerance band is a modulus inequality, and 'strictly less' leaves both edges outside it.\nStep-by-Step Solution: The accepted lengths are those with |L - 50| < 3, so 47 < L < 53. The whole numbers there run from 48 to 52, which is 5 lengths.\nShortcut: The band is twice the tolerance wide, but both edges fail the strict inequality.\nExam Trap: Counting the two edges as well gives 7, the non-strict answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34866,15 +34866,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q05",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy |2x - 5| <= 9?",
+      "prompt": "A goods train has to cover 300 km in less than 4 hours to make its connection. What is the least whole-number average speed, in kilometres per hour, that makes this possible?",
       "options": [
-        "11",
-        "10",
-        "18",
-        "9"
+        "75",
+        "76",
+        "152",
+        "4"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A modulus inequality with a coefficient still reduces to one closed interval.\nStep-by-Step Solution: -9 <= 2x - 5 <= 9, so -2 <= x <= 7. That holds 10 integers.\nShortcut: Solve the double inequality; splitting the modulus into two cases is slower.\nExam Trap: Reporting 9 treats the right-hand side as the count.",
+      "explanation": "Key Concept: Speed is distance over time, and 'less than H hours' turns into 'more than D over H'.\nStep-by-Step Solution: The speed must exceed 300/4 = 75 km/h, and the least whole number above that is 76.\nShortcut: Take the quotient and step up one, because the time bound is strict.\nExam Trap: 75 km/h takes exactly 4 hours, which is not less than 4.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34882,15 +34882,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q06",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 <= 49?",
+      "prompt": "A caterer sets aside Rs 500 for supplies. Packets of tea cost Rs 40 each and packets of coffee cost Rs 60 each. She has promised at least 3 packets of tea at the next event. If she buys exactly 3 packets of tea, what is the largest number of coffee packets she can afford?",
       "options": [
-        "15",
-        "14",
-        "13",
-        "7"
+        "6",
+        "7",
+        "8",
+        "9"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A square is bounded by the modulus of its root.\nStep-by-Step Solution: |x| <= 7, so x runs from -7 to 7 and there are 15 integers.\nShortcut: A non-strict square bound includes both ends and zero.\nExam Trap: Counting the nonzero values only gives 14.",
+      "explanation": "Key Concept: Spend the tea money first, then divide what is left by the price of coffee and round down.\nStep-by-Step Solution: The tea costs 3 x 40 = 120 rupees, leaving 380. At Rs 60 a packet that buys 6 whole packets, with 20 rupees spare.\nShortcut: Round down at the end - part of a packet cannot be bought.\nExam Trap: 7 packets would cost 420 rupees and overrun the 380 left over.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34898,15 +34898,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q07",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the largest integer satisfying 4x + 13 < 37?",
+      "prompt": "A plant's cost-efficiency ratio, when n machines are running, is (n - 3)/(n - 9). The plant is flagged as inefficient for exactly those whole-number values of n at which this ratio is negative. For how many values of n is the plant flagged?",
       "options": [
-        "12",
+        "3",
+        "7",
         "6",
-        "4",
         "5"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Solve for the boundary, then step below it because the inequality is strict.\nStep-by-Step Solution: 4x < 24, so x < 6. The largest integer below that is 5.\nShortcut: A strict inequality excludes its boundary, so subtract one.\nExam Trap: The boundary itself is offered; it makes the two sides equal, not less than.",
+      "explanation": "Key Concept: A ratio changes sign at its zero and at its pole, and between them it keeps one sign.\nStep-by-Step Solution: The numerator vanishes at n = 3 and the denominator at n = 9, so the ratio is negative strictly between them. The whole numbers there number 5.\nShortcut: Find the two sign-change points and count strictly between them; neither endpoint belongs.\nExam Trap: Counting the endpoints gives 7, but the ratio is zero at one and undefined at the other.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34914,15 +34914,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q08",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy (x - 1)/(x - 5) < 0?",
+      "prompt": "A depot is to be built on a straight highway at kilometre mark x, to supply two outlets that stand at kilometre marks 4 and 11. The daily travel from the depot is |x - 4| + |x - 11| kilometres. What is the least possible daily travel, in kilometres?",
       "options": [
-        "3",
-        "5",
-        "4",
-        "1"
+        "7",
+        "0",
+        "15",
+        "14"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A ratio is negative exactly between the points where its sign changes, and the pole is never included.\nStep-by-Step Solution: The sign changes at 1 and 5, so the ratio is negative on (1, 5), which holds 3 integers.\nShortcut: Find the sign-change points and take the interval between them.\nExam Trap: The pole at x = 5 is excluded, so a closed count is wrong.",
+      "explanation": "Key Concept: A sum of two distances to fixed points is smallest anywhere between them, and its least value is the gap between them.\nStep-by-Step Solution: For any depot between kilometre 4 and kilometre 11 the two legs add to the gap, 11 - 4 = 7 km. Outside that stretch the total grows.\nShortcut: The minimum is the distance between the outlets, however far along the stretch the depot sits.\nExam Trap: Zero would need the depot to be at both outlets at once.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34930,15 +34930,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q09",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest value of |x - 2| + |x - 8| over all real x?",
+      "prompt": "The expression x^2 - 8x + k takes a value that is never negative, whatever real number x is substituted. What is the least whole number k for which this holds?",
       "options": [
-        "12",
-        "0",
-        "10",
-        "6"
+        "64",
+        "15",
+        "8",
+        "16"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A sum of two distances is least anywhere between the two points, where it equals the gap.\nStep-by-Step Solution: For any x in [2, 8] the sum is 8 - 2 = 6, and outside that range it grows.\nShortcut: The minimum is the gap between the two points, nothing smaller.\nExam Trap: Zero is possible only if the two points coincide.",
+      "explanation": "Key Concept: A monic quadratic stays non-negative exactly when its discriminant is at most zero.\nStep-by-Step Solution: The discriminant is 64 - 4k, so 64 <= 4k and k >= 64/4 = 16. The least whole number is 16.\nShortcut: Set the discriminant to zero rather than to a strict inequality - touching the axis is allowed.\nExam Trap: k = 15 leaves the discriminant positive, so the expression dips below zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34946,15 +34946,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q10",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers x satisfy |x - 2| + |x - 8| = 6?",
+      "prompt": "A reaction proceeds only while the temperature T degrees satisfies 5 < 2T - 3 < 25. How many whole-number temperatures allow the reaction to proceed?",
       "options": [
-        "6",
-        "2",
-        "7",
-        "5"
+        "8",
+        "11",
+        "9",
+        "20"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The sum equals the gap exactly on the closed interval between the points.\nStep-by-Step Solution: Equality holds for every x in [2, 8], which contains 7 integers.\nShortcut: Both endpoints count, so add one to the gap.\nExam Trap: Two is the count of endpoints only, which is the answer to a different question.",
+      "explanation": "Key Concept: A double inequality is two inequalities at once: add the same number to all three parts, then divide by the coefficient.\nStep-by-Step Solution: Adding 3 gives 8 < 2T < 28, so 4 < T < 14. The whole numbers strictly between are 5, 6, 7, 8, 9, 10, 11, 12, 13, which is 9.\nShortcut: Add first, divide second, and keep both ends strict throughout.\nExam Trap: Counting the boundary temperatures too gives 11, which the strict bounds rule out.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34962,15 +34962,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q11",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy both x > 1 and x < 8?",
+      "prompt": "A community hall lays its chairs out in a square of s rows with s chairs in each row, so it seats s^2 people. The hall must be able to seat at least 200 people. What is the least whole-number value of s that does this?",
       "options": [
-        "6",
-        "8",
-        "7",
-        "1"
+        "15",
+        "14",
+        "100",
+        "30"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Two open conditions intersect into one open interval.\nStep-by-Step Solution: The interval is (1, 8), giving 6 integers.\nShortcut: Open at both ends, so subtract one from the span.\nExam Trap: A closed count gives 8, which includes both ends.",
+      "explanation": "Key Concept: The seating is a square, so find the first whole number whose square clears the requirement.\nStep-by-Step Solution: 14^2 = 196 is short of 200, while 15^2 = 225 clears it, so s = 15.\nShortcut: Take the square root and round up, never down - a square that is too small seats too few.\nExam Trap: s = 14 seats 196 people, which is below the 200 required.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34978,15 +34978,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q12",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers v satisfy 4 < 7v - 30 < 64?",
+      "prompt": "A lift is rated to carry at most 500 kg. A delivery of 6 identical crates is loaded into it along with a driver who weighs 80 kg. What is the greatest whole-number weight, in kilograms, that each crate can have?",
       "options": [
-        "64",
-        "10",
-        "30",
-        "9"
+        "60",
+        "71",
+        "83",
+        "70"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A double inequality is two inequalities at once; solve both and intersect.\nStep-by-Step Solution: 34 < 7v < 94, so 34/7 < v < 94/7. The integers there are 9 in number.\nShortcut: Add the same constant to all three parts, then divide by the coefficient.\nExam Trap: Solving only the upper inequality doubles the count.",
+      "explanation": "Key Concept: The driver takes his weight off the limit first, and what remains is shared between the crates.\nStep-by-Step Solution: 500 - 80 = 420 kg is available for the crates, and 420/6 = 70, so each crate may weigh 70 kg.\nShortcut: Round down: one kilogram more per crate breaks the rating.\nExam Trap: 71 kg per crate comes to 506 kg, which is over the 500 kg rating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -34994,15 +34994,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q13",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "Over the integers from -20 to 20, for how many values is (x - 1)(x - 3)(x - 6) > 0?",
+      "prompt": "A quality score is calculated as (x - 2)(x - 5)(x - 9), where x is a whole number from 0 to 12 inclusive. For how many of those values of x is the score positive?",
       "options": [
+        "13",
+        "7",
         "5",
-        "17",
-        "15",
-        "41"
+        "6"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A product of linear factors is positive where an even number of them are negative.\nStep-by-Step Solution: The factors change sign at 1, 3 and 6. Testing one point in each region, the product is positive on (1, 3) and on (6, infinity). Within -20 to 20 that gives 15 values.\nShortcut: Read the sign pattern off the roots; expanding the cubic loses it.\nExam Trap: 41 is every integer in the range, which ignores the sign entirely.",
+      "explanation": "Key Concept: Three factors change sign at three roots and split the number line into four regions. The leftmost is negative because all three factors are negative there, and the sign flips at every root, so the regions alternate.\nStep-by-Step Solution: The roots are 2, 5 and 9, so the sign pattern from left to right is negative, positive, negative, positive. With x from 0 to 12 that is the region below 2 and the one above 9, containing 5 values in all.\nShortcut: Start from the far left, where all three factors are negative, and alternate at each root.\nExam Trap: 13 is every value in the range, which ignores the sign altogether.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35010,15 +35010,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q14",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many positive integers satisfy (x - 2)(x - 9) < 0?",
+      "prompt": "A sensor reports a normal reading while |x - 20| <= 6, and raises an alarm for any reading outside that band. What is the smallest whole-number reading greater than 20 that raises the alarm?",
       "options": [
-        "7",
-        "8",
-        "6",
-        "2"
+        "14",
+        "26",
+        "27",
+        "12"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The product is negative between the roots; the word positive trims the interval further.\nStep-by-Step Solution: The product is negative on (2, 9), and the positive integers in there number 6.\nShortcut: Count inside the interval first, then apply the positivity condition.\nExam Trap: Ignoring the word positive gives 6, which includes the smaller root's side.",
+      "explanation": "Key Concept: Outside the band means the strict complement, so the first alarm value sits one past the edge.\nStep-by-Step Solution: The band runs from 14 to 26. Readings above it satisfy x > 26, so the smallest whole number there is 27.\nShortcut: Step one past the edge, because the edge itself is still normal.\nExam Trap: 26 gives |x - 20| exactly 6, which is still inside the normal band.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35026,15 +35026,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q15",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer k for which x^2 - 14x + k > 0 for every real x?",
+      "prompt": "For a class project the whole numbers from 1 to 9 are each substituted into x^2 - 4x, and the largest result is recorded. What is that largest result?",
       "options": [
-        "50",
-        "49",
-        "7",
-        "14"
+        "45",
+        "-3",
+        "-4",
+        "81"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A monic quadratic is positive for all x exactly when its discriminant is negative.\nStep-by-Step Solution: The discriminant is 196 - 4k and must be below zero, so k > 49. The smallest integer above that is 50.\nShortcut: Set the discriminant strictly negative, then round up.\nExam Trap: Taking k = 49 gives a zero discriminant, a repeated root and a value of zero.",
+      "explanation": "Key Concept: A convex quadratic reaches its largest value over an interval at an endpoint, so compare the two ends and the vertex.\nStep-by-Step Solution: The vertex sits at x = 2. At the ends, x = 1 gives -3 and x = 9 gives 45; the vertex gives -4, which is the smallest. The largest is therefore 45.\nShortcut: Check the vertex as well as the two ends - a convex curve is lowest at the vertex, not highest.\nExam Trap: 45 is the value at the top end only; a lower end can be further from the vertex.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35042,15 +35042,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q16",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer k for which x^2 - 14x + k >= 0 for every real x?",
+      "prompt": "A consignment is accepted only if it arrives after day 11 and before day 30, with no delivery possible on a part day. How many whole-number arrival days lie inside the accepted window?",
       "options": [
-        "48",
-        "49",
-        "7",
-        "14"
+        "20",
+        "18",
+        "19",
+        "11"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A monic quadratic is never negative exactly when its discriminant is at most zero.\nStep-by-Step Solution: 196 - 4k <= 0 gives k >= 49, so the smallest such integer is 49.\nShortcut: Read the direction: at most zero, so the boundary is included.\nExam Trap: Subtracting one excludes the value where the quadratic touches zero, which is still non-negative.",
+      "explanation": "Key Concept: Two open conditions intersect into one open interval, and both ends fall outside it.\nStep-by-Step Solution: The window is the whole numbers strictly between 11 and 30, which run from 12 to 29: 18 days.\nShortcut: Open at both ends, so the span is one more than the count.\nExam Trap: Counting both boundary days gives 20, but neither is accepted.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35058,15 +35058,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q17",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "The inequality x^2 - 8x + 12 <= 0 holds for which integers. Over exactly those, what is the largest value of x^2 - 4x?",
+      "prompt": "Three consecutive whole numbers are written down, and their sum is at most 30. What is the largest value the greatest of the three numbers can take?",
       "options": [
-        "-4",
         "12",
-        "36",
-        "0"
+        "11",
+        "28",
+        "15"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Over a closed interval a quadratic's extreme is at the vertex if it lies inside, otherwise at an endpoint.\nStep-by-Step Solution: The condition holds for x in [2, 6]. The vertex of x^2 - 4x is at x = 2, and the endpoints give -4 and 12, so the largest value is 12.\nShortcut: Compare the two endpoints against the vertex value; take the largest.\nExam Trap: Evaluating only at the upper root can miss a lower endpoint further from the vertex.",
+      "explanation": "Key Concept: Three consecutive whole numbers average to the middle one, so the sum is three times the middle, which is one less than the greatest.\nStep-by-Step Solution: If the greatest is g the sum is (g - 2) + (g - 1) + g = 3g - 3, and 3g - 3 <= 30 gives g <= 11, so the largest whole number is 11.\nShortcut: Work from the middle number: three copies of it must fit inside the cap.\nExam Trap: g = 12 makes the three numbers sum to 33, past the 30 allowed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35074,15 +35074,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q18",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer satisfying 3x - 5 >= 40?",
+      "prompt": "A cleaning fluid is mixed with 3 parts water to 2 parts concentrate, and the ratio can only be made up in whole batches. At least 20 parts of water have to go into the drum. What is the smallest total number of parts the drum can then contain?",
       "options": [
-        "45",
-        "15",
-        "16",
-        "35"
+        "22",
+        "35",
+        "40",
+        "20"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A 'smallest integer at least' question is a ceiling of the boundary.\nStep-by-Step Solution: x >= 15, so the smallest integer is 15.\nShortcut: Ceiling, not floor: rounding down gives a value that fails the inequality.\nExam Trap: Rounding down gives 15, which sits below the boundary.",
+      "explanation": "Key Concept: Round the number of whole batches up, then multiply by the parts in one batch.\nStep-by-Step Solution: Each batch carries 3 parts of water, so 20/3 = 20/3 needs 7 whole batches. Each batch is 5 parts, so the drum holds 7 x 5 = 35 parts.\nShortcut: The water shortfall is made good by a whole extra batch, not by a fraction of one.\nExam Trap: 22 adds the concentrate to the water without scaling it to whole batches.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35090,15 +35090,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q19",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "If 3 <= x <= 7, what is the largest possible value of x^2 - 2x?",
+      "prompt": "A stallholder pays a fixed 350 rupees for a pitch and then 120 rupees for each item she displays, and she cannot spend more than 2000 rupees in all. What is the greatest number of items she can display?",
       "options": [
-        "49",
-        "3",
-        "35",
-        "43"
+        "16",
+        "14",
+        "13",
+        "12"
       ],
       "answer": 2,
-      "explanation": "Key Concept: For a convex quadratic the maximum over an interval is at an endpoint, and it is the one further from the vertex.\nStep-by-Step Solution: The vertex is at x = 1, so x^2 - 2x increases across [3, 7]. The largest value is therefore at x = 7, giving 35.\nShortcut: A convex function peaks at an endpoint; pick the endpoint further from the vertex.\nExam Trap: Using x = 6 assumes the vertex sits inside the interval, which it does not.",
+      "explanation": "Key Concept: Take the fixed cost off the budget first, then divide what is left by the price of one item.\nStep-by-Step Solution: 2000 - 350 = 1650 rupees remain, and 1650/120 = 55/4, so she can display 13 items.\nShortcut: Round down, and only after the fixed cost has been removed.\nExam Trap: 16 ignores the pitch fee, which is what makes it too large.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35106,15 +35106,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q20",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 < 36?",
+      "prompt": "A machine's operating range is listed as more than 6 units and fewer than 17 units, and the setting can only be a whole number of units. How many settings does that leave?",
       "options": [
-        "36",
-        "13",
+        "6",
         "12",
-        "11"
+        "11",
+        "10"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A strict square bound gives an open modulus interval.\nStep-by-Step Solution: |x| < 6, so x runs from -5 to 5, giving 11 integers.\nShortcut: Strict, so both ends are out and zero is in.\nExam Trap: Counting both ends gives 13, which is the non-strict answer.",
+      "explanation": "Key Concept: Two strict bounds of the same kind leave one open interval between them.\nStep-by-Step Solution: The whole numbers strictly between 6 and 17 are 7 to 16, which is 10 settings.\nShortcut: Open at both ends, so the count is one less than the difference minus one.\nExam Trap: 12 counts both limits, but neither is allowed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35122,15 +35122,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q21",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy (x - 2)(x - 6) <= 0?",
+      "prompt": "A candidate has already scored 150 marks across 4 tests. There is one test left, and the final average over all 5 tests must be at least 40. What is the lowest whole number of marks the last test has to yield?",
       "options": [
-        "3",
-        "5",
-        "4",
-        "2"
+        "51",
+        "50",
+        "40",
+        "37"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A product of two linear factors is negative strictly between its roots and zero at them.\nStep-by-Step Solution: The product is at most zero on [2, 6], which holds 5 integers.\nShortcut: Non-strict keeps both roots.\nExam Trap: The open count gives 3, which drops the two roots.",
+      "explanation": "Key Concept: The total needed is the number of tests times the target average; what is already scored comes off that total.\nStep-by-Step Solution: 5 tests at 40 each need 200 marks in all, and 150 are already banked, so the last test must give 50.\nShortcut: Work from the total, not from the current average - the current average is not what is being asked for.\nExam Trap: 40 is the target average per test, not the marks needed on the last one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35138,15 +35138,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q22",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest positive integer satisfying |x - 3| > 5?",
+      "prompt": "A courier rides 120 km at a steady 60 km/h, and then has to cover a further 90 km, wanting the whole journey to take less than 4 hours. What is the least whole-number speed, in kilometres per hour, for the second leg?",
       "options": [
-        "-2",
-        "8",
-        "9",
-        "-3"
+        "22",
+        "45",
+        "46",
+        "60"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A strict modulus inequality is the complement of a closed band, so the first integer outside it is one past the edge.\nStep-by-Step Solution: |x - 3| > 5 means x < -2 or x > 8. Restricting to positive x leaves x > 8, so the smallest positive integer is 9.\nShortcut: Step one past the band edge, because the inequality is strict.\nExam Trap: The edge itself, 8, gives |x - 3| = 5, which is not a strict inequality.",
+      "explanation": "Key Concept: Take the time already spent off the limit; what is left is the time available for the second leg, and speed is distance over that time.\nStep-by-Step Solution: The first leg takes 120/60 = 2 hours, leaving 2 hours. The second leg needs 90/2 = 45 km/h, so the least whole number is 46.\nShortcut: Convert the leftover time to a speed directly rather than averaging the two speeds.\nExam Trap: 22 shares the whole time limit between both legs and ignores the first one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35154,15 +35154,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q23",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "For how many integers k with 0 <= k <= 15 does x^2 + kx + 25 = 0 have real roots?",
+      "prompt": "A school group is buying tickets for a trip. Adult tickets cost 250 rupees and child tickets 150 rupees, and the group must include at least 6 adults. The total budget is 3000 rupees. Taking exactly 6 adults, what is the greatest number of children the group can take?",
       "options": [
-        "16",
-        "5",
-        "6",
-        "25"
+        "20",
+        "11",
+        "10",
+        "6"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Real roots need k^2 >= 4 times the constant, so k itself is bounded below in magnitude.\nStep-by-Step Solution: k^2 >= 100, so k >= 10. Within 0 to 15 that is 6 values.\nShortcut: Take the square root of the discriminant condition, do not solve for x.\nExam Trap: Using a strict inequality drops the value where the discriminant is exactly zero, which still gives real roots.",
+      "explanation": "Key Concept: Pay for the adults the group must have, then see how many children the remainder covers.\nStep-by-Step Solution: 6 adult tickets cost 1500 rupees, leaving 1500. At 150 rupees a child ticket that is 10 children, with 0 rupees over.\nShortcut: Round down after the mandatory adults are paid for.\nExam Trap: 11 children would cost 1650 rupees, past the 1500 left.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35170,15 +35170,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q24",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the largest integer satisfying |x - 3| < 5?",
+      "prompt": "A workshop completes 40 units a day before anyone is hired. Each worker adds 18 units a day, and the owner needs at least 400 units a day in all. What is the least number of workers who achieve that?",
       "options": [
-        "7",
-        "8",
-        "-2",
-        "9"
+        "20",
+        "21",
+        "22",
+        "19"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A strict modulus band excludes both edges, so the largest inside is one below the upper edge.\nStep-by-Step Solution: The band is -2 < x < 8, so the largest integer inside is 7.\nShortcut: Strict, so subtract one from the upper edge.\nExam Trap: The edge 8 sits on the boundary and fails the strict inequality.",
+      "explanation": "Key Concept: Take the output that happens anyway off the target, then divide by what one worker adds and round up.\nStep-by-Step Solution: 400 - 40 = 360 units have to come from workers, and 360/18 = 20, so 20 workers are needed.\nShortcut: Round up here rather than down - too few workers miss the target.\nExam Trap: 19 workers add only 342 units, for 382 in all.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35186,15 +35186,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q25",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "Over the integers from -10 to 10, for how many values is x^2 - 8x + 12 > 0?",
+      "prompt": "Every whole number from -6 to 6 is substituted into x^2 - 9x + 14. For how many of them is the result positive?",
       "options": [
-        "3",
-        "18",
-        "21",
-        "16"
+        "6",
+        "14",
+        "13",
+        "8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Outside the roots a monic quadratic is positive; inside it is negative.\nStep-by-Step Solution: The quadratic is positive except on [2, 6], where it is at most zero. Within -10 to 10 that leaves 16 values.\nShortcut: Count the excluded block and subtract it from 21.\nExam Trap: The roots themselves give zero, so they are excluded by a strict inequality but not by a non-strict one.",
+      "explanation": "Key Concept: The quadratic is positive everywhere except between its two roots, where it is at most zero.\nStep-by-Step Solution: It factors as (x - 2)(x - 7), so it is zero at 2 and 7 and negative between them. Of the 13 values from -6 to 6, the 6 in [2, 7] are excluded, leaving 8.\nShortcut: Count the excluded block of consecutive values and subtract it from the size of the range.\nExam Trap: The roots give zero rather than a negative result, so they are excluded too.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35202,9 +35202,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q26",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many integers satisfy x^2 - 11x + 24 < 0?",
-      "answerText": "4",
-      "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The roots are 3 and 8, so the integers strictly between them number 4.\nShortcut: Factor and count inside the open interval.\nExam Trap: Including the roots adds two.",
+      "prompt": "A trader's daily profit in hundreds of rupees is modelled as x^2 - 10x + 16, where x is the number of hours the shop stays open. For how many whole-number opening hours is the profit negative?",
+      "answerText": "5",
+      "explanation": "Key Concept: The profit is a monic quadratic, so it is negative strictly between its roots.\nStep-by-Step Solution: The roots are 2 and 8, and the whole numbers strictly between them number 5.\nShortcut: Factor, then count only the hours strictly inside.\nExam Trap: Including both roots adds two, but the profit is zero at each of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35212,9 +35212,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q27",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many non-negative integers satisfy 3x - 7 < 25?",
-      "answerText": "11",
-      "explanation": "Key Concept: Rearrange and count; non-negative means zero is included and the negatives are not.\nStep-by-Step Solution: 3x < 32, so x < 32/3. Starting from zero instead of one adds exactly one, giving 11.\nShortcut: Non-negative is one more than positive whenever zero satisfies the inequality.\nExam Trap: Reusing the positive count misses zero.",
+      "prompt": "A scooter travels 300 km and has to arrive in less than 4 hours. What is the least whole-number speed in kilometres per hour that achieves this?",
+      "answerText": "76",
+      "explanation": "Key Concept: The speed must exceed the distance divided by the time allowed.\nStep-by-Step Solution: 300/4 = 75, so the least whole number above it is 76.\nShortcut: Divide, then round up, because the time bound is strict.\nExam Trap: 75 km/h takes exactly 4 hours, which is not less than 4.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35222,9 +35222,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q28",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many negative integers satisfy |x + 3| < 5?",
-      "answerText": "7",
-      "explanation": "Key Concept: The modulus gives an open interval; the word negative then restricts it.\nStep-by-Step Solution: The inequality means -8 < x < 2, and the negative integers there number 7.\nShortcut: Solve the interval first, then count only the negatives.\nExam Trap: Counting the whole interval includes zero and the positives.",
+      "prompt": "A storage room holds at most 500 kg. It already contains equipment weighing 80 kg, and 6 identical boxes are to be added. What is the greatest whole-number weight, in kilograms, that each box can have?",
+      "answerText": "70",
+      "explanation": "Key Concept: Take the equipment off the limit, then share what is left equally and round down.\nStep-by-Step Solution: 500 - 80 = 420 kg, and 420/6 = 70, so each box may weigh 70 kg.\nShortcut: Round down, because a fraction of a kilogram over the limit is still over it.\nExam Trap: 71 kg per box gives 506 kg, over the 500 kg limit.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35232,9 +35232,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q29",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many integers satisfy x^2 <= 4?",
-      "answerText": "5",
-      "explanation": "Key Concept: A square bound gives a modulus interval, closed when the inequality is non-strict.\nStep-by-Step Solution: |x| <= 2, so x runs from -2 to 2, giving 5 integers.\nShortcut: Both ends and zero are included.\nExam Trap: Counting only the nonzero values gives 4.",
+      "prompt": "A thermometer is accurate to within 6 degrees of the true reading x, meaning |x - 20| <= 6. What is the smallest whole-number reading above 20 that the thermometer cannot register?",
+      "answerText": "27",
+      "explanation": "Key Concept: Readings outside the tolerance band are the strict complement, so the first one sits past the edge.\nStep-by-Step Solution: The band ends at 26, and the smallest whole number above that is 27.\nShortcut: Step one past the edge of the band.\nExam Trap: 26 is still inside the band, exactly at its edge.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35242,9 +35242,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m1-q30",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "What is the largest integer satisfying 4x + 13 <= 37?",
-      "answerText": "6",
-      "explanation": "Key Concept: A non-strict inequality includes its boundary.\nStep-by-Step Solution: 4x <= 24, so x <= 6 and the largest integer is 6.\nShortcut: Non-strict keeps the boundary; strict would drop it.\nExam Trap: Subtracting one answers the strict version instead.",
+      "prompt": "Two consecutive whole numbers are multiplied together and the product has to be at most 132. What is the largest whole number the smaller of the two can be?",
+      "answerText": "11",
+      "explanation": "Key Concept: Write the product as n(n + 1) and find the largest n that stays within the limit.\nStep-by-Step Solution: n(n + 1) at n = 11 is 132, and at n = 12 it is 156, which is too big.\nShortcut: Step up until the product crosses the limit, then step back one.\nExam Trap: 12 overshoots the stated product.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35252,15 +35252,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q01",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 - 13x + 36 < 0?",
+      "prompt": "A batsman's strike-rate index, read after each completed over of an innings, is modelled by n^2 - 10n + 21, where n is the number of overs bowled so far. The team analyst marks the innings as a slump for exactly those whole-number values of n at which the index is negative. For how many overs is the innings in a slump?",
       "options": [
-        "6",
-        "4",
+        "5",
         "3",
-        "13"
+        "4",
+        "10"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The roots are 4 and 9, so the inequality holds for 4 < x < 9. The integers there are 5, 6, 7, 8, so there are 4.\nShortcut: Factor, then count only what lies strictly inside - the roots make the expression zero, not negative.\nExam Trap: Counting the endpoints gives 6, which is the answer to the non-strict version.",
+      "explanation": "Key Concept: The index is a monic quadratic, so it dips below zero strictly between its two roots.\nStep-by-Step Solution: The index factors as (n - 3)(n - 7), so it is negative for 3 < n < 7. The whole numbers there are 4, 5, 6, which is 3 overs.\nShortcut: Factor, then count only the integers strictly inside - the roots give zero, not a negative index.\nExam Trap: Counting both roots as slumps gives 5; the index is exactly zero at each of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35268,15 +35268,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q02",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many positive integers satisfy x^2 - 13x + 30 <= 0?",
+      "prompt": "An entrance test has 50 questions. A correct answer earns 4 marks, a wrong answer costs 1 mark, and every question has to be attempted. If a candidate answers x questions correctly and the rest wrongly, what is the least value of x that still earns at least 120 marks?",
       "options": [
-        "8",
-        "10",
-        "9",
-        "3"
+        "34",
+        "35",
+        "33",
+        "30"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A non-strict inequality includes both roots; the word positive then trims the interval.\nStep-by-Step Solution: x lies in [3, 10], and the positive integers in that range number 8.\nShortcut: Non-strict keeps the roots; positive drops anything at or below zero.\nExam Trap: Counting the whole closed interval gives 8, which ignores the word positive.",
+      "explanation": "Key Concept: Turn the marking scheme into one inequality in x, remembering that the wrong answers number N - x.\nStep-by-Step Solution: 4x - (50 - x) >= 120 becomes 5x - 50 >= 120, so x >= 170/5 = 34.\nShortcut: Every wrong answer costs a mark that a right answer would have earned, so each swap is worth five marks, not four.\nExam Trap: 30 comes from ignoring the penalty and is 4 short of what is needed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35284,15 +35284,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q03",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many positive integers satisfy 4x - 9 < 30?",
+      "prompt": "A rectangular vegetable plot is 4 metres longer than it is wide, and its area has to be at least 140 square metres. What is the least whole-number width the plot can have, in metres?",
       "options": [
-        "10",
         "9",
-        "30",
-        "26"
+        "10",
+        "11",
+        "4"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Rearrange to a bound on x, then count the positive integers below it.\nStep-by-Step Solution: 4x < 39, so x < 39/4. The positive integers are 1 to 9, giving 9.\nShortcut: Divide by the coefficient and keep the strict inequality.\nExam Trap: Including the value at the boundary adds exactly one.",
+      "explanation": "Key Concept: Write the area as w(w + d) and find the first whole number where it clears the target.\nStep-by-Step Solution: w(w + 4) = w^2 + 4w must reach 140. At w = 9 the area is 117, short of 140; at w = 10 it is 140, which clears it.\nShortcut: Try the square root of the area as a first guess, then step up until the width clears it.\nExam Trap: w = 9 gives 117 square metres, which is below the 140 required.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35300,15 +35300,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q04",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy |x - 4| < 6?",
+      "prompt": "A machine is set to cut metal rods to 80 mm. A rod passes inspection when its length differs from 80 mm by strictly less than 5 mm. How many whole-number lengths, in millimetres, pass inspection?",
       "options": [
-        "6",
-        "13",
-        "12",
-        "11"
+        "5",
+        "11",
+        "10",
+        "9"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The modulus strips to the open interval between the two boundary points.\nStep-by-Step Solution: The inequality means -2 < x < 10, which holds for 11 integers.\nShortcut: The span is twice the right-hand side, but both ends are excluded.\nExam Trap: Using the closed interval gives 13, larger by the two ends.",
+      "explanation": "Key Concept: A tolerance band is a modulus inequality, and 'strictly less' leaves both edges outside it.\nStep-by-Step Solution: The accepted lengths are those with |L - 80| < 5, so 75 < L < 85. The whole numbers there run from 76 to 84, which is 9 lengths.\nShortcut: The band is twice the tolerance wide, but both edges fail the strict inequality.\nExam Trap: Counting the two edges as well gives 11, the non-strict answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35316,15 +35316,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q05",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy |2x - 11| <= 8?",
+      "prompt": "A goods train has to cover 450 km in less than 5 hours to make its connection. What is the least whole-number average speed, in kilometres per hour, that makes this possible?",
       "options": [
-        "9",
-        "8",
-        "16",
-        "10"
+        "90",
+        "91",
+        "182",
+        "5"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A modulus inequality with a coefficient still reduces to one closed interval.\nStep-by-Step Solution: -8 <= 2x - 11 <= 8, so 3/2 <= x <= 19/2. That holds 8 integers.\nShortcut: Solve the double inequality; splitting the modulus into two cases is slower.\nExam Trap: Reporting 8 treats the right-hand side as the count.",
+      "explanation": "Key Concept: Speed is distance over time, and 'less than H hours' turns into 'more than D over H'.\nStep-by-Step Solution: The speed must exceed 450/5 = 90 km/h, and the least whole number above that is 91.\nShortcut: Take the quotient and step up one, because the time bound is strict.\nExam Trap: 90 km/h takes exactly 5 hours, which is not less than 5.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35332,15 +35332,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q06",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 <= 64?",
+      "prompt": "A caterer sets aside Rs 800 for supplies. Packets of tea cost Rs 50 each and packets of coffee cost Rs 70 each. She has promised at least 4 packets of tea at the next event. If she buys exactly 4 packets of tea, what is the largest number of coffee packets she can afford?",
       "options": [
-        "17",
-        "16",
-        "15",
-        "8"
+        "8",
+        "9",
+        "11",
+        "12"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A square is bounded by the modulus of its root.\nStep-by-Step Solution: |x| <= 8, so x runs from -8 to 8 and there are 17 integers.\nShortcut: A non-strict square bound includes both ends and zero.\nExam Trap: Counting the nonzero values only gives 16.",
+      "explanation": "Key Concept: Spend the tea money first, then divide what is left by the price of coffee and round down.\nStep-by-Step Solution: The tea costs 4 x 50 = 200 rupees, leaving 600. At Rs 70 a packet that buys 8 whole packets, with 40 rupees spare.\nShortcut: Round down at the end - part of a packet cannot be bought.\nExam Trap: 9 packets would cost 630 rupees and overrun the 600 left over.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35348,15 +35348,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q07",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the largest integer satisfying 5x + 17 < 47?",
+      "prompt": "A plant's cost-efficiency ratio, when n machines are running, is (n - 4)/(n - 11). The plant is flagged as inefficient for exactly those whole-number values of n at which this ratio is negative. For how many values of n is the plant flagged?",
       "options": [
-        "4",
+        "7",
+        "8",
         "6",
-        "5",
-        "12"
+        "4"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Solve for the boundary, then step below it because the inequality is strict.\nStep-by-Step Solution: 5x < 30, so x < 6. The largest integer below that is 5.\nShortcut: A strict inequality excludes its boundary, so subtract one.\nExam Trap: The boundary itself is offered; it makes the two sides equal, not less than.",
+      "explanation": "Key Concept: A ratio changes sign at its zero and at its pole, and between them it keeps one sign.\nStep-by-Step Solution: The numerator vanishes at n = 4 and the denominator at n = 11, so the ratio is negative strictly between them. The whole numbers there number 6.\nShortcut: Find the two sign-change points and count strictly between them; neither endpoint belongs.\nExam Trap: Counting the endpoints gives 8, but the ratio is zero at one and undefined at the other.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35364,15 +35364,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q08",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy (x - 2)/(x - 7) < 0?",
+      "prompt": "A depot is to be built on a straight highway at kilometre mark x, to supply two outlets that stand at kilometre marks 6 and 15. The daily travel from the depot is |x - 6| + |x - 15| kilometres. What is the least possible daily travel, in kilometres?",
       "options": [
-        "4",
-        "6",
-        "5",
-        "2"
+        "9",
+        "0",
+        "21",
+        "18"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A ratio is negative exactly between the points where its sign changes, and the pole is never included.\nStep-by-Step Solution: The sign changes at 2 and 7, so the ratio is negative on (2, 7), which holds 4 integers.\nShortcut: Find the sign-change points and take the interval between them.\nExam Trap: The pole at x = 7 is excluded, so a closed count is wrong.",
+      "explanation": "Key Concept: A sum of two distances to fixed points is smallest anywhere between them, and its least value is the gap between them.\nStep-by-Step Solution: For any depot between kilometre 6 and kilometre 15 the two legs add to the gap, 15 - 6 = 9 km. Outside that stretch the total grows.\nShortcut: The minimum is the distance between the outlets, however far along the stretch the depot sits.\nExam Trap: Zero would need the depot to be at both outlets at once.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35380,15 +35380,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q09",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest value of |x - 3| + |x - 9| over all real x?",
+      "prompt": "The expression x^2 - 10x + k takes a value that is never negative, whatever real number x is substituted. What is the least whole number k for which this holds?",
       "options": [
-        "12",
-        "0",
-        "6",
-        "3"
+        "10",
+        "24",
+        "25",
+        "100"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A sum of two distances is least anywhere between the two points, where it equals the gap.\nStep-by-Step Solution: For any x in [3, 9] the sum is 9 - 3 = 6, and outside that range it grows.\nShortcut: The minimum is the gap between the two points, nothing smaller.\nExam Trap: Zero is possible only if the two points coincide.",
+      "explanation": "Key Concept: A monic quadratic stays non-negative exactly when its discriminant is at most zero.\nStep-by-Step Solution: The discriminant is 100 - 4k, so 100 <= 4k and k >= 100/4 = 25. The least whole number is 25.\nShortcut: Set the discriminant to zero rather than to a strict inequality - touching the axis is allowed.\nExam Trap: k = 24 leaves the discriminant positive, so the expression dips below zero.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35396,15 +35396,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q10",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers x satisfy |x - 3| + |x - 9| = 6?",
+      "prompt": "A reaction proceeds only while the temperature T degrees satisfies 7 < 2T - 5 < 31. How many whole-number temperatures allow the reaction to proceed?",
       "options": [
-        "5",
-        "2",
-        "6",
-        "7"
+        "24",
+        "13",
+        "10",
+        "11"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The sum equals the gap exactly on the closed interval between the points.\nStep-by-Step Solution: Equality holds for every x in [3, 9], which contains 7 integers.\nShortcut: Both endpoints count, so add one to the gap.\nExam Trap: Two is the count of endpoints only, which is the answer to a different question.",
+      "explanation": "Key Concept: A double inequality is two inequalities at once: add the same number to all three parts, then divide by the coefficient.\nStep-by-Step Solution: Adding 5 gives 12 < 2T < 36, so 6 < T < 18. The whole numbers strictly between are 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, which is 11.\nShortcut: Add first, divide second, and keep both ends strict throughout.\nExam Trap: Counting the boundary temperatures too gives 13, which the strict bounds rule out.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35412,15 +35412,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q11",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy both x > 3 and x < 11?",
+      "prompt": "A community hall lays its chairs out in a square of s rows with s chairs in each row, so it seats s^2 people. The hall must be able to seat at least 350 people. What is the least whole-number value of s that does this?",
       "options": [
-        "9",
-        "7",
-        "8",
-        "3"
+        "18",
+        "19",
+        "175",
+        "38"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Two open conditions intersect into one open interval.\nStep-by-Step Solution: The interval is (3, 11), giving 7 integers.\nShortcut: Open at both ends, so subtract one from the span.\nExam Trap: A closed count gives 9, which includes both ends.",
+      "explanation": "Key Concept: The seating is a square, so find the first whole number whose square clears the requirement.\nStep-by-Step Solution: 18^2 = 324 is short of 350, while 19^2 = 361 clears it, so s = 19.\nShortcut: Take the square root and round up, never down - a square that is too small seats too few.\nExam Trap: s = 18 seats 324 people, which is below the 350 required.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35428,15 +35428,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q12",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers v satisfy 5 < 8v - 40 < 85?",
+      "prompt": "A lift is rated to carry at most 750 kg. A delivery of 8 identical crates is loaded into it along with a driver who weighs 70 kg. What is the greatest whole-number weight, in kilograms, that each crate can have?",
       "options": [
-        "11",
-        "10",
-        "40",
-        "85"
+        "86",
+        "85",
+        "93",
+        "75"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A double inequality is two inequalities at once; solve both and intersect.\nStep-by-Step Solution: 45 < 8v < 125, so 45/8 < v < 125/8. The integers there are 10 in number.\nShortcut: Add the same constant to all three parts, then divide by the coefficient.\nExam Trap: Solving only the upper inequality doubles the count.",
+      "explanation": "Key Concept: The driver takes his weight off the limit first, and what remains is shared between the crates.\nStep-by-Step Solution: 750 - 70 = 680 kg is available for the crates, and 680/8 = 85, so each crate may weigh 85 kg.\nShortcut: Round down: one kilogram more per crate breaks the rating.\nExam Trap: 86 kg per crate comes to 758 kg, which is over the 750 kg rating.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35444,15 +35444,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q13",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "Over the integers from -20 to 20, for how many values is (x - 2)(x - 5)(x - 8) > 0?",
+      "prompt": "A quality score is calculated as (x - 3)(x - 6)(x - 10), where x is a whole number from 0 to 14 inclusive. For how many of those values of x is the score positive?",
       "options": [
-        "41",
-        "16",
-        "6",
-        "14"
+        "7",
+        "8",
+        "15",
+        "6"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A product of linear factors is positive where an even number of them are negative.\nStep-by-Step Solution: The factors change sign at 2, 5 and 8. Testing one point in each region, the product is positive on (2, 5) and on (8, infinity). Within -20 to 20 that gives 14 values.\nShortcut: Read the sign pattern off the roots; expanding the cubic loses it.\nExam Trap: 41 is every integer in the range, which ignores the sign entirely.",
+      "explanation": "Key Concept: Three factors change sign at three roots and split the number line into four regions. The leftmost is negative because all three factors are negative there, and the sign flips at every root, so the regions alternate.\nStep-by-Step Solution: The roots are 3, 6 and 10, so the sign pattern from left to right is negative, positive, negative, positive. With x from 0 to 14 that is the region below 3 and the one above 10, containing 6 values in all.\nShortcut: Start from the far left, where all three factors are negative, and alternate at each root.\nExam Trap: 15 is every value in the range, which ignores the sign altogether.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35460,15 +35460,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q14",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many positive integers satisfy (x - 3)(x - 8) < 0?",
+      "prompt": "A sensor reports a normal reading while |x - 30| <= 8, and raises an alarm for any reading outside that band. What is the smallest whole-number reading greater than 30 that raises the alarm?",
       "options": [
-        "4",
-        "6",
-        "5",
-        "3"
+        "39",
+        "38",
+        "22",
+        "16"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The product is negative between the roots; the word positive trims the interval further.\nStep-by-Step Solution: The product is negative on (3, 8), and the positive integers in there number 4.\nShortcut: Count inside the interval first, then apply the positivity condition.\nExam Trap: Ignoring the word positive gives 4, which includes the smaller root's side.",
+      "explanation": "Key Concept: Outside the band means the strict complement, so the first alarm value sits one past the edge.\nStep-by-Step Solution: The band runs from 22 to 38. Readings above it satisfy x > 38, so the smallest whole number there is 39.\nShortcut: Step one past the edge, because the edge itself is still normal.\nExam Trap: 38 gives |x - 30| exactly 8, which is still inside the normal band.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35476,15 +35476,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q15",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer k for which x^2 - 16x + k > 0 for every real x?",
+      "prompt": "For a class project the whole numbers from 2 to 10 are each substituted into x^2 - 4x, and the largest result is recorded. What is that largest result?",
       "options": [
-        "16",
-        "64",
-        "8",
-        "65"
+        "0",
+        "-4",
+        "100",
+        "60"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A monic quadratic is positive for all x exactly when its discriminant is negative.\nStep-by-Step Solution: The discriminant is 256 - 4k and must be below zero, so k > 64. The smallest integer above that is 65.\nShortcut: Set the discriminant strictly negative, then round up.\nExam Trap: Taking k = 64 gives a zero discriminant, a repeated root and a value of zero.",
+      "explanation": "Key Concept: A convex quadratic reaches its largest value over an interval at an endpoint, so compare the two ends and the vertex.\nStep-by-Step Solution: The vertex sits at x = 2. At the ends, x = 2 gives -4 and x = 10 gives 60; the vertex gives -4, which is the smallest. The largest is therefore 60.\nShortcut: Check the vertex as well as the two ends - a convex curve is lowest at the vertex, not highest.\nExam Trap: 60 is the value at the top end only; a lower end can be further from the vertex.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35492,15 +35492,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q16",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer k for which x^2 - 16x + k >= 0 for every real x?",
+      "prompt": "A consignment is accepted only if it arrives after day 14 and before day 36, with no delivery possible on a part day. How many whole-number arrival days lie inside the accepted window?",
       "options": [
-        "8",
-        "63",
-        "64",
-        "16"
+        "22",
+        "23",
+        "21",
+        "14"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A monic quadratic is never negative exactly when its discriminant is at most zero.\nStep-by-Step Solution: 256 - 4k <= 0 gives k >= 64, so the smallest such integer is 64.\nShortcut: Read the direction: at most zero, so the boundary is included.\nExam Trap: Subtracting one excludes the value where the quadratic touches zero, which is still non-negative.",
+      "explanation": "Key Concept: Two open conditions intersect into one open interval, and both ends fall outside it.\nStep-by-Step Solution: The window is the whole numbers strictly between 14 and 36, which run from 15 to 35: 21 days.\nShortcut: Open at both ends, so the span is one more than the count.\nExam Trap: Counting both boundary days gives 23, but neither is accepted.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35508,15 +35508,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q17",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "The inequality x^2 - 13x + 36 <= 0 holds for which integers. Over exactly those, what is the largest value of x^2 - 4x?",
+      "prompt": "Three consecutive whole numbers are written down, and their sum is at most 27. What is the largest value the greatest of the three numbers can take?",
       "options": [
-        "45",
-        "0",
-        "81",
-        "60"
+        "10",
+        "11",
+        "25",
+        "13"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Over a closed interval a quadratic's extreme is at the vertex if it lies inside, otherwise at an endpoint.\nStep-by-Step Solution: The condition holds for x in [4, 9]. The vertex of x^2 - 4x is at x = 2, and the endpoints give 0 and 45, so the largest value is 45.\nShortcut: Compare the two endpoints against the vertex value; take the largest.\nExam Trap: Evaluating only at the upper root can miss a lower endpoint further from the vertex.",
+      "explanation": "Key Concept: Three consecutive whole numbers average to the middle one, so the sum is three times the middle, which is one less than the greatest.\nStep-by-Step Solution: If the greatest is g the sum is (g - 2) + (g - 1) + g = 3g - 3, and 3g - 3 <= 27 gives g <= 10, so the largest whole number is 10.\nShortcut: Work from the middle number: three copies of it must fit inside the cap.\nExam Trap: g = 11 makes the three numbers sum to 30, past the 27 allowed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35524,15 +35524,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q18",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest integer satisfying 4x - 7 >= 50?",
+      "prompt": "A cleaning fluid is mixed with 4 parts water to 3 parts concentrate, and the ratio can only be made up in whole batches. At least 24 parts of water have to go into the drum. What is the smallest total number of parts the drum can then contain?",
       "options": [
-        "57",
-        "14",
-        "15",
-        "16"
+        "49",
+        "27",
+        "42",
+        "24"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A 'smallest integer at least' question is a ceiling of the boundary.\nStep-by-Step Solution: x >= 57/4, so the smallest integer is 15.\nShortcut: Ceiling, not floor: rounding down gives a value that fails the inequality.\nExam Trap: Rounding down gives 14, which sits below the boundary.",
+      "explanation": "Key Concept: Round the number of whole batches up, then multiply by the parts in one batch.\nStep-by-Step Solution: Each batch carries 4 parts of water, so 24/4 = 6 needs 6 whole batches. Each batch is 7 parts, so the drum holds 6 x 7 = 42 parts.\nShortcut: The water shortfall is made good by a whole extra batch, not by a fraction of one.\nExam Trap: 27 adds the concentrate to the water without scaling it to whole batches.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35540,15 +35540,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q19",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "If 4 <= x <= 9, what is the largest possible value of x^2 - 2x?",
+      "prompt": "A stallholder pays a fixed 400 rupees for a pitch and then 150 rupees for each item she displays, and she cannot spend more than 2600 rupees in all. What is the greatest number of items she can display?",
       "options": [
-        "81",
-        "8",
-        "63",
-        "73"
+        "17",
+        "15",
+        "14",
+        "13"
       ],
       "answer": 2,
-      "explanation": "Key Concept: For a convex quadratic the maximum over an interval is at an endpoint, and it is the one further from the vertex.\nStep-by-Step Solution: The vertex is at x = 1, so x^2 - 2x increases across [4, 9]. The largest value is therefore at x = 9, giving 63.\nShortcut: A convex function peaks at an endpoint; pick the endpoint further from the vertex.\nExam Trap: Using x = 8 assumes the vertex sits inside the interval, which it does not.",
+      "explanation": "Key Concept: Take the fixed cost off the budget first, then divide what is left by the price of one item.\nStep-by-Step Solution: 2600 - 400 = 2200 rupees remain, and 2200/150 = 44/3, so she can display 14 items.\nShortcut: Round down, and only after the fixed cost has been removed.\nExam Trap: 17 ignores the pitch fee, which is what makes it too large.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35556,15 +35556,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q20",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 < 81?",
+      "prompt": "A machine's operating range is listed as more than 8 units and fewer than 23 units, and the setting can only be a whole number of units. How many settings does that leave?",
       "options": [
-        "81",
-        "19",
-        "18",
-        "17"
+        "8",
+        "16",
+        "15",
+        "14"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A strict square bound gives an open modulus interval.\nStep-by-Step Solution: |x| < 9, so x runs from -8 to 8, giving 17 integers.\nShortcut: Strict, so both ends are out and zero is in.\nExam Trap: Counting both ends gives 19, which is the non-strict answer.",
+      "explanation": "Key Concept: Two strict bounds of the same kind leave one open interval between them.\nStep-by-Step Solution: The whole numbers strictly between 8 and 23 are 9 to 22, which is 14 settings.\nShortcut: Open at both ends, so the count is one less than the difference minus one.\nExam Trap: 16 counts both limits, but neither is allowed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35572,15 +35572,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q21",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy (x - 4)(x - 9) <= 0?",
+      "prompt": "A candidate has already scored 160 marks across 5 tests. There is one test left, and the final average over all 6 tests must be at least 35. What is the lowest whole number of marks the last test has to yield?",
       "options": [
-        "4",
-        "6",
-        "5",
-        "10"
+        "51",
+        "50",
+        "35",
+        "32"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A product of two linear factors is negative strictly between its roots and zero at them.\nStep-by-Step Solution: The product is at most zero on [4, 9], which holds 6 integers.\nShortcut: Non-strict keeps both roots.\nExam Trap: The open count gives 4, which drops the two roots.",
+      "explanation": "Key Concept: The total needed is the number of tests times the target average; what is already scored comes off that total.\nStep-by-Step Solution: 6 tests at 35 each need 210 marks in all, and 160 are already banked, so the last test must give 50.\nShortcut: Work from the total, not from the current average - the current average is not what is being asked for.\nExam Trap: 35 is the target average per test, not the marks needed on the last one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35588,15 +35588,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q22",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the smallest positive integer satisfying |x - 4| > 6?",
+      "prompt": "A courier rides 150 km at a steady 75 km/h, and then has to cover a further 120 km, wanting the whole journey to take less than 5 hours. What is the least whole-number speed, in kilometres per hour, for the second leg?",
       "options": [
-        "-3",
-        "10",
-        "-2",
-        "11"
+        "75",
+        "40",
+        "24",
+        "41"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A strict modulus inequality is the complement of a closed band, so the first integer outside it is one past the edge.\nStep-by-Step Solution: |x - 4| > 6 means x < -2 or x > 10. Restricting to positive x leaves x > 10, so the smallest positive integer is 11.\nShortcut: Step one past the band edge, because the inequality is strict.\nExam Trap: The edge itself, 10, gives |x - 4| = 6, which is not a strict inequality.",
+      "explanation": "Key Concept: Take the time already spent off the limit; what is left is the time available for the second leg, and speed is distance over that time.\nStep-by-Step Solution: The first leg takes 150/75 = 2 hours, leaving 3 hours. The second leg needs 120/3 = 40 km/h, so the least whole number is 41.\nShortcut: Convert the leftover time to a speed directly rather than averaging the two speeds.\nExam Trap: 24 shares the whole time limit between both legs and ignores the first one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35604,15 +35604,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q23",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "For how many integers k with 0 <= k <= 18 does x^2 + kx + 36 = 0 have real roots?",
+      "prompt": "A school group is buying tickets for a trip. Adult tickets cost 300 rupees and child tickets 200 rupees, and the group must include at least 5 adults. The total budget is 3800 rupees. Taking exactly 5 adults, what is the greatest number of children the group can take?",
       "options": [
-        "6",
-        "7",
+        "12",
+        "11",
         "19",
-        "36"
+        "7"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Real roots need k^2 >= 4 times the constant, so k itself is bounded below in magnitude.\nStep-by-Step Solution: k^2 >= 144, so k >= 12. Within 0 to 18 that is 7 values.\nShortcut: Take the square root of the discriminant condition, do not solve for x.\nExam Trap: Using a strict inequality drops the value where the discriminant is exactly zero, which still gives real roots.",
+      "explanation": "Key Concept: Pay for the adults the group must have, then see how many children the remainder covers.\nStep-by-Step Solution: 5 adult tickets cost 1500 rupees, leaving 2300. At 200 rupees a child ticket that is 11 children, with 100 rupees over.\nShortcut: Round down after the mandatory adults are paid for.\nExam Trap: 12 children would cost 2400 rupees, past the 2300 left.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35620,15 +35620,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q24",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "What is the largest integer satisfying |x - 4| < 6?",
+      "prompt": "A workshop completes 60 units a day before anyone is hired. Each worker adds 22 units a day, and the owner needs at least 520 units a day in all. What is the least number of workers who achieve that?",
       "options": [
-        "9",
-        "10",
-        "-2",
-        "11"
+        "21",
+        "22",
+        "23",
+        "20"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A strict modulus band excludes both edges, so the largest inside is one below the upper edge.\nStep-by-Step Solution: The band is -2 < x < 10, so the largest integer inside is 9.\nShortcut: Strict, so subtract one from the upper edge.\nExam Trap: The edge 10 sits on the boundary and fails the strict inequality.",
+      "explanation": "Key Concept: Take the output that happens anyway off the target, then divide by what one worker adds and round up.\nStep-by-Step Solution: 520 - 60 = 460 units have to come from workers, and 460/22 = 230/11, so 21 workers are needed.\nShortcut: Round up here rather than down - too few workers miss the target.\nExam Trap: 20 workers add only 440 units, for 500 in all.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35636,15 +35636,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q25",
       "topic": "Algebra — Inequalities",
       "qtype": "mcq",
-      "prompt": "Over the integers from -10 to 10, for how many values is x^2 - 13x + 36 > 0?",
+      "prompt": "Every whole number from -8 to 8 is substituted into x^2 - 10x + 21. For how many of them is the result positive?",
       "options": [
-        "4",
+        "3",
         "17",
-        "21",
-        "15"
+        "10",
+        "12"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Outside the roots a monic quadratic is positive; inside it is negative.\nStep-by-Step Solution: The quadratic is positive except on [4, 9], where it is at most zero. Within -10 to 10 that leaves 15 values.\nShortcut: Count the excluded block and subtract it from 21.\nExam Trap: The roots themselves give zero, so they are excluded by a strict inequality but not by a non-strict one.",
+      "explanation": "Key Concept: The quadratic is positive everywhere except between its two roots, where it is at most zero.\nStep-by-Step Solution: It factors as (x - 3)(x - 7), so it is zero at 3 and 7 and negative between them. Of the 17 values from -8 to 8, the 5 in [3, 7] are excluded, leaving 12.\nShortcut: Count the excluded block of consecutive values and subtract it from the size of the range.\nExam Trap: The roots give zero rather than a negative result, so they are excluded too.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35652,9 +35652,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q26",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many integers satisfy x^2 - 9x + 14 < 0?",
-      "answerText": "4",
-      "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The roots are 2 and 7, so the integers strictly between them number 4.\nShortcut: Factor and count inside the open interval.\nExam Trap: Including the roots adds two.",
+      "prompt": "A trader's daily profit in hundreds of rupees is modelled as x^2 - 12x + 27, where x is the number of hours the shop stays open. For how many whole-number opening hours is the profit negative?",
+      "answerText": "5",
+      "explanation": "Key Concept: The profit is a monic quadratic, so it is negative strictly between its roots.\nStep-by-Step Solution: The roots are 3 and 9, and the whole numbers strictly between them number 5.\nShortcut: Factor, then count only the hours strictly inside.\nExam Trap: Including both roots adds two, but the profit is zero at each of them.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35662,9 +35662,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q27",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many non-negative integers satisfy 4x - 9 < 30?",
-      "answerText": "10",
-      "explanation": "Key Concept: Rearrange and count; non-negative means zero is included and the negatives are not.\nStep-by-Step Solution: 4x < 39, so x < 39/4. Starting from zero instead of one adds exactly one, giving 10.\nShortcut: Non-negative is one more than positive whenever zero satisfies the inequality.\nExam Trap: Reusing the positive count misses zero.",
+      "prompt": "A scooter travels 450 km and has to arrive in less than 5 hours. What is the least whole-number speed in kilometres per hour that achieves this?",
+      "answerText": "91",
+      "explanation": "Key Concept: The speed must exceed the distance divided by the time allowed.\nStep-by-Step Solution: 450/5 = 90, so the least whole number above it is 91.\nShortcut: Divide, then round up, because the time bound is strict.\nExam Trap: 90 km/h takes exactly 5 hours, which is not less than 5.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35672,9 +35672,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q28",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many negative integers satisfy |x + 4| < 6?",
-      "answerText": "9",
-      "explanation": "Key Concept: The modulus gives an open interval; the word negative then restricts it.\nStep-by-Step Solution: The inequality means -10 < x < 2, and the negative integers there number 9.\nShortcut: Solve the interval first, then count only the negatives.\nExam Trap: Counting the whole interval includes zero and the positives.",
+      "prompt": "A storage room holds at most 750 kg. It already contains equipment weighing 70 kg, and 8 identical boxes are to be added. What is the greatest whole-number weight, in kilograms, that each box can have?",
+      "answerText": "85",
+      "explanation": "Key Concept: Take the equipment off the limit, then share what is left equally and round down.\nStep-by-Step Solution: 750 - 70 = 680 kg, and 680/8 = 85, so each box may weigh 85 kg.\nShortcut: Round down, because a fraction of a kilogram over the limit is still over it.\nExam Trap: 86 kg per box gives 758 kg, over the 750 kg limit.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35682,9 +35682,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q29",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "How many integers satisfy x^2 <= 16?",
-      "answerText": "9",
-      "explanation": "Key Concept: A square bound gives a modulus interval, closed when the inequality is non-strict.\nStep-by-Step Solution: |x| <= 4, so x runs from -4 to 4, giving 9 integers.\nShortcut: Both ends and zero are included.\nExam Trap: Counting only the nonzero values gives 8.",
+      "prompt": "A thermometer is accurate to within 8 degrees of the true reading x, meaning |x - 30| <= 8. What is the smallest whole-number reading above 30 that the thermometer cannot register?",
+      "answerText": "39",
+      "explanation": "Key Concept: Readings outside the tolerance band are the strict complement, so the first one sits past the edge.\nStep-by-Step Solution: The band ends at 38, and the smallest whole number above that is 39.\nShortcut: Step one past the edge of the band.\nExam Trap: 38 is still inside the band, exactly at its edge.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -35692,9 +35692,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-ineq-m2-q30",
       "topic": "Algebra — Inequalities",
       "qtype": "sa",
-      "prompt": "What is the largest integer satisfying 5x + 17 <= 47?",
-      "answerText": "6",
-      "explanation": "Key Concept: A non-strict inequality includes its boundary.\nStep-by-Step Solution: 5x <= 30, so x <= 6 and the largest integer is 6.\nShortcut: Non-strict keeps the boundary; strict would drop it.\nExam Trap: Subtracting one answers the strict version instead.",
+      "prompt": "Two consecutive whole numbers are multiplied together and the product has to be at most 110. What is the largest whole number the smaller of the two can be?",
+      "answerText": "10",
+      "explanation": "Key Concept: Write the product as n(n + 1) and find the largest n that stays within the limit.\nStep-by-Step Solution: n(n + 1) at n = 10 is 110, and at n = 11 it is 132, which is too big.\nShortcut: Step up until the product crosses the limit, then step back one.\nExam Trap: 11 overshoots the stated product.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -87434,7 +87434,7 @@ window.ORBIT_CONFIG = {
       "id": "alg-drill-q07",
       "topic": "Algebra & Functions",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 - 12x + 32 < 0?",
+      "prompt": "A courier firm pays each rider a fixed 12 hundred rupees a month and then loses 4 hundred rupees for every hour a rider is idle. If the rider's monthly take is negative for h idle hours, modelled as h^2 - 12h + 32, for how many whole-number idle hours is the take negative?",
       "options": [
         "5",
         "4",
@@ -87442,7 +87442,7 @@ window.ORBIT_CONFIG = {
         "2"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A monic quadratic is negative strictly between its roots.\nStep-by-Step Solution: The quadratic is (x - 6)^2 - 4 = (x - 8)(x - 4), so the inequality holds for 4 < x < 8. The integers are 5, 6 and 7: three of them.\nShortcut: Factor, then count strictly inside.\nExam Trap: Including the roots adds two, and they make the expression zero rather than negative.",
+      "explanation": "Key Concept: The take is a monic quadratic, so it is negative strictly between its two roots.\nStep-by-Step Solution: The expression factors as (h - 8)(h - 4), so it is negative for 4 < h < 8. The whole numbers there are 5, 6 and 7: three of them.\nShortcut: Factor, then count only the hours strictly inside the interval.\nExam Trap: Including the roots adds two, and at them the take is exactly zero rather than negative.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },

@@ -125,16 +125,21 @@ def build_algebra():
     )
 
     # ---- 7. inequalities -------------------------------------------------- #
+    # A situation rather than a bare quadratic: the drill keeps the same skill
+    # as the inequalities set, at the register the paper uses.
     k_ = 6
     b.mcq(
-        f"How many integers satisfy x^2 - {2 * k_}x + {k_ * k_ - 4} < 0?",
+        f"A courier firm pays each rider a fixed {2 * k_} hundred rupees a month and then loses 4 hundred "
+        f"rupees for every hour a rider is idle. If the rider's monthly take is negative for h idle "
+        f"hours, modelled as h^2 - {2 * k_}h + {k_ * k_ - 4}, for how many whole-number idle hours is the "
+        f"take negative?",
         3,
         pick(3, 4, 5, 2),
-        "A monic quadratic is negative strictly between its roots.",
-        f"The quadratic is (x - {k_})^2 - 4 = (x - {k_ + 2})(x - {k_ - 2}), so the inequality holds for "
-        f"{k_ - 2} < x < {k_ + 2}. The integers are {k_ - 1}, {k_} and {k_ + 1}: three of them.",
-        "Factor, then count strictly inside.",
-        "Including the roots adds two, and they make the expression zero rather than negative.",
+        "The take is a monic quadratic, so it is negative strictly between its two roots.",
+        f"The expression factors as (h - {k_ + 2})(h - {k_ - 2}), so it is negative for {k_ - 2} < h < "
+        f"{k_ + 2}. The whole numbers there are {k_ - 1}, {k_} and {k_ + 1}: three of them.",
+        "Factor, then count only the hours strictly inside the interval.",
+        "Including the roots adds two, and at them the take is exactly zero rather than negative.",
     )
 
     # ---- 8. logarithm ---------------------------------------------------- #
