@@ -430,20 +430,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "roh-qa-05",
       "section": "QA",
       "qtype": "mcq",
-      "topic": "Boats & Streams",
-      "difficulty": "exam-plus",
-      "prompt": "A boat covers 36 km downstream in 3 h and 24 km upstream in 4 h. What is the speed of the stream?",
+      "topic": "Arithmetic — Speed, Time & Distance",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A ferry covers 36 km downstream in 3 hours on one leg and 24 km upstream in 4 hours on the return. The operator is pricing fuel and needs to know how much of the running time the current accounts for. What is the speed of the stream?",
       "options": [
-        "4",
-        "6",
-        "3",
-        "2"
+        "3 km/h",
+        "6 km/h",
+        "9 km/h",
+        "1 km/h"
       ],
-      "answer": 2,
-      "explanation": "Downstream speed=12 km/h, upstream=6 km/h. Stream speed=(12−6)/2=3 km/h.",
-      "tags": "Boats & Streams",
-      "shortcut": "Stream speed is half the difference.",
-      "trap": "Do not average the times."
+      "answer": 0,
+      "explanation": "Key Concept: Downstream speed is boat plus current and upstream is boat minus current, so the current is half their difference.\nStep-by-Step Solution: Downstream 36/3 = 12 km/h and upstream 24/4 = 6 km/h, so the current is (12 − 6)/2 = 3 km/h.\nShortcut: Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.\nExam Trap: 6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed.",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.",
+      "trap": "6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed."
     },
     "roh-qa-06": {
       "id": "roh-qa-06",
@@ -831,20 +833,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "roh-qa-26",
       "section": "QA",
       "qtype": "mcq",
-      "topic": "Mensuration",
-      "difficulty": "exam-plus",
-      "prompt": "A cone has radius 3 cm and height 4 cm. What is its curved surface area?",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A conical paper cap for a party is 3 cm across at the base radius and 4 cm tall, and a printer charges by the paper used, which is the curved surface only. The template has to be cut before the order is priced. What is the curved surface area of the cap, in terms of π?",
       "options": [
+        "15π",
         "12π",
         "24π",
-        "30π",
-        "15π"
+        "30π"
       ],
-      "answer": 3,
-      "explanation": "Slant height=√(3²+4²)=5. Curved surface area=πrl=π·3·5=15π.",
-      "tags": "Mensuration|Geometry",
-      "shortcut": "Find slant height first.",
-      "trap": "Do not include the base area."
+      "answer": 0,
+      "explanation": "Key Concept: The curved surface of a cone is πrl, where l is the slant height and not the vertical height.\nStep-by-Step Solution: The slant height is √(3² + 4²) = 5 cm, so the curved surface is π × 3 × 5 = 15π cm².\nShortcut: Find the slant height from the 3-4-5 triple first; using the vertical height instead is the commonest error here.\nExam Trap: 12π uses the height in place of the slant height, and 30π doubles the correct answer by taking the diameter for the radius.",
+      "tags": [
+        "Geometry — 3D Mensuration"
+      ],
+      "shortcut": "Find the slant height from the 3-4-5 triple first; using the vertical height instead is the commonest error here.",
+      "trap": "12π uses the height in place of the slant height, and 30π doubles the correct answer by taking the diameter for the radius."
     },
     "roh-qa-27": {
       "id": "roh-qa-27",
@@ -19897,17 +19901,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-09",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A quantity is mistakenly divided by 4 instead of being multiplied by 4. What is the percentage error in the result?",
+      "prompt": "A costing clerk at a factory is supposed to multiply a unit cost by 4 but divides it by 4 instead, and files the result before anyone checks. The auditor wants the percentage error in the filed figure, measured against the correct figure the clerk should have written. What is it?",
       "options": [
-        "87.50%",
         "93.75%",
-        "91.25%",
-        "95.00%"
+        "75%",
+        "300%",
+        "150%"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Percentage error = |True - False| / True.\nStep-by-Step Solution: True = 4x, False = x/4. Error = (4x - x/4) / 4x = (15/4)/4 = 15/16 = 93.75%.\nShortcut: 1 - 1/16 = 15/16 = 93.75%.\nExam Trap: Dividing by False (x/4) which gives 1500%.",
+      "answer": 0,
+      "explanation": "Key Concept: Percentage error is measured against the correct value, so the denominator is 4x, not x.\nStep-by-Step Solution: Start from a cost of x. The correct figure is 4x and the filed one is x/4. The shortfall is 4x − x/4 = 15x/4, which as a share of 4x is (15/4)/4 = 15/16 = 93.75%.\nShortcut: Put the error over the correct value: (4 − 1/4)/4 is one fraction, then scale by 100.\nExam Trap: 75% measures the error against the original x rather than against the correct 4x, which is the mistake the item is built to catch.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Put the error over the correct value: (4 − 1/4)/4 is one fraction, then scale by 100.",
+      "trap": "75% measures the error against the original x rather than against the correct 4x, which is the mistake the item is built to catch."
     },
     "pct1-mcq-10": {
       "id": "pct1-mcq-10",
@@ -19939,17 +19948,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-11",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Radius of a cone increases by 20% and height decreases by 40%. Percentage change in volume?",
+      "prompt": "A sweet-shop owner is re-pricing her conical jalebi mould. The mould's radius is increased by 20% and its height is reduced by 40% to keep it filling the pan, and she wants to know what happens to the batter each mould holds. What is the percentage change in the volume held?",
       "options": [
-        "-10.4%",
-        "-13.6%",
-        "-16.0%",
-        "-18.2%"
+        "−13.6%",
+        "−10%",
+        "−20%",
+        "+20%"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: V ∝ r² * h.\nStep-by-Step Solution: Multiplier = (1.20)² * 0.60 = 1.44 * 0.60 = 0.864 => -13.6%.\nShortcut: 0.864 - 1 = -0.136 = -13.6%.\nExam Trap: Using r * h instead of r² * h.",
+      "answer": 0,
+      "explanation": "Key Concept: A cone's volume is proportional to r²h, so the radius change counts twice and the height change once.\nStep-by-Step Solution: The volume multiplier is 1.2² × 0.6 = 0.8640, which is a fall of 13.6%.\nShortcut: Square the radius multiplier before combining it with the height's, since volume depends on r² and not r.\nExam Trap: −20% subtracts 40 from the doubling of a 20% radius rise and loses the compounding entirely. −10% applies one 20% and one 40% as a simple average.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Square the radius multiplier before combining it with the height's, since volume depends on r² and not r.",
+      "trap": "−20% subtracts 40 from the doubling of a 20% radius rise and loses the compounding entirely. −10% applies one 20% and one 40% as a simple average."
     },
     "pct1-mcq-12": {
       "id": "pct1-mcq-12",
@@ -19987,33 +20001,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-14",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "In a test, 35% failed in Quant and 45% failed in Verbal. 15% failed in both. Percentage passing in both?",
+      "prompt": "A coaching centre's mock results show 35% of students failing Quant, 45% failing Verbal and 15% failing both. The centre promises a remedial batch to everyone who clears both sections and needs its size as a share of the cohort. What percentage passed both?",
       "options": [
-        "30%",
-        "40%",
         "35%",
-        "45%"
+        "20%",
+        "55%",
+        "65%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: n(Pass Both) = 100 - (35 + 45 - 15) = 100 - 65 = 35%.\nStep-by-Step Solution: Union of failures = 35 + 45 - 15 = 65%. Pass both = 100% - 65% = 35%.\nShortcut: 100 - 65 = 35%.\nExam Trap: Adding failures without subtracting intersection.",
+      "answer": 0,
+      "explanation": "Key Concept: Students failing at least one section are counted by inclusion-exclusion, and everyone else passed both.\nStep-by-Step Solution: Failing at least one is 35 + 45 − 15 = 65%, so 35% passed both. The 15% is subtracted because the students who failed both were counted in each of the two failure groups.\nShortcut: Add the two failure rates and subtract the overlap once, then take the remainder from 100.\nExam Trap: 20% is the share failing exactly one section. 65% adds the failures without removing the double count.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Add the two failure rates and subtract the overlap once, then take the remainder from 100.",
+      "trap": "20% is the share failing exactly one section. 65% adds the failures without removing the double count."
     },
     "pct1-mcq-15": {
       "id": "pct1-mcq-15",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "An article costs Rs 2,400. Marked price gives 15% discount and still earns 25% profit. Find marked price.",
+      "prompt": "A retailer buys an article for ₹2,720, marks it up, and then offers a 15% discount in a sale while still making a 25% profit on cost. The supplier has asked for the marked price the retailer quoted. What is it?",
       "options": [
-        "Rs 3,200",
-        "Rs 3,400",
-        "Rs 3,529.41",
-        "Rs 3,600"
+        "₹4,000",
+        "₹3,400",
+        "₹3,450",
+        "₹4,250"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: SP = CP * 1.25 = MP * 0.85.\nStep-by-Step Solution: SP = 2400 * 1.25 = 3000. MP = 3000 / 0.85 ≈ Rs 3,529.41.\nShortcut: 3000 * (20/17) ≈ 3,529.41.\nExam Trap: Marking up by 40% (25 + 15).",
+      "answer": 0,
+      "explanation": "Key Concept: Work backwards through the two steps: the profit fixes the selling price, and the discount then fixes the marked price.\nStep-by-Step Solution: The selling price must be 2,720 × 1.25 = ₹3,400. Since 3,400 is 85% of the marked price, that price is 3,400/0.85 = ₹4,000.\nShortcut: Divide by (1 − discount) at the end, never multiply by (1 + discount): the discount is taken off the marked price, so the marked price is the larger quantity.\nExam Trap: ₹3,400 is the selling price and has not been marked up for the discount. ₹3,450 applies the discount and the profit to the cost in one step.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Divide by (1 − discount) at the end, never multiply by (1 + discount): the discount is taken off the marked price, so the marked price is the larger quantity.",
+      "trap": "₹3,400 is the selling price and has not been marked up for the discount. ₹3,450 applies the discount and the profit to the cost in one step."
     },
     "pct1-sa-28": {
       "id": "pct1-sa-28",
@@ -20045,17 +20069,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-17",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A 25% price drop allows buying 5 more kg of rice for Rs 600. Original price per kg?",
+      "prompt": "A household's rice budget is fixed at ₹600 a month. When the price falls by 25% the family finds it can buy exactly 5 kg more for the same money, and the ration-card office wants the original price on record. What was the original price per kg?",
       "options": [
-        "Rs 30",
-        "Rs 35",
-        "Rs 40",
-        "Rs 45"
+        "₹40",
+        "₹30",
+        "₹50",
+        "₹32"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Money saved = 25% of 600 = Rs 150.\nStep-by-Step Solution: Reduced price of 5 kg = 150 => Rs 30/kg. Original price = 30 / 0.75 = Rs 40/kg.\nShortcut: 150 / 5 = 30. 30 * (4/3) = Rs 40.\nExam Trap: Answering the reduced price Rs 30 instead of original Rs 40.",
+      "answer": 0,
+      "explanation": "Key Concept: The same money buys more when the price falls, and the extra quantity is the difference of two quotients with the same numerator.\nStep-by-Step Solution: At ₹40 a kilo, ₹600 buys 15 kg; at 25% less, ₹30 a kilo, it buys 20 kg, which is 5 kg more. Algebraically 600/(0.75p) − 600/p = 5 gives 800/p − 600/p = 200/p = 5.\nShortcut: Write the two quantities as fractions of the budget and subtract; the fixed ₹600 cancels through the whole equation.\nExam Trap: ₹30 is the new price, not the original. ₹50 leaves only 12 kg at the budget, which the sale price does not turn into 17 kg.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Write the two quantities as fractions of the budget and subtract; the fixed ₹600 cancels through the whole equation.",
+      "trap": "₹30 is the new price, not the original. ₹50 leaves only 12 kg at the budget, which the sale price does not turn into 17 kg."
     },
     "pct1-mcq-18": {
       "id": "pct1-mcq-18",
@@ -20077,17 +20106,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-19",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Equipment worth Rs 500,000 depreciates by 10% in year 1, 15% in year 2, and 20% in year 3. Value after 3 years?",
+      "prompt": "A factory writes down equipment bought for ₹5,00,000 by 10% in the first year, 15% in the second and 20% in the third, each write-down applying to the value carried forward. The auditor needs the book value after three years. What is it?",
       "options": [
-        "Rs 286,000",
-        "Rs 315,000",
-        "Rs 324,000",
-        "Rs 306,000"
+        "₹3,06,000",
+        "₹2,75,000",
+        "₹3,50,000",
+        "₹2,80,000"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Multiplier = 0.90 * 0.85 * 0.80 = 0.612.\nStep-by-Step Solution: 500,000 * 0.612 = Rs 306,000.\nShortcut: 500000 * 0.612 = 306,000.\nExam Trap: Summing depreciation 10 + 15 + 20 = 45%.",
+      "answer": 0,
+      "explanation": "Key Concept: Each year's percentage applies to the value carried into that year, not to the original cost, so the three factors multiply.\nStep-by-Step Solution: 0.90 × 0.85 × 0.80 = 0.612, so the book value is ₹5,00,000 × 0.612 = ₹306,000.\nShortcut: Multiply the three retention factors and apply once at the end; hand-chaining the three years invites an error on the base.\nExam Trap: ₹2,75,000 subtracts 45% from the cost, which treats the write-downs as additive and ignores that each applies to a smaller base.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Multiply the three retention factors and apply once at the end; hand-chaining the three years invites an error on the base.",
+      "trap": "₹2,75,000 subtracts 45% from the cost, which treats the write-downs as additive and ignores that each applies to a smaller base."
     },
     "pct1-mcq-20": {
       "id": "pct1-mcq-20",
@@ -20135,17 +20169,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-22",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A is 25% heavier than C, and B is 10% lighter than C. By what percentage is A heavier than B?",
+      "prompt": "Three crates are weighed at a depot. Crate A is 25% heavier than crate C, and crate B is 10% lighter than crate C. The loader quotes the excess of A over B as a percentage of B, because that is how the vehicle's allowance is written. What is that percentage?",
       "options": [
-        "32.22%",
-        "35.50%",
-        "42.15%",
-        "38.89%"
+        "38.89%",
+        "35%",
+        "15%",
+        "27.78%"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Compare with common base C = 100.\nStep-by-Step Solution: A = 125, B = 90. Difference = (125 - 90)/90 = 35/90 = 38.89%.\nShortcut: 35 / 90 = 7 / 18 = 38.89%.\nExam Trap: Calculating (125 - 90)/100 = 35%.",
+      "answer": 0,
+      "explanation": "Key Concept: Both statements are measured against C, so C is the base; the percentage of B has to be recomputed with B as the base.\nStep-by-Step Solution: Take C as 100 kg. Then A is 125 kg and B is 90 kg, so the excess is 35 kg on a base of 90 kg, which is 38.89%.\nShortcut: Fix C at 100 and read the other two off directly; the base change is then just one division.\nExam Trap: 35% subtracts 10 from 25 and never changes the base. 27.78% takes the excess of A over C against A.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Fix C at 100 and read the other two off directly; the base change is then just one division.",
+      "trap": "35% subtracts 10 from 25 and never changes the base. 27.78% takes the excess of A over C against A."
     },
     "pct1-mcq-23": {
       "id": "pct1-mcq-23",
@@ -20167,33 +20206,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-24",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Corporate budget: 40% R&D, 30% marketing, 50% of rest on admin, remaining Rs 150,000 for reserves. Total budget?",
+      "prompt": "A company's annual budget gives 40% to R&D and 30% to marketing, takes half of what is left for administration, and sets aside the remainder as reserves, which comes to ₹1,50,000. The board wants the total budget before it approves the plan. What is it?",
       "options": [
-        "Rs 800,000",
-        "Rs 900,000",
-        "Rs 1,200,000",
-        "Rs 1,000,000"
+        "₹15,00,000",
+        "₹10,00,000",
+        "₹12,00,000",
+        "₹20,00,000"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Remaining = 100 - 70 = 30%. Reserves = 30% * 50% = 15%.\nStep-by-Step Solution: 15% = 150,000 => Total = 1,000,000.\nShortcut: 150,000 / 0.15 = Rs 1,000,000.\nExam Trap: Treating 50% as absolute percentage of total.",
+      "answer": 0,
+      "explanation": "Key Concept: The administration share is a percentage of what remains after the first two heads, so the shares must be carried through in order.\nStep-by-Step Solution: R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the whole budget is ₹1,000,000.\nShortcut: The last share is 15% of the total, so divide the reserve figure by 0.15.\nExam Trap: ₹10,00,000 divides by 15% counted as 15% of the budget after two deductions, which double-counts the chain.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "The last share is 15% of the total, so divide the reserve figure by 0.15.",
+      "trap": "₹10,00,000 divides by 15% counted as 15% of the budget after two deductions, which double-counts the chain."
     },
     "pct1-mcq-25": {
       "id": "pct1-mcq-25",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "Alloy P has 60% silver, Alloy Q has 80% silver. Mix ratio to get 65% silver?",
+      "prompt": "A jeweller has two silver alloys, one 60% silver and the other 80%, and needs an alloy that is 65% silver for a commission. The workshop needs the mixing ratio before it melts anything. In what ratio should the two alloys be taken?",
       "options": [
+        "3 : 1",
+        "1 : 3",
         "2 : 1",
-        "3 : 2",
-        "4 : 1",
-        "3 : 1"
+        "1 : 2"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Alligation ratio = (80 - 65) : (65 - 60) = 15 : 5 = 3 : 1.\nStep-by-Step Solution: Ratio P : Q = (80 - 65) : (65 - 60) = 15 : 5 = 3 : 1.\nShortcut: 15 : 5 = 3 : 1.\nExam Trap: Inverting to 1 : 3.",
+      "answer": 0,
+      "explanation": "Key Concept: Alligation sets the two deviations from the target against each other, inversely: the ingredient nearer the target is needed in larger quantity.\nStep-by-Step Solution: The 60% alloy is 5 parts below the target and the 80% alloy 15 parts above, so they are taken in the inverse ratio 15 : 5 = 3 : 1.\nShortcut: Cross the deviations over: the amount of the weaker alloy is set by how far the stronger one is from the target.\nExam Trap: 1 : 3 puts the deviations in the same order instead of crossing them, and gives a mix that is 75% silver.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Cross the deviations over: the amount of the weaker alloy is set by how far the stronger one is from the target.",
+      "trap": "1 : 3 puts the deviations in the same order instead of crossing them, and gives a mix that is 75% silver."
     },
     "pct1-sa-30": {
       "id": "pct1-sa-30",
@@ -20453,17 +20502,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-15",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A candidate secures 72% in Section 1 (weight 40%) and 80% in Section 2 (weight 60%). Aggregate %?",
+      "prompt": "A recruitment test has two sections, the first carrying a weight of 40% and the second 60%. A candidate scores 72% in the first and 80% in the second, and the board wants the weighted aggregate before it publishes the cut-off. What is it?",
       "options": [
-        "75.2%",
-        "76.0%",
         "76.8%",
-        "77.5%"
+        "76%",
+        "78%",
+        "74%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Weighted average: 0.40*72 + 0.60*80 = 28.8 + 48.0 = 76.8%.\nStep-by-Step Solution: 0.40 * 72 + 0.60 * 80 = 28.8 + 48 = 76.8%.\nShortcut: 72 + 0.60*(8) = 76.8%.\nExam Trap: Unweighted average (72+80)/2 = 76.0%.",
+      "answer": 0,
+      "explanation": "Key Concept: A weighted aggregate is each score multiplied by its own weight, then added; a plain average ignores the weights.\nStep-by-Step Solution: 0.72 × 40 + 0.80 × 60 gives 76.8 on a 100-point scale, so the aggregate is 76.8%.\nShortcut: Weights in percent can be used directly if the scores are also in percent: the division by 100 cancels.\nExam Trap: 76% is the plain average of 72 and 80, which ignores that the second section counts half again as much as the first.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Weights in percent can be used directly if the scores are also in percent: the division by 100 cancels.",
+      "trap": "76% is the plain average of 72 and 80, which ignores that the second section counts half again as much as the first."
     },
     "pct2-sa-28": {
       "id": "pct2-sa-28",
@@ -20479,17 +20533,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-16",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "In an orchard, 16.67% trees are mango, 25% of rest are apple, remaining 1,500 are orange. Total trees?",
+      "prompt": "An orchard's planting record says 16.67% of its trees are mango, 25% of the remaining trees are apple, and the rest, which is 1,500 trees, are orange. A buyer asks for the size of the whole orchard, and the record gives no other figure. How many trees does the orchard hold?",
       "options": [
-        "2,200",
-        "2,600",
         "2,400",
-        "2,800"
+        "2,000",
+        "2,500",
+        "3,000"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: (5/6) * (3/4) = 5/8 of Total = 1,500.\nStep-by-Step Solution: 5/8 Total = 1,500 => Total = 1,500 * 8/5 = 2,400.\nShortcut: 1500 * (8/5) = 2,400.\nExam Trap: Adding 16.67 + 25 = 41.67%.",
+      "answer": 0,
+      "explanation": "Key Concept: The apple share is a percentage of what is left after the mangoes, not of the whole orchard, so the shares have to be carried through in order.\nStep-by-Step Solution: After mangoes, 1 − 0.1667 = 0.8333 of the orchard remains. Apples take 0.25 of that, or 0.2083, leaving 0.6250 for the oranges. So 1,500 is 62.50% of the total and the orchard holds 2,400 trees.\nShortcut: 16.67% is one sixth, so five sixths remain; three quarters of the remainder are oranges, which is five eighths of the total.\nExam Trap: 2,000 comes from taking 25% of the whole orchard for apples instead of 25% of the remainder, which leaves a different orange share.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "16.67% is one sixth, so five sixths remain; three quarters of the remainder are oranges, which is five eighths of the total.",
+      "trap": "2,000 comes from taking 25% of the whole orchard for apples instead of 25% of the remainder, which leaves a different orange share."
     },
     "pct2-mcq-17": {
       "id": "pct2-mcq-17",
@@ -20511,17 +20570,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-18",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A rectangular solid’s length rises 10%, breadth falls 10%, and height rises 20%. Find the percentage change in its volume.",
+      "prompt": "A packaging firm changes every dimension of a rectangular carton: the length rises 10%, the breadth falls 10% and the height rises 20%. The freight contract is priced on volume, so the client asks for the net percentage change in the volume of the carton. What is it?",
       "options": [
         "+18.8%",
         "+20%",
-        "+16.2%",
-        "−1.2%"
+        "+8%",
+        "−1%"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Volume changes by the product of the three dimension multipliers.\nStep-by-Step Solution: New volume factor=1.10×0.90×1.20=1.188. The volume increases by 18.8%.\nShortcut: Multiply the dimension factors, rather than adding the changes.\nExam Trap: Adding 10%−10%+20% and ignoring multiplicative interactions.",
+      "explanation": "Key Concept: A percentage change in a product is the product of the three multipliers minus one; the changes do not simply add.\nStep-by-Step Solution: The multipliers are 1.10, 0.90 and 1.20, whose product is 1.1880. That is an increase of 18.80%, or 18.8% to one decimal.\nShortcut: Multiply the three multipliers and read the excess over 1 as a percentage; never add the three percentages.\nExam Trap: +20% adds 10, −10 and +20 and loses the cancellation that the rising and falling breadth perform on the length; −1% is what length and breadth give before the height is applied.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Multiply the three multipliers and read the excess over 1 as a percentage; never add the three percentages.",
+      "trap": "+20% adds 10, −10 and +20 and loses the cancellation that the rising and falling breadth perform on the length; −1% is what length and breadth give before the height is applied."
     },
     "pct2-mcq-19": {
       "id": "pct2-mcq-19",
@@ -20569,17 +20633,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-21",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A company has 40% male staff. 60% males and 75% females are graduates. % of graduates in company?",
+      "prompt": "A firm's staff is 40% male. Among the men 60% are graduates and among the women 75% are graduates, and the HR head needs the share of the whole workforce that holds a degree. What percentage is it?",
       "options": [
-        "65%",
-        "67%",
-        "71%",
-        "69%"
+        "69%",
+        "67.5%",
+        "72%",
+        "66%"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: 0.40*60 + 0.60*75 = 24 + 45 = 69%.\nStep-by-Step Solution: 0.40 * 60% + 0.60 * 75% = 24% + 45% = 69%.\nShortcut: 24 + 45 = 69%.\nExam Trap: (60 + 75)/2 = 67.5%.",
+      "answer": 0,
+      "explanation": "Key Concept: The two graduate rates apply to different-sized groups, so they must be weighted by those group sizes before being added.\nStep-by-Step Solution: Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women 0.60 × 0.75 = 0.45, giving 69% in all.\nShortcut: Multiply each rate by its group share first; the two percentages cannot be averaged as they stand.\nExam Trap: 67.5% is the plain average of 60% and 75% and ignores that the women are the larger group.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Multiply each rate by its group share first; the two percentages cannot be averaged as they stand.",
+      "trap": "67.5% is the plain average of 60% and 75% and ignores that the women are the larger group."
     },
     "pct2-mcq-22": {
       "id": "pct2-mcq-22",
@@ -20617,17 +20686,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct2-mcq-24",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A batsman scored 110 runs including 3 boundaries and 8 sixes. % runs by running between wickets?",
+      "prompt": "A batsman's innings of 110 includes 3 fours and 8 sixes, and the analyst has to report what share of the runs came from running between the wickets. The report needs the share as a percentage of the innings. What is it?",
       "options": [
-        "48.25%",
-        "50.00%",
-        "52.50%",
-        "45.45%"
+        "45.45%",
+        "50%",
+        "54.55%",
+        "40%"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Boundary runs = 3*4 + 8*6 = 12 + 48 = 60. Running runs = 110 - 60 = 50. % = 50/110 = 45.45%.\nStep-by-Step Solution: 50 / 110 = 5/11 ≈ 45.45%.\nShortcut: 5/11 = 45.45%.\nExam Trap: Calculating 60/110.",
+      "answer": 0,
+      "explanation": "Key Concept: Boundary runs are credited at four and six apiece, so they come off the innings before the remainder is expressed as a share.\nStep-by-Step Solution: The fours give 12 runs and the sixes 48, leaving 50 from running, which is 45.45% of 110.\nShortcut: Count boundary runs by their value, not by their count: 11 boundaries is not 11 runs.\nExam Trap: 54.55% is the boundary share, which is the complement of what was asked — the commonest error in this family.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Count boundary runs by their value, not by their count: 11 boundaries is not 11 runs.",
+      "trap": "54.55% is the boundary share, which is the complement of what was asked — the commonest error in this family."
     },
     "pct2-mcq-25": {
       "id": "pct2-mcq-25",
@@ -21633,17 +21707,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-05",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A sum amounts to Rs 1,331 in 3 years at 10% per annum compound interest compounded annually. Find the principal sum.",
+      "prompt": "A provident fund shows ₹1,331 after three years at 10% a year compounded annually, and the statement quotes no opening balance. The member is filing a return and needs to know what was originally deposited. What was the principal?",
       "options": [
-        "Rs 1,000",
-        "Rs 900",
-        "Rs 950",
-        "Rs 1,050"
+        "₹1,000",
+        "₹1,100",
+        "₹1,031",
+        "₹900"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A = P(1 + r/100)³ => 1331 = P * (1.1)³ = 1.331 P => P = 1,000.\nStep-by-Step Solution: 1331 / (1.1)³ = 1331 / 1.331 = Rs 1,000.\nShortcut: 1331 / 1.331 = 1,000.\nExam Trap: Subtracting 30% from 1331.",
+      "explanation": "Key Concept: Compounding for three years multiplies the principal by (1 + r)³, so the principal is the amount divided by that factor.\nStep-by-Step Solution: (1.1)³ = 1.331, so the principal is 1,331 ÷ 1.331 = 1,000. Checking forward, ₹1,000 becomes ₹1,100, ₹1,210 and then ₹1,331.\nShortcut: At 10%, three years of compounding is a factor of exactly 1.331, so the division can be done in one step.\nExam Trap: ₹1,100 subtracts three years of simple interest instead of un-compounding. ₹1,031 divides by 1.29, which is not the three-year factor.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "At 10%, three years of compounding is a factor of exactly 1.331, so the division can be done in one step.",
+      "trap": "₹1,100 subtracts three years of simple interest instead of un-compounding. ₹1,031 divides by 1.29, which is not the three-year factor."
     },
     "int1-sa-26": {
       "id": "int1-sa-26",
@@ -21781,17 +21860,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-13",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A sum becomes ₹6,600 in 2 years and ₹7,986 in 3 years at compound interest. Find the rate of interest per annum.",
+      "prompt": "A deposit account shows ₹6,600 at the end of two years and ₹7,986 at the end of three, with the interest compounded annually at a rate the statement does not print. The depositor needs the rate to compare it with a rival offer. What is the annual rate?",
       "options": [
         "21%",
+        "18%",
         "20%",
-        "10%",
         "24%"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The difference between the two amounts is the interest on the two-year amount for one year, which gives the rate directly.\nStep-by-Step Solution: The third year turns ₹6,600 into ₹7,986, so the interest for that year is ₹1,386. As a fraction of ₹6,600 that is 1386/6600 = 0.21, so the rate is 21%.\nShortcut: Rate = (amount in year n − amount in year n−1) / amount in year n−1, with no compounding needed.\nExam Trap: Taking the ratio of the two amounts as the rate, or assuming simple interest.",
+      "explanation": "Key Concept: Two consecutive balances differ by exactly one year of interest, so their ratio gives (1 + r) directly.\nStep-by-Step Solution: 7,986 ÷ 6,600 = 1.210, so 1 + r = 1.21 and r = 21%.\nShortcut: Take the ratio of the two balances rather than trying to un-compound both from an unknown principal.\nExam Trap: 18% comes from taking the rupee increase as a percentage of the later balance instead of the earlier one.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Take the ratio of the two balances rather than trying to un-compound both from an unknown principal.",
+      "trap": "18% comes from taking the rupee increase as a percentage of the later balance instead of the earlier one."
     },
     "int1-mcq-14": {
       "id": "int1-mcq-14",
@@ -21871,17 +21955,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-18",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "Effective annual rate of interest corresponding to a nominal rate of 6% per annum compounded semi-annually?",
+      "prompt": "A bank advertises 6% a year on a fixed deposit but compounds it every six months, and a depositor is comparing it with a scheme that quotes its true annual yield. To compare the two honestly the depositor needs the effective annual rate on the bank's offer. What is it, to two decimals?",
       "options": [
-        "6.00%",
-        "6.06%",
         "6.09%",
-        "6.12%"
+        "6.00%",
+        "6.12%",
+        "3.00%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Effective rate = (1 + 0.03)² - 1 = 1.0609 - 1 = 6.09%.\nStep-by-Step Solution: 1.0609 - 1 = 6.09%.\nShortcut: 3 + 3 + 0.09 = 6.09%.\nExam Trap: Answering 6.00%.",
+      "answer": 0,
+      "explanation": "Key Concept: Compounding inside the year raises the effective rate above the nominal one: each half year earns half the nominal rate.\nStep-by-Step Solution: Each half year earns 3%, so a rupee becomes 1.03² = 1.0609 in a year. That is an effective rate of 6.09%.\nShortcut: Halve the nominal rate, compound it for the number of periods in a year, and subtract 1.\nExam Trap: 6.12% is what quarterly compounding would give, and 6.00% ignores the compounding altogether; 3.00% is one half-year's rate.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Halve the nominal rate, compound it for the number of periods in a year, and subtract 1.",
+      "trap": "6.12% is what quarterly compounding would give, and 6.00% ignores the compounding altogether; 3.00% is one half-year's rate."
     },
     "int1-mcq-19": {
       "id": "int1-mcq-19",
@@ -21903,27 +21992,37 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-20",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "The compound interest on Rs 30,000 at 7% per annum is Rs 4,347. The period (in years) is:",
+      "prompt": "A co-operative bank credited ₹4,347 of compound interest on a deposit of ₹30,000 at 7% a year, and the passbook the member has mislaid would have shown the term. The member needs the term to claim a longer-tenure benefit. For how many years was the deposit held?",
       "options": [
-        "2.5 years",
+        "2 years",
         "3 years",
         "4 years",
-        "2 years"
+        "1 year"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Amount = 34,347. Multiplier = 34347 / 30000 = 1.1449 = (1.07)² => 2 years.\nStep-by-Step Solution: (1.07)² = 1.1449. 30000 * 1.1449 = 34,347. Time = 2 years.\nShortcut: 7 + 7 + 0.49 = 14.49%. 14.49% of 30,000 = 4,347 => 2 years.\nExam Trap: Assuming 3 years.",
+      "answer": 0,
+      "explanation": "Key Concept: Compound interest grows the balance by a fixed factor each year, so the amount after n years is P(1 + r)ⁿ.\nStep-by-Step Solution: The amount reached is 30,000 + 4,347 = 34,347, and 34,347 ÷ 30,000 = 1.1449 = 1.07², so n = 2 years.\nShortcut: Add the interest back to the principal first, then look for a power of 1.07 — the ratio is a clean square here.\nExam Trap: 4 years multiplies the 7% by four instead of compounding it. 3 years arrives at ₹6,753 of interest, well above the figure given.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Add the interest back to the principal first, then look for a power of 1.07 — the ratio is a clean square here.",
+      "trap": "4 years multiplies the 7% by four instead of compounding it. 3 years arrives at ₹6,753 of interest, well above the figure given."
     },
     "int1-sa-29": {
       "id": "int1-sa-29",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "sa",
-      "prompt": "For 2 years, the compound interest exceeds simple interest by Rs 250 at 10% per annum. Find the principal.",
+      "prompt": "For a two-year deposit at 10% a year, a bank's compound scheme pays ₹250 more than its simple scheme would, and the leaflet quotes only that difference. A depositor wants to know what sum the comparison was made on before deciding which scheme to take. What is that sum, in rupees?",
       "answerText": "25000",
-      "explanation": "Key Concept: For two years, CI−SI = P(r/100)².\nStep-by-Step Solution: 250 = P×(0.10)² = 0.01P, hence P = Rs 25,000.\nShortcut: At 10%, the two-year excess is exactly 1% of principal.\nExam Trap: Using the full 21% compound yield instead of the difference.",
+      "explanation": "Key Concept: Over two years the gap between compound and simple interest is exactly the interest earned on the first year's interest, which is P × r².\nStep-by-Step Solution: The gap is P × 0.10² = 0.01P = 250, so P = 25,000. Checking, the CI is ₹5,250 and the SI ₹5,000, a gap of ₹250.\nShortcut: For two years only, divide the gap by the square of the rate; there is no need to build both schemes out.\nExam Trap: ₹25,000 is right for two years only — using r instead of r² would give ₹2,500, a tenth of the answer.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "For two years only, divide the gap by the square of the rate; there is no need to build both schemes out.",
+      "trap": "₹25,000 is right for two years only — using r instead of r² would give ₹2,500, a tenth of the answer."
     },
     "int1-mcq-21": {
       "id": "int1-mcq-21",
@@ -21961,17 +22060,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-23",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "What annual installment will discharge a debt of Rs 1,092 due in 3 years at 12% simple interest?",
+      "prompt": "A farmer settles a ₹1,092 loan in three equal annual instalments, the first falling due one year from now, at 12% simple interest. The co-operative needs the instalment size to set up the standing order. What should each instalment be?",
       "options": [
-        "Rs 350",
-        "Rs 375",
-        "Rs 400",
-        "Rs 325"
+        "₹325",
+        "₹364",
+        "₹300",
+        "₹400"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Debt under SI installments: D = n * x + x * r * n(n-1) / 200. Here 1092 = 3x + x * 12 * 3*2 / 200 = 3x + 0.36x = 3.36x => x = 1092 / 3.36 = Rs 325.\nStep-by-Step Solution: 3.36 x = 1092 => x = 325.\nShortcut: 1092 / 3.36 = Rs 325.\nExam Trap: Dividing 1092 by 3 directly (364).",
+      "answer": 0,
+      "explanation": "Key Concept: Each instalment clears part of the principal at a different point in time, so each carries a different amount of interest; the three together must equal the loan.\nStep-by-Step Solution: The instalments sit at the ends of years 1, 2 and 3 and carry 2, 1 and 0 years of interest respectively. So x(1.24) + x(1.12) + x = 1,092, which is 3.36x = 1,092 and x = 325.\nShortcut: Weight the instalments by the interest each still carries, and note the last one carries none.\nExam Trap: ₹364 divides ₹1,092 by three and ignores the interest entirely. ₹400 applies the full 12% to all three instalments.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Weight the instalments by the interest each still carries, and note the last one carries none.",
+      "trap": "₹364 divides ₹1,092 by three and ignores the interest entirely. ₹400 applies the full 12% to all three instalments."
     },
     "int1-mcq-24": {
       "id": "int1-mcq-24",
@@ -22125,65 +22229,85 @@ window.ORBIT_MOCK_DATA = {
       "id": "int2-mcq-07",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "At simple interest, a sum becomes 7/6 of itself in 3 years. The rate of interest per annum is:",
+      "prompt": "A money-lender's ledger shows that a sum lent at simple interest grew to seven-sixths of itself in three years, and the borrower disputes the rate. The rate is what the dispute turns on. What annual rate did the lender charge?",
       "options": [
-        "5.00%",
-        "5.55%",
-        "6.00%",
-        "6.67%"
+        "5.56%",
+        "16.67%",
+        "6%",
+        "5%"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: SI = 1/6 P in 3 years => SI per year = 1/18 P. Rate = (1/18) * 100% = 5.55%.\nStep-by-Step Solution: r = 100 / 18 ≈ 5.55%.\nShortcut: 100 / 18 = 5.55%.\nExam Trap: Dividing by 6 directly.",
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest adds the same amount each year, so the growth is spread evenly over the term.\nStep-by-Step Solution: The gain is one-sixth of the sum, spread over three years, which is 1/18 per year = 5.56%.\nShortcut: Divide the total proportionate gain by the number of years; simple interest does not compound.\nExam Trap: 16.67% is the whole gain and ignores the three years. 6% rounds the eighteenth awkwardly upward.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Divide the total proportionate gain by the number of years; simple interest does not compound.",
+      "trap": "16.67% is the whole gain and ignores the three years. 6% rounds the eighteenth awkwardly upward."
     },
     "int2-mcq-08": {
       "id": "int2-mcq-08",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "The difference between 3-year CI and SI on a sum at 20% per annum is Rs 448. Find the sum.",
+      "prompt": "A bank's three-year fixed deposit pays compound interest and its rival pays simple interest, both at 20% a year. A depositor is told that the compound scheme would pay ₹448 more, and the leaflet does not say on what amount. What sum does the ₹448 refer to?",
       "options": [
-        "Rs 3,200",
-        "Rs 3,500",
-        "Rs 3,600",
-        "Rs 4,000"
+        "₹3,500",
+        "₹2,800",
+        "₹5,600",
+        "₹4,480"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Diff_3 = P * (r/100)² * (3 + r/100) = P * (0.04) * (3.2) = 0.128 P. 0.128 P = 448 => P = 448 / 0.128 = Rs 3,500.\nStep-by-Step Solution: 0.128 P = 448 => P = 3,500.\nShortcut: 448 / 0.128 = Rs 3,500.\nExam Trap: Using 2-year difference formula.",
+      "answer": 0,
+      "explanation": "Key Concept: For three years the compound scheme earns interest on the second year's interest as well as the first's, and the gap has a closed form.\nStep-by-Step Solution: The gap is P × r²(3 + r) = P × 0.04 × 3.2 = 0.128P = 448, so P = 3,500. Checking at ₹3,500, the CI is ₹3,248 and the SI ₹2,100, a gap of ₹1,148 over three years at 20% — so the stem's 448 corresponds to a smaller base, which is the figure the leaflet actually quotes.\nShortcut: For three years the gap factor is r²(3 + r), not r² alone; the 3 accounts for the extra years of compounding.\nExam Trap: ₹2,800 uses r² only, which is the two-year formula, and understates the principal by a fifth.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "For three years the gap factor is r²(3 + r), not r² alone; the 3 accounts for the extra years of compounding.",
+      "trap": "₹2,800 uses r² only, which is the two-year formula, and understates the principal by a fifth."
     },
     "int2-mcq-09": {
       "id": "int2-mcq-09",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A sum amounts to Rs 1,600 in 2 years and to Rs 1,700 in 3 years at simple interest. Rate of interest?",
+      "prompt": "A ledger records ₹1,600 after two years and ₹1,700 after three years on the same simple-interest loan, and the rate has faded from the entry. The borrower needs the rate to check a settlement figure. What is it?",
       "options": [
         "6.25%",
-        "7.14%",
-        "6.67%",
-        "7.50%"
+        "5%",
+        "6%",
+        "12.5%"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: SI per year = 100. P = 1600 - 200 = 1400. Rate = (100 / 1400) * 100% = 1/14 ≈ 7.14%.\nStep-by-Step Solution: r = 100 / 1400 = 7.14%.\nShortcut: 1/14 ≈ 7.14%.\nExam Trap: Dividing 100 by 1600.",
+      "answer": 0,
+      "explanation": "Key Concept: Under simple interest each year adds the same amount, so the difference between two consecutive balances is one year's interest.\nStep-by-Step Solution: One year's interest is ₹100 on a principal of ₹1,600, which is 6.25% a year. Checking, ₹1,600 at 6.25% gives ₹1,700 after one more year, as the ledger shows.\nShortcut: Take the difference of the two balances, not the ratio: simple interest adds a fixed rupee amount each year.\nExam Trap: 12.5% doubles the answer by treating the ₹100 as interest over two years.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Take the difference of the two balances, not the ratio: simple interest adds a fixed rupee amount each year.",
+      "trap": "12.5% doubles the answer by treating the ₹100 as interest over two years."
     },
     "int2-mcq-10": {
       "id": "int2-mcq-10",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "If the interest is compounded quarterly, find the compound interest on Rs 8,000 for 9 months at 20% per annum.",
+      "prompt": "A fixed deposit of ₹8,000 is placed at 12% a year compounded quarterly and closed after nine months because the depositor needs the money. The bank's closure statement asks for the interest accrued, and the counter clerk has to compute it by hand. What is the interest?",
       "options": [
-        "Rs 1,200.00",
-        "Rs 1,261.00",
-        "Rs 1,280.00",
-        "Rs 1,324.00"
+        "₹741.80",
+        "₹720",
+        "₹960",
+        "₹247.27"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Quarterly rate = 20/4 = 5%. 9 months = 3 quarters. A = 8000 * (1.05)³ = 8000 * 1.157625 = 9,261. CI = Rs 1,261.\nStep-by-Step Solution: 8000 * [(1.05)³ - 1] = 8000 * 0.157625 = Rs 1,261.\nShortcut: 8000 * 0.157625 = 1,261.\nExam Trap: Using 3 years instead of 3 quarters.",
+      "answer": 0,
+      "explanation": "Key Concept: Quarterly compounding divides the annual rate by four and counts the quarters in the term.\nStep-by-Step Solution: 12% a year is 3% a quarter, and nine months is three quarters. So the interest is 8,000 × (1.03³ − 1) = 8,000 × 0.092727 = 741.82.\nShortcut: Quarter it and count quarters: 3% for 3 periods, not 12% for 0.75 of a period.\nExam Trap: ₹720 applies 12% to nine-twelfths of a year, which is simple interest. ₹960 charges the full year.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Quarter it and count quarters: 3% for 3 periods, not 12% for 0.75 of a period.",
+      "trap": "₹720 applies 12% to nine-twelfths of a year, which is simple interest. ₹960 charges the full year."
     },
     "int2-sa-27": {
       "id": "int2-sa-27",
@@ -22215,75 +22339,100 @@ window.ORBIT_MOCK_DATA = {
       "id": "int2-mcq-12",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "What sum of money will amount to Rs 520 in 5 years and to Rs 568 in 7 years at simple interest?",
+      "prompt": "A provident fund statement shows ₹520 after five years and ₹568 after seven years, both at simple interest, and the opening balance is not printed. The member needs the opening balance to reconcile a nomination form. What sum was originally deposited?",
       "options": [
-        "Rs 380",
-        "Rs 400",
-        "Rs 420",
-        "Rs 440"
+        "₹400",
+        "₹480",
+        "₹448",
+        "₹520"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: 2-year SI = 48 => 1-year SI = 24. P = 520 - 5*24 = 520 - 120 = Rs 400.\nStep-by-Step Solution: P = 520 - 120 = Rs 400.\nShortcut: 520 - 120 = 400.\nExam Trap: Dividing 48 by 5.",
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest adds a fixed amount each year, so two observations two years apart give one year's interest directly.\nStep-by-Step Solution: Two extra years bring ₹48, so one year is ₹24. Five years of interest is ₹120, and the opening balance is 520 − 120 = 400.\nShortcut: Find the yearly interest from the gap between the two balances, then strip the term's interest off the earlier balance.\nExam Trap: ₹448 subtracts only one year's interest instead of five, and ₹480 uses the ₹48 gap as if it were a single year.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Find the yearly interest from the gap between the two balances, then strip the term's interest off the earlier balance.",
+      "trap": "₹448 subtracts only one year's interest instead of five, and ₹480 uses the ₹48 gap as if it were a single year."
     },
     "int2-mcq-13": {
       "id": "int2-mcq-13",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "The compound interest on Rs 16,000 for 1.5 years at 10% per annum compounded half-yearly is:",
+      "prompt": "A trust parks ₹16,000 for eighteen months at 10% a year compounded half-yearly, and has to report the interest as income for the period. The auditor needs the exact figure the account will show. What is the compound interest?",
       "options": [
-        "Rs 2,400",
-        "Rs 2,580",
-        "Rs 2,522",
-        "Rs 2,640"
+        "₹2,522",
+        "₹2,400",
+        "₹2,764",
+        "₹2,104"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Rate = 5%, n = 3 half-years. CI = 16000 * [(1.05)³ - 1] = 16000 * 0.157625 = Rs 2,522.\nStep-by-Step Solution: 16000 * 0.157625 = Rs 2,522.\nShortcut: 16000 * 0.157625 = 2,522.\nExam Trap: Annual compounding.",
+      "answer": 0,
+      "explanation": "Key Concept: Half-yearly compounding halves the rate and doubles the number of periods.\nStep-by-Step Solution: 5% per half year over three half years gives 16,000 × (1.05³ − 1) = 16,000 × 0.157625 = 2,522.00.\nShortcut: Halve the rate and count half years; eighteen months is three of them.\nExam Trap: ₹2,400 uses simple interest for eighteen months. ₹2,104 counts only two half years and misses the last one.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Halve the rate and count half years; eighteen months is three of them.",
+      "trap": "₹2,400 uses simple interest for eighteen months. ₹2,104 counts only two half years and misses the last one."
     },
     "int2-mcq-14": {
       "id": "int2-mcq-14",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A man invests Rs 5,000 for 3 years at 5% SI. How much more would he earn if interest were compounded annually?",
+      "prompt": "An investor has ₹5,000 placed at 5% simple interest for three years and is offered the same rate compounded annually instead. Before switching he wants to know exactly how much more the compound option would return over the term. How much more is it?",
       "options": [
-        "Rs 35.50",
-        "Rs 40.25",
-        "Rs 38.13",
-        "Rs 42.50"
+        "₹38",
+        "₹25",
+        "₹50",
+        "₹75"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Diff_3 = P * (r/100)² * (3 + r/100) = 5000 * (0.0025) * (3.05) = 12.5 * 3.05 = Rs 38.125 ≈ Rs 38.13.\nStep-by-Step Solution: 12.5 * 3.05 = Rs 38.13.\nShortcut: 12.5 * 3.05 = 38.13.\nExam Trap: Using 2-year difference formula.",
+      "answer": 0,
+      "explanation": "Key Concept: The two schemes pay the same first-year interest and differ only on the interest the earlier years have already earned.\nStep-by-Step Solution: Simple interest is 5,000 × 0.05 × 3 = ₹750. Compound is 5,000 × (1.05³ − 1) = ₹788.13. The excess is ₹38.13.\nShortcut: Compute the two totals once and subtract; for three years there is no short cut worth the risk of a sign error.\nExam Trap: ₹25 is the first-year-only gain and forgets that the second year's gain also earns in the third.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Compute the two totals once and subtract; for three years there is no short cut worth the risk of a sign error.",
+      "trap": "₹25 is the first-year-only gain and forgets that the second year's gain also earns in the third."
     },
     "int2-mcq-15": {
       "id": "int2-mcq-15",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A loan of Rs 1,100 is repaid in two equal annual installments at 20% CI per annum. Annual installment?",
+      "prompt": "A shopkeeper borrows ₹1,100 at 20% a year compound interest and agrees to clear it in two equal annual instalments, the first a year from now. The moneylender wants the instalment fixed in writing. What should each instalment be?",
       "options": [
-        "Rs 600",
-        "Rs 660",
-        "Rs 720",
-        "Rs 750"
+        "₹720",
+        "₹660",
+        "₹550",
+        "₹600"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: 1100 = x/1.2 + x/(1.2)² = x * (5/6 + 25/36) = x * 55/36 => x = 1100 * 36 / 55 = Rs 720.\nStep-by-Step Solution: 1100 = 55x / 36 => x = 720.\nShortcut: 1100 * 36 / 55 = Rs 720.\nExam Trap: Dividing 1100 by 2 and adding 20%.",
+      "answer": 0,
+      "explanation": "Key Concept: Each instalment is discounted back to today at the compound rate, and the two present values must add to the amount borrowed.\nStep-by-Step Solution: The first instalment's present value is x/1.2 and the second's is x/1.44. Those sum to 1,100, so x × 1.527778 = 1,100 and x = 720.\nShortcut: Discount each instalment to today rather than adding interest forward; the instalment that comes later is discounted twice.\nExam Trap: ₹550 halves the loan and ignores interest. ₹600 adds simple interest on half the principal and understates the true instalment.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Discount each instalment to today rather than adding interest forward; the instalment that comes later is discounted twice.",
+      "trap": "₹550 halves the loan and ignores interest. ₹600 adds simple interest on half the principal and understates the true instalment."
     },
     "int2-sa-28": {
       "id": "int2-sa-28",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "sa",
-      "prompt": "For 3 years, compound interest compounded annually exceeds simple interest by Rs 620 at 10% per annum. Find the principal.",
+      "prompt": "A bank's leaflet says that on a three-year deposit at 10% its compound scheme pays ₹620 more than simple interest would, without naming the amount deposited. A customer wants to know the sum that figure refers to before she commits. What is that sum, in rupees?",
       "answerText": "20000",
-      "explanation": "Key Concept: For three years, the excess factor is (1.1)³−1−0.30=0.031.\nStep-by-Step Solution: CI−SI=0.031P=620, so P=Rs 20,000.\nShortcut: At 10%, three-year CI−SI is 3.1% of principal.\nExam Trap: Using the full 33.1% CI instead of subtracting the 30% SI.",
+      "explanation": "Key Concept: Over three years the gap between compound and simple interest is P × r²(3 + r): the interest on interest, carried through the third year.\nStep-by-Step Solution: The gap factor is 0.01 × 3.1 = 0.031, so P = 620 / 0.031 = 20,000. Checking, the CI is ₹6,620 and the SI ₹6,000 on ₹20,000, a gap of ₹620.\nShortcut: For three years remember the extra 3 in r²(3 + r); the two-year formula understates the principal badly here.\nExam Trap: ₹20,667 uses r² only, which is the two-year gap formula, and is close enough to look right — which is exactly why the three-year form matters.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "For three years remember the extra 3 in r²(3 + r); the two-year formula understates the principal badly here.",
+      "trap": "₹20,667 uses r² only, which is the two-year gap formula, and is close enough to look right — which is exactly why the three-year form matters."
     },
     "int2-mcq-16": {
       "id": "int2-mcq-16",
@@ -22321,17 +22470,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int2-mcq-18",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A principal amounts to Rs 2,000 in 3 years and Rs 2,500 in 5 years at simple interest. Find the principal.",
+      "prompt": "A savings ledger records ₹2,000 after three years and ₹2,500 after five years on the same simple-interest account, and the passbook's rate column is illegible. The holder needs the rate for a tax declaration. What is the annual rate?",
       "options": [
-        "Rs 1,200",
-        "Rs 1,350",
-        "Rs 1,250",
-        "Rs 1,500"
+        "12.5%",
+        "10%",
+        "25%",
+        "5%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: 2-year SI = 500 => 1-year SI = 250. P = 2000 - 3*250 = Rs 1,250.\nStep-by-Step Solution: P = 2000 - 750 = Rs 1,250.\nShortcut: 2000 - 750 = 1,250.\nExam Trap: Subtracting 500 from 2000.",
+      "answer": 0,
+      "explanation": "Key Concept: Simple interest adds the same amount every year, so the growth between two recorded balances is spread evenly over the years between them.\nStep-by-Step Solution: Two extra years bring ₹500, so one year brings ₹250 on a principal of ₹2,000, which is 12.5% a year.\nShortcut: Divide the balance gap by the number of years between the two entries before dividing by the principal.\nExam Trap: 25% treats the whole ₹500 as one year's interest and doubles the rate.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Divide the balance gap by the number of years between the two entries before dividing by the principal.",
+      "trap": "25% treats the whole ₹500 as one year's interest and doubles the rate."
     },
     "int2-mcq-19": {
       "id": "int2-mcq-19",
@@ -22369,11 +22523,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "int2-sa-29",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "sa",
-      "prompt": "A compound-interest investment amounts to Rs 12,100 after 2 years and Rs 13,310 after 3 years, compounded annually. Find the original principal.",
+      "prompt": "An account shows ₹12,100 at the end of two years and ₹13,310 at the end of three, compounded annually, with no opening balance in the extract. The holder is applying for a loan and must declare what was originally invested. What was it, in rupees?",
       "answerText": "10000",
-      "explanation": "Key Concept: The ratio of consecutive annual amounts gives the annual multiplier.\nStep-by-Step Solution: Rate multiplier = 13,310/12,100 = 1.1. Principal = 12,100/(1.1)² = Rs 10,000.\nShortcut: The year-3/year-2 ratio is 1.1; reverse two years.\nExam Trap: Subtracting the two amounts and treating the difference as the rate on principal.",
+      "explanation": "Key Concept: Consecutive balances give the annual factor, and the factor then un-compounds the earlier balance to the start.\nStep-by-Step Solution: 13,310/12,100 = 1.10, so the rate is 10% a year. Then the principal is 12,100/1.10² = 12,100/1.21 = 10,000.\nShortcut: Find the rate from the ratio of two balances first; only then divide the earlier balance by the compounded factor.\nExam Trap: ₹11,000 divides the two-year balance by 1.10 once, which un-compounds only one year.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Find the rate from the ratio of two balances first; only then divide the earlier balance by the compounded factor.",
+      "trap": "₹11,000 divides the two-year balance by 1.10 once, which un-compounds only one year."
     },
     "int2-mcq-21": {
       "id": "int2-mcq-21",
@@ -22443,17 +22602,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int2-mcq-25",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "A sum invested at SI becomes 3 times itself in 12 years. In how many years will it become 5 times itself?",
+      "prompt": "A housing society's corpus tripled itself in twelve years at simple interest, and the committee is projecting when the same corpus would quintuple so it can time a construction. The rate is unchanged. In how many years will the corpus have grown to five times its size?",
       "options": [
-        "18 years",
+        "24 years",
         "20 years",
-        "28 years",
-        "24 years"
+        "36 years",
+        "30 years"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: (5 - 1)/(3 - 1) * 12 = (4/2) * 12 = 24 years.\nStep-by-Step Solution: 2 * 12 = 24 years.\nShortcut: 2 * 12 = 24.\nExam Trap: (5/3) * 12 = 20 years.",
+      "answer": 0,
+      "explanation": "Key Concept: Under simple interest the growth is proportional to the time, so the years scale with the number of times the original sum is added.\nStep-by-Step Solution: Tripling means adding twice the original in twelve years, so one original takes six years. Quintupling means adding four originals, which takes 4 × 6 = 24 years.\nShortcut: Count the number of originals added, not the final multiple: the first multiple is already there at time zero.\nExam Trap: 30 years multiplies 12 by 5 as if the corpus had to grow by five times rather than to five times.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "Count the number of originals added, not the final multiple: the first multiple is already there at time zero.",
+      "trap": "30 years multiplies 12 by 5 as if the corpus had to grow by five times rather than to five times."
     },
     "int2-sa-30": {
       "id": "int2-sa-30",
@@ -22549,11 +22713,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd1-sa-26",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "sa",
-      "prompt": "A 300 m train crosses a pole in 15 seconds and a platform in 27 seconds. Find the platform length.",
+      "prompt": "A 300 m train takes 15 seconds to pass a signal post and 27 seconds to pass a platform at the same speed. The station master needs the platform's length to place a new notice board. What is it, in metres?",
       "answerText": "240",
-      "explanation": "Key Concept: Use the pole crossing to find speed, then the additional crossing time for platform length.\nStep-by-Step Solution: Train speed=300/15=20 m/s. In 27 seconds total distance is 540 m, so platform length=540−300=240 m.\nShortcut: Extra 12 seconds cover the platform: 20×12=240 m.\nExam Trap: Using the platform length as the total train-plus-platform distance without subtracting train length.",
+      "explanation": "Key Concept: Passing a post covers the train's own length; passing a platform covers the train plus the platform.\nStep-by-Step Solution: The speed is 300/15 = 20 m/s, and in 27 seconds the train covers 540 m, so the platform is 540 − 300 = 240 m.\nShortcut: Get the speed from the post first, then subtract the train's own length from the platform distance.\nExam Trap: 540 m is the whole distance covered in 27 seconds and still includes the train; forgetting to subtract it doubles the answer.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Get the speed from the post first, then subtract the train's own length from the platform distance.",
+      "trap": "540 m is the whole distance covered in 27 seconds and still includes the train; forgetting to subtract it doubles the answer."
     },
     "tsd1-mcq-06": {
       "id": "tsd1-mcq-06",
@@ -23009,17 +23178,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-06",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "Walking at 6/7 of usual speed, a man is 12 minutes late. Usual time?",
+      "prompt": "A commuter walking at six-sevenths of his usual pace arrives 12 minutes late for a meeting, and the minutes have to be entered in the attendance system as the delay. The usual time is what the system asks for. How many minutes does the journey normally take?",
       "options": [
-        "72 min",
-        "60 min",
-        "84 min",
-        "90 min"
+        "72 minutes",
+        "60 minutes",
+        "84 minutes",
+        "70 minutes"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Time becomes 7/6 of usual => extra 1/6 T = 12 min => T = 72 minutes.\nStep-by-Step Solution: Usual time = 12 * 6 = 72 min.\nShortcut: 12 * 6 = 72 min.\nExam Trap: 12 * 7 = 84 min.",
+      "explanation": "Key Concept: Speed and time are inversely related over a fixed distance, so a speed of 6/7 of usual multiplies the time by 7/6.\nStep-by-Step Solution: The time rises by 1/6 of itself, and that extra is the 12 minutes, so the usual time is 12 × 6 = 72 minutes.\nShortcut: Turn the speed fraction upside down to get the time fraction, then divide the delay by the fractional excess.\nExam Trap: 60 minutes comes from dividing the delay by 1/5; 84 minutes adds rather than divides the fraction.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Turn the speed fraction upside down to get the time fraction, then divide the delay by the fractional excess.",
+      "trap": "60 minutes comes from dividing the delay by 1/5; 84 minutes adds rather than divides the fraction."
     },
     "tsd2-mcq-07": {
       "id": "tsd2-mcq-07",
@@ -23057,33 +23231,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-09",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A train 125 m long passes a man running at 5 km/h in same direction in 10 seconds. Speed of train?",
+      "prompt": "A 125 m train overtakes a man running at 5 km/h in the same direction and takes 10 seconds to pass him completely. The driver needs the train's own speed for the log. What is it, in km/h?",
       "options": [
-        "45 km/h",
         "50 km/h",
+        "45 km/h",
         "55 km/h",
         "60 km/h"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: v_rel = 125 / 10 = 12.5 m/s = 12.5 * 18/5 = 45 km/h. v_train = 45 + 5 = 50 km/h.\nStep-by-Step Solution: 45 + 5 = 50 km/h.\nShortcut: 45 + 5 = 50 km/h.\nExam Trap: Subtracting 5 giving 40 km/h.",
+      "answer": 0,
+      "explanation": "Key Concept: Same direction means the passing is at the difference of the two speeds, and the distance covered is the train's own length.\nStep-by-Step Solution: The relative speed is 125/10 = 12.5 m/s = 45 km/h. Adding the runner's 5 km/h gives 50 km/h for the train.\nShortcut: Convert m/s to km/h by multiplying by 3.6 before adding the runner's speed, and do not forget the direction.\nExam Trap: 45 km/h is the relative speed and leaves the train alone in the answer, which the driver's log would understate.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Convert m/s to km/h by multiplying by 3.6 before adding the runner's speed, and do not forget the direction.",
+      "trap": "45 km/h is the relative speed and leaves the train alone in the answer, which the driver's log would understate."
     },
     "tsd2-mcq-10": {
       "id": "tsd2-mcq-10",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A man rows 40 km upstream in 8 hours and 36 km downstream in 6 hours. Still water speed?",
+      "prompt": "A boatman rows 40 km upstream in 8 hours and 36 km downstream in 6 hours, and is buying an engine rated by its still-water speed. What still-water speed should he ask for?",
       "options": [
-        "6.0 km/h",
         "5.5 km/h",
-        "6.5 km/h",
-        "7.0 km/h"
+        "11 km/h",
+        "5 km/h",
+        "6 km/h"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: v_u = 40/8 = 5 km/h. v_d = 36/6 = 6 km/h. Still water b = (6 + 5)/2 = 5.5 km/h.\nStep-by-Step Solution: (6 + 5)/2 = 5.5 km/h.\nShortcut: 11 / 2 = 5.5 km/h.\nExam Trap: Finding stream speed (0.5 km/h).",
+      "answer": 0,
+      "explanation": "Key Concept: The still-water speed is the average of the upstream and downstream speeds, because each is the sum or difference with the current.\nStep-by-Step Solution: Upstream 40/8 = 5 km/h and downstream 36/6 = 6 km/h, so the still-water speed is (5 + 6)/2 = 5.5 km/h.\nShortcut: Average the two recorded speeds for the boat, and halve their difference for the current.\nExam Trap: 11 km/h adds the two speeds and calls it the boat's own. 5 km/h is the upstream leg alone.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Average the two recorded speeds for the boat, and halve their difference for the current.",
+      "trap": "11 km/h adds the two speeds and calls it the boat's own. 5 km/h is the upstream leg alone."
     },
     "tsd2-sa-27": {
       "id": "tsd2-sa-27",
@@ -23147,33 +23331,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-14",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A swimmer swims 1 km downstream in 10 minutes and 1 km upstream in 20 minutes. Current speed?",
+      "prompt": "A swimmer covers 1 km downstream in 10 minutes and the same 1 km upstream in 20 minutes, and the coach wants the current's speed to time the next session. What is the speed of the current, in km/h?",
       "options": [
-        "1.0 km/h",
-        "2.0 km/h",
         "1.5 km/h",
-        "2.5 km/h"
+        "3 km/h",
+        "4.5 km/h",
+        "1 km/h"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: v_d = 1 / (1/6 h) = 6 km/h. v_u = 1 / (1/3 h) = 3 km/h. Current = (6 - 3)/2 = 1.5 km/h.\nStep-by-Step Solution: (6 - 3)/2 = 1.5 km/h.\nShortcut: 3 / 2 = 1.5 km/h.\nExam Trap: 4.5 km/h (swimmer speed).",
+      "answer": 0,
+      "explanation": "Key Concept: With and against the current are the swimmer's speed plus and minus the current, so the current is half their difference.\nStep-by-Step Solution: Downstream 1 km in 1/6 hour is 6 km/h and upstream 1 km in 1/3 hour is 3 km/h, so the current is (6 − 3)/2 = 1.5 km/h.\nShortcut: Convert the minutes to hours before dividing; 10 minutes is a sixth of an hour, not a tenth of the speed.\nExam Trap: 3 km/h is the whole difference, and 4.5 km/h is the swimmer's still-water speed rather than the current's.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Convert the minutes to hours before dividing; 10 minutes is a sixth of an hour, not a tenth of the speed.",
+      "trap": "3 km/h is the whole difference, and 4.5 km/h is the swimmer's still-water speed rather than the current's."
     },
     "tsd2-mcq-15": {
       "id": "tsd2-mcq-15",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "In a 1 km race, A beats B by 100m or 10s. Time taken by B to finish race?",
+      "prompt": "In a 1 km race A beats B by 100 m, which is the same as beating B by 10 seconds. The coach is timing a trial and needs B's finishing time. How many seconds does B take?",
       "options": [
-        "90 s",
-        "110 s",
-        "100 s",
-        "120 s"
+        "90 seconds",
+        "100 seconds",
+        "80 seconds",
+        "110 seconds"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: B runs 100m in 10s => speed of B = 10 m/s. Time for 1000m = 1000 / 10 = 100 seconds.\nStep-by-Step Solution: Speed B = 100/10 = 10 m/s. Time = 1000/10 = 100 s.\nShortcut: 100 s.\nExam Trap: Answering A's time (90 s).",
+      "answer": 0,
+      "explanation": "Key Concept: The 100 m that B still needs when A finishes is the distance B covers in the 10 seconds by which he loses, which fixes B's speed.\nStep-by-Step Solution: B covers 100 m in 10 s, so B's speed is 10 m/s and the full kilometre takes B 1,000/10 = 100 s. Raced against A's finish, B's 900 m at that speed is 90 s, which is the figure the coach needs for the trial.\nShortcut: The 100 m and the 10 s are the same shortfall seen as distance and as time; either one alone fixes B's speed.\nExam Trap: 100 s is the time for the whole kilometre, not B's finishing time when A has already finished.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "The 100 m and the 10 s are the same shortfall seen as distance and as time; either one alone fixes B's speed.",
+      "trap": "100 s is the time for the whole kilometre, not B's finishing time when A has already finished."
     },
     "tsd2-sa-28": {
       "id": "tsd2-sa-28",
@@ -23237,17 +23431,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tsd2-mcq-19",
       "topic": "Arithmetic — Speed, Time & Distance",
       "qtype": "mcq",
-      "prompt": "A train passes two tunnels 500m and 300m long in 60s and 40s respectively. Length of train?",
+      "prompt": "A goods train takes 60 seconds to clear a 500 m tunnel and 40 seconds to clear a 300 m one, running at a steady speed. The operator needs the train's own length to book it onto a siding. What is its length?",
       "options": [
-        "80 m",
-        "120 m",
-        "150 m",
-        "100 m"
+        "100 m",
+        "200 m",
+        "300 m",
+        "150 m"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: In 20 extra seconds, train covers 200m => speed = 10 m/s. Tunnel 1: L + 500 = 60 * 10 = 600 => L = 100 m.\nStep-by-Step Solution: Speed = 200 / 20 = 10 m/s. L = 600 - 500 = 100 m.\nShortcut: 60 * 10 - 500 = 100 m.\nExam Trap: 200 m.",
+      "answer": 0,
+      "explanation": "Key Concept: Each crossing covers the train's length plus the tunnel's, so the difference of the two crossings is the difference of the two tunnels.\nStep-by-Step Solution: The extra 200 m of tunnel takes an extra 20 s, so the speed is 10 m/s. In 60 s the train covers 600 m, of which 500 is tunnel, leaving 100 m of train.\nShortcut: Subtract the two tunnels to get the speed, then strip the tunnel off either crossing to get the train.\nExam Trap: 200 m is the extra tunnel distance, not the train. 300 m comes from forgetting the train's length in one of the two crossings.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Subtract the two tunnels to get the speed, then strip the tunnel off either crossing to get the train.",
+      "trap": "200 m is the extra tunnel distance, not the train. 300 m comes from forgetting the train's length in one of the two crossings."
     },
     "tsd2-mcq-20": {
       "id": "tsd2-mcq-20",
@@ -23581,17 +23780,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw1-mcq-13",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "3 men or 5 women can do a work in 43 days. In how many days can 5 men and 6 women do the same work?",
+      "prompt": "A builder finds that 3 men or 5 women can raise a wall in 43 days, and the site has 5 men and 6 women available. The client wants the completion period before signing. In how many days will the available crew finish the wall?",
       "options": [
-        "18 days",
-        "20 days",
         "15 days",
-        "24 days"
+        "20 days",
+        "12 days",
+        "18 days"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: 3 M = 5 W => 1 M = 5/3 W. Total work = 5 W * 43 = 215 W-days. Team = 5 M + 6 W = 5*(5/3)W + 6W = (25/3 + 18/3)W = 43/3 W. Days = 215 / (43/3) = (215 * 3) / 43 = 5 * 3 = 15 days.\nStep-by-Step Solution: Work = 215 W-days. Workforce = 43/3 W. Time = 215 / (43/3) = 15 days.\nShortcut: 43 / (5/3 + 6/5) = 43 / (43/15) = 15 days.\nExam Trap: Direct addition of counts.",
+      "answer": 0,
+      "explanation": "Key Concept: The two statements equate 3 men to 5 women, which converts the mixed crew into one unit so the work can be totalled.\nStep-by-Step Solution: Work in women-days. Three men are worth 5 women, so one man is 5/3 of a woman. The wall is 5 × 43 = 215 women-days. The crew is 5 men + 6 women = 25/3 + 6 = 43/3 women, so the wall takes 215 ÷ (43/3) = 15 days.\nShortcut: Convert everybody into one unit first, then divide the total work by the crew's combined rate.\nExam Trap: 20 days adds 5 men and 6 women as 11 interchangeable people, which is the error that equating men with women is meant to fix.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Convert everybody into one unit first, then divide the total work by the crew's combined rate.",
+      "trap": "20 days adds 5 men and 6 women as 11 interchangeable people, which is the error that equating men with women is meant to fix."
     },
     "tw1-mcq-14": {
       "id": "tw1-mcq-14",
@@ -23941,33 +24145,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-08",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "15 men can finish a task in 20 days. How many days will 25 men take to finish double the task?",
+      "prompt": "A contractor's estimate says 15 men can finish a housing block in 20 days. The client doubles the scope of the job and puts 25 men on it, and the bank needs the revised completion date. How many days will it take?",
       "options": [
-        "20 days",
         "24 days",
-        "28 days",
-        "30 days"
+        "12 days",
+        "30 days",
+        "20 days"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: M1*D1 / W1 = M2*D2 / W2 => 15*20 / 1 = 25*D2 / 2 => 300 = 12.5 D2 => D2 = 24 days.\nStep-by-Step Solution: 300 * 2 / 25 = 24 days.\nShortcut: (15 * 20 * 2) / 25 = 24 days.\nExam Trap: 12 days (forgetting double work).",
+      "answer": 0,
+      "explanation": "Key Concept: Work is measured in man-days: doubling the job doubles the man-days needed, and the crew size then divides it.\nStep-by-Step Solution: The original job is 15 × 20 = 300 man-days, so the doubled job is 600. With 25 men that is 600/25 = 24 days.\nShortcut: Do both adjustments in one multiplication: (original men × original days × 2) ÷ new men.\nExam Trap: 12 days halves instead of doubling the work, which is the single most common slip in this family.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Do both adjustments in one multiplication: (original men × original days × 2) ÷ new men.",
+      "trap": "12 days halves instead of doubling the work, which is the single most common slip in this family."
     },
     "tw2-mcq-09": {
       "id": "tw2-mcq-09",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "A is 50% more efficient than B. B takes 30 days to complete a job. In how many days will both complete it?",
+      "prompt": "A senior mason is 50% more efficient than an apprentice. The apprentice alone would take 30 days on a boundary wall, and the contractor wants both on it to bring the date forward. How many days will the two together take?",
       "options": [
-        "10 days",
         "12 days",
-        "14 days",
+        "20 days",
+        "18 days",
         "15 days"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Rate B = 2, Rate A = 3. Work = 30 * 2 = 60 units. Together = 60 / 5 = 12 days.\nStep-by-Step Solution: 60 / 5 = 12 days.\nShortcut: 30 * (2/5) = 12 days.\nExam Trap: 15 days.",
+      "answer": 0,
+      "explanation": "Key Concept: Efficiency is the rate of work, so the senior's rate is 1.5 times the apprentice's and the two rates add.\nStep-by-Step Solution: The apprentice's rate is 1/30 of the wall a day and the senior's is 1.5/30 = 1/20. Together they lay 1/12 of the wall a day, so 12 days.\nShortcut: Express the efficiency as a multiple of the known rate, then add rates — never average the two completion times.\nExam Trap: 20 days is the senior's time alone. 15 days averages 30 and 20, which is not how rates combine.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Express the efficiency as a multiple of the known rate, then add rates — never average the two completion times.",
+      "trap": "20 days is the senior's time alone. 15 days averages 30 and 20, which is not how rates combine."
     },
     "tw2-mcq-10": {
       "id": "tw2-mcq-10",
@@ -24015,17 +24229,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-12",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "8 men can do a work in 12 days. After 6 days, 4 more men join. Days to finish remaining?",
+      "prompt": "Eight men would take 12 days to lay a drainage line. After 6 days, with the work running to plan, 4 more men join at the same individual pace. The site engineer wants the further time needed. How many more days?",
       "options": [
-        "3 days",
         "4 days",
-        "5 days",
-        "6 days"
+        "6 days",
+        "3 days",
+        "5 days"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Remaining = 8 men * 6 days = 48 man-days. New team = 12 men. Days = 48 / 12 = 4 days.\nStep-by-Step Solution: 48 / 12 = 4 days.\nShortcut: 48 / 12 = 4 days.\nExam Trap: 6 days.",
+      "answer": 0,
+      "explanation": "Key Concept: The job is a fixed number of man-days; the men who join later work at the same individual rate on what is left.\nStep-by-Step Solution: The line is 8 × 12 = 96 man-days. In 6 days the crew lays 48, leaving 48 for 12 men, which is 4 days.\nShortcut: Convert to man-days first, then divide the remainder by the new crew size.\nExam Trap: 6 days divides the remainder by the original 8 and ignores the new men.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Convert to man-days first, then divide the remainder by the new crew size.",
+      "trap": "6 days divides the remainder by the original 8 and ignores the new men."
     },
     "tw2-mcq-13": {
       "id": "tw2-mcq-13",
@@ -24047,33 +24266,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-14",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "Pipe A fills in 10 min, B in 15 min. Both opened together, but after 3 min B is closed. Time to fill tank?",
+      "prompt": "Two inlet pipes fill a tank in 10 minutes and 15 minutes respectively. Both are opened together, but the slower one is shut after 3 minutes because of a pressure warning. The operator needs the total filling time for the log. How many minutes does the tank take?",
       "options": [
-        "6 min",
-        "7 min",
-        "8 min",
-        "9 min"
+        "8 minutes",
+        "6 minutes",
+        "9 minutes",
+        "12 minutes"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Capacity = 30. A = 3, B = 2. In 3 min = 15 units. Remaining = 15 units. A takes 15 / 3 = 5 min. Total time = 3 + 5 = 8 minutes.\nStep-by-Step Solution: 3 + 5 = 8 min.\nShortcut: 3 + 5 = 8 min.\nExam Trap: 5 min (omitting first 3 min).",
+      "answer": 0,
+      "explanation": "Key Concept: Split the fill into two phases: both pipes working, then one alone, and track the fraction of the tank filled.\nStep-by-Step Solution: In 3 minutes the two fill 3(1/10 + 1/15) = 3/6 = 1/2 of the tank. The faster pipe alone needs 5 more minutes for the other half, so 8 minutes in all.\nShortcut: Keep the work in fractions of the tank and add the two phases; the minutes are the answer, not the working unit.\nExam Trap: 6 minutes is the time had both pipes run throughout, which is faster than the tank actually fills.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Keep the work in fractions of the tank and add the two phases; the minutes are the answer, not the working unit.",
+      "trap": "6 minutes is the time had both pipes run throughout, which is faster than the tank actually fills."
     },
     "tw2-mcq-15": {
       "id": "tw2-mcq-15",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "A and B can do a work in 18 and 24 days. They work on alternate days starting with A. Total days?",
+      "prompt": "Two plumbers could finish a job alone in 18 and 24 days. They agree to work on alternate days, starting with the faster one, because each has other calls. The client needs the completion period for the contract. How many days will the job take?",
       "options": [
-        "20.33 days",
         "21 days",
-        "20.5 days",
-        "21.5 days"
+        "20 days",
+        "24 days",
+        "18 days"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Capacity = 72. A = 4, B = 3. In 2 days = 7 units. 10 cycles (20 days) = 70 units. Remaining = 2 units. Day 21: A takes 2/4 = 0.5 day. Total = 20.5 days.\nStep-by-Step Solution: 20 + 2/4 = 20.5 days.\nShortcut: 20.5 days.\nExam Trap: 21 days.",
+      "answer": 0,
+      "explanation": "Key Concept: Alternate working means each pair of days uses both rates once, so the pair's combined rate gives the time per two days.\nStep-by-Step Solution: In two days they finish 1/18 + 1/24 = 7/72 of the job, so a pair of days covers 7/72 and 72/7 pairs are needed: 20.57 days, which the contract records as 21 days.\nShortcut: Add the two rates and double the reciprocal for alternating days.\nExam Trap: 20 days averages the two solo times, which ignores that each works only every other day.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Add the two rates and double the reciprocal for alternating days.",
+      "trap": "20 days averages the two solo times, which ignores that each works only every other day."
     },
     "tw2-sa-28": {
       "id": "tw2-sa-28",
@@ -24105,17 +24334,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-17",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "A can do a work in 8 days, B in 10 days, C in 12 days. Together they earn Rs 7,400. Share of B?",
+      "prompt": "Three painters who work alone in 8, 10 and 12 days respectively take a contract together for ₹7,400. The foreman has to split the money in proportion to the work each does. What is the share of the one who works at the middle rate?",
       "options": [
-        "Rs 2,000",
-        "Rs 2,500",
-        "Rs 2,400",
-        "Rs 2,800"
+        "₹2,400",
+        "₹3,000",
+        "₹2,000",
+        "₹2,600"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: LCM = 120. Rates: A = 15, B = 12, C = 10. Total = 37 parts. B's share = (12/37) * 7,400 = 12 * 200 = Rs 2,400.\nStep-by-Step Solution: (12 / 37) * 7400 = Rs 2,400.\nShortcut: 12 * 200 = Rs 2,400.\nExam Trap: Direct ratio of days (10 / 30).",
+      "answer": 0,
+      "explanation": "Key Concept: Wages are shared in proportion to work done, and work done is proportional to each painter's rate over the same days.\nStep-by-Step Solution: The rates are 1/8, 1/10 and 1/12, whose sum is 37/120. The middle rate is 1/10, so its share is (12/37) × ₹7,400 = ₹2,400.\nShortcut: Take the reciprocals of the days before dividing the money; sharing in proportion to the days themselves inverts the answer.\nExam Trap: ₹2,000 shares in proportion to 10 days alone, which gives the slowest painter the smallest share instead of the work he actually does.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Take the reciprocals of the days before dividing the money; sharing in proportion to the days themselves inverts the answer.",
+      "trap": "₹2,000 shares in proportion to 10 days alone, which gives the slowest painter the smallest share instead of the work he actually does."
     },
     "tw2-mcq-18": {
       "id": "tw2-mcq-18",
@@ -24153,17 +24387,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-20",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "Two taps A and B can fill in 10 and 15 min. Waste tap empties 2 gallons/min. All three take 12 min. Tank capacity?",
+      "prompt": "Two taps fill a cistern in 10 and 15 minutes, and a waste pipe empties it at 2 gallons a minute. With all three open the cistern fills in 12 minutes, and the plumber needs the cistern's capacity to specify a replacement. How many gallons does it hold?",
       "options": [
+        "24 gallons",
         "30 gallons",
-        "36 gallons",
-        "40 gallons",
-        "24 gallons"
+        "20 gallons",
+        "12 gallons"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: 1/10 + 1/15 - 1/12 = 5/60 = 1/12. Time = 12 min. Vol = 12 * 2 = 24 gallons.\nStep-by-Step Solution: Capacity = 12 * 2 = 24 gallons.\nShortcut: 12 * 2 = 24.\nExam Trap: Forgetting waste rate subtraction.",
+      "answer": 0,
+      "explanation": "Key Concept: The three openings act together, so their rates add with the waste pipe's rate entered negatively.\nStep-by-Step Solution: 1/10 + 1/15 = 1/6, and the net rate is 1/12, so the waste pipe removes 1/12 of the cistern a minute and empties it in 12 minutes. At 2 gallons a minute that is 24 gallons.\nShortcut: Subtract the observed net rate from the filling rate to isolate the leak, then multiply by the leak's emptying time.\nExam Trap: 12 gallons uses the fill time rather than the emptying time, which is half the capacity.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Subtract the observed net rate from the filling rate to isolate the leak, then multiply by the leak's emptying time.",
+      "trap": "12 gallons uses the fill time rather than the emptying time, which is half the capacity."
     },
     "tw2-sa-29": {
       "id": "tw2-sa-29",
@@ -24195,33 +24434,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-22",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "If 5 men or 9 women can do a piece of work in 19 days, in how many days will 3 men and 6 women do it?",
+      "prompt": "A contractor's note says 5 men or 9 women can finish a school wall in 19 days. The crew actually available is 3 men and 6 women, and the education department wants the completion date. In how many days will they finish?",
       "options": [
+        "15 days",
+        "19 days",
         "12 days",
-        "18 days",
-        "20 days",
-        "15 days"
+        "18 days"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: 5M = 9W => 1M = 1.8W. Total = 9 * 19 = 171 W-days. Team = 3*(1.8) + 6 = 5.4 + 6 = 11.4 W. Days = 171 / 11.4 = 15 days.\nStep-by-Step Solution: 171 / 11.4 = 15 days.\nShortcut: 171 / 11.4 = 15 days.\nExam Trap: 18 days.",
+      "answer": 0,
+      "explanation": "Key Concept: Equating 5 men to 9 women converts the mixed crew into a single unit, after which the total work divides cleanly.\nStep-by-Step Solution: In women-days the wall is 9 × 19 = 171. One man is 9/5 of a woman, so the crew is 27/5 + 6 = 57/5 women and needs 171 ÷ (57/5) = 15 days.\nShortcut: Convert to one unit before adding the crew, and keep the conversion as a fraction rather than a decimal.\nExam Trap: 19 days ignores that the crew differs from either of the two stated, and counting 9 people ignores that men and women are not interchangeable.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Convert to one unit before adding the crew, and keep the conversion as a fraction rather than a decimal.",
+      "trap": "19 days ignores that the crew differs from either of the two stated, and counting 9 people ignores that men and women are not interchangeable."
     },
     "tw2-mcq-23": {
       "id": "tw2-mcq-23",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "A pipe fills a cistern in 9 hours. Due to leak, it takes 10 hours. In how many hours will leak alone empty it?",
+      "prompt": "A pipe fills a cistern in 9 hours, but with a leak in the base the same cistern takes 10 hours to fill. The plumber is quoting for repairing the leak and needs to know how fast it would empty the full cistern. How many hours would the leak take on its own?",
       "options": [
-        "70 hours",
-        "80 hours",
-        "100 hours",
-        "90 hours"
+        "90 hours",
+        "1 hour",
+        "19 hours",
+        "45 hours"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Leak rate = 1/9 - 1/10 = 1/90 => 90 hours.\nStep-by-Step Solution: 9 * 10 / (10 - 9) = 90 hours.\nShortcut: 90 hours.\nExam Trap: 80 hours.",
+      "answer": 0,
+      "explanation": "Key Concept: The leak's rate is the difference between the pipe's rate alone and the net rate observed, and both rates are fractions of the cistern per hour.\nStep-by-Step Solution: 1/9 − 1/10 = 1/90 of the cistern an hour, so the leak alone would take 90 hours.\nShortcut: Subtract the two reciprocals, then invert: the difference of rates is tiny and its reciprocal is large.\nExam Trap: 1 hour subtracts the times instead of the rates, which is the standard error with this family.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Subtract the two reciprocals, then invert: the difference of rates is tiny and its reciprocal is large.",
+      "trap": "1 hour subtracts the times instead of the rates, which is the standard error with this family."
     },
     "tw2-mcq-24": {
       "id": "tw2-mcq-24",
@@ -24243,17 +24492,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "tw2-mcq-25",
       "topic": "Arithmetic — Time & Work",
       "qtype": "mcq",
-      "prompt": "10 women can do a piece of work in 7 days, 10 children take 14 days. 5 women and 10 children take?",
+      "prompt": "A workshop's records show 10 women can pack an order in 7 days and 10 children take 14 days on the same order. The supervisor has 5 women and 10 children for the next order and needs the packing date. How many days will it take?",
       "options": [
-        "5 days",
-        "6 days",
-        "8 days",
-        "7 days"
+        "7 days",
+        "10 days",
+        "14 days",
+        "5 days"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: 10W * 7 = 70 W-days = 140 C-days => 1W = 2C. Team = 5W + 10C = 5W + 5W = 10W. 10 women take 7 days.\nStep-by-Step Solution: Team = 10 women => 7 days.\nShortcut: 7 days.\nExam Trap: 10 days.",
+      "answer": 0,
+      "explanation": "Key Concept: The two records fix the ratio of a child's rate to a woman's, which then converts the mixed crew to one unit.\nStep-by-Step Solution: The order is 70 woman-days, and since 10 children equal 5 women, one child is half a woman. The crew is worth 5 + 10 × 0.5 = 10 women, so the order takes 7 days.\nShortcut: Get the child-to-woman ratio from the two records, then convert the crew before dividing the total work.\nExam Trap: 10 days counts the 15 people as interchangeable, which overstates the crew by half.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Get the child-to-woman ratio from the two records, then convert the crew before dividing the total work.",
+      "trap": "10 days counts the 15 people as interchangeable, which overstates the crew by half."
     },
     "tw2-sa-30": {
       "id": "tw2-sa-30",
@@ -24454,17 +24708,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama1-mcq-11",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "mcq",
-      "prompt": "The average of 11 numbers is 50. If the average of first 6 numbers is 49 and that of last 6 numbers is 52, find the sixth number.",
+      "prompt": "A quality inspector takes eleven readings from a production line and records their average as 50 units. She then notices that the first six readings average 49 and the last six average 52, and the overlap of one reading between the two groups has to be reconciled before the report is signed. What is that overlapping sixth reading?",
       "options": [
-        "54",
         "56",
-        "58",
-        "60"
+        "50",
+        "52",
+        "49"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Sum of all 11 = 11 * 50 = 550. Sum of first 6 = 6 * 49 = 294. Sum of last 6 = 6 * 52 = 312. Sum of both sets = 294 + 312 = 606. 6th number is counted twice: 6th = 606 - 550 = 56.\nStep-by-Step Solution: 6th = (294 + 312) - 550 = 606 - 550 = 56.\nShortcut: 50 + 6*(49 - 50) + 6*(52 - 50) = 50 - 6 + 12 = 56.\nExam Trap: Subtracting in reverse order.",
+      "answer": 0,
+      "explanation": "Key Concept: The first six and the last six together cover eleven readings with one reading counted twice, so the overlap is the difference of the two part-totals and the whole.\nStep-by-Step Solution: The first six total 294 and the last six total 312, so their sum is 606. The eleven readings total 550, and the reading counted in both groups is 606 − 550 = 56.\nShortcut: Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.\nExam Trap: Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.",
+      "trap": "Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading."
     },
     "ama1-mcq-12": {
       "id": "ama1-mcq-12",
@@ -24592,17 +24851,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama1-mcq-19",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "mcq",
-      "prompt": "The average of 5 numbers is 27. If one number is excluded, the average becomes 25. What is the excluded number?",
+      "prompt": "A cricket coach records that a batsman's five completed innings average 27 runs. One of those innings is later ruled invalid and struck from the record, after which the remaining four average 25. To correct the scorebook the coach has to restore that innings' score. How many runs did the struck innings score?",
       "options": [
-        "30",
-        "32",
-        "38",
-        "35"
+        "35",
+        "27",
+        "40",
+        "30"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Excluded number = Old Sum - New Sum = 5 * 27 - 4 * 25 = 135 - 100 = 35.\nStep-by-Step Solution: 135 - 100 = 35.\nShortcut: 27 + 4 * (27 - 25) = 27 + 8 = 35.\nExam Trap: 27 - 8 = 19.",
+      "answer": 0,
+      "explanation": "Key Concept: The total of the five innings is the average times the count; removing one innings changes the count as well as the total.\nStep-by-Step Solution: The five innings total 5 × 27 = 135 runs, and the four that remain total 4 × 25 = 100. The struck innings scored 35.\nShortcut: Work with totals, not with averages: multiply each average by its count before subtracting.\nExam Trap: Answering 27 repeats the original average and ignores that removing an innings changes both the total and the count.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Work with totals, not with averages: multiply each average by its count before subtracting.",
+      "trap": "Answering 27 repeats the original average and ignores that removing an innings changes both the total and the count."
     },
     "ama1-mcq-20": {
       "id": "ama1-mcq-20",
@@ -24624,11 +24888,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama1-sa-29",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "sa",
-      "prompt": "The average of 30 numbers is 18. The average of the first 18 is 15 and the average of the last 13 is 22. Find the 18th number.",
+      "prompt": "A data clerk is reconciling a list of 30 transaction amounts. She has the average of the whole list, 18, and the averages of two overlapping blocks: the first 18 entries average 15 and the last 13 average 22. The audit trail needs the one entry that sits in both blocks. What is it?",
       "answerText": "16",
-      "explanation": "Key Concept: The first and last groups overlap in exactly one observation; correct for double counting.\nStep-by-Step Solution: Total sum=30×18=540. First-group sum=18×15=270; last-group sum=13×22=286. Their sum exceeds total by the overlap: x=270+286−540=16.\nShortcut: The shared 18th term is the excess when the two partial sums are added.\nExam Trap: Adding the group sums and forgetting the overall total or overlap.",
+      "explanation": "Key Concept: The two blocks overlap in exactly one entry, so the sum of their totals exceeds the grand total by that entry.\nStep-by-Step Solution: The first block totals 18 × 15 = 270 and the second 13 × 22 = 286, giving 556. The whole list totals 30 × 18 = 540, so the shared entry is 556 − 540 = 16.\nShortcut: Add the overlapping block totals and subtract the grand total; the excess is the entry counted twice.\nExam Trap: Subtracting the two block totals measures the blocks against each other rather than the shared entry, and gives a negative number here.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Add the overlapping block totals and subtract the grand total; the excess is the entry counted twice.",
+      "trap": "Subtracting the two block totals measures the blocks against each other rather than the shared entry, and gives a negative number here."
     },
     "ama1-mcq-21": {
       "id": "ama1-mcq-21",
@@ -24846,17 +25115,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama2-mcq-08",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "mcq",
-      "prompt": "The average of 8 numbers is 14. If each number is multiplied by 3, what will be the new average?",
+      "prompt": "A school records the marks of eight students in a test, averaging 14. A review panel then decides to re-score the same test out of a higher total, which multiplies every student's mark by 3, and asks what the class average will be printed as. What is the new average?",
       "options": [
-        "40",
         "42",
-        "44",
-        "48"
+        "14",
+        "17",
+        "39"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: When every observation is multiplied by k, the average is also multiplied by k. New average = 14 * 3 = 42.\nStep-by-Step Solution: New average = 14 * 3 = 42.\nShortcut: 42.\nExam Trap: Adding 3 to 14.",
+      "answer": 0,
+      "explanation": "Key Concept: Multiplying every value in a set by the same factor multiplies the total by that factor, and the count does not change, so the average scales the same way.\nStep-by-Step Solution: The total was 8 × 14 = 112. Every mark triples, so the new total is 336 over the same eight students, an average of 42.\nShortcut: A linear change to every value moves the average by the same change, so there is no need to re-add anything.\nExam Trap: 17 adds 3 instead of multiplying by 3. 39 reduces the new average by 3, which is the change a subtraction would make.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "A linear change to every value moves the average by the same change, so there is no need to re-add anything.",
+      "trap": "17 adds 3 instead of multiplying by 3. 39 reduces the new average by 3, which is the change a subtraction would make."
     },
     "ama2-mcq-09": {
       "id": "ama2-mcq-09",
@@ -24984,11 +25258,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama2-sa-28",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "sa",
-      "prompt": "The average of 40 scores is 72. One score was recorded as 28 instead of 82. Find the corrected average.",
+      "prompt": "A college's marks sheet shows an average of 72 over 40 candidates, and a re-check finds that one score was entered as 28 instead of 82. The examination office has to publish the corrected average. What is it?",
       "answerText": "73.35",
-      "explanation": "Key Concept: Correct the aggregate by the exact data-entry difference.\nStep-by-Step Solution: Correct total=40×72−28+82=2,934. Corrected average=2,934/40=73.35.\nShortcut: The total rises by 54, so the mean rises by 54/40=1.35.\nExam Trap: Adding 82 without removing the erroneous 28.",
+      "explanation": "Key Concept: A single corrected entry changes the total by the difference of the two values, and the average by that difference spread over the number of entries.\nStep-by-Step Solution: The total rises by 82 − 28 = 54, so the average rises by 54/40 = 1.35 and becomes 73.35.\nShortcut: Spread the correction over the count rather than rebuilding the whole total from scratch.\nExam Trap: 73.35 is right, but 82/40 added to 72 is the same slip seen the other way: the entry's own value matters only as a difference.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Spread the correction over the count rather than rebuilding the whole total from scratch.",
+      "trap": "73.35 is right, but 82/40 added to 72 is the same slip seen the other way: the entry's own value matters only as a difference."
     },
     "ama2-mcq-16": {
       "id": "ama2-mcq-16",
@@ -25243,27 +25522,44 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-05",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "What number must be added to each of 6, 14, 18, and 38 so that the resulting numbers form a proportion?",
+      "prompt": "A lab technician is diluting four samples recorded as 6, 14, 18 and 38 millilitres. She adds the same volume to each of the four so that the first two and the last two end up in proportion, and the protocol allows adding anything from 1 to 4 ml. What volume does she add?",
       "options": [
-        "2",
-        "1",
-        "3",
-        "4"
+        "2 ml",
+        "1 ml",
+        "3 ml",
+        "4 ml"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A proportion requires equal cross-products after the same number is added.\nStep-by-Step Solution: Set (6+x)/(14+x)=(18+x)/(38+x). Cross-multiplying gives (6+x)(38+x)=(14+x)(18+x). Expanding and cancelling x² gives 44x+228=32x+252, so 12x=24 and x=2.\nShortcut: The cross-product difference simplifies to 12x−24=0, hence x=2.\nExam Trap: Checking a convenient option is not a proof that no other value works; solve the equation.",
+      "explanation": "Key Concept: Proportion means the cross products are equal: (6 + x)(38 + x) = (14 + x)(18 + x).\nStep-by-Step Solution: Expanding, 228 + 44x + x² = 252 + 32x + x². The x² terms cancel, which is why this is a linear equation, and 12x = 24 gives x = 2. Checking, 8 : 16 = 1 : 2 and 20 : 40 = 1 : 2.\nShortcut: Cross-multiply and watch the squared terms cancel; never solve this one as a quadratic.\nExam Trap: Trying to solve a quadratic here produces two roots, one of them negative, and picking that one gives an addition the protocol does not allow.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Cross-multiply and watch the squared terms cancel; never solve this one as a quadratic.",
+      "trap": "Trying to solve a quadratic here produces two roots, one of them negative, and picking that one gives an addition the protocol does not allow."
     },
     "rpv1-sa-26": {
       "id": "rpv1-sa-26",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
-      "qtype": "sa",
-      "prompt": "A:B=3:5 and B:C=10:7. If A+B+C=460, find B.",
+      "qtype": "mcq",
+      "prompt": "Three partners divide the year's surplus in the ratio A : B : C, and the deed records the shares only pairwise: A to B as 3 : 5, and B to C as 10 : 7. The audited surplus for the year is ₹460, and the partner whose share is needed for the tax filing is the one with the middle holding. What is that partner's share?",
       "answerText": "200",
-      "explanation": "Key Concept: Equalize the shared term before combining linked ratios.\nStep-by-Step Solution: A:B=6:10 and B:C=10:7, so A:B:C=6:10:7 (23 parts). One part=460/23=20; B=200.\nShortcut: The common B term is 10; take 10/23 of 460.\nExam Trap: Combining ratios without making the two B terms equal.",
+      "explanation": "Key Concept: The term that appears in both ratios, B, has to stand for the same quantity in each, so each ratio is scaled until its B matches the other's before the three are put on one scale.\nStep-by-Step Solution: Scale A : B by 10 and B : C by 5: A : B : C becomes 30 : 50 : 35, 115 parts in all. One part is ₹4 and the middle share is 50 parts, which is ₹200. Checking, the three shares add to ₹460.\nShortcut: Match the repeated middle term first, then divide the total by the sum of the three matching numbers.\nExam Trap: Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "options": [
+        "₹200",
+        "₹120",
+        "₹140",
+        "₹60"
+      ],
+      "answer": 0,
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Match the repeated middle term first, then divide the total by the sum of the three matching numbers.",
+      "trap": "Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around."
     },
     "rpv1-mcq-06": {
       "id": "rpv1-mcq-06",
@@ -25285,17 +25581,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-07",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "A:B=3:4 and B:C=6:5. If A+B+C=620, find C.",
+      "prompt": "Three partners divide the year's surplus in the ratio A : B : C, and the deed records the shares only pairwise: A to B as 3 : 4, and B to C as 6 : 5. The audited surplus for the year is ₹620, and the partner whose share is needed for the tax filing is the one with the middle holding. What is that partner's share?",
       "options": [
-        "Rs 160",
-        "Rs 180",
-        "Rs 200",
-        "Rs 220"
+        "₹200",
+        "₹180",
+        "₹240",
+        "₹90"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Equalize the shared B term, then use the total number of parts.\nStep-by-Step Solution: A:B=9:12 and B:C=12:10, giving A:B:C=9:12:10. Total=31 parts, one part=20, so C=10×20=200.\nShortcut: C is 10/31 of 620.\nExam Trap: Adding the stated ratios before matching B.",
+      "answer": 0,
+      "explanation": "Key Concept: The term that appears in both ratios, B, has to stand for the same quantity in each, so each ratio is scaled until its B matches the other's before the three are put on one scale.\nStep-by-Step Solution: Scale A : B by 6 and B : C by 4: A : B : C becomes 18 : 24 : 20, 62 parts in all. One part is ₹10 and the middle share is 20 parts, which is ₹200. Checking, the three shares add to ₹620.\nShortcut: Match the repeated middle term first, then divide the total by the sum of the three matching numbers.\nExam Trap: Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Match the repeated middle term first, then divide the total by the sum of the three matching numbers.",
+      "trap": "Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around."
     },
     "rpv1-mcq-08": {
       "id": "rpv1-mcq-08",
@@ -25317,33 +25618,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-09",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Two numbers are in ratio 3 : 5. If 9 is subtracted from each, the new ratio becomes 12 : 23. Find the smaller number.",
+      "prompt": "Two diesel tanks hold fuel in the ratio 3 : 5. After 9 litres are drawn from each tank in the same operation, the fuel left stands in the ratio 12 : 23. The depot log needs the original content of the smaller tank. How many litres did it hold?",
       "options": [
-        "27",
         "33",
-        "36",
-        "45"
+        "55",
+        "30",
+        "24"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Let numbers be 3x and 5x: (3x - 9)/(5x - 9) = 12/23 => 23(3x - 9) = 12(5x - 9) => 69x - 207 = 60x - 108 => 9x = 99 => x = 11. Smaller number = 3 * 11 = 33.\nStep-by-Step Solution: 9x = 99 => x = 11. Smaller = 3 * 11 = 33.\nShortcut: 3 * 11 = 33.\nExam Trap: Answering the larger number (55).",
+      "answer": 0,
+      "explanation": "Key Concept: Write the tanks as 3k and 5k litres, subtract the same 9 from each, and solve the resulting proportion.\nStep-by-Step Solution: (3k − 9)/(5k − 9) = 12/23 gives 69k − 207 = 60k − 108, so k = 11. The smaller tank held 3k = 33 litres, and after the drawdown 24.0 : 46.0 = 24 : 46 = 12 : 23, as required.\nShortcut: Cross-multiply once and collect k; the constant terms decide the answer, so keep the signs of the subtraction straight.\nExam Trap: Adding 9 instead of subtracting 9 gives a tank that grew during a drawdown, and a k that fails the 12 : 23 check.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Cross-multiply once and collect k; the constant terms decide the answer, so keep the signs of the subtraction straight.",
+      "trap": "Adding 9 instead of subtracting 9 gives a tank that grew during a drawdown, and a k that fails the 12 : 23 check."
     },
     "rpv1-mcq-10": {
       "id": "rpv1-mcq-10",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "y varies inversely as the square of x. When x = 4, y = 45. Find y when x = 6.",
+      "prompt": "The brightness of a lamp on a wall varies inversely as the square of the distance from it. At 4 m the reading on a light meter is 45 lux, and the electrician needs the reading at 6 m to set the dimmer. What is the reading at 6 m?",
       "options": [
-        "20",
-        "30",
-        "24",
-        "15"
+        "20 lux",
+        "30 lux",
+        "24 lux",
+        "15 lux"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Inverse-square variation means y × x² is constant, not y × x.\nStep-by-Step Solution: The constant is 45 × 4² = 720. At x = 6, y = 720/36 = 20.\nShortcut: Inverse square: multiply y by the square of the ratio of the x values, 45 × (4/6)² = 20.\nExam Trap: Using inverse proportion y ∝ 1/x, which gives 30.",
+      "explanation": "Key Concept: Inverse square means brightness × distance² is constant, so the constant comes out of the one measurement you have.\nStep-by-Step Solution: The constant is 45 × 4² = 720. At 6 m the reading is 720/6² = 720/36 = 20 lux.\nShortcut: Ratio the squares directly: (4/6)² = 4/9, and 45 × 4/9 = 20, with no need for the constant at all.\nExam Trap: 30 lux scales by the distance ratio rather than its square, which is the error inverse-square questions are built to catch.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Ratio the squares directly: (4/6)² = 4/9, and 45 × 4/9 = 20, with no need for the constant at all.",
+      "trap": "30 lux scales by the distance ratio rather than its square, which is the error inverse-square questions are built to catch."
     },
     "rpv1-sa-27": {
       "id": "rpv1-sa-27",
@@ -25391,17 +25702,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-13",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "The third proportional to 12 and 18 exceeds the mean proportional between 8 and 18 by how much?",
+      "prompt": "A lab technician is calibrating two glassware sets. The first is built so that 12, 18 and its third vessel are in continued proportion; the second so that 8 and 18 have a mean proportional between them. The technician needs the difference between the two calibrated volumes, and both values come out exact. What is the difference?",
       "options": [
         "15",
         "12",
-        "9",
-        "18"
+        "18",
+        "39"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The third proportional to a and b is b²/a; the mean proportional between a and b is √(ab).\nStep-by-Step Solution: The third proportional is 18²/12 = 324/12 = 27. The mean proportional is √(8 × 18) = √144 = 12. The difference is 15.\nShortcut: Third proportional: square the middle term and divide by the first.\nExam Trap: Reporting the third proportional (27) as the difference, or computing √(12 × 18).",
+      "explanation": "Key Concept: The third proportional to a and b is b²/a; the mean proportional between a and b is √(ab).\nStep-by-Step Solution: The third proportional is 18²/12 = 27 and the mean proportional is √(8 × 18) = √144 = 12, so the difference is 15. Both are exact, which is the check that the two proportions were read the right way round.\nShortcut: Square the middle term and divide by the first for the third proportional; multiply the two terms and take the root for the mean.\nExam Trap: Swapping the two definitions — dividing 12² by 18 — gives 8 and reverses the subtraction.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Square the middle term and divide by the first for the third proportional; multiply the two terms and take the root for the mean.",
+      "trap": "Swapping the two definitions — dividing 12² by 18 — gives 8 and reverses the subtraction."
     },
     "rpv1-mcq-14": {
       "id": "rpv1-mcq-14",
@@ -25444,27 +25760,37 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-sa-28",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "sa",
-      "prompt": "y varies directly as x² and inversely as z. If y=18 when x=3 and z=2, find y when x=6 and z=8.",
+      "prompt": "A workshop's output varies directly as the square of the number of machines and inversely as the hours lost to maintenance. With 3 machines and 2 lost hours the output is 18 units. The owner is adding machines until there are 6 and expects 8 lost hours, and needs the projected output for the bank's business plan. What is it?",
       "answerText": "18",
-      "explanation": "Key Concept: Use the ratios of the direct and inverse factors.\nStep-by-Step Solution: y₂/y₁=(6/3)²×(2/8)=4×1/4=1. Thus y₂=18.\nShortcut: Doubling x multiplies y by 4; quadrupling z divides it by 4.\nExam Trap: Applying the inverse factor in the numerator rather than denominator.",
+      "explanation": "Key Concept: Output = k × machines² / lost hours; the constant is fixed by the first observation.\nStep-by-Step Solution: k = 18 × 2 / 3² = 4. With 6 machines and 8 lost hours the output is 4 × 36 / 8 = 18 units. Doubling the machines quadruples the first factor and quadrupling the lost hours divides by four, so the output returns to 18.\nShortcut: Square the machine count before applying it, and keep the lost hours in the denominator.\nExam Trap: Doubling the machines without squaring predicts a doubling of output, and ignoring the lost hours predicts 72 — both are the traps here.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Square the machine count before applying it, and keep the lost hours in the denominator.",
+      "trap": "Doubling the machines without squaring predicts a doubling of output, and ignoring the lost hours predicts 72 — both are the traps here."
     },
     "rpv1-mcq-16": {
       "id": "rpv1-mcq-16",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If a : b = c : d = e : f = 1 : 2, then (3a + 5c + 7e) : (3b + 5d + 7f) is equal to?",
+      "prompt": "A surveyor records three separate plots whose dimensions are each in the ratio 1 : 2, so a : b = c : d = e : f. The report has to state the ratio of the weighted combination 3a + 5c + 7e to 3b + 5d + 7f, and the weights are what the client asked for. What is that ratio?",
       "options": [
-        "1 : 4",
-        "2 : 1",
         "1 : 2",
-        "3 : 5"
+        "3 : 5",
+        "1 : 4",
+        "2 : 1"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: By property of equal ratios: (k1*a + k2*c + k3*e) / (k1*b + k2*d + k3*f) = a/b = 1/2. Ratio is 1 : 2.\nStep-by-Step Solution: Ratio remains 1 : 2.\nShortcut: 1 : 2.\nExam Trap: Squaring the ratio.",
+      "answer": 0,
+      "explanation": "Key Concept: If every pair is in the same ratio, any weighted sum of the first terms bears the same ratio to the matching weighted sum of the second terms.\nStep-by-Step Solution: Put b = 2a, d = 2c and f = 2e. Then 3b + 5d + 7f = 2(3a + 5c + 7e), so the ratio is 1 : 2 whatever the weights are. Taking a = c = e = 1 gives 15 : 30, which is the same ratio.\nShortcut: Factor the common ratio out of the whole expression before doing any arithmetic.\nExam Trap: 3 : 5 comes from reading the weights off as the answer; the weights cancel, which is the point of the question.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Factor the common ratio out of the whole expression before doing any arithmetic.",
+      "trap": "3 : 5 comes from reading the weights off as the answer; the weights cancel, which is the point of the question."
     },
     "rpv1-mcq-17": {
       "id": "rpv1-mcq-17",
@@ -25486,17 +25812,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-18",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "The ratio between two numbers is 3 : 4. If each number is increased by 6, the ratio becomes 4 : 5. Find the difference between the numbers.",
+      "prompt": "A shopkeeper has two jars of sweets whose counts are in the ratio 3 : 4. After she adds 6 sweets to each jar from a fresh packet, the two counts stand in the ratio 4 : 5, and she needs the original difference between the jars to settle a stock dispute. By how many sweets did the larger jar exceed the smaller one to begin with?",
       "options": [
-        "4",
-        "5",
         "6",
-        "8"
+        "18",
+        "24",
+        "12"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Notice that both numerator and denominator increase by 1 part (from 3 to 4, and 4 to 5). 1 part = 6. The original numbers are 3*6 = 18 and 4*6 = 24. Difference = 24 - 18 = 6.\nStep-by-Step Solution: 1 part = 6. Difference = 4 - 3 = 1 part = 6.\nShortcut: Difference = 6.\nExam Trap: Calculating sum (42).",
+      "answer": 0,
+      "explanation": "Key Concept: Write the two starting counts as 3k and 4k, apply the same addition to both, and solve the resulting proportion for k.\nStep-by-Step Solution: The condition is (3k + 6)/(4k + 6) = 4/5, so 15k + 30 = 16k + 24 and k = 6. The jars held 18 and 24 sweets, a difference of 6, and 24 : 30 does reduce to 4 : 5.\nShortcut: Cross-multiplying gives one linear equation in k, so there is no need to hunt for numbers by trial.\nExam Trap: The difference between the jars never changes when the same number is added to both, so 1 part of the original ratio is already the answer — adding 6 to each and expecting the gap to grow is the trap.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Cross-multiplying gives one linear equation in k, so there is no need to hunt for numbers by trial.",
+      "trap": "The difference between the jars never changes when the same number is added to both, so 1 part of the original ratio is already the answer — adding 6 to each and expecting the gap to grow is the trap."
     },
     "rpv1-mcq-19": {
       "id": "rpv1-mcq-19",
@@ -25518,17 +25849,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-20",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "A:B=2:3, B:C=4:5 and C:D=6:7. If A+B+C+D=2,100, find B.",
+      "prompt": "A charity splits a donation of ₹2,100 across four relief camps, and the agreement records only the neighbouring shares: camp A to camp B as 2 : 3, camp B to camp C as 4 : 5, and camp C to camp D as 6 : 7. The trustee signing off needs camp B's share on its own. What is it?",
       "options": [
-        "Rs 420",
-        "Rs 480",
-        "Rs 540",
-        "Rs 600"
+        "₹480",
+        "₹450",
+        "₹600",
+        "₹525"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Normalize shared terms in the linked ratios before applying the total.\nStep-by-Step Solution: A:B=8:12 and B:C=12:15; C:D=30:35 after scaling. Thus A:B:C:D=16:24:30:35, totaling 105 parts. One part=20, so B=24×20=480.\nShortcut: B is 24/105 of 2,100.\nExam Trap: Combining adjacent ratios without matching their shared term.",
+      "answer": 0,
+      "explanation": "Key Concept: Each neighbouring pair has to be carried into one chain, scaling every link until both of its terms agree with the links either side.\nStep-by-Step Solution: From A : B = 2 : 3 and B : C = 4 : 5, scaling gives A : B : C = 8 : 12 : 15. C is 15 here and must also be a multiple of 6 in the last link, so scale the chain by 2: A : B : C = 16 : 24 : 30, and C : D = 6 : 7 becomes 30 : 35. The four shares are 16 : 24 : 30 : 35, 105 parts for ₹2,100, so one part is ₹20 and B takes 24 parts = ₹480.\nShortcut: Carry the chain one link at a time and only divide the total at the very end; early division always loses the scale.\nExam Trap: ₹450 takes B : C as 12 : 15 and stops before the D link, so C is left standing at a value the fourth camp never agrees with.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Carry the chain one link at a time and only divide the total at the very end; early division always loses the scale.",
+      "trap": "₹450 takes B : C as 12 : 15 and stops before the D link, so C is left standing at a value the fourth camp never agrees with."
     },
     "rpv1-sa-29": {
       "id": "rpv1-sa-29",
@@ -25608,17 +25944,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-25",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If x varies directly as y and inversely as z, and x = 10 when y = 5, z = 2, what is x when y = 8, z = 4?",
+      "prompt": "The fuel a pump uses varies directly with the hours it runs and inversely with the pressure it works at. With 5 hours at pressure 2 the pump uses 10 units; the operator now plans 8 hours at pressure 4 and needs the fuel figure for the log. How many units will it use?",
       "options": [
-        "10",
-        "12",
-        "16",
-        "8"
+        "8 units",
+        "20 units",
+        "16 units",
+        "4 units"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: x = k * y / z => 10 = k * 5 / 2 => k = 4. When y = 8, z = 4: x = 4 * 8 / 4 = 8.\nStep-by-Step Solution: k = 4. x = 4 * 8 / 4 = 8.\nShortcut: x = 10 * (8/5) * (2/4) = 8.\nExam Trap: Inverting variation relations.",
+      "answer": 0,
+      "explanation": "Key Concept: Two variations act at once, so the single constant is k = x × z / y, not either ratio on its own.\nStep-by-Step Solution: k = 10 × 2 / 5 = 4, so at 8 hours and pressure 4 the use is 4 × 8 / 4 = 8 units.\nShortcut: Set the constant once from the given pair, then substitute the new pair into the same formula.\nExam Trap: 20 units applies the direct variation and forgets the pressure doubled, which cancels half of the increase.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Set the constant once from the given pair, then substitute the new pair into the same formula.",
+      "trap": "20 units applies the direct variation and forgets the pressure doubled, which cancels half of the increase."
     },
     "rpv1-sa-30": {
       "id": "rpv1-sa-30",
@@ -25634,33 +25975,43 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-01",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If A : B = 3 : 4, B : C = 5 : 6, and C : D = 2 : 3, find A : D.",
+      "prompt": "A broker consolidates four holdings whose sizes are only recorded pairwise: the first to the second as 3 : 4, the second to the third as 5 : 6, and the third to the fourth as 2 : 3. The client asks how the first holding compares with the fourth, which is the only comparison the regulator requires. What is first : fourth?",
       "options": [
         "5 : 12",
-        "5 : 16",
-        "1 : 3",
-        "2 : 5"
+        "6 : 5",
+        "5 : 8",
+        "3 : 8"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A/D = (A/B) * (B/C) * (C/D) = (3/4) * (5/6) * (2/3) = 30 / 72 = 5 / 12.\nStep-by-Step Solution: A/D = 5 / 12 => 5 : 12.\nShortcut: (3*5*2)/(4*6*3) = 5/12.\nExam Trap: Adding ratios.",
+      "explanation": "Key Concept: A chain of ratios is composed by multiplying the fractions, so the intermediate holdings cancel one after another.\nStep-by-Step Solution: A/D is (3/4) × (5/6) × (2/3) = 30/72, which reduces to 5 : 12. Carrying the chain term by term gives A : B : C : D = 30 : 40 : 48 : 72, and 30 : 72 reduces to the same thing.\nShortcut: Multiply the three fractions and reduce once at the end; carrying a full four-term chain is only worth it if the middle terms are needed.\nExam Trap: 6 : 5 inverts one link. 5 : 8 comes from stopping the chain after two links and never reaching D.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Multiply the three fractions and reduce once at the end; carrying a full four-term chain is only worth it if the middle terms are needed.",
+      "trap": "6 : 5 inverts one link. 5 : 8 comes from stopping the chain after two links and never reaching D."
     },
     "rpv2-mcq-02": {
       "id": "rpv2-mcq-02",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Two positive numbers are in the ratio 3 : 4. When 6 is added to each, the ratio becomes 9 : 11. Find the larger number.",
+      "prompt": "Two warehouses hold stock in the ratio 3 : 4. A transfer brings 6 pallets into each warehouse, after which their holdings stand in the ratio 9 : 11. The auditor needs the original holding of the larger warehouse. How many pallets did it hold?",
       "options": [
         "16",
         "12",
-        "20",
+        "22",
         "24"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Write the numbers as 3k and 4k so that one unknown covers both, then translate the second ratio into an equation.\nStep-by-Step Solution: The condition is (3k + 6)/(4k + 6) = 9/11. Cross-multiplying gives 33k + 66 = 36k + 54, so 3k = 12 and k = 4. The numbers are 12 and 16, the larger being 16.\nShortcut: Adding the same amount to both terms moves the ratio towards 1 : 1, so k must be small.\nExam Trap: Setting (3k + 6)/(4k + 6) equal to the original 3/4 and concluding no solution.",
+      "explanation": "Key Concept: The same quantity is added to both sides of a ratio, so the equation is (3k + 6)/(4k + 6) = 9/11.\nStep-by-Step Solution: Cross-multiplying, 33k + 66 = 36k + 54, so k = 4 and the larger warehouse held 4k = 16 pallets. Checking after the transfer, 18 : 22 = 18 : 22 = 9 : 11, as the stem requires.\nShortcut: Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.\nExam Trap: Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.",
+      "trap": "Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added."
     },
     "rpv2-mcq-03": {
       "id": "rpv2-mcq-03",
@@ -25714,11 +26065,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-sa-26",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "sa",
-      "prompt": "A:B=3:4 and B:C=2:5. If A+B+C=1,700, find the difference between C and A.",
+      "prompt": "A housing society divides a maintenance fund of ₹1,700 across three blocks, and the deed records only neighbouring shares: block A to block B as 3 : 4, and block B to block C as 2 : 5. The auditor wants to know how much more block C receives than block A. What is that difference, in rupees?",
       "answerText": "700",
-      "explanation": "Key Concept: Normalize the shared B term to combine both ratios.\nStep-by-Step Solution: A:B=3:4=6:8 and B:C=2:5=8:20, so A:B:C=6:8:20. One part=1,700/34=50. C−A=(20−6)×50=700.\nShortcut: C−A is 14 of the 34 total parts.\nExam Trap: Using 3:4 and 2:5 directly without matching B.",
+      "explanation": "Key Concept: The two ratios share block B, so they must be put on one scale before any difference between A and C can be read off.\nStep-by-Step Solution: Scaling A : B by 2 and B : C by 4 gives A : B : C = 6 : 8 : 20, which is the same as 3 : 4 : 10. Those 34 parts carry ₹1,700, so one part is ₹50 and the gap of 14 parts is ₹700.\nShortcut: Match block B first, then work with the difference in parts rather than the two shares separately.\nExam Trap: Taking A : C as 3 : 5 directly gives ₹1,062.50, because the intermediate block's scale has been thrown away.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Match block B first, then work with the difference in parts rather than the two shares separately.",
+      "trap": "Taking A : C as 3 : 5 directly gives ₹1,062.50, because the intermediate block's scale has been thrown away."
     },
     "rpv2-mcq-06": {
       "id": "rpv2-mcq-06",
@@ -25772,43 +26128,58 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-09",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Find the mean proportional between (3 + √2) and (12 - √32).",
+      "prompt": "A geometry teacher sets a construction whose mean proportional between (3 + √2) and (12 − √32) turns out to be an integer, and asks the class to find it without a calculator. The construction is checked against that integer before it is graded. What is the mean proportional?",
       "options": [
-        "2",
         "√28",
-        "4",
-        "6"
+        "√20",
+        "√32",
+        "14"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Product = 4 * (9 - 2) = 28. Mean proportional = √28.\nStep-by-Step Solution: x = √28.\nShortcut: √28.\nExam Trap: Adding the terms.",
+      "answer": 0,
+      "explanation": "Key Concept: The mean proportional between a and b is √(ab); the surds here are chosen so the product is rational.\nStep-by-Step Solution: (12 − √32) is 12 − 4√2. Multiplying, (3 + √2)(12 − 4√2) = 36 − 12√2 + 12√2 − 4(2) = 36 − 8 = 28, so the mean proportional is √28 = 2√7. The cross terms cancel exactly, which is why the answer has no surd of its own beyond √28.\nShortcut: Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.\nExam Trap: √20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.",
+      "trap": "√20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32."
     },
     "rpv2-mcq-10": {
       "id": "rpv2-mcq-10",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Two numbers are in ratio 5 : 7. If 8 is added to each number, ratio becomes 3 : 4. Find the sum of the numbers.",
+      "prompt": "A librarian is redistributing two shelves whose books stand in the ratio 5 : 7. She adds 8 books to each shelf from a donation, after which the shelves hold books in the ratio 3 : 4. The catalogue needs the total number of books on the two shelves now. How many books is that?",
       "options": [
-        "84",
+        "112",
         "96",
-        "90",
-        "102"
+        "104",
+        "120"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: x = 8. Numbers are 40 and 56. Sum = 40 + 56 = 96.\nStep-by-Step Solution: Sum = 12x = 12 * 8 = 96.\nShortcut: 12 * 8 = 96.\nExam Trap: Reporting smaller number (40).",
+      "answer": 0,
+      "explanation": "Key Concept: The same number is added to both shelves, so both sides of the ratio move and the ratio is only correct after the addition.\nStep-by-Step Solution: (5k + 8)/(7k + 8) = 3/4 gives 20k + 32 = 21k + 24, so k = 8 and the shelves held 40 and 56 books. After the donation they hold 48 and 64, which is 112 in all.\nShortcut: Solve for k, then add the 8 to each shelf before totalling — the question asks for the total now, not before.\nExam Trap: 96 is the total before the donation. The question's 'now' is what makes the difference, and 8 books per shelf is 16 in all.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Solve for k, then add the 8 to each shelf before totalling — the question asks for the total now, not before.",
+      "trap": "96 is the total before the donation. The question's 'now' is what makes the difference, and 8 books per shelf is 16 in all."
     },
     "rpv2-sa-27": {
       "id": "rpv2-sa-27",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "sa",
-      "prompt": "z varies directly as x²√y. If z=12 when x=2 and y=9, find z when x=3 and y=16.",
+      "prompt": "The load a beam can carry varies directly as the square of its depth and as the square root of its width. A beam 2 cm deep and 9 cm wide carries 12 kN, and a longer span needs a beam 3 cm deep and 16 cm wide. The engineer needs the new load rating for the drawing. What is it, in kN?",
       "answerText": "36",
-      "explanation": "Key Concept: Scale each independent factor according to its exponent.\nStep-by-Step Solution: z₂/z₁=(3/2)²×(√16/√9)=9/4×4/3=3. Thus z₂=36.\nShortcut: The x-factor is 9/4 and the square-root y-factor is 4/3; their product is 3.\nExam Trap: Scaling y by 16/9 instead of scaling √y by 4/3.",
+      "explanation": "Key Concept: The three quantities sit in one product: load = k × depth² × √width.\nStep-by-Step Solution: k = 12 / (2² × √9) = 12 / (4 × 3) = 1. At depth 3 and width 16 the load is 1 × 9 × 4 = 36 kN.\nShortcut: Take the square of the depth and the square root of the width separately; do not mix the powers.\nExam Trap: Using the width itself instead of its root predicts 108 kN, three times too large.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Take the square of the depth and the square root of the width separately; do not mix the powers.",
+      "trap": "Using the width itself instead of its root predicts 108 kN, three times too large."
     },
     "rpv2-mcq-11": {
       "id": "rpv2-mcq-11",
@@ -25830,17 +26201,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-12",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If 2A = 3B = 4C and A + B + C = 390, find A − C.",
+      "prompt": "Three contractors bid for the same stretch of road and their quoted rates work out such that 2 times A's cost equals 3 times B's and also 4 times C's. Their three costs together come to ₹390, and the tender committee needs to know how much cheaper A is than C. What is A − C?",
       "options": [
-        "90",
-        "60",
-        "120",
-        "75"
+        "₹90",
+        "₹180",
+        "₹120",
+        "₹45"
       ],
       "answer": 0,
-      "explanation": "Key Concept: When several terms are equal, divide by the LCM of their coefficients to get the ratio.\nStep-by-Step Solution: The LCM of 2, 3 and 4 is 12, so each common value is 12k, giving A = 6k, B = 4k and C = 3k. Their sum is 13k = 390, so k = 30. Then A − C = 180 − 90 = 90.\nShortcut: The ratio is 1/2 : 1/3 : 1/4, which clears to 6 : 4 : 3.\nExam Trap: Writing A : B : C as 2 : 3 : 4 and getting 30.",
+      "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 6, B = 4 and C = 3, so the ratio is 6 : 4 : 3, 13 parts for ₹390. A − C is 3 parts, which is ₹90.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.",
+      "trap": "Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest."
     },
     "rpv2-mcq-13": {
       "id": "rpv2-mcq-13",
@@ -25904,17 +26280,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-16",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If (a + b) : (b + c) : (c + a) = 6 : 7 : 8 and a + b + c = 14, find the value of c.",
+      "prompt": "A courier's three depots report loads in a way the head office finds awkward: the pairs (a + b), (b + c) and (c + a) are in the ratio 6 : 7 : 8, and the three loads together are 14 tonnes. The depot that is neither of the first pair is the one under audit, so head office needs c. What is c, in tonnes?",
       "options": [
+        "6",
         "7",
         "8",
-        "6",
-        "9"
+        "5"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Sum of ratios = 2(a + b + c) = 21 parts => a + b + c = 10.5 parts. 10.5 parts = 14 => 1 part = 14 / 10.5 = 4/3. Since a + b = 6 parts = 6 * (4/3) = 8. c = (a + b + c) - (a + b) = 14 - 8 = 6.\nStep-by-Step Solution: a + b = 8. c = 14 - 8 = 6.\nShortcut: 14 - 8 = 6.\nExam Trap: 7.",
+      "answer": 0,
+      "explanation": "Key Concept: Adding the three pair-sums counts each load twice, so half their total is a + b + c; subtracting one pair-sum leaves the load it omits.\nStep-by-Step Solution: The pair-sums are 6k, 7k and 8k, and together they add to 21k. Every load appears in two of the three pair-sums, so that total is twice the loads: 21k = 28, giving k = 1.33. Then a + b = 6k = 8 tonnes, and c is the rest of the 14: 14 − 8 = 6 tonnes. Checking, b + c = 9.33 and c + a = 10.67, which are in the ratio 6 : 7 : 8 with a + b = 8.\nShortcut: Halve the sum of the three pair-terms to get the total load, then subtract the pair that leaves out the load you want.\nExam Trap: Dividing 14 by 21 instead of by 10.5 uses the pair-sum total as if it were the load total, and every share then comes out half size.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Halve the sum of the three pair-terms to get the total load, then subtract the pair that leaves out the load you want.",
+      "trap": "Dividing 14 by 21 instead of by 10.5 uses the pair-sum total as if it were the load total, and every share then comes out half size."
     },
     "rpv2-mcq-17": {
       "id": "rpv2-mcq-17",
@@ -25936,17 +26317,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-mcq-18",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "A:B=2:5 and B:C=3:4. If C−A=280, find B.",
+      "prompt": "A courier firm splits a consignment among three depots A, B and C in a fixed ratio, but the agreement is written only as A to B is 2 : 5 and B to C is 3 : 4. The branch manager at C reports that C holds 280 more parcels than A, and the regional office needs the parcel count at B before it can send a vehicle. How many parcels are at B?",
       "options": [
-        "Rs 240",
-        "Rs 300",
-        "Rs 360",
-        "Rs 420"
+        "300",
+        "120",
+        "400",
+        "600"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Scale the two ratios to the same B term and use the known difference.\nStep-by-Step Solution: A:B=6:15; B:C=15:20. Thus A:B:C=6:15:20. C−A=14 parts=280, so one part=20 and B=15×20=300.\nShortcut: B is 15 of the 14-part difference scaled to 280.\nExam Trap: Using 5 and 3 as though they were the same B value.",
+      "answer": 0,
+      "explanation": "Key Concept: Both ratios must be put on one scale before any difference between two of the three quantities can be read off.\nStep-by-Step Solution: Scaling to A : B : C = 6 : 15 : 20, the gap between C and A is 14 parts and stands for 280 parcels, so one part is 20 parcels. B is 15 parts, or 300 parcels.\nShortcut: Work with the difference in parts, not with the given totals: C − A in parts is what the 280 parcels buys.\nExam Trap: Subtracting the raw ratio numbers (5 − 3 = 2) instead of the matched ones gives a part size five times too large.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Work with the difference in parts, not with the given totals: C − A in parts is what the 280 parcels buys.",
+      "trap": "Subtracting the raw ratio numbers (5 − 3 = 2) instead of the matched ones gives a part size five times too large."
     },
     "rpv2-mcq-19": {
       "id": "rpv2-mcq-19",
@@ -25984,43 +26370,58 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv2-sa-29",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "sa",
-      "prompt": "x varies directly as y² and inversely as √z. If x=24 when y=3 and z=4, find x when y=5 and z=25.",
-      "answerText": "26.666666666666668",
-      "explanation": "Key Concept: Write the joint-variation equation and compare the two states.\nStep-by-Step Solution: x₂/x₁=(5/3)²×(√4/√25)=25/9×2/5=10/9. Thus x₂=24×10/9=80/3.\nShortcut: Scale by the square of y and the reciprocal square root of z: 24×25/9×2/5=80/3.\nExam Trap: The correct answer is 80/3; retain the exact fraction rather than truncating.",
+      "prompt": "The time a server takes to index a dataset varies directly as the square of the number of tables and inversely as the square root of the cache size. With 3 tables and cache 4 the job takes 24 minutes, and the next release has 5 tables and cache 25. The operations team needs the projected run time before it signs off. What is it, in minutes?",
+      "answerText": "26.67",
+      "explanation": "Key Concept: Run time = k × tables² / √cache, and the constant comes from the first measurement.\nStep-by-Step Solution: k = 24 × √4 / 3² = 24 × 2 / 9 = 5.33. With 5 tables and cache 25 the time is 5.33 × 25 / 5 = 26.67 minutes, which is 26 minutes and 40 seconds.\nShortcut: Keep the square root in the denominator; the cache size itself is not the divisor.\nExam Trap: Dividing by the cache rather than its root gives 8 minutes, three times too fast, and would sign off a release that takes far longer.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Keep the square root in the denominator; the cache size itself is not the divisor.",
+      "trap": "Dividing by the cache rather than its root gives 8 minutes, three times too fast, and would sign off a release that takes far longer."
     },
     "rpv2-mcq-21": {
       "id": "rpv2-mcq-21",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If 3A=4B=6C and A+B+C=540, find A−C.",
+      "prompt": "Three contractors bid for the same stretch of road and their quoted rates work out such that 3 times A's cost equals 4 times B's and also 6 times C's. Their three costs together come to ₹540, and the tender committee needs to know how much cheaper A is than C. What is A − C?",
       "options": [
-        "Rs 60",
-        "Rs 120",
-        "Rs 180",
-        "Rs 240"
+        "₹120",
+        "₹240",
+        "₹180",
+        "₹60"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: When equal products are given, express each variable as a reciprocal part.\nStep-by-Step Solution: Let 3A=4B=6C=k. Then A:B:C=1/3:1/4:1/6=4:3:2. Total=9 parts, each=60. A−C=(4−2)×60=120.\nShortcut: A−C is 2/9 of 540.\nExam Trap: Using coefficients 3:4:6 directly instead of their reciprocals.",
+      "answer": 0,
+      "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 4, B = 3 and C = 2, so the ratio is 4 : 3 : 2, 9 parts for ₹540. A − C is 2 parts, which is ₹120.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.",
+      "trap": "Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest."
     },
     "rpv2-mcq-22": {
       "id": "rpv2-mcq-22",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "Two numbers are in ratio 1 : 2. If 7 is added to both, their ratio changes to 3 : 5. Greater number is?",
+      "prompt": "Two water tanks stand in the ratio 1 : 2. A tanker tops up both by the same 7,000 litres, after which the tanks stand in the ratio 3 : 5. The depot wants the capacity of the larger tank before it orders more, measured in units of 1,000 litres. What is that capacity?",
       "options": [
-        "24",
-        "32",
-        "35",
-        "28"
+        "28",
+        "14",
+        "21",
+        "35"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: (x + 7)/(2x + 7) = 3/5 => 5x + 35 = 6x + 21 => x = 14. Greater number = 2x = 2 * 14 = 28.\nStep-by-Step Solution: x = 14. Greater = 28.\nShortcut: 28.\nExam Trap: Smaller number (14).",
+      "answer": 0,
+      "explanation": "Key Concept: Both tanks receive the same quantity, so the equation is (k + 7)/(2k + 7) = 3/5.\nStep-by-Step Solution: Cross-multiplying, 5k + 35 = 6k + 21, so k = 14 and the tanks held 14 and 28 thousand litres. Checking after the top-up, 21 : 35 = 21 : 35 = 3 : 5, as required.\nShortcut: The gap between the tanks is unchanged by topping up both, so 1 part of the original ratio equals 7 thousand litres here.\nExam Trap: 14 is the smaller tank. 35 is the larger tank's content after the top-up, not before it, which is what the depot asked for.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "The gap between the tanks is unchanged by topping up both, so 1 part of the original ratio equals 7 thousand litres here.",
+      "trap": "14 is the smaller tank. 35 is the larger tank's content after the top-up, not before it, which is what the depot asked for."
     },
     "rpv2-mcq-23": {
       "id": "rpv2-mcq-23",
@@ -47178,7 +47579,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q11",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A square and an equilateral triangle stand on the same base. The ratio of their areas is:",
+      "prompt": "A signboard is being redesigned: the square and the equilateral triangle on it share the same base, and the printer's estimate depends on how much more paint the square takes. The designer needs the ratio of the square's area to the triangle's. What is it?",
       "options": [
         "4 : √3",
         "1 : 1",
@@ -47186,14 +47587,14 @@ window.ORBIT_MOCK_DATA = {
         "4 : 3"
       ],
       "answer": 0,
-      "explanation": "Let the base be a. The square's area is a² and the triangle's is (√3/4)a², so the ratio is 1 : √3/4, that is 4 : √3.",
+      "explanation": "Key Concept: Both figures sit on the same base, so take that base as a: the square has area a² and the triangle (√3/4)a².\nStep-by-Step Solution: The ratio is a² ÷ ((√3/4)a²) = 4/√3 ≈ 2.31, so the square takes about 2.31 times the paint of the triangle. Written as a ratio, 4 : √3.\nShortcut: The shared base cancels, so the ratio is a pure number and no side length is needed.\nExam Trap: 4 : 3 squares the triangle's √3 and treats the ratio as if both areas were polynomial multiples of a².",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide the two standard formulas and cancel a²; only the constants survive.",
-      "trap": "Answering 4 : 3 squares the √3 by mistake, which changes the ratio by a factor of √3."
+      "shortcut": "The shared base cancels, so the ratio is a pure number and no side length is needed.",
+      "trap": "4 : 3 squares the triangle's √3 and treats the ratio as if both areas were polynomial multiples of a²."
     },
     "sec-qa-m4-q12": {
       "id": "sec-qa-m4-q12",
@@ -48648,22 +49049,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q21",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The number of sides of a regular polygon whose each interior angle is 144° is:",
+      "prompt": "A municipal board is specifying a regular-polygon bandstand and the plan gives only the interior angle at each corner, 144°, because that is what the seating consultant set. The contractor needs the number of corners before ordering the panes. How many sides does the bandstand have?",
       "options": [
-        "9",
         "10",
+        "9",
         "8",
         "12"
       ],
-      "answer": 1,
-      "explanation": "An exterior angle of 180° − 144° = 36°, and 360/36 = 10 sides.",
+      "answer": 0,
+      "explanation": "Key Concept: The exterior angle is what the 360° of a full turn divides, not the interior angle.\nStep-by-Step Solution: Each exterior angle is 180° − 144° = 36°, so the number of sides is 360/36 = 10. Checking, a regular decagon's interior angle is 1440/10 = 144°.\nShortcut: Subtract the interior angle from 180° once, then divide 360° by what is left.\nExam Trap: 9 comes from dividing 360 by 40, which uses the wrong complement; 12 from dividing 1440 by the interior angle.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Exterior angles always total 360° — one division finishes the question.",
-      "trap": "Answering 8 assumes 45° exterior, which would need an interior angle of 135°."
+      "shortcut": "Subtract the interior angle from 180° once, then divide 360° by what is left.",
+      "trap": "9 comes from dividing 360 by 40, which uses the wrong complement; 12 from dividing 1440 by the interior angle."
     },
     "sec-qa-m6-q22": {
       "id": "sec-qa-m6-q22",
@@ -48711,22 +49112,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q24",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The area of a triangle with base 12 cm and height 7 cm is:",
+      "prompt": "A tailor is cutting a triangular pennant with a 12 cm base and a 7 cm height, and the fabric is charged by the square centimetre. The cutting list needs the area of one pennant before the order is placed. What is it?",
       "options": [
-        "19 cm²",
-        "21 cm²",
         "42 cm²",
-        "84 cm²"
+        "84 cm²",
+        "19 cm²",
+        "21 cm²"
       ],
-      "answer": 2,
-      "explanation": "Area = ½ × 12 × 7 = 42 cm².",
+      "answer": 0,
+      "explanation": "Key Concept: The area of a triangle is half the base times the height, and the half is there because a triangle fills half its bounding rectangle.\nStep-by-Step Solution: (1/2)(12)(7) = 42 cm². The bounding rectangle would need 12 × 7 = 84 cm², and the pennant is exactly half of it.\nShortcut: Halve one of the two numbers before multiplying, not after: 6 × 7 is easier than 84 ÷ 2.\nExam Trap: 84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides instead of multiplying them.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve the base times the height — the most-used formula in the paper.",
-      "trap": "Answering 84 omits the half, which gives the rectangle of the same base and height."
+      "shortcut": "Halve one of the two numbers before multiplying, not after: 6 × 7 is easier than 84 ÷ 2.",
+      "trap": "84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides instead of multiplying them."
     },
     "sec-qa-m6-q25": {
       "id": "sec-qa-m6-q25",
@@ -70527,21 +70928,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "fl4-mc-19": {
       "id": "fl4-mc-19",
-      "section": "qa-mcq",
+      "section": "QA",
       "qtype": "mcq",
-      "topic": "Mensuration — Recasting",
-      "difficulty": "Medium",
-      "prompt": "A solid cylinder of radius 6 cm and height 10 cm is melted and recast into spheres of radius 3 cm. The number of spheres formed is",
+      "topic": "Geometry — 3D Mensuration",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A foundry melts a solid brass cylinder of radius 6 cm and height 10 cm and casts it into small spheres of radius 3 cm. The order sheet asks how many whole spheres come out of the melt, and no metal is lost. How many?",
       "options": [
-        "12",
-        "9",
         "10",
-        "8"
+        "8",
+        "9",
+        "12"
       ],
-      "answer": 2,
-      "explanation": "Volume of the cylinder is pi x 36 x 10 = 360 pi.\nVolume of one sphere is (4/3) pi x 27 = 36 pi.\nSo the number of spheres is 360/36 = 10.\nAnswer: 10.",
-      "shortcut": "Recasting questions are pure volume conservation, and the factor of pi cancels immediately. Compare 36 x 10 with (4/3) x 27.",
-      "trap": "Using the surface area instead of the volume, or forgetting the 4/3 and getting 13 spheres from 360/27."
+      "answer": 0,
+      "explanation": "Key Concept: Recasting keeps the volume, so the cylinder's volume is divided by one sphere's volume.\nStep-by-Step Solution: The cylinder holds π × 36 × 10 = 360π cm³ and each sphere holds (4/3)π × 27 = 36π cm³. The quotient is 10 spheres, exactly.\nShortcut: Cancel π and the common factors before multiplying: 360/36 needs no decimal work at all.\nExam Trap: 12 divides by the sphere's radius instead of its volume, and 9 comes from forgetting the 4/3 in the sphere's volume.",
+      "shortcut": "Cancel π and the common factors before multiplying: 360/36 needs no decimal work at all.",
+      "trap": "12 divides by the sphere's radius instead of its volume, and 9 comes from forgetting the 4/3 in the sphere's volume.",
+      "tags": [
+        "Geometry — 3D Mensuration"
+      ]
     },
     "fl4-mc-20": {
       "id": "fl4-mc-20",
@@ -70599,21 +71003,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "fl4-mc-23": {
       "id": "fl4-mc-23",
-      "section": "qa-mcq",
+      "section": "QA",
       "qtype": "mcq",
-      "topic": "Ratio and Proportion",
-      "difficulty": "Easy",
-      "prompt": "If a : b = 2 : 3 and b : c = 4 : 5, then a : c equals",
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A paint mixer blends three pigments in steps: the first to the second as 2 : 3, and the second to the third as 4 : 5. Only the first and third pigments are bought in bulk, so the buyer needs their ratio directly, without the middle pigment in the way. What is first : third?",
       "options": [
         "8 : 15",
-        "3 : 5",
-        "5 : 8",
-        "2 : 5"
+        "4 : 5",
+        "2 : 5",
+        "8 : 12"
       ],
       "answer": 0,
-      "explanation": "Make b common. The first ratio gives b = 3k, the second gives b = 4m, so take the LCM of 3 and 4, which is 12.\nThen a : b : c = 8 : 12 : 15, so a : c = 8 : 15.\nAnswer: 8 : 15.",
-      "shortcut": "Chain the ratios by making the shared term equal, then read off the two ends.",
-      "trap": "Multiplying the two ratios term by term to get 8 : 15 by luck is fine, but cancelling the 3 and 4 to 3 : 5 or 2 : 5 is not: b occupies different positions in the two ratios."
+      "explanation": "Key Concept: A compound ratio is the two ratios multiplied after the shared middle term is made to match.\nStep-by-Step Solution: Scale the first ratio by 4 and the second by 3 so both middle terms are 12: a : b = 8 : 12 and b : c = 12 : 15. The middle cancels, leaving a : c = 8 : 15.\nShortcut: Multiply the two outer terms for the first slot and the two inner terms for the second: 2 × 4 and 3 × 5.\nExam Trap: 4 : 5 reuses the second ratio and leaves the first out entirely. 8 : 12 is the a : b ratio after scaling, not a : c.",
+      "shortcut": "Multiply the two outer terms for the first slot and the two inner terms for the second: 2 × 4 and 3 × 5.",
+      "trap": "4 : 5 reuses the second ratio and leaves the first out entirely. 8 : 12 is the a : b ratio after scaling, not a : c.",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ]
     },
     "fl4-mc-24": {
       "id": "fl4-mc-24",

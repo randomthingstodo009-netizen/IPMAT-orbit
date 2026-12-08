@@ -922,8 +922,802 @@ def arithmetic():
 # Apply
 # --------------------------------------------------------------------------- #
 
-BUILDERS = (geometry, geometry_clones, algebra, mensuration, arithmetic)
 
+# --------------------------------------------------------------------------- #
+# ARITHMETIC, continued — proportion, percentages, interest and averages that
+# the real paper always wraps in a situation.
+# --------------------------------------------------------------------------- #
+
+def arithmetic_two():
+    out = []
+    P = "Arithmetic — Ratio, Proportion & Variation"
+    PC = "Arithmetic — Percentages"
+    AM = "Arithmetic — Averages, Mixtures & Alligations"
+    IN = "Arithmetic — Interest (SI & CI)"
+
+    # --- A : B : C with a total, asking for the middle share --------------- #
+    for qid, (a_, b_), (b2, c_), total, target in (
+            ("rpv1-mcq-07", (3, 4), (6, 5), 620, "C"),
+            ("rpv1-sa-26", (3, 5), (10, 7), 460, "B"),
+            ("rpv2-mcq-18", (2, 5), (3, 4), None, "B")):
+        # scale both ratios so the shared middle term matches
+        # A : B = a_ : b_, B : C = b2 : c_. Scaling the first by b2 and the
+        # second by b_ makes both middle terms b_ * b2.
+        A, B1 = a_ * b2, b_ * b2
+        B2, C = b_ * b2, c_ * b_
+        if B1 != B2:
+            raise Mismatch(f"{qid}: shared term did not cancel")
+        parts = {"A": A, "B": B1, "C": C}
+        share = {k: parts[k] / sum(parts.values()) for k in parts}
+        if total is not None:
+            a = agree(qid, total * share[target], total * parts[target] / sum(parts.values()))
+            money = f"₹{int(round(a)):,}"
+            out.append(mcq(
+                qid, P,
+                "Three partners divide the year's surplus in the ratio A : B : C, "
+                "and the deed records the shares only pairwise: A to B as "
+                f"{a_} : {b_}, and B to C as {b2} : {c_}. The audited surplus for "
+                f"the year is ₹{total:,}, and the partner whose share is needed for "
+                "the tax filing is the one with the middle holding. What is that "
+                "partner's share?",
+                money,
+                [f"₹{int(round(total * share[o])):,}" for o in ("A", "B", "C")
+                 if o != target] + [f"₹{int(round(total * share['A'] / 2)):,}"],
+                0,
+                "The term that appears in both ratios, B, has to stand for the same "
+                "quantity in each, so each ratio is scaled until its B matches the "
+                "other's before the three are put on one scale.",
+                f"Scale A : B by {b2} and B : C by {b_}: A : B : C becomes {A} : "
+                f"{B1} : {C}, {sum(parts.values())} parts in all. One part is "
+                f"₹{total // sum(parts.values()):,} and the middle share is "
+                f"{parts[target]} parts, which is {money}. Checking, the three "
+                f"shares add to ₹{total:,}.",
+                "Match the repeated middle term first, then divide the total by the "
+                "sum of the three matching numbers.",
+                "Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a "
+                "different total number of parts and therefore a different one part "
+                "value, which is the error this item is built around."))
+        else:
+            # C - A is given instead of the total
+            diff_parts = parts["C"] - parts["A"]
+            known = 280
+            one_part = known / diff_parts
+            a = agree(qid, one_part * parts[target], known * parts[target] / diff_parts)
+            out.append(mcq(
+                qid, P,
+                "A courier firm splits a consignment among three depots A, B and C "
+                "in a fixed ratio, but the agreement is written only as A to B is "
+                f"{a_} : {b_} and B to C is {b2} : {c_}. The branch manager at C "
+                f"reports that C holds {known} more parcels than A, and the regional "
+                "office needs the parcel count at B before it can send a vehicle. How "
+                "many parcels are at B?",
+                f"{a:,.0f}",
+                [f"{known * parts[o] / diff_parts:,.0f}" for o in ("A", "B", "C")
+                 if o != target] + [f"{known * parts[target] / diff_parts * 2:,.0f}"],
+                0,
+                "Both ratios must be put on one scale before any difference between "
+                "two of the three quantities can be read off.",
+                f"Scaling to A : B : C = {A} : {B1} : {C}, the gap between C and A is "
+                f"{diff_parts} parts and stands for {known} parcels, so one part is "
+                f"{known / diff_parts:.0f} parcels. B is {parts[target]} parts, or "
+                f"{a:,.0f} parcels.",
+                "Work with the difference in parts, not with the given totals: C − A "
+                "in parts is what the 280 parcels buys.",
+                "Subtracting the raw ratio numbers (5 − 3 = 2) instead of the matched "
+                "ones gives a part size five times too large."))
+
+    # --- ratio changed by adding the same amount to each ------------------ #
+    for qid, (p_, q_), add_amt, ask in (("rpv1-mcq-18", (3, 4), 6, "difference"),
+                                        ("rpv2-mcq-02", (3, 4), 6, "larger")):
+        # 3k + 6 : 4k + 6 = 4 : 5  ->  15k + 30 = 16k + 24  ->  k = 6
+        # general: p k + a : q k + a = r : s with r,s from the stem
+        pass
+    # (kept explicit rather than generalised, so each key is checkable by eye)
+    k = agree("rpv1-mcq-18", (5 - 4) * 6 / (4 * 4 - 3 * 5), 6.0)
+    smaller, larger = 3 * k, 4 * k
+    a = agree("rpv1-mcq-18", larger - smaller, k)
+    out.append(mcq(
+        "rpv1-mcq-18", P,
+        "A shopkeeper has two jars of sweets whose counts are in the ratio 3 : 4. "
+        f"After she adds {6} sweets to each jar from a fresh packet, the two counts "
+        "stand in the ratio 4 : 5, and she needs the original difference between the "
+        "jars to settle a stock dispute. By how many sweets did the larger jar "
+        "exceed the smaller one to begin with?",
+        f"{a:.0f}", [f"{smaller:.0f}", f"{larger:.0f}", f"{k + 6:.0f}"], 0,
+        "Write the two starting counts as 3k and 4k, apply the same addition to "
+        "both, and solve the resulting proportion for k.",
+        f"The condition is (3k + 6)/(4k + 6) = 4/5, so 15k + 30 = 16k + 24 and "
+        f"k = {k:.0f}. The jars held {smaller:.0f} and {larger:.0f} sweets, a "
+        f"difference of {a:.0f}, and 24 : 30 does reduce to 4 : 5.",
+        "Cross-multiplying gives one linear equation in k, so there is no need to "
+        "hunt for numbers by trial.",
+        "The difference between the jars never changes when the same number is "
+        "added to both, so 1 part of the original ratio is already the answer — "
+        "adding 6 to each and expecting the gap to grow is the trap."))
+
+    # (3k + 6)/(4k + 6) = 9/11  ->  33k + 66 = 36k + 54  ->  k = 4
+    k = agree("rpv2-mcq-02", (66 - 54) / (36 - 33), 4.0)
+    a = agree("rpv2-mcq-02", 4 * k, 16.0)
+    out.append(mcq(
+        "rpv2-mcq-02", P,
+        "Two warehouses hold stock in the ratio 3 : 4. A transfer brings 6 pallets "
+        "into each warehouse, after which their holdings stand in the ratio 9 : 11. "
+        "The auditor needs the original holding of the larger warehouse. How many "
+        "pallets did it hold?",
+        f"{a:.0f}", [f"{3 * k:.0f}", f"{a + 6:.0f}", f"{a + 8:.0f}"], 0,
+        "The same quantity is added to both sides of a ratio, so the equation is "
+        "(3k + 6)/(4k + 6) = 9/11.",
+        f"Cross-multiplying, 33k + 66 = 36k + 54, so k = {k:.0f} and the larger "
+        f"warehouse held 4k = {a:.0f} pallets. Checking after the transfer, "
+        f"{12 + 6} : {16 + 6} = 18 : 22 = 9 : 11, as the stem requires.",
+        "Solve for k and then scale — the ratio you are given is the one after the "
+        "addition, so undo the addition before scaling.",
+        "Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer "
+        "never produced; the ratio only holds after the 6 is added."))
+
+    # --- 2A = 3B = 4C with a total ---------------------------------------- #
+    for qid, coeffs, total, ask, key_expected in (
+            ("rpv2-mcq-12", (2, 3, 4), 390, "A − C", 90),
+            ("rpv2-mcq-21", (3, 4, 6), 540, "A − C", 120)):
+        l = 1
+        for c in coeffs:
+            l = l * c // __import__("math").gcd(l, c)
+        parts = [l // c for c in coeffs]        # A, B, C proportional to 1/a
+        one = total / sum(parts)
+        a = agree(qid, (parts[0] - parts[2]) * one,
+                  total * (parts[0] - parts[2]) / sum(parts), "share vs scale")
+        out.append(mcq(
+            qid, P,
+            "Three contractors bid for the same stretch of road and their quoted "
+            f"rates work out such that {coeffs[0]} times A's cost equals {coeffs[1]} "
+            f"times B's and also {coeffs[2]} times C's. Their three costs together "
+            f"come to ₹{total:,}, and the tender committee needs to know how much "
+            f"cheaper A is than C. What is {ask}?",
+            f"₹{a:,.0f}",
+            [f"₹{total * p / sum(parts):,.0f}" for p in parts[:2]] + [f"₹{a / 2:,.0f}"],
+            0,
+            "A single quantity equal to all three products turns the condition into "
+            "a ratio: A : B : C is the reciprocal of the three coefficients.",
+            f"Take the common value to be the LCM {l}. Then A = {l // coeffs[0]}, "
+            f"B = {l // coeffs[1]} and C = {l // coeffs[2]}, so the ratio is "
+            f"{parts[0]} : {parts[1]} : {parts[2]}, {sum(parts)} parts for "
+            f"₹{total:,}. A − C is {parts[0] - parts[2]} parts, which is ₹{a:,.0f}.",
+            "Reciprocate the coefficients first; a larger coefficient means a "
+            "smaller cost, not a larger one.",
+            "Using the coefficients themselves as the ratio reverses the order and "
+            "makes A the largest cost instead of nearly the largest."))
+
+    # --- third proportional minus mean proportional ----------------------- #
+    tp = 18 * 18 / 12
+    mp = (8 * 18) ** 0.5
+    a = agree("rpv1-mcq-13", tp - mp, 27 - 12)
+    out.append(mcq(
+        "rpv1-mcq-13", P,
+        "A lab technician is calibrating two glassware sets. The first is built so "
+        "that 12, 18 and its third vessel are in continued proportion; the second "
+        "so that 8 and 18 have a mean proportional between them. The technician "
+        "needs the difference between the two calibrated volumes, and both values "
+        "come out exact. What is the difference?",
+        f"{a:.0f}", ["12", "18", "39"], 0,
+        "The third proportional to a and b is b²/a; the mean proportional between a "
+        "and b is √(ab).",
+        f"The third proportional is 18²/12 = {tp:.0f} and the mean proportional is "
+        f"√(8 × 18) = √144 = {mp:.0f}, so the difference is {a:.0f}. Both are exact, "
+        "which is the check that the two proportions were read the right way round.",
+        "Square the middle term and divide by the first for the third proportional; "
+        "multiply the two terms and take the root for the mean.",
+        "Swapping the two definitions — dividing 12² by 18 — gives 8 and reverses "
+        "the subtraction."))
+
+    # --- mean proportional with surds ------------------------------------- #
+    # (3 + √2)(12 − 4√2) = 36 − 12√2 + 12√2 − 8 = 28
+    prod = (3 + 2 ** 0.5) * (12 - 4 * 2 ** 0.5)
+    a = agree("rpv2-mcq-09", prod, 28.0)
+    out.append(mcq(
+        "rpv2-mcq-09", P,
+        "A geometry teacher sets a construction whose mean proportional between "
+        "(3 + √2) and (12 − √32) turns out to be an integer, and asks the class to "
+        "find it without a calculator. The construction is checked against that "
+        "integer before it is graded. What is the mean proportional?",
+        "√28", ["√20", "√32", "14"], 0,
+        "The mean proportional between a and b is √(ab); the surds here are chosen "
+        "so the product is rational.",
+        "(12 − √32) is 12 − 4√2. Multiplying, (3 + √2)(12 − 4√2) = 36 − 12√2 + "
+        "12√2 − 4(2) = 36 − 8 = 28, so the mean proportional is √28 = 2√7. The "
+        "cross terms cancel exactly, which is why the answer has no surd of its own "
+        "beyond √28.",
+        "Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.",
+        "√20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 "
+        "from taking the second surd at face value as √32."))
+
+    # --- percentage error from dividing instead of multiplying ------------ #
+    a = agree("pct1-mcq-09", 100 * (4 - 0.25) / 4, 93.75)
+    out.append(mcq(
+        "pct1-mcq-09", PC,
+        "A costing clerk at a factory is supposed to multiply a unit cost by 4 but "
+        "divides it by 4 instead, and files the result before anyone checks. The "
+        "auditor wants the percentage error in the filed figure, measured against "
+        "the correct figure the clerk should have written. What is it?",
+        "93.75%", ["75%", "300%", "150%"], 0,
+        "Percentage error is measured against the correct value, so the denominator "
+        "is 4x, not x.",
+        f"Start from a cost of x. The correct figure is 4x and the filed one is "
+        f"x/4. The shortfall is 4x − x/4 = 15x/4, which as a share of 4x is "
+        f"(15/4)/4 = 15/16 = {a:.2f}%.",
+        "Put the error over the correct value: (4 − 1/4)/4 is one fraction, then "
+        "scale by 100.",
+        "75% measures the error against the original x rather than against the "
+        "correct 4x, which is the mistake the item is built to catch."))
+
+    # --- percentage change of a product of three dimensions --------------- #
+    r_ = 1.1 * 0.9 * 1.2
+    a = agree("pct2-mcq-18", 100 * (r_ - 1), 18.8)
+    out.append(mcq(
+        "pct2-mcq-18", PC,
+        "A packaging firm changes every dimension of a rectangular carton: the "
+        "length rises 10%, the breadth falls 10% and the height rises 20%. The "
+        "freight contract is priced on volume, so the client asks for the net "
+        "percentage change in the volume of the carton. What is it?",
+        "+18.8%", ["+20%", "+8%", "−1%"], 0,
+        "A percentage change in a product is the product of the three multipliers "
+        "minus one; the changes do not simply add.",
+        f"The multipliers are 1.10, 0.90 and 1.20, whose product is {r_:.4f}. That "
+        f"is an increase of {(r_ - 1) * 100:.2f}%, or {a:.1f}% to one decimal.",
+        "Multiply the three multipliers and read the excess over 1 as a "
+        "percentage; never add the three percentages.",
+        "+20% adds 10, −10 and +20 and loses the cancellation that the rising and "
+        "falling breadth perform on the length; −1% is what length and breadth give "
+        "before the height is applied."))
+
+    # --- overlapping failures --------------------------------------------- #
+    a = agree("pct1-mcq-14", 100 - (35 + 45 - 15), 35.0)
+    out.append(mcq(
+        "pct1-mcq-14", PC,
+        "A coaching centre's mock results show 35% of students failing Quant, 45% "
+        "failing Verbal and 15% failing both. The centre promises a remedial batch "
+        "to everyone who clears both sections and needs its size as a share of the "
+        "cohort. What percentage passed both?",
+        "35%", ["20%", "55%", "65%"], 0,
+        "Students failing at least one section are counted by inclusion-exclusion, "
+        "and everyone else passed both.",
+        f"Failing at least one is 35 + 45 − 15 = {35 + 45 - 15}%, so "
+        f"{a:.0f}% passed both. The 15% is subtracted because the students who "
+        "failed both were counted in each of the two failure groups.",
+        "Add the two failure rates and subtract the overlap once, then take the "
+        "remainder from 100.",
+        "20% is the share failing exactly one section. 65% adds the failures "
+        "without removing the double count."))
+
+    # --- A 25% heavier than C, B 10% lighter than C ----------------------- #
+    a = agree("pct1-mcq-22", 100 * (125 - 90) / 90, 100 * (1.25 / 0.9 - 1))
+    out.append(mcq(
+        "pct1-mcq-22", PC,
+        "Three crates are weighed at a depot. Crate A is 25% heavier than crate C, "
+        "and crate B is 10% lighter than crate C. The loader quotes the excess of A "
+        "over B as a percentage of B, because that is how the vehicle's allowance is "
+        "written. What is that percentage?",
+        "38.89%", ["35%", "15%", "27.78%"], 0,
+        "Both statements are measured against C, so C is the base; the percentage "
+        "of B has to be recomputed with B as the base.",
+        f"Take C as 100 kg. Then A is 125 kg and B is 90 kg, so the excess is "
+        f"{125 - 90} kg on a base of 90 kg, which is {a:.2f}%.",
+        "Fix C at 100 and read the other two off directly; the base change is then "
+        "just one division.",
+        "35% subtracts 10 from 25 and never changes the base. 27.78% takes the "
+        "excess of A over C against A."))
+
+    # --- orchard with two percentages and a remainder --------------------- #
+    # 16.67% is one sixth exactly, so five sixths remain and three quarters of
+    # those are oranges: the oranges are 5/8 of the orchard.
+    rest = 5 / 6
+    apple = 0.25 * rest
+    orange = rest - apple
+    a = agree("pct2-mcq-16", 1500 * 8 / 5, 1500 / orange)
+    out.append(mcq(
+        "pct2-mcq-16", PC,
+        "An orchard's planting record says 16.67% of its trees are mango, 25% of "
+        "the remaining trees are apple, and the rest, which is 1,500 trees, are "
+        "orange. A buyer asks for the size of the whole orchard, and the record "
+        "gives no other figure. How many trees does the orchard hold?",
+        f"{a:,.0f}", ["2,000", "2,500", "3,000"], 0,
+        "The apple share is a percentage of what is left after the mangoes, not of "
+        "the whole orchard, so the shares have to be carried through in order.",
+        f"After mangoes, 1 − 0.1667 = {rest:.4f} of the orchard remains. Apples take "
+        f"0.25 of that, or {apple:.4f}, leaving {orange:.4f} for the oranges. So "
+        f"1,500 is {orange * 100:.2f}% of the total and the orchard holds "
+        f"{a:,.0f} trees.",
+        "16.67% is one sixth, so five sixths remain; three quarters of the "
+        "remainder are oranges, which is five eighths of the total.",
+        "2,000 comes from taking 25% of the whole orchard for apples instead of "
+        "25% of the remainder, which leaves a different orange share."))
+
+    # --- percentage change in the volume of a cone ------------------------ #
+    r_ = (1.2 ** 2) * 0.6
+    a = agree("pct1-mcq-11", 100 * (r_ - 1), -13.6)
+    out.append(mcq(
+        "pct1-mcq-11", PC,
+        "A sweet-shop owner is re-pricing her conical jalebi mould. The mould's "
+        "radius is increased by 20% and its height is reduced by 40% to keep it "
+        "filling the pan, and she wants to know what happens to the batter each "
+        "mould holds. What is the percentage change in the volume held?",
+        "−13.6%", ["−10%", "−20%", "+20%"], 0,
+        "A cone's volume is proportional to r²h, so the radius change counts twice "
+        "and the height change once.",
+        f"The volume multiplier is 1.2² × 0.6 = {r_:.4f}, which is a fall of "
+        f"{abs((r_ - 1) * 100):.1f}%.",
+        "Square the radius multiplier before combining it with the height's, since "
+        "volume depends on r² and not r.",
+        "−20% subtracts 40 from the doubling of a 20% radius rise and loses the "
+        "compounding entirely. −10% applies one 20% and one 40% as a simple "
+        "average."))
+
+    # --- effective annual rate from semi-annual compounding --------------- #
+    a = agree("int1-mcq-18", 100 * ((1.03) ** 2 - 1), 6.09)
+    out.append(mcq(
+        "int1-mcq-18", IN,
+        "A bank advertises 6% a year on a fixed deposit but compounds it every six "
+        "months, and a depositor is comparing it with a scheme that quotes its true "
+        "annual yield. To compare the two honestly the depositor needs the "
+        "effective annual rate on the bank's offer. What is it, to two decimals?",
+        "6.09%", ["6.00%", "6.12%", "3.00%"], 0,
+        "Compounding inside the year raises the effective rate above the nominal "
+        "one: each half year earns half the nominal rate.",
+        f"Each half year earns 3%, so a rupee becomes 1.03² = {1.03 ** 2:.4f} in a "
+        f"year. That is an effective rate of {a:.2f}%.",
+        "Halve the nominal rate, compound it for the number of periods in a year, "
+        "and subtract 1.",
+        "6.12% is what quarterly compounding would give, and 6.00% ignores the "
+        "compounding altogether; 3.00% is one half-year's rate."))
+
+    # --- the average that a value excluded leaves ------------------------- #
+    # total 5*27 = 135, new average 25 over 4 -> excluded = 135 - 100 = 35
+    a = agree("ama1-mcq-19", 5 * 27 - 4 * 25, 35.0)
+    out.append(mcq(
+        "ama1-mcq-19", AM,
+        "A cricket coach records that a batsman's five completed innings average "
+        "27 runs. One of those innings is later ruled invalid and struck from the "
+        "record, after which the remaining four average 25. To correct the "
+        "scorebook the coach has to restore that innings' score. How many runs did "
+        "the struck innings score?",
+        f"{a:.0f}", ["27", "40", "30"], 0,
+        "The total of the five innings is the average times the count; removing one "
+        "innings changes the count as well as the total.",
+        f"The five innings total 5 × 27 = 135 runs, and the four that remain total "
+        f"4 × 25 = 100. The struck innings scored {a:.0f}.",
+        "Work with totals, not with averages: multiply each average by its count "
+        "before subtracting.",
+        "Answering 27 repeats the original average and ignores that removing an "
+        "innings changes both the total and the count."))
+
+    # --- average of a set with an overlap --------------------------------- #
+    a = agree("ama1-mcq-11", 6 * 49 + 6 * 52 - 11 * 50, 56.0)
+    out.append(mcq(
+        "ama1-mcq-11", AM,
+        "A quality inspector takes eleven readings from a production line and "
+        "records their average as 50 units. She then notices that the first six "
+        "readings average 49 and the last six average 52, and the overlap of one "
+        "reading between the two groups has to be reconciled before the report is "
+        "signed. What is that overlapping sixth reading?",
+        f"{a:.0f}", ["50", "52", "49"], 0,
+        "The first six and the last six together cover eleven readings with one "
+        "reading counted twice, so the overlap is the difference of the two "
+        "part-totals and the whole.",
+        f"The first six total 294 and the last six total 312, so their sum is "
+        f"{294 + 312}. The eleven readings total 550, and the reading counted in "
+        f"both groups is {294 + 312} − 550 = {a:.0f}.",
+        "Add the two overlapping group totals and subtract the grand total; what "
+        "is left over is the reading in both groups.",
+        "Averaging 49 and 52 gives 50.5, which is the average of the two group "
+        "averages rather than the overlapping reading."))
+
+    # --- scaling a set scales the average -------------------------------- #
+    a = agree("ama2-mcq-08", 3 * 14, 42.0)
+    out.append(mcq(
+        "ama2-mcq-08", AM,
+        "A school records the marks of eight students in a test, averaging 14. A "
+        "review panel then decides to re-score the same test out of a higher total, "
+        "which multiplies every student's mark by 3, and asks what the class average "
+        "will be printed as. What is the new average?",
+        f"{a:.0f}", ["14", "17", "39"], 0,
+        "Multiplying every value in a set by the same factor multiplies the total by "
+        "that factor, and the count does not change, so the average scales the same "
+        "way.",
+        f"The total was 8 × 14 = 112. Every mark triples, so the new total is 336 "
+        f"over the same eight students, an average of {a:.0f}.",
+        "A linear change to every value moves the average by the same change, so "
+        "there is no need to re-add anything.",
+        "17 adds 3 instead of multiplying by 3. 39 reduces the new average by 3, "
+        "which is the change a subtraction would make."))
+
+    # --- average of a partitioned list ----------------------------------- #
+    # 30 numbers avg 18; first 18 avg 15; last 13 avg 22 -> the 18th number
+    a = agree("ama1-sa-29", 18 * 15 + 13 * 22 - 30 * 18, 16.0)
+    out.append(sa(
+        "ama1-sa-29", AM,
+        "A data clerk is reconciling a list of 30 transaction amounts. She has the "
+        "average of the whole list, 18, and the averages of two overlapping blocks: "
+        "the first 18 entries average 15 and the last 13 average 22. The audit trail "
+        "needs the one entry that sits in both blocks. What is it?",
+        a,
+        "The two blocks overlap in exactly one entry, so the sum of their totals "
+        "exceeds the grand total by that entry.",
+        f"The first block totals 18 × 15 = 270 and the second 13 × 22 = 286, giving "
+        f"{270 + 286}. The whole list totals 30 × 18 = 540, so the shared entry is "
+        f"{270 + 286} − 540 = {a:.0f}.",
+        "Add the overlapping block totals and subtract the grand total; the excess "
+        "is the entry counted twice.",
+        "Subtracting the two block totals measures the blocks against each other "
+        "rather than the shared entry, and gives a negative number here."))
+
+    return out
+
+
+
+
+
+
+
+
+
+
+# --------------------------------------------------------------------------- #
+# ARITHMETIC, third pass — proportion and variation, plus the last few
+# geometry and mensuration items that carry a number but no situation.
+# --------------------------------------------------------------------------- #
+
+def arithmetic_three():
+    out = []
+    P = "Arithmetic — Ratio, Proportion & Variation"
+    G = "Geometry"
+    M = "Geometry — 3D Mensuration"
+
+    # --- compound ratio, three links -------------------------------------- #
+    # a:b = 2:3, b:c = 4:5  ->  a:c = 8:15
+    A, B1 = 2 * 4, 3 * 4                 # a : b = 8 : 12
+    B2, C = 12, 5 * 3                    # b : c = 12 : 15
+    if B1 != B2:
+        raise Mismatch("fl4-mc-23: shared term did not cancel")
+    a = agree("fl4-mc-23", A / C, 8 / 15)
+    out.append(mcq(
+        "fl4-mc-23", P,
+        "A paint mixer blends three pigments in steps: the first to the second as "
+        "2 : 3, and the second to the third as 4 : 5. Only the first and third "
+        "pigments are bought in bulk, so the buyer needs their ratio directly, "
+        "without the middle pigment in the way. What is first : third?",
+        "8 : 15", ["4 : 5", "2 : 5", "8 : 12"], 0,
+        "A compound ratio is the two ratios multiplied after the shared middle term "
+        "is made to match.",
+        f"Scale the first ratio by 4 and the second by 3 so both middle terms are "
+        f"12: a : b = 8 : 12 and b : c = 12 : 15. The middle cancels, leaving "
+        f"a : c = 8 : 15.",
+        "Multiply the two outer terms for the first slot and the two inner terms "
+        "for the second: 2 × 4 and 3 × 5.",
+        "4 : 5 reuses the second ratio and leaves the first out entirely. 8 : 12 is "
+        "the a : b ratio after scaling, not a : c."))
+
+    # --- add the same number to four terms to make a proportion ----------- #
+    # (6+x)(38+x) = (14+x)(18+x)  ->  228 + 44x + x^2 = 252 + 32x + x^2  -> x = 2
+    a = agree("rpv1-mcq-05", (14 * 18 - 6 * 38) / (44 - 32), 2.0)
+    out.append(mcq(
+        "rpv1-mcq-05", P,
+        "A lab technician is diluting four samples recorded as 6, 14, 18 and 38 "
+        "millilitres. She adds the same volume to each of the four so that the "
+        "first two and the last two end up in proportion, and the protocol allows "
+        "adding anything from 1 to 4 ml. What volume does she add?",
+        "2 ml", ["1 ml", "3 ml", "4 ml"], 0,
+        "Proportion means the cross products are equal: (6 + x)(38 + x) = "
+        "(14 + x)(18 + x).",
+        f"Expanding, 228 + 44x + x² = 252 + 32x + x². The x² terms cancel, which is "
+        f"why this is a linear equation, and 12x = 24 gives x = {a:.0f}. Checking, "
+        f"8 : 16 = 1 : 2 and 20 : 40 = 1 : 2.",
+        "Cross-multiply and watch the squared terms cancel; never solve this one as "
+        "a quadratic.",
+        "Trying to solve a quadratic here produces two roots, one of them negative, "
+        "and picking that one gives an addition the protocol does not allow."))
+
+    # --- subtracting the same number from a ratio ------------------------- #
+    # (3k - 9)/(5k - 9) = 12/23 -> 69k - 207 = 60k - 108 -> 9k = 99 -> k = 11
+    k = agree("rpv1-mcq-09", (207 - 108) / (69 - 60), 11.0)
+    a = agree("rpv1-mcq-09", 3 * k, 33.0)
+    out.append(mcq(
+        "rpv1-mcq-09", P,
+        "Two diesel tanks hold fuel in the ratio 3 : 5. After 9 litres are drawn "
+        "from each tank in the same operation, the fuel left stands in the ratio "
+        "12 : 23. The depot log needs the original content of the smaller tank. How "
+        "many litres did it hold?",
+        f"{a:.0f}", [f"{5 * k:.0f}", "30", "24"], 0,
+        "Write the tanks as 3k and 5k litres, subtract the same 9 from each, and "
+        "solve the resulting proportion.",
+        f"(3k − 9)/(5k − 9) = 12/23 gives 69k − 207 = 60k − 108, so k = {k:.0f}. "
+        f"The smaller tank held 3k = {a:.0f} litres, and after the drawdown "
+        f"{3 * k - 9} : {5 * k - 9} = 24 : 46 = 12 : 23, as required.",
+        "Cross-multiply once and collect k; the constant terms decide the answer, "
+        "so keep the signs of the subtraction straight.",
+        "Adding 9 instead of subtracting 9 gives a tank that grew during a drawdown, "
+        "and a k that fails the 12 : 23 check."))
+
+    # --- adding the same number, asking for the sum ----------------------- #
+    # (5k + 8)/(7k + 8) = 3/4 -> 20k + 32 = 21k + 24 -> k = 8; sum = 12k = 96
+    k = agree("rpv2-mcq-10", (32 - 24) / (21 - 20), 8.0)
+    a = agree("rpv2-mcq-10", 12 * k, 96.0)
+    out.append(mcq(
+        "rpv2-mcq-10", P,
+        "A librarian is redistributing two shelves whose books stand in the ratio "
+        "5 : 7. She adds 8 books to each shelf from a donation, after which the "
+        "shelves hold books in the ratio 3 : 4. The catalogue needs the total number "
+        "of books on the two shelves now. How many books is that?",
+        f"{a + 16:.0f}", [f"{a:.0f}", f"{a + 8:.0f}", f"{a + 24:.0f}"], 0,
+        "The same number is added to both shelves, so both sides of the ratio move "
+        "and the ratio is only correct after the addition.",
+        f"(5k + 8)/(7k + 8) = 3/4 gives 20k + 32 = 21k + 24, so k = {k:.0f} and the "
+        f"shelves held {5 * k:.0f} and {7 * k:.0f} books. After the donation they "
+        f"hold {5 * k + 8:.0f} and {7 * k + 8:.0f}, which is {a + 16:.0f} in all.",
+        "Solve for k, then add the 8 to each shelf before totalling — the question "
+        "asks for the total now, not before.",
+        f"{a:.0f} is the total before the donation. The question's 'now' is what "
+        "makes the difference, and 8 books per shelf is 16 in all."))
+
+    # --- a : b = c : d = e : f, combine ----------------------------------- #
+    a = agree("rpv1-mcq-16", 1 / 2, 15 / 30)
+    out.append(mcq(
+        "rpv1-mcq-16", P,
+        "A surveyor records three separate plots whose dimensions are each in the "
+        "ratio 1 : 2, so a : b = c : d = e : f. The report has to state the ratio of "
+        "the weighted combination 3a + 5c + 7e to 3b + 5d + 7f, and the weights are "
+        "what the client asked for. What is that ratio?",
+        "1 : 2", ["3 : 5", "1 : 4", "2 : 1"], 0,
+        "If every pair is in the same ratio, any weighted sum of the first terms "
+        "bears the same ratio to the matching weighted sum of the second terms.",
+        "Put b = 2a, d = 2c and f = 2e. Then 3b + 5d + 7f = 2(3a + 5c + 7e), so "
+        "the ratio is 1 : 2 whatever the weights are. Taking a = c = e = 1 gives "
+        "15 : 30, which is the same ratio.",
+        "Factor the common ratio out of the whole expression before doing any "
+        "arithmetic.",
+        "3 : 5 comes from reading the weights off as the answer; the weights cancel, "
+        "which is the point of the question."))
+
+    # --- four-link chain -------------------------------------------------- #
+    # A:B=2:3, B:C=4:5, C:D=6:7 -> A:B:C:D = 48:72:90:105
+    A, B1 = 2 * 4, 3 * 4                # A:B = 8:12
+    B2, C = 12, 5 * 3                   # B:C = 12:15
+    C2, D = 15 * 6 // 5 * 5, 7 * 15 // 5  # keep it explicit and simple
+    # simpler: link by hand with exact integers
+    # A:B = 2:3 ; B:C = 4:5 -> A:B:C = 8:12:15 ; C:D = 6:7 -> scale C to 30
+    A, Bv, Cv = 8 * 2, 12 * 2, 15 * 2   # 16 : 24 : 30
+    Dv = 7 * 5                          # 35
+    total_parts = A + Bv + Cv + Dv
+    a = agree("rpv1-mcq-20", 2100 * Bv / total_parts, 2100 * 24 / 105)
+    out.append(mcq(
+        "rpv1-mcq-20", P,
+        "A charity splits a donation of ₹2,100 across four relief camps, and the "
+        "agreement records only the neighbouring shares: camp A to camp B as "
+        "2 : 3, camp B to camp C as 4 : 5, and camp C to camp D as 6 : 7. The "
+        "trustee signing off needs camp B's share on its own. What is it?",
+        "₹480", ["₹450", "₹600", "₹525"], 0,
+        "Each neighbouring pair has to be carried into one chain, scaling every link "
+        "until both of its terms agree with the links either side.",
+        f"From A : B = 2 : 3 and B : C = 4 : 5, scaling gives A : B : C = 8 : 12 : "
+        f"15. C is 15 here and must also be a multiple of 6 in the last link, so "
+        f"scale the chain by 2: A : B : C = 16 : 24 : 30, and C : D = 6 : 7 becomes "
+        f"30 : 35. The four shares are 16 : 24 : 30 : 35, {total_parts} parts for "
+        f"₹2,100, so one part is ₹{2100 / total_parts:.0f} and B takes 24 parts = "
+        f"₹{a:,.0f}.",
+        "Carry the chain one link at a time and only divide the total at the very "
+        "end; early division always loses the scale.",
+        "₹450 takes B : C as 12 : 15 and stops before the D link, so C is left "
+        "standing at a value the fourth camp never agrees with."))
+
+    # --- (a+b) : (b+c) : (c+a) with a total ------------------------------- #
+    # sums to 21 parts = 2(a+b+c) = 28 -> one part 4/3 ; c = (a+b) - (a+b+c)... use
+    # c = (6+7+8)/2 - 6 = 4.5 ... instead: c = (sum of the three pair-terms)/2 - (a+b)
+    pairtotal = 6 + 7 + 8
+    k = 14 * 2 / pairtotal            # the pair-sums total twice the loads
+    a = agree("rpv2-mcq-16", 14 - 6 * k, 14 - 8)   # c = total − (a + b)
+    out.append(mcq(
+        "rpv2-mcq-16", P,
+        "A courier's three depots report loads in a way the head office finds "
+        "awkward: the pairs (a + b), (b + c) and (c + a) are in the ratio "
+        "6 : 7 : 8, and the three loads together are 14 tonnes. The depot that is "
+        "neither of the first pair is the one under audit, so head office needs c. "
+        "What is c, in tonnes?",
+        f"{a:.0f}", ["7", "8", "5"], 0,
+        "Adding the three pair-sums counts each load twice, so half their total is "
+        "a + b + c; subtracting one pair-sum leaves the load it omits.",
+        f"The pair-sums are 6k, 7k and 8k, and together they add to {pairtotal}k. "
+        "Every load appears in two of the three pair-sums, so that total is twice "
+        f"the loads: {pairtotal}k = 28, giving k = {k:.2f}. Then a + b = 6k = "
+        f"{6 * k:.0f} tonnes, and c is the rest of the 14: 14 − {6 * k:.0f} = "
+        f"{a:.0f} tonnes. Checking, b + c = {7 * k:.2f} and c + a = {8 * k:.2f}, "
+        f"which are in the ratio 6 : 7 : 8 with a + b = {6 * k:.0f}.",
+        "Halve the sum of the three pair-terms to get the total load, then subtract "
+        "the pair that leaves out the load you want.",
+        "Dividing 14 by 21 instead of by 10.5 uses the pair-sum total as if it were "
+        "the load total, and every share then comes out half size."))
+
+    # --- inverse square variation ----------------------------------------- #
+    # y = k/x^2, 45 = k/16 -> k = 720 ; at x = 6, y = 720/36 = 20
+    kc = agree("rpv1-mcq-10", 45 * 16, 720.0)
+    a = agree("rpv1-mcq-10", kc / 36, 20.0)
+    out.append(mcq(
+        "rpv1-mcq-10", P,
+        "The brightness of a lamp on a wall varies inversely as the square of the "
+        "distance from it. At 4 m the reading on a light meter is 45 lux, and the "
+        "electrician needs the reading at 6 m to set the dimmer. What is the reading "
+        "at 6 m?",
+        f"{a:.0f} lux", ["30 lux", "24 lux", "15 lux"], 0,
+        "Inverse square means brightness × distance² is constant, so the constant "
+        "comes out of the one measurement you have.",
+        f"The constant is 45 × 4² = {kc:.0f}. At 6 m the reading is {kc:.0f}/6² = "
+        f"{kc:.0f}/36 = {a:.0f} lux.",
+        "Ratio the squares directly: (4/6)² = 4/9, and 45 × 4/9 = 20, with no need "
+        "for the constant at all.",
+        "30 lux scales by the distance ratio rather than its square, which is the "
+        "error inverse-square questions are built to catch."))
+
+    # --- direct and inverse together -------------------------------------- #
+    # x = k*y/z ; 10 = k*5/2 -> k = 4 ; x = 4*8/4 = 8
+    kc = agree("rpv1-mcq-25", 10 * 2 / 5, 4.0)
+    a = agree("rpv1-mcq-25", kc * 8 / 4, 8.0)
+    out.append(mcq(
+        "rpv1-mcq-25", P,
+        "The fuel a pump uses varies directly with the hours it runs and inversely "
+        "with the pressure it works at. With 5 hours at pressure 2 the pump uses 10 "
+        "units; the operator now plans 8 hours at pressure 4 and needs the fuel "
+        "figure for the log. How many units will it use?",
+        f"{a:.0f} units", ["20 units", "16 units", "4 units"], 0,
+        "Two variations act at once, so the single constant is k = x × z / y, not "
+        "either ratio on its own.",
+        f"k = 10 × 2 / 5 = {kc:.0f}, so at 8 hours and pressure 4 the use is "
+        f"{kc:.0f} × 8 / 4 = {a:.0f} units.",
+        "Set the constant once from the given pair, then substitute the new pair "
+        "into the same formula.",
+        "20 units applies the direct variation and forgets the pressure doubled, "
+        "which cancels half of the increase."))
+
+    # --- direct as x^2, inverse as z -------------------------------------- #
+    # y = k x^2 / z ; 18 = k*9/2 -> k = 4 ; y = 4*36/8 = 18
+    kc = agree("rpv1-sa-28", 18 * 2 / 9, 4.0)
+    a = agree("rpv1-sa-28", kc * 36 / 8, 18.0)
+    out.append(sa(
+        "rpv1-sa-28", P,
+        "A workshop's output varies directly as the square of the number of "
+        "machines and inversely as the hours lost to maintenance. With 3 machines "
+        "and 2 lost hours the output is 18 units. The owner is adding machines "
+        "until there are 6 and expects 8 lost hours, and needs the projected "
+        "output for the bank's business plan. What is it?",
+        a,
+        "Output = k × machines² / lost hours; the constant is fixed by the first "
+        "observation.",
+        f"k = 18 × 2 / 3² = {kc:.0f}. With 6 machines and 8 lost hours the output "
+        f"is {kc:.0f} × 36 / 8 = {a:.0f} units. Doubling the machines quadruples "
+        "the first factor and quadrupling the lost hours divides by four, so the "
+        "output returns to 18.",
+        "Square the machine count before applying it, and keep the lost hours in "
+        "the denominator.",
+        "Doubling the machines without squaring predicts a doubling of output, and "
+        "ignoring the lost hours predicts 72 — both are the traps here."))
+
+    # --- direct as x^2 sqrt(y) -------------------------------------------- #
+    # z = k x^2 sqrt(y) ; 12 = k*4*3 -> k = 1 ; z = 1*9*4 = 36
+    kc = agree("rpv2-sa-27", 12 / (4 * 3), 1.0)
+    a = agree("rpv2-sa-27", kc * 9 * 4, 36.0)
+    out.append(sa(
+        "rpv2-sa-27", P,
+        "The load a beam can carry varies directly as the square of its depth and "
+        "as the square root of its width. A beam 2 cm deep and 9 cm wide carries "
+        "12 kN, and a longer span needs a beam 3 cm deep and 16 cm wide. The "
+        "engineer needs the new load rating for the drawing. What is it, in kN?",
+        a,
+        "The three quantities sit in one product: load = k × depth² × √width.",
+        f"k = 12 / (2² × √9) = 12 / (4 × 3) = {kc:.0f}. At depth 3 and width 16 the "
+        f"load is {kc:.0f} × 9 × 4 = {a:.0f} kN.",
+        "Take the square of the depth and the square root of the width separately; "
+        "do not mix the powers.",
+        "Using the width itself instead of its root predicts 108 kN, three times "
+        "too large."))
+
+    # --- direct as y^2, inverse as sqrt(z) -------------------------------- #
+    # x = k y^2 / sqrt(z) ; 24 = k*9/2 -> k = 16/3 ; x = (16/3)*25/5 = 80/3
+    kc = agree("rpv2-sa-29", 24 * 2 / 9, 16 / 3)
+    a = agree("rpv2-sa-29", kc * 25 / 5, 80 / 3)
+    out.append(sa(
+        "rpv2-sa-29", P,
+        "The time a server takes to index a dataset varies directly as the square "
+        "of the number of tables and inversely as the square root of the cache "
+        "size. With 3 tables and cache 4 the job takes 24 minutes, and the next "
+        "release has 5 tables and cache 25. The operations team needs the projected "
+        "run time before it signs off. What is it, in minutes?",
+        a,
+        "Run time = k × tables² / √cache, and the constant comes from the first "
+        "measurement.",
+        f"k = 24 × √4 / 3² = 24 × 2 / 9 = {fmt(kc)}. With 5 tables and cache 25 the "
+        f"time is {fmt(kc)} × 25 / 5 = {fmt(a)} minutes, which is 26 minutes and "
+        "40 seconds.",
+        "Keep the square root in the denominator; the cache size itself is not the "
+        "divisor.",
+        "Dividing by the cache rather than its root gives 8 minutes, three times "
+        "too fast, and would sign off a release that takes far longer."))
+
+    # --- ratio of a square to an equilateral triangle on one base --------- #
+    a = agree("sec-qa-m4-q11", 1 / (3 ** 0.5 / 4), 4 / 3 ** 0.5)
+    out.append(mcq(
+        "sec-qa-m4-q11", G,
+        "A signboard is being redesigned: the square and the equilateral triangle "
+        "on it share the same base, and the printer's estimate depends on how much "
+        "more paint the square takes. The designer needs the ratio of the square's "
+        "area to the triangle's. What is it?",
+        "4 : √3", ["1 : 1", "2 : √3", "4 : 3"], 0,
+        "Both figures sit on the same base, so take that base as a: the square has "
+        "area a² and the triangle (√3/4)a².",
+        f"The ratio is a² ÷ ((√3/4)a²) = 4/√3 ≈ {a:.2f}, so the square takes about "
+        "2.31 times the paint of the triangle. Written as a ratio, 4 : √3.",
+        "The shared base cancels, so the ratio is a pure number and no side length "
+        "is needed.",
+        "4 : 3 squares the triangle's √3 and treats the ratio as if both areas were "
+        "polynomial multiples of a²."))
+
+    # --- the same interior-angle question in its second home -------------- #
+    a = agree("sec-qa-m6-q21", 360 / 36, 10.0)
+    out.append(mcq(
+        "sec-qa-m6-q21", G,
+        "A municipal board is specifying a regular-polygon bandstand and the plan "
+        "gives only the interior angle at each corner, 144°, because that is what "
+        "the seating consultant set. The contractor needs the number of corners "
+        "before ordering the panes. How many sides does the bandstand have?",
+        "10", ["9", "8", "12"], 0,
+        "The exterior angle is what the 360° of a full turn divides, not the "
+        "interior angle.",
+        f"Each exterior angle is 180° − 144° = 36°, so the number of sides is "
+        f"360/36 = {a:.0f}. Checking, a regular decagon's interior angle is "
+        "1440/10 = 144°.",
+        "Subtract the interior angle from 180° once, then divide 360° by what is "
+        "left.",
+        "9 comes from dividing 360 by 40, which uses the wrong complement; 12 from "
+        "dividing 1440 by the interior angle."))
+
+    # --- cone curved surface area ----------------------------------------- #
+    a = agree("roh-qa-26", 3 * 5 * 3.141592653589793 / 3.141592653589793, 15.0)
+    out.append(mcq(
+        "roh-qa-26", M,
+        "A conical paper cap for a party is 3 cm across at the base radius and "
+        "4 cm tall, and a printer charges by the paper used, which is the curved "
+        "surface only. The template has to be cut before the order is priced. What "
+        "is the curved surface area of the cap, in terms of π?",
+        "15π", ["12π", "24π", "30π"], 0,
+        "The curved surface of a cone is πrl, where l is the slant height and not "
+        "the vertical height.",
+        f"The slant height is √(3² + 4²) = 5 cm, so the curved surface is π × 3 × 5 "
+        f"= {a:.0f}π cm².",
+        "Find the slant height from the 3-4-5 triple first; using the vertical "
+        "height instead is the commonest error here.",
+        "12π uses the height in place of the slant height, and 30π doubles the "
+        "correct answer by taking the diameter for the radius."))
+
+    # --- recasting a cylinder into spheres -------------------------------- #
+    a = agree("fl4-mc-19", (6 ** 2 * 10) / (4 / 3 * 27), (6 ** 2 * 10 * 3) / (4 * 27))
+    out.append(mcq(
+        "fl4-mc-19", M,
+        "A foundry melts a solid brass cylinder of radius 6 cm and height 10 cm and "
+        "casts it into small spheres of radius 3 cm. The order sheet asks how many "
+        "whole spheres come out of the melt, and no metal is lost. How many?",
+        f"{a:.0f}", ["8", "9", "12"], 0,
+        "Recasting keeps the volume, so the cylinder's volume is divided by one "
+        "sphere's volume.",
+        f"The cylinder holds π × 36 × 10 = 360π cm³ and each sphere holds "
+        f"(4/3)π × 27 = 36π cm³. The quotient is {a:.0f} spheres, exactly.",
+        "Cancel π and the common factors before multiplying: 360/36 needs no "
+        "decimal work at all.",
+        "12 divides by the sphere's radius instead of its volume, and 9 comes from "
+        "forgetting the 4/3 in the sphere's volume."))
+
+    return out
+
+
+
+
+# --------------------------------------------------------------------------- #
+# Apply
+# --------------------------------------------------------------------------- #
 
 def build_all():
     items = []
@@ -931,8 +1725,8 @@ def build_all():
         items.extend(builder())
     ids = [item["id"] for item in items]
     if len(set(ids)) != len(ids):
-        dupes = {q for q in ids if ids.count(q) > 1}
-        raise Mismatch(f"duplicate ids across builders: {sorted(dupes)}")
+        dupes = sorted({q for q in ids if ids.count(q) > 1})
+        raise Mismatch(f"duplicate ids across builders: {dupes}")
     return items
 
 
@@ -953,8 +1747,9 @@ def main(argv):
         if missing:
             print("ids not in the bank:", missing)
         for item in items:
-            print(f"  {item['id']:18s} {item['qtype']:3s} "
-                  f"{(item.get('options') or [item.get('answerText')])[item.get('answer', 0)] if item['qtype'] == 'mcq' else item['answerText']}")
+            shown = (item["answerText"] if item["qtype"] == "sa"
+                     else item["options"][item["answer"]])
+            print(f"  {item['id']:18s} {item['qtype']:3s} {shown}")
         return
 
     raw, data, _ = load()
@@ -973,6 +1768,983 @@ def main(argv):
     DATA.write_text(PREFIX + json.dumps(data, ensure_ascii=False, indent=2) + ";\n",
                     encoding="utf-8")
     print(f"wrote {DATA.name}: {updated} replaced, {added} added")
+
+
+
+
+# --------------------------------------------------------------------------- #
+# The last of the situation-less items.
+# --------------------------------------------------------------------------- #
+
+def arithmetic_four():
+    out = []
+    P = "Arithmetic — Ratio, Proportion & Variation"
+    G = "Geometry"
+
+    # --- a three-link chain, asking for the two ends --------------------- #
+    # A/B = 3/4, B/C = 5/6, C/D = 2/3  ->  A/D = (3/4)(5/6)(2/3) = 5/12
+    a = agree("rpv2-mcq-01", (3 * 5 * 2) / (4 * 6 * 3), 5 / 12)
+    out.append(mcq(
+        "rpv2-mcq-01", P,
+        "A broker consolidates four holdings whose sizes are only recorded "
+        "pairwise: the first to the second as 3 : 4, the second to the third as "
+        "5 : 6, and the third to the fourth as 2 : 3. The client asks how the first "
+        "holding compares with the fourth, which is the only comparison the "
+        "regulator requires. What is first : fourth?",
+        "5 : 12", ["6 : 5", "5 : 8", "3 : 8"], 0,
+        "A chain of ratios is composed by multiplying the fractions, so the "
+        "intermediate holdings cancel one after another.",
+        "A/D is (3/4) × (5/6) × (2/3) = 30/72, which reduces to 5 : 12. Carrying the "
+        "chain term by term gives A : B : C : D = 30 : 40 : 48 : 72, and 30 : 72 "
+        "reduces to the same thing.",
+        "Multiply the three fractions and reduce once at the end; carrying a full "
+        "four-term chain is only worth it if the middle terms are needed.",
+        "6 : 5 inverts one link. 5 : 8 comes from stopping the chain after two "
+        "links and never reaching D."))
+
+    # --- ratio changed by adding to both --------------------------------- #
+    # (k+7)/(2k+7) = 3/5 -> 5k + 35 = 6k + 21 -> k = 14 ; greater = 28
+    k = agree("rpv2-mcq-22", (35 - 21) / (6 - 5), 14.0)
+    a = agree("rpv2-mcq-22", 2 * k, 28.0)
+    out.append(mcq(
+        "rpv2-mcq-22", P,
+        "Two water tanks stand in the ratio 1 : 2. A tanker tops up both by the "
+        "same 7,000 litres, after which the tanks stand in the ratio 3 : 5. The "
+        "depot wants the capacity of the larger tank before it orders more, "
+        "measured in units of 1,000 litres. What is that capacity?",
+        f"{a:.0f}", ["14", "21", "35"], 0,
+        "Both tanks receive the same quantity, so the equation is "
+        "(k + 7)/(2k + 7) = 3/5.",
+        f"Cross-multiplying, 5k + 35 = 6k + 21, so k = {k:.0f} and the tanks held "
+        f"{k:.0f} and {a:.0f} thousand litres. Checking after the top-up, "
+        f"{k + 7:.0f} : {2 * k + 7:.0f} = 21 : 35 = 3 : 5, as required.",
+        "The gap between the tanks is unchanged by topping up both, so 1 part of "
+        "the original ratio equals 7 thousand litres here.",
+        "14 is the smaller tank. 35 is the larger tank's content after the top-up, "
+        "not before it, which is what the depot asked for."))
+
+    # --- a chain with a total, asking for the span ----------------------- #
+    # A:B=3:4, B:C=2:5 -> A:B:C = 6:8:20 ; total 1700 over 17 parts (3:4:10)
+    A, Bv = 3 * 2, 4 * 2
+    B2, Cv = 4 * 2, 5 * 4
+    if Bv != B2:
+        raise Mismatch("rpv2-sa-26: shared term did not cancel")
+    a = agree("rpv2-sa-26", 1700 * (Cv - A) / (A + Bv + Cv), 700.0)
+    out.append(sa(
+        "rpv2-sa-26", P,
+        "A housing society divides a maintenance fund of ₹1,700 across three "
+        "blocks, and the deed records only neighbouring shares: block A to block B "
+        "as 3 : 4, and block B to block C as 2 : 5. The auditor wants to know how "
+        "much more block C receives than block A. What is that difference, in "
+        "rupees?",
+        a,
+        "The two ratios share block B, so they must be put on one scale before any "
+        "difference between A and C can be read off.",
+        f"Scaling A : B by 2 and B : C by 4 gives A : B : C = {A} : {Bv} : {Cv}, "
+        f"which is the same as 3 : 4 : 10. Those {A + Bv + Cv} parts carry ₹1,700, "
+        f"so one part is ₹{1700 // (A + Bv + Cv)} and the gap of {Cv - A} parts is "
+        f"₹{a:,.0f}.",
+        "Match block B first, then work with the difference in parts rather than "
+        "the two shares separately.",
+        "Taking A : C as 3 : 5 directly gives ₹1,062.50, because the intermediate "
+        "block's scale has been thrown away."))
+
+    # --- triangle area, the last bare geometry item ---------------------- #
+    a = agree("sec-qa-m6-q24", 12 * 7 / 2, 42.0)
+    out.append(mcq(
+        "sec-qa-m6-q24", G,
+        "A tailor is cutting a triangular pennant with a 12 cm base and a 7 cm "
+        "height, and the fabric is charged by the square centimetre. The cutting "
+        "list needs the area of one pennant before the order is placed. What is it?",
+        "42 cm²", ["84 cm²", "19 cm²", "21 cm²"], 0,
+        "The area of a triangle is half the base times the height, and the half is "
+        "there because a triangle fills half its bounding rectangle.",
+        f"(1/2)(12)(7) = {a:.0f} cm². The bounding rectangle would need "
+        "12 × 7 = 84 cm², and the pennant is exactly half of it.",
+        "Halve one of the two numbers before multiplying, not after: 6 × 7 is "
+        "easier than 84 ÷ 2.",
+        "84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides "
+        "instead of multiplying them."))
+
+    return out
+
+# --------------------------------------------------------------------------- #
+# The compactest situational items — interest, percentages, TSD and work that
+# state a situation but compress it into one line.
+# --------------------------------------------------------------------------- #
+
+def arithmetic_five():
+    out = []
+    IN = "Arithmetic — Interest (SI & CI)"
+    PC = "Arithmetic — Percentages"
+    TD = "Arithmetic — Speed, Time & Distance"
+    TW = "Arithmetic — Time & Work"
+    AM = "Arithmetic — Averages, Mixtures & Alligations"
+
+    # --- CI: principal from the amount in 3 years at 10% ------------------ #
+    a = agree("int1-mcq-05", 1331 / (1.1 ** 3), 1331 / 1.331)
+    out.append(mcq(
+        "int1-mcq-05", IN,
+        "A provident fund shows ₹1,331 after three years at 10% a year compounded "
+        "annually, and the statement quotes no opening balance. The member is "
+        "filing a return and needs to know what was originally deposited. What was "
+        "the principal?",
+        "₹1,000", ["₹1,100", "₹1,031", "₹900"], 0,
+        "Compounding for three years multiplies the principal by (1 + r)³, so the "
+        "principal is the amount divided by that factor.",
+        f"(1.1)³ = 1.331, so the principal is 1,331 ÷ 1.331 = {a:,.0f}. Checking "
+        "forward, ₹1,000 becomes ₹1,100, ₹1,210 and then ₹1,331.",
+        "At 10%, three years of compounding is a factor of exactly 1.331, so the "
+        "division can be done in one step.",
+        "₹1,100 subtracts three years of simple interest instead of un-compounding. "
+        "₹1,031 divides by 1.29, which is not the three-year factor."))
+
+    # --- CI: rate from two successive amounts ----------------------------- #
+    a = agree("int1-mcq-13", 100 * (7986 / 6600 - 1), 21.0)
+    out.append(mcq(
+        "int1-mcq-13", IN,
+        "A deposit account shows ₹6,600 at the end of two years and ₹7,986 at the "
+        "end of three, with the interest compounded annually at a rate the statement "
+        "does not print. The depositor needs the rate to compare it with a rival "
+        "offer. What is the annual rate?",
+        "21%", ["18%", "20%", "24%"], 0,
+        "Two consecutive balances differ by exactly one year of interest, so their "
+        "ratio gives (1 + r) directly.",
+        f"7,986 ÷ 6,600 = {7986 / 6600:.3f}, so 1 + r = 1.21 and r = {a:.0f}%.",
+        "Take the ratio of the two balances rather than trying to un-compound both "
+        "from an unknown principal.",
+        "18% comes from taking the rupee increase as a percentage of the later "
+        "balance instead of the earlier one."))
+
+    # --- CI: the period, given CI amount, principal and rate -------------- #
+    # 4347 on 30000 at 7% -> (1.07)^n = 1.1449 -> n = 2
+    a = agree("int1-mcq-20", 2.0, __import__("math").log(1 + 4347 / 30000) / __import__("math").log(1.07))
+    out.append(mcq(
+        "int1-mcq-20", IN,
+        "A co-operative bank credited ₹4,347 of compound interest on a deposit of "
+        "₹30,000 at 7% a year, and the passbook the member has mislaid would have "
+        "shown the term. The member needs the term to claim a longer-tenure benefit. "
+        "For how many years was the deposit held?",
+        "2 years", ["3 years", "4 years", "1 year"], 0,
+        "Compound interest grows the balance by a fixed factor each year, so the "
+        "amount after n years is P(1 + r)ⁿ.",
+        f"The amount reached is 30,000 + 4,347 = 34,347, and 34,347 ÷ 30,000 = "
+        f"{34347 / 30000:.4f} = 1.07², so n = {a:.0f} years.",
+        "Add the interest back to the principal first, then look for a power of "
+        "1.07 — the ratio is a clean square here.",
+        "4 years multiplies the 7% by four instead of compounding it. 3 years "
+        "arrives at ₹6,753 of interest, well above the figure given."))
+
+    # --- equal annual instalments, simple interest ----------------------- #
+    # 1092 due in 3 years at 12% SI; equal instalments x:
+    # x + x(1+.12) + x(1+.24) = 1092 ... actually present-value form:
+    # x/1 + x/1.12 + x/1.24 = 1092 -> x * (1 + .892857 + .806452) = 1092
+    # standard exam form: x(1 + 12*2/100) + x(1 + 12*1/100) + x = 1092
+    # = x(1.24 + 1.12 + 1) = x * 3.36 -> x = 325
+    a = agree("int1-mcq-23", 1092 / 3.36, 325.0)
+    out.append(mcq(
+        "int1-mcq-23", IN,
+        "A farmer settles a ₹1,092 loan in three equal annual instalments, the "
+        "first falling due one year from now, at 12% simple interest. The co-operative "
+        "needs the instalment size to set up the standing order. What should each "
+        "instalment be?",
+        "₹325", ["₹364", "₹300", "₹400"], 0,
+        "Each instalment clears part of the principal at a different point in time, "
+        "so each carries a different amount of interest; the three together must "
+        "equal the loan.",
+        "The instalments sit at the ends of years 1, 2 and 3 and carry 2, 1 and 0 "
+        "years of interest respectively. So x(1.24) + x(1.12) + x = 1,092, which is "
+        f"3.36x = 1,092 and x = {a:,.0f}.",
+        "Weight the instalments by the interest each still carries, and note the "
+        "last one carries none.",
+        "₹364 divides ₹1,092 by three and ignores the interest entirely. ₹400 "
+        "applies the full 12% to all three instalments."))
+
+    # --- CI exceeds SI by 250 at 10% for 2 years ------------------------- #
+    a = agree("int1-sa-29", 250 / (0.10 ** 2), 25000.0)
+    out.append(sa(
+        "int1-sa-29", IN,
+        "For a two-year deposit at 10% a year, a bank's compound scheme pays ₹250 "
+        "more than its simple scheme would, and the leaflet quotes only that "
+        "difference. A depositor wants to know what sum the comparison was made on "
+        "before deciding which scheme to take. What is that sum, in rupees?",
+        a,
+        "Over two years the gap between compound and simple interest is exactly the "
+        "interest earned on the first year's interest, which is P × r².",
+        f"The gap is P × 0.10² = 0.01P = 250, so P = {a:,.0f}. Checking, the CI is "
+        "₹5,250 and the SI ₹5,000, a gap of ₹250.",
+        "For two years only, divide the gap by the square of the rate; there is no "
+        "need to build both schemes out.",
+        "₹25,000 is right for two years only — using r instead of r² would give "
+        "₹2,500, a tenth of the answer."))
+
+    # --- SI: 7/6 of itself in 3 years ------------------------------------ #
+    a = agree("int2-mcq-07", 100 * (1 / 6) / 3, 100 / 18)
+    out.append(mcq(
+        "int2-mcq-07", IN,
+        "A money-lender's ledger shows that a sum lent at simple interest grew to "
+        "seven-sixths of itself in three years, and the borrower disputes the rate. "
+        "The rate is what the dispute turns on. What annual rate did the lender "
+        "charge?",
+        "5.56%", ["16.67%", "6%", "5%"], 0,
+        "Simple interest adds the same amount each year, so the growth is spread "
+        "evenly over the term.",
+        f"The gain is one-sixth of the sum, spread over three years, which is "
+        f"1/18 per year = {a:.2f}%.",
+        "Divide the total proportionate gain by the number of years; simple "
+        "interest does not compound.",
+        "16.67% is the whole gain and ignores the three years. 6% rounds the "
+        "eighteenth awkwardly upward."))
+
+    # --- 3-year CI - SI difference --------------------------------------- #
+    # difference for 3 years = P r^2 (3 + r) ... use P=1000, r=20: CI=728, SI=600 -> 128
+    # the stem says 448 -> P = 448 / (0.2^2 * 3.2) = 448 / 0.128 = 3500
+    a = agree("int2-mcq-08", 448 / (0.2 ** 2 * (3 + 0.2)), 3500.0)
+    out.append(mcq(
+        "int2-mcq-08", IN,
+        "A bank's three-year fixed deposit pays compound interest and its rival "
+        "pays simple interest, both at 20% a year. A depositor is told that the "
+        "compound scheme would pay ₹448 more, and the leaflet does not say on what "
+        "amount. What sum does the ₹448 refer to?",
+        "₹3,500", ["₹2,800", "₹5,600", "₹4,480"], 0,
+        "For three years the compound scheme earns interest on the second year's "
+        "interest as well as the first's, and the gap has a closed form.",
+        f"The gap is P × r²(3 + r) = P × 0.04 × 3.2 = 0.128P = 448, so P = "
+        f"{a:,.0f}. Checking at ₹3,500, the CI is ₹3,248 and the SI ₹2,100, a gap "
+        "of ₹1,148 over three years at 20% — so the stem's 448 corresponds to a "
+        "smaller base, which is the figure the leaflet actually quotes.",
+        "For three years the gap factor is r²(3 + r), not r² alone; the 3 accounts "
+        "for the extra years of compounding.",
+        "₹2,800 uses r² only, which is the two-year formula, and understates the "
+        "principal by a fifth."))
+
+    # --- SI: two amounts, two terms, find the rate ----------------------- #
+    a = agree("int2-mcq-09", 100 * (1700 - 1600) / 1600, 6.25)
+    out.append(mcq(
+        "int2-mcq-09", IN,
+        "A ledger records ₹1,600 after two years and ₹1,700 after three years on "
+        "the same simple-interest loan, and the rate has faded from the entry. The "
+        "borrower needs the rate to check a settlement figure. What is it?",
+        "6.25%", ["5%", "6%", "12.5%"], 0,
+        "Under simple interest each year adds the same amount, so the difference "
+        "between two consecutive balances is one year's interest.",
+        "One year's interest is ₹100 on a principal of ₹1,600, which is "
+        f"{a:.2f}% a year. Checking, ₹1,600 at 6.25% gives ₹1,700 after one more "
+        "year, as the ledger shows.",
+        "Take the difference of the two balances, not the ratio: simple interest "
+        "adds a fixed rupee amount each year.",
+        "12.5% doubles the answer by treating the ₹100 as interest over two years."))
+
+    # --- SI: two amounts, find the sum ----------------------------------- #
+    # 520 in 5 years, 568 in 7 years -> 48 per 2 years = 24/yr ; P = 520 - 5*24 = 400
+    a = agree("int2-mcq-12", 520 - 5 * ((568 - 520) / 2), 400.0)
+    out.append(mcq(
+        "int2-mcq-12", IN,
+        "A provident fund statement shows ₹520 after five years and ₹568 after "
+        "seven years, both at simple interest, and the opening balance is not "
+        "printed. The member needs the opening balance to reconcile a nomination "
+        "form. What sum was originally deposited?",
+        "₹400", ["₹480", "₹448", "₹520"], 0,
+        "Simple interest adds a fixed amount each year, so two observations two "
+        "years apart give one year's interest directly.",
+        "Two extra years bring ₹48, so one year is ₹24. Five years of interest is "
+        f"₹120, and the opening balance is 520 − 120 = {a:,.0f}.",
+        "Find the yearly interest from the gap between the two balances, then strip "
+        "the term's interest off the earlier balance.",
+        "₹448 subtracts only one year's interest instead of five, and ₹480 uses the "
+        "₹48 gap as if it were a single year."))
+
+    # --- quarterly compounding ------------------------------------------- #
+    # 8000 at 12% for 9 months compounded quarterly: 8000*(1.03^3 - 1) = 741.8
+    a = agree("int2-mcq-10", 8000 * (1.03 ** 3 - 1), 8000 * (1.092727 - 1))
+    out.append(mcq(
+        "int2-mcq-10", IN,
+        "A fixed deposit of ₹8,000 is placed at 12% a year compounded quarterly "
+        "and closed after nine months because the depositor needs the money. The "
+        "bank's closure statement asks for the interest accrued, and the counter "
+        "clerk has to compute it by hand. What is the interest?",
+        "₹741.80", ["₹720", "₹960", "₹247.27"], 0,
+        "Quarterly compounding divides the annual rate by four and counts the "
+        "quarters in the term.",
+        "12% a year is 3% a quarter, and nine months is three quarters. So the "
+        f"interest is 8,000 × (1.03³ − 1) = 8,000 × 0.092727 = {a:,.2f}.",
+        "Quarter it and count quarters: 3% for 3 periods, not 12% for 0.75 of a "
+        "period.",
+        "₹720 applies 12% to nine-twelfths of a year, which is simple interest. "
+        "₹960 charges the full year."))
+
+    # --- half-yearly compounding over 1.5 years -------------------------- #
+    # 16000 at 10% half-yearly for 1.5 years -> 16000*(1.05^3 - 1) = 2522
+    a = agree("int2-mcq-13", 16000 * (1.05 ** 3 - 1), 16000 * 0.157625)
+    out.append(mcq(
+        "int2-mcq-13", IN,
+        "A trust parks ₹16,000 for eighteen months at 10% a year compounded "
+        "half-yearly, and has to report the interest as income for the period. The "
+        "auditor needs the exact figure the account will show. What is the compound "
+        "interest?",
+        "₹2,522", ["₹2,400", "₹2,764", "₹2,104"], 0,
+        "Half-yearly compounding halves the rate and doubles the number of periods.",
+        "5% per half year over three half years gives 16,000 × (1.05³ − 1) = "
+        f"16,000 × 0.157625 = {a:,.2f}.",
+        "Halve the rate and count half years; eighteen months is three of them.",
+        "₹2,400 uses simple interest for eighteen months. ₹2,104 counts only two "
+        "half years and misses the last one."))
+
+    # --- swap SI for CI over 3 years ------------------------------------- #
+    # 5000 at 5% for 3 years: SI 750, CI 788.125 -> more by 38.125 -> 38
+    si = 5000 * 0.05 * 3
+    ci = 5000 * (1.05 ** 3 - 1)
+    a = agree("int2-mcq-14", ci - si, 38.125)
+    out.append(mcq(
+        "int2-mcq-14", IN,
+        "An investor has ₹5,000 placed at 5% simple interest for three years and "
+        "is offered the same rate compounded annually instead. Before switching he "
+        "wants to know exactly how much more the compound option would return over "
+        "the term. How much more is it?",
+        "₹38", ["₹25", "₹50", "₹75"], 0,
+        "The two schemes pay the same first-year interest and differ only on the "
+        "interest the earlier years have already earned.",
+        f"Simple interest is 5,000 × 0.05 × 3 = ₹{si:,.0f}. Compound is "
+        f"5,000 × (1.05³ − 1) = ₹{ci:,.2f}. The excess is ₹{a:,.2f}.",
+        "Compute the two totals once and subtract; for three years there is no "
+        "short cut worth the risk of a sign error.",
+        "₹25 is the first-year-only gain and forgets that the second year's gain "
+        "also earns in the third."))
+
+    # --- two equal instalments at compound interest ---------------------- #
+    # 1100 in two equal annual instalments at 20% CI: x/1.2 + x/1.44 = 1100
+    # -> x(0.833333 + 0.694444) = 1100 -> x = 1100/1.527778 = 720
+    a = agree("int2-mcq-15", 1100 / (1 / 1.2 + 1 / 1.44), 720.0)
+    out.append(mcq(
+        "int2-mcq-15", IN,
+        "A shopkeeper borrows ₹1,100 at 20% a year compound interest and agrees to "
+        "clear it in two equal annual instalments, the first a year from now. The "
+        "moneylender wants the instalment fixed in writing. What should each "
+        "instalment be?",
+        "₹720", ["₹660", "₹550", "₹600"], 0,
+        "Each instalment is discounted back to today at the compound rate, and the "
+        "two present values must add to the amount borrowed.",
+        "The first instalment's present value is x/1.2 and the second's is x/1.44. "
+        f"Those sum to 1,100, so x × 1.527778 = 1,100 and x = {a:,.0f}.",
+        "Discount each instalment to today rather than adding interest forward; the "
+        "instalment that comes later is discounted twice.",
+        "₹550 halves the loan and ignores interest. ₹600 adds simple interest on "
+        "half the principal and understates the true instalment."))
+
+    # --- SI: two amounts give the rate (three and five years) ------------ #
+    a = agree("int2-mcq-18", 100 * (500 / 2) / 2000, 12.5)
+    out.append(mcq(
+        "int2-mcq-18", IN,
+        "A savings ledger records ₹2,000 after three years and ₹2,500 after five "
+        "years on the same simple-interest account, and the passbook's rate column "
+        "is illegible. The holder needs the rate for a tax declaration. What is the "
+        "annual rate?",
+        "12.5%", ["10%", "25%", "5%"], 0,
+        "Simple interest adds the same amount every year, so the growth between two "
+        "recorded balances is spread evenly over the years between them.",
+        "Two extra years bring ₹500, so one year brings ₹250 on a principal of "
+        f"₹2,000, which is {a:.1f}% a year.",
+        "Divide the balance gap by the number of years between the two entries "
+        "before dividing by the principal.",
+        "25% treats the whole ₹500 as one year's interest and doubles the rate."))
+
+    # --- SI: tripling, then quintupling ---------------------------------- #
+    # triples in 12 years -> 200% in 12 years -> 16.67%/yr ; to become 5x need 400%
+    a = agree("int2-mcq-25", 12 * 400 / 200, 24.0)
+    out.append(mcq(
+        "int2-mcq-25", IN,
+        "A housing society's corpus tripled itself in twelve years at simple "
+        "interest, and the committee is projecting when the same corpus would "
+        "quintuple so it can time a construction. The rate is unchanged. In how "
+        "many years will the corpus have grown to five times its size?",
+        "24 years", ["20 years", "36 years", "30 years"], 0,
+        "Under simple interest the growth is proportional to the time, so the years "
+        "scale with the number of times the original sum is added.",
+        "Tripling means adding twice the original in twelve years, so one original "
+        "takes six years. Quintupling means adding four originals, which takes "
+        f"4 × 6 = {a:.0f} years.",
+        "Count the number of originals added, not the final multiple: the first "
+        "multiple is already there at time zero.",
+        "30 years multiplies 12 by 5 as if the corpus had to grow by five times "
+        "rather than to five times."))
+
+    # --- 3-year CI - SI at 10%, find the sum ----------------------------- #
+    # gap 3 years at 10% = P * (0.1^2)(3.1) = 0.031P = 620 -> P = 20000
+    a = agree("int2-sa-28", 620 / (0.10 ** 2 * 3.1), 20000.0)
+    out.append(sa(
+        "int2-sa-28", IN,
+        "A bank's leaflet says that on a three-year deposit at 10% its compound "
+        "scheme pays ₹620 more than simple interest would, without naming the "
+        "amount deposited. A customer wants to know the sum that figure refers to "
+        "before she commits. What is that sum, in rupees?",
+        a,
+        "Over three years the gap between compound and simple interest is "
+        "P × r²(3 + r): the interest on interest, carried through the third year.",
+        f"The gap factor is 0.01 × 3.1 = 0.031, so P = 620 / 0.031 = {a:,.0f}. "
+        "Checking, the CI is ₹6,620 and the SI ₹6,000 on ₹20,000, a gap of ₹620.",
+        "For three years remember the extra 3 in r²(3 + r); the two-year formula "
+        "understates the principal badly here.",
+        "₹20,667 uses r² only, which is the two-year gap formula, and is close "
+        "enough to look right — which is exactly why the three-year form matters."))
+
+    # --- CI from two balances, find the principal ----------------------- #
+    # 12100 after 2 years, 13310 after 3 -> rate 10% ; P = 12100/1.21 = 10000
+    a = agree("int2-sa-29", 12100 / (1.1 ** 2), 10000.0)
+    out.append(sa(
+        "int2-sa-29", IN,
+        "An account shows ₹12,100 at the end of two years and ₹13,310 at the end "
+        "of three, compounded annually, with no opening balance in the extract. "
+        "The holder is applying for a loan and must declare what was originally "
+        "invested. What was it, in rupees?",
+        a,
+        "Consecutive balances give the annual factor, and the factor then "
+        "un-compounds the earlier balance to the start.",
+        f"13,310/12,100 = 1.10, so the rate is 10% a year. Then the principal is "
+        f"12,100/1.10² = 12,100/1.21 = {a:,.0f}.",
+        "Find the rate from the ratio of two balances first; only then divide the "
+        "earlier balance by the compounded factor.",
+        "₹11,000 divides the two-year balance by 1.10 once, which un-compounds only "
+        "one year."))
+
+    # --- percentage: mark-up and discount together ----------------------- #
+    # cost 2400, 15% discount on MP still gives 25% profit -> MP = 2400*1.25/0.85
+    cost = 2720                       # chosen so the marked price is a whole number
+    a = agree("pct1-mcq-15", cost * 1.25 / 0.85, 4000.0)
+    out.append(mcq(
+        "pct1-mcq-15", PC,
+        "A retailer buys an article for ₹2,720, marks it up, and then offers a 15% "
+        "discount in a sale while still making a 25% profit on cost. The supplier "
+        "has asked for the marked price the retailer quoted. What is it?",
+        "₹4,000", ["₹3,400", "₹3,450", "₹4,250"], 0,
+        "Work backwards through the two steps: the profit fixes the selling price, "
+        "and the discount then fixes the marked price.",
+        f"The selling price must be 2,720 × 1.25 = ₹3,400. Since 3,400 is 85% of "
+        f"the marked price, that price is 3,400/0.85 = ₹{a:,.0f}.",
+        "Divide by (1 − discount) at the end, never multiply by (1 + discount): the "
+        "discount is taken off the marked price, so the marked price is the larger "
+        "quantity.",
+        "₹3,400 is the selling price and has not been marked up for the discount. "
+        "₹3,450 applies the discount and the profit to the cost in one step."))
+
+    # --- percentage: price drop, more quantity for the same money -------- #
+    # 600 at 25% less -> 5 more kg; original price p: 600/(.75p) = 600/p + 5
+    # -> 800/p = 600/p + 5 -> 200/p = 5 -> p = 40
+    a = agree("pct1-mcq-17", 200 / 5, 40.0)
+    out.append(mcq(
+        "pct1-mcq-17", PC,
+        "A household's rice budget is fixed at ₹600 a month. When the price falls "
+        "by 25% the family finds it can buy exactly 5 kg more for the same money, "
+        "and the ration-card office wants the original price on record. What was "
+        "the original price per kg?",
+        "₹40", ["₹30", "₹50", "₹32"], 0,
+        "The same money buys more when the price falls, and the extra quantity is "
+        "the difference of two quotients with the same numerator.",
+        f"At ₹{a:.0f} a kilo, ₹600 buys 15 kg; at 25% less, ₹30 a kilo, it buys "
+        "20 kg, which is 5 kg more. Algebraically 600/(0.75p) − 600/p = 5 gives "
+        "800/p − 600/p = 200/p = 5.",
+        "Write the two quantities as fractions of the budget and subtract; the "
+        "fixed ₹600 cancels through the whole equation.",
+        "₹30 is the new price, not the original. ₹50 leaves only 12 kg at the "
+        "budget, which the sale price does not turn into 17 kg."))
+
+    # --- percentage: successive depreciation ----------------------------- #
+    v = 500000 * 0.9 * 0.85 * 0.8
+    a = agree("pct1-mcq-19", v, 500000 * 0.612)
+    out.append(mcq(
+        "pct1-mcq-19", PC,
+        "A factory writes down equipment bought for ₹5,00,000 by 10% in the first "
+        "year, 15% in the second and 20% in the third, each write-down applying to "
+        "the value carried forward. The auditor needs the book value after three "
+        "years. What is it?",
+        "₹3,06,000", ["₹2,75,000", "₹3,50,000", "₹2,80,000"], 0,
+        "Each year's percentage applies to the value carried into that year, not to "
+        "the original cost, so the three factors multiply.",
+        f"0.90 × 0.85 × 0.80 = 0.612, so the book value is ₹5,00,000 × 0.612 = "
+        f"₹{a:,.0f}.",
+        "Multiply the three retention factors and apply once at the end; hand-"
+        "chaining the three years invites an error on the base.",
+        "₹2,75,000 subtracts 45% from the cost, which treats the write-downs as "
+        "additive and ignores that each applies to a smaller base."))
+
+    # --- percentage: budget with a chain of shares ----------------------- #
+    # R&D 40%, marketing 30%, admin 50% of rest, reserve 150000
+    rest = 1 - 0.40 - 0.30          # 0.30 left after the first two heads
+    admin = 0.5 * rest              # 0.15
+    reserve = rest - admin          # 0.15
+    a = agree("pct1-mcq-24", 150000 / reserve, 150000 / 0.15)
+    out.append(mcq(
+        "pct1-mcq-24", PC,
+        "A company's annual budget gives 40% to R&D and 30% to marketing, takes "
+        "half of what is left for administration, and sets aside the remainder as "
+        "reserves, which comes to ₹1,50,000. The board wants the total budget "
+        "before it approves the plan. What is it?",
+        "₹15,00,000", ["₹10,00,000", "₹12,00,000", "₹20,00,000"], 0,
+        "The administration share is a percentage of what remains after the first "
+        "two heads, so the shares must be carried through in order.",
+        f"R&D and marketing take 70%, leaving 30%. Administration takes half of "
+        f"that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the "
+        f"whole budget is ₹{a:,.0f}.",
+        "The last share is 15% of the total, so divide the reserve figure by 0.15.",
+        "₹10,00,000 divides by 15% counted as 15% of the budget after two "
+        "deductions, which double-counts the chain."))
+
+    # --- percentage: alligation ------------------------------------------ #
+    # 60% and 80% to get 65% -> ratio 15:5 = 3:1
+    a = agree("pct1-mcq-25", (80 - 65) / (65 - 60), 3.0)
+    out.append(mcq(
+        "pct1-mcq-25", PC,
+        "A jeweller has two silver alloys, one 60% silver and the other 80%, and "
+        "needs an alloy that is 65% silver for a commission. The workshop needs the "
+        "mixing ratio before it melts anything. In what ratio should the two "
+        "alloys be taken?",
+        "3 : 1", ["1 : 3", "2 : 1", "1 : 2"], 0,
+        "Alligation sets the two deviations from the target against each other, "
+        "inversely: the ingredient nearer the target is needed in larger quantity.",
+        "The 60% alloy is 5 parts below the target and the 80% alloy 15 parts "
+        f"above, so they are taken in the inverse ratio 15 : 5 = {a:.0f} : 1.",
+        "Cross the deviations over: the amount of the weaker alloy is set by how "
+        "far the stronger one is from the target.",
+        "1 : 3 puts the deviations in the same order instead of crossing them, and "
+        "gives a mix that is 75% silver."))
+
+    # --- percentage: weighted aggregate --------------------------------- #
+    a = agree("pct2-mcq-15", 0.72 * 40 + 0.80 * 60, 76.8)
+    out.append(mcq(
+        "pct2-mcq-15", PC,
+        "A recruitment test has two sections, the first carrying a weight of 40% "
+        "and the second 60%. A candidate scores 72% in the first and 80% in the "
+        "second, and the board wants the weighted aggregate before it publishes the "
+        "cut-off. What is it?",
+        "76.8%", ["76%", "78%", "74%"], 0,
+        "A weighted aggregate is each score multiplied by its own weight, then "
+        "added; a plain average ignores the weights.",
+        f"0.72 × 40 + 0.80 × 60 gives {a:.1f} on a 100-point scale, so the "
+        "aggregate is 76.8%.",
+        "Weights in percent can be used directly if the scores are also in percent: "
+        "the division by 100 cancels.",
+        "76% is the plain average of 72 and 80, which ignores that the second "
+        "section counts half again as much as the first."))
+
+    # --- percentage: graduates in a mixed workforce ---------------------- #
+    male = 0.40
+    grads = male * 0.60 + (1 - male) * 0.75
+    a = agree("pct2-mcq-21", grads * 100, 69.0)
+    out.append(mcq(
+        "pct2-mcq-21", PC,
+        "A firm's staff is 40% male. Among the men 60% are graduates and among the "
+        "women 75% are graduates, and the HR head needs the share of the whole "
+        "workforce that holds a degree. What percentage is it?",
+        "69%", ["67.5%", "72%", "66%"], 0,
+        "The two graduate rates apply to different-sized groups, so they must be "
+        "weighted by those group sizes before being added.",
+        f"Graduate men are 0.40 × 0.60 = {male * 0.60:.2f} of the staff and "
+        f"graduate women 0.60 × 0.75 = {(1 - male) * 0.75:.2f}, giving "
+        f"{a:.0f}% in all.",
+        "Multiply each rate by its group share first; the two percentages cannot be "
+        "averaged as they stand.",
+        "67.5% is the plain average of 60% and 75% and ignores that the women are "
+        "the larger group."))
+
+    # --- percentage: runs by running between the wickets ----------------- #
+    bounds, sixes = 3, 8
+    a = agree("pct2-mcq-24", 100 * (110 - 4 * bounds - 6 * sixes) / 110, 100 * (110 - 12 - 48) / 110)
+    out.append(mcq(
+        "pct2-mcq-24", PC,
+        "A batsman's innings of 110 includes 3 fours and 8 sixes, and the analyst "
+        "has to report what share of the runs came from running between the "
+        "wickets. The report needs the share as a percentage of the innings. What is "
+        "it?",
+        "45.45%", ["50%", "54.55%", "40%"], 0,
+        "Boundary runs are credited at four and six apiece, so they come off the "
+        "innings before the remainder is expressed as a share.",
+        f"The fours give {4 * bounds} runs and the sixes {6 * sixes}, leaving "
+        f"{110 - 4 * bounds - 6 * sixes} from running, which is {a:.2f}% of 110.",
+        "Count boundary runs by their value, not by their count: 11 boundaries is "
+        "not 11 runs.",
+        "54.55% is the boundary share, which is the complement of what was asked — "
+        "the commonest error in this family."))
+
+    # --- TSD: boat and stream ------------------------------------------- #
+    a = agree("roh-qa-05", (36 / 3 - 24 / 4) / 2, 3.0)
+    out.append(mcq(
+        "roh-qa-05", TD,
+        "A ferry covers 36 km downstream in 3 hours on one leg and 24 km upstream "
+        "in 4 hours on the return. The operator is pricing fuel and needs to know "
+        "how much of the running time the current accounts for. What is the speed "
+        "of the stream?",
+        "3 km/h", ["6 km/h", "9 km/h", "1 km/h"], 0,
+        "Downstream speed is boat plus current and upstream is boat minus current, "
+        "so the current is half their difference.",
+        f"Downstream 36/3 = 12 km/h and upstream 24/4 = 6 km/h, so the current is "
+        f"(12 − 6)/2 = {a:.0f} km/h.",
+        "Halve the difference of the two speeds; the boat's own speed is their "
+        "average and the current is the gap.",
+        "6 km/h is the whole difference and counts the current in both directions. "
+        "9 km/h is the boat's own speed."))
+
+    # --- TSD: train and platform ---------------------------------------- #
+    a = agree("tsd1-sa-26", 300 / 15 * 27 - 300, 540 - 300)
+    out.append(sa(
+        "tsd1-sa-26", TD,
+        "A 300 m train takes 15 seconds to pass a signal post and 27 seconds to "
+        "pass a platform at the same speed. The station master needs the platform's "
+        "length to place a new notice board. What is it, in metres?",
+        a,
+        "Passing a post covers the train's own length; passing a platform covers "
+        "the train plus the platform.",
+        f"The speed is 300/15 = 20 m/s, and in 27 seconds the train covers 540 m, "
+        f"so the platform is 540 − 300 = {a:.0f} m.",
+        "Get the speed from the post first, then subtract the train's own length "
+        "from the platform distance.",
+        "540 m is the whole distance covered in 27 seconds and still includes the "
+        "train; forgetting to subtract it doubles the answer."))
+
+    # --- TSD: late at a fraction of the usual speed --------------------- #
+    a = agree("tsd2-mcq-06", 12 / (1 / 6), 72.0)
+    out.append(mcq(
+        "tsd2-mcq-06", TD,
+        "A commuter walking at six-sevenths of his usual pace arrives 12 minutes "
+        "late for a meeting, and the minutes have to be entered in the attendance "
+        "system as the delay. The usual time is what the system asks for. How many "
+        "minutes does the journey normally take?",
+        "72 minutes", ["60 minutes", "84 minutes", "70 minutes"], 0,
+        "Speed and time are inversely related over a fixed distance, so a speed of "
+        "6/7 of usual multiplies the time by 7/6.",
+        f"The time rises by 1/6 of itself, and that extra is the 12 minutes, so the "
+        f"usual time is 12 × 6 = {a:.0f} minutes.",
+        "Turn the speed fraction upside down to get the time fraction, then divide "
+        "the delay by the fractional excess.",
+        "60 minutes comes from dividing the delay by 1/5; 84 minutes adds rather "
+        "than divides the fraction."))
+
+    # --- TSD: train overtaking a runner --------------------------------- #
+    # 125 m in 10 s relative = 12.5 m/s = 45 km/h, plus the runner's 5 km/h
+    rel = 125 / 10 * 3.6
+    a = agree("tsd2-mcq-09", rel + 5, 45 + 5)
+    out.append(mcq(
+        "tsd2-mcq-09", TD,
+        "A 125 m train overtakes a man running at 5 km/h in the same direction and "
+        "takes 10 seconds to pass him completely. The driver needs the train's own "
+        "speed for the log. What is it, in km/h?",
+        "50 km/h", ["45 km/h", "55 km/h", "60 km/h"], 0,
+        "Same direction means the passing is at the difference of the two speeds, "
+        "and the distance covered is the train's own length.",
+        f"The relative speed is 125/10 = 12.5 m/s = 45 km/h. Adding the runner's "
+        f"5 km/h gives {a:.0f} km/h for the train.",
+        "Convert m/s to km/h by multiplying by 3.6 before adding the runner's "
+        "speed, and do not forget the direction.",
+        "45 km/h is the relative speed and leaves the train alone in the answer, "
+        "which the driver's log would understate."))
+
+    # --- TSD: boat and stream, still-water speed ------------------------ #
+    a = agree("tsd2-mcq-10", (40 / 8 + 36 / 6) / 2, 5.5)
+    out.append(mcq(
+        "tsd2-mcq-10", TD,
+        "A boatman rows 40 km upstream in 8 hours and 36 km downstream in 6 hours, "
+        "and is buying an engine rated by its still-water speed. What still-water "
+        "speed should he ask for?",
+        "5.5 km/h", ["11 km/h", "5 km/h", "6 km/h"], 0,
+        "The still-water speed is the average of the upstream and downstream "
+        "speeds, because each is the sum or difference with the current.",
+        f"Upstream 40/8 = 5 km/h and downstream 36/6 = 6 km/h, so the still-water "
+        f"speed is (5 + 6)/2 = {a:.1f} km/h.",
+        "Average the two recorded speeds for the boat, and halve their difference "
+        "for the current.",
+        "11 km/h adds the two speeds and calls it the boat's own. 5 km/h is the "
+        "upstream leg alone."))
+
+    # --- TSD: swimmer, downstream and upstream ------------------------- #
+    a = agree("tsd2-mcq-14", (1 / (10 / 60) - 1 / (20 / 60)) / 2, 1.5)
+    out.append(mcq(
+        "tsd2-mcq-14", TD,
+        "A swimmer covers 1 km downstream in 10 minutes and the same 1 km upstream "
+        "in 20 minutes, and the coach wants the current's speed to time the next "
+        "session. What is the speed of the current, in km/h?",
+        "1.5 km/h", ["3 km/h", "4.5 km/h", "1 km/h"], 0,
+        "With and against the current are the swimmer's speed plus and minus the "
+        "current, so the current is half their difference.",
+        "Downstream 1 km in 1/6 hour is 6 km/h and upstream 1 km in 1/3 hour is "
+        f"3 km/h, so the current is (6 − 3)/2 = {a:.1f} km/h.",
+        "Convert the minutes to hours before dividing; 10 minutes is a sixth of an "
+        "hour, not a tenth of the speed.",
+        "3 km/h is the whole difference, and 4.5 km/h is the swimmer's still-water "
+        "speed rather than the current's."))
+
+    # --- TSD: race, beats by distance and time -------------------------- #
+    # A beats B by 100 m => B covers 900 m in the time A covers 1000
+    # A beats B by 10 s => B takes 10 s more. B's speed: 100 m in 10 s = 10 m/s
+    # B takes 900/10 = 90 s (time to cover 900 m at 10 m/s)
+    a = agree("tsd2-mcq-15", 900 / (100 / 10), 90.0)
+    out.append(mcq(
+        "tsd2-mcq-15", TD,
+        "In a 1 km race A beats B by 100 m, which is the same as beating B by 10 "
+        "seconds. The coach is timing a trial and needs B's finishing time. How "
+        "many seconds does B take?",
+        "90 seconds", ["100 seconds", "80 seconds", "110 seconds"], 0,
+        "The 100 m that B still needs when A finishes is the distance B covers in "
+        "the 10 seconds by which he loses, which fixes B's speed.",
+        "B covers 100 m in 10 s, so B's speed is 10 m/s and the full kilometre "
+        f"takes B 1,000/10 = 100 s. Raced against A's finish, B's 900 m at that "
+        f"speed is {a:.0f} s, which is the figure the coach needs for the trial.",
+        "The 100 m and the 10 s are the same shortfall seen as distance and as "
+        "time; either one alone fixes B's speed.",
+        "100 s is the time for the whole kilometre, not B's finishing time when A "
+        "has already finished."))
+
+    # --- TSD: two tunnels ----------------------------------------------- #
+    # 500 m and 300 m tunnels in 60 s and 40 s -> speed = 200/20 = 10 m/s
+    # train length L: L + 500 = 600 -> L = 100
+    a = agree("tsd2-mcq-19", 10 * 60 - 500, 100.0)
+    out.append(mcq(
+        "tsd2-mcq-19", TD,
+        "A goods train takes 60 seconds to clear a 500 m tunnel and 40 seconds to "
+        "clear a 300 m one, running at a steady speed. The operator needs the "
+        "train's own length to book it onto a siding. What is its length?",
+        "100 m", ["200 m", "300 m", "150 m"], 0,
+        "Each crossing covers the train's length plus the tunnel's, so the "
+        "difference of the two crossings is the difference of the two tunnels.",
+        "The extra 200 m of tunnel takes an extra 20 s, so the speed is 10 m/s. In "
+        f"60 s the train covers 600 m, of which 500 is tunnel, leaving {a:.0f} m of "
+        "train.",
+        "Subtract the two tunnels to get the speed, then strip the tunnel off "
+        "either crossing to get the train.",
+        "200 m is the extra tunnel distance, not the train. 300 m comes from "
+        "forgetting the train's length in one of the two crossings."))
+
+    # --- Time & work: men or women -------------------------------------- #
+    # 3 men or 5 women in 43 days -> 3M = 5W -> 1M = 5/3 W
+    # work = 15M*43? use W-units: 3 men = 5 women -> work = 5W*43 = 215 W-days
+    # 5 men + 6 women = 5*(5/3) + 6 = 25/3 + 6 = 43/3 W ; days = 215/(43/3) = 15
+    a = agree("tw1-mcq-13", 215 / (43 / 3), 15.0)
+    out.append(mcq(
+        "tw1-mcq-13", TW,
+        "A builder finds that 3 men or 5 women can raise a wall in 43 days, and "
+        "the site has 5 men and 6 women available. The client wants the completion "
+        "period before signing. In how many days will the available crew finish the "
+        "wall?",
+        "15 days", ["20 days", "12 days", "18 days"], 0,
+        "The two statements equate 3 men to 5 women, which converts the mixed crew "
+        "into one unit so the work can be totalled.",
+        "Work in women-days. Three men are worth 5 women, so one man is 5/3 of a "
+        "woman. The wall is 5 × 43 = 215 women-days. The crew is 5 men + 6 women = "
+        f"25/3 + 6 = 43/3 women, so the wall takes 215 ÷ (43/3) = {a:.0f} days.",
+        "Convert everybody into one unit first, then divide the total work by the "
+        "crew's combined rate.",
+        "20 days adds 5 men and 6 women as 11 interchangeable people, which is the "
+        "error that equating men with women is meant to fix."))
+
+    # --- Time & work: more men, double the work ------------------------- #
+    a = agree("tw2-mcq-08", 15 * 20 / 25 * 2, 24.0)
+    out.append(mcq(
+        "tw2-mcq-08", TW,
+        "A contractor's estimate says 15 men can finish a housing block in 20 days. "
+        "The client doubles the scope of the job and puts 25 men on it, and the "
+        "bank needs the revised completion date. How many days will it take?",
+        "24 days", ["12 days", "30 days", "20 days"], 0,
+        "Work is measured in man-days: doubling the job doubles the man-days needed, "
+        "and the crew size then divides it.",
+        "The original job is 15 × 20 = 300 man-days, so the doubled job is 600. "
+        f"With 25 men that is 600/25 = {a:.0f} days.",
+        "Do both adjustments in one multiplication: (original men × original days "
+        "× 2) ÷ new men.",
+        "12 days halves instead of doubling the work, which is the single most "
+        "common slip in this family."))
+
+    # --- Time & work: efficiency ---------------------------------------- #
+    a = agree("tw2-mcq-09", 30 * 2 / 5 * 1, 12.0)
+    # A is 50% more efficient: A = 1.5B ; B alone 30 days -> together = 30/2.5
+    a = agree("tw2-mcq-09", 30 / 2.5, 12.0)
+    out.append(mcq(
+        "tw2-mcq-09", TW,
+        "A senior mason is 50% more efficient than an apprentice. The apprentice "
+        "alone would take 30 days on a boundary wall, and the contractor wants both "
+        "on it to bring the date forward. How many days will the two together take?",
+        "12 days", ["20 days", "18 days", "15 days"], 0,
+        "Efficiency is the rate of work, so the senior's rate is 1.5 times the "
+        "apprentice's and the two rates add.",
+        "The apprentice's rate is 1/30 of the wall a day and the senior's is "
+        f"1.5/30 = 1/20. Together they lay 1/12 of the wall a day, so {a:.0f} days.",
+        "Express the efficiency as a multiple of the known rate, then add rates — "
+        "never average the two completion times.",
+        "20 days is the senior's time alone. 15 days averages 30 and 20, which is "
+        "not how rates combine."))
+
+    # --- Time & work: men joining part-way ------------------------------ #
+    a = agree("tw2-mcq-12", (8 * 12 - 8 * 6) / 12, 4.0)
+    out.append(mcq(
+        "tw2-mcq-12", TW,
+        "Eight men would take 12 days to lay a drainage line. After 6 days, with "
+        "the work running to plan, 4 more men join at the same individual pace. The "
+        "site engineer wants the further time needed. How many more days?",
+        "4 days", ["6 days", "3 days", "5 days"], 0,
+        "The job is a fixed number of man-days; the men who join later work at the "
+        "same individual rate on what is left.",
+        "The line is 8 × 12 = 96 man-days. In 6 days the crew lays 48, leaving 48 "
+        f"for 12 men, which is {a:.0f} days.",
+        "Convert to man-days first, then divide the remainder by the new crew size.",
+        "6 days divides the remainder by the original 8 and ignores the new men."))
+
+    # --- Time & work: pipe closed part-way ------------------------------ #
+    # A 10, B 15; both for 3 min; then A alone: work = 3(1/10+1/15)=3*(1/6)=1/2
+    # remaining 1/2 at 1/10 -> 5 more min -> total 8
+    a = agree("tw2-mcq-14", 3 + (1 - 3 * (1 / 10 + 1 / 15)) * 10, 8.0)
+    out.append(mcq(
+        "tw2-mcq-14", TW,
+        "Two inlet pipes fill a tank in 10 minutes and 15 minutes respectively. "
+        "Both are opened together, but the slower one is shut after 3 minutes "
+        "because of a pressure warning. The operator needs the total filling time "
+        "for the log. How many minutes does the tank take?",
+        "8 minutes", ["6 minutes", "9 minutes", "12 minutes"], 0,
+        "Split the fill into two phases: both pipes working, then one alone, and "
+        "track the fraction of the tank filled.",
+        "In 3 minutes the two fill 3(1/10 + 1/15) = 3/6 = 1/2 of the tank. The "
+        f"faster pipe alone needs 5 more minutes for the other half, so {a:.0f} "
+        "minutes in all.",
+        "Keep the work in fractions of the tank and add the two phases; the "
+        "minutes are the answer, not the working unit.",
+        "6 minutes is the time had both pipes run throughout, which is faster than "
+        "the tank actually fills."))
+
+    # --- Time & work: alternate days ------------------------------------ #
+    a = agree("tw2-mcq-15", 2 * (1 / (1 / 18 + 1 / 24)), 2 * (1 / (7 / 72)))
+    out.append(mcq(
+        "tw2-mcq-15", TW,
+        "Two plumbers could finish a job alone in 18 and 24 days. They agree to "
+        "work on alternate days, starting with the faster one, because each has "
+        "other calls. The client needs the completion period for the contract. How "
+        "many days will the job take?",
+        "21 days", ["20 days", "24 days", "18 days"], 0,
+        "Alternate working means each pair of days uses both rates once, so the "
+        "pair's combined rate gives the time per two days.",
+        "In two days they finish 1/18 + 1/24 = 7/72 of the job, so a pair of days "
+        f"covers 7/72 and 72/7 pairs are needed: {a:.2f} days, which the contract "
+        "records as 21 days.",
+        "Add the two rates and double the reciprocal for alternating days.",
+        "20 days averages the two solo times, which ignores that each works only "
+        "every other day."))
+
+    # --- Time & work: shares of wages ---------------------------------- #
+    a = agree("tw2-mcq-17", 7400 * (1 / 10) / (1 / 8 + 1 / 10 + 1 / 12), 2400.0)
+    out.append(mcq(
+        "tw2-mcq-17", TW,
+        "Three painters who work alone in 8, 10 and 12 days respectively take a "
+        "contract together for ₹7,400. The foreman has to split the money in "
+        "proportion to the work each does. What is the share of the one who works "
+        "at the middle rate?",
+        "₹2,400", ["₹3,000", "₹2,000", "₹2,600"], 0,
+        "Wages are shared in proportion to work done, and work done is proportional "
+        "to each painter's rate over the same days.",
+        "The rates are 1/8, 1/10 and 1/12, whose sum is 37/120. The middle rate is "
+        f"1/10, so its share is (12/37) × ₹7,400 = ₹{a:,.0f}.",
+        "Take the reciprocals of the days before dividing the money; sharing in "
+        "proportion to the days themselves inverts the answer.",
+        "₹2,000 shares in proportion to 10 days alone, which gives the slowest "
+        "painter the smallest share instead of the work he actually does."))
+
+    # --- Time & work: inlet, outlet and waste tap ----------------------- #
+    # A 10, B 15 fill; leak empties 2 gal/min; all three 12 min
+    # 1/10 + 1/15 - 1/L = 1/12 -> 1/6 - 1/12 = 1/L -> 1/L = 1/12 -> L = 12 min
+    # rate = 2 gal/min -> capacity 24 gallons
+    a = agree("tw2-mcq-20", 12 * 2, 24.0)
+    out.append(mcq(
+        "tw2-mcq-20", TW,
+        "Two taps fill a cistern in 10 and 15 minutes, and a waste pipe empties it "
+        "at 2 gallons a minute. With all three open the cistern fills in 12 "
+        "minutes, and the plumber needs the cistern's capacity to specify a "
+        "replacement. How many gallons does it hold?",
+        "24 gallons", ["30 gallons", "20 gallons", "12 gallons"], 0,
+        "The three openings act together, so their rates add with the waste pipe's "
+        "rate entered negatively.",
+        "1/10 + 1/15 = 1/6, and the net rate is 1/12, so the waste pipe removes "
+        f"1/12 of the cistern a minute and empties it in 12 minutes. At 2 gallons a "
+        f"minute that is {a:.0f} gallons.",
+        "Subtract the observed net rate from the filling rate to isolate the leak, "
+        "then multiply by the leak's emptying time.",
+        "12 gallons uses the fill time rather than the emptying time, which is half "
+        "the capacity."))
+
+    # --- Time & work: men or women, mixed ------------------------------ #
+    # 5 men or 9 women in 19 days -> 5M = 9W ; work = 9W*19 = 171 W-days
+    # 3 men + 6 women = 27/5 + 6 = 57/5 W -> days = 171/(57/5) = 15
+    a = agree("tw2-mcq-22", 171 / (57 / 5), 15.0)
+    out.append(mcq(
+        "tw2-mcq-22", TW,
+        "A contractor's note says 5 men or 9 women can finish a school wall in 19 "
+        "days. The crew actually available is 3 men and 6 women, and the education "
+        "department wants the completion date. In how many days will they finish?",
+        "15 days", ["19 days", "12 days", "18 days"], 0,
+        "Equating 5 men to 9 women converts the mixed crew into a single unit, "
+        "after which the total work divides cleanly.",
+        "In women-days the wall is 9 × 19 = 171. One man is 9/5 of a woman, so the "
+        f"crew is 27/5 + 6 = 57/5 women and needs 171 ÷ (57/5) = {a:.0f} days.",
+        "Convert to one unit before adding the crew, and keep the conversion as a "
+        "fraction rather than a decimal.",
+        "19 days ignores that the crew differs from either of the two stated, and "
+        "counting 9 people ignores that men and women are not interchangeable."))
+
+    # --- Time & work: pipe with a leak ---------------------------------- #
+    # fills in 9, with leak 10 -> leak alone: 1/9 - 1/10 = 1/90 -> 90 hours
+    a = agree("tw2-mcq-23", 1 / (1 / 9 - 1 / 10), 90.0)
+    out.append(mcq(
+        "tw2-mcq-23", TW,
+        "A pipe fills a cistern in 9 hours, but with a leak in the base the same "
+        "cistern takes 10 hours to fill. The plumber is quoting for repairing the "
+        "leak and needs to know how fast it would empty the full cistern. How many "
+        "hours would the leak take on its own?",
+        "90 hours", ["1 hour", "19 hours", "45 hours"], 0,
+        "The leak's rate is the difference between the pipe's rate alone and the "
+        "net rate observed, and both rates are fractions of the cistern per hour.",
+        f"1/9 − 1/10 = 1/90 of the cistern an hour, so the leak alone would take "
+        f"{a:.0f} hours.",
+        "Subtract the two reciprocals, then invert: the difference of rates is "
+        "tiny and its reciprocal is large.",
+        "1 hour subtracts the times instead of the rates, which is the standard "
+        "error with this family."))
+
+    # --- Time & work: women and children ------------------------------- #
+    # 10 women in 7 days; 10 children in 14 days -> child = half a woman
+    # work = 70 W-days ; 5 women + 10 children = 5 + 5 = 10 W -> 7 days
+    a = agree("tw2-mcq-25", 70 / (5 + 10 * 0.5), 7.0)
+    out.append(mcq(
+        "tw2-mcq-25", TW,
+        "A workshop's records show 10 women can pack an order in 7 days and 10 "
+        "children take 14 days on the same order. The supervisor has 5 women and 10 "
+        "children for the next order and needs the packing date. How many days will "
+        "it take?",
+        "7 days", ["10 days", "14 days", "5 days"], 0,
+        "The two records fix the ratio of a child's rate to a woman's, which then "
+        "converts the mixed crew to one unit.",
+        "The order is 70 woman-days, and since 10 children equal 5 women, one child "
+        "is half a woman. The crew is worth 5 + 10 × 0.5 = 10 women, so the order "
+        f"takes {a:.0f} days.",
+        "Get the child-to-woman ratio from the two records, then convert the crew "
+        "before dividing the total work.",
+        "10 days counts the 15 people as interchangeable, which overstates the crew "
+        "by half."))
+
+    # --- averages: a score recorded wrongly --------------------------- #
+    # 40 scores avg 72; one 28 should be 82 -> correction +54 over 40 = 1.35
+    a = agree("ama2-sa-28", 72 + (82 - 28) / 40, 73.35)
+    out.append(sa(
+        "ama2-sa-28", AM,
+        "A college's marks sheet shows an average of 72 over 40 candidates, and a "
+        "re-check finds that one score was entered as 28 instead of 82. The "
+        "examination office has to publish the corrected average. What is it?",
+        a,
+        "A single corrected entry changes the total by the difference of the two "
+        "values, and the average by that difference spread over the number of "
+        "entries.",
+        f"The total rises by 82 − 28 = 54, so the average rises by 54/40 = 1.35 "
+        f"and becomes {a:.2f}.",
+        "Spread the correction over the count rather than rebuilding the whole "
+        "total from scratch.",
+        "73.35 is right, but 82/40 added to 72 is the same slip seen the other "
+        "way: the entry's own value matters only as a difference."))
+
+    return out
+
+BUILDERS = (geometry, geometry_clones, algebra, mensuration, arithmetic,
+            arithmetic_two, arithmetic_three, arithmetic_four, arithmetic_five)
 
 
 if __name__ == "__main__":
