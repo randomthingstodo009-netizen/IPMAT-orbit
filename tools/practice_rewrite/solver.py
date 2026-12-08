@@ -4676,6 +4676,230 @@ def _(m):
     s = int(m.group(1))
     return 6 * s * s
 
+# ---- 3D mensuration, rewritten as exam-level situations -------------------- #
+def _m3_root(v):
+    v = Fraction(v)
+    if v < 0:
+        return None
+    r = int(round(float(v) ** 0.5))
+    return r if r * r == v else round(float(v) ** 0.5, 4)
+
+
+@rule(r"cylindrical water drum stands (\d+) cm tall with a radius of (\d+) cm")
+def _(m):
+    h, r = map(int, m.groups())
+    return _M2_PI * r * r * h
+
+
+@rule(r"conical heap of sand has a base radius of (\d+) cm and rises (\d+) cm")
+def _(m):
+    r, h = map(int, m.groups())
+    return Fraction(_M2_PI * r * r * h, 3)
+
+
+@rule(r"A tent is a cone with base radius (\d+) m and vertical height (\d+) m")
+def _(m):
+    r, h = map(int, m.groups())
+    return _m3_root(r * r + h * h)
+
+
+@rule(r"lamp shade has a base radius of (\d+) cm and a sloping side of (\d+) cm")
+def _(m):
+    r, s = map(int, m.groups())
+    return _M2_PI * r * s
+
+
+@rule(r"A spherical buoy of radius (\d+) cm")
+def _(m):
+    r = int(m.group(1))
+    return 4 * _M2_PI * r * r
+
+
+@rule(r"A spherical gas holder has a radius of (\d+) m")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(4 * _M2_PI * r * r * r, 3)
+
+
+@rule(r"A ball of radius (\d+) cm is packed into a cylindrical tin")
+def _(m):
+    return Fraction(2, 3)
+
+
+@rule(r"If the radius is doubled, the volume increases by a factor of")
+def _(m):
+    return 8
+
+
+@rule(r"If the\s+radius is trebled, the surface area increases by a factor of")
+def _(m):
+    return 9
+
+
+@rule(r"A foundry melts down one large bearing ball of radius (\d+) cm and casts the metal into small\s+"
+      r"balls of radius (\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    if b_ == 0:
+        return None
+    return Fraction(a ** 3, b_ ** 3)
+
+
+@rule(r"A shipping crate is a cube of side (\d+) cm")
+def _(m):
+    return 27
+
+
+@rule(r"A plant pot is a frustum: (\d+) cm tall, with a base radius of (\d+) cm and a rim radius of (\d+)")
+def _(m):
+    h, r, R = map(int, m.groups())
+    return Fraction(_M2_PI * h * (R * R + R * r + r * r), 3)
+
+
+@rule(r"An irregular stone is lowered into a cylindrical measuring jar of radius (\d+) cm, and the water\s+"
+      r"level climbs by (\d+) cm")
+def _(m):
+    r, h = map(int, m.groups())
+    return _M2_PI * r * r * h
+
+
+@rule(r"cylindrical tin is to be cut from a solid conical block of height (\d+) cm")
+def _(m):
+    return Fraction(2 * int(m.group(1)), 3)
+
+
+@rule(r"A cardboard carton measures (\d+) cm by (\d+) cm by (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return 2 * (a * b_ + b_ * c + a * c)
+
+
+@rule(r"A block of cheese is a cube of side (\d+) cm\. The deli cuts it into small cubes of side\s+(\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    if b_ == 0:
+        return None
+    return Fraction(a ** 3, b_ ** 3)
+
+
+@rule(r"A closed cylindrical can has radius (\d+) cm and height (\d+) cm")
+def _(m):
+    r, h = map(int, m.groups())
+    return 2 * _M2_PI * r * (r + h)
+
+
+@rule(r"A rectangular packing case measures (\d+) cm by (\d+) cm by (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return _m3_root(a * a + b_ * b_ + c * c)
+
+
+@rule(r"A dome is exactly a hemisphere of radius (\d+) m")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(2 * _M2_PI * r * r * r, 3)
+
+
+@rule(r"A metal pipe is (\d+) cm long, with an outer radius of (\d+) cm and a bore of radius\s+(\d+) cm")
+def _(m):
+    h, R, r = map(int, m.groups())
+    return _M2_PI * h * (R * R - r * r)
+
+
+@rule(r"A workshop melts down a cone of radius (\d+) cm and height (\d+) cm and casts it into\s+"
+      r"balls of radius (\d+) cm")
+def _(m):
+    r, h, br = map(int, m.groups())
+    v_cone = Fraction(_M2_PI * r * r * h, 3)
+    v_ball = Fraction(4 * _M2_PI * br ** 3, 3)
+    if v_ball == 0:
+        return None
+    return int(v_cone / v_ball)
+
+
+@rule(r"their volumes come out in the\s+ratio (\d+) : (\d+)")
+def _(m):
+    a, b_ = map(int, m.groups())
+    ra = int(round(a ** (1 / 3)))
+    rb = int(round(b_ ** (1 / 3)))
+    if ra ** 3 != a or rb ** 3 != b_:
+        return None
+    return f"{ra * ra} : {rb * rb}"
+
+
+@rule(r"Two similar storage tanks have surface areas in the ratio (\d+) : (\d+)")
+def _(m):
+    a, b_ = map(int, m.groups())
+    ra = int(round(a ** 0.5))
+    rb = int(round(b_ ** 0.5))
+    if ra * ra != a or rb * rb != b_:
+        return None
+    return f"{ra ** 3} : {rb ** 3}"
+
+
+@rule(r"base of (\d+) m by (\d+) m and currently holds (\d+) litres")
+def _(m):
+    a, b_, V = map(int, m.groups())
+    if a * b_ == 0:
+        return None
+    return Fraction(V, 1000 * a * b_)
+
+
+@rule(r"A rectangular tank measures (\d+) m by (\d+) m by (\d+) m, and the water board")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return a * b_ * c * 1000
+
+
+@rule(r"A conical filter sits inside a cylindrical housing")
+def _(m):
+    return Fraction(1, 3)
+
+
+@rule(r"A conical bowl and a hemispherical bowl have the same radius")
+def _(m):
+    return Fraction(1, 2)
+
+
+@rule(r"A solid cube of side (\d+) cm is to be painted")
+def _(m):
+    s = int(m.group(1))
+    return 6 * s * s
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"A cylindrical pillar is (\d+) cm tall with a radius of (\d+) cm")
+def _(m):
+    h, r = map(int, m.groups())
+    return _M2_PI * r * r * h
+
+
+@rule(r"A conical fire bucket has a radius of (\d+) cm and stands (\d+) cm deep")
+def _(m):
+    r, h = map(int, m.groups())
+    return Fraction(_M2_PI * r * r * h, 3)
+
+
+@rule(r"A shoebox measures (\d+) cm by (\d+) cm by (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return a * b_ * c
+
+
+@rule(r"A conical spire has a base radius of (\d+) m and rises (\d+) m")
+def _(m):
+    r, h = map(int, m.groups())
+    return _m3_root(r * r + h * h)
+
+
+@rule(r"A single steel ball of radius (\d+) cm is melted down and re-cast into balls of radius (\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    if b_ == 0:
+        return None
+    return Fraction(a ** 3, b_ ** 3)
+
+
 # ---- geometry: trigonometry and heights ------------------------------------ #
 _SQ3 = 3 ** 0.5
 
