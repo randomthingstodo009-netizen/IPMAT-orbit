@@ -35700,1203 +35700,903 @@ window.ORBIT_CONFIG = {
     },
     "alg-log-m1-q01": {
       "id": "alg-log-m1-q01",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_2(4) × log_4(16) × log_16(256) × log_256(65536).",
+      "prompt": "What is the value of log32 + log128? (Both logarithms are to base 2.)",
       "options": [
-        "16",
-        "14",
-        "8",
-        "20"
+        "11",
+        "35",
+        "12",
+        "7"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_2(4) = 2, log_4(16) = 2, log_16(256) = 2, log_256(65536) = 2. Their product is 2 × 2 × 2 × 2 = 16.\nShortcut: Telescoping directly: the chain equals log_2(65536) = 16.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The sum of two logarithms with the same base is the logarithm of the product.\nStep-by-Step Solution: log_232 = 5 and log_2128 = 7, so the sum is 12.\nShortcut: Add the exponents; the bases never enter the arithmetic.\nExam Trap: Multiplying the exponents gives 35, which is the value of a power, not of a sum of logs.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q02": {
       "id": "alg-log-m1-q02",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_3(9) × log_9(81) × log_81(6561) × log_6561(43046721).",
+      "prompt": "What is the value of log729 - log81? (Both to base 3.)",
       "options": [
-        "16",
-        "14",
-        "8",
-        "20"
+        "5",
+        "1",
+        "2",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_3(9) = 2, log_9(81) = 2, log_81(6561) = 2, log_6561(43046721) = 2. Their product is 2 × 2 × 2 × 2 = 16.\nShortcut: Telescoping directly: the chain equals log_3(43046721) = 16.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The difference of two logarithms with the same base is the logarithm of the quotient.\nStep-by-Step Solution: The difference is log_3(729 / 81) = log_3(9) = 2.\nShortcut: Subtract the exponents.\nExam Trap: 10 is what you get by adding instead of subtracting.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q03": {
       "id": "alg-log-m1-q03",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_2(4) × log_4(16) × log_16(256) × log_256(16777216).",
+      "prompt": "If log_2(32) = x, what is log_2(1024) in terms of x?",
       "options": [
-        "24",
-        "22",
-        "12",
-        "28"
+        "x^2",
+        "x/2",
+        "2x",
+        "4x"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_2(4) = 2, log_4(16) = 2, log_16(256) = 2, log_256(16777216) = 3. Their product is 2 × 2 × 2 × 3 = 24.\nShortcut: Telescoping directly: the chain equals log_2(16777216) = 24.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Raising the argument to a power multiplies the logarithm.\nStep-by-Step Solution: The second argument is the square of the first, so its logarithm is 2 log_2(32) = 2x.\nShortcut: Squaring an argument doubles the log; it does not square the log.\nExam Trap: Squaring x confuses the two different operations.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q04": {
       "id": "alg-log-m1-q04",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_3(9) × log_9(81) × log_81(531441) × log_531441(282429536481).",
+      "prompt": "What is the value of log_4(256)?",
       "options": [
-        "24",
-        "22",
-        "12",
-        "28"
+        "4",
+        "16",
+        "2",
+        "8"
       ],
       "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_3(9) = 2, log_9(81) = 2, log_81(531441) = 3, log_531441(282429536481) = 2. Their product is 2 × 2 × 3 × 2 = 24.\nShortcut: Telescoping directly: the chain equals log_3(282429536481) = 24.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A power in the base divides out of the logarithm.\nStep-by-Step Solution: log_{a^2}(a^8) = 8/2 = 4, because the base being squared halves the exponent.\nShortcut: Exponent over base power: 8 divided by 2.\nExam Trap: 8 is the exponent before accounting for the squared base.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q05": {
       "id": "alg-log-m1-q05",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_5(25) × log_25(625) × log_625(390625) × log_390625(152587890625).",
+      "prompt": "If log 2 = a and log 5 = b, what is log 200 in terms of a and b? (All logs to base 10.)",
       "options": [
-        "16",
-        "14",
-        "8",
-        "20"
+        "a + b",
+        "a + 2",
+        "2a + b",
+        "a + 2b"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_5(25) = 2, log_25(625) = 2, log_625(390625) = 2, log_390625(152587890625) = 2. Their product is 2 × 2 × 2 × 2 = 16.\nShortcut: Telescoping directly: the chain equals log_5(152587890625) = 16.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: 500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.\nStep-by-Step Solution: log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.\nShortcut: Factor out the power of ten first, then substitute.\nExam Trap: Stopping at a + b drops one factor of ten.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q06": {
       "id": "alg-log-m1-q06",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 2⁸⁰ have?",
+      "prompt": "If 2^x = 16, what is x?",
       "options": [
-        "27",
-        "25",
-        "23",
-        "29"
+        "5",
+        "16",
+        "4",
+        "2"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(2⁸⁰) = 80·log₁₀2 ≈ 80 × 0.301030 = 24.0824. So ⌊24.0824⌋ + 1 = 25 digits.\nShortcut: 2⁸⁰ lies between 10²⁴ and 10²⁵, so it has 25 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Write the right-hand side as a power of the same base, then compare exponents.\nStep-by-Step Solution: 16 = 2^4, so x = 4.\nShortcut: Factor the target into a power of the base rather than taking logarithms.\nExam Trap: 16 is the value of the power, not its exponent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q07": {
       "id": "alg-log-m1-q07",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 3⁴⁵ have?",
+      "prompt": "For what values of x is log(x - 5) defined?",
       "options": [
-        "24",
-        "20",
-        "22",
-        "26"
+        "x >= 5",
+        "x > 5",
+        "x > 0",
+        "x < 5"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(3⁴⁵) = 45·log₁₀3 ≈ 45 × 0.477121 = 21.4705. So ⌊21.4705⌋ + 1 = 22 digits.\nShortcut: 3⁴⁵ lies between 10²¹ and 10²², so it has 22 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: A logarithm's argument must be strictly positive.\nStep-by-Step Solution: x - 5 > 0, so x > 5. The endpoint itself makes the argument zero, which is undefined.\nShortcut: Strictly greater, not at least.\nExam Trap: x >= 5 includes the value where the argument is zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q08": {
       "id": "alg-log-m1-q08",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 5³⁰ have?",
+      "prompt": "For what values of x is log(x^2 - 7x + 10) defined?",
       "options": [
-        "23",
-        "19",
-        "25",
-        "21"
+        "2 < x < 5",
+        "x < 2 or x > 5",
+        "x > 5",
+        "x > 2"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(5³⁰) = 30·log₁₀5 ≈ 30 × 0.698970 = 20.9691. So ⌊20.9691⌋ + 1 = 21 digits.\nShortcut: 5³⁰ lies between 10²⁰ and 10²¹, so it has 21 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The argument must be positive; a monic quadratic is positive outside its roots.\nStep-by-Step Solution: x^2 - 7x + 10 = (x - 2)(x - 5) > 0, which holds outside [2, 5].\nShortcut: Outside the roots for a positive leading coefficient.\nExam Trap: The interval between the roots makes the argument negative, so the log is undefined there.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q09": {
       "id": "alg-log-m1-q09",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 7²⁸ have?",
+      "prompt": "If log_2(x + 5) = 2, what is x?",
       "options": [
-        "24",
-        "26",
-        "22",
-        "28"
+        "9",
+        "-1",
+        "4",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(7²⁸) = 28·log₁₀7 ≈ 28 × 0.845098 = 23.6627. So ⌊23.6627⌋ + 1 = 24 digits.\nShortcut: 7²⁸ lies between 10²³ and 10²⁴, so it has 24 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Rewrite the logarithmic equation as an exponential one.\nStep-by-Step Solution: x + 5 = 2^2 = 4, so x = -1.\nShortcut: Exponentiate first, then isolate x.\nExam Trap: Adding 5 instead of subtracting gives 9.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q10": {
       "id": "alg-log-m1-q10",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 9²² have?",
+      "prompt": "If log_2(x) = log_2(5) + log_2(2), what is x?",
       "options": [
-        "23",
-        "21",
-        "19",
-        "25"
+        "2",
+        "10",
+        "7",
+        "5"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(9²²) = 22·log₁₀9 ≈ 22 × 0.954243 = 20.9933. So ⌊20.9933⌋ + 1 = 21 digits.\nShortcut: 9²² lies between 10²⁰ and 10²¹, so it has 21 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Two logs with the same base combine into the log of a product.\nStep-by-Step Solution: log_2(x) = log_2(5 x 2), so x = 10.\nShortcut: Combine the right side into one log before comparing.\nExam Trap: Adding the arguments instead of multiplying them is the usual slip.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q11": {
       "id": "alg-log-m1-q11",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 6·2ˣ + 8 = 0 and 2ˣ > 3, find 2ˣ.",
+      "prompt": "How many digits does 100000 x 8 have?",
       "options": [
-        "4",
-        "6",
-        "2",
-        "8"
+        "5",
+        "13",
+        "7",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 6t + 8 = 0 ⇒ (t − 2)(t − 4) = 0, so t = 2 or t = 4. The condition 2ˣ > 3 keeps only t = 4.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A number is written in scientific form when its leading digits and its power of ten are separated.\nStep-by-Step Solution: 100000 x 8 = 8 x 10^5, which has 6 digits.\nShortcut: The digit count is the exponent of ten plus one, as long as the leading factor is below ten.\nExam Trap: Adding the exponent to the multiplier confuses a factor with a digit count.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q12": {
       "id": "alg-log-m1-q12",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 8·2ˣ + 15 = 0 and 2ˣ > 4, find 2ˣ.",
+      "prompt": "How many digits does 2^11 have? (Use log 2 = 0.301.)",
       "options": [
-        "5",
-        "7",
-        "3",
-        "9"
+        "4",
+        "11",
+        "12",
+        "3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 8t + 15 = 0 ⇒ (t − 3)(t − 5) = 0, so t = 3 or t = 5. The condition 2ˣ > 4 keeps only t = 5.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The number of digits is one more than the integer part of the logarithm.\nStep-by-Step Solution: log(2^11) = 11 x 0.301 = 3.311, so the number has 4 digits.\nShortcut: Floor the logarithm, then add one.\nExam Trap: Forgetting to add one after flooring gives the wrong count by exactly one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q13": {
       "id": "alg-log-m1-q13",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 12·2ˣ + 35 = 0 and 2ˣ > 6, find 2ˣ.",
+      "prompt": "The roots of (log x)^2 - 7(log x) + 10 = 0 are p and q. What is log(pq)?",
       "options": [
-        "7",
-        "9",
-        "5",
-        "11"
+        "10000000",
+        "10",
+        "3",
+        "7"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 12t + 35 = 0 ⇒ (t − 5)(t − 7) = 0, so t = 5 or t = 7. The condition 2ˣ > 6 keeps only t = 7.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A quadratic in log x solves for log x, and the roots of the quadratic are log p and log q.\nStep-by-Step Solution: log x = 2 or 5, so log p + log q = 2 + 5 = 7, which is log(pq).\nShortcut: Sum of roots of the quadratic in log x is already log(pq).\nExam Trap: 10 is the product of the two logs, which is log p times log q, not their sum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q14": {
       "id": "alg-log-m1-q14",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 16·2ˣ + 63 = 0 and 2ˣ > 8, find 2ˣ.",
+      "prompt": "What is log base 2 of 1/32?",
       "options": [
-        "9",
-        "11",
-        "7",
-        "13"
+        "1/5",
+        "-5",
+        "5",
+        "-1"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 16t + 63 = 0 ⇒ (t − 7)(t − 9) = 0, so t = 7 or t = 9. The condition 2ˣ > 8 keeps only t = 9.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: A reciprocal argument gives the negative of the logarithm.\nStep-by-Step Solution: 1/32 = 2^(-5), so the logarithm is -5.\nShortcut: Invert the sign; the magnitude is the exponent.\nExam Trap: 5 forgets that the argument is a reciprocal.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q15": {
       "id": "alg-log-m1-q15",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 24·2ˣ + 143 = 0 and 2ˣ > 12, find 2ˣ.",
+      "prompt": "What is (log base 2 of 8) x (log base 8 of 2)?",
       "options": [
-        "13",
-        "15",
-        "11",
-        "17"
+        "3",
+        "2",
+        "9",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 24t + 143 = 0 ⇒ (t − 11)(t − 13) = 0, so t = 11 or t = 13. The condition 2ˣ > 12 keeps only t = 13.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A logarithm and the logarithm with the base and argument swapped are reciprocals.\nStep-by-Step Solution: log base 2 of 8 is 3, and log base 8 of 2 is 1/3, so the product is 1.\nShortcut: Reciprocal base and argument multiply to one, whatever the numbers are.\nExam Trap: 3 is the first factor alone; the second is its reciprocal, not one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q16": {
       "id": "alg-log-m1-q16",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 1, find x.",
+      "prompt": "What is log_10(0.001)?",
       "options": [
-        "11",
-        "7",
-        "13",
-        "9"
+        "1/3",
+        "3",
+        "-3",
+        "-2"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 1 ⇒ log₃ x = 2¹ = 2 ⇒ x = 3² = 9.\nShortcut: In one line: x = 3 raised to 2¹ = 9.\nApplying the powers in the wrong order (2 raised to (3 raised to k) instead of 3 raised to (2 raised to k)).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A decimal below one has a negative logarithm, and the count of places gives its size.\nStep-by-Step Solution: 0.001 is 10 to the power -3, so that is the logarithm.\nShortcut: Count the places after the decimal point and take the negative.\nExam Trap: A positive answer is impossible for an argument below one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q17": {
       "id": "alg-log-m1-q17",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 2, find x.",
+      "prompt": "How many trailing zeros does 25 factorial have?",
       "options": [
-        "81",
-        "83",
-        "79",
-        "85"
+        "7",
+        "5",
+        "2",
+        "6"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 2 ⇒ log₃ x = 2² = 4 ⇒ x = 3⁴ = 81.\nShortcut: In one line: x = 3 raised to 2² = 81.\nApplying the powers in the wrong order (2 raised to (3 raised to k) instead of 3 raised to (2 raised to k)).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A trailing zero is a factor of ten, so count factors of five - there are always more twos.\nStep-by-Step Solution: The count is floor(25/5) + floor(25/25) = 6.\nShortcut: Divide by five, then by twenty-five, and add; stop when the power exceeds the number.\nExam Trap: Dividing by ten counts tens, not the factors of five that make them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q18": {
       "id": "alg-log-m1-q18",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 3, find x.",
+      "prompt": "What is the smallest integer x satisfying log_2(x) > 5?",
       "options": [
-        "6563",
-        "6561",
-        "6559",
-        "6565"
+        "10",
+        "31",
+        "32",
+        "33"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 3 ⇒ log₃ x = 2³ = 8 ⇒ x = 3⁸ = 6561.\nShortcut: In one line: x = 3 raised to 2³ = 6561.\nApplying the powers in the wrong order (2 raised to (3 raised to k) instead of 3 raised to (2 raised to k)).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Exponentiate both sides; a base above one preserves the direction.\nStep-by-Step Solution: x > 2^5 = 32, so the smallest integer is 33.\nShortcut: Strict inequality, so step past the boundary.\nExam Trap: 32 makes the two sides equal, not greater.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q19": {
       "id": "alg-log-m1-q19",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 4, find x.",
+      "prompt": "If log_2(x) + log_2(x - 3) = 2 and x > 3, what is x?",
       "options": [
-        "43046723",
-        "43046719",
-        "43046721",
-        "43046725"
+        "3",
+        "1",
+        "4",
+        "7"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 4 ⇒ log₃ x = 2⁴ = 16 ⇒ x = 3¹⁶ = 43046721.\nShortcut: In one line: x = 3 raised to 2⁴ = 43046721.\nApplying the powers in the wrong order (2 raised to (3 raised to k) instead of 3 raised to (2 raised to k)).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Combine into one logarithm, exponentiate, then solve the resulting quadratic.\nStep-by-Step Solution: log_2(x(x - 3)) = 2, so x(x - 3) = 4, that is x^2 - 3x - 4 = 0. That factors as (x - 4)(x + -1) = 0, and x > 3 keeps only 4.\nShortcut: Combine first; the log sum becomes a product and the rest is a factorable quadratic.\nExam Trap: The other root, -1, is negative and outside the domain.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q20": {
       "id": "alg-log-m1-q20",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 5, find x.",
+      "prompt": "If log 3 = 0.4771, what is the integer part of log(3 x 10^3)?",
       "options": [
-        "1853020188851843",
-        "1853020188851839",
-        "1853020188851845",
-        "1853020188851841"
+        "9",
+        "0",
+        "4",
+        "3"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Undo the logarithms from the outside in.\nStep-by-Step Solution: log₂(log₃ x) = 5 ⇒ log₃ x = 2⁵ = 32 ⇒ x = 3³² = 1853020188851841.\nShortcut: In one line: x = 3 raised to 2⁵ = 1853020188851841.\nApplying the powers in the wrong order (2 raised to (3 raised to k) instead of 3 raised to (2 raised to k)).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Multiplying by a power of ten shifts the integer part of the logarithm.\nStep-by-Step Solution: log(3 x 10^3) = 0.4771 + 3, whose integer part is 3.\nShortcut: The fractional part rides along; only the integer part shifts.\nExam Trap: Adding one assumes the mantissa carries, which it does not here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q21": {
       "id": "alg-log-m1-q21",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√3 + √12)², where the radicals have been chosen so √(3·12) is an integer.",
+      "prompt": "A quantity doubles every hour. By what factor does it grow in 3 hours?",
       "options": [
-        "27",
-        "29",
-        "25",
-        "31"
+        "6",
+        "8",
+        "7",
+        "9"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 3 + 12 + 2√(36) = 15 + 2(6) = 27.\nShortcut: √(36) = 6, so the value is 27.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Repeated doubling multiplies by two each time.\nStep-by-Step Solution: After 3 doublings the factor is 2^3 = 8.\nShortcut: Doubling is multiplicative, so the factors compound rather than add.\nExam Trap: 6 treats doubling as addition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q22": {
       "id": "alg-log-m1-q22",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√8 + √18)², where the radicals have been chosen so √(8·18) is an integer.",
+      "prompt": "A substance halves every 3 years. What fraction remains after 6 years?",
       "options": [
-        "52",
-        "50",
-        "48",
-        "54"
+        "1/2",
+        "1/4",
+        "1/16",
+        "1/8"
       ],
       "answer": 1,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 8 + 18 + 2√(144) = 26 + 2(12) = 50.\nShortcut: √(144) = 12, so the value is 50.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Each half-life multiplies the amount by one half.\nStep-by-Step Solution: 6 years is two half-lives, so the remaining fraction is 1/4.\nShortcut: Count half-lives, then raise one half to that power.\nExam Trap: One half is the answer for a single half-life.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q23": {
       "id": "alg-log-m1-q23",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√12 + √27)², where the radicals have been chosen so √(12·27) is an integer.",
+      "prompt": "Which is larger, log_28 or log_38?",
       "options": [
-        "77",
-        "73",
-        "75",
-        "79"
+        "log_28",
+        "log_38",
+        "Neither is defined",
+        "They are equal"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 12 + 27 + 2√(324) = 39 + 2(18) = 75.\nShortcut: √(324) = 18, so the value is 75.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: For a fixed argument above one, a smaller base gives a larger logarithm.\nStep-by-Step Solution: 8 = 2^3 = 3^1.893, and a base closer to one needs more of itself, so the smaller base gives the larger logarithm: log_28.\nShortcut: Smaller base, larger log, once the argument exceeds one.\nExam Trap: The bases differ, so the logarithms cannot be equal.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q24": {
       "id": "alg-log-m1-q24",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√15 + √60)², where the radicals have been chosen so √(15·60) is an integer.",
+      "prompt": "What is log base 2 of sqrt(64), given that the square root is a power of 2?",
       "options": [
-        "137",
-        "133",
-        "139",
-        "135"
+        "7",
+        "4",
+        "6",
+        "3"
       ],
       "answer": 3,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 15 + 60 + 2√(900) = 75 + 2(30) = 135.\nShortcut: √(900) = 30, so the value is 135.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A square root halves the exponent, and the logarithm then reads the halved exponent off directly.\nStep-by-Step Solution: 64 is 2 to the power 6, so its square root is 2 to the power 3. The logarithm is therefore 3.\nShortcut: Halve the exponent first, then take the logarithm.\nExam Trap: 6 is the exponent of the argument, not of its square root.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m1-q25": {
       "id": "alg-log-m1-q25",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√20 + √45)², where the radicals have been chosen so √(20·45) is an integer.",
+      "prompt": "What is log_8(4096)?",
       "options": [
-        "125",
-        "127",
-        "123",
-        "129"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 20 + 45 + 2√(900) = 65 + 2(30) = 125.\nShortcut: √(900) = 30, so the value is 125.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m1-q26": {
-      "id": "alg-log-m1-q26",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(x)+log₂(x−2)=3 and x>2, find x.",
-      "answerText": "4",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_2[x(x − 2)] = 3 ⇒ x(x − 2) = 2³ = 8 ⇒ x² − 2x − 8 = 0, whose roots are x = 4 and x = -2. The domain requires x > 2, so x = 4 is the only solution.\nShortcut: x(x − 2) = 8: the two factors differ by 2, and 4 − (4 − 2) = 2.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m1-q27": {
-      "id": "alg-log-m1-q27",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₃(x)+log₃(x−6)=3 and x>6, find x.",
-      "answerText": "9",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_3[x(x − 6)] = 3 ⇒ x(x − 6) = 3³ = 27 ⇒ x² − 6x − 27 = 0, whose roots are x = 9 and x = -3. The domain requires x > 6, so x = 9 is the only solution.\nShortcut: x(x − 6) = 27: the two factors differ by 6, and 9 − (9 − 6) = 6.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m1-q28": {
-      "id": "alg-log-m1-q28",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₅(x)+log₅(x−4)=1 and x>4, find x.",
-      "answerText": "5",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_5[x(x − 4)] = 1 ⇒ x(x − 4) = 5¹ = 5 ⇒ x² − 4x − 5 = 0, whose roots are x = 5 and x = -1. The domain requires x > 4, so x = 5 is the only solution.\nShortcut: x(x − 4) = 5: the two factors differ by 4, and 5 − (5 − 4) = 4.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m1-q29": {
-      "id": "alg-log-m1-q29",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(x)+log₂(x−6)=4 and x>6, find x.",
-      "answerText": "8",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_2[x(x − 6)] = 4 ⇒ x(x − 6) = 2⁴ = 16 ⇒ x² − 6x − 16 = 0, whose roots are x = 8 and x = -2. The domain requires x > 6, so x = 8 is the only solution.\nShortcut: x(x − 6) = 16: the two factors differ by 6, and 8 − (8 − 6) = 6.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m1-q30": {
-      "id": "alg-log-m1-q30",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(x)+log₂(x−14)=5 and x>14, find x.",
-      "answerText": "16",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_2[x(x − 14)] = 5 ⇒ x(x − 14) = 2⁵ = 32 ⇒ x² − 14x − 32 = 0, whose roots are x = 16 and x = -2. The domain requires x > 14, so x = 16 is the only solution.\nShortcut: x(x − 14) = 32: the two factors differ by 14, and 16 − (16 − 14) = 14.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q01": {
-      "id": "alg-log-m2-q01",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_2(4) × log_4(16) × log_16(256) × log_256(4294967296).",
-      "options": [
-        "32",
-        "30",
-        "16",
+        "4",
+        "3",
+        "12",
         "36"
       ],
       "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_2(4) = 2, log_4(16) = 2, log_16(256) = 2, log_256(4294967296) = 4. Their product is 2 × 2 × 2 × 4 = 32.\nShortcut: Telescoping directly: the chain equals log_2(4294967296) = 32.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Divide the argument's exponent by the base's exponent after matching the bases numerically.\nStep-by-Step Solution: 4096 = (8)^4, so the logarithm is 4.\nShortcut: Express the argument as a power of the base.\nExam Trap: 12 is the exponent before the base is reduced to a cube root.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m1-q26": {
+      "id": "alg-log-m1-q26",
+      "topic": "Algebra — Logarithms",
+      "qtype": "sa",
+      "prompt": "What is log_2(8) + log_2(4)?",
+      "answerText": "5",
+      "explanation": "Key Concept: Same base, so the logarithms add by multiplying the arguments.\nStep-by-Step Solution: 3 + 2 = 5.\nShortcut: Add the exponents.\nExam Trap: Multiplying the exponents answers a different question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m1-q27": {
+      "id": "alg-log-m1-q27",
+      "topic": "Algebra — Logarithms",
+      "qtype": "sa",
+      "prompt": "If log_2(x) = 3, what is x?",
+      "answerText": "8",
+      "explanation": "Key Concept: Exponentiate both sides with the same base.\nStep-by-Step Solution: x = 2^3 = 8.\nShortcut: Raise the base to the value of the logarithm.\nExam Trap: Multiplying the base by the logarithm gives the product, not the power.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m1-q28": {
+      "id": "alg-log-m1-q28",
+      "topic": "Algebra — Logarithms",
+      "qtype": "sa",
+      "prompt": "How many digits does 1000000 x 4 have?",
+      "answerText": "7",
+      "explanation": "Key Concept: Write the number with a leading factor between one and ten.\nStep-by-Step Solution: 4 x 10^6 has 7 digits, since the leading factor is below ten.\nShortcut: The digit count is the exponent of ten plus one.\nExam Trap: Adding the leading factor to the count treats a factor as a digit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m1-q29": {
+      "id": "alg-log-m1-q29",
+      "topic": "Algebra — Logarithms",
+      "qtype": "sa",
+      "prompt": "How many trailing zeros does 15 factorial have?",
+      "answerText": "3",
+      "explanation": "Key Concept: Trailing zeros come from factors of five, because twos are plentiful.\nStep-by-Step Solution: floor(15/5) + floor(15/25) = 3.\nShortcut: Divide by five, then by twenty-five, and add.\nExam Trap: Dividing by ten counts the tens instead of the fives that make them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m1-q30": {
+      "id": "alg-log-m1-q30",
+      "topic": "Algebra — Logarithms",
+      "qtype": "sa",
+      "prompt": "What is the smallest integer x for which log_2(x) > 3?",
+      "answerText": "9",
+      "explanation": "Key Concept: Exponentiate, keeping the strict inequality because the base exceeds one.\nStep-by-Step Solution: x > 8, so the smallest integer is 9.\nShortcut: Strict, so step one past the boundary.\nExam Trap: The boundary itself satisfies an equality, not the inequality.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q01": {
+      "id": "alg-log-m2-q01",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "What is the value of log729 + log6561? (Both logarithms are to base 3.)",
+      "options": [
+        "8",
+        "13",
+        "14",
+        "48"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: The sum of two logarithms with the same base is the logarithm of the product.\nStep-by-Step Solution: log_3729 = 6 and log_36561 = 8, so the sum is 14.\nShortcut: Add the exponents; the bases never enter the arithmetic.\nExam Trap: Multiplying the exponents gives 48, which is the value of a power, not of a sum of logs.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q02": {
       "id": "alg-log-m2-q02",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify log₂(64) + log₃(81).",
+      "prompt": "What is the value of log78125 - log3125? (Both to base 5.)",
       "options": [
-        "7",
-        "8",
-        "9",
-        "10"
+        "1",
+        "12",
+        "2",
+        "6"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: log_a(b) is the exponent that turns a into b, so write each argument as a power of its own base.\nStep-by-Step Solution: 64 = 2⁶, so log₂(64) = 6. 81 = 3⁴, so log₃(81) = 4. The sum is 6 + 4 = 10.\nShortcut: Powers to know by heart: 2¹⁰ = 1024 and 3⁴ = 81, so these two logs are 6 and 4.\nExam Trap: Multiplying 6 × 4 = 24 instead of adding, which confuses this with a chain of logs.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The difference of two logarithms with the same base is the logarithm of the quotient.\nStep-by-Step Solution: The difference is log_5(78125 / 3125) = log_5(25) = 2.\nShortcut: Subtract the exponents.\nExam Trap: 12 is what you get by adding instead of subtracting.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q03": {
       "id": "alg-log-m2-q03",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_7(49) × log_49(2401) × log_2401(5764801) × log_5764801(33232930569601).",
+      "prompt": "If log_3(729) = x, what is log_3(531441) in terms of x?",
       "options": [
-        "16",
-        "14",
-        "8",
-        "20"
+        "4x",
+        "x^2",
+        "x/2",
+        "2x"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_7(49) = 2, log_49(2401) = 2, log_2401(5764801) = 2, log_5764801(33232930569601) = 2. Their product is 2 × 2 × 2 × 2 = 16.\nShortcut: Telescoping directly: the chain equals log_7(33232930569601) = 16.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Raising the argument to a power multiplies the logarithm.\nStep-by-Step Solution: The second argument is the square of the first, so its logarithm is 2 log_3(729) = 2x.\nShortcut: Squaring an argument doubles the log; it does not square the log.\nExam Trap: Squaring x confuses the two different operations.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q04": {
       "id": "alg-log-m2-q04",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_5(25) × log_25(625) × log_625(244140625) × log_244140625(59604644775390625).",
+      "prompt": "What is the value of log_9(6561)?",
       "options": [
-        "24",
-        "22",
-        "12",
-        "28"
+        "16",
+        "8",
+        "4",
+        "2"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_5(25) = 2, log_25(625) = 2, log_625(244140625) = 3, log_244140625(59604644775390625) = 2. Their product is 2 × 2 × 3 × 2 = 24.\nShortcut: Telescoping directly: the chain equals log_5(59604644775390625) = 24.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A power in the base divides out of the logarithm.\nStep-by-Step Solution: log_{a^2}(a^8) = 8/2 = 4, because the base being squared halves the exponent.\nShortcut: Exponent over base power: 8 divided by 2.\nExam Trap: 8 is the exponent before accounting for the squared base.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q05": {
       "id": "alg-log-m2-q05",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Evaluate log_3(9) × log_9(81) × log_81(6561) × log_6561(282429536481).",
+      "prompt": "If log 2 = a and log 5 = b, what is log 500 in terms of a and b? (All logs to base 10.)",
       "options": [
-        "24",
-        "22",
-        "12",
-        "28"
+        "a + b",
+        "2a + b",
+        "3 - a",
+        "a + 2b"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: log_a(b)·log_b(c) = log_a(c), so a chain of logarithms telescopes into a single one.\nStep-by-Step Solution: Each factor is a whole number here: log_3(9) = 2, log_9(81) = 2, log_81(6561) = 2, log_6561(282429536481) = 3. Their product is 2 × 2 × 2 × 3 = 24.\nShortcut: Telescoping directly: the chain equals log_3(282429536481) = 24.\nExam Trap: Adding the exponents instead of multiplying the factors, or stopping after the first three terms.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: 500 = 5 x 100 or 1000/2, so the logarithm is b + 2, which is 3 - a because a + b = 1.\nStep-by-Step Solution: log 500 = log 5 + 2 log 10 = b + 2, and with b = 1 - a this is 3 - a; the first paper's 200 is log 2 + 2 = a + 2 and equals 1 + a, so the two papers do not share an answer.\nShortcut: Factor out the power of ten first, then substitute.\nExam Trap: Stopping at a + b drops one factor of ten.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q06": {
       "id": "alg-log-m2-q06",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 2¹⁰⁰ have?",
+      "prompt": "If 3^x = 81, what is x?",
       "options": [
-        "33",
-        "31",
-        "29",
-        "35"
+        "4",
+        "81",
+        "3",
+        "5"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(2¹⁰⁰) = 100·log₁₀2 ≈ 100 × 0.301030 = 30.1030. So ⌊30.1030⌋ + 1 = 31 digits.\nShortcut: 2¹⁰⁰ lies between 10³⁰ and 10³¹, so it has 31 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Write the right-hand side as a power of the same base, then compare exponents.\nStep-by-Step Solution: 81 = 3^4, so x = 4.\nShortcut: Factor the target into a power of the base rather than taking logarithms.\nExam Trap: 81 is the value of the power, not its exponent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q07": {
       "id": "alg-log-m2-q07",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 3⁶⁰ have?",
+      "prompt": "For what values of x is log(x - 6) defined?",
       "options": [
-        "31",
-        "27",
-        "29",
-        "33"
+        "x > 0",
+        "x >= 6",
+        "x < 6",
+        "x > 6"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(3⁶⁰) = 60·log₁₀3 ≈ 60 × 0.477121 = 28.6273. So ⌊28.6273⌋ + 1 = 29 digits.\nShortcut: 3⁶⁰ lies between 10²⁸ and 10²⁹, so it has 29 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A logarithm's argument must be strictly positive.\nStep-by-Step Solution: x - 6 > 0, so x > 6. The endpoint itself makes the argument zero, which is undefined.\nShortcut: Strictly greater, not at least.\nExam Trap: x >= 6 includes the value where the argument is zero.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q08": {
       "id": "alg-log-m2-q08",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 4⁴⁰ have?",
+      "prompt": "For what values of x is log(x^2 - 9x + 18) defined?",
       "options": [
-        "27",
-        "23",
-        "29",
-        "25"
+        "x > 3",
+        "3 < x < 6",
+        "x > 6",
+        "x < 3 or x > 6"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(4⁴⁰) = 40·log₁₀4 ≈ 40 × 0.602060 = 24.0824. So ⌊24.0824⌋ + 1 = 25 digits.\nShortcut: 4⁴⁰ lies between 10²⁴ and 10²⁵, so it has 25 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The argument must be positive; a monic quadratic is positive outside its roots.\nStep-by-Step Solution: x^2 - 9x + 18 = (x - 3)(x - 6) > 0, which holds outside [3, 6].\nShortcut: Outside the roots for a positive leading coefficient.\nExam Trap: The interval between the roots makes the argument negative, so the log is undefined there.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q09": {
       "id": "alg-log-m2-q09",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 6³⁰ have?",
+      "prompt": "If log_3(x + 6) = 2, what is x?",
       "options": [
-        "24",
-        "26",
-        "22",
-        "28"
+        "9",
+        "0",
+        "15",
+        "3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(6³⁰) = 30·log₁₀6 ≈ 30 × 0.778151 = 23.3445. So ⌊23.3445⌋ + 1 = 24 digits.\nShortcut: 6³⁰ lies between 10²³ and 10²⁴, so it has 24 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Rewrite the logarithmic equation as an exponential one.\nStep-by-Step Solution: x + 6 = 3^2 = 9, so x = 3.\nShortcut: Exponentiate first, then isolate x.\nExam Trap: Adding 6 instead of subtracting gives 15.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q10": {
       "id": "alg-log-m2-q10",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "How many decimal digits does 8²⁵ have?",
+      "prompt": "If log_3(x) = log_3(6) + log_3(3), what is x?",
       "options": [
-        "25",
-        "23",
-        "21",
-        "27"
+        "18",
+        "3",
+        "6",
+        "9"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The number of digits of N is ⌊log₁₀ N⌋ + 1.\nStep-by-Step Solution: log₁₀(8²⁵) = 25·log₁₀8 ≈ 25 × 0.903090 = 22.5772. So ⌊22.5772⌋ + 1 = 23 digits.\nShortcut: 8²⁵ lies between 10²² and 10²³, so it has 23 digits.\nExam Trap: Rounding log₁₀ N to the nearest integer, or forgetting the +1.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Two logs with the same base combine into the log of a product.\nStep-by-Step Solution: log_3(x) = log_3(6 x 3), so x = 18.\nShortcut: Combine the right side into one log before comparing.\nExam Trap: Adding the arguments instead of multiplying them is the usual slip.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q11": {
       "id": "alg-log-m2-q11",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 10·2ˣ + 16 = 0 and 2ˣ > 3, find 2ˣ.",
-      "options": [
-        "2",
-        "4",
-        "6",
-        "8"
-      ],
-      "answer": 3,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t.\nStep-by-Step Solution: With t = 2ˣ the equation reads t² − 10t + 16 = 0, so (t − 2)(t − 8) = 0 and t = 2 or t = 8. The condition 2ˣ > 3 eliminates t = 2, leaving 2ˣ = 8.\nShortcut: 2 and 8 multiply to 16 and add to 10; factor by inspection.\nExam Trap: Keeping t = 2 by overlooking the inequality 2ˣ > 3.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q12": {
-      "id": "alg-log-m2-q12",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 10·2ˣ + 24 = 0 and 2ˣ > 5, find 2ˣ.",
-      "options": [
-        "6",
-        "8",
-        "4",
-        "10"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 10t + 24 = 0 ⇒ (t − 4)(t − 6) = 0, so t = 4 or t = 6. The condition 2ˣ > 5 keeps only t = 6.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q13": {
-      "id": "alg-log-m2-q13",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 14·2ˣ + 48 = 0 and 2ˣ > 7, find 2ˣ.",
+      "prompt": "How many digits does 1000000 x 8 have?",
       "options": [
         "8",
-        "10",
-        "6",
-        "12"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 14t + 48 = 0 ⇒ (t − 6)(t − 8) = 0, so t = 6 or t = 8. The condition 2ˣ > 7 keeps only t = 8.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q14": {
-      "id": "alg-log-m2-q14",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 18·2ˣ + 80 = 0 and 2ˣ > 9, find 2ˣ.",
-      "options": [
-        "10",
-        "12",
-        "8",
-        "14"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 18t + 80 = 0 ⇒ (t − 8)(t − 10) = 0, so t = 8 or t = 10. The condition 2ˣ > 9 keeps only t = 10.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q15": {
-      "id": "alg-log-m2-q15",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Let t = 2ˣ. If 2⁽²ˣ⁾ − 22·2ˣ + 120 = 0 and 2ˣ > 11, find 2ˣ.",
-      "options": [
-        "12",
         "14",
-        "10",
-        "16"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: Substituting t = 2ˣ turns the equation into a quadratic in t; the bound on 2ˣ then selects one root.\nStep-by-Step Solution: t² − 22t + 120 = 0 ⇒ (t − 10)(t − 12) = 0, so t = 10 or t = 12. The condition 2ˣ > 11 keeps only t = 12.\nShortcut: The discriminant 4 is a perfect square (2), so both roots are integers and the condition picks the larger one.\nExam Trap: Choosing the smaller root, or forgetting that t = 2ˣ must be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q16": {
-      "id": "alg-log-m2-q16",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(log₃ x) = 0, find x.",
-      "options": [
-        "0",
-        "1",
-        "3",
-        "9"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: Unwrap the logarithms from the outside in; a logarithm equal to zero means its argument is 1.\nStep-by-Step Solution: log₂(log₃ x) = 0 gives log₃ x = 2⁰ = 1, and log₃ x = 1 gives x = 3¹ = 3.\nShortcut: An outer log of 0 always leaves the inner log equal to 1, whose argument is the base itself.\nExam Trap: Answering 0 because the right-hand side is 0, although 0 is not in any logarithm's domain.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q17": {
-      "id": "alg-log-m2-q17",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify log₂(32) + log₄(64).",
-      "options": [
-        "7",
-        "8",
-        "9",
-        "11"
-      ],
-      "answer": 1,
-      "explanation": "Key Concept: Each logarithm needs its argument written as a power of its own base, and the bases may differ.\nStep-by-Step Solution: 32 = 2⁵ so log₂(32) = 5, and 64 = 4³ so log₄(64) = 3. The sum is 5 + 3 = 8.\nShortcut: For log₄(64), ask what power of 4 gives 64; doubling the exponent of 2 is a quick check.\nExam Trap: Using base 2 for the second term and writing log₂(64) = 6, which gives 11.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q18": {
-      "id": "alg-log-m2-q18",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify log₂(16) + log₃(243).",
-      "options": [
-        "7",
-        "8",
-        "9",
-        "12"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: Each logarithm is the exponent that turns its base into its argument.\nStep-by-Step Solution: 16 = 2⁴ so log₂(16) = 4, and 243 = 3⁵ so log₃(243) = 5. The sum is 4 + 5 = 9.\nShortcut: 3⁵ = 243 is the standard fifth power to recognise.\nExam Trap: Reading 243 as a power of 2, or multiplying 4 × 5 = 20.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q19": {
-      "id": "alg-log-m2-q19",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify log₂(8) + log₅(25).",
-      "options": [
-        "4",
-        "5",
         "6",
         "7"
       ],
+      "answer": 3,
+      "explanation": "Key Concept: A number is written in scientific form when its leading digits and its power of ten are separated.\nStep-by-Step Solution: 1000000 x 8 = 8 x 10^6, which has 7 digits.\nShortcut: The digit count is the exponent of ten plus one, as long as the leading factor is below ten.\nExam Trap: Adding the exponent to the multiplier confuses a factor with a digit count.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q12": {
+      "id": "alg-log-m2-q12",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "How many digits does 2^12 have? (Use log 2 = 0.301.)",
+      "options": [
+        "3",
+        "12",
+        "13",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "Key Concept: The number of digits is one more than the integer part of the logarithm.\nStep-by-Step Solution: log(2^12) = 12 x 0.301 = 3.612, so the number has 4 digits.\nShortcut: Floor the logarithm, then add one.\nExam Trap: Forgetting to add one after flooring gives the wrong count by exactly one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q13": {
+      "id": "alg-log-m2-q13",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "The roots of (log x)^2 - 9(log x) + 18 = 0 are p and q. What is log(pq)?",
+      "options": [
+        "3",
+        "1000000000",
+        "9",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "Key Concept: A quadratic in log x solves for log x, and the roots of the quadratic are log p and log q.\nStep-by-Step Solution: log x = 3 or 6, so log p + log q = 3 + 6 = 9, which is log(pq).\nShortcut: Sum of roots of the quadratic in log x is already log(pq).\nExam Trap: 18 is the product of the two logs, which is log p times log q, not their sum.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q14": {
+      "id": "alg-log-m2-q14",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "What is log base 3 of 1/729?",
+      "options": [
+        "6",
+        "-6",
+        "1/6",
+        "-1"
+      ],
       "answer": 1,
-      "explanation": "Key Concept: log_a(b) is the exponent that turns a into b.\nStep-by-Step Solution: 8 = 2³ so log₂(8) = 3, and 25 = 5² so log₅(25) = 2. Their sum is 5.\nShortcut: Read the exponent straight off: 2³ = 8 and 5² = 25.\nExam Trap: Forgetting that a repeated multiplication such as 5 × 5 = 25 is a single squaring, not a fifth power.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A reciprocal argument gives the negative of the logarithm.\nStep-by-Step Solution: 1/729 = 3^(-6), so the logarithm is -6.\nShortcut: Invert the sign; the magnitude is the exponent.\nExam Trap: 6 forgets that the argument is a reciprocal.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q15": {
+      "id": "alg-log-m2-q15",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "What is (log base 3 of 27) x (log base 27 of 3)?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A logarithm and the logarithm with the base and argument swapped are reciprocals.\nStep-by-Step Solution: log base 3 of 27 is 3, and log base 27 of 3 is 1/3, so the product is 1.\nShortcut: Reciprocal base and argument multiply to one, whatever the numbers are.\nExam Trap: 3 is the first factor alone; the second is its reciprocal, not one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q16": {
+      "id": "alg-log-m2-q16",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "What is log_10(0.0001)?",
+      "options": [
+        "-4",
+        "-2",
+        "1/3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: A decimal below one has a negative logarithm, and the count of places gives its size.\nStep-by-Step Solution: 0.0001 is 10 to the power -4, so that is the logarithm.\nShortcut: Count the places after the decimal point and take the negative.\nExam Trap: A positive answer is impossible for an argument below one.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q17": {
+      "id": "alg-log-m2-q17",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "How many trailing zeros does 30 factorial have?",
+      "options": [
+        "8",
+        "7",
+        "3",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: A trailing zero is a factor of ten, so count factors of five - there are always more twos.\nStep-by-Step Solution: The count is floor(30/5) + floor(30/25) = 7.\nShortcut: Divide by five, then by twenty-five, and add; stop when the power exceeds the number.\nExam Trap: Dividing by ten counts tens, not the factors of five that make them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q18": {
+      "id": "alg-log-m2-q18",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "What is the smallest integer x satisfying log_3(x) > 6?",
+      "options": [
+        "728",
+        "730",
+        "729",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Exponentiate both sides; a base above one preserves the direction.\nStep-by-Step Solution: x > 3^6 = 729, so the smallest integer is 730.\nShortcut: Strict inequality, so step past the boundary.\nExam Trap: 729 makes the two sides equal, not greater.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q19": {
+      "id": "alg-log-m2-q19",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "If log_3(x) + log_3(x - 8) = 2 and x > 8, what is x?",
+      "options": [
+        "9",
+        "17",
+        "1",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Key Concept: Combine into one logarithm, exponentiate, then solve the resulting quadratic.\nStep-by-Step Solution: log_3(x(x - 8)) = 2, so x(x - 8) = 9, that is x^2 - 8x - 9 = 0. That factors as (x - 9)(x + -1) = 0, and x > 8 keeps only 9.\nShortcut: Combine first; the log sum becomes a product and the rest is a factorable quadratic.\nExam Trap: The other root, -1, is negative and outside the domain.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q20": {
       "id": "alg-log-m2-q20",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify log₅(125) + log₂(64).",
+      "prompt": "If log 3 = 0.4771, what is the integer part of log(3 x 10^8)?",
       "options": [
-        "7",
+        "24",
+        "0",
         "8",
-        "9",
-        "10"
-      ],
-      "answer": 2,
-      "explanation": "Key Concept: Read each logarithm as the exponent that produces its argument.\nStep-by-Step Solution: 125 = 5³ so log₅(125) = 3, and 64 = 2⁶ so log₂(64) = 6. The sum is 3 + 6 = 9.\nShortcut: 5³ = 125 and 2⁶ = 64 are both worth knowing on sight.\nExam Trap: Answering 6, keeping only the larger term.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q21": {
-      "id": "alg-log-m2-q21",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√5 + √20)², where the radicals have been chosen so √(5·20) is an integer.",
-      "options": [
-        "45",
-        "47",
-        "43",
-        "49"
-      ],
-      "answer": 0,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 5 + 20 + 2√(100) = 25 + 2(10) = 45.\nShortcut: √(100) = 10, so the value is 45.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
-    },
-    "alg-log-m2-q22": {
-      "id": "alg-log-m2-q22",
-      "section": "QA",
-      "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify log₃(27) + log₂(16).",
-      "options": [
-        "5",
-        "6",
-        "7",
         "9"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Read each logarithm as the exponent that produces its argument.\nStep-by-Step Solution: 27 = 3³ so log₃(27) = 3, and 16 = 2⁴ so log₂(16) = 4. The sum is 3 + 4 = 7.\nShortcut: 3³ = 27 and 2⁴ = 16 are worth memorising.\nExam Trap: Multiplying 3 × 4 = 12, which is not even offered and signals the wrong operation.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Multiplying by a power of ten shifts the integer part of the logarithm.\nStep-by-Step Solution: log(3 x 10^8) = 0.4771 + 8, whose integer part is 8.\nShortcut: The fractional part rides along; only the integer part shifts.\nExam Trap: Adding one assumes the mantissa carries, which it does not here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q21": {
+      "id": "alg-log-m2-q21",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "A quantity doubles every hour. By what factor does it grow in 8 hours?",
+      "options": [
+        "255",
+        "256",
+        "64",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Repeated doubling multiplies by two each time.\nStep-by-Step Solution: After 8 doublings the factor is 2^8 = 256.\nShortcut: Doubling is multiplicative, so the factors compound rather than add.\nExam Trap: 16 treats doubling as addition.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
+    },
+    "alg-log-m2-q22": {
+      "id": "alg-log-m2-q22",
+      "topic": "Algebra — Logarithms",
+      "qtype": "mcq",
+      "prompt": "A substance halves every 8 years. What fraction remains after 16 years?",
+      "options": [
+        "1/2",
+        "1/4",
+        "1/16",
+        "1/8"
+      ],
+      "answer": 1,
+      "explanation": "Key Concept: Each half-life multiplies the amount by one half.\nStep-by-Step Solution: 16 years is two half-lives, so the remaining fraction is 1/4.\nShortcut: Count half-lives, then raise one half to that power.\nExam Trap: One half is the answer for a single half-life.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q23": {
       "id": "alg-log-m2-q23",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√18 + √32)², where the radicals have been chosen so √(18·32) is an integer.",
+      "prompt": "Which is larger, log_38 or log_58?",
       "options": [
-        "100",
-        "96",
-        "98",
-        "102"
+        "log_38",
+        "Neither is defined",
+        "log_58",
+        "They are equal"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 18 + 32 + 2√(576) = 50 + 2(24) = 98.\nShortcut: √(576) = 24, so the value is 98.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: For a fixed argument above one, a smaller base gives a larger logarithm.\nStep-by-Step Solution: 8 = 3^3 = 5^1.292, and a base closer to one needs more of itself, so the smaller base gives the larger logarithm: log_38.\nShortcut: Smaller base, larger log, once the argument exceeds one.\nExam Trap: The bases differ, so the logarithms cannot be equal.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q24": {
       "id": "alg-log-m2-q24",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√21 + √84)², where the radicals have been chosen so √(21·84) is an integer.",
+      "prompt": "What is log base 3 of sqrt(43046721), given that the square root is a power of 3?",
       "options": [
-        "191",
-        "187",
-        "193",
-        "189"
+        "9",
+        "24",
+        "16",
+        "8"
       ],
       "answer": 3,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 21 + 84 + 2√(1764) = 105 + 2(42) = 189.\nShortcut: √(1764) = 42, so the value is 189.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A square root halves the exponent, and the logarithm then reads the halved exponent off directly.\nStep-by-Step Solution: 43046721 is 3 to the power 16, so its square root is 3 to the power 8. The logarithm is therefore 8.\nShortcut: Halve the exponent first, then take the logarithm.\nExam Trap: 16 is the exponent of the argument, not of its square root.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q25": {
       "id": "alg-log-m2-q25",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "mcq",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "Simplify (√24 + √54)², where the radicals have been chosen so √(24·54) is an integer.",
+      "prompt": "What is log_27(531441)?",
       "options": [
-        "150",
-        "152",
-        "148",
-        "154"
+        "12",
+        "3",
+        "4",
+        "36"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: (√a + √b)² = a + b + 2√(ab).\nStep-by-Step Solution: 24 + 54 + 2√(1296) = 78 + 2(36) = 150.\nShortcut: √(1296) = 36, so the value is 150.\nExam Trap: Dropping the 2 in the cross term and answering a + b + √(ab).",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Divide the argument's exponent by the base's exponent after matching the bases numerically.\nStep-by-Step Solution: 531441 = (27)^4, so the logarithm is 4.\nShortcut: Express the argument as a power of the base.\nExam Trap: 12 is the exponent before the base is reduced to a cube root.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q26": {
       "id": "alg-log-m2-q26",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₂(x)+log₂(x−4)=5 and x>4, find x.",
-      "answerText": "8",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_2[x(x − 4)] = 5 ⇒ x(x − 4) = 2⁵ = 32 ⇒ x² − 4x − 32 = 0, whose roots are x = 8 and x = -4. The domain requires x > 4, so x = 8 is the only solution.\nShortcut: x(x − 4) = 32: the two factors differ by 4, and 8 − (8 − 4) = 4.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "prompt": "What is log_3(6561) + log_3(9)?",
+      "answerText": "10",
+      "explanation": "Key Concept: Same base, so the logarithms add by multiplying the arguments.\nStep-by-Step Solution: 8 + 2 = 10.\nShortcut: Add the exponents.\nExam Trap: Multiplying the exponents answers a different question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q27": {
       "id": "alg-log-m2-q27",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₃(x)+log₃(x−8)=2 and x>8, find x.",
-      "answerText": "9",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_3[x(x − 8)] = 2 ⇒ x(x − 8) = 3² = 9 ⇒ x² − 8x − 9 = 0, whose roots are x = 9 and x = -1. The domain requires x > 8, so x = 9 is the only solution.\nShortcut: x(x − 8) = 9: the two factors differ by 8, and 9 − (9 − 8) = 8.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "prompt": "If log_3(x) = 8, what is x?",
+      "answerText": "6561",
+      "explanation": "Key Concept: Exponentiate both sides with the same base.\nStep-by-Step Solution: x = 3^8 = 6561.\nShortcut: Raise the base to the value of the logarithm.\nExam Trap: Multiplying the base by the logarithm gives the product, not the power.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q28": {
       "id": "alg-log-m2-q28",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₄(x)+log₄(x−12)=3 and x>12, find x.",
-      "answerText": "16",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_4[x(x − 12)] = 3 ⇒ x(x − 12) = 4³ = 64 ⇒ x² − 12x − 64 = 0, whose roots are x = 16 and x = -4. The domain requires x > 12, so x = 16 is the only solution.\nShortcut: x(x − 12) = 64: the two factors differ by 12, and 16 − (16 − 12) = 12.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "prompt": "How many digits does 100000000000 x 9 have?",
+      "answerText": "12",
+      "explanation": "Key Concept: Write the number with a leading factor between one and ten.\nStep-by-Step Solution: 9 x 10^11 has 12 digits, since the leading factor is below ten.\nShortcut: The digit count is the exponent of ten plus one.\nExam Trap: Adding the leading factor to the count treats a factor as a digit.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q29": {
       "id": "alg-log-m2-q29",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₅(x)+log₅(x−20)=3 and x>20, find x.",
-      "answerText": "25",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_5[x(x − 20)] = 3 ⇒ x(x − 20) = 5³ = 125 ⇒ x² − 20x − 125 = 0, whose roots are x = 25 and x = -5. The domain requires x > 20, so x = 25 is the only solution.\nShortcut: x(x − 20) = 125: the two factors differ by 20, and 25 − (25 − 20) = 20.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "prompt": "How many trailing zeros does 40 factorial have?",
+      "answerText": "9",
+      "explanation": "Key Concept: Trailing zeros come from factors of five, because twos are plentiful.\nStep-by-Step Solution: floor(40/5) + floor(40/25) = 9.\nShortcut: Divide by five, then by twenty-five, and add.\nExam Trap: Dividing by ten counts the tens instead of the fives that make them.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-log-m2-q30": {
       "id": "alg-log-m2-q30",
-      "section": "QA",
+      "topic": "Algebra — Logarithms",
       "qtype": "sa",
-      "topic": "Algebra — Logs, Surds & Indices",
-      "difficulty": "IIM Indore · Advanced",
-      "prompt": "If log₃(x)+log₃(x−18)=5 and x>18, find x.",
-      "answerText": "27",
-      "explanation": "Key Concept: Combine the logarithms into one, convert to a quadratic, then discard the root outside the domain.\nStep-by-Step Solution: log_3[x(x − 18)] = 5 ⇒ x(x − 18) = 3⁵ = 243 ⇒ x² − 18x − 243 = 0, whose roots are x = 27 and x = -9. The domain requires x > 18, so x = 27 is the only solution.\nShortcut: x(x − 18) = 243: the two factors differ by 18, and 27 − (27 − 18) = 18.\nExam Trap: Keeping the negative root; logarithms require every argument to be positive.",
-      "tags": [
-        "Algebra",
-        "Logs, Surds & Indices",
-        "IIM Indore focus"
-      ]
+      "prompt": "What is the smallest integer x for which log_3(x) > 8?",
+      "answerText": "6562",
+      "explanation": "Key Concept: Exponentiate, keeping the strict inequality because the base exceeds one.\nStep-by-Step Solution: x > 6561, so the smallest integer is 6562.\nShortcut: Strict, so step one past the boundary.\nExam Trap: The boundary itself satisfies an equality, not the inequality.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "alg-seq-m1-q01": {
       "id": "alg-seq-m1-q01",
@@ -96525,31 +96225,31 @@ window.ORBIT_CONFIG = {
                     "alg-log-m1-q03",
                     "alg-log-m1-q04",
                     "alg-log-m1-q05",
+                    "alg-log-m1-q26",
                     "alg-log-m1-q06",
                     "alg-log-m1-q07",
                     "alg-log-m1-q08",
                     "alg-log-m1-q09",
+                    "alg-log-m1-q27",
                     "alg-log-m1-q10",
                     "alg-log-m1-q11",
                     "alg-log-m1-q12",
                     "alg-log-m1-q13",
+                    "alg-log-m1-q28",
                     "alg-log-m1-q14",
                     "alg-log-m1-q15",
                     "alg-log-m1-q16",
                     "alg-log-m1-q17",
+                    "alg-log-m1-q29",
                     "alg-log-m1-q18",
                     "alg-log-m1-q19",
                     "alg-log-m1-q20",
                     "alg-log-m1-q21",
+                    "alg-log-m1-q30",
                     "alg-log-m1-q22",
                     "alg-log-m1-q23",
                     "alg-log-m1-q24",
-                    "alg-log-m1-q25",
-                    "alg-log-m1-q26",
-                    "alg-log-m1-q27",
-                    "alg-log-m1-q28",
-                    "alg-log-m1-q29",
-                    "alg-log-m1-q30"
+                    "alg-log-m1-q25"
                   ]
                 }
               ],
@@ -96584,31 +96284,31 @@ window.ORBIT_CONFIG = {
                     "alg-log-m2-q03",
                     "alg-log-m2-q04",
                     "alg-log-m2-q05",
+                    "alg-log-m2-q26",
                     "alg-log-m2-q06",
                     "alg-log-m2-q07",
                     "alg-log-m2-q08",
                     "alg-log-m2-q09",
+                    "alg-log-m2-q27",
                     "alg-log-m2-q10",
                     "alg-log-m2-q11",
                     "alg-log-m2-q12",
                     "alg-log-m2-q13",
+                    "alg-log-m2-q28",
                     "alg-log-m2-q14",
                     "alg-log-m2-q15",
                     "alg-log-m2-q16",
                     "alg-log-m2-q17",
+                    "alg-log-m2-q29",
                     "alg-log-m2-q18",
                     "alg-log-m2-q19",
                     "alg-log-m2-q20",
                     "alg-log-m2-q21",
+                    "alg-log-m2-q30",
                     "alg-log-m2-q22",
                     "alg-log-m2-q23",
                     "alg-log-m2-q24",
-                    "alg-log-m2-q25",
-                    "alg-log-m2-q26",
-                    "alg-log-m2-q27",
-                    "alg-log-m2-q28",
-                    "alg-log-m2-q29",
-                    "alg-log-m2-q30"
+                    "alg-log-m2-q25"
                   ]
                 }
               ],
