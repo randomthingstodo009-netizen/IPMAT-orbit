@@ -33,7 +33,8 @@ if HERE not in sys.path:
 TIERS = ("Key Concept:", "Step-by-Step Solution:", "Shortcut:", "Exam Trap:")
 
 # Modules that expose mock01()/mock02(). Grep this line to see what is done.
-MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills", "master"]
+MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills", "master",
+           "geo_tri", "geo_cir"]
 
 failures: list[str] = []
 

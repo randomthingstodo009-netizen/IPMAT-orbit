@@ -26613,7 +26613,7 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "For what value of k does the system 2x + 6y = 14 and 8x + ky = 40 have no solution?",
       "options": [
         "24",
-        "3/2",
+        "1.5",
         "6",
         "8"
       ],
@@ -28958,7 +28958,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is log base 2 of 1/32?",
       "options": [
-        "1/5",
+        "0.2",
         "-5",
         "5",
         "-1"
@@ -29749,7 +29749,7 @@ window.ORBIT_MOCK_DATA = {
         "5/3",
         "5",
         "15",
-        "15/2"
+        "7.5"
       ],
       "answer": 3,
       "explanation": "Key Concept: An infinite GP converges when the ratio is below one in modulus, and its sum is a/(1 - r).\nStep-by-Step Solution: 5/(1 - 1/3) = 5/(2/3) = 15/2.\nShortcut: Divide by one minus the ratio; the series is finite even though it has infinitely many terms.\nExam Trap: 15 multiplies instead of dividing by (1 - r).",
@@ -30018,10 +30018,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What is the sum of the first 10 terms of the progression 2, 5/2, 3, ...?",
       "options": [
-        "65/2",
-        "85/2",
+        "32.5",
+        "42.5",
         "20",
-        "105/2"
+        "52.5"
       ],
       "answer": 1,
       "explanation": "Key Concept: The AP sum formula handles fractional differences without change.\nStep-by-Step Solution: The last term is 13/2, so the sum is 10 x (2 + 13/2)/2 = 85/2.\nShortcut: Average the ends and multiply by the count; fractions do not change the method.\nExam Trap: Multiplying the first term by the count gives 20, which ignores the growth.",
@@ -30079,7 +30079,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
       "prompt": "An infinite geometric series has first term 5 and sum 10. What is its common ratio?",
-      "answerText": "1/2",
+      "answerText": "0.5",
       "explanation": "Key Concept: The infinite sum is a/(1 - r), so the ratio follows from the sum and the first term.\nStep-by-Step Solution: 5/(1 - r) = 10 gives 1 - r = 1/2, so r = 1/2.\nShortcut: Rearrange a/(1 - r) for r rather than guessing.\nExam Trap: A ratio of 2 would make the series diverge.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30529,7 +30529,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Algebra — Sequences & Series",
       "qtype": "sa",
       "prompt": "An infinite geometric series has first term 6 and sum 12. What is its common ratio?",
-      "answerText": "1/2",
+      "answerText": "0.5",
       "explanation": "Key Concept: The infinite sum is a/(1 - r), so the ratio follows from the sum and the first term.\nStep-by-Step Solution: 6/(1 - r) = 12 gives 1 - r = 1/2, so r = 1/2.\nShortcut: Rearrange a/(1 - r) for r rather than guessing.\nExam Trap: A ratio of 2 would make the series diverge.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
@@ -30840,7 +30840,7 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "9",
         "0",
-        "3/2",
+        "1.5",
         "3"
       ],
       "answer": 0,
@@ -31446,2403 +31446,1803 @@ window.ORBIT_MOCK_DATA = {
     },
     "geo-tri-m1-q01": {
       "id": "geo-tri-m1-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 13, 14, and 15 cm. Find its area.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 13, 14 and 15 cm. Find its area.",
       "options": [
-        "86 cm²",
-        "84 cm²",
         "82 cm²",
-        "168 cm²"
+        "168 cm²",
+        "86 cm²",
+        "84 cm²"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Heron’s formula relates side lengths to area.\nStep-by-Step Solution: s=21k. Area=√[21k·8k·7k·6k]=84k².\nShortcut: For the 13:14:15 shape, area is 84 times the scale squared.\nExam Trap: Using the perimeter instead of the semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Heron's formula: area is the square root of s(s-a)(s-b)(s-c), with s the semi-perimeter.\nStep-by-Step Solution: s = 21, and s(s-a)(s-b)(s-c) = 7056, so the area is 84.\nShortcut: Look for an integer square before expanding: the product is a perfect square here.\nExam Trap: Taking s as the full perimeter doubles the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q02": {
       "id": "geo-tri-m1-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 9 cm and 16 cm. Find the altitude.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 13, 14 and 15 cm. Find its inradius.",
       "options": [
-        "12 cm",
-        "14 cm",
-        "10 cm",
-        "24 cm"
+        "8 cm",
+        "4 cm",
+        "2 cm",
+        "10.5 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The inradius is area divided by the semi-perimeter, not by the perimeter.\nStep-by-Step Solution: The area is 84 and s = 21, so r = 84/21 = 4.\nShortcut: Once the area is known the inradius is one division away.\nExam Trap: Dividing by the full perimeter halves the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q03": {
       "id": "geo-tri-m1-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 5 cm and base 6 cm. Find the median to the base.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 13, 14 and 15 cm. Find the radius of its circumcircle.",
       "options": [
-        "6 cm",
-        "2 cm",
-        "8 cm",
-        "4 cm"
+        "16.25 cm",
+        "8.125 cm",
+        "14 cm",
+        "4.0625 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: R = abc/(4K), where K is the area.\nStep-by-Step Solution: The area is 84, so R = 2730/336 = 65/8.\nShortcut: The circumradius is usually the largest of the three radii.\nExam Trap: Using 2K instead of 4K doubles the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q04": {
       "id": "geo-tri-m1-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A. AB:AC=2:3 and BC=25 cm. Find BD.",
+      "qtype": "mcq",
+      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude.",
       "options": [
-        "12 cm",
-        "8 cm",
-        "10 cm",
-        "20 cm"
+        "2.7692 cm",
+        "13 cm",
+        "6 cm",
+        "6.5 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The angle-bisector theorem divides the opposite side in the adjacent-side ratio.\nStep-by-Step Solution: BD:DC=2:3; BD=(2/5)×25k=10k.\nShortcut: Take 2/5 of BC.\nExam Trap: Reversing the two side lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The altitude is the geometric mean of the two segments it creates.\nStep-by-Step Solution: h = sqrt(9 x 4) = 6.0.\nShortcut: Geometric mean, not arithmetic mean - that is the whole point of this configuration.\nExam Trap: Averaging the segments gives the arithmetic mean, which is larger than the altitude.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q05": {
       "id": "geo-tri-m1-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "A triangle has sides 5×1, 5×1, and 6×1 cm. Find the length of its angle bisector from the vertex between the equal sides.",
+      "qtype": "mcq",
+      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the longer leg.",
       "options": [
-        "7 cm",
         "4 cm",
-        "2 cm",
-        "8 cm"
+        "7.2111 cm",
+        "13 cm",
+        "10.8167 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: In an isosceles triangle the vertex angle bisector is also the altitude and median.\nStep-by-Step Solution: It bisects the base to 3k and forms a right triangle with hypotenuse 5k; length=√(25k²−9k²)=4k.\nShortcut: Recognize the 3-4-5 right triangle.\nExam Trap: Use half the base, not the full base.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Each leg is the geometric mean of the whole hypotenuse and the segment adjacent to it.\nStep-by-Step Solution: The hypotenuse is 13, so the longer leg is sqrt(13 x 4) = 7.211.\nShortcut: The leg adjacent to the longer segment is the longer leg.\nExam Trap: Using the shorter segment gives the shorter leg instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q06": {
       "id": "geo-tri-m1-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 120 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
+      "qtype": "mcq",
+      "prompt": "An isosceles triangle has equal sides 5 cm and base 6 cm. Find the median to the base.",
       "options": [
-        "48 cm²",
-        "50 cm²",
-        "46 cm²",
-        "96 cm²"
+        "6 cm",
+        "3 cm",
+        "4 cm",
+        "5 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The median to the base of an isosceles triangle is also the altitude, so Pythagoras applies.\nStep-by-Step Solution: It bisects the base into 3 cm, so the median is sqrt(5^2 - 3^2) = 4.\nShortcut: Halve the base first, then take the square root.\nExam Trap: Using the whole base in Pythagoras is the standard error here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q07": {
       "id": "geo-tri-m1-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 3 cm and 4 cm. Find the hypotenuse.",
+      "qtype": "mcq",
+      "prompt": "An isosceles triangle has equal sides 17 cm and base 16 cm. Find the area.",
       "options": [
-        "7 cm",
-        "3 cm",
-        "10 cm",
-        "5 cm"
+        "240 cm²",
+        "120 cm²",
+        "112.5 cm²",
+        "136 cm²"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Get the height from Pythagoras, then use half base times height.\nStep-by-Step Solution: The height is 15, so the area is 8 x 15 = 120.\nShortcut: The height of an isosceles triangle is the median to its base.\nExam Trap: Forgetting the half doubles the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q08": {
       "id": "geo-tri-m1-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangles have corresponding sides in ratio 2:3. The smaller triangle has area 16 cm². Find the larger area.",
+      "qtype": "mcq",
+      "prompt": "In triangle ABC, AD bisects angle A. AB : AC = 2 : 3 and BC = 25 cm. Find BD.",
       "options": [
-        "38 cm²",
-        "34 cm²",
-        "36 cm²",
-        "72 cm²"
+        "25 cm",
+        "10 cm",
+        "12.5 cm",
+        "15 cm"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Similarity scales area by the square of the side ratio.\nStep-by-Step Solution: Area factor=(3/2)²=9/4; larger area=16k×9/4=36k.\nShortcut: Square the side ratio.\nExam Trap: Using the side ratio itself as the area ratio.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: BD : DC = 2 : 3, so BD is 2/5 of 25 = 10.\nShortcut: The segment nearer the shorter side is the shorter one.\nExam Trap: Swapping the ratio gives DC rather than BD.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q09": {
       "id": "geo-tri-m1-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. Find the other leg.",
+      "qtype": "mcq",
+      "prompt": "Two similar triangles have corresponding sides in the ratio 2 : 3. The smaller has area 16 cm². Find the larger area.",
       "options": [
-        "26 cm",
-        "24 cm",
-        "22 cm",
-        "48 cm"
+        "36 cm²",
+        "72 cm²",
+        "17 cm²",
+        "24 cm²"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Use the Pythagorean theorem on the scaled 7:24:25 triple.\nStep-by-Step Solution: Other leg=√[(25k)²−(7k)²]=24k.\nShortcut: Recognize 7:24:25.\nExam Trap: Subtracting the side lengths rather than their squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: The area ratio is 2^2 : 3^2, so the larger area is 16 x 9/4 = 36.\nShortcut: Square the side ratio before applying it to the area.\nExam Trap: Using the unsquared ratio gives the perimeter's answer, not the area's.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q10": {
       "id": "geo-tri-m1-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 13, 14, and 15 cm. Find its inradius.",
+      "qtype": "mcq",
+      "prompt": "Two similar triangles have areas in the ratio 4 : 9. Find the ratio of their perimeters.",
       "options": [
-        "4 cm",
-        "6 cm",
-        "2 cm",
-        "8 cm"
+        "3 : 2",
+        "4 : 9",
+        "5 : 3",
+        "2 : 3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Inradius r equals area divided by semiperimeter.\nStep-by-Step Solution: Heron area=84k² and s=21k, so r=84k²/(21k)=4k.\nShortcut: r=Δ/s.\nExam Trap: Dividing by the perimeter rather than semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Perimeters, like all lengths, are in the ratio whose squares give the area ratio.\nStep-by-Step Solution: The square roots of 4 and 9 give 2 : 3.\nShortcut: Take the square root of an area ratio to get back to lengths.\nExam Trap: Reporting the area ratio unchanged is the most common mistake in this family.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q11": {
       "id": "geo-tri-m1-q11",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 26, 28, and 30 cm. Find its area.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has legs 3 cm and 4 cm. Find the hypotenuse.",
       "options": [
-        "336 cm²",
-        "338 cm²",
-        "334 cm²",
-        "672 cm²"
+        "7 cm",
+        "5 cm",
+        "25 cm",
+        "6 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Heron’s formula relates side lengths to area.\nStep-by-Step Solution: s=21k. Area=√[21k·8k·7k·6k]=84k².\nShortcut: For the 13:14:15 shape, area is 84 times the scale squared.\nExam Trap: Using the perimeter instead of the semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The hypotenuse is the square root of the sum of the squares of the legs.\nStep-by-Step Solution: 3^2 + 4^2 = 25, so the hypotenuse is 5.0.\nShortcut: Recognise the Pythagorean triple rather than computing.\nExam Trap: Adding the legs gives the perimeter of two sides, not the third.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q12": {
       "id": "geo-tri-m1-q12",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 18 cm and 32 cm. Find the altitude.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. Find the other leg.",
       "options": [
-        "26 cm",
-        "22 cm",
-        "48 cm",
+        "18 cm",
+        "25.9615 cm",
+        "32 cm",
         "24 cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Rearranged Pythagoras: the other leg is the square root of the difference of the squares.\nStep-by-Step Solution: 25^2 - 7^2 = 576, so the leg is 24.0.\nShortcut: Subtract this time, which is why the hypotenuse is needed rather than a leg.\nExam Trap: Adding instead of subtracting gives a value larger than the hypotenuse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q13": {
       "id": "geo-tri-m1-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 10 cm and base 12 cm. Find the median to the base.",
+      "qtype": "mcq",
+      "prompt": "A triangle of area 120 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 2 : 3. Find the area of the smaller part.",
       "options": [
-        "10 cm",
-        "6 cm",
-        "8 cm",
-        "16 cm"
+        "48 cm²",
+        "360 cm²",
+        "60 cm²",
+        "72 cm²"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Triangles on the same base line with a shared apex have areas in the ratio of their bases.\nStep-by-Step Solution: The smaller part is 2/5 of 120 = 48.\nShortcut: The heights are equal, so only the bases matter.\nExam Trap: Reporting the larger part is the usual slip when the question says smaller.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q14": {
       "id": "geo-tri-m1-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A. AB:AC=4:6 and BC=50 cm. Find BD.",
+      "qtype": "mcq",
+      "prompt": "Two sides of a triangle measure 4 cm and 7 cm. What is the largest whole number of centimetres the third side can have?",
       "options": [
-        "22 cm",
-        "20 cm",
-        "18 cm",
-        "40 cm"
+        "10 cm",
+        "11 cm",
+        "12 cm",
+        "3 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The angle-bisector theorem divides the opposite side in the adjacent-side ratio.\nStep-by-Step Solution: BD:DC=2:3; BD=(2/5)×25k=10k.\nShortcut: Take 2/5 of BC.\nExam Trap: Reversing the two side lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The third side must be less than the sum of the other two, and the bound is strict.\nStep-by-Step Solution: The third side is under 11 cm, so the largest whole number is 10.\nShortcut: Take the sum, then come down by one because equality collapses the triangle.\nExam Trap: A third side equal to the sum puts all three vertices on one line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q15": {
       "id": "geo-tri-m1-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has side lengths 26, 28, and 30 cm. Find the radius of its circumcircle.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 9, 12 and 15 cm. What kind of triangle is it?",
       "options": [
-        "16.25 cm",
-        "18.25 cm",
-        "14.25 cm",
-        "32.5 cm"
+        "acute-angled",
+        "equilateral",
+        "right-angled",
+        "obtuse-angled"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Circumradius R=abc/(4Δ).\nStep-by-Step Solution: Δ=84k²; R=(13k·14k·15k)/(4·84k²)=65k/8 cm.\nShortcut: Use R=abc/(4Δ).\nExam Trap: Using 2Δ in the denominator.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Compare the square of the longest side with the sum of the other two squares.\nStep-by-Step Solution: 15^2 = 225 equals 81 + 144, so the angle opposite the longest side is exactly 90 degrees.\nShortcut: Scale factors do not change the shape, so test the smallest version.\nExam Trap: Equality means right-angled; only a strict excess would make it obtuse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q16": {
       "id": "geo-tri-m1-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 240 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
+      "qtype": "mcq",
+      "prompt": "In a triangle, a median of length 18 cm is drawn. The centroid divides it in the ratio 2 : 1. What is the distance from the centroid to the vertex?",
       "options": [
-        "98 cm²",
-        "94 cm²",
-        "192 cm²",
-        "96 cm²"
+        "18 cm",
+        "12 cm",
+        "6 cm",
+        "9 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The centroid is twice as far from the vertex as from the midpoint of the opposite side.\nStep-by-Step Solution: The longer part is two thirds of 18 = 12 cm.\nShortcut: Two thirds toward the vertex, one third toward the side.\nExam Trap: Taking one third gives the distance to the side, not to the vertex.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q17": {
       "id": "geo-tri-m1-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 6 cm and 8 cm. Find the hypotenuse.",
+      "qtype": "mcq",
+      "prompt": "In an obtuse triangle, the point where the altitudes meet lies",
       "options": [
-        "12 cm",
-        "8 cm",
-        "10 cm",
-        "20 cm"
+        "inside the triangle",
+        "on the longest side",
+        "outside the triangle",
+        "at the midpoint of the longest side"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The altitudes of an obtuse triangle meet beyond the obtuse vertex.\nStep-by-Step Solution: Two of the three altitudes fall outside the figure, so their intersection is outside it too.\nShortcut: Only in an acute triangle does every altitude meet inside the figure.\nExam Trap: The midpoint of the longest side is the circumcentre of a right triangle, not the orthocentre.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q18": {
       "id": "geo-tri-m1-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangles have corresponding sides in ratio 4:6. The smaller triangle has area 32 cm². Find the larger area.",
+      "qtype": "mcq",
+      "prompt": "If the three pairs of corresponding sides of two triangles are in the same ratio, the triangles are",
       "options": [
-        "74 cm²",
-        "72 cm²",
-        "70 cm²",
-        "144 cm²"
+        "similar but not necessarily congruent",
+        "equal in area",
+        "congruent",
+        "both equilateral"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Similarity scales area by the square of the side ratio.\nStep-by-Step Solution: Area factor=(3/2)²=9/4; larger area=16k×9/4=36k.\nShortcut: Square the side ratio.\nExam Trap: Using the side ratio itself as the area ratio.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Proportional sides are the SSS similarity condition; congruence would need a scale of exactly 1.\nStep-by-Step Solution: The same ratio gives equal corresponding angles, which is similarity. Size is not fixed without the ratio.\nShortcut: Similarity preserves shape, not size.\nExam Trap: Congruence is the special case where the ratio is exactly 1, which is not stated.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q19": {
       "id": "geo-tri-m1-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 50 cm and one leg 14 cm. Find the other leg.",
+      "qtype": "mcq",
+      "prompt": "An equilateral triangle has side 6 cm. Find its area in the form k times the square root of 3, and report k.",
       "options": [
-        "48 cm",
-        "50 cm",
-        "46 cm",
-        "96 cm"
+        "36",
+        "3",
+        "9",
+        "18"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Use the Pythagorean theorem on the scaled 7:24:25 triple.\nStep-by-Step Solution: Other leg=√[(25k)²−(7k)²]=24k.\nShortcut: Recognize 7:24:25.\nExam Trap: Subtracting the side lengths rather than their squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The area of an equilateral triangle is (sqrt 3 / 4) times the square of the side.\nStep-by-Step Solution: The area is (36/4) sqrt 3, so k = 9.\nShortcut: The height of an equilateral triangle is (sqrt 3 / 2) times the side.\nExam Trap: Using half base times side omits the sqrt 3 entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q20": {
       "id": "geo-tri-m1-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 26, 28, and 30 cm. Find its inradius.",
+      "qtype": "mcq",
+      "prompt": "In a 30-60-90 triangle the side opposite the 30 degree angle is 5 cm. Find the hypotenuse.",
       "options": [
-        "10 cm",
-        "6 cm",
-        "16 cm",
-        "8 cm"
+        "5.7735 cm",
+        "5 cm",
+        "8.6603 cm",
+        "10 cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Inradius r equals area divided by semiperimeter.\nStep-by-Step Solution: Heron area=84k² and s=21k, so r=84k²/(21k)=4k.\nShortcut: r=Δ/s.\nExam Trap: Dividing by the perimeter rather than semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The sides of a 30-60-90 triangle are in the ratio 1 : sqrt 3 : 2.\nStep-by-Step Solution: The hypotenuse is twice the shortest side, so 10 cm.\nShortcut: The hypotenuse is always the side opposite the right angle, and it is the longest.\nExam Trap: multiplying by sqrt 3 gives the middle side, opposite the 60 degree angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q21": {
       "id": "geo-tri-m1-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 39, 42, and 45 cm. Find its area.",
+      "qtype": "mcq",
+      "prompt": "A triangle has two medians of equal length. The triangle must be",
       "options": [
-        "758 cm²",
-        "754 cm²",
-        "1512 cm²",
-        "756 cm²"
+        "equilateral",
+        "obtuse-angled",
+        "right-angled",
+        "isosceles"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Heron’s formula relates side lengths to area.\nStep-by-Step Solution: s=21k. Area=√[21k·8k·7k·6k]=84k².\nShortcut: For the 13:14:15 shape, area is 84 times the scale squared.\nExam Trap: Using the perimeter instead of the semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Equal medians force equal corresponding sides, and equal sides make the triangle isosceles.\nStep-by-Step Solution: The median to a side grows as that side grows, so equal medians mean equal sides.\nShortcut: Two equal medians give two equal sides - not all three.\nExam Trap: Equilateral needs all three medians equal, which is stronger than what is given.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q22": {
       "id": "geo-tri-m1-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 27 cm and 48 cm. Find the altitude.",
+      "qtype": "mcq",
+      "prompt": "An isosceles triangle has base 10 cm and equal sides 13 cm. Find its height.",
       "options": [
-        "38 cm",
-        "34 cm",
-        "36 cm",
-        "72 cm"
+        "5 cm",
+        "13 cm",
+        "12 cm",
+        "16.9706 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The height bisects the base; apply Pythagoras to the half-base.\nStep-by-Step Solution: h = sqrt(13^2 - 5^2).\nShortcut: Halve the base before squaring, then subtract.\nExam Trap: Using the full base gives a height shorter than expected, sometimes imaginary.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q23": {
       "id": "geo-tri-m1-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 15 cm and base 18 cm. Find the median to the base.",
+      "qtype": "mcq",
+      "prompt": "One exterior angle of a triangle measures 40 degrees. What is the sum of the two interior angles remote from it?",
       "options": [
-        "14 cm",
-        "12 cm",
-        "10 cm",
-        "24 cm"
+        "80°",
+        "140°",
+        "50°",
+        "40°"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: An exterior angle equals the sum of the two interior angles remote from it.\nStep-by-Step Solution: The two remote interior angles add to 40 degrees by the exterior angle theorem.\nShortcut: This is the theorem, not a calculation.\nExam Trap: Subtracting from 180 gives the adjacent interior angle, which is a different angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q24": {
       "id": "geo-tri-m1-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A. AB:AC=6:9 and BC=75 cm. Find BD.",
+      "qtype": "mcq",
+      "prompt": "A triangle of area 90 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 1 : 5. Find the area of the larger part.",
       "options": [
-        "30 cm",
-        "32 cm",
-        "28 cm",
-        "60 cm"
+        "75 cm²",
+        "450 cm²",
+        "15 cm²",
+        "45 cm²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The angle-bisector theorem divides the opposite side in the adjacent-side ratio.\nStep-by-Step Solution: BD:DC=2:3; BD=(2/5)×25k=10k.\nShortcut: Take 2/5 of BC.\nExam Trap: Reversing the two side lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Same height, so the areas follow the bases - and the parts must add back to the whole.\nStep-by-Step Solution: The larger part is 5/6 of 90 = 75.\nShortcut: Subtract the smaller part from the total if the fraction is awkward.\nExam Trap: Giving the smaller part answers the opposite of what was asked.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q25": {
       "id": "geo-tri-m1-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has side lengths 39, 42, and 45 cm. Find the radius of its circumcircle.",
+      "qtype": "mcq",
+      "prompt": "A median is drawn in a triangle of area 96 cm². What is the area of each part?",
       "options": [
-        "26.375 cm",
-        "22.375 cm",
-        "48.75 cm",
-        "24.375 cm"
+        "96 cm²",
+        "32 cm²",
+        "48 cm²",
+        "24 cm²"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Circumradius R=abc/(4Δ).\nStep-by-Step Solution: Δ=84k²; R=(13k·14k·15k)/(4·84k²)=65k/8 cm.\nShortcut: Use R=abc/(4Δ).\nExam Trap: Using 2Δ in the denominator.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A median splits a triangle into two equal areas, whatever the shape.\nStep-by-Step Solution: Each part is half of 96, i.e. 48 cm².\nShortcut: Equal bases and a shared height force equal areas.\nExam Trap: The median does not split the area in the ratio of the sides it touches.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q26": {
       "id": "geo-tri-m1-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 360 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
-      "answerText": "144",
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A right triangle has legs 3 cm and 4 cm. What is its perimeter?",
+      "answerText": "12",
+      "explanation": "Key Concept: Find the hypotenuse first, then add all three sides.\nStep-by-Step Solution: The hypotenuse is 5.0 and the perimeter is 3 + 4 + 5.0 = 12 cm.\nShortcut: The triple is familiar, so the third side needs no arithmetic.\nExam Trap: Reporting the hypotenuse alone answers only one of the three sides.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q27": {
       "id": "geo-tri-m1-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse.",
-      "answerText": "15",
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Two similar triangles have corresponding sides in the ratio 2 : 3. The smaller has area 16 cm². Give the larger area.",
+      "answerText": "36",
+      "explanation": "Key Concept: The area ratio is the square of the side ratio.\nStep-by-Step Solution: 16 x (3/2)^2 = 36 cm².\nShortcut: Square first, then multiply.\nExam Trap: Applying the unsquared ratio understates the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q28": {
       "id": "geo-tri-m1-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangles have corresponding sides in ratio 6:9. The smaller triangle has area 48 cm². Find the larger area.",
-      "answerText": "108",
-      "explanation": "Key Concept: Similarity scales area by the square of the side ratio.\nStep-by-Step Solution: Area factor=(3/2)²=9/4; larger area=16k×9/4=36k.\nShortcut: Square the side ratio.\nExam Trap: Using the side ratio itself as the area ratio.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A triangle has sides 13, 14 and 15 cm. Give its area.",
+      "answerText": "84",
+      "explanation": "Key Concept: Heron's formula, with the semi-perimeter.\nStep-by-Step Solution: s = 21 and the area is 84 cm².\nShortcut: The product under the root is a perfect square here.\nExam Trap: Using the full perimeter in place of s doubles the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q29": {
       "id": "geo-tri-m1-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 75 cm and one leg 21 cm. Find the other leg.",
-      "answerText": "72",
-      "explanation": "Key Concept: Use the Pythagorean theorem on the scaled 7:24:25 triple.\nStep-by-Step Solution: Other leg=√[(25k)²−(7k)²]=24k.\nShortcut: Recognize 7:24:25.\nExam Trap: Subtracting the side lengths rather than their squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Give the altitude.",
+      "answerText": "6",
+      "explanation": "Key Concept: The altitude is the geometric mean of the two segments.\nStep-by-Step Solution: sqrt(9 x 4) = 6.0 cm.\nShortcut: Geometric mean, not average.\nExam Trap: Averaging the segments makes the altitude too large.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m1-q30": {
       "id": "geo-tri-m1-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 39, 42, and 45 cm. Find its inradius.",
-      "answerText": "12",
-      "explanation": "Key Concept: Inradius r equals area divided by semiperimeter.\nStep-by-Step Solution: Heron area=84k² and s=21k, so r=84k²/(21k)=4k.\nShortcut: r=Δ/s.\nExam Trap: Dividing by the perimeter rather than semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "An isosceles triangle has equal sides 5 cm and base 6 cm. Give the median to the base.",
+      "answerText": "4",
+      "explanation": "Key Concept: The median to the base is the altitude, so use Pythagoras on the half-base.\nStep-by-Step Solution: sqrt(5^2 - 3^2) = 4 cm.\nShortcut: Halve the base first.\nExam Trap: Using the whole base gives an impossible triangle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q01": {
       "id": "geo-tri-m2-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has its sides in the ratio 5 : 12 : 13 and its perimeter is 150 cm. Find its area in cm².",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 10, 17 and 21 cm. Find its area.",
       "options": [
-        "750",
-        "1500",
-        "900",
-        "975"
+        "86 cm²",
+        "168 cm²",
+        "82 cm²",
+        "84 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: A 5 : 12 : 13 triangle is right-angled, because 5² + 12² = 13², so area is half the product of the two shorter sides.\nStep-by-Step Solution: The sides are 5k, 12k and 13k with 30k = 150, so k = 5 and the sides are 25, 60 and 65 cm. The triangle is right-angled at the 25–60 corner, so area = ½ × 25 × 60 = 750 cm².\nShortcut: Spot the Pythagorean triple first: the two legs are the sides carrying the 5 and 12.\nExam Trap: Using 65 as a leg of the right angle, which gives ½ × 25 × 65 and a wrong answer.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Heron's formula: area is the square root of s(s-a)(s-b)(s-c), with s the semi-perimeter.\nStep-by-Step Solution: s = 24, and s(s-a)(s-b)(s-c) = 7056, so the area is 84.\nShortcut: Look for an integer square before expanding: the product is a perfect square here.\nExam Trap: Taking s as the full perimeter doubles the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q02": {
       "id": "geo-tri-m2-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, DE is drawn parallel to BC with D on AB, and AD : DB = 2 : 3. If DE = 12 cm, find BC.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 10, 17 and 21 cm. Find its inradius.",
       "options": [
-        "42",
-        "18",
-        "20",
-        "30"
+        "7 cm",
+        "12 cm",
+        "3.5 cm",
+        "1.75 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: A line parallel to one side cuts the other two sides in the same ratio, so the small triangle is similar to the whole one.\nStep-by-Step Solution: AD : DB = 2 : 3 means AD is 2 parts of a 5-part AB, so AD : AB = 2 : 5. The similarity ratio is therefore 2 : 5, giving DE : BC = 2 : 5. With DE = 12 cm, BC = 12 × 5/2 = 30 cm.\nShortcut: Similarity ratio is the ratio to the whole side, not to the remaining part.\nExam Trap: Using AD : DB = 2 : 3 directly as the scale factor, which gives 18 cm.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The inradius is area divided by the semi-perimeter, not by the perimeter.\nStep-by-Step Solution: The area is 84 and s = 24, so r = 84/24 = 7/2.\nShortcut: Once the area is known the inradius is one division away.\nExam Trap: Dividing by the full perimeter halves the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q03": {
       "id": "geo-tri-m2-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 360 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 10, 17 and 21 cm. Find the radius of its circumcircle.",
       "options": [
-        "146 cm²",
-        "144 cm²",
-        "142 cm²",
-        "288 cm²"
+        "16 cm",
+        "21.25 cm",
+        "10.625 cm",
+        "5.3125 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: R = abc/(4K), where K is the area.\nStep-by-Step Solution: The area is 84, so R = 3570/336 = 85/8.\nShortcut: The circumradius is usually the largest of the three radii.\nExam Trap: Using 2K instead of 4K doubles the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q04": {
       "id": "geo-tri-m2-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse.",
+      "qtype": "mcq",
+      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the altitude.",
       "options": [
-        "15 cm",
-        "17 cm",
-        "13 cm",
-        "30 cm"
+        "12 cm",
+        "5.76 cm",
+        "25 cm",
+        "12.5 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The altitude is the geometric mean of the two segments it creates.\nStep-by-Step Solution: h = sqrt(16 x 9) = 12.0.\nShortcut: Geometric mean, not arithmetic mean - that is the whole point of this configuration.\nExam Trap: Averaging the segments gives the arithmetic mean, which is larger than the altitude.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q05": {
       "id": "geo-tri-m2-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "A triangle has sides 5×2, 5×2, and 6×2 cm. Find the length of its angle bisector from the vertex between the equal sides.",
+      "qtype": "mcq",
+      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the longer leg.",
       "options": [
-        "11 cm",
-        "8 cm",
-        "6 cm",
-        "16 cm"
+        "15 cm",
+        "9 cm",
+        "20 cm",
+        "25 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: In an isosceles triangle the vertex angle bisector is also the altitude and median.\nStep-by-Step Solution: It bisects the base to 3k and forms a right triangle with hypotenuse 5k; length=√(25k²−9k²)=4k.\nShortcut: Recognize the 3-4-5 right triangle.\nExam Trap: Use half the base, not the full base.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Each leg is the geometric mean of the whole hypotenuse and the segment adjacent to it.\nStep-by-Step Solution: The hypotenuse is 25, so the longer leg is sqrt(25 x 9) = 15.000.\nShortcut: The leg adjacent to the longer segment is the longer leg.\nExam Trap: Using the shorter segment gives the shorter leg instead.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q06": {
       "id": "geo-tri-m2-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 75 cm and one leg 21 cm. Find the other leg.",
+      "qtype": "mcq",
+      "prompt": "An isosceles triangle has equal sides 13 cm and base 10 cm. Find the median to the base.",
       "options": [
-        "74 cm",
-        "70 cm",
-        "72 cm",
-        "144 cm"
+        "5 cm",
+        "13 cm",
+        "12 cm",
+        "10 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Use the Pythagorean theorem on the scaled 7:24:25 triple.\nStep-by-Step Solution: Other leg=√[(25k)²−(7k)²]=24k.\nShortcut: Recognize 7:24:25.\nExam Trap: Subtracting the side lengths rather than their squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The median to the base of an isosceles triangle is also the altitude, so Pythagoras applies.\nStep-by-Step Solution: It bisects the base into 5 cm, so the median is sqrt(13^2 - 5^2) = 12.\nShortcut: Halve the base first, then take the square root.\nExam Trap: Using the whole base in Pythagoras is the standard error here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q07": {
       "id": "geo-tri-m2-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 39, 42, and 45 cm. Find its inradius.",
+      "qtype": "mcq",
+      "prompt": "An isosceles triangle has equal sides 25 cm and base 14 cm. Find the area.",
       "options": [
-        "14 cm",
-        "12 cm",
-        "10 cm",
-        "24 cm"
+        "288 cm²",
+        "168 cm²",
+        "336 cm²",
+        "175 cm²"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Inradius r equals area divided by semiperimeter.\nStep-by-Step Solution: Heron area=84k² and s=21k, so r=84k²/(21k)=4k.\nShortcut: r=Δ/s.\nExam Trap: Dividing by the perimeter rather than semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Get the height from Pythagoras, then use half base times height.\nStep-by-Step Solution: The height is 24, so the area is 7 x 24 = 168.\nShortcut: The height of an isosceles triangle is the median to its base.\nExam Trap: Forgetting the half doubles the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q08": {
       "id": "geo-tri-m2-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has base 21 cm and area 84 cm². A line parallel to the base cuts off, at the apex, a smaller triangle of area 21 cm². Find the height of that smaller triangle, in cm.",
+      "qtype": "mcq",
+      "prompt": "In triangle ABC, AD bisects angle A. AB : AC = 3 : 5 and BC = 40 cm. Find BD.",
       "options": [
-        "2",
-        "4",
-        "8",
-        "16"
+        "15 cm",
+        "20 cm",
+        "40 cm",
+        "25 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Areas of similar figures go as the square of the linear scale factor.\nStep-by-Step Solution: The whole triangle has height h = 2 × 84 / 21 = 8 cm. The two triangles are similar, so their area ratio 21/84 = 1/4 gives a linear ratio of √(1/4) = 1/2. The smaller triangle's height is therefore ½ × 8 = 4 cm.\nShortcut: Take the square root of the area ratio before applying it to any length.\nExam Trap: Scaling the height by 1/4 instead of 1/2.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The angle bisector divides the opposite side in the ratio of the adjacent sides.\nStep-by-Step Solution: BD : DC = 3 : 5, so BD is 3/8 of 40 = 15.\nShortcut: The segment nearer the shorter side is the shorter one.\nExam Trap: Swapping the ratio gives DC rather than BD.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q09": {
       "id": "geo-tri-m2-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC the medians meet at G. If AG = 12 cm, find the length of the median from A, in cm.",
+      "qtype": "mcq",
+      "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 4. The smaller has area 27 cm². Find the larger area.",
       "options": [
-        "18",
-        "8",
-        "24",
-        "36"
+        "48 cm²",
+        "144 cm²",
+        "36 cm²",
+        "28 cm²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The centroid divides every median in the ratio 2 : 1, measured from the vertex.\nStep-by-Step Solution: AG is the longer piece, so AG : GD = 2 : 1, where D is the midpoint of BC. AG = 12 means each part is 6 cm, so GD = 6 cm and the whole median AD = 12 + 6 = 18 cm.\nShortcut: Half of AG is the other piece, so the median is AG × 3/2.\nExam Trap: Reading AG : GD = 1 : 2 and doubling AG to 24 cm.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: The area ratio is 3^2 : 4^2, so the larger area is 27 x 16/9 = 48.\nShortcut: Square the side ratio before applying it to the area.\nExam Trap: Using the unsquared ratio gives the perimeter's answer, not the area's.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q10": {
       "id": "geo-tri-m2-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 7 cm, 24 cm and 25 cm. Find the radius of its inscribed circle, in cm.",
+      "qtype": "mcq",
+      "prompt": "Two similar triangles have areas in the ratio 9 : 16. Find the ratio of their perimeters.",
       "options": [
-        "6",
-        "4",
-        "3",
-        "12.50"
+        "7 : 4",
+        "3 : 4",
+        "9 : 16",
+        "4 : 3"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: For any triangle the inradius is area divided by semiperimeter, r = A / s.\nStep-by-Step Solution: Because 7² + 24² = 25² the triangle is right-angled, so its area is ½ × 7 × 24 = 84 cm² and its perimeter is 56 cm, giving s = 28 cm. Then r = 84 / 28 = 3 cm.\nShortcut: Right triangle: r = (a + b − c)/2 = (7 + 24 − 25)/2 = 3.\nExam Trap: Using the full perimeter instead of the semiperimeter, which halves r.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Perimeters, like all lengths, are in the ratio whose squares give the area ratio.\nStep-by-Step Solution: The square roots of 9 and 16 give 3 : 4.\nShortcut: Take the square root of an area ratio to get back to lengths.\nExam Trap: Reporting the area ratio unchanged is the most common mistake in this family.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q11": {
       "id": "geo-tri-m2-q11",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A. AB:AC=8:12 and BC=100 cm. Find BD.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has legs 5 cm and 12 cm. Find the hypotenuse.",
       "options": [
-        "42 cm",
-        "38 cm",
-        "40 cm",
-        "80 cm"
+        "169 cm",
+        "17 cm",
+        "13 cm",
+        "14 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The angle-bisector theorem divides the opposite side in the adjacent-side ratio.\nStep-by-Step Solution: BD:DC=2:3; BD=(2/5)×25k=10k.\nShortcut: Take 2/5 of BC.\nExam Trap: Reversing the two side lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The hypotenuse is the square root of the sum of the squares of the legs.\nStep-by-Step Solution: 5^2 + 12^2 = 169, so the hypotenuse is 13.0.\nShortcut: Recognise the Pythagorean triple rather than computing.\nExam Trap: Adding the legs gives the perimeter of two sides, not the third.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q12": {
       "id": "geo-tri-m2-q12",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has side lengths 52, 56, and 60 cm. Find the radius of its circumcircle.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has hypotenuse 41 cm and one leg 9 cm. Find the other leg.",
       "options": [
-        "34.5 cm",
-        "32.5 cm",
-        "30.5 cm",
-        "65 cm"
+        "32 cm",
+        "50 cm",
+        "40 cm",
+        "41.9762 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Circumradius R=abc/(4Δ).\nStep-by-Step Solution: Δ=84k²; R=(13k·14k·15k)/(4·84k²)=65k/8 cm.\nShortcut: Use R=abc/(4Δ).\nExam Trap: Using 2Δ in the denominator.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Rearranged Pythagoras: the other leg is the square root of the difference of the squares.\nStep-by-Step Solution: 41^2 - 9^2 = 1600, so the leg is 40.0.\nShortcut: Subtract this time, which is why the hypotenuse is needed rather than a leg.\nExam Trap: Adding instead of subtracting gives a value larger than the hypotenuse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q13": {
       "id": "geo-tri-m2-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 480 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
+      "qtype": "mcq",
+      "prompt": "A triangle of area 150 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 3 : 7. Find the area of the smaller part.",
       "options": [
-        "192 cm²",
-        "194 cm²",
-        "190 cm²",
-        "384 cm²"
+        "105 cm²",
+        "75 cm²",
+        "45 cm²",
+        "1050 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Triangles on the same base line with a shared apex have areas in the ratio of their bases.\nStep-by-Step Solution: The smaller part is 3/10 of 150 = 45.\nShortcut: The heights are equal, so only the bases matter.\nExam Trap: Reporting the larger part is the usual slip when the question says smaller.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q14": {
       "id": "geo-tri-m2-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 12 cm and 16 cm. Find the hypotenuse.",
+      "qtype": "mcq",
+      "prompt": "Two sides of a triangle measure 5 cm and 9 cm. What is the largest whole number of centimetres the third side can have?",
       "options": [
-        "22 cm",
-        "18 cm",
-        "40 cm",
-        "20 cm"
+        "4 cm",
+        "14 cm",
+        "15 cm",
+        "13 cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The third side must be less than the sum of the other two, and the bound is strict.\nStep-by-Step Solution: The third side is under 14 cm, so the largest whole number is 13.\nShortcut: Take the sum, then come down by one because equality collapses the triangle.\nExam Trap: A third side equal to the sum puts all three vertices on one line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q15": {
       "id": "geo-tri-m2-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangles have corresponding sides in ratio 8:12. The smaller triangle has area 64 cm². Find the larger area.",
+      "qtype": "mcq",
+      "prompt": "A triangle has sides 15, 20 and 25 cm. What kind of triangle is it?",
       "options": [
-        "146 cm²",
-        "142 cm²",
-        "144 cm²",
-        "288 cm²"
+        "obtuse-angled",
+        "right-angled",
+        "acute-angled",
+        "equilateral"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Similarity scales area by the square of the side ratio.\nStep-by-Step Solution: Area factor=(3/2)²=9/4; larger area=16k×9/4=36k.\nShortcut: Square the side ratio.\nExam Trap: Using the side ratio itself as the area ratio.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Compare the square of the longest side with the sum of the other two squares.\nStep-by-Step Solution: 25^2 = 625 equals 225 + 400, so the angle opposite the longest side is exactly 90 degrees.\nShortcut: Scale factors do not change the shape, so test the smallest version.\nExam Trap: Equality means right-angled; only a strict excess would make it obtuse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q16": {
       "id": "geo-tri-m2-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 100 cm and one leg 28 cm. Find the other leg.",
+      "qtype": "mcq",
+      "prompt": "In a triangle, a median of length 27 cm is drawn. The centroid divides it in the ratio 2 : 1. What is the distance from the centroid to the vertex?",
       "options": [
-        "98 cm",
-        "96 cm",
-        "94 cm",
-        "192 cm"
+        "18 cm",
+        "9 cm",
+        "27 cm",
+        "13.5 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Use the Pythagorean theorem on the scaled 7:24:25 triple.\nStep-by-Step Solution: Other leg=√[(25k)²−(7k)²]=24k.\nShortcut: Recognize 7:24:25.\nExam Trap: Subtracting the side lengths rather than their squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The centroid is twice as far from the vertex as from the midpoint of the opposite side.\nStep-by-Step Solution: The longer part is two thirds of 27 = 18 cm.\nShortcut: Two thirds toward the vertex, one third toward the side.\nExam Trap: Taking one third gives the distance to the side, not to the vertex.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q17": {
       "id": "geo-tri-m2-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 52, 56, and 60 cm. Find its inradius.",
+      "qtype": "mcq",
+      "prompt": "In a right-angled triangle, where do the three altitudes meet?",
       "options": [
-        "16 cm",
-        "18 cm",
-        "14 cm",
-        "32 cm"
+        "at the midpoint of the hypotenuse",
+        "inside the triangle",
+        "outside the triangle",
+        "at the vertex with the right angle"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Inradius r equals area divided by semiperimeter.\nStep-by-Step Solution: Heron area=84k² and s=21k, so r=84k²/(21k)=4k.\nShortcut: r=Δ/s.\nExam Trap: Dividing by the perimeter rather than semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: In a right triangle the two legs are altitudes, so they meet at the right angle.\nStep-by-Step Solution: Both legs are perpendicular to the side they meet, so the right-angle vertex is on all three altitudes.\nShortcut: The orthocentre sits on the right angle; the circumcentre is the midpoint of the hypotenuse.\nExam Trap: The midpoint of the hypotenuse is the circumcentre, a different centre of the same triangle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q18": {
       "id": "geo-tri-m2-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 52, 56, and 60 cm. Find its area.",
+      "qtype": "mcq",
+      "prompt": "Two similar triangles have equal areas. What follows?",
       "options": [
-        "1346 cm²",
-        "1342 cm²",
-        "2688 cm²",
-        "1344 cm²"
+        "they are congruent",
+        "their perimeters are in the ratio 1 : 2",
+        "nothing follows",
+        "they are equilateral"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Heron’s formula relates side lengths to area.\nStep-by-Step Solution: s=21k. Area=√[21k·8k·7k·6k]=84k².\nShortcut: For the 13:14:15 shape, area is 84 times the scale squared.\nExam Trap: Using the perimeter instead of the semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The area ratio is the square of the length ratio, so equal areas force a length ratio of 1.\nStep-by-Step Solution: If the area ratio is 1 then the squared side ratio is 1, so every pair of corresponding sides is equal.\nShortcut: Equal areas plus equal shape is the same as equal size.\nExam Trap: A ratio of 1 : 2 for the perimeters would give an area ratio of 1 : 4, not 1 : 1.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q19": {
       "id": "geo-tri-m2-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 36 cm and 64 cm. Find the altitude.",
+      "qtype": "mcq",
+      "prompt": "An equilateral triangle has side 10 cm. Find its area in the form k times the square root of 3, and report k.",
       "options": [
-        "50 cm",
-        "46 cm",
-        "48 cm",
-        "96 cm"
+        "50",
+        "5",
+        "25",
+        "100"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The area of an equilateral triangle is (sqrt 3 / 4) times the square of the side.\nStep-by-Step Solution: The area is (100/4) sqrt 3, so k = 25.\nShortcut: The height of an equilateral triangle is (sqrt 3 / 2) times the side.\nExam Trap: Using half base times side omits the sqrt 3 entirely.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q20": {
       "id": "geo-tri-m2-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 20 cm and base 24 cm. Find the median to the base.",
+      "qtype": "mcq",
+      "prompt": "In a 30-60-90 triangle the side opposite the 30 degree angle is 8 cm. Find the hypotenuse.",
       "options": [
-        "18 cm",
+        "8 cm",
+        "9.2376 cm",
         "16 cm",
-        "14 cm",
-        "32 cm"
+        "13.8564 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The sides of a 30-60-90 triangle are in the ratio 1 : sqrt 3 : 2.\nStep-by-Step Solution: The hypotenuse is twice the shortest side, so 16 cm.\nShortcut: The hypotenuse is always the side opposite the right angle, and it is the longest.\nExam Trap: multiplying by sqrt 3 gives the middle side, opposite the 60 degree angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q21": {
       "id": "geo-tri-m2-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "In triangle ABC, AD bisects angle A. AB:AC=10:15 and BC=125 cm. Find BD.",
+      "qtype": "mcq",
+      "prompt": "Three medians of a triangle are equal in length. The triangle is",
       "options": [
-        "52 cm",
-        "50 cm",
-        "48 cm",
-        "100 cm"
+        "right-angled",
+        "obtuse-angled",
+        "equilateral",
+        "isosceles but not equilateral"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The angle-bisector theorem divides the opposite side in the adjacent-side ratio.\nStep-by-Step Solution: BD:DC=2:3; BD=(2/5)×25k=10k.\nShortcut: Take 2/5 of BC.\nExam Trap: Reversing the two side lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Equal medians correspond to equal sides, and three equal sides are the definition of equilateral.\nStep-by-Step Solution: Each median is determined by the side it bisects, so three equal medians mean three equal sides.\nShortcut: Three equal is the strongest of the three conditions available here.\nExam Trap: Two equal medians would give only isosceles, but all three are given.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q22": {
       "id": "geo-tri-m2-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has side lengths 65, 70, and 75 cm. Find the radius of its circumcircle.",
+      "qtype": "mcq",
+      "prompt": "An isosceles triangle has base 16 cm and equal sides 17 cm. Find its height.",
       "options": [
-        "40.625 cm",
-        "42.625 cm",
-        "38.625 cm",
-        "81.25 cm"
+        "17 cm",
+        "21.2132 cm",
+        "8 cm",
+        "15 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Circumradius R=abc/(4Δ).\nStep-by-Step Solution: Δ=84k²; R=(13k·14k·15k)/(4·84k²)=65k/8 cm.\nShortcut: Use R=abc/(4Δ).\nExam Trap: Using 2Δ in the denominator.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The height bisects the base; apply Pythagoras to the half-base.\nStep-by-Step Solution: h = sqrt(17^2 - 8^2).\nShortcut: Halve the base before squaring, then subtract.\nExam Trap: Using the full base gives a height shorter than expected, sometimes imaginary.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q23": {
       "id": "geo-tri-m2-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 600 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
+      "qtype": "mcq",
+      "prompt": "One exterior angle of a triangle measures 55 degrees. What is the sum of the two interior angles remote from it?",
       "options": [
-        "242 cm²",
-        "238 cm²",
-        "480 cm²",
-        "240 cm²"
+        "55°",
+        "125°",
+        "35°",
+        "110°"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: An exterior angle equals the sum of the two interior angles remote from it.\nStep-by-Step Solution: The two remote interior angles add to 55 degrees by the exterior angle theorem.\nShortcut: This is the theorem, not a calculation.\nExam Trap: Subtracting from 180 gives the adjacent interior angle, which is a different angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q24": {
       "id": "geo-tri-m2-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 15 cm and 20 cm. Find the hypotenuse.",
+      "qtype": "mcq",
+      "prompt": "A triangle of area 144 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 2 : 7. Find the area of the larger part.",
       "options": [
-        "27 cm",
-        "23 cm",
-        "25 cm",
-        "50 cm"
+        "1008 cm²",
+        "72 cm²",
+        "112 cm²",
+        "32 cm²"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Apply the Pythagorean theorem.\nStep-by-Step Solution: c=√[(3k)²+(4k)²]=5k.\nShortcut: Recognize the 3:4:5 triple.\nExam Trap: Adding the legs instead of using squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Same height, so the areas follow the bases - and the parts must add back to the whole.\nStep-by-Step Solution: The larger part is 7/9 of 144 = 112.\nShortcut: Subtract the smaller part from the total if the fraction is awkward.\nExam Trap: Giving the smaller part answers the opposite of what was asked.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q25": {
       "id": "geo-tri-m2-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two similar triangles have corresponding sides in ratio 10:15. The smaller triangle has area 80 cm². Find the larger area.",
+      "qtype": "mcq",
+      "prompt": "A median is drawn in a triangle of area 132 cm². What is the area of each part?",
       "options": [
-        "182 cm²",
-        "180 cm²",
-        "178 cm²",
-        "360 cm²"
+        "33 cm²",
+        "44 cm²",
+        "66 cm²",
+        "132 cm²"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Similarity scales area by the square of the side ratio.\nStep-by-Step Solution: Area factor=(3/2)²=9/4; larger area=16k×9/4=36k.\nShortcut: Square the side ratio.\nExam Trap: Using the side ratio itself as the area ratio.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: A median splits a triangle into two equal areas, whatever the shape.\nStep-by-Step Solution: Each part is half of 132, i.e. 66 cm².\nShortcut: Equal bases and a shared height force equal areas.\nExam Trap: The median does not split the area in the ratio of the sides it touches.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q26": {
       "id": "geo-tri-m2-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has hypotenuse 125 cm and one leg 35 cm. Find the other leg.",
-      "answerText": "120",
-      "explanation": "Key Concept: Use the Pythagorean theorem on the scaled 7:24:25 triple.\nStep-by-Step Solution: Other leg=√[(25k)²−(7k)²]=24k.\nShortcut: Recognize 7:24:25.\nExam Trap: Subtracting the side lengths rather than their squares.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A right triangle has legs 5 cm and 12 cm. What is its perimeter?",
+      "answerText": "30",
+      "explanation": "Key Concept: Find the hypotenuse first, then add all three sides.\nStep-by-Step Solution: The hypotenuse is 13.0 and the perimeter is 5 + 12 + 13.0 = 30 cm.\nShortcut: The triple is familiar, so the third side needs no arithmetic.\nExam Trap: Reporting the hypotenuse alone answers only one of the three sides.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q27": {
       "id": "geo-tri-m2-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 65, 70, and 75 cm. Find its inradius.",
-      "answerText": "20",
-      "explanation": "Key Concept: Inradius r equals area divided by semiperimeter.\nStep-by-Step Solution: Heron area=84k² and s=21k, so r=84k²/(21k)=4k.\nShortcut: r=Δ/s.\nExam Trap: Dividing by the perimeter rather than semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 4. The smaller has area 27 cm². Give the larger area.",
+      "answerText": "48",
+      "explanation": "Key Concept: The area ratio is the square of the side ratio.\nStep-by-Step Solution: 27 x (4/3)^2 = 48 cm².\nShortcut: Square first, then multiply.\nExam Trap: Applying the unsquared ratio understates the area.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q28": {
       "id": "geo-tri-m2-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has sides 65, 70, and 75 cm. Find its area.",
-      "answerText": "2100",
-      "explanation": "Key Concept: Heron’s formula relates side lengths to area.\nStep-by-Step Solution: s=21k. Area=√[21k·8k·7k·6k]=84k².\nShortcut: For the 13:14:15 shape, area is 84 times the scale squared.\nExam Trap: Using the perimeter instead of the semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A triangle has sides 10, 17 and 21 cm. Give its area.",
+      "answerText": "84",
+      "explanation": "Key Concept: Heron's formula, with the semi-perimeter.\nStep-by-Step Solution: s = 24 and the area is 84 cm².\nShortcut: The product under the root is a perfect square here.\nExam Trap: Using the full perimeter in place of s doubles the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q29": {
       "id": "geo-tri-m2-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 45 cm and 80 cm. Find the altitude.",
-      "answerText": "60",
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Give the altitude.",
+      "answerText": "12",
+      "explanation": "Key Concept: The altitude is the geometric mean of the two segments.\nStep-by-Step Solution: sqrt(16 x 9) = 12.0 cm.\nShortcut: Geometric mean, not average.\nExam Trap: Averaging the segments makes the altitude too large.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-tri-m2-q30": {
       "id": "geo-tri-m2-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Triangles & Similarity",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "An isosceles triangle has equal sides 25 cm and base 30 cm. Find the median to the base.",
-      "answerText": "20",
-      "explanation": "Key Concept: The median to the base also bisects it and forms a right triangle.\nStep-by-Step Solution: Half-base=3k. Median=√[(5k)²−(3k)²]=4k.\nShortcut: Use the 3-4-5 right-triangle relation.\nExam Trap: Using the full base as the horizontal leg.",
-      "tags": [
-        "Geometry",
-        "Geometry — Triangles & Similarity",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "An isosceles triangle has equal sides 13 cm and base 10 cm. Give the median to the base.",
+      "answerText": "12",
+      "explanation": "Key Concept: The median to the base is the altitude, so use Pythagoras on the half-base.\nStep-by-Step Solution: sqrt(13^2 - 5^2) = 12 cm.\nShortcut: Halve the base first.\nExam Trap: Using the whole base gives an impossible triangle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q01": {
       "id": "geo-cir-m1-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=15 cm and a secant has external segment PA=9 cm. Find the full secant length PB.",
+      "qtype": "mcq",
+      "prompt": "From an external point P, a tangent PT is 15 cm and a secant meets the circle at A and B, with PA = 9 cm. Find PB.",
       "options": [
-        "27 cm",
-        "25 cm",
-        "23 cm",
-        "50 cm"
+        "9 cm",
+        "16 cm",
+        "24 cm",
+        "25 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The tangent squared equals the external segment times the whole secant.\nStep-by-Step Solution: 15^2 = 9 x PB, so PB = 25.\nShortcut: Solve for the whole secant, not for the internal part AB.\nExam Trap: Reporting the external segment answers PA, which is already given.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q02": {
       "id": "geo-cir-m1-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles have radii 13 cm and 5 cm and centres 17 cm apart. Find the length of their common external tangent segment.",
+      "qtype": "mcq",
+      "prompt": "From an external point P, a secant meets a circle at A and B with PA = 8 cm and PB = 18 cm. Find the length of the tangent from P.",
       "options": [
-        "15 cm",
-        "17 cm",
+        "12 cm",
         "13 cm",
-        "30 cm"
+        "10 cm",
+        "26 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Common external tangent length is √[d²−(R−r)²].\nStep-by-Step Solution: L=√[(17k)²−(8k)²]=15k.\nShortcut: Use the right triangle with legs L and radius difference.\nExam Trap: Using R+r for the external tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The tangent is the geometric mean of the external segment and the whole secant.\nStep-by-Step Solution: PT^2 = 8 x 18 = 144, so PT = 12.\nShortcut: Square root last; do not average the two lengths.\nExam Trap: The difference of the segments is the internal part AB, not the tangent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q03": {
       "id": "geo-cir-m1-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 10 cm. A chord is 6 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "A circle has radius 13 cm. A chord is 5 cm from the centre. Find the chord's length.",
       "options": [
+        "13 cm",
+        "24 cm",
         "18 cm",
-        "14 cm",
-        "32 cm",
-        "16 cm"
+        "12 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The perpendicular from the centre bisects the chord, giving a right triangle.\nStep-by-Step Solution: Half the chord is sqrt(13^2 - 5^2) = 12, so the chord is 24.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q04": {
       "id": "geo-cir-m1-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=4 cm, PB=9 cm, and CP=6 cm. Find PD.",
+      "qtype": "mcq",
+      "prompt": "A chord of length 126 cm is drawn in a circle of radius 65 cm. How far is the chord from the centre?",
       "options": [
-        "8 cm",
-        "4 cm",
-        "6 cm",
-        "12 cm"
+        "63 cm",
+        "90.5207 cm",
+        "16 cm",
+        "2 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Half the chord with the radius forms a right triangle whose third side is the distance.\nStep-by-Step Solution: sqrt(65^2 - 63^2) = 16 cm.\nShortcut: Halve the chord before squaring.\nExam Trap: Adding the squares instead of subtracting gives a distance larger than the radius.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q05": {
       "id": "geo-cir-m1-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "From P, a tangent to a circle has length 12 cm. A secant through P has external segment 8 cm. Find the internal part of the secant.",
+      "qtype": "mcq",
+      "prompt": "Two chords intersect inside a circle. One chord is split into 4 cm and 9 cm; the other into 6 cm and a second part. Find the second part.",
       "options": [
-        "13 cm",
-        "10 cm",
-        "8 cm",
-        "20 cm"
+        "7 cm",
+        "216 cm",
+        "8/3 cm",
+        "6 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Power of a point: tangent²=external×whole secant.\nStep-by-Step Solution: Whole secant=(12k)²/(8k)=18k; internal part=18k−8k=10k.\nShortcut: Find the whole secant first, then subtract the external segment.\nExam Trap: Reporting the whole secant instead of its internal portion.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: For two chords meeting inside a circle, the products of the parts are equal.\nStep-by-Step Solution: 4 x 9 = 6 x x, so x = 6 cm.\nShortcut: Multiply across each chord, then divide by the known part.\nExam Trap: Multiplying all three known numbers leaves a quantity with no meaning.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q06": {
       "id": "geo-cir-m1-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of radius 14 cm has central angle 90°. Using π=22/7, find its area.",
+      "qtype": "mcq",
+      "prompt": "Two circles have radii 13 cm and 5 cm and their centres are 17 cm apart. Find the length of a direct common tangent.",
       "options": [
-        "154 cm²",
-        "156 cm²",
-        "152 cm²",
-        "308 cm²"
+        "17 cm",
+        "15 cm",
+        "18 cm",
+        "9 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: A sector is the same fraction of a circle’s area as its angle is of 360°.\nStep-by-Step Solution: Area=(90/360)×(22/7)×(14k)²=154k².\nShortcut: One quarter of πr².\nExam Trap: Using the full circle area.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The direct common tangent, the radii difference and the centre distance form a right triangle.\nStep-by-Step Solution: sqrt(17^2 - 8^2) = 15 cm.\nShortcut: Direct tangents use the difference of the radii; transverse tangents use the sum.\nExam Trap: Using the sum gives the transverse tangent, which is shorter and only exists when the circles are apart.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q07": {
       "id": "geo-cir-m1-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=75° and angle C=(2x+10)°, find x.",
+      "qtype": "mcq",
+      "prompt": "Two circles have radii 10 cm and 2 cm and their centres are 15 cm apart. Find the length of a transverse common tangent.",
       "options": [
-        "49.5 °",
-        "45.5 °",
-        "95 °",
-        "47.5 °"
+        "12 cm",
+        "3 cm",
+        "12.6886 cm",
+        "9 cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: For the transverse tangent the radii add, and the right triangle has that sum as one leg.\nStep-by-Step Solution: sqrt(15^2 - 12^2) = 9 cm.\nShortcut: Sum for transverse, difference for direct - the usual way to lose the mark.\nExam Trap: Using the difference gives the direct tangent, which is longer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q08": {
       "id": "geo-cir-m1-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord of a circle of radius 13 cm lies 5 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "A sector of a circle has radius 14 cm and central angle 90 degrees. Using pi = 22/7, find its area.",
       "options": [
-        "26 cm",
-        "22 cm",
-        "24 cm",
-        "48 cm"
+        "308 cm²",
+        "154 cm²",
+        "98 cm²",
+        "616 cm²"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The perpendicular from the centre bisects a chord.\nStep-by-Step Solution: Half-chord=√[(13k)²−(5k)²]=12k; full chord=24k.\nShortcut: Use the 5-12-13 right triangle.\nExam Trap: Reporting half the chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: A sector is the same fraction of the circle as its angle is of 360 degrees.\nStep-by-Step Solution: (90/360) x 22/7 x 14^2 = 154.\nShortcut: Cancel 22/7 against the square of the radius first, which is why the radii are multiples of 7.\nExam Trap: Using the full circle's area forgets the fraction.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q09": {
       "id": "geo-cir-m1-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 14 cm has a 90° arc. Using π=22/7, find the arc length.",
+      "qtype": "mcq",
+      "prompt": "A circle of radius 28 cm has an arc subtending 45 degrees at the centre. Using pi = 22/7, find the arc length.",
       "options": [
-        "24 cm",
+        "88 cm",
         "22 cm",
-        "20 cm",
-        "44 cm"
+        "176 cm",
+        "308 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: An arc is the same fraction of the circumference as its angle is of 360 degrees.\nStep-by-Step Solution: (45/360) x 2 x 22/7 x 28 = 22 cm.\nShortcut: The circumference you scale is 2 pi r, not pi r squared.\nExam Trap: Scaling the area instead of the circumference is the standard slip here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q10": {
       "id": "geo-cir-m1-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=8 cm, find PB.",
+      "qtype": "mcq",
+      "prompt": "A chord subtends a right angle at the centre of a circle of radius 7 cm. Using pi = 22/7, find the area of the minor segment.",
       "options": [
-        "8 cm",
-        "10 cm",
-        "6 cm",
-        "16 cm"
+        "14 cm²",
+        "38.5 cm²",
+        "24.5 cm²",
+        "63 cm²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: A segment is the sector minus the isosceles triangle formed by the two radii and the chord.\nStep-by-Step Solution: The sector is 38.5 and the triangle is 49/2, so the segment is 14.\nShortcut: Subtract; the triangle is always inside the sector.\nExam Trap: The sector area alone is the answer to a different question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q11": {
       "id": "geo-cir-m1-q11",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=30 cm and a secant has external segment PA=18 cm. Find the full secant length PB.",
+      "qtype": "mcq",
+      "prompt": "ABCD is a cyclic quadrilateral with angle A = 75 degrees and angle C = (2x + 10) degrees. Find x.",
       "options": [
-        "50 cm",
-        "52 cm",
-        "48 cm",
-        "100 cm"
+        "47.5°",
+        "137.5°",
+        "95°",
+        "52.5°"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral sum to 180 degrees.\nStep-by-Step Solution: 75 + 2x + 10 = 180, so 2x = 95 and x = 95/2.\nShortcut: The two angles are supplementary, not equal.\nExam Trap: Using 360 instead of 180 is right for the whole quadrilateral, not for one pair.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q12": {
       "id": "geo-cir-m1-q12",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles have radii 26 cm and 10 cm and centres 34 cm apart. Find the length of their common external tangent segment.",
+      "qtype": "mcq",
+      "prompt": "AB is a diameter of a circle and C lies on the circle with angle ABC = 35 degrees. Find angle BAC.",
       "options": [
-        "32 cm",
-        "28 cm",
-        "60 cm",
-        "30 cm"
+        "55°",
+        "125°",
+        "145°",
+        "35°"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Common external tangent length is √[d²−(R−r)²].\nStep-by-Step Solution: L=√[(17k)²−(8k)²]=15k.\nShortcut: Use the right triangle with legs L and radius difference.\nExam Trap: Using R+r for the external tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: An angle in a semicircle is a right angle, so triangle ABC is right-angled at C.\nStep-by-Step Solution: Angle ACB = 90, so angle BAC = 180 - 90 - 35 = 55 degrees.\nShortcut: Find the right angle first, then use the angle sum of the triangle.\nExam Trap: Subtracting from 180 alone ignores the right angle at C.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q13": {
       "id": "geo-cir-m1-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 20 cm. A chord is 12 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "An arc of a circle subtends 44 degrees at the circumference. What angle does it subtend at the centre?",
       "options": [
-        "34 cm",
-        "30 cm",
-        "32 cm",
-        "64 cm"
+        "44°",
+        "88°",
+        "136°",
+        "22°"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The angle at the centre is twice the angle at the circumference standing on the same arc.\nStep-by-Step Solution: 2 x 44 = 88 degrees.\nShortcut: Centre is double the circumference, never the other way round.\nExam Trap: Halving gives the circumference angle from the centre one, which is the reverse question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q14": {
       "id": "geo-cir-m1-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=8 cm, PB=18 cm, and CP=12 cm. Find PD.",
+      "qtype": "mcq",
+      "prompt": "A tangent touches a circle at A, and a chord AB makes 62 degrees with the tangent. What is the angle the chord subtends in the alternate segment?",
       "options": [
-        "14 cm",
-        "12 cm",
-        "10 cm",
-        "24 cm"
+        "28°",
+        "118°",
+        "62°",
+        "124°"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The angle between a tangent and a chord equals the angle in the alternate segment.\nStep-by-Step Solution: By the alternate segment theorem the angle is 62 degrees.\nShortcut: This is an equality, not a supplement.\nExam Trap: Subtracting from 180 gives 118, which is the interior angle on the tangent line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q15": {
       "id": "geo-cir-m1-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle in the first quadrant touches both coordinate axes. Its centre lies on 2x+y=24. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "Two tangents from an external point P touch a circle at A and B, with PA = 8 cm. A third tangent touches the circle at C and meets PA at X and PB at Y. Find the perimeter of triangle PXY.",
       "options": [
-        "8 units",
-        "10 units",
-        "6 units",
-        "16 units"
+        "8 cm",
+        "12 cm",
+        "16 cm",
+        "32 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: A circle tangent to both axes in the first quadrant has centre (r,r).\nStep-by-Step Solution: 2r+r=12k, so r=4k.\nShortcut: Substitute x=y=r.\nExam Trap: Using centre coordinates (0,r) rather than (r,r).",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: From each external vertex the two tangents are equal, so the three pairs cancel into twice PA.\nStep-by-Step Solution: XA = XC and YB = YC, so the perimeter is PX + XC + CY + YP = PA + PB = 16 cm.\nShortcut: Every tangent length appears twice in the perimeter.\nExam Trap: The perimeter is twice the tangent from P, whatever the third tangent does.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q16": {
       "id": "geo-cir-m1-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of radius 28 cm has central angle 90°. Using π=22/7, find its area.",
+      "qtype": "mcq",
+      "prompt": "A circle is inscribed in a triangle with sides 13 cm, 14 cm and 15 cm. Find its radius.",
       "options": [
-        "618 cm²",
-        "614 cm²",
-        "1232 cm²",
-        "616 cm²"
+        "2 cm",
+        "4 cm",
+        "6 cm",
+        "8 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: A sector is the same fraction of a circle’s area as its angle is of 360°.\nStep-by-Step Solution: Area=(90/360)×(22/7)×(14k)²=154k².\nShortcut: One quarter of πr².\nExam Trap: Using the full circle area.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The inradius is the area divided by the semi-perimeter.\nStep-by-Step Solution: The area is 84 and s = 21, so r = 4 cm.\nShortcut: Heron's formula first, then one division.\nExam Trap: Dividing by the full perimeter rather than the semi-perimeter halves the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q17": {
       "id": "geo-cir-m1-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=80° and angle C=(2x+10)°, find x.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has legs 9 cm and 12 cm. Find the radius of its circumcircle.",
       "options": [
-        "47 °",
-        "43 °",
-        "45 °",
-        "90 °"
+        "7.5 cm",
+        "15 cm",
+        "10.5 cm",
+        "7.2 cm"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The circumcircle of a right triangle has the hypotenuse as a diameter.\nStep-by-Step Solution: The hypotenuse is 15, so the radius is 7.5 cm.\nShortcut: Half the hypotenuse, not half the sum of the legs.\nExam Trap: The full hypotenuse is the diameter, twice the radius.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q18": {
       "id": "geo-cir-m1-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord of a circle of radius 26 cm lies 10 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "A circle in the first quadrant touches both coordinate axes and its centre lies on 2x + y = 24. Find its radius.",
       "options": [
-        "50 cm",
-        "48 cm",
-        "46 cm",
-        "96 cm"
+        "12 units",
+        "6 units",
+        "24 units",
+        "8 units"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: The perpendicular from the centre bisects a chord.\nStep-by-Step Solution: Half-chord=√[(13k)²−(5k)²]=12k; full chord=24k.\nShortcut: Use the 5-12-13 right triangle.\nExam Trap: Reporting half the chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Touching both axes puts the centre at (r, r), so substitute and solve.\nStep-by-Step Solution: 2r + r = 24, so r = 8.\nShortcut: The two coordinates of the centre are equal, which is the whole trick.\nExam Trap: Dividing by 2 ignores one of the two terms.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q19": {
       "id": "geo-cir-m1-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 28 cm has a 90° arc. Using π=22/7, find the arc length.",
+      "qtype": "mcq",
+      "prompt": "Find the length of the tangent from the point (13, 0) to the circle with centre (0, 0) and radius 5.",
       "options": [
-        "44 cm",
-        "46 cm",
-        "42 cm",
-        "88 cm"
+        "13.9284",
+        "12",
+        "3.75",
+        "5"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The tangent, the radius to the point of contact and the line to the centre form a right triangle.\nStep-by-Step Solution: The distance to the centre is 13, so the tangent is sqrt(13^2 - 5^2) = 12.\nShortcut: Use Pythagoras with the radius as the leg, not the hypotenuse.\nExam Trap: Adding the radius square gives a right triangle that does not exist.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q20": {
       "id": "geo-cir-m1-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=16 cm, find PB.",
+      "qtype": "mcq",
+      "prompt": "The circle x^2 + y^2 - 6x - 8y + 21 = 0 has radius",
       "options": [
-        "18 cm",
-        "14 cm",
-        "32 cm",
-        "16 cm"
+        "3.5",
+        "2",
+        "21",
+        "-14"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Complete both squares; the right-hand side after completion is the square of the radius.\nStep-by-Step Solution: (x - 3)^2 + (y - 4)^2 = 4, so the radius is 2.\nShortcut: Halve the coefficients of x and y to read the centre.\nExam Trap: Using the constant term as the radius ignores the centre offset.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q21": {
       "id": "geo-cir-m1-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=45 cm and a secant has external segment PA=27 cm. Find the full secant length PB.",
+      "qtype": "mcq",
+      "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 14 cm, find the length of the chord.",
       "options": [
-        "77 cm",
-        "73 cm",
-        "150 cm",
-        "75 cm"
+        "19.799 cm",
+        "14 cm",
+        "9.8995 cm",
+        "28 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: A right angle at the centre makes the two radii perpendicular, so the chord is the hypotenuse.\nStep-by-Step Solution: The chord is sqrt(14^2 + 14^2) = 14 sqrt 2, about 19.799 cm.\nShortcut: The chord of a right angle at the centre is the radius times the square root of two.\nExam Trap: The radius itself is the side of the right triangle, not its hypotenuse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q22": {
       "id": "geo-cir-m1-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles have radii 39 cm and 15 cm and centres 51 cm apart. Find the length of their common external tangent segment.",
+      "qtype": "mcq",
+      "prompt": "A ring is bounded by two concentric circles of radii 14 cm and 7 cm. Using pi = 22/7, find the area of the ring.",
       "options": [
-        "47 cm",
-        "43 cm",
-        "45 cm",
-        "90 cm"
+        "616 cm²",
+        "462 cm²",
+        "154 cm²",
+        "770 cm²"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Common external tangent length is √[d²−(R−r)²].\nStep-by-Step Solution: L=√[(17k)²−(8k)²]=15k.\nShortcut: Use the right triangle with legs L and radius difference.\nExam Trap: Using R+r for the external tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Subtract the inner area from the outer, which factors as pi times the difference of squares.\nStep-by-Step Solution: 22/7 x (14^2 - 7^2) = 462 cm².\nShortcut: Factor the difference of squares rather than computing both areas.\nExam Trap: Adding the squares gives the area the two circles would have side by side.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q23": {
       "id": "geo-cir-m1-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 30 cm. A chord is 18 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "Two circles of radii 25 cm and 17 cm intersect, and their centres are 28 cm apart. Find the length of their common chord.",
       "options": [
-        "50 cm",
-        "48 cm",
-        "46 cm",
-        "96 cm"
+        "60 cm",
+        "30 cm",
+        "15 cm",
+        "14 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: Drop a perpendicular to the common chord and use two right triangles sharing a leg.\nStep-by-Step Solution: The common chord is bisected by the line of centres, and Pythagoras on each half gives 30 cm.\nShortcut: The chord is twice the half-chord, so double at the very end.\nExam Trap: Reporting the half-chord answers half the question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q24": {
       "id": "geo-cir-m1-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=12 cm, PB=27 cm, and CP=18 cm. Find PD.",
+      "qtype": "mcq",
+      "prompt": "Two circles have radii 4 cm and 10 cm and their centres are 8 cm apart. How many common tangents do they have?",
       "options": [
-        "18 cm",
-        "20 cm",
-        "16 cm",
-        "36 cm"
+        "1",
+        "4",
+        "2",
+        "3"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Count from where the centre distance falls relative to the sum and the difference of the radii.\nStep-by-Step Solution: The centres are 8 apart, between |4 - 10| = 6 and 14, so the circles overlap and only the two direct tangents exist.\nShortcut: Overlapping circles: the two direct tangents survive, the transverse pair does not.\nExam Trap: Four tangents need the circles to be completely clear of each other.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q25": {
       "id": "geo-cir-m1-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle in the first quadrant touches both coordinate axes. Its centre lies on 2x+y=36. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "P is inside a circle and two chords through P have parts 3 cm and 4 cm on one chord and 6 cm on the other. Find the missing part.",
       "options": [
-        "14 units",
-        "10 units",
-        "24 units",
-        "12 units"
+        "13 cm",
+        "2 cm",
+        "1 cm",
+        "4.5 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: A circle tangent to both axes in the first quadrant has centre (r,r).\nStep-by-Step Solution: 2r+r=12k, so r=4k.\nShortcut: Substitute x=y=r.\nExam Trap: Using centre coordinates (0,r) rather than (r,r).",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The intersecting chords theorem holds for a point inside the circle too.\nStep-by-Step Solution: 3 x 4 = 6 x x, so x = 2 cm.\nShortcut: The products match even when the point is inside, so the same division works.\nExam Trap: Adding the two parts is the chord length, not the missing piece.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q26": {
       "id": "geo-cir-m1-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of radius 42 cm has central angle 90°. Using π=22/7, find its area.",
-      "answerText": "1386",
-      "explanation": "Key Concept: A sector is the same fraction of a circle’s area as its angle is of 360°.\nStep-by-Step Solution: Area=(90/360)×(22/7)×(14k)²=154k².\nShortcut: One quarter of πr².\nExam Trap: Using the full circle area.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A sector of a circle of radius 14 cm has central angle 90 degrees. Using pi = 22/7, give its area.",
+      "answerText": "154",
+      "explanation": "Key Concept: Scale the full circle by the angle fraction.\nStep-by-Step Solution: (90/360) x 22/7 x 14^2 = 154 cm².\nShortcut: Cancel the 7 against the radius before multiplying.\nExam Trap: Using the whole circle's area forgets the angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q27": {
       "id": "geo-cir-m1-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=85° and angle C=(2x+10)°, find x.",
-      "answerText": "42.5",
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A chord of a circle of radius 13 cm lies 5 cm from the centre. Give the chord's length.",
+      "answerText": "24",
+      "explanation": "Key Concept: The perpendicular from the centre bisects the chord.\nStep-by-Step Solution: Half the chord is 12, so the chord is 24 cm.\nShortcut: Double the half-chord.\nExam Trap: Reporting the half-chord answers half the question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q28": {
       "id": "geo-cir-m1-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord of a circle of radius 39 cm lies 15 cm from the centre. Find the chord length.",
-      "answerText": "72",
-      "explanation": "Key Concept: The perpendicular from the centre bisects a chord.\nStep-by-Step Solution: Half-chord=√[(13k)²−(5k)²]=12k; full chord=24k.\nShortcut: Use the 5-12-13 right triangle.\nExam Trap: Reporting half the chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "From an external point P, a tangent PT is 15 cm and a secant through P has external segment PA = 9 cm. Give PB.",
+      "answerText": "25",
+      "explanation": "Key Concept: Tangent squared equals external segment times the whole secant.\nStep-by-Step Solution: 15^2 / 9 = 25 cm.\nShortcut: The tangent is the geometric mean of the two secant lengths.\nExam Trap: Dividing by PA is right; dividing by PB is circular.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q29": {
       "id": "geo-cir-m1-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 42 cm has a 90° arc. Using π=22/7, find the arc length.",
-      "answerText": "66",
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Two circles have radii 13 cm and 5 cm and their centres are 17 cm apart. Give the length of a direct common tangent.",
+      "answerText": "15",
+      "explanation": "Key Concept: The right triangle has the centre distance as hypotenuse and the difference of the radii as a leg.\nStep-by-Step Solution: sqrt(17^2 - 8^2) = 15 cm.\nShortcut: Difference of radii for a direct tangent.\nExam Trap: The sum of the radii belongs to the transverse tangent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m1-q30": {
       "id": "geo-cir-m1-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=24 cm, find PB.",
-      "answerText": "24",
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "ABCD is a cyclic quadrilateral with angle A = 75 degrees and angle C = (2x + 10) degrees. Give x.",
+      "answerText": "47.5",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x = 95, so x = 47.5.\nShortcut: Form the equation straight from the supplement.\nExam Trap: Setting the two angles equal instead of supplementary is the usual error.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q01": {
       "id": "geo-cir-m2-q01",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord of length 48 cm lies 7 cm from the centre of a circle. Find the radius, in cm.",
+      "qtype": "mcq",
+      "prompt": "From an external point P, a tangent PT is 20 cm and a secant meets the circle at A and B, with PA = 10 cm. Find PB.",
       "options": [
-        "26",
-        "24",
-        "31",
-        "25"
+        "80 cm",
+        "10 cm",
+        "40 cm",
+        "30 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The perpendicular from the centre bisects a chord, so centre, midpoint and chord end form a right triangle with the radius as hypotenuse.\nStep-by-Step Solution: Half the chord is 24 cm and the distance from the centre is 7 cm, so r² = 24² + 7² = 576 + 49 = 625 and r = 25 cm.\nShortcut: Recognise 7–24–25 as a Pythagorean triple and skip the arithmetic.\nExam Trap: Using the full chord length 48 in the Pythagoras step instead of its half.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The tangent squared equals the external segment times the whole secant.\nStep-by-Step Solution: 20^2 = 10 x PB, so PB = 40.\nShortcut: Solve for the whole secant, not for the internal part AB.\nExam Trap: Reporting the external segment answers PA, which is already given.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q02": {
       "id": "geo-cir-m2-q02",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles of radii 9 cm and 4 cm touch externally. Find the length of a direct common tangent, in cm.",
+      "qtype": "mcq",
+      "prompt": "From an external point P, a secant meets a circle at A and B with PA = 9 cm and PB = 25 cm. Find the length of the tangent from P.",
       "options": [
-        "12",
-        "13",
-        "10",
-        "6"
+        "15 cm",
+        "16 cm",
+        "17 cm",
+        "34 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: For a direct common tangent of two externally touching circles, length² = d² − (r₁ − r₂)².\nStep-by-Step Solution: External touching puts the centres 9 + 4 = 13 cm apart. The direct tangent has length √(13² − (9 − 4)²) = √(169 − 25) = √144 = 12 cm.\nShortcut: Distance between centres of touching circles is the sum of the radii.\nExam Trap: Using r₁ + r₂ instead of r₁ − r₂ inside the root, which would give 0.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The tangent is the geometric mean of the external segment and the whole secant.\nStep-by-Step Solution: PT^2 = 9 x 25 = 225, so PT = 15.\nShortcut: Square root last; do not average the two lengths.\nExam Trap: The difference of the segments is the internal part AB, not the tangent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q03": {
       "id": "geo-cir-m2-q03",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of radius 42 cm has central angle 90°. Using π=22/7, find its area.",
+      "qtype": "mcq",
+      "prompt": "A circle has radius 25 cm. A chord is 7 cm from the centre. Find the chord's length.",
       "options": [
-        "1388 cm²",
-        "1386 cm²",
-        "1384 cm²",
-        "2772 cm²"
+        "48 cm",
+        "24 cm",
+        "25 cm",
+        "32 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: A sector is the same fraction of a circle’s area as its angle is of 360°.\nStep-by-Step Solution: Area=(90/360)×(22/7)×(14k)²=154k².\nShortcut: One quarter of πr².\nExam Trap: Using the full circle area.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: The perpendicular from the centre bisects the chord, giving a right triangle.\nStep-by-Step Solution: Half the chord is sqrt(25^2 - 7^2) = 24, so the chord is 48.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q04": {
       "id": "geo-cir-m2-q04",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=85° and angle C=(2x+10)°, find x.",
+      "qtype": "mcq",
+      "prompt": "A chord of length 136 cm is drawn in a circle of radius 85 cm. How far is the chord from the centre?",
       "options": [
-        "42.5 °",
-        "44.5 °",
-        "40.5 °",
-        "85 °"
+        "68 cm",
+        "108.8531 cm",
+        "17 cm",
+        "51 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Half the chord with the radius forms a right triangle whose third side is the distance.\nStep-by-Step Solution: sqrt(85^2 - 68^2) = 51 cm.\nShortcut: Halve the chord before squaring.\nExam Trap: Adding the squares instead of subtracting gives a distance larger than the radius.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q05": {
       "id": "geo-cir-m2-q05",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced · Hardening pass",
-      "prompt": "From P, a tangent to a circle has length 24 cm. A secant through P has external segment 16 cm. Find the internal part of the secant.",
+      "qtype": "mcq",
+      "prompt": "Two chords intersect inside a circle. One chord is split into 10 cm and 21 cm; the other into 14 cm and a second part. Find the second part.",
       "options": [
-        "23 cm",
-        "20 cm",
-        "18 cm",
-        "40 cm"
+        "17 cm",
+        "20/3 cm",
+        "2940 cm",
+        "15 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Power of a point: tangent²=external×whole secant.\nStep-by-Step Solution: Whole secant=(12k)²/(8k)=18k; internal part=18k−8k=10k.\nShortcut: Find the whole secant first, then subtract the external segment.\nExam Trap: Reporting the whole secant instead of its internal portion.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: For two chords meeting inside a circle, the products of the parts are equal.\nStep-by-Step Solution: 10 x 21 = 14 x x, so x = 15 cm.\nShortcut: Multiply across each chord, then divide by the known part.\nExam Trap: Multiplying all three known numbers leaves a quantity with no meaning.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q06": {
       "id": "geo-cir-m2-q06",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 42 cm has a 90° arc. Using π=22/7, find the arc length.",
+      "qtype": "mcq",
+      "prompt": "Two circles have radii 25 cm and 7 cm and their centres are 30 cm apart. Find the length of a direct common tangent.",
       "options": [
-        "68 cm",
-        "64 cm",
-        "66 cm",
-        "132 cm"
+        "32 cm",
+        "24 cm",
+        "27 cm",
+        "12 cm"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The direct common tangent, the radii difference and the centre distance form a right triangle.\nStep-by-Step Solution: sqrt(30^2 - 18^2) = 24 cm.\nShortcut: Direct tangents use the difference of the radii; transverse tangents use the sum.\nExam Trap: Using the sum gives the transverse tangent, which is shorter and only exists when the circles are apart.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q07": {
       "id": "geo-cir-m2-q07",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=24 cm, find PB.",
+      "qtype": "mcq",
+      "prompt": "Two circles have radii 18 cm and 6 cm and their centres are 30 cm apart. Find the length of a transverse common tangent.",
       "options": [
-        "26 cm",
+        "27.4955 cm",
         "24 cm",
-        "22 cm",
-        "48 cm"
+        "18 cm",
+        "6 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: For the transverse tangent the radii add, and the right triangle has that sum as one leg.\nStep-by-Step Solution: sqrt(30^2 - 24^2) = 18 cm.\nShortcut: Sum for transverse, difference for direct - the usual way to lose the mark.\nExam Trap: Using the difference gives the direct tangent, which is longer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q08": {
       "id": "geo-cir-m2-q08",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle is inscribed in a triangle with sides 13 cm, 14 cm and 15 cm. Find the radius of the circle, in cm.",
+      "qtype": "mcq",
+      "prompt": "A sector of a circle has radius 21 cm and central angle 120 degrees. Using pi = 22/7, find its area.",
       "options": [
-        "3.50",
-        "4",
-        "5",
-        "6"
+        "462 cm²",
+        "220.5 cm²",
+        "924 cm²",
+        "1386 cm²"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Inradius r = area / semiperimeter works for every triangle, so find the area with Heron first.\nStep-by-Step Solution: s = (13 + 14 + 15)/2 = 21, so area = √(21 × 8 × 7 × 6) = √7056 = 84 cm². Then r = 84 / 21 = 4 cm.\nShortcut: Heron gives √(21 × 8 × 7 × 6) quickly because 21 × 8 = 168 and 7 × 6 = 42.\nExam Trap: Dividing the area by the full perimeter (42) instead of the semiperimeter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: A sector is the same fraction of the circle as its angle is of 360 degrees.\nStep-by-Step Solution: (120/360) x 22/7 x 21^2 = 462.\nShortcut: Cancel 22/7 against the square of the radius first, which is why the radii are multiples of 7.\nExam Trap: Using the full circle's area forgets the fraction.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q09": {
       "id": "geo-cir-m2-q09",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents are drawn from an external point to a circle of radius 12 cm, and each tangent is 16 cm long. Find the distance of the point from the centre, in cm.",
+      "qtype": "mcq",
+      "prompt": "A circle of radius 35 cm has an arc subtending 72 degrees at the centre. Using pi = 22/7, find the arc length.",
       "options": [
-        "14",
-        "28",
-        "20",
-        "4"
+        "770 cm",
+        "220 cm",
+        "110 cm",
+        "44 cm"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: A tangent is perpendicular to the radius at the point of contact, so the radius, the tangent and the line to the centre form a right triangle.\nStep-by-Step Solution: The tangent is perpendicular to the radius, giving a right triangle with legs 12 cm and 16 cm. The distance to the centre is the hypotenuse: √(144 + 256) = √400 = 20 cm.\nShortcut: Both tangents from one external point are equal in length, so the triangle is fixed.\nExam Trap: Subtracting the squares instead of adding them, which gives √(256 − 144) = 4√7.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: An arc is the same fraction of the circumference as its angle is of 360 degrees.\nStep-by-Step Solution: (72/360) x 2 x 22/7 x 35 = 44 cm.\nShortcut: The circumference you scale is 2 pi r, not pi r squared.\nExam Trap: Scaling the area instead of the circumference is the standard slip here.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q10": {
       "id": "geo-cir-m2-q10",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "AB is a diameter of a circle and C is a point on the circle with ∠ABC = 35°. Find ∠BAC.",
+      "qtype": "mcq",
+      "prompt": "A chord subtends a right angle at the centre of a circle of radius 14 cm. Using pi = 22/7, find the area of the minor segment.",
       "options": [
-        "55",
-        "35",
-        "45",
-        "65"
+        "98 cm²",
+        "56 cm²",
+        "252 cm²",
+        "154 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: An angle subtended by a diameter at the circumference is 90° (angle in a semicircle).\nStep-by-Step Solution: Since AB is a diameter, ∠ACB = 90°. The angles of triangle ABC add to 180°, so ∠BAC = 180° − 90° − 35° = 55°.\nShortcut: Spot the diameter, write down 90°, then subtract the other two angles.\nExam Trap: Assuming ∠BAC equals ∠ABC because the figure looks symmetric.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: A segment is the sector minus the isosceles triangle formed by the two radii and the chord.\nStep-by-Step Solution: The sector is 154 and the triangle is 98, so the segment is 56.\nShortcut: Subtract; the triangle is always inside the sector.\nExam Trap: The sector area alone is the answer to a different question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q11": {
       "id": "geo-cir-m2-q11",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=16 cm, PB=36 cm, and CP=24 cm. Find PD.",
+      "qtype": "mcq",
+      "prompt": "ABCD is a cyclic quadrilateral with angle A = 95 degrees and angle C = (2x + 10) degrees. Find x.",
       "options": [
-        "26 cm",
-        "22 cm",
-        "24 cm",
-        "48 cm"
+        "42.5°",
+        "75°",
+        "127.5°",
+        "37.5°"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral sum to 180 degrees.\nStep-by-Step Solution: 95 + 2x + 10 = 180, so 2x = 75 and x = 75/2.\nShortcut: The two angles are supplementary, not equal.\nExam Trap: Using 360 instead of 180 is right for the whole quadrilateral, not for one pair.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q12": {
       "id": "geo-cir-m2-q12",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle in the first quadrant touches both coordinate axes. Its centre lies on 2x+y=48. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "AB is a diameter of a circle and C lies on the circle with angle ABC = 52 degrees. Find angle BAC.",
       "options": [
-        "18 units",
-        "16 units",
-        "14 units",
-        "32 units"
+        "142°",
+        "38°",
+        "128°",
+        "52°"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A circle tangent to both axes in the first quadrant has centre (r,r).\nStep-by-Step Solution: 2r+r=12k, so r=4k.\nShortcut: Substitute x=y=r.\nExam Trap: Using centre coordinates (0,r) rather than (r,r).",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: An angle in a semicircle is a right angle, so triangle ABC is right-angled at C.\nStep-by-Step Solution: Angle ACB = 90, so angle BAC = 180 - 90 - 52 = 38 degrees.\nShortcut: Find the right angle first, then use the angle sum of the triangle.\nExam Trap: Subtracting from 180 alone ignores the right angle at C.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q13": {
       "id": "geo-cir-m2-q13",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of radius 56 cm has central angle 90°. Using π=22/7, find its area.",
+      "qtype": "mcq",
+      "prompt": "An arc of a circle subtends 68 degrees at the circumference. What angle does it subtend at the centre?",
       "options": [
-        "2464 cm²",
-        "2466 cm²",
-        "2462 cm²",
-        "4928 cm²"
+        "112°",
+        "34°",
+        "68°",
+        "136°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: A sector is the same fraction of a circle’s area as its angle is of 360°.\nStep-by-Step Solution: Area=(90/360)×(22/7)×(14k)²=154k².\nShortcut: One quarter of πr².\nExam Trap: Using the full circle area.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The angle at the centre is twice the angle at the circumference standing on the same arc.\nStep-by-Step Solution: 2 x 68 = 136 degrees.\nShortcut: Centre is double the circumference, never the other way round.\nExam Trap: Halving gives the circumference angle from the centre one, which is the reverse question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q14": {
       "id": "geo-cir-m2-q14",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=90° and angle C=(2x+10)°, find x.",
+      "qtype": "mcq",
+      "prompt": "A tangent touches a circle at A, and a chord AB makes 41 degrees with the tangent. What is the angle the chord subtends in the alternate segment?",
       "options": [
-        "42 °",
-        "38 °",
-        "80 °",
-        "40 °"
+        "139°",
+        "49°",
+        "82°",
+        "41°"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The angle between a tangent and a chord equals the angle in the alternate segment.\nStep-by-Step Solution: By the alternate segment theorem the angle is 41 degrees.\nShortcut: This is an equality, not a supplement.\nExam Trap: Subtracting from 180 gives 139, which is the interior angle on the tangent line.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q15": {
       "id": "geo-cir-m2-q15",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord of a circle of radius 52 cm lies 20 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "Two tangents from an external point P touch a circle at A and B, with PA = 12 cm. A third tangent touches the circle at C and meets PA at X and PB at Y. Find the perimeter of triangle PXY.",
       "options": [
-        "98 cm",
-        "94 cm",
-        "96 cm",
-        "192 cm"
+        "24 cm",
+        "18 cm",
+        "12 cm",
+        "48 cm"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The perpendicular from the centre bisects a chord.\nStep-by-Step Solution: Half-chord=√[(13k)²−(5k)²]=12k; full chord=24k.\nShortcut: Use the 5-12-13 right triangle.\nExam Trap: Reporting half the chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: From each external vertex the two tangents are equal, so the three pairs cancel into twice PA.\nStep-by-Step Solution: XA = XC and YB = YC, so the perimeter is PX + XC + CY + YP = PA + PB = 24 cm.\nShortcut: Every tangent length appears twice in the perimeter.\nExam Trap: The perimeter is twice the tangent from P, whatever the third tangent does.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q16": {
       "id": "geo-cir-m2-q16",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 56 cm has a 90° arc. Using π=22/7, find the arc length.",
+      "qtype": "mcq",
+      "prompt": "A circle is inscribed in a triangle with sides 10 cm, 17 cm and 21 cm. Find its radius.",
       "options": [
-        "90 cm",
-        "88 cm",
-        "86 cm",
-        "176 cm"
+        "7 cm",
+        "6 cm",
+        "3.5 cm",
+        "2 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: The inradius is the area divided by the semi-perimeter.\nStep-by-Step Solution: The area is 84 and s = 24, so r = 3.5 cm.\nShortcut: Heron's formula first, then one division.\nExam Trap: Dividing by the full perimeter rather than the semi-perimeter halves the answer.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q17": {
       "id": "geo-cir-m2-q17",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=32 cm, find PB.",
+      "qtype": "mcq",
+      "prompt": "A right triangle has legs 7 cm and 24 cm. Find the radius of its circumcircle.",
       "options": [
-        "32 cm",
-        "34 cm",
-        "30 cm",
-        "64 cm"
+        "6.72 cm",
+        "12.5 cm",
+        "25 cm",
+        "15.5 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: The circumcircle of a right triangle has the hypotenuse as a diameter.\nStep-by-Step Solution: The hypotenuse is 25, so the radius is 12.5 cm.\nShortcut: Half the hypotenuse, not half the sum of the legs.\nExam Trap: The full hypotenuse is the diameter, twice the radius.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q18": {
       "id": "geo-cir-m2-q18",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=60 cm and a secant has external segment PA=36 cm. Find the full secant length PB.",
+      "qtype": "mcq",
+      "prompt": "A circle in the first quadrant touches both coordinate axes and its centre lies on 2x + y = 36. Find its radius.",
       "options": [
-        "102 cm",
-        "98 cm",
-        "200 cm",
-        "100 cm"
+        "12 units",
+        "36 units",
+        "9 units",
+        "18 units"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 0,
+      "explanation": "Key Concept: Touching both axes puts the centre at (r, r), so substitute and solve.\nStep-by-Step Solution: 2r + r = 36, so r = 12.\nShortcut: The two coordinates of the centre are equal, which is the whole trick.\nExam Trap: Dividing by 2 ignores one of the two terms.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q19": {
       "id": "geo-cir-m2-q19",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles have radii 52 cm and 20 cm and centres 68 cm apart. Find the length of their common external tangent segment.",
+      "qtype": "mcq",
+      "prompt": "Find the length of the tangent from the point (25, 0) to the circle with centre (0, 0) and radius 7.",
       "options": [
-        "62 cm",
-        "58 cm",
-        "60 cm",
-        "120 cm"
+        "7",
+        "5.25",
+        "25.9615",
+        "24"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Common external tangent length is √[d²−(R−r)²].\nStep-by-Step Solution: L=√[(17k)²−(8k)²]=15k.\nShortcut: Use the right triangle with legs L and radius difference.\nExam Trap: Using R+r for the external tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: The tangent, the radius to the point of contact and the line to the centre form a right triangle.\nStep-by-Step Solution: The distance to the centre is 25, so the tangent is sqrt(25^2 - 7^2) = 24.\nShortcut: Use Pythagoras with the radius as the leg, not the hypotenuse.\nExam Trap: Adding the radius square gives a right triangle that does not exist.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q20": {
       "id": "geo-cir-m2-q20",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 40 cm. A chord is 24 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "The circle x^2 + y^2 - 10x - 24y + 160 = 0 has radius",
       "options": [
-        "66 cm",
-        "64 cm",
-        "62 cm",
-        "128 cm"
+        "-143",
+        "8.5",
+        "3",
+        "160"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Complete both squares; the right-hand side after completion is the square of the radius.\nStep-by-Step Solution: (x - 5)^2 + (y - 12)^2 = 9, so the radius is 3.\nShortcut: Halve the coefficients of x and y to read the centre.\nExam Trap: Using the constant term as the radius ignores the centre offset.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q21": {
       "id": "geo-cir-m2-q21",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Chords AB and CD intersect at P. AP=20 cm, PB=45 cm, and CP=30 cm. Find PD.",
+      "qtype": "mcq",
+      "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 20 cm, find the length of the chord.",
       "options": [
-        "32 cm",
-        "30 cm",
-        "28 cm",
-        "60 cm"
+        "20 cm",
+        "40 cm",
+        "14.1421 cm",
+        "28.2843 cm"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Intersecting chords satisfy AP·PB=CP·PD.\nStep-by-Step Solution: PD=(4k·9k)/(6k)=6k.\nShortcut: Equate the two chord products.\nExam Trap: Using sums rather than products.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: A right angle at the centre makes the two radii perpendicular, so the chord is the hypotenuse.\nStep-by-Step Solution: The chord is sqrt(20^2 + 20^2) = 20 sqrt 2, about 28.284 cm.\nShortcut: The chord of a right angle at the centre is the radius times the square root of two.\nExam Trap: The radius itself is the side of the right triangle, not its hypotenuse.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q22": {
       "id": "geo-cir-m2-q22",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle in the first quadrant touches both coordinate axes. Its centre lies on 2x+y=60. Find its radius.",
+      "qtype": "mcq",
+      "prompt": "A ring is bounded by two concentric circles of radii 21 cm and 14 cm. Using pi = 22/7, find the area of the ring.",
       "options": [
-        "20 units",
-        "22 units",
-        "18 units",
-        "40 units"
+        "1386 cm²",
+        "770 cm²",
+        "2002 cm²",
+        "154 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: A circle tangent to both axes in the first quadrant has centre (r,r).\nStep-by-Step Solution: 2r+r=12k, so r=4k.\nShortcut: Substitute x=y=r.\nExam Trap: Using centre coordinates (0,r) rather than (r,r).",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 1,
+      "explanation": "Key Concept: Subtract the inner area from the outer, which factors as pi times the difference of squares.\nStep-by-Step Solution: 22/7 x (21^2 - 14^2) = 770 cm².\nShortcut: Factor the difference of squares rather than computing both areas.\nExam Trap: Adding the squares gives the area the two circles would have side by side.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q23": {
       "id": "geo-cir-m2-q23",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A sector of radius 70 cm has central angle 90°. Using π=22/7, find its area.",
+      "qtype": "mcq",
+      "prompt": "Two circles of radii 17 cm and 10 cm intersect, and their centres are 21 cm apart. Find the length of their common chord.",
       "options": [
-        "3852 cm²",
-        "3848 cm²",
-        "7700 cm²",
-        "3850 cm²"
+        "32 cm",
+        "8 cm",
+        "16 cm",
+        "6 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: A sector is the same fraction of a circle’s area as its angle is of 360°.\nStep-by-Step Solution: Area=(90/360)×(22/7)×(14k)²=154k².\nShortcut: One quarter of πr².\nExam Trap: Using the full circle area.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 2,
+      "explanation": "Key Concept: Drop a perpendicular to the common chord and use two right triangles sharing a leg.\nStep-by-Step Solution: The common chord is bisected by the line of centres, and Pythagoras on each half gives 16 cm.\nShortcut: The chord is twice the half-chord, so double at the very end.\nExam Trap: Reporting the half-chord answers half the question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q24": {
       "id": "geo-cir-m2-q24",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "ABCD is cyclic. If angle A=95° and angle C=(2x+10)°, find x.",
+      "qtype": "mcq",
+      "prompt": "Two circles have radii 9 cm and 4 cm and their centres are 10 cm apart. How many common tangents do they have?",
       "options": [
-        "39.5 °",
-        "35.5 °",
-        "37.5 °",
-        "75 °"
+        "1",
+        "4",
+        "3",
+        "2"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x+10=180−(70+5k); hence x=(100−5k)/2.\nShortcut: Set opposite angles to 180°.\nExam Trap: Treating opposite angles as equal.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "answer": 3,
+      "explanation": "Key Concept: Count from where the centre distance falls relative to the sum and the difference of the radii.\nStep-by-Step Solution: The centres are 10 apart, between |9 - 4| = 5 and 13, so the circles overlap and only the two direct tangents exist.\nShortcut: Overlapping circles: the two direct tangents survive, the transverse pair does not.\nExam Trap: Four tangents need the circles to be completely clear of each other.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q25": {
       "id": "geo-cir-m2-q25",
-      "section": "QA",
-      "qtype": "mcq",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A chord of a circle of radius 65 cm lies 25 cm from the centre. Find the chord length.",
+      "qtype": "mcq",
+      "prompt": "P is inside a circle and two chords through P have parts 5 cm and 6 cm on one chord and 9 cm on the other. Find the missing part.",
       "options": [
-        "122 cm",
-        "120 cm",
-        "118 cm",
-        "240 cm"
+        "2 cm",
+        "10/3 cm",
+        "7.5 cm",
+        "20 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The perpendicular from the centre bisects a chord.\nStep-by-Step Solution: Half-chord=√[(13k)²−(5k)²]=12k; full chord=24k.\nShortcut: Use the 5-12-13 right triangle.\nExam Trap: Reporting half the chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "explanation": "Key Concept: The intersecting chords theorem holds for a point inside the circle too.\nStep-by-Step Solution: 5 x 6 = 9 x x, so x = 10/3 cm.\nShortcut: The products match even when the point is inside, so the same division works.\nExam Trap: Adding the two parts is the chord length, not the missing piece.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q26": {
       "id": "geo-cir-m2-q26",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 70 cm has a 90° arc. Using π=22/7, find the arc length.",
-      "answerText": "110",
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A sector of a circle of radius 21 cm has central angle 120 degrees. Using pi = 22/7, give its area.",
+      "answerText": "462",
+      "explanation": "Key Concept: Scale the full circle by the angle fraction.\nStep-by-Step Solution: (120/360) x 22/7 x 21^2 = 462 cm².\nShortcut: Cancel the 7 against the radius before multiplying.\nExam Trap: Using the whole circle's area forgets the angle.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q27": {
       "id": "geo-cir-m2-q27",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=40 cm, find PB.",
-      "answerText": "40",
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "A chord of a circle of radius 25 cm lies 7 cm from the centre. Give the chord's length.",
+      "answerText": "48",
+      "explanation": "Key Concept: The perpendicular from the centre bisects the chord.\nStep-by-Step Solution: Half the chord is 24, so the chord is 48 cm.\nShortcut: Double the half-chord.\nExam Trap: Reporting the half-chord answers half the question.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q28": {
       "id": "geo-cir-m2-q28",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "From P, tangent PT=75 cm and a secant has external segment PA=45 cm. Find the full secant length PB.",
-      "answerText": "125",
-      "explanation": "Key Concept: Power of a point gives PT²=PA·PB.\nStep-by-Step Solution: PB=(15k)²/(9k)=25k.\nShortcut: Square the tangent, then divide by PA.\nExam Trap: Confusing the full secant with its internal part.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "From an external point P, a tangent PT is 20 cm and a secant through P has external segment PA = 10 cm. Give PB.",
+      "answerText": "40",
+      "explanation": "Key Concept: Tangent squared equals external segment times the whole secant.\nStep-by-Step Solution: 20^2 / 10 = 40 cm.\nShortcut: The tangent is the geometric mean of the two secant lengths.\nExam Trap: Dividing by PA is right; dividing by PB is circular.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q29": {
       "id": "geo-cir-m2-q29",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two circles have radii 65 cm and 25 cm and centres 85 cm apart. Find the length of their common external tangent segment.",
-      "answerText": "75",
-      "explanation": "Key Concept: Common external tangent length is √[d²−(R−r)²].\nStep-by-Step Solution: L=√[(17k)²−(8k)²]=15k.\nShortcut: Use the right triangle with legs L and radius difference.\nExam Trap: Using R+r for the external tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "Two circles have radii 25 cm and 7 cm and their centres are 30 cm apart. Give the length of a direct common tangent.",
+      "answerText": "24",
+      "explanation": "Key Concept: The right triangle has the centre distance as hypotenuse and the difference of the radii as a leg.\nStep-by-Step Solution: sqrt(30^2 - 18^2) = 24 cm.\nShortcut: Difference of radii for a direct tangent.\nExam Trap: The sum of the radii belongs to the transverse tangent.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-cir-m2-q30": {
       "id": "geo-cir-m2-q30",
-      "section": "QA",
-      "qtype": "sa",
       "topic": "Geometry — Circles & Tangency",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 50 cm. A chord is 30 cm from the centre. Find the chord length.",
-      "answerText": "80",
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
-      "tags": [
-        "Geometry",
-        "Geometry — Circles & Tangency",
-        "IIM Indore focus"
-      ]
+      "qtype": "sa",
+      "prompt": "ABCD is a cyclic quadrilateral with angle A = 95 degrees and angle C = (2x + 10) degrees. Give x.",
+      "answerText": "37.5",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x = 75, so x = 37.5.\nShortcut: Form the equation straight from the supplement.\nExam Trap: Setting the two angles equal instead of supplementary is the usual error.",
+      "section": "QA",
+      "difficulty": "IIM Indore focus · Advanced"
     },
     "geo-poly-m1-q01": {
       "id": "geo-poly-m1-q01",
@@ -82995,7 +82395,7 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "8",
         "15",
-        "3/5",
+        "0.6",
         "-2"
       ],
       "answer": 1,
@@ -83405,7 +82805,7 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "9",
         "14/9",
-        "9/2",
+        "4.5",
         "9/14"
       ],
       "answer": 3,
@@ -89861,31 +89261,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-tri-m1-q03",
                     "geo-tri-m1-q04",
                     "geo-tri-m1-q05",
+                    "geo-tri-m1-q26",
                     "geo-tri-m1-q06",
                     "geo-tri-m1-q07",
                     "geo-tri-m1-q08",
                     "geo-tri-m1-q09",
+                    "geo-tri-m1-q27",
                     "geo-tri-m1-q10",
                     "geo-tri-m1-q11",
                     "geo-tri-m1-q12",
                     "geo-tri-m1-q13",
+                    "geo-tri-m1-q28",
                     "geo-tri-m1-q14",
                     "geo-tri-m1-q15",
                     "geo-tri-m1-q16",
                     "geo-tri-m1-q17",
+                    "geo-tri-m1-q29",
                     "geo-tri-m1-q18",
                     "geo-tri-m1-q19",
                     "geo-tri-m1-q20",
                     "geo-tri-m1-q21",
+                    "geo-tri-m1-q30",
                     "geo-tri-m1-q22",
                     "geo-tri-m1-q23",
                     "geo-tri-m1-q24",
-                    "geo-tri-m1-q25",
-                    "geo-tri-m1-q26",
-                    "geo-tri-m1-q27",
-                    "geo-tri-m1-q28",
-                    "geo-tri-m1-q29",
-                    "geo-tri-m1-q30"
+                    "geo-tri-m1-q25"
                   ]
                 }
               ],
@@ -89920,31 +89320,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-tri-m2-q03",
                     "geo-tri-m2-q04",
                     "geo-tri-m2-q05",
+                    "geo-tri-m2-q26",
                     "geo-tri-m2-q06",
                     "geo-tri-m2-q07",
                     "geo-tri-m2-q08",
                     "geo-tri-m2-q09",
+                    "geo-tri-m2-q27",
                     "geo-tri-m2-q10",
                     "geo-tri-m2-q11",
                     "geo-tri-m2-q12",
                     "geo-tri-m2-q13",
+                    "geo-tri-m2-q28",
                     "geo-tri-m2-q14",
                     "geo-tri-m2-q15",
                     "geo-tri-m2-q16",
                     "geo-tri-m2-q17",
+                    "geo-tri-m2-q29",
                     "geo-tri-m2-q18",
                     "geo-tri-m2-q19",
                     "geo-tri-m2-q20",
                     "geo-tri-m2-q21",
+                    "geo-tri-m2-q30",
                     "geo-tri-m2-q22",
                     "geo-tri-m2-q23",
                     "geo-tri-m2-q24",
-                    "geo-tri-m2-q25",
-                    "geo-tri-m2-q26",
-                    "geo-tri-m2-q27",
-                    "geo-tri-m2-q28",
-                    "geo-tri-m2-q29",
-                    "geo-tri-m2-q30"
+                    "geo-tri-m2-q25"
                   ]
                 }
               ],
@@ -89979,31 +89379,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-cir-m1-q03",
                     "geo-cir-m1-q04",
                     "geo-cir-m1-q05",
+                    "geo-cir-m1-q26",
                     "geo-cir-m1-q06",
                     "geo-cir-m1-q07",
                     "geo-cir-m1-q08",
                     "geo-cir-m1-q09",
+                    "geo-cir-m1-q27",
                     "geo-cir-m1-q10",
                     "geo-cir-m1-q11",
                     "geo-cir-m1-q12",
                     "geo-cir-m1-q13",
+                    "geo-cir-m1-q28",
                     "geo-cir-m1-q14",
                     "geo-cir-m1-q15",
                     "geo-cir-m1-q16",
                     "geo-cir-m1-q17",
+                    "geo-cir-m1-q29",
                     "geo-cir-m1-q18",
                     "geo-cir-m1-q19",
                     "geo-cir-m1-q20",
                     "geo-cir-m1-q21",
+                    "geo-cir-m1-q30",
                     "geo-cir-m1-q22",
                     "geo-cir-m1-q23",
                     "geo-cir-m1-q24",
-                    "geo-cir-m1-q25",
-                    "geo-cir-m1-q26",
-                    "geo-cir-m1-q27",
-                    "geo-cir-m1-q28",
-                    "geo-cir-m1-q29",
-                    "geo-cir-m1-q30"
+                    "geo-cir-m1-q25"
                   ]
                 }
               ],
@@ -90038,31 +89438,31 @@ window.ORBIT_MOCK_DATA = {
                     "geo-cir-m2-q03",
                     "geo-cir-m2-q04",
                     "geo-cir-m2-q05",
+                    "geo-cir-m2-q26",
                     "geo-cir-m2-q06",
                     "geo-cir-m2-q07",
                     "geo-cir-m2-q08",
                     "geo-cir-m2-q09",
+                    "geo-cir-m2-q27",
                     "geo-cir-m2-q10",
                     "geo-cir-m2-q11",
                     "geo-cir-m2-q12",
                     "geo-cir-m2-q13",
+                    "geo-cir-m2-q28",
                     "geo-cir-m2-q14",
                     "geo-cir-m2-q15",
                     "geo-cir-m2-q16",
                     "geo-cir-m2-q17",
+                    "geo-cir-m2-q29",
                     "geo-cir-m2-q18",
                     "geo-cir-m2-q19",
                     "geo-cir-m2-q20",
                     "geo-cir-m2-q21",
+                    "geo-cir-m2-q30",
                     "geo-cir-m2-q22",
                     "geo-cir-m2-q23",
                     "geo-cir-m2-q24",
-                    "geo-cir-m2-q25",
-                    "geo-cir-m2-q26",
-                    "geo-cir-m2-q27",
-                    "geo-cir-m2-q28",
-                    "geo-cir-m2-q29",
-                    "geo-cir-m2-q30"
+                    "geo-cir-m2-q25"
                   ]
                 }
               ],

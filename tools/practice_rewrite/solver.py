@@ -1834,6 +1834,457 @@ def _(m):
     b_, c_ = map(int, m.groups())
     return "y >= %d" % (c_ - (b_ // 2) ** 2)
 
+# ---- geometry: triangles --------------------------------------------------- #
+def _heron(a, b, c):
+    s = Fraction(a + b + c, 2)
+    v = s * (s - a) * (s - b) * (s - c)
+    if v < 0:
+        return None
+    return v
+
+
+@rule(r"A triangle has sides (\d+), (\d+) and (\d+) cm\. (?:Find its area|Give its area)\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    v = _heron(a, b_, c)
+    if v is None:
+        return None
+    r = round(float(v) ** 0.5, 6)
+    return int(r) if abs(r - round(r)) < 1e-9 else r
+
+
+@rule(r"A triangle has sides (\d+), (\d+) and (\d+) cm\. Find its inradius\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    v = _heron(a, b_, c)
+    if v is None:
+        return None
+    area = ((float(v) ** 0.5) * 1e9)
+    if abs(area - round(area)) > 1e-3:
+        return None
+    return Fraction(round(area), int(Fraction(a + b_ + c, 2)) * 1000000000)
+
+
+@rule(r"A triangle has sides (\d+), (\d+) and (\d+) cm\. Find the radius of its circumcircle\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    v = _heron(a, b_, c)
+    if v is None:
+        return None
+    area = float(v) ** 0.5
+    if area <= 0:
+        return None
+    return round(a * b_ * c / (4 * area), 6)
+
+
+@rule(r"In a right triangle the altitude to the hypotenuse divides it into segments of (\d+) cm and (\d+) cm\. "
+      r"(?:Find|Give) the altitude\.")
+def _(m):
+    p, q = map(int, m.groups())
+    r = round((p * q) ** 0.5, 6)
+    return int(r) if abs(r - round(r)) < 1e-9 else r
+
+
+@rule(r"In a right triangle the altitude to the hypotenuse divides it into segments of (\d+) cm and (\d+) cm\. "
+      r"Find the longer leg\.")
+def _(m):
+    p, q = map(int, m.groups())
+    return round((((p + q) * q) ** 0.5), 4)
+
+
+@rule(r"An isosceles triangle has equal sides (\d+) cm and base (\d+) cm\. (?:Find|Give) the median to the base\.")
+def _(m):
+    side, base = map(int, m.groups())
+    v = Fraction(4 * side * side - base * base, 4)
+    if v < 0:
+        return None
+    return round(float(v) ** 0.5, 6)
+
+
+@rule(r"An isosceles triangle has equal sides (\d+) cm and base (\d+) cm\. Find the area\.")
+def _(m):
+    side, base = map(int, m.groups())
+    h = Fraction(4 * side * side - base * base, 4)
+    if h < 0:
+        return None
+    return round(base * float(h) ** 0.5 / 2, 6)
+
+
+@rule(r"An isosceles triangle has base (\d+) cm and equal sides (\d+) cm\. Find its height\.")
+def _(m):
+    base, side = map(int, m.groups())
+    h = Fraction(4 * side * side - base * base, 4)
+    if h < 0:
+        return None
+    return round(float(h) ** 0.5, 6)
+
+
+@rule(r"In triangle ABC, AD bisects angle A\. AB : AC = (\d+) : (\d+) and BC = (\d+) cm\. Find BD\.")
+def _(m):
+    p, q, bc = map(int, m.groups())
+    return Fraction(bc * p, p + q)
+
+
+@rule(r"Two similar triangles have corresponding sides in the ratio (\d+) : (\d+)\. The smaller has area "
+      r"(\d+) cm²\. (?:Find|Give) the larger area\.")
+def _(m):
+    r1, r2, small = map(int, m.groups())
+    return Fraction(small * r2 * r2, r1 * r1)
+
+
+@rule(r"Two similar triangles have areas in the ratio (\d+) : (\d+)\. Find the ratio of their perimeters\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    ra, rb = round(a ** 0.5), round(b_ ** 0.5)
+    if ra * ra != a or rb * rb != b_:
+        return None
+    return "%d : %d" % (ra, rb)
+
+
+@rule(r"A right triangle has legs (\d+) cm and (\d+) cm\. Find the hypotenuse\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return (a * a + b_ * b_) ** 0.5
+
+
+@rule(r"A right triangle has legs (\d+) cm and (\d+) cm\. What is its perimeter\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return round(a + b_ + (a * a + b_ * b_) ** 0.5, 6)
+
+
+@rule(r"A right triangle has hypotenuse (\d+) cm and one leg (\d+) cm\. Find the other leg\.")
+def _(m):
+    h, l = map(int, m.groups())
+    v = h * h - l * l
+    if v < 0:
+        return None
+    r = v ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"A triangle of area (\d+) cm² is cut by a cevian into two triangles whose bases on the same line are in "
+      r"the ratio (\d+) : (\d+)\. Find the area of the (smaller|larger) part\.")
+def _(m):
+    total, m1, n1, which = int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)
+    part = max(m1, n1) if which == "larger" else min(m1, n1)
+    return Fraction(total * part, m1 + n1)
+
+
+@rule(r"Two sides of a triangle measure (\d+) cm and (\d+) cm\. What is the largest whole number of "
+      r"centimetres the third side can have\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return a + b_ - 1
+
+
+@rule(r"A triangle has sides (\d+), (\d+) and (\d+) cm\. What kind of triangle is it\?")
+def _(m):
+    a, b_, c = sorted(map(int, m.groups()))
+    lhs, rhs = c * c, a * a + b_ * b_
+    if lhs == rhs:
+        return "right-angled"
+    return "acute-angled" if lhs < rhs else "obtuse-angled"
+
+
+@rule(r"In a triangle, a median of length (\d+) cm is drawn\. The centroid divides it in the ratio 2 : 1\. "
+      r"What is the distance from the centroid to the vertex\?")
+def _(m):
+    return Fraction(2 * int(m.group(1)), 3)
+
+
+@rule(r"An equilateral triangle has side (\d+) cm\. Find its area in the form k times the square root of 3, "
+      r"and report k\.")
+def _(m):
+    e = int(m.group(1))
+    return Fraction(e * e, 4)
+
+
+@rule(r"In a 30-60-90 triangle the side opposite the 30 degree angle is (\d+) cm\. Find the hypotenuse\.")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"One exterior angle of a triangle measures (\d+) degrees\. What is the sum of the two interior "
+      r"angles remote from it\?")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A median is drawn in a triangle of area (\d+) cm²\. What is the area of each part\?")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+@rule(r"In an obtuse triangle, the point where the altitudes meet lies")
+def _(m):
+    return "outside the triangle"
+
+
+@rule(r"If the three pairs of corresponding sides of two triangles are in the same ratio, the triangles are")
+def _(m):
+    return "similar but not necessarily congruent"
+
+
+@rule(r"A triangle has two medians of equal length\. The triangle must be")
+def _(m):
+    return "isosceles"
+
+@rule(r"In a right-angled triangle, where do the three altitudes meet\?")
+def _(m):
+    return "at the vertex with the right angle"
+
+
+@rule(r"Two similar triangles have equal areas\. What follows\?")
+def _(m):
+    return "they are congruent"
+
+
+@rule(r"Three medians of a triangle are equal in length\. The triangle is")
+def _(m):
+    return "equilateral"
+
+# ---- geometry: circles ----------------------------------------------------- #
+@rule(r"From an external point P, a tangent PT is (\d+) cm and a secant meets the circle at A and B, "
+      r"with PA = (\d+) cm\. Find PB\.")
+def _(m):
+    pt, pa = map(int, m.groups())
+    return Fraction(pt * pt, pa)
+
+
+@rule(r"From an external point P, a secant meets a circle at A and B with PA = (\d+) cm and PB = (\d+) cm\. "
+      r"Find the length of the tangent from P\.")
+def _(m):
+    pa, pb = map(int, m.groups())
+    if pa <= 0 or pb <= pa:
+        return None
+    r = (pa * pb) ** 0.5
+    return int(r) if abs(r - round(r)) < 1e-9 else round(r, 4)
+
+
+@rule(r"A circle has radius (\d+) cm\. A chord is (\d+) cm from the centre\. (?:Find|Give) the chord's "
+      r"length\.")
+def _(m):
+    r, d = map(int, m.groups())
+    v = r * r - d * d
+    if v <= 0:
+        return None
+    half = v ** 0.5
+    out = 2 * half
+    return int(out) if abs(out - round(out)) < 1e-9 else round(out, 4)
+
+
+@rule(r"A chord of length (\d+) cm is drawn in a circle of radius (\d+) cm\. How far is the chord from "
+      r"the centre\?")
+def _(m):
+    c, r = map(int, m.groups())
+    v = r * r - (c / 2) ** 2
+    if v < 0:
+        return None
+    return v ** 0.5
+
+
+@rule(r"Two chords intersect inside a circle\. One chord is split into (\d+) cm and (\d+) cm; the other "
+      r"into (\d+) cm and a second part\. Find the second part\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return Fraction(a * b_, c)
+
+
+@rule(r"Two circles have radii (\d+) cm and (\d+) cm and their centres are (\d+) cm apart\. Find the length of "
+      r"a direct common tangent\.")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    v = d * d - (r1 - r2) ** 2
+    if v < 0:
+        return None
+    return v ** 0.5
+
+
+@rule(r"Two circles have radii (\d+) cm and (\d+) cm and their centres are (\d+) cm apart\. Find the length "
+      r"of a transverse common tangent\.")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    v = d * d - (r1 + r2) ** 2
+    if v < 0:
+        return None
+    return v ** 0.5
+
+
+@rule(r"A sector of a circle has radius (\d+) cm and central angle (\d+) degrees\. Using pi = 22/7, find its "
+      r"area\.")
+def _(m):
+    r, a = map(int, m.groups())
+    return Fraction(22, 7) * r * r * Fraction(a, 360)
+
+
+@rule(r"A sector of a circle of radius (\d+) cm has central angle (\d+) degrees\. Using pi = 22/7, "
+      r"(?:give its area|Give its area)\.")
+def _(m):
+    r, a = map(int, m.groups())
+    return Fraction(22, 7) * r * r * Fraction(a, 360)
+
+
+@rule(r"A circle of radius (\d+) cm has an arc subtending (\d+) degrees at the centre\. Using pi = 22/7, "
+      r"find the arc length\.")
+def _(m):
+    r, a = map(int, m.groups())
+    return 2 * Fraction(22, 7) * r * Fraction(a, 360)
+
+
+@rule(r"A chord subtends a right angle at the centre of a circle of radius (\d+) cm\. Using pi = 22/7, "
+      r"find the area of the minor segment\.")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(22, 7) * r * r * Fraction(90, 360) - Fraction(r * r, 2)
+
+
+@rule(r"ABCD is a cyclic quadrilateral with angle A = (\d+) degrees and angle C = \(2x \+ 10\) degrees\. "
+      r"(?:Find|Give) x\.")
+def _(m):
+    a = int(m.group(1))
+    return Fraction(180 - a - 10, 2)
+
+
+@rule(r"AB is a diameter of a circle and C lies on the circle with angle ABC = (\d+) degrees\. "
+      r"Find angle BAC\.")
+def _(m):
+    return 90 - int(m.group(1))
+
+
+@rule(r"An arc of a circle subtends (\d+) degrees at the circumference\. What angle does it subtend at "
+      r"the centre\?")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"A tangent touches a circle at A, and a chord AB makes (\d+) degrees with the tangent\. What is "
+      r"the angle the chord subtends in the alternate segment\?")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"Two tangents from an external point P touch a circle at A and B, with PA = (\d+) cm\. A third "
+      r"tangent touches the circle at C and meets PA at X and PB at Y\. Find the perimeter of "
+      r"triangle PXY\.")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"A circle is inscribed in a triangle with sides (\d+) cm, (\d+) cm and (\d+) cm\. Find its radius\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    s = Fraction(a + b_ + c, 2)
+    v = s * (s - a) * (s - b_) * (s - c)
+    if v <= 0:
+        return None
+    area = float(v) ** 0.5
+    return round(area / float(s), 6)
+
+
+@rule(r"A right triangle has legs (\d+) cm and (\d+) cm\. Find the radius of its circumcircle\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    hyp = (a * a + b_ * b_) ** 0.5
+    return int(hyp) / 2 if abs(hyp - round(hyp)) < 1e-9 else round(hyp / 2, 4)
+
+
+@rule(r"A circle in the first quadrant touches both coordinate axes and its centre lies on 2x \+ y = (\d+)\. "
+      r"Find its radius\.")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"Find the length of the tangent from the point \((\d+), (\d+)\) to the circle with centre \((\d+), (\d+)\) "
+      r"and radius (\d+)\.")
+def _(m):
+    px, py, hx, ky, r = map(int, m.groups())
+    v = (px - hx) ** 2 + (py - ky) ** 2 - r * r
+    if v < 0:
+        return None
+    return v ** 0.5
+
+
+@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0 has radius")
+def _(m):
+    b1, b2, c = map(int, m.groups())
+    g, f = Fraction(b1, 2), Fraction(b2, 2)
+    v = g * g + f * f - c
+    if v <= 0:
+        return None
+    return v ** 0.5
+
+
+@rule(r"A chord of a circle subtends a right angle at the centre\. If the radius is (\d+) cm, find the "
+      r"length of the chord\.")
+def _(m):
+    r = int(m.group(1))
+    return round(r * 2 ** 0.5, 4)
+
+
+@rule(r"A ring is bounded by two concentric circles of radii (\d+) cm and (\d+) cm\. Using pi = 22/7, find "
+      r"the area of the ring\.")
+def _(m):
+    ro, ri = map(int, m.groups())
+    return Fraction(22, 7) * (ro * ro - ri * ri)
+
+
+@rule(r"Two circles of radii (\d+) cm and (\d+) cm intersect, and their centres are (\d+) cm apart\. Find the "
+      r"length of their common chord\.")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    x = Fraction(d * d + r1 * r1 - r2 * r2, 2 * d)
+    v = r1 * r1 - x * x
+    if v <= 0:
+        return None
+    return round(2 * float(v) ** 0.5, 4)
+
+
+@rule(r"Two circles have radii (\d+) cm and (\d+) cm and their centres are (\d+) cm apart\. How many common "
+      r"tangents do they have\?")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    if d > r1 + r2:
+        return 4
+    if d == r1 + r2:
+        return 3
+    if abs(r1 - r2) < d < r1 + r2:
+        return 2
+    if d == abs(r1 - r2):
+        return 1
+    return 0
+
+
+@rule(r"P is inside a circle and two chords through P have parts (\d+) cm and (\d+) cm on one chord and "
+      r"(\d+) cm on the other\. Find the missing part\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return Fraction(a * b_, c)
+
+@rule(r"A chord of a circle of radius (\d+) cm lies (\d+) cm from the centre\. Give the chord's length\.")
+def _(m):
+    r, d = map(int, m.groups())
+    v = r * r - d * d
+    if v <= 0:
+        return None
+    out = 2 * (v ** 0.5)
+    return int(out) if abs(out - round(out)) < 1e-9 else round(out, 4)
+
+@rule(r"From an external point P, a tangent PT is (\d+) cm and a secant through P has external segment "
+      r"PA = (\d+) cm\. Give PB\.")
+def _(m):
+    pt, pa = map(int, m.groups())
+    return Fraction(pt * pt, pa)
+
+
+@rule(r"Two circles have radii (\d+) cm and (\d+) cm and their centres are (\d+) cm apart\. Give the length "
+      r"of a direct common tangent\.")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    v = d * d - (r1 - r2) ** 2
+    if v < 0:
+        return None
+    return v ** 0.5
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""
@@ -1859,9 +2310,23 @@ def resolve(prompt: str):
     raise Unknown(prompt)
 
 
+# Units the papers print after a number. Stripped before parsing, so "84 cm2"
+# and the derived 84 compare equal - the arithmetic question is about the
+# number, and a unit mismatch is a different defect, checked by the audit.
+_UNIT = re.compile(r"\s*(cm2|cm|m2|m|km|mm|kg|g|litre|litres|liter|liters|ml|%|degrees?|units?|\u00b0)\s*$", re.I)
+# The Superscript two is handled separately so the pattern above stays readable.
+_UNIT2 = re.compile("\\s*(cm|m|sq\\.? ?cm|sq\\.? ?m)\\u00b2\\s*$", re.I)
+
+
+def strip_unit(text: str) -> str:
+    text = text.strip()
+    text = _UNIT2.sub("", text)
+    return _UNIT.sub("", text).strip()
+
+
 def matches(printed: str, true_value) -> bool:
     """Compare a printed option with a derived answer."""
-    printed = printed.strip().replace("\u2212", "-")
+    printed = strip_unit(printed.strip().replace("\u2212", "-"))
     if true_value is None:
         return False
     if isinstance(true_value, str):

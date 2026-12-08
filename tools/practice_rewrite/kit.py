@@ -22,6 +22,7 @@ from __future__ import annotations
 import os
 import random
 import re
+from fractions import Fraction
 
 DIFFICULTY = "IIM Indore focus \u00b7 Advanced"
 
@@ -69,16 +70,41 @@ def tiered(concept: str, steps: str, shortcut: str, trap: str) -> str:
     )
 
 
+def tidy(v):
+    """Render a Fraction the way a paper prints it: '65/8' as '8.125', '4/2' as '2'.
+
+    The kit used to pass Fractions straight through to str(), so a candidate saw
+    "65/8 cm" beside "8 cm" in the same option list. A fraction is a fine way to
+    *compute* a geometry answer and a poor way to *print* one, and the printed
+    form is what the solver gate compares against, so this lives next to _num
+    rather than in one module.
+    """
+    if isinstance(v, Fraction):
+        if v.denominator == 1:
+            return v.numerator
+        d = v.denominator
+        while d % 2 == 0:
+            d //= 2
+        while d % 5 == 0:
+            d //= 5
+        return float(v) if d == 1 else v
+    return v
+
+
 def _num(v):
     """Render a number the way the paper prints it: integers bare, floats short."""
     if isinstance(v, bool):
         return "1" if v else "0"
     if isinstance(v, int):
         return str(v)
+    if isinstance(v, Fraction):
+        v = tidy(v)
+        if isinstance(v, Fraction):
+            return str(v)
     if isinstance(v, float):
         if abs(v - round(v)) < 1e-9:
             return str(int(round(v)))
-        return f"{v:.3f}".rstrip("0").rstrip(".")
+        return f"{v:.4f}".rstrip("0").rstrip(".")
     return str(v)
 
 
@@ -196,6 +222,8 @@ class Builder:
         exactly the defect this rewrite exists to remove. `self.filler` counts
         them so the audit can refuse a paper that leans on them.
         """
+        answer = tidy(answer)
+        wrongs = [tidy(w) for w in wrongs]
         want = _num(answer)
         seen = {want}
         opts = [want]
