@@ -714,10 +714,18 @@ def _(m):
     return k ** 3 - 3 * k
 
 
-@rule(r"A quadratic has roots (\d+) and (\d+)\. What is the value of x\^2 - \(\d+\)x \+ \d+ at x = 1\?")
+@rule(r"A quadratic has roots (\d+) and (\d+)\. What is the value of "
+      r"x\^2 - (?:\(\d+\)|\d+)x \+ \d+ at x = 1\?")
 def _(m):
     p, q = map(int, m.groups())
     return (1 - p) * (1 - q)
+
+
+@rule(r"roots (\d+) and (\d+), so its equation is x\^2 - (?:\(\d+\)|\d+)x "
+      r"\+ \d+\. An accountant wants the margin at a volume of (\d+) unit")
+def _(m):
+    p, q, x = map(int, m.groups())
+    return (x - p) * (x - q)
 
 
 @rule(r"If a\^2 = (\d+) \+ a, then a\^3 equals")
