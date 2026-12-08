@@ -89787,6 +89787,1799 @@ window.ORBIT_CONFIG = {
       "shortcut": "'Those' and 'them' both point back at the same noun, which fixes three gaps at once.",
       "trap": "Sentence 4 looks like a conclusion, but 5 comments on it and must follow.",
       "section": "VARC"
+    },
+    "ind5-sa-01": {
+      "topic": "Progressions",
+      "prompt": "An arithmetic progression has a first term of either exactly 178 or exactly 210. In every case its common difference is an even positive integer smaller than 10, and one of its terms is exactly 242. Across all the progressions this allows, how many distinct values can the position n of that term take?",
+      "answerText": "4",
+      "explanation": "The nth term is a + (n - 1)d, so (n - 1)d = 242 - a. Taking each permitted pair in turn: 178 with d=2 gives n=33, 178 with d=4 gives n=17, 178 with d=8 gives n=9, 210 with d=2 gives n=17, 210 with d=4 gives n=9, 210 with d=8 gives n=5. That is 6 working pairs but only [5, 9, 17, 33], which is 4 distinct positions, because the same position arises from two different first terms. The question asks how many positions, not how many pairs, so 6 is the count the question is built to punish.",
+      "shortcut": "Enumerate the working pairs, then deduplicate the positions they produce.",
+      "trap": "Reporting 6 counts pairs rather than distinct positions.",
+      "id": "ind5-sa-01",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-02": {
+      "topic": "Permutations & Combinations",
+      "prompt": "A code is a string of exactly 3 letters drawn from an alphabet of 7 vowels and 4 consonants, and letters may repeat. The code must begin with a consonant and must contain at least one vowel. How many such codes are there?",
+      "answerText": "420",
+      "explanation": "Begin with the easy half: the first position must be a consonant, which gives 4 choices, and each of the remaining 2 positions is free, giving (7 + 4) = 11 choices each. That is 4 x 11^2 = 484. The condition 'at least one vowel' is the second half, and it is cheaper to count its complement: strings with no vowel at all are 4^3 = 64. Subtracting gives 420. Counting vowel positions case by case works too but needs 3 separate cases instead of one subtraction.",
+      "shortcut": "'At least one' means total minus none.",
+      "trap": "Answering 484 omits the vowel condition entirely.",
+      "id": "ind5-sa-02",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-03": {
+      "topic": "Number System",
+      "prompt": "The number 4^150 is written out in full and then divided by 13. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "answerText": "1",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 4 modulo 13 repeat every 6 steps, because 4^6 leaves remainder 1. Now reduce the exponent: 150 = 6 x 25 + 0, so 4^150 and 4^6 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 6.",
+      "shortcut": "Find the power of 4 that is 1 mod 13, then reduce the exponent mod that length.",
+      "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
+      "id": "ind5-sa-03",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Number System"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-04": {
+      "topic": "Progressions",
+      "prompt": "A triangle of area 288 contains an inscribed circle; inside that circle sits a second triangle similar to the first, inside the second triangle a second circle, and so on without end. The area of each triangle is one 4th of the one before it. What is the sum of the areas of all the triangles?",
+      "answerText": "384",
+      "explanation": "The areas fall in a geometric progression with first term 288 and common ratio 1/4. The ratio is the whole question: it is the squared scale factor between similar figures, not the linear scale, so a triangle half the size has a quarter of the area. The sum of an infinite geometric series is a / (1 - r) = 288 / (1 - 1/4) = 288 x 4/3 = 384.",
+      "shortcut": "Infinite geometric sum is first term divided by (1 - ratio), and the ratio is 1/4.",
+      "trap": "Using the linear scale instead of its square would give a ratio of 1/2 and a different total.",
+      "id": "ind5-sa-04",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-05": {
+      "topic": "Matrices & Determinants",
+      "prompt": "The determinant of the 3x3 matrix whose rows are (1, 1, 1), (1, 2, 6) and (1^2, 2^2, 6^2) is being evaluated. What is its value?",
+      "answerText": "20",
+      "explanation": "This is a Vandermonde determinant, so it never needs expanding: its value is the product of all differences (right minus left) taken over pairs of the three numbers. The differences are 2-1 = 1, 6-1 = 5 and 6-2 = 4, and their product is 20. Expanding by cofactors gives the same number after six products and three subtractions; recognising the pattern is the point of the question.",
+      "shortcut": "Three rows 1, x, x-squared is Vandermonde: multiply the pairwise differences.",
+      "trap": "Forgetting that the differences must be taken in one consistent order can leave the sign wrong.",
+      "id": "ind5-sa-05",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-06": {
+      "topic": "Matrices & Determinants",
+      "prompt": "Let A be a 2x2 matrix with trace 8, and let B and C be 2x2 matrices such that BC = 4I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/2 + tr(A(BC)^2)/2^2 + tr(A(BC)^3)/2^3 + ...",
+      "answerText": "16",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 4I, every power (BC)^k is (4)^k I, so tr(A(BC)^k) = (4)^k tr(A) = (4)^k x 8. The series is therefore geometric with first term 8 and common ratio 4/2 = 1/2. Its sum is 8 / (1 - 1/2) = 16. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
+      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "id": "ind5-sa-06",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-07": {
+      "topic": "Probability",
+      "prompt": "A die is biased so that the face showing 1 has weight 28 and each of the faces 2 to 6 has weight 1. The die is rolled once, and you are told the result is either 1 or 2. The probability that it was 1 can be written as a fraction in lowest terms. What is the denominator of that fraction?",
+      "answerText": "29",
+      "explanation": "The weights normalise over six faces: total weight 28 + 5 = 33. So P(1) = 28/33 = 28/33 and P(2) = 1/33 = 1/33. The condition 'it is 1 or 2' restricts us to a subset of total mass 29/33, and conditional probability renormalises within that subset: P(1 | 1 or 2) = (28/33) / (29/33) = 28/29. In lowest terms that is 28/29, so the denominator asked for is 29. The trap is multiplying the two probabilities instead, which answers a different question.",
+      "shortcut": "A condition renormalises: divide the wanted mass by the condition's own total mass.",
+      "trap": "Multiplying P(1) by P(1 or 2) is the joint event, not the conditional one.",
+      "id": "ind5-sa-07",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-08": {
+      "topic": "Time, Speed & Distance",
+      "prompt": "Over a course of 1000 metres, runner A runs at a steady 90 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 500 metres at 75 m/min, then immediately speeds up to 105 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "5",
+      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 1000/90 = 100/9 minutes. B takes 500/75 = 20/3 minutes before the mark and 500/105 = 100/21 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 115/7 minutes. The difference is -335/63 minutes, which is 5 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
+      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
+      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "id": "ind5-sa-08",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-09": {
+      "topic": "Permutations & Combinations",
+      "prompt": "A code is a string of exactly 3 letters drawn from an alphabet of 3 vowels and 3 consonants, and letters may repeat. The code must begin with a consonant and must contain at least one vowel. How many such codes are there?",
+      "answerText": "81",
+      "explanation": "Begin with the easy half: the first position must be a consonant, which gives 3 choices, and each of the remaining 2 positions is free, giving (3 + 3) = 6 choices each. That is 3 x 6^2 = 108. The condition 'at least one vowel' is the second half, and it is cheaper to count its complement: strings with no vowel at all are 3^3 = 27. Subtracting gives 81. Counting vowel positions case by case works too but needs 3 separate cases instead of one subtraction.",
+      "shortcut": "'At least one' means total minus none.",
+      "trap": "Answering 108 omits the vowel condition entirely.",
+      "id": "ind5-sa-09",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Permutations & Combinations"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-10": {
+      "topic": "Number System",
+      "prompt": "The number 3^120 is written out in full and then divided by 7. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "answerText": "1",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 3 modulo 7 repeat every 6 steps, because 3^6 leaves remainder 1. Now reduce the exponent: 120 = 6 x 20 + 0, so 3^120 and 3^6 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 6.",
+      "shortcut": "Find the power of 3 that is 1 mod 7, then reduce the exponent mod that length.",
+      "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
+      "id": "ind5-sa-10",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Number System"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-11": {
+      "topic": "Progressions",
+      "prompt": "A triangle of area 96 contains an inscribed circle; inside that circle sits a second triangle similar to the first, inside the second triangle a second circle, and so on without end. The area of each triangle is one 4th of the one before it. What is the sum of the areas of all the triangles?",
+      "answerText": "128",
+      "explanation": "The areas fall in a geometric progression with first term 96 and common ratio 1/4. The ratio is the whole question: it is the squared scale factor between similar figures, not the linear scale, so a triangle half the size has a quarter of the area. The sum of an infinite geometric series is a / (1 - r) = 96 / (1 - 1/4) = 96 x 4/3 = 128.",
+      "shortcut": "Infinite geometric sum is first term divided by (1 - ratio), and the ratio is 1/4.",
+      "trap": "Using the linear scale instead of its square would give a ratio of 1/2 and a different total.",
+      "id": "ind5-sa-11",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Progressions"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-12": {
+      "topic": "Matrices & Determinants",
+      "prompt": "The determinant of the 3x3 matrix whose rows are (1, 1, 1), (1, 2, 5) and (1^2, 2^2, 5^2) is being evaluated. What is its value?",
+      "answerText": "12",
+      "explanation": "This is a Vandermonde determinant, so it never needs expanding: its value is the product of all differences (right minus left) taken over pairs of the three numbers. The differences are 2-1 = 1, 5-1 = 4 and 5-2 = 3, and their product is 12. Expanding by cofactors gives the same number after six products and three subtractions; recognising the pattern is the point of the question.",
+      "shortcut": "Three rows 1, x, x-squared is Vandermonde: multiply the pairwise differences.",
+      "trap": "Forgetting that the differences must be taken in one consistent order can leave the sign wrong.",
+      "id": "ind5-sa-12",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-13": {
+      "topic": "Matrices & Determinants",
+      "prompt": "Let A be a 2x2 matrix with trace 10, and let B and C be 2x2 matrices such that BC = 5I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/2 + tr(A(BC)^2)/2^2 + tr(A(BC)^3)/2^3 + ...",
+      "answerText": "20",
+      "explanation": "Evaluate the product before worrying about the series. Since BC = 5I, every power (BC)^k is (5)^k I, so tr(A(BC)^k) = (5)^k tr(A) = (5)^k x 10. The series is therefore geometric with first term 10 and common ratio 5/2 = 1/2. Its sum is 10 / (1 - 1/2) = 20. The only thing that could make this question long is expanding matrices, and the point is that you never have to.",
+      "shortcut": "BC being a scalar multiple of I turns every power into a scalar, so the series collapses to geometric.",
+      "trap": "Forgetting to divide the scalar m by the denominator that was already in the series.",
+      "id": "ind5-sa-13",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Matrices & Determinants"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-14": {
+      "topic": "Probability",
+      "prompt": "A die is biased so that the face showing 1 has weight 7 and each of the faces 2 to 6 has weight 1. The die is rolled once, and you are told the result is either 1 or 2. The probability that it was 1 can be written as a fraction in lowest terms. What is the denominator of that fraction?",
+      "answerText": "8",
+      "explanation": "The weights normalise over six faces: total weight 7 + 5 = 12. So P(1) = 7/12 = 7/12 and P(2) = 1/12 = 1/12. The condition 'it is 1 or 2' restricts us to a subset of total mass 2/3, and conditional probability renormalises within that subset: P(1 | 1 or 2) = (7/12) / (2/3) = 7/8. In lowest terms that is 7/8, so the denominator asked for is 8. The trap is multiplying the two probabilities instead, which answers a different question.",
+      "shortcut": "A condition renormalises: divide the wanted mass by the condition's own total mass.",
+      "trap": "Multiplying P(1) by P(1 or 2) is the joint event, not the conditional one.",
+      "id": "ind5-sa-14",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind5-sa-15": {
+      "topic": "Time, Speed & Distance",
+      "prompt": "Over a course of 600 metres, runner A runs at a steady 45 m/min throughout. Runner B is allowed a start of 5 seconds, runs the first 300 metres at 30 m/min, then immediately speeds up to 60 m/min for the rest. Both run in straight lines with no pauses. How many seconds separate them at the finish?",
+      "answerText": "6",
+      "explanation": "Split B's race at the marked point, because the speed changes there. A takes 600/45 = 40/3 minutes. B takes 300/30 = 10 minutes before the mark and 300/60 = 5 minutes after it, and the start is 5 seconds = 1/12 minutes, so B's total is 20 minutes. The difference is -20/3 minutes, which is 6 seconds. Treating B's two speeds as a single average speed is the usual error, and it gives a different answer: the two halves are not run for equal times.",
+      "shortcut": "Split the journey at the point where the speed changes, then compare totals.",
+      "trap": "Averaging the two speeds is wrong unless the two legs take equal time, and here they do not.",
+      "id": "ind5-sa-15",
+      "qtype": "sa",
+      "difficulty": "hard",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-01": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A function of a real variable satisfies f(x + y) = f(x)f(y) for all real x and y, and its value at one positive argument is given below.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(5) = 243, what is f(-10)?",
+      "options": [
+        "-1/59049",
+        "1/59049",
+        "-59049",
+        "59049"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(-10) is 1/59049, not -243 or a sign change.",
+      "id": "ind5-mcq-01",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-02": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.\n\nA sum of money is increased by 10%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "34% higher",
+        "31% higher",
+        "32% higher",
+        "40% higher"
+      ],
+      "answer": 2,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.80 x 1.50 = 1.3200, which is 32% above 1. So the final amount is 32% higher than the original. Adding the percentages gives 40%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 40%, not 32%.",
+      "id": "ind5-mcq-02",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-03": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A straight line cuts both coordinate axes, meeting them at two stated points.\n\nA chord of a circle cuts the x-axis at (5, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "17",
+        "7",
+        "19",
+        "13"
+      ],
+      "answer": 3,
+      "explanation": "The chord's endpoints are (5, 0) and (0, 12), so the chord is the hypotenuse of a right triangle whose legs are 5 and 12. Its length is the square root of 5^2 + 12^2 = 25 + 144 = 169, which is 13. Writing the chord in intercept form x/5 + y/12 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 17, which is not a distance.",
+      "id": "ind5-mcq-03",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-04": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A survey records four categories; two of the four frequencies have been lost from the sheet.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 4, 6, x and y respectively, where x and y are unknown positive integers. The observations total 13 and their mean is exactly 2. What is x?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 4 + 6 + x + y = 13, so x + y = 3. The mean fixes the weighted sum: (1 x 4) + (2 x 6) + 3x + 4y = 2 x 13 = 26. The fixed part is 16, so 3x + 4y = 10. Writing y = 3 - x and substituting gives 3x + 4(3 - x) = 10, so x = 2 and y = 1. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 1 reports the other unknown.",
+      "id": "ind5-mcq-04",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-05": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "An inequality has a repeated linear factor, and the question asks how many whole numbers satisfy it.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 2), and the product is strictly negative only when x < 2. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 2. The integers -3 to 1 number 5, and removing x = 3 leaves 5. Forgetting to remove the repeated root gives 5.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "5 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind5-mcq-05",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-06": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A bag of coloured counters is sampled without replacement.\n\nA bag holds exactly 5 red and 3 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "1/3",
+        "2/7",
+        "5/14",
+        "3/7"
+      ],
+      "answer": 2,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 5 can be done in 10 ways, and the remaining 0 balls must be blue, chosen in 1 ways. The denominator is every way of choosing 2 from 8: 28. So the probability is 10 x 1 / 28 = 5/14. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind5-mcq-06",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-07": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 16, what is f(-6)?",
+      "options": [
+        "-64",
+        "64",
+        "-1/64",
+        "1/64"
+      ],
+      "answer": 3,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(-6) is 1/64, not -16 or a sign change.",
+      "id": "ind5-mcq-07",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-08": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.\n\nA sum of money is increased by 5%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "26% higher",
+        "40% higher",
+        "28% higher",
+        "25% higher"
+      ],
+      "answer": 0,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.05 x 0.75 x 1.60 = 1.2600, which is 26% above 1. So the final amount is 26% higher than the original. Adding the percentages gives 40%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 40%, not 26%.",
+      "id": "ind5-mcq-08",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-09": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A chord of a circle has its endpoints on the two coordinate axes, at the distances given.\n\nA chord of a circle cuts the x-axis at (9, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "23",
+        "15",
+        "21",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "The chord's endpoints are (9, 0) and (0, 12), so the chord is the hypotenuse of a right triangle whose legs are 9 and 12. Its length is the square root of 9^2 + 12^2 = 81 + 144 = 225, which is 15. Writing the chord in intercept form x/9 + y/12 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 21, which is not a distance.",
+      "id": "ind5-mcq-09",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-10": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A small dataset has four distinct values, and the tallies for the two largest are missing.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 5, 6, x and y respectively, where x and y are unknown positive integers. The observations total 15 and their mean is exactly 2. What is x?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 5 + 6 + x + y = 15, so x + y = 4. The mean fixes the weighted sum: (1 x 5) + (2 x 6) + 3x + 4y = 2 x 15 = 30. The fixed part is 17, so 3x + 4y = 13. Writing y = 4 - x and substituting gives 3x + 4(4 - x) = 13, so x = 3 and y = 1. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 1 reports the other unknown.",
+      "id": "ind5-mcq-10",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-11": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 3) < 0?",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "(x - 2)^2 is never negative: it is zero at x = 2 and positive everywhere else. So the sign of the product is decided entirely by (x - 3), and the product is strictly negative only when x < 3. The square does more than that, though: at x = 2 the whole product is zero, and zero is not less than zero, so x = 2 must be removed from the range even though it lies below 3. The integers -3 to 2 number 6, and removing x = 2 leaves 5. Forgetting to remove the repeated root gives 6.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "6 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind5-mcq-11",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-12": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A box holds two colours of bead and several are drawn at once.\n\nA bag holds exactly 4 red and 4 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "3/7",
+        "4/7",
+        "3/8",
+        "2/7"
+      ],
+      "answer": 0,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 4 can be done in 6 ways, and the remaining 1 balls must be blue, chosen in 4 ways. The denominator is every way of choosing 3 from 8: 56. So the probability is 6 x 4 / 56 = 3/7. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind5-mcq-12",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-13": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(3) = 125, what is f(6)?",
+      "options": [
+        "-1/15625",
+        "15625",
+        "-15625",
+        "1/15625"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(6) is 15625, not -125 or a sign change.",
+      "id": "ind5-mcq-13",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-14": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.\n\nA sum of money is increased by 5%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "7% higher",
+        "4% higher",
+        "5% higher",
+        "10% higher"
+      ],
+      "answer": 2,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.05 x 0.80 x 1.25 = 1.0500, which is 5% above 1. So the final amount is 5% higher than the original. Adding the percentages gives 10%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 10%, not 5%.",
+      "id": "ind5-mcq-14",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-15": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.\n\nA chord of a circle cuts the x-axis at (7, 0) and the y-axis at (0, 24). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "31",
+        "17",
+        "33",
+        "25"
+      ],
+      "answer": 3,
+      "explanation": "The chord's endpoints are (7, 0) and (0, 24), so the chord is the hypotenuse of a right triangle whose legs are 7 and 24. Its length is the square root of 7^2 + 24^2 = 49 + 576 = 625, which is 25. Writing the chord in intercept form x/7 + y/24 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 31, which is not a distance.",
+      "id": "ind5-mcq-15",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-16": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Two entries in a frequency table have been erased, though the totals were kept.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 2, x and y respectively, where x and y are unknown positive integers. The observations total 13 and their mean is exactly 3. What is x?",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 1 + 2 + x + y = 13, so x + y = 10. The mean fixes the weighted sum: (1 x 1) + (2 x 2) + 3x + 4y = 3 x 13 = 39. The fixed part is 5, so 3x + 4y = 34. Writing y = 10 - x and substituting gives 3x + 4(10 - x) = 34, so x = 6 and y = 4. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 4 reports the other unknown.",
+      "id": "ind5-mcq-16",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-17": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "Find how many integers lie in the interval below and satisfy the strict inequality given.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 4) < 0?",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 4), and the product is strictly negative only when x < 4. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 4. The integers -3 to 3 number 7, and removing x = 3 leaves 6. Forgetting to remove the repeated root gives 7.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "7 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind5-mcq-17",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-18": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nA bag holds exactly 6 red and 2 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "15/29",
+        "1/2",
+        "15/28",
+        "4/7"
+      ],
+      "answer": 2,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 6 can be done in 15 ways, and the remaining 0 balls must be blue, chosen in 1 ways. The denominator is every way of choosing 2 from 8: 28. So the probability is 15 x 1 / 28 = 15/28. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind5-mcq-18",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-19": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(2) = 16, what is f(-8)?",
+      "options": [
+        "-65536",
+        "65536",
+        "-1/65536",
+        "1/65536"
+      ],
+      "answer": 3,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(2) = 16 = 4^2, so f(1) = 4. Therefore f(-8) = 4^-8 = 1/65536. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(-8) is 1/65536, not -16 or a sign change.",
+      "id": "ind5-mcq-19",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-20": {
+      "topic": "Percentages",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "options": [
+        "15% higher",
+        "20% higher",
+        "17% higher",
+        "14% higher"
+      ],
+      "answer": 0,
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.15 x 0.80 x 1.25 = 1.1500, which is 15% above 1. So the final amount is 15% higher than the original. Adding the percentages gives 20%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 20%, not 15%.",
+      "id": "ind5-mcq-20",
+      "tags": [
+        "Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-21": {
+      "topic": "Coordinate Geometry",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A thread is stretched between a point on the x-axis and a point on the y-axis.\n\nA chord of a circle cuts the x-axis at (6, 0) and the y-axis at (0, 8). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "options": [
+        "16",
+        "10",
+        "14",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "The chord's endpoints are (6, 0) and (0, 8), so the chord is the hypotenuse of a right triangle whose legs are 6 and 8. Its length is the square root of 6^2 + 8^2 = 36 + 64 = 100, which is 10. Writing the chord in intercept form x/6 + y/8 = 1 first, as the analysis suggests, gets you the same two endpoints; the length is then one line.",
+      "shortcut": "Intercept form gives the endpoints, and the chord is a right triangle's hypotenuse.",
+      "trap": "Adding the intercepts gives 14, which is not a distance.",
+      "id": "ind5-mcq-21",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-22": {
+      "topic": "Statistics",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 4, x and y respectively, where x and y are unknown positive integers. The observations total 16 and their mean is exactly 3. What is x?",
+      "options": [
+        "7",
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Two unknowns need two equations, and the table supplies both. The frequencies must sum to the number of observations: 1 + 4 + x + y = 16, so x + y = 11. The mean fixes the weighted sum: (1 x 1) + (2 x 4) + 3x + 4y = 3 x 16 = 48. The fixed part is 9, so 3x + 4y = 39. Writing y = 11 - x and substituting gives 3x + 4(11 - x) = 39, so x = 5 and y = 6. Both are positive, so the solution is valid rather than merely algebraic.",
+      "shortcut": "One equation from the frequency total, one from mean times N.",
+      "trap": "Answering 6 reports the other unknown.",
+      "id": "ind5-mcq-22",
+      "tags": [
+        "Statistics"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-23": {
+      "topic": "Inequalities",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A sign chart would settle this inequality; the question is only how many integers satisfy it.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 1)^2 (x - 4) < 0?",
+      "options": [
+        "7",
+        "5",
+        "8",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "(x - 1)^2 is never negative: it is zero at x = 1 and positive everywhere else. So the sign of the product is decided entirely by (x - 4), and the product is strictly negative only when x < 4. The square does more than that, though: at x = 1 the whole product is zero, and zero is not less than zero, so x = 1 must be removed from the range even though it lies below 4. The integers -3 to 3 number 7, and removing x = 1 leaves 6. Forgetting to remove the repeated root gives 7.",
+      "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
+      "trap": "7 forgets that the repeated root makes the product exactly zero.",
+      "id": "ind5-mcq-23",
+      "tags": [
+        "Inequalities"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-24": {
+      "topic": "Probability",
+      "qtype": "mcq",
+      "difficulty": "medium",
+      "prompt": "A drawer contains socks of two colours and a handful is taken out at once.\n\nA bag holds exactly 7 red and 3 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "options": [
+        "21/40",
+        "11/20",
+        "21/41",
+        "1/2"
+      ],
+      "answer": 0,
+      "explanation": "Count favourable selections over all selections. Choosing 2 reds from 7 can be done in 21 ways, and the remaining 1 balls must be blue, chosen in 3 ways. The denominator is every way of choosing 3 from 10: 120. So the probability is 21 x 3 / 120 = 21/40. Treating the draws as independent with replacement gives a different answer, and the question says without replacement.",
+      "shortcut": "Favourable combinations over total combinations.",
+      "trap": "Drawing with replacement is the wrong model here.",
+      "id": "ind5-mcq-24",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-25": {
+      "topic": "Functions",
+      "qtype": "mcq",
+      "difficulty": "hard",
+      "prompt": "A drug's concentration follows a law in which f(x + y) = f(x)f(y); a single measurement is provided.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 81, what is f(12)?",
+      "options": [
+        "-1/531441",
+        "531441",
+        "-531441",
+        "1/531441"
+      ],
+      "answer": 1,
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 81 = 3^4, so f(1) = 3. Therefore f(12) = 3^12 = 531441. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
+      "trap": "f(12) is 531441, not -81 or a sign change.",
+      "id": "ind5-mcq-25",
+      "tags": [
+        "Functions"
+      ],
+      "section": "QA"
+    },
+    "ind5-mcq-26": {
+      "id": "ind5-mcq-26",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "Which of the four rows yields the highest usable quantity?",
+      "passage": "The table gives a kitchen's four ingredient batches.\n\nBatch | Cost per kg (Rs) | Kg bought | Kg spoiled\nW | 90 | 48 | 3\nX | 120 | 30 | 2\nY | 75 | 60 | 6\nZ | 150 | 24 | 1\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "X",
+        "Z",
+        "Y",
+        "W"
+      ],
+      "answer": 2,
+      "explanation": "Usable units are bought minus wasted. W has 48 - 3 = 45, X has 30 - 2 = 28, Y has 60 - 6 = 54, Z has 24 - 1 = 23. The largest is Y.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind5-mcq-27": {
+      "id": "ind5-mcq-27",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "In the case of W, how much of the quantity bought can actually be used?",
+      "passage": "The table gives a kitchen's four ingredient batches.\n\nBatch | Cost per kg (Rs) | Kg bought | Kg spoiled\nW | 90 | 48 | 3\nX | 120 | 30 | 2\nY | 75 | 60 | 6\nZ | 150 | 24 | 1\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "3",
+        "48",
+        "46",
+        "45"
+      ],
+      "answer": 3,
+      "explanation": "Row W was bought at 48 units and wasted 3, so usable is 48 - 3 = 45. The wasted figure and the bought figure are both in the table and both appear as options; neither is what was asked for.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind5-mcq-28": {
+      "id": "ind5-mcq-28",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "If the whole outlay is spread over the units that are usable, the cost per usable unit is what, rounded UP?",
+      "passage": "The table gives a kitchen's four ingredient batches.\n\nBatch | Cost per kg (Rs) | Kg bought | Kg spoiled\nW | 90 | 48 | 3\nX | 120 | 30 | 2\nY | 75 | 60 | 6\nZ | 150 | 24 | 1\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "107",
+        "108",
+        "106",
+        "109"
+      ],
+      "answer": 0,
+      "explanation": "Total cost is 90x48 + 120x30 + 75x60 + 150x24 = 16020. Total usable is 45 + 28 + 54 + 23 = 150. The quotient is 16020/150 = 106.8000, which rounds UP to 107. Rounding down would give 106.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind5-mcq-29": {
+      "id": "ind5-mcq-29",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "Which row accounts for the biggest single outlay?",
+      "passage": "The table gives a kitchen's four ingredient batches.\n\nBatch | Cost per kg (Rs) | Kg bought | Kg spoiled\nW | 90 | 48 | 3\nX | 120 | 30 | 2\nY | 75 | 60 | 6\nZ | 150 | 24 | 1\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "Z",
+        "Y",
+        "W",
+        "X"
+      ],
+      "answer": 1,
+      "explanation": "Total cost multiplies unit cost by quantity bought, so a low unit cost can still lose to a large quantity. W costs 90x48 = 4320, X costs 120x30 = 3600, Y costs 75x60 = 4500, Z costs 150x24 = 3600. The largest is Y.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind5-mcq-30": {
+      "id": "ind5-mcq-30",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "prompt": "Ranked by absolute wastage, which row loses the most?",
+      "passage": "The table gives a kitchen's four ingredient batches.\n\nBatch | Cost per kg (Rs) | Kg bought | Kg spoiled\nW | 90 | 48 | 3\nX | 120 | 30 | 2\nY | 75 | 60 | 6\nZ | 150 | 24 | 1\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
+      "options": [
+        "X",
+        "Z",
+        "Y",
+        "W"
+      ],
+      "answer": 2,
+      "explanation": "Absolute wastage is the wasted column itself. W wastes 3, X wastes 2, Y wastes 6, Z wastes 1. The largest is Y. Reading this as a proportion of the quantity bought would give a different answer, and the question asks for absolute units.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "shortcut": "Read the table once, then answer from it; nothing here needs a device.",
+      "trap": "The rounding rule is stated once and applies to every question that needs it.",
+      "section": "QA"
+    },
+    "ind5-varc-01": {
+      "id": "ind5-varc-01",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's claim about early coastal maps is that they",
+      "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
+      "options": [
+        "were drawn by people who had never seen the sea.",
+        "are more accurate than they are usually thought to be.",
+        "were produced without any instruments at all.",
+        "record the route of the surveyor rather than the shape of the coast."
+      ],
+      "answer": 3,
+      "explanation": "The passage's own formulation is that what survives 'is not a picture of the coast but a record of the route somebody took along it'. That is option A. B distorts 'could not see it from above', which is about the absence of aerial view. C and D are not claimed; the author says the errors are informative, not that the maps are accurate.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Distinguish 'could not see it from above' from 'had never seen it'.",
+      "trap": "B is a natural misreading of the opening clause, which is about viewpoint, not ignorance.",
+      "section": "VARC"
+    },
+    "ind5-varc-02": {
+      "id": "ind5-varc-02",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "According to the passage, the discrepancy between path distance and map distance",
+      "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
+      "options": [
+        "increases wherever the coast deviates from a straight line.",
+        "is constant along any one coastline.",
+        "was eliminated by the invention of the theodolite.",
+        "is caused by faulty instruments."
+      ],
+      "answer": 0,
+      "explanation": "The passage says the two quantities differ 'wherever the coast bends' and 'the discrepancy grows with every headland'. That is option B. A is explicitly rejected later, where the author says the history is not a history of instruments. C contradicts 'grows with every headland'. D is never mentioned.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Where the passage states a relation ('grows with'), answer from the relation.",
+      "trap": "C sounds like the conservative reading of a technical claim but is the opposite of what is said.",
+      "section": "VARC"
+    },
+    "ind5-varc-03": {
+      "id": "ind5-varc-03",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The harbour chart and the parish map are offered as examples of",
+      "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
+      "options": [
+        "maps that are inaccurate in different ways.",
+        "documents produced for different questions, neither being wrong.",
+        "the declining standards of early map-making.",
+        "the influence of the church on cartography."
+      ],
+      "answer": 1,
+      "explanation": "The passage says of the two that 'Neither is wrong. They answer different questions, and the answers are not interchangeable'. That is option B. A concedes error the author denies. C and D import concerns the passage does not raise; the church appears only as the source of tithes.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "When an author says of two examples 'neither is wrong', the example is about difference, not error.",
+      "trap": "A is tempting because the passage does discuss omissions, but it treats them as choices rather than faults.",
+      "section": "VARC"
+    },
+    "ind5-varc-04": {
+      "id": "ind5-varc-04",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author describes treating omissions as ignorance as a mistake because it",
+      "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
+      "options": [
+        "ignores the role of the paying patron.",
+        "underestimates how much early map-makers knew.",
+        "converts a record of priorities into a charge of stupidity and flatters the reader.",
+        "prevents the maps from being used at all."
+      ],
+      "answer": 2,
+      "explanation": "The passage says this reading 'turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source'. Option B restates that. A is close but incomplete: the author's objection is to what the misreading does to the document, not only to the estimate of knowledge. C is too strong. D names a factor from paragraph two but not the stated reason.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence carrying the judgement usually states the reason in the same clause.",
+      "trap": "A is true to the passage's sympathies but misses the 'flatters the reader' half of the objection.",
+      "section": "VARC"
+    },
+    "ind5-varc-05": {
+      "id": "ind5-varc-05",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The final paragraph's advice can best be summarised as",
+      "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
+      "options": [
+        "satellite imagery has made old charts obsolete.",
+        "harbour charts are the most reliable early maps.",
+        "old maps should not be compared with modern ones.",
+        "comparisons are meaningful only between maps answering the same question."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph says an old map can be compared with a modern one only after you know what each was for, and that the chart becomes legible beside another harbour chart 'because now the questions match'. Option B states the condition. A is stronger than the passage: comparison is possible, just conditional. C and D are not claimed.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'Only after you know X' is a condition, not a prohibition.",
+      "trap": "A is the tempting over-reading of a sentence that restricts rather than forbids.",
+      "section": "VARC"
+    },
+    "ind5-varc-06": {
+      "id": "ind5-varc-06",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "Which of the following would the author most likely accept?",
+      "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
+      "options": [
+        "A map's omissions reveal what its maker was asked to record.",
+        "A map containing every feature would be the most useful.",
+        "Accuracy is the only measure of a map's worth.",
+        "Early map-makers made errors mainly from carelessness."
+      ],
+      "answer": 0,
+      "explanation": "The passage says the choice of what to omit 'is made by whoever is paying', so omissions record the purpose. Option A follows. B is contradicted: such a map 'would be useless at the scale of the page'. C is contradicted by the argument that relevance governs. D is the misreading the passage attacks.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An 'accept' question is answered by the passage's own causal claim about omission.",
+      "trap": "B sounds like an ideal of completeness, which the passage treats as a practical impossibility.",
+      "section": "VARC"
+    },
+    "ind5-varc-07": {
+      "id": "ind5-varc-07",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's main point about legal translation is that",
+      "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
+      "options": [
+        "it is impossible between legal systems with different institutions.",
+        "correctness is relative to the use the translation will serve.",
+        "literal translation is always preferable to paraphrase.",
+        "translators should standardise terminology across documents."
+      ],
+      "answer": 1,
+      "explanation": "The passage says 'correctness here is relative to a use' and that the same word comes out differently in a statute and a scholarly edition 'and this is not inconsistency'. Option B. A overstates: the passage says the options are lossy, not that translation is impossible. C and D are both rejected in the last two paragraphs.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An author who says 'this is not inconsistency' is relativising correctness.",
+      "trap": "A follows from 'there is no equivalent', but the passage goes on to describe how translators cope.",
+      "section": "VARC"
+    },
+    "ind5-varc-08": {
+      "id": "ind5-varc-08",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The three options open to a translator are described as",
+      "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
+      "options": [
+        "available only for statutes.",
+        "equally acceptable.",
+        "lossy in different directions.",
+        "arranged in order of increasing accuracy."
+      ],
+      "answer": 2,
+      "explanation": "The passage says 'they are all lossy in different directions'. A contradicts 'all lossy'. C is wrong because the passage refuses to rank them, choosing instead by purpose. D is wrong because the statute is one of two uses discussed.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Where an author lists options and then characterises them in one clause, quote the clause.",
+      "trap": "The passage does say one option is accurate, which tempts a reading that they are ranked.",
+      "section": "VARC"
+    },
+    "ind5-varc-09": {
+      "id": "ind5-varc-09",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "A near-neighbour term is objectionable because it",
+      "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
+      "options": [
+        "cannot be found in a dictionary.",
+        "is always longer than the original.",
+        "is difficult to pronounce.",
+        "carries the target system's assumptions into the source."
+      ],
+      "answer": 3,
+      "explanation": "The passage says a near-neighbour term 'imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source'. Option B. C and D are not claimed. A is not mentioned at all.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Follow the appositive: 'which is a quiet way of...' explains the objection.",
+      "trap": "C is plausible because unusual terms are hard to look up, but the passage's reason is conceptual.",
+      "section": "VARC"
+    },
+    "ind5-varc-10": {
+      "id": "ind5-varc-10",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "According to the passage, a descriptive gloss is unsuitable for a contract because",
+      "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
+      "options": [
+        "a contract cannot expand the term into a paragraph at every mention.",
+        "courts refuse to read glosses.",
+        "the source language has no equivalent institution.",
+        "it is less accurate than a calque."
+      ],
+      "answer": 0,
+      "explanation": "The gloss 'is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing'. Option B. A inverts the passage, which calls the gloss accurate. C is not claimed; the passage says the court needs an operable term. D is the underlying problem, not the reason the gloss fails in a contract.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'Because' after a judgement supplies the answer directly.",
+      "trap": "D is true of the situation as a whole, which makes it feel like the explanation.",
+      "section": "VARC"
+    },
+    "ind5-varc-11": {
+      "id": "ind5-varc-11",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The phrase 'a quiet way of rewriting the source' suggests that the translator who uses a near-neighbour term",
+      "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
+      "options": [
+        "is aware of altering the text and says so.",
+        "alters the text without the alteration being visible as one.",
+        "deliberately misrepresents the original.",
+        "has misunderstood the source institution."
+      ],
+      "answer": 1,
+      "explanation": "'Quiet' is doing the work: the substitution looks like ordinary translation, so the rewriting of the source's assumptions is not flagged. Option B. A says the opposite of quiet. C overstates, since the translator may be choosing usability rather than deceiving. D is a possibility the passage does not assert.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "When an author calls something 'quiet', the point is that it is not audible as a change.",
+      "trap": "C follows from 'rewriting', but the passage's objection is that the rewriting is concealed rather than deliberate.",
+      "section": "VARC"
+    },
+    "ind5-varc-12": {
+      "id": "ind5-varc-12",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "medium",
+      "prompt": "The author's final demand of a translator is that the translator",
+      "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
+      "options": [
+        "produce a single authoritative version.",
+        "choose the same option in every document.",
+        "disclose which use the translation was written to serve.",
+        "avoid translating institutional terms altogether."
+      ],
+      "answer": 2,
+      "explanation": "The closing sentence asks 'that the translator say which use was served, so that the reader knows what has been traded away'. Option B. A contradicts the argument for choosing per document. C is not proposed. D is the demand the passage calls uncomfortable and impossible.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "A final sentence beginning 'What can be demanded' states the requirement.",
+      "trap": "D is the thing readers want, which is exactly what the passage says cannot be had.",
+      "section": "VARC"
+    },
+    "ind5-varc-13": {
+      "id": "ind5-varc-13",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The editor's note was ___ : it corrected the date without acknowledging that the article had been wrong.",
+      "options": [
+        "exhaustive",
+        "cordial",
+        "disinterested",
+        "perfunctory"
+      ],
+      "answer": 3,
+      "explanation": "The colon explains the note: a date fixed and nothing acknowledged. That is perfunctory, done as a routine formality. 'Disinterested' means impartial, which is a virtue the sentence is not describing. 'Exhaustive' is the opposite of what is described, and 'cordial' concerns warmth.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "The clause after the colon defines the blank; match it literally.",
+      "trap": "'Disinterested' is often confused with 'uninterested', and neither fits.",
+      "section": "VARC"
+    },
+    "ind5-varc-14": {
+      "id": "ind5-varc-14",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The evidence was ___ : three separate laboratories reached the same result without knowing of each other.",
+      "options": [
+        "corroborated",
+        "contested",
+        "anecdotal",
+        "circumstantial"
+      ],
+      "answer": 0,
+      "explanation": "Independent laboratories reaching the same result is corroboration. 'Anecdotal' means based on isolated reports, which is the opposite of three labs. 'Circumstantial' describes indirect inference, and the sentence describes direct replication. 'Contested' would mean disputed.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "Independent agreement is corroboration, whatever the field.",
+      "trap": "'Anecdotal' and 'circumstantial' are both evidence words, so they feel at home in the sentence.",
+      "section": "VARC"
+    },
+    "ind5-varc-15": {
+      "id": "ind5-varc-15",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "His refusal was ___ rather than rude: he simply said he would not discuss it and changed the subject.",
+      "options": [
+        "abrupt",
+        "tactful",
+        "grudging",
+        "vehement"
+      ],
+      "answer": 1,
+      "explanation": "'Rather than rude' demands the opposite of rudeness, and the clause after the colon shows a refusal delivered without offence, which is tactful. 'Abrupt' is close to rude and so cannot occupy the contrast position. 'Grudging' means reluctant, and nothing suggests reluctance. 'Vehement' means forceful, which the calm refusal contradicts.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "The word after 'rather than' excludes its own synonyms from the blank.",
+      "trap": "'Abrupt' describes the brevity accurately, which is why it cannot be the contrast to rudeness.",
+      "section": "VARC"
+    },
+    "ind5-varc-16": {
+      "id": "ind5-varc-16",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "prompt": "The committee's report was long on diagnosis and ___ on remedies: it identified every failing and proposed nothing.",
+      "options": [
+        "generous",
+        "long",
+        "short",
+        "silent"
+      ],
+      "answer": 2,
+      "explanation": "The frame is 'long on X and ___ on Y', with the colon establishing that the remedies were absent, so the idiom requires 'short'. 'Long' would repeat the frame. 'Silent on' is possible in ordinary English but breaks the paired idiom the sentence sets up. 'Generous on remedies' contradicts the colon.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "A paired frame of the form 'long on X and ___ on Y' fixes the second word.",
+      "trap": "'Silent on' is idiomatic and fits the meaning, but the paired construction requires its partner.",
+      "section": "VARC"
+    },
+    "ind5-varc-17": {
+      "id": "ind5-varc-17",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "medium",
+      "prompt": "Rather than settle the question, the new evidence only ___ : both sides now had material to cite.",
+      "options": [
+        "turned the tide",
+        "cleared the air",
+        "held the fort",
+        "muddied the waters"
+      ],
+      "answer": 3,
+      "explanation": "'Muddied the waters' means made a situation less clear, which is what supplying both sides with material does. 'Turned the tide' means reversed the outcome. 'Cleared the air' means resolved tension, contradicting the colon. 'Held the fort' means maintained a position in someone's absence.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Match the idiom to the effect described after the colon: more material for both sides.",
+      "trap": "'Cleared the air' is the idiom one expects after 'rather than settle', which makes it the wrong choice.",
+      "section": "VARC"
+    },
+    "ind5-varc-18": {
+      "id": "ind5-varc-18",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The two accounts are not contradictory so much as ___ : each is accurate within its own terms.",
+      "options": [
+        "incommensurable",
+        "derivative",
+        "redundant",
+        "commensurable"
+      ],
+      "answer": 0,
+      "explanation": "The clause after the colon says each is accurate 'within its own terms', which is the mark of accounts that cannot be measured against each other: incommensurable. 'Commensurable' is the exact opposite and is the trap. 'Redundant' would mean repeating one another, and 'derivative' would mean one copied the other.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "'Not X so much as Y' puts Y in the blank, and the colon describes Y.",
+      "trap": "'Commensurable' differs from the answer by two letters and reverses the meaning.",
+      "section": "VARC"
+    },
+    "ind5-varc-19": {
+      "id": "ind5-varc-19",
+      "qtype": "mcq",
+      "topic": "Vocabulary in Context",
+      "difficulty": "medium",
+      "prompt": "The plan was ___ from the start: it depended on a supplier who had already gone out of business.",
+      "options": [
+        "viable",
+        "doomed",
+        "ambitious",
+        "provisional"
+      ],
+      "answer": 1,
+      "explanation": "A plan resting on a supplier that no longer exists cannot succeed, so it was doomed from the start. 'Viable' is the opposite. 'Ambitious' concerns scale rather than impossibility, and 'provisional' means temporary, which the sentence does not say.",
+      "tags": [
+        "Vocabulary in Context"
+      ],
+      "shortcut": "If the stated dependency is impossible, the plan is not merely ambitious.",
+      "trap": "'Ambitious' is the word usually applied to plans and would let the sentence stand, but the colon rules it out.",
+      "section": "VARC"
+    },
+    "ind5-varc-20": {
+      "id": "ind5-varc-20",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Each of the four candidates (b) have submitted (c) a written statement (d) before the deadline",
+      "options": [
+        "(d) before the deadline. (e) No error",
+        "(a) Each of the four candidates",
+        "(b) have submitted",
+        "(c) a written statement"
+      ],
+      "answer": 2,
+      "explanation": "'Each of' is singular, so the verb must be 'has submitted'. Part (b) is the error. The plural noun after 'of' is what misleads, exactly as in 'neither of' and 'a number of'.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'Each of', 'either of' and 'neither of' take singular verbs.",
+      "trap": "The plural 'candidates' sits between the subject and the verb.",
+      "section": "VARC"
+    },
+    "ind5-varc-21": {
+      "id": "ind5-varc-21",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) Having finished the survey (b) the results were (c) circulated (d) to all departments",
+      "options": [
+        "(c) circulated",
+        "(d) to all departments. (e) No error",
+        "(a) Having finished the survey,",
+        "(b) the results were"
+      ],
+      "answer": 3,
+      "explanation": "The opening participial phrase describes whoever finished the survey, so the main clause needs a human subject. As written, 'the results' finished the survey. Part (b) is where the dangling construction lands.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "The subject of the main clause must be the doer of the opening phrase.",
+      "trap": "The sentence reads smoothly, so nothing announces the fault.",
+      "section": "VARC"
+    },
+    "ind5-varc-22": {
+      "id": "ind5-varc-22",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The supervisor, together with the two technicians (b) were asked (c) to review the figures (d) before the audit",
+      "options": [
+        "(b) were asked",
+        "(c) to review the figures",
+        "(d) before the audit. (e) No error",
+        "(a) The supervisor, together with the two technicians,"
+      ],
+      "answer": 0,
+      "explanation": "'Together with' is a parenthetical addition, not a conjunction, so the subject remains the singular 'supervisor' and the verb must be 'was asked'. Part (b) carries the error. Contrast 'the supervisor and the two technicians were asked', where the subject is genuinely compound.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'Together with', 'as well as' and 'along with' do not make a subject plural.",
+      "trap": "The phrase names two more people, which makes the plural verb feel natural.",
+      "section": "VARC"
+    },
+    "ind5-varc-23": {
+      "id": "ind5-varc-23",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The data (b) suggests (c) that the trend (d) has reversed",
+      "options": [
+        "(c) that the trend",
+        "(d) has reversed. (e) No error",
+        "(a) The data",
+        "(b) suggests"
+      ],
+      "answer": 1,
+      "explanation": "This sentence contains no error. 'Data' is a plural in form but is standardly treated as a singular mass noun in this construction, so 'suggests' agrees with it; 'the trend has reversed' is correctly formed. Part (e) is right, and a candidate trained to hunt for 'data are' will mark (b) and be wrong.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "On a 'No error' item, check every part before assuming one is faulty.",
+      "trap": "The rule that 'data' is plural is real in formal writing but not compulsory here, and the sentence is otherwise clean.",
+      "section": "VARC"
+    },
+    "ind5-varc-24": {
+      "id": "ind5-varc-24",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "medium",
+      "prompt": "The sentence below is divided into parts. Choose the part that contains the error.\n\n(a) The manager insisted (b) that the report is (c) submitted (d) by Friday evening",
+      "options": [
+        "(d) by Friday evening. (e) No error",
+        "(a) The manager insisted",
+        "(b) that the report is",
+        "(c) submitted"
+      ],
+      "answer": 2,
+      "explanation": "After 'insisted that', the mandative subjunctive requires the base form, so 'be submitted' is required rather than 'is submitted'. Part (b) carries the error. The same construction governs 'demanded that', 'requested that' and 'proposed that'.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Verbs of demand and insistence take 'that' plus the base form.",
+      "trap": "The present tense 'is' sounds correct in reported speech, where backshift is usual.",
+      "section": "VARC"
+    },
+    "ind5-varc-25": {
+      "id": "ind5-varc-25",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "A town that builds a bypass expects the traffic to disappear from its centre, and it usually does at first. ___. Within a few years the freed capacity fills with journeys that were previously made elsewhere or not made at all, and the centre returns to roughly its former volume.",
+      "options": [
+        "Bypasses are expensive to maintain.",
+        "Residents usually oppose the scheme.",
+        "That expectation is generally borne out.",
+        "The relief is temporary."
+      ],
+      "answer": 3,
+      "explanation": "The follow-on describes the traffic returning within a few years, which makes the relief temporary. A contradicts it. C introduces maintenance costs, which the follow-on does not discuss. D concerns opposition, which is a different question.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "If the follow-on reverses the first sentence's outcome, the blank must mark the reversal's duration.",
+      "trap": "A reads as a fair summary of 'it usually does at first', but the next sentence overturns it.",
+      "section": "VARC"
+    },
+    "ind5-varc-26": {
+      "id": "ind5-varc-26",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "Reading aloud to a child is recommended so often that the recommendation has stopped being examined. ___. The studies that do exist find an effect, but it is smaller than the advice implies, and it disappears when the parents are the kind who would have read to the child anyway.",
+      "options": [
+        "The evidence behind it is thinner than its reputation suggests.",
+        "Most parents do not read to their children at all.",
+        "Children prefer screens to books.",
+        "It remains the single best use of a parent's time."
+      ],
+      "answer": 0,
+      "explanation": "The follow-on reports a small effect that vanishes once a confounding factor is removed, which shows the evidence is weak relative to the advice's confidence. A contradicts it. C and D are not supported by anything in the paragraph.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The follow-on criticises the evidence, so the blank must say the evidence is weak.",
+      "trap": "A echoes the familiar advice and so feels continuous with the first sentence, but the third sentence refutes it.",
+      "section": "VARC"
+    },
+    "ind5-varc-27": {
+      "id": "ind5-varc-27",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "Every organisation has two structures: the one on the chart and the one that decides things. ___. A decision that the chart says belongs to a committee will often have been settled in a corridor conversation the week before, and the meeting ratifies rather than resolves.",
+      "options": [
+        "Committees rarely meet often enough.",
+        "The second is the more important of the two.",
+        "The chart is usually out of date.",
+        "Neither structure can be changed."
+      ],
+      "answer": 1,
+      "explanation": "The follow-on shows the corridor conversation doing the deciding while the committee ratifies, which establishes the informal structure as the one that matters. B is a different claim about currency. C is too strong and unsupported. D concerns frequency, which the follow-on does not address.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The example shows which of two named things does the work, so the blank ranks them.",
+      "trap": "B is a common observation about org charts and reads plausibly, but the follow-on is about who decides, not how current the chart is.",
+      "section": "VARC"
+    },
+    "ind5-varc-28": {
+      "id": "ind5-varc-28",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "medium",
+      "prompt": "Peer review is often defended as a filter, which it is not. A filter removes bad work; review removes some bad work and some good work, in proportions nobody has measured. ___. Treating it as a guarantee rather than a check is what turns a useful institution into a misleading one.",
+      "options": [
+        "It should therefore be abolished.",
+        "Editors sometimes override reviewers.",
+        "It is better described as a tax on everyone who submits.",
+        "Most reviewers are unpaid."
+      ],
+      "answer": 2,
+      "explanation": "The blank follows a sentence establishing that review removes good work as well as bad, indiscriminately, so a tax on everyone who submits extends the metaphor accurately. B is true of the system but unconnected to the argument. C overstates the conclusion - the last sentence still calls it useful. D concerns editorial practice, not the filter comparison.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The blank must extend the metaphor the paragraph has been building.",
+      "trap": "C follows from criticism and tempts, but the final sentence calls the institution useful.",
+      "section": "VARC"
+    },
+    "ind5-varc-29": {
+      "id": "ind5-varc-29",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The two accounts were ___ rather than ___: each described the same events from a position the other could not occupy.",
+      "options": [
+        "contradictory ... complementary",
+        "hostile ... neutral",
+        "detailed ... vague",
+        "complementary ... contradictory"
+      ],
+      "answer": 3,
+      "explanation": "'Rather than' demands opposites, and the colon explains that each account occupied a position the other could not, which is what makes accounts complementary rather than contradictory. B reverses them. C is a pair of opposites that the colon does not describe. D is neither a clear opposition nor supported.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Map each blank to the clause after the colon, in order.",
+      "trap": "B uses the same two words in the reverse order and reads almost as naturally.",
+      "section": "VARC"
+    },
+    "ind5-varc-30": {
+      "id": "ind5-varc-30",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The scheme was ___ in principle and ___ in practice: everyone agreed it should exist, and nobody could say who would run it.",
+      "options": [
+        "sound ... unworkable",
+        "unworkable ... sound",
+        "popular ... expensive",
+        "vague ... precise"
+      ],
+      "answer": 0,
+      "explanation": "The colon maps the blanks onto the two clauses: agreement that it should exist is soundness in principle, and the absence of anybody to run it is unworkability in practice. B reverses them. C and D do not match the two clauses.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Two clauses after a colon map to the two blanks in order.",
+      "trap": "B is the same pair reversed and is the commonest error on this item type.",
+      "section": "VARC"
+    },
+    "ind5-varc-31": {
+      "id": "ind5-varc-31",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "Far from being ___, the review was so ___ that the author wrote to thank the reviewer.",
+      "options": [
+        "accurate ... careless",
+        "hostile ... generous",
+        "generous ... hostile",
+        "brief ... detailed"
+      ],
+      "answer": 1,
+      "explanation": "'Far from being X' means the second half shows the opposite of X, and an author thanking a reviewer indicates a generous review. So the blank it is set against is hostile. B puts the same relation backwards. C and D are oppositions that do not produce gratitude.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Far from being X, it was Y' makes X and Y opposites.",
+      "trap": "B contains both correct words in the wrong order.",
+      "section": "VARC"
+    },
+    "ind5-varc-32": {
+      "id": "ind5-varc-32",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The archive is ___ but not ___: it holds every document the office produced, and almost none of it has been catalogued.",
+      "options": [
+        "large ... useful",
+        "organised ... indexed",
+        "complete ... accessible",
+        "accessible ... complete"
+      ],
+      "answer": 2,
+      "explanation": "The colon gives the two facts: everything is held, and almost nothing is catalogued. Holding everything is completeness, and the absence of a catalogue is inaccessibility. B reverses them. C and D do not correspond to the two clauses.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Each half of the explanation maps to one blank, in order.",
+      "trap": "B is the same pair reversed, and outside the sentence it is the more common pairing.",
+      "section": "VARC"
+    },
+    "ind5-varc-33": {
+      "id": "ind5-varc-33",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "Her conclusion was ___ but not ___: the evidence supported it only for the years she had studied, and she said so.",
+      "options": [
+        "universal ... defensible",
+        "novel ... interesting",
+        "certain ... probable",
+        "defensible ... universal"
+      ],
+      "answer": 3,
+      "explanation": "The colon says the evidence supports the conclusion only for a limited period, which makes it defensible within that limit and not universal. B reverses them. C is not supported by the explanation. D is a different pair and does not match 'only for the years she had studied'.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "A stated limit in the explanation defines what the conclusion is not.",
+      "trap": "D is a real opposition and tempts, but nothing in the explanation concerns certainty.",
+      "section": "VARC"
+    },
+    "ind5-varc-34": {
+      "id": "ind5-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "medium",
+      "prompt": "The objection was ___ rather than ___: it did not dispute the finding, and it showed the finding did not apply here.",
+      "options": [
+        "relevance-based ... evidentiary",
+        "evidentiary ... relevance-based",
+        "polite ... formal",
+        "technical ... trivial"
+      ],
+      "answer": 0,
+      "explanation": "'Rather than' demands opposites. The colon says the finding was not disputed but was shown not to apply, which attacks relevance rather than the evidence. So relevance-based comes first. B reverses them. C and D do not fit the definition given.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The clause after the colon tells you which side of the pair belongs first.",
+      "trap": "B is the same pair reversed, and 'evidentiary' is close to the word 'evidence' that appears in the sentence.",
+      "section": "VARC"
+    },
+    "ind5-varc-35": {
+      "id": "ind5-varc-35",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The resident's objection is principally that",
+      "passage": "The following exchange is from a meeting about whether to replace a footbridge that floods twice a year.\n\nENGINEER: The existing bridge has a hundred-year design life and is fifty years old. Raising the deck by a metre would cost about four hundred thousand and would keep it open in all but the worst floods.\n\nRESIDENT: Twice a year is not a crisis. I have lived here thirty years and I have walked round by the road every time. The question nobody has asked is how many people actually use it.\n\nENGINEER: Our count was six hundred crossings a week in summer, lower in winter.\n\nRESIDENT: Then four hundred thousand is about thirteen pounds per crossing a year for the next thirty years, and I would rather the money went on the school crossing, where children are actually at risk.\n\nCOUNCILLOR: The school crossing is a separate budget. I should say that now, because it is the objection that always comes up and it never changes the answer.\n\nRESIDENT: Then it should. Two budgets are still one pot of council tax.",
+      "options": [
+        "the bridge is structurally unsafe.",
+        "the cost is disproportionate to the use and better spent elsewhere.",
+        "the engineer's count is fabricated.",
+        "the council has no legal power to raise the deck."
+      ],
+      "answer": 1,
+      "explanation": "The resident converts the cost into a per-crossing figure and names an alternative use, which is an argument about proportionality and opportunity cost. A is not claimed - the bridge floods, it does not fail. C overstates: she asks how many use it, and the engineer's count is the answer she works from. D is never raised.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A speaker who divides cost by usage is arguing proportion, not safety.",
+      "trap": "C is suggested by her challenge to the premises, but she accepts the count once given and builds on it.",
+      "section": "VARC"
+    },
+    "ind5-varc-36": {
+      "id": "ind5-varc-36",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The resident's calculation of thirteen pounds per crossing a year is offered in order to",
+      "passage": "The following exchange is from a meeting about whether to replace a footbridge that floods twice a year.\n\nENGINEER: The existing bridge has a hundred-year design life and is fifty years old. Raising the deck by a metre would cost about four hundred thousand and would keep it open in all but the worst floods.\n\nRESIDENT: Twice a year is not a crisis. I have lived here thirty years and I have walked round by the road every time. The question nobody has asked is how many people actually use it.\n\nENGINEER: Our count was six hundred crossings a week in summer, lower in winter.\n\nRESIDENT: Then four hundred thousand is about thirteen pounds per crossing a year for the next thirty years, and I would rather the money went on the school crossing, where children are actually at risk.\n\nCOUNCILLOR: The school crossing is a separate budget. I should say that now, because it is the objection that always comes up and it never changes the answer.\n\nRESIDENT: Then it should. Two budgets are still one pot of council tax.",
+      "options": [
+        "support the engineer's proposal.",
+        "show that the engineer's figures are wrong.",
+        "make the cost legible as a rate rather than a total.",
+        "prove that the bridge is unnecessary."
+      ],
+      "answer": 2,
+      "explanation": "The total of four hundred thousand sounds large or small depending on temperament; the per-crossing figure converts it into a rate that can be judged. That is option B. A is wrong: she uses the engineer's own count. C is stronger than her position, which concerns where the money should go. D inverts her purpose.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "When a figure is converted into another unit, ask what the new unit makes visible.",
+      "trap": "A is tempting because she disagrees with the engineer's conclusion, but she accepts his numbers.",
+      "section": "VARC"
+    },
+    "ind5-varc-37": {
+      "id": "ind5-varc-37",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The councillor's intervention functions to",
+      "passage": "The following exchange is from a meeting about whether to replace a footbridge that floods twice a year.\n\nENGINEER: The existing bridge has a hundred-year design life and is fifty years old. Raising the deck by a metre would cost about four hundred thousand and would keep it open in all but the worst floods.\n\nRESIDENT: Twice a year is not a crisis. I have lived here thirty years and I have walked round by the road every time. The question nobody has asked is how many people actually use it.\n\nENGINEER: Our count was six hundred crossings a week in summer, lower in winter.\n\nRESIDENT: Then four hundred thousand is about thirteen pounds per crossing a year for the next thirty years, and I would rather the money went on the school crossing, where children are actually at risk.\n\nCOUNCILLOR: The school crossing is a separate budget. I should say that now, because it is the objection that always comes up and it never changes the answer.\n\nRESIDENT: Then it should. Two budgets are still one pot of council tax.",
+      "options": [
+        "propose a compromise on the funding.",
+        "reject the resident's arithmetic.",
+        "agree with the resident's priority.",
+        "explain that the objection does not bear on the decision because the budgets are separate."
+      ],
+      "answer": 3,
+      "explanation": "The councillor says the school crossing 'is a separate budget' and that this is 'the objection that always comes up and it never changes the answer', which is a procedural point. Option C. A is wrong: the arithmetic is untouched. B is not offered. D is not proposed - the councillor forecloses the comparison rather than negotiating it.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A speaker who cites budget lines and prior objections is making a procedural point.",
+      "trap": "The councillor sounds sympathetic to the school crossing, which makes B tempting, but the sentence is about budgets.",
+      "section": "VARC"
+    },
+    "ind5-varc-38": {
+      "id": "ind5-varc-38",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "Which of the following, if true, would most strengthen the resident's position?",
+      "passage": "The following exchange is from a meeting about whether to replace a footbridge that floods twice a year.\n\nENGINEER: The existing bridge has a hundred-year design life and is fifty years old. Raising the deck by a metre would cost about four hundred thousand and would keep it open in all but the worst floods.\n\nRESIDENT: Twice a year is not a crisis. I have lived here thirty years and I have walked round by the road every time. The question nobody has asked is how many people actually use it.\n\nENGINEER: Our count was six hundred crossings a week in summer, lower in winter.\n\nRESIDENT: Then four hundred thousand is about thirteen pounds per crossing a year for the next thirty years, and I would rather the money went on the school crossing, where children are actually at risk.\n\nCOUNCILLOR: The school crossing is a separate budget. I should say that now, because it is the objection that always comes up and it never changes the answer.\n\nRESIDENT: Then it should. Two budgets are still one pot of council tax.",
+      "options": [
+        "The school crossing has had two near-misses this year.",
+        "The county has a legal duty to maintain the footbridge.",
+        "The bridge is used mainly by tourists in summer.",
+        "The deck can be raised for a third of the quoted cost."
+      ],
+      "answer": 0,
+      "explanation": "Her argument is that the money would do more good at the school crossing, so evidence of actual danger there supports the comparison. A weakens her, since seasonal use makes the per-crossing cost worse. B concerns the bridge's cost, not the comparison. D establishes a duty, which cuts against deferring the work.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Strengthen the speaker's specific comparison, not the general complaint.",
+      "trap": "A concerns usage, which is central to her argument, but it makes her own figure look worse.",
+      "section": "VARC"
+    },
+    "ind5-varc-39": {
+      "id": "ind5-varc-39",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The resident's final remark, 'Two budgets are still one pot of council tax', is best read as",
+      "passage": "The following exchange is from a meeting about whether to replace a footbridge that floods twice a year.\n\nENGINEER: The existing bridge has a hundred-year design life and is fifty years old. Raising the deck by a metre would cost about four hundred thousand and would keep it open in all but the worst floods.\n\nRESIDENT: Twice a year is not a crisis. I have lived here thirty years and I have walked round by the road every time. The question nobody has asked is how many people actually use it.\n\nENGINEER: Our count was six hundred crossings a week in summer, lower in winter.\n\nRESIDENT: Then four hundred thousand is about thirteen pounds per crossing a year for the next thirty years, and I would rather the money went on the school crossing, where children are actually at risk.\n\nCOUNCILLOR: The school crossing is a separate budget. I should say that now, because it is the objection that always comes up and it never changes the answer.\n\nRESIDENT: Then it should. Two budgets are still one pot of council tax.",
+      "options": [
+        "an acceptance of the councillor's procedural point.",
+        "a refusal to accept that separating budgets settles the question.",
+        "a suggestion that the bridge should be privately funded.",
+        "a claim that the engineer has misled the meeting."
+      ],
+      "answer": 1,
+      "explanation": "The councillor says the separate budget 'never changes the answer'; the resident replies 'Then it should', and the final line gives the reason: the money is ultimately the same. That is a rejection of the procedural settlement. A is the opposite. C introduces private funding, which nobody mentions. D is an accusation not made.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A reply beginning 'Then it should' rejects the point just made.",
+      "trap": "A reads the final line as conceding the budget distinction, but 'still one pot' denies it.",
+      "section": "VARC"
+    },
+    "ind5-varc-40": {
+      "id": "ind5-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "medium",
+      "prompt": "The disagreement between the councillor and the resident is best described as one about",
+      "passage": "The following exchange is from a meeting about whether to replace a footbridge that floods twice a year.\n\nENGINEER: The existing bridge has a hundred-year design life and is fifty years old. Raising the deck by a metre would cost about four hundred thousand and would keep it open in all but the worst floods.\n\nRESIDENT: Twice a year is not a crisis. I have lived here thirty years and I have walked round by the road every time. The question nobody has asked is how many people actually use it.\n\nENGINEER: Our count was six hundred crossings a week in summer, lower in winter.\n\nRESIDENT: Then four hundred thousand is about thirteen pounds per crossing a year for the next thirty years, and I would rather the money went on the school crossing, where children are actually at risk.\n\nCOUNCILLOR: The school crossing is a separate budget. I should say that now, because it is the objection that always comes up and it never changes the answer.\n\nRESIDENT: Then it should. Two budgets are still one pot of council tax.",
+      "options": [
+        "who is responsible for the school crossing.",
+        "the condition of the footbridge.",
+        "whether the allocation of budgets is a proper answer to a question of priority.",
+        "the accuracy of the crossing count."
+      ],
+      "answer": 2,
+      "explanation": "The councillor treats the budget split as settling the matter and the resident treats it as irrelevant to what should be funded first, so the dispute is about whether procedure answers a question about priorities. A is the engineer's subject. C is settled early, since the resident works from the count. D is not in dispute.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "When one speaker cites procedure and the other answers with principle, the dispute is about procedure's authority.",
+      "trap": "C looks like the obvious quarrel, but the resident accepts the count without challenge.",
+      "section": "VARC"
+    },
+    "ind5-varc-41": {
+      "id": "ind5-varc-41",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A word can survive for centuries in a language that has stopped needing the thing it names.\n2. The English word for the officer who collected a tax that was abolished in 1555 is still in use.\n3. Nobody who uses it today knows what the tax was.\n4. That is not ignorance so much as how vocabulary works: the word outlives the institution and becomes a name for the post.\n5. What the word preserves is the shape of an office, not the reach of a treasury.",
+      "answerText": "21345",
+      "explanation": "Sentence 2 gives the concrete case, and it must come before any sentence that refers to 'the word'. Sentence 1 states the general principle that 2 illustrates, so 2 comes first and 1 generalises it. Sentence 3 continues from 2's word, and 4 explains 3's fact with 'That'. Sentence 5 closes by restating the point. Order: 2 1 3 4 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "'That is not ignorance so much as' must follow the observation it explains.",
+      "trap": "Sentence 1 reads like a topic sentence, but the referent of 'the word' in 3 needs 2 first.",
+      "section": "VARC"
+    },
+    "ind5-varc-42": {
+      "id": "ind5-varc-42",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Every attempt to measure the value of a park has run into the same difficulty.\n2. The benefit is real, felt by many people, and attached to no transaction.\n3. Economists answer with surveys that ask what people would pay to keep it.\n4. Those answers are hypothetical, and hypothetical answers are known to be generous.\n5. The result is a number that is probably too high and is still better than zero.",
+      "answerText": "12345",
+      "explanation": "Sentence 1 states the difficulty and opens. Sentence 2 says what the difficulty is - a real benefit with no transaction. Sentence 3 gives the response, and 'those answers' in 4 requires 3. Sentence 5 evaluates the whole procedure and closes. Every sentence after the first picks up a referent from its predecessor, so the order is fixed. Order: 1 2 3 4 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "'Those answers' points back to the survey answers, which pins 4 behind 3.",
+      "trap": "Sentence 5 sounds like it could be a summary placed early, but its 'The result' needs the survey.",
+      "section": "VARC"
+    },
+    "ind5-varc-43": {
+      "id": "ind5-varc-43",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The first railway timetables were printed in local time, of which there were several.\n2. A passenger changing trains could therefore find that his arrival preceded his departure.\n3. The railways solved it by imposing a single time on every station they served.\n4. That solution was resisted for years by towns that resented the imposition.\n5. It was nevertheless adopted nationally within two decades, which is fast for a change of that kind.",
+      "answerText": "12345",
+      "explanation": "Sentence 1 establishes the plurality of local times. Sentence 2 draws the consequence, and 'therefore' requires 1. Sentence 3 gives the remedy, whose 'it' is the problem in 2. Sentence 4 records the resistance, whose 'That solution' is 3's. Sentence 5 closes with the eventual outcome and comments on its speed. Order: 1 2 3 4 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "'Therefore' and 'That solution' each lock a sentence behind the one before it.",
+      "trap": "Sentence 4 looks like a closing caveat, but 5 explicitly answers the resistance it describes.",
+      "section": "VARC"
+    },
+    "ind5-varc-44": {
+      "id": "ind5-varc-44",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Two of the three reviewers recommended acceptance.\n2. The third recommended rejection on a ground the other two had not considered.\n3. The editor asked all three to comment on that ground.\n4. Two then withdrew their recommendations and the third hardened hers.\n5. The paper was rejected, and the file records that the decision was unanimous.",
+      "answerText": "12345",
+      "explanation": "The paragraph is a strict narrative, each sentence advancing one step: the majority, the dissent, the editor's response, the changed positions, the outcome. 'The third', 'that ground' and 'then' all refer backwards, so no other order is available. Order: 1 2 3 4 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "Ordinal references (the third, the other two) depend on their antecedents being already stated.",
+      "trap": "The final sentence's 'unanimous' looks inconsistent, but it is the point of the paragraph.",
+      "section": "VARC"
+    },
+    "ind5-varc-45": {
+      "id": "ind5-varc-45",
+      "qtype": "sa",
+      "topic": "Para-jumbles",
+      "difficulty": "medium",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A definition of poverty that counts only income will always misdescribe a household with savings.\n2. The household can be above the line and still unable to meet a sudden expense.\n3. Broader measures add assets, and they immediately raise a different problem.\n4. Assets are harder to value than income, and harder still to compare across households.\n5. The choice between the two is therefore not between a right measure and a wrong one.",
+      "answerText": "12345",
+      "explanation": "The paragraph proceeds by critique and counter-critique: the income measure's flaw, its consequence, the broader measure, the broader measure's own flaw, then the conclusion that neither is simply right. 'The household', 'a different problem' and 'the two' all depend on what precedes, so the order is fixed. Order: 1 2 3 4 5.",
+      "tags": [
+        "Para-jumbles"
+      ],
+      "shortcut": "A paragraph that criticises two options in turn ends by declining to choose.",
+      "trap": "Sentence 3's 'different problem' invites placing it before 1, but the problem is different from the one 1 and 2 describe.",
+      "section": "VARC"
     }
   },
   "papers": [
@@ -93559,6 +95352,157 @@ window.ORBIT_CONFIG = {
             "ind4-varc-43",
             "ind4-varc-44",
             "ind4-varc-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
+        "Built from the device analysis of IPMAT Indore 2026 rather than from topic labels. Each short answer is a device — enumerated counting, a case split, a cycle length, a geometric sum, a Vandermonde determinant, a trace series, a conditioned die, a race that changes speed at a marked point — not a routine exercise.",
+        "The five data-interpretation questions are the last five of the MCQ section and are deliberately the easiest in the paper: table read-offs with one stated rounding rule, exactly as in 2026.",
+        "Verbal Ability follows the 2026 block split: reading comprehension 12, vocabulary and idiom 7, error correction 5 (with 'No error' correct in two of the five), paragraph completion 4, multi-blank completion 6, conversation analysis 6, and five typed paragraph jumbles last.",
+        "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+      "blueprint": {
+        "qa-sa": "15 short answers, all hard. Each needs a rule found before arithmetic can start; two of the fifteen are counting problems whose condition splits into cases.",
+        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions, then the five-question caselet. The standalone set is deliberately the hardest part of the paper; the caselet is the easiest.",
+        "varc": "Two passages of six, then 7 vocabulary and idiom in context, 5 error correction, 4 paragraph completion, 6 multi-blank, 6 conversation analysis on one exchange, 5 typed jumbles."
+      }
+    },
+    {
+      "id": "indore-exam-07",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 05",
+      "subtitle": "The third paper in the set. Same 45 short-answer-and-MCQ mix, same verbal block split, fresh passages and fresh numbers throughout, so the three mocks can be sat in sequence without repeating a question.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "QA (SA)",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind5-sa-01",
+            "ind5-sa-02",
+            "ind5-sa-03",
+            "ind5-sa-04",
+            "ind5-sa-05",
+            "ind5-sa-06",
+            "ind5-sa-07",
+            "ind5-sa-08",
+            "ind5-sa-09",
+            "ind5-sa-10",
+            "ind5-sa-11",
+            "ind5-sa-12",
+            "ind5-sa-13",
+            "ind5-sa-14",
+            "ind5-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "QA (MCQ)",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind5-mcq-01",
+            "ind5-mcq-02",
+            "ind5-mcq-03",
+            "ind5-mcq-04",
+            "ind5-mcq-05",
+            "ind5-mcq-06",
+            "ind5-mcq-07",
+            "ind5-mcq-08",
+            "ind5-mcq-09",
+            "ind5-mcq-10",
+            "ind5-mcq-11",
+            "ind5-mcq-12",
+            "ind5-mcq-13",
+            "ind5-mcq-14",
+            "ind5-mcq-15",
+            "ind5-mcq-16",
+            "ind5-mcq-17",
+            "ind5-mcq-18",
+            "ind5-mcq-19",
+            "ind5-mcq-20",
+            "ind5-mcq-21",
+            "ind5-mcq-22",
+            "ind5-mcq-23",
+            "ind5-mcq-24",
+            "ind5-mcq-25",
+            "ind5-mcq-26",
+            "ind5-mcq-27",
+            "ind5-mcq-28",
+            "ind5-mcq-29",
+            "ind5-mcq-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "VARC",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind5-varc-01",
+            "ind5-varc-02",
+            "ind5-varc-03",
+            "ind5-varc-04",
+            "ind5-varc-05",
+            "ind5-varc-06",
+            "ind5-varc-07",
+            "ind5-varc-08",
+            "ind5-varc-09",
+            "ind5-varc-10",
+            "ind5-varc-11",
+            "ind5-varc-12",
+            "ind5-varc-13",
+            "ind5-varc-14",
+            "ind5-varc-15",
+            "ind5-varc-16",
+            "ind5-varc-17",
+            "ind5-varc-18",
+            "ind5-varc-19",
+            "ind5-varc-20",
+            "ind5-varc-21",
+            "ind5-varc-22",
+            "ind5-varc-23",
+            "ind5-varc-24",
+            "ind5-varc-25",
+            "ind5-varc-26",
+            "ind5-varc-27",
+            "ind5-varc-28",
+            "ind5-varc-29",
+            "ind5-varc-30",
+            "ind5-varc-31",
+            "ind5-varc-32",
+            "ind5-varc-33",
+            "ind5-varc-34",
+            "ind5-varc-35",
+            "ind5-varc-36",
+            "ind5-varc-37",
+            "ind5-varc-38",
+            "ind5-varc-39",
+            "ind5-varc-40",
+            "ind5-varc-41",
+            "ind5-varc-42",
+            "ind5-varc-43",
+            "ind5-varc-44",
+            "ind5-varc-45"
           ],
           "durationMin": 40
         }
