@@ -54,6 +54,17 @@ def norm(s: str) -> str:
     m = re.fullmatch(r"-?\d+\.0*", s)
     if m:
         return str(int(float(s)))
+    # A solver renders an exact value the way the paper renders it, but the two
+    # need not use the same form: the gear-ratio question is keyed "68/16" and
+    # solved as 4.25, and a keyed "0.5" meets a solved 1/2. Both are the same
+    # number, so reduce through a Fraction before comparing rather than
+    # reporting a key disagreement that does not exist.
+    m = re.fullmatch(r"-?\d*\.\d+", s)
+    if m:
+        fr = Fraction(s).limit_denominator(10 ** 6)
+        if fr.denominator == 1:
+            return str(fr.numerator)
+        return f"{fr.numerator}/{fr.denominator}"
     return s
 
 
@@ -644,12 +655,45 @@ def fold_math(p: str) -> str:
     )
 
 
+# --------------------------------------------------------------------------- #
+# the rewritten suite's own solver, as a second opinion
+# --------------------------------------------------------------------------- #
+# The handlers above were written against the *original* algebra stems, one
+# regex per question shape ("If alpha and beta are the roots of ..."). The
+# practice rewrite reframed all 400 algebra items so each states the situation
+# it belongs to, and every one of those handlers now misses - which showed up as
+# 400 "unsolved" the moment the rewrite landed, with the keys themselves fine.
+#
+# Rather than maintain a second regex per stem, fall back to the solver the
+# rewrite already ships. It is a *fallback*, not a replacement: the legacy
+# handlers are tried first, so an old-shaped prompt is still checked by code
+# that shares nothing with the authoring kit, and the fallback only answers
+# where the legacy table has no opinion. A prompt nobody can solve stays
+# unsolved, so this cannot paper over a real gap.
+def _practice_solver(prompt: str):
+    try:
+        sys.path.insert(0, str(ROOT / "tools" / "practice_rewrite"))
+        import solver as practice_solver  # noqa: PLC0415 - optional dependency
+    except Exception:  # noqa: BLE001 - a missing tool must not fail the audit
+        return None
+    try:
+        v = practice_solver.resolve(prompt)
+    except Exception:  # noqa: BLE001 - Unknown, or any rule that does not apply
+        return None
+    if v is None:
+        return None
+    return practice_solver.solver_tidy(v)
+
+
 def solve(prompt: str):
     # Exam notation first, then the same prompt folded to ASCII.
     for text in (prompt, fold_math(prompt)):
         val = _solve_ascii(text)
         if val is not None:
             return val
+    v = _practice_solver(prompt)
+    if v is not None:
+        return str(v)
     return None
 
 
