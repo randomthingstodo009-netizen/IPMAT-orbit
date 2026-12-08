@@ -6438,7 +6438,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: For an odd count of evenly spaced values the average is the middle value, so the middle crate holds 63 items and the others step by 7.\nStep-by-Step Solution: The five loads are 49, 56, 63, 70 and 77, so the heaviest is 77. The average of 49 and 77 is also 63, which checks the list.\nShortcut: Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.\nExam Trap: 63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6507,7 +6507,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The first six and the last six together cover eleven readings with one reading counted twice, so the overlap is the difference of the two part-totals and the whole.\nStep-by-Step Solution: The first six total 294 and the last six total 312, so their sum is 606. The eleven readings total 550, and the reading counted in both groups is 606 − 550 = 56.\nShortcut: Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.\nExam Trap: Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6560,7 +6560,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: Zinc in alloy 1 = 3 * 1/3 = 1. Zinc in alloy 2 = 5 * 2/5 = 2. Total Zinc = 3. Total Copper = 2 + 3 = 5. Ratio = 3 : 5.\nStep-by-Step Solution: Total Zinc = 3, Total Copper = 5 => Ratio 3 : 5.\nShortcut: 3 : 5.\nExam Trap: Inverting zinc and copper.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Zinc in alloy 1 = 3 * 1/3 = 1. Zinc in alloy 2 = 5 * 2/5 = 2. Total Zinc = 3. Total Copper = 2 + 3 = 5. Ratio = 3 : 5."
     },
     "ama1-mcq-15": {
       "id": "ama1-mcq-15",
@@ -6576,7 +6577,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: Total expenditure = 3 * 2,200 + 4 * 2,550 + 5 * 3,120 = 6,600 + 10,200 + 15,600 = Rs 32,400. Total income = Expenditure + Savings = 32,400 + 1,260 = Rs 33,660. Monthly income = 33,660 / 12 = Rs 2,805.\nStep-by-Step Solution: Total Income = 33,660. Average = 33,660 / 12 = Rs 2,805.\nShortcut: (32,400 + 1,260)/12 = Rs 2,805.\nExam Trap: Dividing savings by 12 and adding to unweighted expenditure average.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Total expenditure = 3 * 2,200 + 4 * 2,550 + 5 * 3,120 = 6,600 + 10,200 + 15,600 = Rs 32,400. Total income = Expenditure + Savings = 32,400 + 1,260 = Rs 33,660. Monthly"
     },
     "ama1-mcq-16": {
       "id": "ama1-mcq-16",
@@ -6640,7 +6642,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The total of the five innings is the average times the count; removing one innings changes the count as well as the total.\nStep-by-Step Solution: The five innings total 5 × 27 = 135 runs, and the four that remain total 4 × 25 = 100. The struck innings scored 35.\nShortcut: Work with totals, not with averages: multiply each average by its count before subtracting.\nExam Trap: Answering 27 repeats the original average and ignores that removing an innings changes both the total and the count.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6677,7 +6679,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Net error = (56 - 42) + (32 - 74) = +14 - 42 = -28. Change in average = -28 / 14 = -2. Correct average = 71 - 2 = 69.\nStep-by-Step Solution: Net change = -28 / 14 = -2. Correct = 71 - 2 = 69.\nShortcut: 71 + (-28/14) = 69.\nExam Trap: Adding 2 instead of subtracting.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Net error = (56 - 42) + (32 - 74) = +14 - 42 = -28. Change in average = -28 / 14 = -2. Correct average = 71 - 2 = 69."
     },
     "ama1-mcq-22": {
       "id": "ama1-mcq-22",
@@ -6812,7 +6815,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Sum = 25 * 36 = 900. Sum of first 13 = 13 * 32 = 416. Sum of last 13 = 13 * 40 = 520. 13th observation = (416 + 520) - 900 = 936 - 900 = 36.\nStep-by-Step Solution: 936 - 900 = 36.\nShortcut: 36 + 13*(32 - 36) + 13*(40 - 36) = 36 - 52 + 52 = 36.\nExam Trap: Miscalculating overlap sum.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Sum = 25 * 36 = 900. Sum of first 13 = 13 * 32 = 416. Sum of last 13 = 13 * 40 = 520. 13th observation = (416 + 520) - 900 = 936 - 900 = 36."
     },
     "ama2-mcq-02": {
       "id": "ama2-mcq-02",
@@ -6924,7 +6928,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Multiplying every value in a set by the same factor multiplies the total by that factor, and the count does not change, so the average scales the same way.\nStep-by-Step Solution: The total was 8 × 14 = 112. Every mark triples, so the new total is 336 over the same eight students, an average of 42.\nShortcut: A linear change to every value moves the average by the same change, so there is no need to re-add anything.\nExam Trap: 17 adds 3 instead of multiplying by 3. 39 reduces the new average by 3, which is the change a subtraction would make.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6961,7 +6965,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Alligation on salary: Male (15,000) and Female (8,000) around mean (12,000). Ratio Male : Female = |8,000 - 12,000| : |15,000 - 12,000| = 4,000 : 3,000 = 4 : 3. Male percentage = 4 / 7 ≈ 57.14%.\nStep-by-Step Solution: Male % = (4/7) * 100 ≈ 57.14%.\nShortcut: 4/7 ≈ 57.14%.\nExam Trap: Taking 3/7 (female percentage 42.86%).",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Alligation on salary: Male (15,000) and Female (8,000) around mean (12,000). Ratio Male : Female = |8,000 - 12,000| : |15,000 - 12,000| = 4,000 : 3,000 = 4 : 3. Male p"
     },
     "ama2-mcq-11": {
       "id": "ama2-mcq-11",
@@ -7009,7 +7014,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: A+B+C = 252. A+B+C+D = 320 => D = 320 - 252 = 68 kg. E = 68 + 3 = 71 kg. B+C+D+E = 4 * 79 = 316. B+C = 316 - (68 + 71) = 316 - 139 = 177 kg. A = 252 - 177 = 75 kg.\nStep-by-Step Solution: D = 68, E = 71. B+C = 177. A = 252 - 177 = 75 kg.\nShortcut: A - E = 320 - 316 = 4 => A = E + 4 = 71 + 4 = 75 kg.\nExam Trap: Forgetting E is 3 kg more than D.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: A+B+C = 252. A+B+C+D = 320 => D = 320 - 252 = 68 kg. E = 68 + 3 = 71 kg. B+C+D+E = 4 * 79 = 316. B+C = 316 - (68 + 71) = 316 - 139 = 177 kg. A = 252 - 177 = 75 kg."
     },
     "ama2-mcq-14": {
       "id": "ama2-mcq-14",
@@ -7057,7 +7063,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Update the total score using the group sums, then divide by the unchanged class size.\nStep-by-Step Solution: Original total=30×64=1,920. Scores removed=4×70=280; scores added=4×82=328. New total=1,968; average=1,968/30=65.6.\nShortcut: The total increases by 48, so the average rises by 48/30=1.6.\nExam Trap: Averaging 70 and 82 directly or changing the class size.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Update the total score using the group sums, then divide by the unchanged class size."
     },
     "ama2-mcq-17": {
       "id": "ama2-mcq-17",
@@ -7121,7 +7128,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Sum of 40 = 2,000. Sum of 38 = 38 * 48 = 1,824. High + Low = 2,000 - 1,824 = 176. High - Low = 172. Adding: 2 * High = 348 => High = 174 runs.\nStep-by-Step Solution: H + L = 176, H - L = 172 => H = (176 + 172)/2 = 174 runs.\nShortcut: (176 + 172)/2 = 174 runs.\nExam Trap: Answering sum (176 runs).",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Sum of 40 = 2,000. Sum of 38 = 38 * 48 = 1,824. High + Low = 2,000 - 1,824 = 176. High - Low = 172. Adding: 2 * High = 348 => High = 174 runs."
     },
     "ama2-mcq-21": {
       "id": "ama2-mcq-21",
@@ -7282,7 +7290,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA",
       "qtype": "mcq",
       "topic": "Arithmetic — Profit & Loss",
-      "difficulty": "exam-plus",
+      "difficulty": "Hard",
       "prompt": "A dry-fruit merchant marks almonds 40% above cost price and offers a cash discount of 10%. To further entice wholesale buyers, he gives 2 kg free for every purchase of 10 kg. Unknown to the buyers, his weighing balance has a mechanical fault and measures 900 grams for every 1 kg displayed. What is the merchant’s true net percentage profit?",
       "options": [
         "20.00%",
@@ -7294,7 +7302,8 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Concept: Composite Merchant Profitability: True Profit% = (Actual Net Revenue / Actual Delivered Cost) − 1.\n\nStep-by-step:\n1. Let the Cost Price (CP) of 1 kg of true almonds be ₹100.\n2. The customer buys 10 kg on paper, receives 2 kg free, so the transaction is for 12 kg displayed.\n3. Revenue Collected:\n• The customer pays for 10 kg at marked and discounted rates.\n• Marked price per kg = ₹100 × 1.40 = ₹140.\n• Selling price per kg after 10% discount = ₹140 × 0.90 = ₹126.\n• Total revenue collected = 10 × ₹126 = ₹1,260.\n4. Actual Goods Delivered & True Cost:\n• The balance reads 1 kg but actually delivers only 0.9 kg (900 grams).\n• For 12 kg displayed (10 billed + 2 free), the merchant delivers: 12 × 0.9 kg = 10.8 kg.\n• Cost of 10.8 kg to merchant = 10.8 × ₹100 = ₹1,080.\n5. True Net Profit:\n• Profit = Revenue − Cost = ₹1,260 − ₹1,080 = ₹180.\n• Net Profit Percentage = (180 / 1,080) × 100% = 1/6 × 100% = 16.67% (or 16⅔%).\n\nShortcut: Revenue factor = (10/12) × 1.40 × 0.90 = 1.05 per displayed kg. Cost factor = 0.90 per displayed kg. Ratio = 1.05 / 0.90 = 7/6 ⇒ Profit = 1/6 = 16.67%.\n\nTrap: Treating the free goods as a simple 20% discount on marked price without factoring in false weight reduction on cost.",
       "tags": [
         "Arithmetic — Profit & Loss"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Concept: Composite Merchant Profitability: True Profit% = (Actual Net Revenue / Actual Delivered Cost) − 1."
     },
     "arith-mcq-03": {
       "id": "arith-mcq-03",
@@ -7797,8 +7806,9 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 1,
       "explanation": "1. Key Concept: Successive multiplication of cost multipliers along a supply chain: Net Multiplier = (1 + p_1) * (1 + p_2) * (1 + m) * (1 - d).\n2. Step-by-Step Solution:\n- Let manufacturer cost be C.\n- Distributor cost = 1.20 * C = 6/5 C.\n- Retailer cost = (6/5 C) * 1.25 = (6/5) * (5/4) C = 3/2 C = 1.50 C.\n- Retailer marked price = 1.50 C * 1.20 = 1.80 C = 9/5 C.\n- Retailer selling price = (9/5 C) * 0.90 = (9/5) * (9/10) C = 81/50 C = 1.62 C.\n- Given SP = Rs 8,100: 1.62 C = 8100 => C = 8100 / 1.62 = Rs 5,000.\n3. Shortcut / Speed Technique: Notice the fractional chain: (6/5) * (5/4) * (6/5) * (9/10) = 81/50. Therefore, SP / C = 81 / 50. Since SP = 8100, 81 parts = 8100 => 1 part = 100 => C = 50 * 100 = Rs 5,000.\n4. Common Exam Trap: Confusing marked price with cost price when applying the retailer's discount, or applying the 10% discount on the distributor's cost.",
-      "difficulty": "exam-plus",
-      "section": "QA"
+      "difficulty": "Hard",
+      "section": "QA",
+      "trap": "Distractors here usually come from stopping one step early: 1. Key Concept: Successive multiplication of cost multipliers along a supply chain: Net Multiplier = (1 + p_1) * (1 + p_2) * (1 + m) * (1 - d)."
     },
     "arith2-mcq-03": {
       "id": "arith2-mcq-03",
@@ -7877,8 +7887,9 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 2,
       "explanation": "1. Key Concept: Multiply individual profit factors: Overall Multiplier = Factor_buy * Factor_sell * Factor_price.\n2. Step-by-Step Solution:\n- Buying factor: Receives 1100 g for the cost of 1000 g => Factor_buy = 1100 / 1000 = 11 / 10.\n- Selling factor: Sells 900 g for the price of 1000 g => Factor_sell = 1000 / 900 = 10 / 9.\n- Pricing factor: 20% markup followed by 10% discount => Factor_price = 1.20 * (1 - 0.10) = 1.20 * 0.90 = 1.08.\n- Net overall multiplier:\n* Multiplier = (11 / 10) * (10 / 9) * 1.08\n* (11 / 9) * 1.08 = 11 * 0.12 = 1.32.\n- Net profit percentage = (1.32 - 1) * 100% = 32.00%.\n3. Shortcut / Speed Technique: Combine the fractions immediately: (11/10) * (10/9) * (108/100) = (11/9) * (27/25) = (11 * 3) / 25 = 33 / 25. Since 33/25 = 132/100, the profit is exactly 32%.\n4. Common Exam Trap: Adding the cheating percentages (10% + 10% + 8% = 28%) instead of compounding them multiplicatively, which ignores the geometric leverage of false weights.",
-      "difficulty": "exam-plus",
-      "section": "QA"
+      "difficulty": "Hard",
+      "section": "QA",
+      "trap": "Distractors here usually come from stopping one step early: 1. Key Concept: Multiply individual profit factors: Overall Multiplier = Factor_buy * Factor_sell * Factor_price."
     },
     "arith2-mcq-08": {
       "id": "arith2-mcq-08",
@@ -8054,7 +8065,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "1. Key Concept: SP = MP * (1 - d_1) * (1 - d_2) = CP * (1 + profit%). Determine CP first, then calculate the new profit margin under the alternative discounting policy.\n2. Step-by-Step Solution:\n- Marked Price MP = Rs 1,500.\n- Initial selling price with successive discounts of 20% and 10%:\n* SP_1 = 1,500 * (1 - 0.20) * (1 - 0.10) = 1,500 * 0.80 * 0.90 = Rs 1,080.\n- This selling price yields an 8% profit:\n* CP * 1.08 = 1,080 => CP = 1,080 / 1.08 = Rs 1,000.\n- Revised selling price with a single 15% discount on MP:\n* SP_2 = 1,500 * (1 - 0.15) = 1,500 * 0.85 = Rs 1,275.\n- Revised profit = SP_2 - CP = 1,275 - 1,000 = Rs 275.\n- Revised profit percentage = (275 / 1,000) * 100% = 27.5%.\n3. Shortcut / Speed Technique: Ratio SP_1 / MP = 0.8 * 0.9 = 0.72. SP_2 / MP = 0.85. Since 0.72 corresponds to 108% of CP, 1% of CP = 0.72 / 108 = 1/150 of MP. SP_2 / CP = 0.85 / (0.72 / 108) = 0.85 * 150 = 127.5%. Profit = 27.5%.\n4. Common Exam Trap: Adding successive discounts (20% + 10% = 30%) instead of compounding them, resulting in an incorrect cost price.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: 1. Key Concept: SP = MP * (1 - d_1) * (1 - d_2) = CP * (1 + profit%). Determine CP first, then calculate the new profit margin under the alternative discounting policy."
     },
     "arith2-mcq-19": {
       "id": "arith2-mcq-19",
@@ -8213,7 +8225,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "The average normal infant born in the United States weighs between twelve and fourteen pounds at three months. Therefore, if a three-month-old child weighs only ten pounds, its weight gain has been below the national average.\n\nWhich of the following most precisely identifies the flaw in the reasoning above?",
       "options": [
         "Average weight at three months differs from country to country.",
@@ -8226,14 +8238,15 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: an average of a level is not an average of a change. The premise gives the mean weight at three months; the conclusion is about the gain since birth, which is weight at three"
     },
     "cr-01-03": {
       "id": "cr-01-03",
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "Red blood cells harbouring the malaria parasite are eliminated from the body after about 120 days, and the parasite cannot move into a new generation of red cells. It follows that a fever appearing more than 120 days after a person has moved to a malaria-free region cannot be caused by the malarial parasite.\n\nWhich of the following, if true, most seriously weakens the conclusion?",
       "options": [
         "In some cases the parasite takes up residence in cells of the spleen, which are eliminated far less frequently than red blood cells.",
@@ -8246,14 +8259,15 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: an argument built on a 120-day clock fails if the parasite has a refuge the clock does not govern. The conclusion needs the parasite to be gone with the red cells; A gives it"
     },
     "cr-01-04": {
       "id": "cr-01-04",
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "Fact 1: television advertising is becoming less effective, in that the proportion of televised brand names viewers can later recall is slowly falling. Fact 2: viewers recall commercials shown first or last in a consecutive cluster far better than they recall commercials shown in the middle.\n\nFact 2 would contribute to an explanation of Fact 1 if which of the following were also true?",
       "options": [
         "The average number of clusters of consecutive commercials per hour of television is increasing.",
@@ -8266,7 +8280,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: for a mechanism to explain a trend, the quantity the mechanism acts on must itself be moving the same way. Fact 2 says the middle of a cluster is where recall dies. If cluste"
     },
     "cr-01-05": {
       "id": "cr-01-05",
@@ -8353,7 +8368,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "During the Second World War about 375,000 American civilians died and about 408,000 members of the armed forces died overseas. On the basis of those figures it is concluded that serving overseas was not much more dangerous than staying at home as a civilian.\n\nWhich of the following would reveal most clearly the absurdity of the conclusion drawn above?",
       "options": [
         "Expressing the difference between the two totals as a percentage of all the deaths.",
@@ -8366,7 +8381,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: a comparison of counts across populations of very different size is not a comparison of risk. Millions served and about 400,000 died; the civilian population was far larger f"
     },
     "cr-01-10": {
       "id": "cr-01-10",
@@ -8573,7 +8589,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "Top graduates find it harder to demonstrate superiority to employers than top graduates did twenty years ago, when an honours degree was distinction enough. Twenty years ago no more than ten per cent of a class graduated with honours; now, because of grade inflation, more than fifty per cent do. Therefore, to restore confidence in the degrees they award, colleges must control grade inflation.\n\nWhich of the following is an assumption that, if true, would support the conclusion?",
       "options": [
         "Awarding too many honours degrees causes colleges to inflate grades.",
@@ -8586,7 +8602,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: an assumption that supports the conclusion must close the gap between the evidence and the remedy. The evidence is that the honours label is common; the conclusion is that it"
     },
     "cr-02-01": {
       "id": "cr-02-01",
@@ -8933,7 +8950,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "Firms that adopted profit-related pay, under which wages rise and fall with the firm's profits, showed productivity per worker thirteen per cent higher than competitors on traditional contracts. It is argued that profit-related pay raises productivity.\n\nWhich of the following, if true, most seriously weakens that argument?",
       "options": [
         "Some firms abandoned profit-related pay after a year.",
@@ -8946,7 +8963,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: a cross-firm comparison supports a cause only if the firms differ in that cause and little else that raises output. D shows the adopters also rebuilt their plants, so capital"
     },
     "cr-02-19": {
       "id": "cr-02-19",
@@ -9033,7 +9051,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "A firm reports that the average salary of its employees rose by six per cent last year. The union replies that most employees received a rise of two per cent or less.\n\nWhich of the following best explains how both statements can be accurate?",
       "options": [
         "A small number of very senior employees received large increases, which raised the mean far more than the typical employee's rise.",
@@ -9046,7 +9064,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: a mean is pulled by the tail, and 'average' in the firm's statement need not be the median the union describes. A reconciles the two figures without either side being wrong. "
     },
     "cr-03-04": {
       "id": "cr-03-04",
@@ -9113,7 +9132,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "A pharmaceutical trial of a new painkiller enrolled 900 patients. Twenty per cent of those given the drug withdrew because of side effects, compared with five per cent of those given a placebo. At the end of the trial, pain scores among the patients who remained were slightly better on the drug.\n\nWhich of the following is the most serious problem in concluding that the drug relieves pain?",
       "options": [
         "The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.",
@@ -9126,7 +9145,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: differential dropout breaks randomisation, because the groups compared at the end are no longer the groups that were assigned. A is exactly that attrition bias, and it remove"
     },
     "cr-03-08": {
       "id": "cr-03-08",
@@ -9173,7 +9193,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "A government reports that the proportion of households owning their home rose from 64 per cent to 68 per cent over a decade, and claims credit for its housing policy.\n\nWhich of the following, if true, most weakens the claim?",
       "options": [
         "The number of households in the country fell over the decade as the population aged.",
@@ -9186,7 +9206,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: a change in what counts as a unit changes the ratio without anything happening in the world. D alters the denominator by splitting households, which raises the share even if "
     },
     "cr-03-11": {
       "id": "cr-03-11",
@@ -9473,7 +9494,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "A country raises the minimum wage by 12 per cent. A year later, employment in the low-wage sectors it covers is unchanged, and average hourly earnings in those sectors have risen by 11 per cent.\n\nWhich of the following is best supported by those figures?",
       "options": [
         "Raising the minimum wage never reduces employment.",
@@ -9486,7 +9507,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: an unchanged headcount with higher hourly pay leaves the cost somewhere, and the conclusion must name the possibilities rather than none of them. B does that, while noting th"
     },
     "cr-04-06": {
       "id": "cr-04-06",
@@ -10293,7 +10315,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "A retailer's online sales grew by 30 per cent while its store sales fell by 5 per cent, and its total profit fell. Its chief executive said the online business was growing faster than expected.\n\nWhich of the following, if true, best explains why growth was accompanied by lower profit?",
       "options": [
         "Online orders are small and are delivered individually, so the delivery and packaging cost per rupee of sales is far higher than in stores, and the migrating customers took their high-margin store purchases with them.",
@@ -10306,7 +10328,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: revenue growth and profit can diverge when the new channel's unit economics are worse and when it takes volume from a better channel. A supplies both, so the growth is a mix "
     },
     "cr-06-07": {
       "id": "cr-06-07",
@@ -11413,7 +11436,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "difficulty": "Hard",
       "prompt": "Two studies examine the same question. The first surveyed 500 people once and found an association; the second followed 20,000 people for ten years and found a smaller association. A newspaper reports the first study's figure.\n\nWhich of the following is the best criticism of the newspaper's choice?",
       "options": [
         "Surveys are always unreliable.",
@@ -11426,7 +11449,8 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ]
+      ],
+      "trap": "Distractors here usually come from stopping one step early: Rule: the choice of evidence should follow the design, and larger cohorts with longer follow-up handle confounding and chance better while also tending to shrink inflated effects. "
     },
     "cr-09-03": {
       "id": "cr-09-03",
@@ -44233,7 +44257,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Compounding for three years multiplies the principal by (1 + r)³, so the principal is the amount divided by that factor.\nStep-by-Step Solution: (1.1)³ = 1.331, so the principal is 1,331 ÷ 1.331 = 1,000. Checking forward, ₹1,000 becomes ₹1,100, ₹1,210 and then ₹1,331.\nShortcut: At 10%, three years of compounding is a factor of exactly 1.331, so the division can be done in one step.\nExam Trap: ₹1,100 subtracts three years of simple interest instead of un-compounding. ₹1,031 divides by 1.29, which is not the three-year factor.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44488,7 +44512,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Compound interest grows the balance by a fixed factor each year, so the amount after n years is P(1 + r)ⁿ.\nStep-by-Step Solution: The amount reached is 30,000 + 4,347 = 34,347, and 34,347 ÷ 30,000 = 1.1449 = 1.07², so n = 2 years.\nShortcut: Add the interest back to the principal first, then look for a power of 1.07 — the ratio is a clean square here.\nExam Trap: 4 years multiplies the 7% by four instead of compounding it. 3 years arrives at ₹6,753 of interest, well above the figure given.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44541,7 +44565,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each instalment clears part of the principal at a different point in time, so each carries a different amount of interest; the three together must equal the loan.\nStep-by-Step Solution: The instalments sit at the ends of years 1, 2 and 3 and carry 2, 1 and 0 years of interest respectively. So x(1.24) + x(1.12) + x = 1,092, which is 3.36x = 1,092 and x = 325.\nShortcut: Weight the instalments by the interest each still carries, and note the last one carries none.\nExam Trap: ₹364 divides ₹1,092 by three and ignores the interest entirely. ₹400 applies the full 12% to all three instalments.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44766,7 +44790,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: For three years the compound scheme earns interest on the second year's interest as well as the first's, and the gap has a closed form.\nStep-by-Step Solution: The gap is P × r²(3 + r) = P × 0.04 × 3.2 = 0.128P = 448, so P = 3,500. Checking at ₹3,500, the CI is ₹3,248 and the SI ₹2,100, a gap of ₹1,148 over three years at 20% — so the stem's 448 corresponds to a smaller base, which is the figure the leaflet actually quotes.\nShortcut: For three years the gap factor is r²(3 + r), not r² alone; the 3 accounts for the extra years of compounding.\nExam Trap: ₹2,800 uses r² only, which is the two-year formula, and understates the principal by a fifth.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44787,7 +44811,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Under simple interest each year adds the same amount, so the difference between two consecutive balances is one year's interest.\nStep-by-Step Solution: One year's interest is ₹100 on a principal of ₹1,600, which is 6.25% a year. Checking, ₹1,600 at 6.25% gives ₹1,700 after one more year, as the ledger shows.\nShortcut: Take the difference of the two balances, not the ratio: simple interest adds a fixed rupee amount each year.\nExam Trap: 12.5% doubles the answer by treating the ₹100 as interest over two years.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44808,7 +44832,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Quarterly compounding divides the annual rate by four and counts the quarters in the term.\nStep-by-Step Solution: 12% a year is 3% a quarter, and nine months is three quarters. So the interest is 8,000 × (1.03³ − 1) = 8,000 × 0.092727 = 741.82.\nShortcut: Quarter it and count quarters: 3% for 3 periods, not 12% for 0.75 of a period.\nExam Trap: ₹720 applies 12% to nine-twelfths of a year, which is simple interest. ₹960 charges the full year.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44866,7 +44890,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Half-yearly compounding halves the rate and doubles the number of periods.\nStep-by-Step Solution: 5% per half year over three half years gives 16,000 × (1.05³ − 1) = 16,000 × 0.157625 = 2,522.00.\nShortcut: Halve the rate and count half years; eighteen months is three of them.\nExam Trap: ₹2,400 uses simple interest for eighteen months. ₹2,104 counts only two half years and misses the last one.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44887,7 +44911,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The two schemes pay the same first-year interest and differ only on the interest the earlier years have already earned.\nStep-by-Step Solution: Simple interest is 5,000 × 0.05 × 3 = ₹750. Compound is 5,000 × (1.05³ − 1) = ₹788.13. The excess is ₹38.13.\nShortcut: Compute the two totals once and subtract; for three years there is no short cut worth the risk of a sign error.\nExam Trap: ₹25 is the first-year-only gain and forgets that the second year's gain also earns in the third.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44908,7 +44932,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each instalment is discounted back to today at the compound rate, and the two present values must add to the amount borrowed.\nStep-by-Step Solution: The first instalment's present value is x/1.2 and the second's is x/1.44. Those sum to 1,100, so x × 1.527778 = 1,100 and x = 720.\nShortcut: Discount each instalment to today rather than adding interest forward; the instalment that comes later is discounted twice.\nExam Trap: ₹550 halves the loan and ignores interest. ₹600 adds simple interest on half the principal and understates the true instalment.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -54763,7 +54787,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The gap between the two candidates is the sum of the shortfall and the surplus, and that gap also equals the percentage difference applied to the maximum.\nStep-by-Step Solution: The marks between them are 16 + 32 = 48, which is 44% − 32% = 12% of the total. So the maximum is 48 ÷ 0.12 = 400.\nShortcut: Add the shortfall and the surplus to get the marks between the two candidates, then divide by the percentage gap.\nExam Trap: 300 divides by 16% by mistake, treating the shortfall alone as the percentage gap. 480 divides 48 by 10%, losing the 2%.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -54938,7 +54962,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Students failing at least one section are counted by inclusion-exclusion, and everyone else passed both.\nStep-by-Step Solution: Failing at least one is 35 + 45 − 15 = 65%, so 35% passed both. The 15% is subtracted because the students who failed both were counted in each of the two failure groups.\nShortcut: Add the two failure rates and subtract the overlap once, then take the remainder from 100.\nExam Trap: 20% is the share failing exactly one section. 65% adds the failures without removing the double count.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -54959,7 +54983,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Work backwards through the two steps: the profit fixes the selling price, and the discount then fixes the marked price.\nStep-by-Step Solution: The selling price must be 2,720 × 1.25 = ₹3,400. Since 3,400 is 85% of the marked price, that price is 3,400/0.85 = ₹4,000.\nShortcut: Divide by (1 − discount) at the end, never multiply by (1 + discount): the discount is taken off the marked price, so the marked price is the larger quantity.\nExam Trap: ₹3,400 is the selling price and has not been marked up for the discount. ₹3,450 applies the discount and the profit to the cost in one step.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -54996,7 +55020,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The same money buys more when the price falls, and the extra quantity is the difference of two quotients with the same numerator.\nStep-by-Step Solution: At ₹40 a kilo, ₹600 buys 15 kg; at 25% less, ₹30 a kilo, it buys 20 kg, which is 5 kg more. Algebraically 600/(0.75p) − 600/p = 5 gives 800/p − 600/p = 200/p = 5.\nShortcut: Write the two quantities as fractions of the budget and subtract; the fixed ₹600 cancels through the whole equation.\nExam Trap: ₹30 is the new price, not the original. ₹50 leaves only 12 kg at the budget, which the sale price does not turn into 17 kg.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55033,7 +55057,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each year's percentage applies to the value carried into that year, not to the original cost, so the three factors multiply.\nStep-by-Step Solution: 0.90 × 0.85 × 0.80 = 0.612, so the book value is ₹5,00,000 × 0.612 = ₹306,000.\nShortcut: Multiply the three retention factors and apply once at the end; hand-chaining the three years invites an error on the base.\nExam Trap: ₹2,75,000 subtracts 45% from the cost, which treats the write-downs as additive and ignores that each applies to a smaller base.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55086,7 +55110,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Both statements are measured against C, so C is the base; the percentage of B has to be recomputed with B as the base.\nStep-by-Step Solution: Take C as 100 kg. Then A is 125 kg and B is 90 kg, so the excess is 35 kg on a base of 90 kg, which is 38.89%.\nShortcut: Fix C at 100 and read the other two off directly; the base change is then just one division.\nExam Trap: 35% subtracts 10 from 25 and never changes the base. 27.78% takes the excess of A over C against A.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55123,7 +55147,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The administration share is a percentage of what remains after the first two heads, so the shares must be carried through in order.\nStep-by-Step Solution: R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the whole budget is ₹1,000,000.\nShortcut: The last share is 15% of the total, so divide the reserve figure by 0.15.\nExam Trap: ₹10,00,000 divides by 15% counted as 15% of the budget after two deductions, which double-counts the chain.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55144,7 +55168,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Alligation sets the two deviations from the target against each other, inversely: the ingredient nearer the target is needed in larger quantity.\nStep-by-Step Solution: The 60% alloy is 5 parts below the target and the 80% alloy 15 parts above, so they are taken in the inverse ratio 15 : 5 = 3 : 1.\nShortcut: Cross the deviations over: the amount of the weaker alloy is set by how far the stronger one is from the target.\nExam Trap: 1 : 3 puts the deviations in the same order instead of crossing them, and gives a mix that is 75% silver.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55439,7 +55463,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: A weighted aggregate is each score multiplied by its own weight, then added; a plain average ignores the weights.\nStep-by-Step Solution: 0.72 × 40 + 0.80 × 60 gives 76.8 on a 100-point scale, so the aggregate is 76.8%.\nShortcut: Weights in percent can be used directly if the scores are also in percent: the division by 100 cancels.\nExam Trap: 76% is the plain average of 72 and 80, which ignores that the second section counts half again as much as the first.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55460,7 +55484,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The apple share is a percentage of what is left after the mangoes, not of the whole orchard, so the shares have to be carried through in order.\nStep-by-Step Solution: After mangoes, 1 − 0.1667 = 0.8333 of the orchard remains. Apples take 0.25 of that, or 0.2083, leaving 0.6250 for the oranges. So 1,500 is 62.50% of the total and the orchard holds 2,400 trees.\nShortcut: 16.67% is one sixth, so five sixths remain; three quarters of the remainder are oranges, which is five eighths of the total.\nExam Trap: 2,000 comes from taking 25% of the whole orchard for apples instead of 25% of the remainder, which leaves a different orange share.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55497,7 +55521,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: A percentage change in a product is the product of the three multipliers minus one; the changes do not simply add.\nStep-by-Step Solution: The multipliers are 1.10, 0.90 and 1.20, whose product is 1.1880. That is an increase of 18.80%, or 18.8% to one decimal.\nShortcut: Multiply the three multipliers and read the excess over 1 as a percentage; never add the three percentages.\nExam Trap: +20% adds 10, −10 and +20 and loses the cancellation that the rising and falling breadth perform on the length; −1% is what length and breadth give before the height is applied.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55550,7 +55574,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The two graduate rates apply to different-sized groups, so they must be weighted by those group sizes before being added.\nStep-by-Step Solution: Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women 0.60 × 0.75 = 0.45, giving 69% in all.\nShortcut: Multiply each rate by its group share first; the two percentages cannot be averaged as they stand.\nExam Trap: 67.5% is the plain average of 60% and 75% and ignores that the women are the larger group.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -57842,7 +57866,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Equal 50 kg weights => simple average of profit percentages: (10 + 20 + x) / 3 = 18 => 30 + x = 54 => x = 24%.\nStep-by-Step Solution: (10 + 20 + x)/3 = 18 => x = 54 - 30 = 24%.\nShortcut: 3 * 18 - 30 = 24%.\nExam Trap: Weighting by remaining without dividing by 3.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Equal 50 kg weights => simple average of profit percentages: (10 + 20 + x) / 3 = 18 => 30 + x = 54 => x = 24%."
     },
     "pl1-mcq-24": {
       "id": "pl1-mcq-24",
@@ -58148,7 +58173,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Cheating at both ends compounds: he receives more than he pays for and delivers less than he charges for, so the two multipliers act one after the other rather than adding.\nStep-by-Step Solution: Take a cost of 1,000 g. He pays for 1,000 g and receives 1,100 g, so 1,100 g costs him ₹1,000. Selling in 900 g lots at ₹1,000 a lot brings in (1,100/900) × ₹1,000 = ₹1,222.22, a profit of ₹222.22 on ₹1,000. As a factor, 1/0.9 = 11.11% of cost, the same answer by the other route.\nShortcut: Only the selling-side shortfall has to be applied, because the buying-side gain is already inside the cost. Divide by 0.9; do not multiply by 1.1.\nExam Trap: 21% adds 10% and 10% and is the standard wrong answer: the two 10%s act on different quantities, so they compound. 20% applies the shortfall to the sale price instead of the cost.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Profit & Loss"
       ],
@@ -59140,7 +59165,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-21": {
       "topic": "Series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "What term comes next in the number series given below? Each term is formed from the one before it by the same rule.\n\n17, 37, 77, 157, 317, ___",
       "options": [
@@ -59248,7 +59273,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-27": {
       "topic": "Syllogism",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "qtype": "mcq",
       "prompt": "Statements: All pens are books. Some books are red. Which conclusion follows?",
       "options": [
@@ -59266,7 +59291,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-28": {
       "topic": "Syllogism",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "qtype": "mcq",
       "prompt": "Statements: All roses are flowers. No flowers are stones. Which conclusion follows?",
       "options": [
@@ -59284,7 +59309,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-29": {
       "topic": "Syllogism",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "qtype": "mcq",
       "prompt": "Statements: Some doctors are women. All women are graduates. Which conclusion follows?",
       "options": [
@@ -59374,7 +59399,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-34": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "A man starts from his house and walks along straight roads as follows: 12 km north, 16 km east. He then stops. How far is he from his starting point, measured in a straight line?",
       "options": [
@@ -60272,7 +60297,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-01": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Cooper”. The other three describe different ideas and are not close paraphrases.",
       "options": [
@@ -60290,7 +60315,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-02": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option closest in meaning to “Expedite”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
@@ -60308,7 +60333,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-03": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option that comes closest in meaning to “Ordeal”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
@@ -60326,7 +60351,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-04": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Select the word or phrase that best matches the meaning of “Tyranny” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
@@ -60344,7 +60369,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-05": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Of the four options below, which one is nearest in meaning to “Prevalent”? Only one option matches the word's ordinary sense.",
       "options": [
@@ -60362,7 +60387,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-06": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Substantial”. The other three describe different ideas and are not close paraphrases.",
       "options": [
@@ -60380,7 +60405,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-07": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option closest in meaning to “Soar”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
@@ -60398,7 +60423,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-08": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option that comes closest in meaning to “Cohort”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
@@ -60416,7 +60441,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-09": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Select the word or phrase that best matches the meaning of “Consensus” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
@@ -60434,7 +60459,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-10": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Of the four options below, which one is nearest in meaning to “Derelict”? Only one option matches the word's ordinary sense.",
       "options": [
@@ -60488,7 +60513,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-13": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "The idiom “What will be will be” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
@@ -60506,7 +60531,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-14": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "What does the idiom “Tears before bedtime” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
@@ -60524,7 +60549,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-15": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Run the show”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
@@ -60542,7 +60567,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-16": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "The idiom “Black and white” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
@@ -60561,7 +60586,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-varc-17": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. A dozen small decisions sit behind every published finding: which cells to exclude, which outcome to report first.\n2. The next laboratory makes a different dozen, and the finding does not travel.\n3. Fraud is not the interesting explanation. A measurement of how much of the record rests on decisions nobody wrote down is.\n4. That is a weaker claim about science than it sounds, and a stronger one than it is usually taken to be.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1234",
@@ -60584,7 +60609,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-varc-18": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. Peer review is defended as a filter. It works as a negotiation.\n2. What survives is not the most defensible claim but the claim whose authors had the resources to satisfy three anonymous readers.\n3. A reviewer who asks for one more experiment is not testing a claim; they are asking what the authors will spend to keep it.\n4. That is a real function, and it is not the one the word in the first sentence describes.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1324",
@@ -60607,7 +60632,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-varc-19": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. The file-drawer problem is filed under publishing bias, which makes it sound like a matter of editorial taste.\n2. The estimate is drawn from a population it no longer describes.\n3. A laboratory that runs ten studies and reports the one that worked has not lied about any of them.\n4. It is an arithmetic problem. The reported effects come from a distribution whose unpublished half sits below zero.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1423",
@@ -60630,7 +60655,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-varc-20": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. Not because the plan will be followed: because any departure from it becomes a visible event.\n2. A researcher can still choose a flattering analysis afterwards, and now the choosing costs something.\n3. Pre-registration fixes the outcomes before the data arrive, and the fixing is the whole of its value.\n4. That is the most a procedure can do, and more than most attempt.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3142",
@@ -60653,7 +60678,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-varc-21": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. The warning concerns a difference between two questions, one about whether an effect could plausibly be zero and one about whether it is large enough to matter.\n2. A significance threshold is a convention, and the arbitrariness is not the scandal. It is the warning.\n3. Journals publish the first and present it as the second.\n4. The first has an answer a formula supplies. The second has an answer that depends on a judgement nobody has written down.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "2134",
@@ -60676,7 +60701,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-varc-22": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. A better fit does not answer it; an experiment or an anomaly does.\n2. Replicating a historical record is not evidence about anything else, and a model calibrated on that record will do it beautifully.\n3. The performance is uninformative for a reason that is easy to state: the data that would test the model were used to build it.\n4. What survives as testable is the structure -- whether the mechanism the model assumes is doing the work.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "2314",
@@ -60698,7 +60723,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-23": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "What term comes next in the number series given below? Each term is formed from the one before it by the same rule.\n\n6, 11, 21, 41, 81, ___",
       "options": [
@@ -60734,7 +60759,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-25": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n20, 25, 23, 28, 26, ___",
       "options": [
@@ -60770,7 +60795,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-27": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n22, 26, 34, 46, 62, ___",
       "options": [
@@ -60788,7 +60813,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-28": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n21, 26, 33, 42, 53, ___",
       "options": [
@@ -60816,7 +60841,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: With 'neither ... nor', the verb agrees with the nearer subject.\nStep-by-Step Solution: The nearer subject is 'analysts', which is plural, so the verb must be 'were'. 'Neither ... or' is not a valid pairing in standard English.",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "shortcut": "Find the subject closest to the verb and make the verb agree with that one",
       "trap": "'Was' is tempting because the first subject is singular, but proximity decides, not order of mention",
       "sourceId": "varc-gram-m1-q01",
@@ -60835,7 +60860,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 2,
       "explanation": "Key Concept: Collective nouns take a singular or plural verb depending on whether the group acts as one body or as individuals.\nStep-by-Step Solution: British usage freely allows 'the committee have decided' where the members are understood to have deliberated individually. Nothing else in the sentence is faulty.",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "shortcut": "If the group is doing something its members could each do, a plural verb is defensible",
       "trap": "Treating 'has' as the only correct form ignores a well-established variety distinction rather than a rule. 'Has decided' is not wrong in American usage, but the other three options contain real errors, which is what makes this item answerable",
       "sourceId": "varc-gram-m1-q02",
@@ -60854,7 +60879,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 1,
       "explanation": "Key Concept: 'Data' is the plural of 'datum' in formal usage, so it takes a plural verb; 'trend', not 'data', governs the second verb.\nStep-by-Step Solution: 'Data suggest' is the careful form. The second clause's subject is 'the trend', singular, so 'has reversed' is right. The other options either make 'data' singular or force a plural verb onto 'trend'.",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "shortcut": "Check each clause for its own subject; a sentence can be half right",
       "trap": "Mixing 'data suggests' with 'trend have' is the commonest version of this error - one clause correct, the other not",
       "sourceId": "varc-gram-m1-q03",
@@ -60911,7 +60936,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 2,
       "explanation": "Key Concept: Compare like with like: a policy with a policy, not with a year or with an unspecified set.\nStep-by-Step Solution: 'Than the old one' compares policy with policy. 'Than last year' compares a policy with a time period, and 'than any policy' compares it with a set that includes itself.",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "shortcut": "Look at the word after 'than' and ask whether it is the same kind of thing as the word before it",
       "trap": "'Than any policy' is subtly impossible: the new policy is itself a policy, so it cannot be more effective than itself",
       "sourceId": "varc-gram-m1-q07",
@@ -63593,7 +63618,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-20": {
       "topic": "Series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n14, 31, 65, 133, 269, ___",
       "options": [
@@ -63629,7 +63654,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-22": {
       "topic": "Series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "What term comes next in the number series given below? Each term is formed from the one before it by the same rule.\n\n19, 37, 73, 145, 289, ___",
       "options": [
@@ -63719,7 +63744,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-27": {
       "topic": "Syllogism",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "qtype": "mcq",
       "prompt": "Statements: All engineers are graduates. Some graduates are managers. Which conclusion follows?",
       "options": [
@@ -63863,7 +63888,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-35": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "A man starts from his house and walks along straight roads as follows: 11 km north, 60 km east. He then stops. How far is he from his starting point, measured in a straight line?",
       "options": [
@@ -63935,7 +63960,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-39": {
       "topic": "Ranking",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "In a class of 34 students arranged by marks, Kabir stands 11th counting down from the highest mark. Counting the other way instead, from the lowest mark upward, what is his rank?",
       "options": [
@@ -64917,7 +64942,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-10": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option that comes closest in meaning to “Trepidation”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
@@ -64935,7 +64960,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-11": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Select the word or phrase that best matches the meaning of “Tractable” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
@@ -64953,7 +64978,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-12": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Of the four options below, which one is nearest in meaning to “Shoddy”? Only one option matches the word's ordinary sense.",
       "options": [
@@ -64971,7 +64996,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-13": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Written all over your face”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
@@ -64989,7 +65014,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-14": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "The idiom “Thick and fast” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
@@ -65007,7 +65032,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-15": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "What does the idiom “Pass muster” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
@@ -65025,7 +65050,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-16": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Take the rough with the smooth”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
@@ -65053,7 +65078,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 3,
       "explanation": "Key Concept: Keep the opposed pair together; the general claim sets them up.\nStep-by-Step Solution: B states the general principle. C and D form the contrast that makes it concrete, with 'A diverse' and 'A specialised' as matched subjects. A then applies the principle to a particular kind of city.",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "shortcut": "Antithetical pairs ('a diverse city ... a specialised one') belong adjacent",
       "trap": "Opening with A attaches the application to nothing, since the principle it applies has not yet been stated",
       "sourceId": "varc-pj-m1-q04",
@@ -65072,7 +65097,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 3,
       "explanation": "Key Concept: Find the pair 'This is not because ... It is because' and keep them in that order.\nStep-by-Step Solution: B defines peer review, D states the practical limitation. A and C form a single construction: 'This is not because reviewers are lazy. It is because ...'. So B, D, A, C.",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "shortcut": "'This is not because X. It is because Y' is a two-sentence unit; treat it as one block",
       "trap": "Splitting the because-pair breaks the cross-reference: 'This' in A has nothing to point at if D precedes it in the wrong slot",
       "sourceId": "varc-pj-m1-q05",
@@ -65101,7 +65126,7 @@ window.ORBIT_MOCK_DATA = {
     "roh2-varc-20": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. A division of labour is closer: most of the community accepts most of a framework most of the time, and works inside it.\n2. The argument at the edges is not what threatens a consensus.\n3. Consensus in a science is described as agreement, which makes dissent look like an attack on the whole.\n4. Disagreement at the edges is normal, and in a real sense it is the framework functioning.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3124",
@@ -65124,7 +65149,7 @@ window.ORBIT_MOCK_DATA = {
     "roh2-varc-21": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. Nothing about the observation itself changed in that year.\n2. That decision is social. It depends on how much else the theory is doing and how many people would be inconvenienced by dropping it.\n3. An anomaly is not a fact that contradicts a theory. It is a fact a community has decided is worth explaining.\n4. The same observation can sit unnoticed for decades and then become decisive inside a year.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3214",
@@ -65147,7 +65172,7 @@ window.ORBIT_MOCK_DATA = {
     "roh2-varc-22": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. The difference compounds. A paper cited for a claim it never made is read by the next author as a citation and nothing else.\n2. Retractions are disruptive out of proportion to the error for exactly that reason.\n3. Over enough rounds, and with enough authors who have no reason to go back, the citation becomes the claim.\n4. A citation is read as evidence that the cited work is correct. More often it is evidence that the author needed a warrant.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "4123",
@@ -65187,7 +65212,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-24": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "What term comes next in the number series given below? Each term is formed from the one before it by the same rule.\n\n19, 23, 29, 31, 37, ___",
       "options": [
@@ -65223,7 +65248,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-26": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n24, 51, 105, 213, 429, ___",
       "options": [
@@ -65259,7 +65284,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-28": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n4, 8, 12, 20, 32, ___",
       "options": [
@@ -65291,7 +65316,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "sourceId": "roh-gram-12",
       "id": "roh2-varc-35",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "section": "VARC"
     },
     "roh2-varc-36": {
@@ -65310,7 +65335,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "sourceId": "roh-gram-13",
       "id": "roh2-varc-36",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "section": "VARC"
     },
     "roh2-varc-37": {
@@ -67112,7 +67137,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-18": {
       "topic": "Series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n11, 25, 53, 109, 221, ___",
       "options": [
@@ -67400,7 +67425,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-34": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "A man starts from his house and walks along straight roads as follows: 28 km north, 45 km east. He then stops. How far is he from his starting point, measured in a straight line?",
       "options": [
@@ -67418,7 +67443,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-35": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "A man starts from his house and walks along straight roads as follows: 33 km south, 56 km east. He then stops. How far is he from his starting point, measured in a straight line?",
       "options": [
@@ -67490,7 +67515,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-39": {
       "topic": "Ranking",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "In a class of 41 students arranged by marks, Kavya stands 14th counting down from the highest mark. Counting the other way instead, from the lowest mark upward, what is her rank?",
       "options": [
@@ -67712,7 +67737,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 1,
       "explanation": "Cost = 2 × 12 + 3 × 12 = 60. Profit = 75 − 60 = 15, and profit % is on cost: 15/60 × 100 = 25%.",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "tags": [
         "Arithmetic"
       ],
@@ -67756,7 +67781,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 3,
       "explanation": "Each half is 60 km, taking 3/2 h and 1 h. Average speed = 120/5/2 = 48 km/h.",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "tags": [
         "Arithmetic"
       ],
@@ -67998,7 +68023,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Milk is 2/3 × 60 = 40 litres and water is 20 litres. For a 1 : 1 ratio the water must also be 40 litres, so 20 more litres are needed.",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "tags": [
         "Arithmetic"
       ],
@@ -68108,7 +68133,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 3,
       "explanation": "The first costs 1000/1.25 = 800 and the second costs 1000/0.75 = 1333.33. Total cost is 2133.33 against 2000 received, a loss of 133.33, which is 6.25% of cost.",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "tags": [
         "Arithmetic"
       ],
@@ -68373,7 +68398,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-01": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option closest in meaning to “Dissemble”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
@@ -68391,7 +68416,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-02": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option that comes closest in meaning to “Stringent”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
@@ -68409,7 +68434,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-03": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Select the word or phrase that best matches the meaning of “Hatch” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
@@ -68427,7 +68452,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-04": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Of the four options below, which one is nearest in meaning to “Laconic”? Only one option matches the word's ordinary sense.",
       "options": [
@@ -68445,7 +68470,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-05": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Arbitrations”. The other three describe different ideas and are not close paraphrases.",
       "options": [
@@ -68463,7 +68488,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-06": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the option closest in meaning to “Feasibility”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
@@ -68589,7 +68614,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-13": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "What does the idiom “Hold your own” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
@@ -68607,7 +68632,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-14": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Right up my alley”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
@@ -68625,7 +68650,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-15": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "The idiom “Fat chance!” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
@@ -68643,7 +68668,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-16": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
       "prompt": "What does the idiom “Draw a line in the sand” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
@@ -68662,7 +68687,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-varc-17": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. Disclosure of pay bands changes less than its advocates expect: it publishes the outcome and leaves the asking untouched.\n2. A pay gap between two people doing the same job is read as a fact about employers. It is often a fact about who was willing to ask.\n3. An offer made to one candidate and not the other is not a decision about the job. It is a decision about how much resistance the employer expects.\n4. The gap records past negotiation as much as present prejudice.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "2314",
@@ -68685,7 +68710,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-varc-18": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. Not because bankers are wiser. Because the costs of inflation arrive late and the benefits of the spending that causes it arrive at once.\n2. It works only while the arrangement is credible, and credibility is political rather than legal.\n3. Central-bank independence is defended on the ground that monetary policy is too important to leave to politicians.\n4. Independence is a device for making a government bear a cost it would otherwise discount.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3124",
@@ -68708,7 +68733,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-varc-19": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. Politics follows the concentration, and the aggregate case loses.\n2. That is not a defect in the argument. It is the argument, and the two claims get confused constantly.\n3. The case for trade is a case about aggregate gains. It has never been a case about who receives them.\n4. At the same time a tariff protecting an industry costs the consumers of its output more than it pays its workers, and the consumers are diffuse.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "3214",
@@ -68731,7 +68756,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-varc-20": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. The two properties that define the category are technological, and both can change.\n2. The category describes the cost of exclusion at a particular moment.\n3. A public good is hard to exclude people from and undiminished by one person's use, and neither property is about whether it is good for the public.\n4. A lighthouse was the standard example of a public good. It is a poor one now, since a signal can be encrypted and a broadcast charged for.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "4123",
@@ -68754,7 +68779,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-varc-21": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. The confidence with which such debts are discussed is borrowed from a forecast nobody has made explicit.\n2. The ratio that follows is a claim about growth wearing the costume of a measurement, and the argument attaches to the denominator.\n3. Whether growth arrives is the one thing neither side knows.\n4. A debt is a promise about the future, and its size means nothing without the income against which it will be repaid.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "4213",
@@ -68777,7 +68802,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-varc-22": {
       "qtype": "mcq",
       "topic": "Para Jumbles",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "1. A dictionary records what a word has been used to do, and the record is always behind the use.\n2. That is not the editors' failure. They work from evidence and cannot work from anything else.\n3. So the lag is structural, and complaining that dictionaries are behind the language is complaining about what a dictionary is.\n4. An entry can be written only once the trail has had years to form.\n\nWhich option gives the correct order of the sentences?",
       "options": [
         "1234",
@@ -68817,7 +68842,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-24": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "What term comes next in the number series given below? Each term is formed from the one before it by the same rule.\n\n13, 18, 25, 34, 45, ___",
       "options": [
@@ -68835,7 +68860,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-25": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n16, 31, 61, 121, 241, ___",
       "options": [
@@ -68853,7 +68878,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-26": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "Study the pattern in the series below and choose the term that should come next.\n\n40, 45, 43, 48, 46, ___",
       "options": [
@@ -68889,7 +68914,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-28": {
       "topic": "Other Verbal - series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n38, 41, 48, 59, 74, ___",
       "options": [
@@ -68997,7 +69022,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "sourceId": "roh-gram-01",
       "id": "roh3-varc-39",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "section": "VARC"
     },
     "roh3-varc-40": {
@@ -69102,7 +69127,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Proportion means the cross products are equal: (6 + x)(38 + x) = (14 + x)(18 + x).\nStep-by-Step Solution: Expanding, 228 + 44x + x² = 252 + 32x + x². The x² terms cancel, which is why this is a linear equation, and 12x = 24 gives x = 2. Checking, 8 : 16 = 1 : 2 and 20 : 40 = 1 : 2.\nShortcut: Cross-multiply and watch the squared terms cancel; never solve this one as a quadratic.\nExam Trap: Trying to solve a quadratic here produces two roots, one of them negative, and picking that one gives an addition the protocol does not allow.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69139,7 +69164,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The term that appears in both ratios, B, has to stand for the same quantity in each, so each ratio is scaled until its B matches the other's before the three are put on one scale.\nStep-by-Step Solution: Scale A : B by 6 and B : C by 4: A : B : C becomes 18 : 24 : 20, 62 parts in all. One part is ₹10 and the middle share is 20 parts, which is ₹200. Checking, the three shares add to ₹620.\nShortcut: Match the repeated middle term first, then divide the total by the sum of the three matching numbers.\nExam Trap: Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69176,7 +69201,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Write the tanks as 3k and 5k litres, subtract the same 9 from each, and solve the resulting proportion.\nStep-by-Step Solution: (3k − 9)/(5k − 9) = 12/23 gives 69k − 207 = 60k − 108, so k = 11. The smaller tank held 3k = 33 litres, and after the drawdown 24.0 : 46.0 = 24 : 46 = 12 : 23, as required.\nShortcut: Cross-multiply once and collect k; the constant terms decide the answer, so keep the signs of the subtraction straight.\nExam Trap: Adding 9 instead of subtracting 9 gives a tank that grew during a drawdown, and a k that fails the 12 : 23 check.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69250,7 +69275,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The third proportional to a and b is b²/a; the mean proportional between a and b is √(ab).\nStep-by-Step Solution: The third proportional is 18²/12 = 27 and the mean proportional is √(8 × 18) = √144 = 12, so the difference is 15. Both are exact, which is the check that the two proportions were read the right way round.\nShortcut: Square the middle term and divide by the first for the third proportional; multiply the two terms and take the root for the mean.\nExam Trap: Swapping the two definitions — dividing 12² by 18 — gives 8 and reverses the subtraction.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69271,7 +69296,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each share is a fraction of the total, and each raise applies to that manager's own share.\nStep-by-Step Solution: The shares are ₹4,000, ₹6,000 and ₹10,000. The revised salaries are ₹4,600, ₹6,600 and ₹12,000, so the top two add to 8300 = ₹17,300.\nShortcut: Apply each percentage to the share it belongs to, then add; averaging the three rates gives a wrong figure precisely because the shares differ.\nExam Trap: ₹16,000 raises the whole bill by 10%. ₹17,000 is the second and third shares before any raise.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69308,7 +69333,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: If every pair is in the same ratio, any weighted sum of the first terms bears the same ratio to the matching weighted sum of the second terms.\nStep-by-Step Solution: Put b = 2a, d = 2c and f = 2e. Then 3b + 5d + 7f = 2(3a + 5c + 7e), so the ratio is 1 : 2 whatever the weights are. Taking a = c = e = 1 gives 15 : 30, which is the same ratio.\nShortcut: Factor the common ratio out of the whole expression before doing any arithmetic.\nExam Trap: 3 : 5 comes from reading the weights off as the answer; the weights cancel, which is the point of the question.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69382,7 +69407,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each neighbouring pair has to be carried into one chain, scaling every link until both of its terms agree with the links either side.\nStep-by-Step Solution: From A : B = 2 : 3 and B : C = 4 : 5, scaling gives A : B : C = 8 : 12 : 15. C is 15 here and must also be a multiple of 6 in the last link, so scale the chain by 2: A : B : C = 16 : 24 : 30, and C : D = 6 : 7 becomes 30 : 35. The four shares are 16 : 24 : 30 : 35, 105 parts for ₹2,100, so one part is ₹20 and B takes 24 parts = ₹480.\nShortcut: Carry the chain one link at a time and only divide the total at the very end; early division always loses the scale.\nExam Trap: ₹450 takes B : C as 12 : 15 and stops before the D link, so C is left standing at a value the fourth camp never agrees with.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69482,7 +69507,7 @@ window.ORBIT_MOCK_DATA = {
       "answerText": "200",
       "explanation": "Key Concept: The term that appears in both ratios, B, has to stand for the same quantity in each, so each ratio is scaled until its B matches the other's before the three are put on one scale.\nStep-by-Step Solution: Scale A : B by 10 and B : C by 5: A : B : C becomes 30 : 50 : 35, 115 parts in all. One part is ₹4 and the middle share is 50 parts, which is ₹200. Checking, the three shares add to ₹460.\nShortcut: Match the repeated middle term first, then divide the total by the sum of the three matching numbers.\nExam Trap: Adding the ratios as they stand (A : B : C = 3 : 4 : 5) gives a different total number of parts and therefore a different one part value, which is the error this item is built around.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "options": [
         "₹200",
         "₹120",
@@ -69576,7 +69601,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The same quantity is added to both sides of a ratio, so the equation is (3k + 6)/(4k + 6) = 9/11.\nStep-by-Step Solution: Cross-multiplying, 33k + 66 = 36k + 54, so k = 4 and the larger warehouse held 4k = 16 pallets. Checking after the transfer, 18 : 22 = 18 : 22 = 9 : 11, as the stem requires.\nShortcut: Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.\nExam Trap: Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69693,7 +69718,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The mean proportional between a and b is √(ab); the surds here are chosen so the product is rational.\nStep-by-Step Solution: (12 − √32) is 12 − 4√2. Multiplying, (3 + √2)(12 − 4√2) = 36 − 12√2 + 12√2 − 4(2) = 36 − 8 = 28, so the mean proportional is √28 = 2√7. The cross terms cancel exactly, which is why the answer has no surd of its own beyond √28.\nShortcut: Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.\nExam Trap: √20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69820,7 +69845,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Adding the three pair-sums counts each load twice, so half their total is a + b + c; subtracting one pair-sum leaves the load it omits.\nStep-by-Step Solution: The pair-sums are 6k, 7k and 8k, and together they add to 21k. Every load appears in two of the three pair-sums, so that total is twice the loads: 21k = 28, giving k = 1.33. Then a + b = 6k = 8 tonnes, and c is the rest of the 14: 14 − 8 = 6 tonnes. Checking, b + c = 9.33 and c + a = 10.67, which are in the ratio 6 : 7 : 8 with a + b = 8.\nShortcut: Halve the sum of the three pair-terms to get the total load, then subtract the pair that leaves out the load you want.\nExam Trap: Dividing 14 by 21 instead of by 10.5 uses the pair-sum total as if it were the load total, and every share then comes out half size.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -69931,7 +69956,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Both tanks receive the same quantity, so the equation is (k + 7)/(2k + 7) = 3/5.\nStep-by-Step Solution: Cross-multiplying, 5k + 35 = 6k + 21, so k = 14 and the tanks held 14 and 28 thousand litres. Checking after the top-up, 21 : 35 = 21 : 35 = 3 : 5, as required.\nShortcut: The gap between the tanks is unchanged by topping up both, so 1 part of the original ratio equals 7 thousand litres here.\nExam Trap: 14 is the smaller tank. 35 is the larger tank's content after the top-up, not before it, which is what the depot asked for.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -71066,7 +71091,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "The ratio has 12 parts and one part is 5400/12 = 450. The largest share is 5 parts = ₹2,250 and the smallest is 3 parts = ₹1,350, so the gap is ₹900.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Arithmetic"
       ],
@@ -71150,7 +71175,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Cost price = selling price / (1 − loss fraction) = 1760/0.88 = ₹2,000. For a 12% gain the price is ₹2,000 × 1.12 = ₹2,240.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic"
       ],
@@ -71171,7 +71196,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "When two trains cross, the combined length 250 + 200 = 450 m has to be covered at the relative speed 54 + 36 = 90 km/h = 25 m/s. That takes 450 / 25 = 18 s.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic"
       ],
@@ -71276,7 +71301,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "By Fermat's little theorem 5¹² ≡ 1 (mod 13) because 13 is prime and does not divide 5. Now 100 = 12 × 8 + 4, so 5¹⁰⁰ ≡ 5⁴ ≡ 1 (mod 13).",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -71297,7 +71322,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "360 = 2³ × 3² × 5¹. The count of divisors is the product of one more than each exponent: (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -71339,7 +71364,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Combine the logs: log₂(x(x − 512)) = 19, so x(x − 512) = 2¹⁹ = 524288. That quadratic x² − 512x − 524288 = 0 factors as (x − 1024)(x + 512) = 0, and the condition x > 512 rules out the negative root, leaving x = 1024.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -71444,7 +71469,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Glue the pair into one block. That leaves 4 units to arrange, which is 24 ways, and the two inside the block can swap in 2! = 2 ways. Total 24 × 2 = 48.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -71507,7 +71532,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The midpoint of a segment is the average of the endpoints' coordinates.\nStep-by-Step Solution: The midpoint is ((2+8)/2, (3+11)/2) = (5, 7), and 5 + 7 = 12, exactly the constant in x + y = 12, so the centre is on the line.\nShortcut: Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.\nExam Trap: Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Coordinate Geometry"
       ],
@@ -71528,7 +71553,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "The rise is 1,200, and percentages of change are always taken on the *starting* value: 1200/4800 × 100 = 25%.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -71549,7 +71574,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Overall percentage weights each test by the marks available: total scored 165 out of 300, which is 55%.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -71675,7 +71700,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "4725 = 3³ × 5² × 7. The number of factors is (3+1)(2+1)(1+1) = 24.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -71717,7 +71742,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "HCF = 42 and LCM = 84 × 126 / 42 = 252. The difference is 252 − 42 = 210.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -71738,7 +71763,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Remainders add: (29 + 7) mod 42 = 36 mod 42 = 36. The quotient does not change because 36 is still below 42.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -71759,7 +71784,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Five digits hold five places, but 0 cannot lead. The first place has 4 choices, then the remaining four places take the rest in 4! ways: 4 × 24 = 96.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -71780,7 +71805,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "The digit sum must be a multiple of 9. Without the missing digit the sum is 1 + 2 + 4 + 5 = 12, so the digit must be 6 to reach 18. Checking: 12465 ÷ 9 = 1385 exactly.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -72032,7 +72057,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "There are 36 equally likely pairs, and 6 of them sum to 7 — (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So the probability is 6/36 = 1/6.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -72053,7 +72078,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "All arrangements are 5! = 120. Treating O and I as one block gives 4! × 2 = 48 with the vowels together. So the count with vowels apart is 120 − 48 = 72.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -72074,7 +72099,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "The original total is 5 × 20 = 100 and the new total is 4 × 18 = 72, so the removed number is 100 − 72 = 28.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -72116,7 +72141,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "The LCM of 5, 6, 7 and 8 is 840. Every such number is 840k + 3, and the smallest positive one is 843.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -72179,7 +72204,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Adding the equations gives 5x + 5y = 25, so x + y = 5. No need to solve for either variable.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72242,7 +72267,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The angles of a triangle sum to 180°, so each share is 180 divided by the sum of the ratio terms.\nStep-by-Step Solution: One share is 180/(2 + 3 + 4) = 20°, and the largest angle is 4 × 20 = 80°. The three angles are 40°, 60° and 80°.\nShortcut: Divide 180 by the total of the ratio terms once, then multiply by the term you want.\nExam Trap: 100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -72263,7 +72288,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "By inclusion–exclusion, at least one game is played by 25 + 20 − 10 = 35 students, leaving 40 − 35 = 5 who play neither.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -72347,7 +72372,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "8 = 2³, so log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72410,7 +72435,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Write 27 as 3³, so the right side becomes 3 raised to the power (3x − 3). Equal bases mean equal exponents: x + 1 = 3x − 3, giving 4 = 2x and x = 2. Check both sides at x = 2: 3³ = 27 and 27¹ = 27.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72452,7 +72477,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Sₙ = n/2[2(3) + (n − 1)4] = n/2(4n + 2) = n(2n + 1). Setting n(2n + 1) = 300 gives 2n² + n − 300 = 0, and n = 12 satisfies it: 12 × 25 = 300.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72494,7 +72519,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Term 6 / term 3 = r³ = 96/12 = 8, so r = 2.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72641,7 +72666,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 5.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72662,7 +72687,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Let the value be y. Then y = √(6 + y), so y² = 6 + y and y² − y − 6 = 0, giving (y − 3)(y + 2) = 0. Since y is a square root it is positive, so y = 3.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -72935,7 +72960,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: 7² + 24² = 25², so the plot is right-angled at the corner between the 7 m and 24 m sides, and the area is half their product.\nStep-by-Step Solution: (1/2)(7)(24) = 84 m². Heron's formula with s = 28 gives √(28 × 21 × 4 × 3) = √7056 = 84, the same number by a longer route.\nShortcut: Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.\nExam Trap: 168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -72956,7 +72981,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The circumference fixes the radius through C = 2πr; only then does the area πr² follow.\nStep-by-Step Solution: 2πr = 44 gives r = 44 ÷ (2 × 22/7) = 7 m, and the area is (22/7)(49) = 154 m².\nShortcut: With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.\nExam Trap: 308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -72977,7 +73002,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The space diagonal of a cube of side a is a√3, so the diagonal fixes the side at a = d/√3. The total surface area is 6a².\nStep-by-Step Solution: a = 6√3/√3 = 6 cm, so the area is 6 × 6² = 216 cm². Checking the other way: 6 × 36 = 216.\nShortcut: Divide the diagonal by √3 first — never square the diagonal and call it the surface area.\nExam Trap: 108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -72998,7 +73023,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The slant height, the radius and the vertical height form a right triangle with the slant height as hypotenuse: l² = r² + h².\nStep-by-Step Solution: l² = 7² + 24² = 49 + 576 = 625, so l = 25 m. The triple 7-24-25 confirms it without the square root.\nShortcut: Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.\nExam Trap: 31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -73019,7 +73044,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: The volume of a cylinder is πr²h, so the radius is squared before the height is applied.\nStep-by-Step Solution: πr²h = (22/7)(49)(10). The 7 in the denominator cancels one 7 in 49, leaving 22 × 7 × 10 = 1540 cm³.\nShortcut: With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.\nExam Trap: 440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -73082,7 +73107,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: The area of a circle is πr², so it scales with the square of the radius, not with the radius.\nStep-by-Step Solution: Doubling the radius multiplies the area by 2² = 4. A rug of radius 1 m has area π; at radius 2 m it has area 4π, and 4π/π = 4.\nShortcut: Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.\nExam Trap: 2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -74006,7 +74031,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "This is an AP with a = 2 and d = 4, so a₁₀ = 2 + 9 × 4 = 38.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Algebra"
       ],
@@ -74300,7 +74325,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Interest for 2 years is 12,000 × 10/100 × 2 = ₹2,400, so the debt is ₹14,400. After repaying ₹10,000 he owes ₹4,400.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic"
       ],
@@ -74405,7 +74430,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "n³ − n = n(n − 1)(n + 1), the product of three consecutive integers. One of them is divisible by 3 and at least one is even, so the product is always divisible by 6. Try n = 4: 64 − 4 = 60, and 60/6 = 10 exactly.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -74426,7 +74451,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Zeros come from factors of 10, i.e. pairs of 2 and 5. Count fives: ⌊15/5⌋ = 3, and ⌊15/25⌋ = 0, so there are 3 zeros.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -74447,7 +74472,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "With digits a and b: a + b = 9 and (10b + a) − (10a + b) = 9(b − a) = 27, so b − a = 3. Then a = 3, b = 6 and the number is 36.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -74468,7 +74493,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "48² = 2304 and 49² = 2401. Since 2380 lies between them, the next perfect square is 2401 and the number to add is 2401 − 2380 = 21.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Number System"
       ],
@@ -74636,7 +74661,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The strut is the hypotenuse of a right triangle with legs 5 and 12: c² = a² + b².\nStep-by-Step Solution: c² = 25 + 144 = 169, so c = 13 m. The 5-12-13 triple confirms it.\nShortcut: Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.\nExam Trap: 17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Geometry"
       ],
@@ -74720,7 +74745,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "'INDORE' has 6 distinct letters with vowels I, O, E. Treating the three vowels as one block gives 4 units, arranged in 4! = 24 ways, and the vowels inside the block in 3! = 6 ways. The total is 144.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -74762,7 +74787,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "With six values the median is the mean of the two middle ones: (7 + 9)/2 = 8.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "Easy",
       "tags": [
         "Modern Maths"
       ],
@@ -74889,7 +74914,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Speed ratios: When A runs 1000, B runs 900 and C runs 810. B : C = 900 : 810 = 10 : 9. When B runs 1000, C runs 900 => B beats C by 100 m.\nStep-by-Step Solution: Ratio B : C = 900 : 810. When B = 1000, C = (810/900)*1000 = 900 m. Winning margin = 1000 - 900 = 100 m.\nShortcut: 1000 - (810/900)*1000 = 100 m.\nExam Trap: Subtracting margins directly 190 - 100 = 90 m.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Speed ratios: When A runs 1000, B runs 900 and C runs 810. B : C = 900 : 810 = 10 : 9. When B runs 1000, C runs 900 => B beats C by 100 m."
     },
     "tsd1-mcq-06": {
       "id": "tsd1-mcq-06",
@@ -74969,7 +74995,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Let 1/u = x and 1/d = y. 24x + 28y = 6 and 30x + 21y = 6.5. Solving: x = 1/6 (u = 6 km/h) and y = 1/14 (d = 14 km/h). Still water speed b = (14 + 6)/2 = 10 km/h.\nStep-by-Step Solution: Upstream speed = 6, Downstream = 14. Still water b = (14 + 6)/2 = 10 km/h.\nShortcut: Trial with u = 6: 24/6 = 4h => 28/y = 2h => d = 14. Check: 30/6 + 21/14 = 5 + 1.5 = 6.5h. b = (14+6)/2 = 10 km/h.\nExam Trap: Finding river stream speed (4 km/h).",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: Let 1/u = x and 1/d = y. 24x + 28y = 6 and 30x + 21y = 6.5. Solving: x = 1/6 (u = 6 km/h) and y = 1/14 (d = 14 km/h). Still water speed b = (14 + 6)/2 = 10 km/h."
     },
     "tsd1-mcq-11": {
       "id": "tsd1-mcq-11",
@@ -74985,7 +75012,8 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: 120/v_T + 480/v_C = 8; 200/v_T + 400/v_C = 25/3. Multiply first by 5, second by 6: 600/v_T + 2400/v_C = 40; 1200/v_T + 2400/v_C = 50. Subtracting: 600/v_T = 10 => v_T = 60 km/h.\nStep-by-Step Solution: 600 / v_T = 10 => v_T = 60 km/h.\nShortcut: 80 km train replaces 80 km car and adds 20 min (1/3 h) => 1/v_T - 1/v_C = 1/240. Solving gives v_T = 60 km/h.\nExam Trap: Solving for car speed (80 km/h).",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "Hard",
+      "trap": "Distractors here usually come from stopping one step early: Key Concept: 120/v_T + 480/v_C = 8; 200/v_T + 400/v_C = 25/3. Multiply first by 5, second by 6: 600/v_T + 2400/v_C = 40; 1200/v_T + 2400/v_C = 50. Subtracting: 600/v_T = 10 => v_T "
     },
     "tsd1-mcq-12": {
       "id": "tsd1-mcq-12",
@@ -75360,7 +75388,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Speed and time are inversely related over a fixed distance, so a speed of 6/7 of usual multiplies the time by 7/6.\nStep-by-Step Solution: The time rises by 1/6 of itself, and that extra is the 12 minutes, so the usual time is 12 × 6 = 72 minutes.\nShortcut: Turn the speed fraction upside down to get the time fraction, then divide the delay by the fractional excess.\nExam Trap: 60 minutes comes from dividing the delay by 1/5; 84 minutes adds rather than divides the fraction.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Easy",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -75413,7 +75441,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Same direction means the passing is at the difference of the two speeds, and the distance covered is the train's own length.\nStep-by-Step Solution: The relative speed is 125/10 = 12.5 m/s = 45 km/h. Adding the runner's 5 km/h gives 50 km/h for the train.\nShortcut: Convert m/s to km/h by multiplying by 3.6 before adding the runner's speed, and do not forget the direction.\nExam Trap: 45 km/h is the relative speed and leaves the train alone in the answer, which the driver's log would understate.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -75434,7 +75462,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The still-water speed is the average of the upstream and downstream speeds, because each is the sum or difference with the current.\nStep-by-Step Solution: Upstream 40/8 = 5 km/h and downstream 36/6 = 6 km/h, so the still-water speed is (5 + 6)/2 = 5.5 km/h.\nShortcut: Average the two recorded speeds for the boat, and halve their difference for the current.\nExam Trap: 11 km/h adds the two speeds and calls it the boat's own. 5 km/h is the upstream leg alone.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -75503,7 +75531,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: With and against the current are the swimmer's speed plus and minus the current, so the current is half their difference.\nStep-by-Step Solution: Downstream 1 km in 1/6 hour is 6 km/h and upstream 1 km in 1/3 hour is 3 km/h, so the current is (6 − 3)/2 = 1.5 km/h.\nShortcut: Convert the minutes to hours before dividing; 10 minutes is a sixth of an hour, not a tenth of the speed.\nExam Trap: 3 km/h is the whole difference, and 4.5 km/h is the swimmer's still-water speed rather than the current's.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -75524,7 +75552,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The 100 m that B still needs when A finishes is the distance B covers in the 10 seconds by which he loses, which fixes B's speed.\nStep-by-Step Solution: B covers 100 m in 10 s, so B's speed is 10 m/s and the full kilometre takes B 1,000/10 = 100 s. Raced against A's finish, B's 900 m at that speed is 90 s, which is the figure the coach needs for the trial.\nShortcut: The 100 m and the 10 s are the same shortfall seen as distance and as time; either one alone fixes B's speed.\nExam Trap: 100 s is the time for the whole kilometre, not B's finishing time when A has already finished.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -75593,7 +75621,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each crossing covers the train's length plus the tunnel's, so the difference of the two crossings is the difference of the two tunnels.\nStep-by-Step Solution: The extra 200 m of tunnel takes an extra 20 s, so the speed is 10 m/s. In 60 s the train covers 600 m, of which 500 is tunnel, leaving 100 m of train.\nShortcut: Subtract the two tunnels to get the speed, then strip the tunnel off either crossing to get the train.\nExam Trap: 200 m is the extra tunnel distance, not the train. 300 m comes from forgetting the train's length in one of the two crossings.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Hard",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -75952,7 +75980,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The two statements equate 3 men to 5 women, which converts the mixed crew into one unit so the work can be totalled.\nStep-by-Step Solution: Work in women-days. Three men are worth 5 women, so one man is 5/3 of a woman. The wall is 5 × 43 = 215 women-days. The crew is 5 men + 6 women = 25/3 + 6 = 43/3 women, so the wall takes 215 ÷ (43/3) = 15 days.\nShortcut: Convert everybody into one unit first, then divide the total work by the crew's combined rate.\nExam Trap: 20 days adds 5 men and 6 women as 11 interchangeable people, which is the error that equating men with women is meant to fix.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76327,7 +76355,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Work is measured in man-days: doubling the job doubles the man-days needed, and the crew size then divides it.\nStep-by-Step Solution: The original job is 15 × 20 = 300 man-days, so the doubled job is 600. With 25 men that is 600/25 = 24 days.\nShortcut: Do both adjustments in one multiplication: (original men × original days × 2) ÷ new men.\nExam Trap: 12 days halves instead of doubling the work, which is the single most common slip in this family.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76348,7 +76376,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Efficiency is the rate of work, so the senior's rate is 1.5 times the apprentice's and the two rates add.\nStep-by-Step Solution: The apprentice's rate is 1/30 of the wall a day and the senior's is 1.5/30 = 1/20. Together they lay 1/12 of the wall a day, so 12 days.\nShortcut: Express the efficiency as a multiple of the known rate, then add rates — never average the two completion times.\nExam Trap: 20 days is the senior's time alone. 15 days averages 30 and 20, which is not how rates combine.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76401,7 +76429,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The job is a fixed number of man-days; the men who join later work at the same individual rate on what is left.\nStep-by-Step Solution: The line is 8 × 12 = 96 man-days. In 6 days the crew lays 48, leaving 48 for 12 men, which is 4 days.\nShortcut: Convert to man-days first, then divide the remainder by the new crew size.\nExam Trap: 6 days divides the remainder by the original 8 and ignores the new men.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76438,7 +76466,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Split the fill into two phases: both pipes working, then one alone, and track the fraction of the tank filled.\nStep-by-Step Solution: In 3 minutes the two fill 3(1/10 + 1/15) = 3/6 = 1/2 of the tank. The faster pipe alone needs 5 more minutes for the other half, so 8 minutes in all.\nShortcut: Keep the work in fractions of the tank and add the two phases; the minutes are the answer, not the working unit.\nExam Trap: 6 minutes is the time had both pipes run throughout, which is faster than the tank actually fills.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76496,7 +76524,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Wages are shared in proportion to work done, and work done is proportional to each painter's rate over the same days.\nStep-by-Step Solution: The rates are 1/8, 1/10 and 1/12, whose sum is 37/120. The middle rate is 1/10, so its share is (12/37) × ₹7,400 = ₹2,400.\nShortcut: Take the reciprocals of the days before dividing the money; sharing in proportion to the days themselves inverts the answer.\nExam Trap: ₹2,000 shares in proportion to 10 days alone, which gives the slowest painter the smallest share instead of the work he actually does.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76549,7 +76577,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The three openings act together, so their rates add with the waste pipe's rate entered negatively.\nStep-by-Step Solution: 1/10 + 1/15 = 1/6, and the net rate is 1/12, so the waste pipe removes 1/12 of the cistern a minute and empties it in 12 minutes. At 2 gallons a minute that is 24 gallons.\nShortcut: Subtract the observed net rate from the filling rate to isolate the leak, then multiply by the leak's emptying time.\nExam Trap: 12 gallons uses the fill time rather than the emptying time, which is half the capacity.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76586,7 +76614,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Equating 5 men to 9 women converts the mixed crew into a single unit, after which the total work divides cleanly.\nStep-by-Step Solution: In women-days the wall is 9 × 19 = 171. One man is 9/5 of a woman, so the crew is 27/5 + 6 = 57/5 women and needs 171 ÷ (57/5) = 15 days.\nShortcut: Convert to one unit before adding the crew, and keep the conversion as a fraction rather than a decimal.\nExam Trap: 19 days ignores that the crew differs from either of the two stated, and counting 9 people ignores that men and women are not interchangeable.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -76644,7 +76672,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The two records fix the ratio of a child's rate to a woman's, which then converts the mixed crew to one unit.\nStep-by-Step Solution: The order is 70 woman-days, and since 10 children equal 5 women, one child is half a woman. The crew is worth 5 + 10 × 0.5 = 10 women, so the order takes 7 days.\nShortcut: Get the child-to-woman ratio from the two records, then convert the crew before dividing the total work.\nExam Trap: 10 days counts the 15 people as interchangeable, which overstates the crew by half.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "Medium",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -79967,6 +79995,2544 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Key Concept: 'Prodigal' means recklessly wasteful with money or resources.\nStep-by-Step Solution: The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.\nShortcut: Three options cluster around excess; the outlier is the answer.\nExam Trap: 'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
+    },
+    "roh-rc1-1": {
+      "id": "roh-rc1-1",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The author's central claim is that",
+      "options": [
+        "a market failure in journalism can be corrected by moving funding from advertisers to readers",
+        "public funding is necessary to protect journalism from commercial pressure",
+        "the packaging that funded journalism went undetected for most of the twentieth century",
+        "every funding arrangement imposes its own expectations on the journalism it pays for"
+      ],
+      "answer": 3,
+      "explanation": "The final paragraph states it plainly: \"No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.\" The first two options are the positions the passage sets out to reject; the third is a detail from paragraph one.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc1-2": {
+      "id": "roh-rc1-2",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The phrase \"an accident of packaging\" in the first paragraph refers to",
+      "options": [
+        "the fact that newspapers were sold in a form that combined news and advertising",
+        "the mistake by which advertisers came to fund journalism",
+        "the coincidence that readers and advertisers wanted the same thing",
+        "the gradual decline of the printed newspaper"
+      ],
+      "answer": 0,
+      "explanation": "The paragraph explains the arrangement: \"A reader bought a newspaper for the news and received the advertisements without paying for them.\" The bundle is the accident. Option three is contradicted directly -- the passage says the parties' interests \"were never required to align.\"",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc1-3": {
+      "id": "roh-rc1-3",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "According to the passage, subscriptions and platform advertising are alike in that both",
+      "options": [
+        "are more reliable sources of revenue than print advertising was",
+        "preserve the shape of journalism that advertising once funded",
+        "treat the problem as one of redirecting money",
+        "require the reader to be taught to pay directly"
+      ],
+      "answer": 2,
+      "explanation": "\"Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\" That is the shared assumption. Option two is wrong because paragraph four says subscriptions fund a different shape; option four describes only the first response.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.",
+      "section": "varc",
+      "difficulty": "Medium",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc1-4": {
+      "id": "roh-rc1-4",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The author's attitude towards the argument that public money protects journalism from commercial pressure is best described as",
+      "options": [
+        "unconvinced by the argument, though not dismissive of public funding as such",
+        "hostile to the institution of public funding itself",
+        "indifferent, since the passage treats funding as incidental",
+        "convinced that it is the only remaining solution"
+      ],
+      "answer": 0,
+      "explanation": "The author calls it \"the most common defence\" and says it \"misses the point\", which is a verdict on the argument. But the passage goes on to describe what public money does -- \"substitutes a different set of expectations\" -- rather than calling for it to end, so the author is sceptical without being hostile to public funding itself.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc1-5": {
+      "id": "roh-rc1-5",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "It can be inferred that the shape of journalism an advertiser funded was",
+      "options": [
+        "narrow in appeal and expensive to produce",
+        "cheap to produce and refreshed often",
+        "independent of any expectation on the part of the funder",
+        "identical to the shape a subscriber funds"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph four lists the advertiser-funded shape: \"cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase.\" Option one is the subscription shape, which the same sentence contrasts.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc1-6": {
+      "id": "roh-rc1-6",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "Which of the following does the passage suggest about the interests of readers, advertisers and newspapers in the twentieth century?\nI. They were reconciled by the medium's physical form.\nII. They were actively aligned by editors and proprietors.\nIII. They did not need to coincide for the arrangement to hold.",
+      "options": [
+        "I only",
+        "II only",
+        "I and III only",
+        "II and III only"
+      ],
+      "answer": 2,
+      "explanation": "The passage says the arrangement \"worked because the interests of the three parties were never required to align, only to coexist\" (III), and that the bundle -- the physical form -- is what joined them (I). Nothing in the passage credits editors or proprietors with aligning them, so II is unsupported.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc2-1": {
+      "id": "roh-rc2-1",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The passage is chiefly concerned with",
+      "options": [
+        "comparing antibiotic resistance with the depletion of other natural resources",
+        "arguing that the standard commons framing leads to an inadequate policy",
+        "explaining why hospitals overprescribe last-line antibiotics",
+        "recommending a percentage target for reducing prescriptions"
+      ],
+      "answer": 1,
+      "explanation": "The final paragraph states the thesis: \"a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work.\" The comparison with a fishery is used to expose the gap, not as the subject. Option four is the proxy the passage explicitly criticises.",
+      "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc2-2": {
+      "id": "roh-rc2-2",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The difference the author draws between a fishery and a resistant bacterium is that",
+      "options": [
+        "fishing is easier to regulate than prescribing",
+        "a fishery is depleted by many users while resistance is created by few",
+        "a fishery can recover if pressure is removed, whereas resistance persists and spreads",
+        "bacterial resistance cannot be measured, while fish stocks can"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph two: \"A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn.\" The contrast is recoverability, not the number of users or measurability.",
+      "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc2-3": {
+      "id": "roh-rc2-3",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "It follows from the passage that a hospital using a last-line antibiotic sparingly but heavily out of proportion to its needs would",
+      "options": [
+        "be doing less damage than a farm using a common antibiotic widely",
+        "show a low aggregate consumption figure that would correctly indicate low harm",
+        "be misjudged by a target based on total antibiotic consumption",
+        "be exempt from the conservation measures the author recommends"
+      ],
+      "answer": 2,
+      "explanation": "Paragraph three says the relevant question is \"not how much is prescribed in aggregate but where the last unreserved drug is being spent,\" and gives this exact comparison: the hospital \"may consume less total antibiotic ... and still do far more damage.\" Option one reverses it; option two is the error the paragraph corrects.",
+      "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.",
+      "section": "varc",
+      "difficulty": "Medium",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc2-4": {
+      "id": "roh-rc2-4",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The author describes the two further measures as \"usually treated as afterthoughts\" in order to",
+      "options": [
+        "concede that they are less important than conservation",
+        "signal that their importance has been underestimated",
+        "suggest that they are impractical compared with rationing",
+        "criticise the researchers who proposed them"
+      ],
+      "answer": 1,
+      "explanation": "The phrase sets up the following sentences, which present the measures as following from the argument rather than being optional extras. \"None of this makes conservation pointless; it makes conservation insufficient\" frames exactly that revaluation. It is not a concession of lesser importance.",
+      "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.",
+      "section": "varc",
+      "difficulty": "Hard",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc2-5": {
+      "id": "roh-rc2-5",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "Which of the following is NOT supported by the passage?",
+      "options": [
+        "Resistant organisms may outcompete susceptible ones when antibiotic use falls",
+        "Conservation becomes unnecessary once new classes of antibiotic are available",
+        "Prescribers who bear none of the long-run cost will discount it",
+        "Reducing aggregate antibiotic consumption is a poor measure of progress against resistance"
+      ],
+      "answer": 1,
+      "explanation": "The passage says the opposite of option three: \"None of this makes conservation pointless; it makes conservation insufficient,\" so conservation is still required even with new classes. Options one, two and four are each stated directly -- the proxy criticism in paragraph three, the competitiveness of resistant strains in paragraph two, and the discounting of long-run cost in paragraph four.",
+      "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.",
+      "section": "varc",
+      "difficulty": "Medium",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc2-6": {
+      "id": "roh-rc2-6",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The passage's closing sentence suggests that the choice of framing",
+      "options": [
+        "is a matter of presentation that leaves policy unaffected",
+        "determines which policy is attempted and so whether it can succeed",
+        "should be left to those who implement the policy",
+        "is less important than the resources devoted to a problem"
+      ],
+      "answer": 1,
+      "explanation": "\"Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.\" Option one is the view the sentence explicitly rejects.",
+      "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc3-1": {
+      "id": "roh-rc3-1",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The central argument of the passage is that",
+      "options": [
+        "a standard tends to become the level of quality actually supplied, and tightening it does not change that",
+        "regulators should abandon standards in favour of market mechanisms",
+        "visible defects matter more than invisible ones to buyers",
+        "standards are generally set too low to be of much use in most of the industries that rely on them"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph one states the mechanism -- the standard \"becomes the definition of adequate\" -- and paragraph four says tightening \"raises the floor and leaves the mechanism untouched\". Option three overstates: the passage redesigns the standard rather than abolishing it. Option four reverses paragraph three.",
+      "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it.",
+      "section": "varc",
+      "difficulty": "Medium",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc3-2": {
+      "id": "roh-rc3-2",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The author says a standard \"supplies information the market would otherwise have to generate\" in order to explain",
+      "options": [
+        "why writing a standard is such an expensive and slow process",
+        "why buyers prefer regulated products regardless of quality",
+        "how meeting a standard substitutes for judging quality",
+        "why sellers resist the introduction of new standards"
+      ],
+      "answer": 2,
+      "explanation": "The paragraph continues: the buyer \"can ask whether the product meets the standard\" and \"both sides have stopped looking above the line\". The information function is what makes a standard a substitute for judgement, which is the point being explained.",
+      "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc3-3": {
+      "id": "roh-rc3-3",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "According to the passage, the standard functions as a target rather than a floor most strongly when",
+      "options": [
+        "the regulated quality is difficult for a buyer to observe",
+        "the standard is set by an industry body rather than a regulator",
+        "buyers are willing to pay more than the standard requires",
+        "the defect being regulated is visible to the buyer"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph three: \"Where a defect is invisible ... the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver.\" Option four is its explicit opposite; option three defeats the mechanism.",
+      "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it.",
+      "section": "varc",
+      "difficulty": "Medium",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc3-4": {
+      "id": "roh-rc3-4",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The word \"frontier\" in the fourth paragraph is used to mean",
+      "options": [
+        "the boundary between regulated and unregulated economic activity",
+        "the level of quality at which the standard is set",
+        "the point at which a product becomes unsafe",
+        "the highest quality currently attainable in the industry"
+      ],
+      "answer": 3,
+      "explanation": "\"The competent clear it, and the frontier stops moving again a little further along.\" The frontier is what moves when the standard changes -- the leading edge of quality, distinct from the floor that the same sentence treats as a separate thing.",
+      "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc3-5": {
+      "id": "roh-rc3-5",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "Which of the following best describes the relationship between the fourth and fifth paragraphs?",
+      "options": [
+        "The fourth proposes a reform; the fifth states its condition",
+        "The fourth describes a failure; the fifth describes a different failure",
+        "The fourth restates the opening claim; the fifth corrects it",
+        "The fourth rejects tightening; the fifth endorses it"
+      ],
+      "answer": 0,
+      "explanation": "Paragraph four proposes making the standard \"a disclosed minimum rather than a total description\". Paragraph five opens \"Whether that is possible depends on a fact about the buyer rather than the regulator\" -- explicitly a condition on the proposal, not a competing argument.",
+      "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-rc3-6": {
+      "id": "roh-rc3-6",
+      "topic": "Reading Comprehension",
+      "qtype": "mcq",
+      "prompt": "The passage suggests that disclosing the margin by which a product exceeds a standard would",
+      "options": [
+        "make standards unnecessary",
+        "give buyers a way to pay for quality above the minimum",
+        "increase the cost of compliance for most sellers of regulated products",
+        "reduce the number of products that meet the standard"
+      ],
+      "answer": 1,
+      "explanation": "Paragraph five: \"A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does.\" The mechanism is reward, not abolition or cost.",
+      "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it.",
+      "section": "varc",
+      "difficulty": "Easy",
+      "trap": "The wrong options are either too strong, reversed, or true of a different paragraph; locate the line that settles it before choosing."
+    },
+    "roh-lr-arrangement-1": {
+      "id": "roh-lr-arrangement-1",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. A does not sit at either end. D sits immediately next to E. B sits at the right end. C sits two places away from B.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "C",
+        "A",
+        "D",
+        "B"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: E - D - C - A - B.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-2": {
+      "id": "roh-lr-arrangement-2",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. A sits two places away from B. D does not sit at either end. F sits immediately next to C. B sits at the right end. C sits immediately next to A.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "B",
+        "A",
+        "F",
+        "C"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: E - F - C - A - D - B.\nReading the row from the left, F is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-3": {
+      "id": "roh-lr-arrangement-3",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. E sits immediately next to C. D does not sit at either end. B sits immediately next to E. A sits at the right end.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "C",
+        "E",
+        "B",
+        "A"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: C - E - B - D - A.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-4": {
+      "id": "roh-lr-arrangement-4",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. B sits two places away from F. D does not sit at either end. E sits immediately next to C. F sits at the right end. A sits immediately next to E.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "E"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: C - E - A - B - D - F.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-5": {
+      "id": "roh-lr-arrangement-5",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. B sits immediately next to A. C does not sit at either end. D sits at the right end. E sits two places away from D.\n\nWho sits at the extreme right?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: A - B - E - C - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-6": {
+      "id": "roh-lr-arrangement-6",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nF sits at the left end. C does not sit at either end. A sits immediately next to B. E sits two places away from A. B sits at the right end. D sits immediately next to A.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: F - C - E - D - A - B.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-7": {
+      "id": "roh-lr-arrangement-7",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. B sits immediately next to C. A sits two places away from B. E sits immediately next to A. D does not sit at either end.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "B",
+        "A",
+        "D",
+        "C"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: C - B - D - A - E.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-8": {
+      "id": "roh-lr-arrangement-8",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. F sits immediately next to C. A sits two places away from F. D does not sit at either end. C sits at the right end. E sits immediately next to B.\n\nWho sits third from the left?",
+      "options": [
+        "D",
+        "B",
+        "A",
+        "C"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: B - E - A - D - F - C.\nReading the row from the left, A is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-9": {
+      "id": "roh-lr-arrangement-9",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. C sits immediately next to E. B sits at the right end. E sits immediately next to A. D sits two places away from E.\n\nWho sits immediately to the right of E?",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: A - E - C - D - B.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-10": {
+      "id": "roh-lr-arrangement-10",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. D does not sit at either end. E sits immediately next to F. C sits two places away from F. F sits at the right end. A sits immediately next to B.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: B - A - D - C - E - F.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-11": {
+      "id": "roh-lr-arrangement-11",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. A sits at the right end. B sits immediately next to C. D sits two places away from C. C sits immediately next to E.\n\nWho sits at the extreme right?",
+      "options": [
+        "D",
+        "B",
+        "A",
+        "C"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: E - C - B - D - A.\nReading the row from the left, A is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-12": {
+      "id": "roh-lr-arrangement-12",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. B sits at the right end. D sits immediately next to F. E does not sit at either end. F sits immediately next to B. C sits two places away from F.\n\nWho sits immediately to the right of E?",
+      "options": [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: A - E - C - D - F - B.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-13": {
+      "id": "roh-lr-arrangement-13",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. E does not sit at either end. A sits immediately next to D. D sits at the right end. C sits immediately next to A.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "E"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: B - E - C - A - D.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-14": {
+      "id": "roh-lr-arrangement-14",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. D does not sit at either end. E sits immediately next to B. F sits two places away from C. C sits at the right end. A sits immediately next to E.\n\nWho sits at the extreme right?",
+      "options": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: B - E - A - F - D - C.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-15": {
+      "id": "roh-lr-arrangement-15",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. E sits at the right end. C sits immediately next to E. A sits immediately next to C. D does not sit at either end.\n\nWho sits at the extreme right?",
+      "options": [
+        "A",
+        "E",
+        "C",
+        "B"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: B - D - A - C - E.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-16": {
+      "id": "roh-lr-arrangement-16",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E sits immediately next to F. B does not sit at either end. A sits immediately next to C. C sits two places away from F. F sits at the right end.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: D - B - A - C - E - F.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-17": {
+      "id": "roh-lr-arrangement-17",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. B sits two places away from D. D sits immediately next to E. C sits at the right end. A does not sit at either end.\n\nWho sits at the extreme right?",
+      "options": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: E - D - A - B - C.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-18": {
+      "id": "roh-lr-arrangement-18",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. B sits immediately next to A. D sits at the right end. F sits two places away from A. A sits immediately next to E. C does not sit at either end.\n\nWho sits immediately to the right of A?",
+      "options": [
+        "A",
+        "D",
+        "C",
+        "B"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: E - A - B - F - C - D.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-19": {
+      "id": "roh-lr-arrangement-19",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. D sits two places away from C. A sits at the right end. E does not sit at either end. C sits immediately next to B.\n\nWho sits immediately to the right of C?",
+      "options": [
+        "C",
+        "B",
+        "E",
+        "A"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: B - C - E - D - A.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-20": {
+      "id": "roh-lr-arrangement-20",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nB sits at the left end. A does not sit at either end. C sits at the right end. E sits immediately next to B. F sits two places away from D. D sits immediately next to C.\n\nWho sits third from the left?",
+      "options": [
+        "B",
+        "A",
+        "F",
+        "C"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: B - E - F - A - D - C.\nReading the row from the left, F is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-21": {
+      "id": "roh-lr-arrangement-21",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. A sits at the right end. B sits immediately next to D. C does not sit at either end. E sits two places away from B.\n\nWho sits third from the left?",
+      "options": [
+        "A",
+        "D",
+        "C",
+        "B"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: D - B - C - E - A.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-22": {
+      "id": "roh-lr-arrangement-22",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nF sits at the left end. C sits immediately next to F. B does not sit at either end. A sits two places away from E. D sits immediately next to C. E sits at the right end.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: F - C - D - A - B - E.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-23": {
+      "id": "roh-lr-arrangement-23",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. C sits immediately next to E. B sits at the right end. E sits immediately next to D. A does not sit at either end.\n\nWho sits at the extreme right?",
+      "options": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: D - E - C - A - B.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-24": {
+      "id": "roh-lr-arrangement-24",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. E sits at the right end. B sits immediately next to D. A sits two places away from E. F does not sit at either end. D sits immediately next to C.\n\nWho sits immediately to the right of D?",
+      "options": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: C - D - B - A - F - E.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-25": {
+      "id": "roh-lr-arrangement-25",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. A sits immediately next to C. B sits at the right end. D does not sit at either end. E sits two places away from A.\n\nWho sits immediately to the right of A?",
+      "options": [
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: C - A - D - E - B.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-26": {
+      "id": "roh-lr-arrangement-26",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. A sits at the right end. F sits two places away from A. E sits immediately next to D. B does not sit at either end. D sits immediately next to F.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: C - E - D - F - B - A.\nReading the row from the left, F is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-27": {
+      "id": "roh-lr-arrangement-27",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E does not sit at either end. C sits at the right end. B sits immediately next to D. A sits immediately next to B.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "E"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: D - B - A - E - C.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-28": {
+      "id": "roh-lr-arrangement-28",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. D does not sit at either end. F sits immediately next to B. E sits at the right end. C sits immediately next to E. B sits two places away from E.\n\nWho sits at the extreme right?",
+      "options": [
+        "E",
+        "A",
+        "C",
+        "B"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: A - D - F - B - C - E.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-29": {
+      "id": "roh-lr-arrangement-29",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. A does not sit at either end. B sits immediately next to C. D sits immediately next to B. E sits at the right end.\n\nWho sits third from the left?",
+      "options": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: C - B - D - A - E.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-30": {
+      "id": "roh-lr-arrangement-30",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. C sits two places away from B. F does not sit at either end. E sits at the right end. D sits immediately next to B. B sits immediately next to E.\n\nWho sits third from the left?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: A - F - C - D - B - E.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-31": {
+      "id": "roh-lr-arrangement-31",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. B does not sit at either end. E sits immediately next to C. A sits two places away from E. D sits at the right end.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "C",
+        "A",
+        "E",
+        "B"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: C - E - B - A - D.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-32": {
+      "id": "roh-lr-arrangement-32",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E does not sit at either end. A sits at the right end. B sits immediately next to D. F sits immediately next to A. C sits two places away from A.\n\nWho sits immediately to the right of B?",
+      "options": [
+        "E",
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: D - B - E - C - F - A.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-33": {
+      "id": "roh-lr-arrangement-33",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. A sits two places away from B. C does not sit at either end. E sits at the right end. B sits immediately next to E.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: D - A - C - B - E.\nReading the row from the left, A is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-34": {
+      "id": "roh-lr-arrangement-34",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nF sits at the left end. C does not sit at either end. D sits immediately next to B. E sits two places away from D. B sits immediately next to F. A sits at the right end.\n\nWho sits third from the left?",
+      "options": [
+        "D",
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: F - B - D - C - E - A.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-35": {
+      "id": "roh-lr-arrangement-35",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. C sits immediately next to D. B sits two places away from D. A sits immediately next to E. D sits at the right end.\n\nWho sits at the extreme right?",
+      "options": [
+        "A",
+        "D",
+        "B",
+        "C"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: E - A - B - C - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-36": {
+      "id": "roh-lr-arrangement-36",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. F does not sit at either end. A sits immediately next to C. E sits immediately next to D. C sits at the right end. B sits two places away from E.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "E",
+        "C",
+        "A",
+        "B"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: D - E - F - B - A - C.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-37": {
+      "id": "roh-lr-arrangement-37",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. B sits immediately next to E. C does not sit at either end. D sits two places away from C. A sits immediately next to D.\n\nWho sits third from the left?",
+      "options": [
+        "C",
+        "D",
+        "A",
+        "B"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: E - B - C - A - D.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-38": {
+      "id": "roh-lr-arrangement-38",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. D sits at the right end. F sits immediately next to D. B does not sit at either end. A sits two places away from F. E sits immediately next to C.\n\nWho sits at the extreme right?",
+      "options": [
+        "D",
+        "B",
+        "A",
+        "C"
+      ],
+      "answer": 0,
+      "explanation": "Only one seating order satisfies every clue: C - E - A - B - F - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-39": {
+      "id": "roh-lr-arrangement-39",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. D sits at the right end. C sits immediately next to D. B sits two places away from D. E does not sit at either end.\n\nWho sits at the extreme right?",
+      "options": [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: A - E - B - C - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-40": {
+      "id": "roh-lr-arrangement-40",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E sits immediately next to C. B does not sit at either end. A sits immediately next to D. F sits two places away from C. C sits at the right end.\n\nWho sits at position 5 from the left?",
+      "options": [
+        "C",
+        "A",
+        "E",
+        "B"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: D - A - B - F - E - C.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-41": {
+      "id": "roh-lr-arrangement-41",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. D sits at the right end. C does not sit at either end. B sits immediately next to D. A sits two places away from D.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: E - C - A - B - D.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-42": {
+      "id": "roh-lr-arrangement-42",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. D sits immediately next to B. F sits two places away from E. C does not sit at either end. E sits at the right end. B sits immediately next to F.\n\nWho sits third from the left?",
+      "options": [
+        "D",
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: A - D - B - F - C - E.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-43": {
+      "id": "roh-lr-arrangement-43",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. A sits two places away from C. E sits immediately next to C. B sits immediately next to A. C sits at the right end.\n\nWho sits at position 2 from the left?",
+      "options": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": 2,
+      "explanation": "Only one seating order satisfies every clue: D - B - A - E - C.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-44": {
+      "id": "roh-lr-arrangement-44",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E does not sit at either end. A sits at the right end. B sits two places away from A. F sits immediately next to B. C sits immediately next to F.\n\nWho sits at the extreme right?",
+      "options": [
+        "D",
+        "A",
+        "C",
+        "B"
+      ],
+      "answer": 1,
+      "explanation": "Only one seating order satisfies every clue: D - C - F - B - E - A.\nReading the row from the left, A is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-arrangement-45": {
+      "id": "roh-lr-arrangement-45",
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. D sits immediately next to B. B sits immediately next to C. C sits at the right end. A does not sit at either end.\n\nWho sits at position 4 from the left?",
+      "options": [
+        "A",
+        "D",
+        "C",
+        "B"
+      ],
+      "answer": 3,
+      "explanation": "Only one seating order satisfies every clue: E - A - D - B - C.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-1": {
+      "id": "roh-lr-syllogism-1",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) No tree is a flower.\n(ii) Some trees are fruits.\n\nConclusions:\n(I) Fruits that are trees are not flowers.\n(II) No fruit is a flower.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 0,
+      "explanation": "Conclusion I follows: the first statement rules out any tree being a flower, and the second puts some fruits among the trees, so those fruits cannot be flowers.\nConclusion II does not follow: it speaks of ALL fruits, while the statements only place SOME fruits among the trees. Fruits outside the tree set are unconstrained by the statements.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-2": {
+      "id": "roh-lr-syllogism-2",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) Some A are B.\n(ii) Some C are A.\n\nConclusions:\n(I) Some C are B.\n(II) Some B are A.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 1,
+      "explanation": "Conclusion I does not follow: the second statement says some C are A, which places those C's in A but says nothing about whether they are in B.\nConclusion II does follow: 'some A are B' is the same claim as 'some B are A'; the two statements are symmetric in that respect.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-3": {
+      "id": "roh-lr-syllogism-3",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) All pens are books.\n(ii) Some books are red.\n\nConclusions:\n(I) Some pens are red.\n(II) Some red things are books.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 1,
+      "explanation": "Conclusion I does not follow: the second statement says some C are A, which places those C's in A but says nothing about whether they are in B.\nConclusion II does follow: 'some A are B' is the same claim as 'some B are A'; the two statements are symmetric in that respect.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-4": {
+      "id": "roh-lr-syllogism-4",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) No student is lazy.\n(ii) All lazy people are careless.\n\nConclusions:\n(I) No student is careless.\n(II) Some careless people are not students.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 1,
+      "explanation": "Conclusion I does not follow: the second statement says some C are A, which places those C's in A but says nothing about whether they are in B.\nConclusion II does follow: 'some A are B' is the same claim as 'some B are A'; the two statements are symmetric in that respect.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-5": {
+      "id": "roh-lr-syllogism-5",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) All roses are flowers.\n(ii) All flowers need water.\n\nConclusions:\n(I) All roses need water.\n(II) Some things that need water are roses.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 0,
+      "explanation": "Conclusion I follows: the first statement rules out any tree being a flower, and the second puts some fruits among the trees, so those fruits cannot be flowers.\nConclusion II does not follow: it speaks of ALL fruits, while the statements only place SOME fruits among the trees. Fruits outside the tree set are unconstrained by the statements.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-6": {
+      "id": "roh-lr-syllogism-6",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) Some doctors are women.\n(ii) All women are educated.\n\nConclusions:\n(I) Some doctors are educated.\n(II) All educated people are doctors.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 0,
+      "explanation": "Conclusion I follows: the first statement rules out any tree being a flower, and the second puts some fruits among the trees, so those fruits cannot be flowers.\nConclusion II does not follow: it speaks of ALL fruits, while the statements only place SOME fruits among the trees. Fruits outside the tree set are unconstrained by the statements.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-7": {
+      "id": "roh-lr-syllogism-7",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) No bird can swim.\n(ii) Some swimmers are fish.\n\nConclusions:\n(I) No bird is a fish.\n(II) Some fish are not birds.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 1,
+      "explanation": "Conclusion I does not follow: the second statement says some C are A, which places those C's in A but says nothing about whether they are in B.\nConclusion II does follow: 'some A are B' is the same claim as 'some B are A'; the two statements are symmetric in that respect.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-syllogism-8": {
+      "id": "roh-lr-syllogism-8",
+      "topic": "Syllogism",
+      "qtype": "mcq",
+      "prompt": "Statements:\n(i) All metals conduct.\n(ii) Some conductors are liquids.\n\nConclusions:\n(I) Some metals are liquids.\n(II) Some liquids conduct.",
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "answer": 1,
+      "explanation": "Conclusion I does not follow: the second statement says some C are A, which places those C's in A but says nothing about whether they are in B.\nConclusion II does follow: 'some A are B' is the same claim as 'some B are A'; the two statements are symmetric in that respect.",
+      "shortcut": "Draw the two statements as overlapping circles, then test each conclusion for a counterexample before choosing.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-1": {
+      "id": "roh-lr-analogy-1",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nArrows : Quiver",
+      "options": [
+        "Coins : Purse",
+        "Fear : Tremble",
+        "Sound : Music",
+        "Water : Drink"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair, the second is the container that holds the first.\nA quiver holds arrows as a purse holds coins. Tremble is a response to fear, music is made of sound, and drinking acts on water -- none of them is a container holding its contents.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-2": {
+      "id": "roh-lr-analogy-2",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nEmbarrass : Humiliate",
+      "options": [
+        "Enquire : Ask",
+        "Gamble : Invest",
+        "Permit : Forbid",
+        "Annoy : Exasperate"
+      ],
+      "answer": 3,
+      "explanation": "In the given pair, both mean the same thing, the second more strongly.\nTo exasperate is to annoy intensely, exactly as to humiliate is to embarrass intensely. Enquire and ask are near-synonyms of equal force; gamble and invest are opposite in intent; permit and forbid are antonyms.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-3": {
+      "id": "roh-lr-analogy-3",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nDoctor : Patient",
+      "options": [
+        "Driver : Road",
+        "Farmer : Crop",
+        "Teacher : Student",
+        "Author : Book"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair, the first serves the second.\nA doctor's work is directed at a patient as a teacher's is directed at a student. A book is a product, not a recipient; a road is a setting; a crop is what a farmer produces, not whom the farmer serves.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-4": {
+      "id": "roh-lr-analogy-4",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nPen : Write",
+      "options": [
+        "Car : Drive",
+        "Knife : Cut",
+        "Book : Read",
+        "Song : Sing"
+      ],
+      "answer": 1,
+      "explanation": "In the given pair, the first is the instrument for the second.\nA pen is the tool with which one writes, as a knife is the tool with which one cuts. A book is read but is not the instrument; a song is sung, not an instrument of singing; a car is driven and is close, but the driver is not using the car to drive the car.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-5": {
+      "id": "roh-lr-analogy-5",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nMountain : Range",
+      "options": [
+        "Tree : Forest",
+        "River : Water",
+        "Bird : Wing",
+        "House : Street"
+      ],
+      "answer": 0,
+      "explanation": "In the given pair, the second is the group the first belongs to.\nMany mountains make a range as many trees make a forest. A wing is a part of a bird; water is a river's material; a street contains houses but is not the collective word for them the way forest and range are.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-6": {
+      "id": "roh-lr-analogy-6",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nSculptor : Marble",
+      "options": [
+        "Farmer : Field",
+        "Chef : Kitchen",
+        "Singer : Song",
+        "Painter : Canvas"
+      ],
+      "answer": 3,
+      "explanation": "In the given pair, the first shapes the second.\nA sculptor works marble into form, as a painter works canvas. A field is worked but not shaped into an object; a kitchen is a place; a song is the product, not the material.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-7": {
+      "id": "roh-lr-analogy-7",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nHunger : Food",
+      "options": [
+        "Tiredness : Work",
+        "Fear : Danger",
+        "Thirst : Water",
+        "Sleep : Bed"
+      ],
+      "answer": 2,
+      "explanation": "In the given pair, the first is satisfied by the second.\nHunger is relieved by food as thirst is relieved by water. A bed is where one sleeps, not what satisfies the state; work does not cure tiredness; danger causes fear rather than relieving it.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-analogy-8": {
+      "id": "roh-lr-analogy-8",
+      "topic": "Analogy",
+      "qtype": "mcq",
+      "prompt": "A pair of words is given, followed by four pairs. Choose the pair whose words bear the same relationship as the given pair.\n\nFleet : Ships",
+      "options": [
+        "Choir : Music",
+        "Bouquet : Flowers",
+        "Crowd : Street",
+        "Herd : Field"
+      ],
+      "answer": 1,
+      "explanation": "In the given pair, the first is the collective name for the second.\nA fleet is a group of ships as a bouquet is a group of flowers. A street is where a crowd gathers, not what the crowd is made of; a field is where a herd stands; music is what a choir produces.\nState the relationship in one short sentence before reading the options.",
+      "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-1": {
+      "id": "roh-lr-coding-1",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code TIGER is written as UJHFS. How is WATER written in that code?",
+      "options": [
+        "XBUFS",
+        "YCVGT",
+        "ZDWHU",
+        "WATER"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: T becomes U, a shift of 1 place forward in the alphabet. Check it on another letter: I becomes J.\nApplying the same shift to WATER gives XBUFS.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-2": {
+      "id": "roh-lr-coding-2",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code MANGO is written as NBOHP. How is BRAIN written in that code?",
+      "options": [
+        "CSBJO",
+        "DTCKP",
+        "EUDLQ",
+        "BRAIN"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: M becomes N, a shift of 1 place forward in the alphabet. Check it on another letter: A becomes B.\nApplying the same shift to BRAIN gives CSBJO.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-3": {
+      "id": "roh-lr-coding-3",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code PAPER is written as QBQFS. How is STORM written in that code?",
+      "options": [
+        "TUPSN",
+        "UVQTO",
+        "VWRUP",
+        "STORM"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: P becomes Q, a shift of 1 place forward in the alphabet. Check it on another letter: A becomes B.\nApplying the same shift to STORM gives TUPSN.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-4": {
+      "id": "roh-lr-coding-4",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code APPLE is written as BQQMF. How is MOUSE written in that code?",
+      "options": [
+        "NPVTF",
+        "OQWUG",
+        "PRXVH",
+        "MOUSE"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: A becomes B, a shift of 1 place forward in the alphabet. Check it on another letter: P becomes Q.\nApplying the same shift to MOUSE gives NPVTF.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-5": {
+      "id": "roh-lr-coding-5",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code CLOUD is written as DMPVE. How is PLANT written in that code?",
+      "options": [
+        "QMBOU",
+        "RNCPV",
+        "SODQW",
+        "PLANT"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: C becomes D, a shift of 1 place forward in the alphabet. Check it on another letter: L becomes M.\nApplying the same shift to PLANT gives QMBOU.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-6": {
+      "id": "roh-lr-coding-6",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code STONE is written as TUPOF. How is CHAIR written in that code?",
+      "options": [
+        "DIBJS",
+        "EJCKT",
+        "FKDLU",
+        "CHAIR"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: S becomes T, a shift of 1 place forward in the alphabet. Check it on another letter: T becomes U.\nApplying the same shift to CHAIR gives DIBJS.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-7": {
+      "id": "roh-lr-coding-7",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code GRAPE is written as HSBQF. How is HOUSE written in that code?",
+      "options": [
+        "IPVTF",
+        "JQWUG",
+        "KRXVH",
+        "HOUSE"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: G becomes H, a shift of 1 place forward in the alphabet. Check it on another letter: R becomes S.\nApplying the same shift to HOUSE gives IPVTF.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-8": {
+      "id": "roh-lr-coding-8",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code HOUSE is written as IPVTF. How is TRAIN written in that code?",
+      "options": [
+        "USBJO",
+        "VTCKP",
+        "WUDLQ",
+        "TRAIN"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: H becomes I, a shift of 1 place forward in the alphabet. Check it on another letter: O becomes P.\nApplying the same shift to TRAIN gives USBJO.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-9": {
+      "id": "roh-lr-coding-9",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code RIVER is written as SJWFS. How is LIGHT written in that code?",
+      "options": [
+        "MJHIU",
+        "NKIJV",
+        "OLJKW",
+        "LIGHT"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: R becomes S, a shift of 1 place forward in the alphabet. Check it on another letter: I becomes J.\nApplying the same shift to LIGHT gives MJHIU.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-coding-10": {
+      "id": "roh-lr-coding-10",
+      "topic": "Coding",
+      "qtype": "mcq",
+      "prompt": "In a certain code PLANT is written as QMBOU. How is LIGHT written in that code?",
+      "options": [
+        "MJHIU",
+        "NKIJV",
+        "OLJKW",
+        "LIGHT"
+      ],
+      "answer": 0,
+      "explanation": "Compare the first letters: P becomes Q, a shift of 1 place forward in the alphabet. Check it on another letter: L becomes M.\nApplying the same shift to LIGHT gives MJHIU.",
+      "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-1": {
+      "id": "roh-lr-clock-1",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 3:00?",
+      "options": [
+        "90 degrees",
+        "95 degrees",
+        "100 degrees",
+        "85 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 3:00 the minute hand is at 0 x 6 = 0 degrees from 12. The hour hand has moved 0 x 0.5 = 0 degrees past 3 o'clock, so it is at 90 degrees.\nThe gap is |90 - 0| = 90 degrees; since that is less than 180 the smaller angle is 90 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-2": {
+      "id": "roh-lr-clock-2",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 4:20?",
+      "options": [
+        "10 degrees",
+        "15 degrees",
+        "20 degrees",
+        "5 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 4:20 the minute hand is at 20 x 6 = 120 degrees from 12. The hour hand has moved 20 x 0.5 = 10 degrees past 4 o'clock, so it is at 130 degrees.\nThe gap is |130 - 120| = 10 degrees; since that is less than 180 the smaller angle is 10 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-3": {
+      "id": "roh-lr-clock-3",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 7:30?",
+      "options": [
+        "45 degrees",
+        "50 degrees",
+        "55 degrees",
+        "40 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 7:30 the minute hand is at 30 x 6 = 180 degrees from 12. The hour hand has moved 30 x 0.5 = 15 degrees past 7 o'clock, so it is at 225 degrees.\nThe gap is |225 - 180| = 45 degrees; since that is less than 180 the smaller angle is 45 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-4": {
+      "id": "roh-lr-clock-4",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 9:45?",
+      "options": [
+        "22.5 degrees",
+        "27.5 degrees",
+        "32.5 degrees",
+        "17.5 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 9:45 the minute hand is at 45 x 6 = 270 degrees from 12. The hour hand has moved 45 x 0.5 = 22.5 degrees past 9 o'clock, so it is at 292.5 degrees.\nThe gap is |292.5 - 270| = 22.5 degrees; since that is less than 180 the smaller angle is 22.5 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-5": {
+      "id": "roh-lr-clock-5",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 2:15?",
+      "options": [
+        "22.5 degrees",
+        "27.5 degrees",
+        "32.5 degrees",
+        "17.5 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 2:15 the minute hand is at 15 x 6 = 90 degrees from 12. The hour hand has moved 15 x 0.5 = 7.5 degrees past 2 o'clock, so it is at 67.5 degrees.\nThe gap is |67.5 - 90| = 22.5 degrees; since that is less than 180 the smaller angle is 22.5 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-6": {
+      "id": "roh-lr-clock-6",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 5:40?",
+      "options": [
+        "70 degrees",
+        "75 degrees",
+        "80 degrees",
+        "65 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 5:40 the minute hand is at 40 x 6 = 240 degrees from 12. The hour hand has moved 40 x 0.5 = 20 degrees past 5 o'clock, so it is at 170 degrees.\nThe gap is |170 - 240| = 70 degrees; since that is less than 180 the smaller angle is 70 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-7": {
+      "id": "roh-lr-clock-7",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 8:10?",
+      "options": [
+        "175 degrees",
+        "180 degrees",
+        "185 degrees",
+        "170 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 8:10 the minute hand is at 10 x 6 = 60 degrees from 12. The hour hand has moved 10 x 0.5 = 5 degrees past 8 o'clock, so it is at 245 degrees.\nThe gap is |245 - 60| = 185 degrees; since that is less than 180 the smaller angle is 175 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-8": {
+      "id": "roh-lr-clock-8",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 11:25?",
+      "options": [
+        "167.5 degrees",
+        "172.5 degrees",
+        "177.5 degrees",
+        "162.5 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 11:25 the minute hand is at 25 x 6 = 150 degrees from 12. The hour hand has moved 25 x 0.5 = 12.5 degrees past 11 o'clock, so it is at 342.5 degrees.\nThe gap is |342.5 - 150| = 192.5 degrees; since that is less than 180 the smaller angle is 167.5 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-9": {
+      "id": "roh-lr-clock-9",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 1:50?",
+      "options": [
+        "115 degrees",
+        "120 degrees",
+        "125 degrees",
+        "110 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 1:50 the minute hand is at 50 x 6 = 300 degrees from 12. The hour hand has moved 50 x 0.5 = 25 degrees past 1 o'clock, so it is at 55 degrees.\nThe gap is |55 - 300| = 245 degrees; since that is less than 180 the smaller angle is 115 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-10": {
+      "id": "roh-lr-clock-10",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 6:35?",
+      "options": [
+        "12.5 degrees",
+        "17.5 degrees",
+        "22.5 degrees",
+        "7.5 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 6:35 the minute hand is at 35 x 6 = 210 degrees from 12. The hour hand has moved 35 x 0.5 = 17.5 degrees past 6 o'clock, so it is at 197.5 degrees.\nThe gap is |197.5 - 210| = 12.5 degrees; since that is less than 180 the smaller angle is 12.5 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-11": {
+      "id": "roh-lr-clock-11",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 10:05?",
+      "options": [
+        "87.5 degrees",
+        "92.5 degrees",
+        "97.5 degrees",
+        "82.5 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 10:05 the minute hand is at 5 x 6 = 30 degrees from 12. The hour hand has moved 5 x 0.5 = 2.5 degrees past 10 o'clock, so it is at 302.5 degrees.\nThe gap is |302.5 - 30| = 272.5 degrees; since that is less than 180 the smaller angle is 87.5 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-clock-12": {
+      "id": "roh-lr-clock-12",
+      "topic": "Clock & Calendar",
+      "qtype": "mcq",
+      "prompt": "What is the smaller angle between the hour and minute hands of a clock at 12:20?",
+      "options": [
+        "110 degrees",
+        "115 degrees",
+        "120 degrees",
+        "105 degrees"
+      ],
+      "answer": 0,
+      "explanation": "At 12:20 the minute hand is at 20 x 6 = 120 degrees from 12. The hour hand has moved 20 x 0.5 = 10 degrees past 0 o'clock, so it is at 10 degrees.\nThe gap is |10 - 120| = 110 degrees; since that is less than 180 the smaller angle is 110 degrees.",
+      "shortcut": "Minute hand: minutes x 6 degrees. Hour hand: 30 x hour + half a degree per minute. Subtract, then take the smaller of the two angles.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-1": {
+      "id": "roh-lr-blood-1",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "Pointing to a photograph, a man said, 'She is the daughter of my grandfather's only son.' How is the woman in the photograph related to him?",
+      "options": [
+        "His sister",
+        "His niece",
+        "His cousin",
+        "His aunt"
+      ],
+      "answer": 0,
+      "explanation": "The man's grandfather's only son is the man's father. The daughter of his father is his sister -- or the man himself, but the question says 'she', so it is his sister.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-2": {
+      "id": "roh-lr-blood-2",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "A is B's sister. C is B's mother. D is C's father. E is D's mother. How is A related to D?",
+      "options": [
+        "Granddaughter",
+        "Daughter",
+        "Grandmother",
+        "Sister"
+      ],
+      "answer": 0,
+      "explanation": "C is A's mother, so D -- C's father -- is A's grandfather. A is therefore D's granddaughter.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-3": {
+      "id": "roh-lr-blood-3",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "P is the son of Q. Q is the sister of R. R is the father of S. How is P related to S?",
+      "options": [
+        "Cousin",
+        "Brother",
+        "Uncle",
+        "Nephew"
+      ],
+      "answer": 0,
+      "explanation": "Q and R are siblings, so P and S are cousins: P is the child of S's aunt Q.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-4": {
+      "id": "roh-lr-blood-4",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "X is the husband of Y. Y is the daughter of Z. W is the son of Z. How is X related to W?",
+      "options": [
+        "Brother-in-law",
+        "Brother",
+        "Son-in-law",
+        "Cousin"
+      ],
+      "answer": 0,
+      "explanation": "X married Z's daughter Y, and W is Z's son, so X is W's brother-in-law.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-5": {
+      "id": "roh-lr-blood-5",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "M is N's father. N is O's sister. O is P's mother. How is M related to P?",
+      "options": [
+        "Grandfather",
+        "Father",
+        "Uncle",
+        "Brother"
+      ],
+      "answer": 0,
+      "explanation": "N and O are sisters, so P -- O's child -- is N's nephew or niece. M is N's father, hence P's grandfather.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-6": {
+      "id": "roh-lr-blood-6",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "A woman introduces a man: 'He is the son of my mother's only child.' How is the man related to her?",
+      "options": [
+        "Her son",
+        "Her brother",
+        "Her nephew",
+        "Her cousin"
+      ],
+      "answer": 0,
+      "explanation": "'My mother's only child' is the woman herself, so the man is her son.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-7": {
+      "id": "roh-lr-blood-7",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "G is H's brother. H is I's wife. J is I's father. How is G related to J?",
+      "options": [
+        "Son-in-law's brother",
+        "Son",
+        "Brother",
+        "Father"
+      ],
+      "answer": 0,
+      "explanation": "J's son is I. H is I's wife. G is H's brother, so G is I's brother-in-law and therefore J's son's brother-in-law, which is the relationship the first option names.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-blood-8": {
+      "id": "roh-lr-blood-8",
+      "topic": "Blood Relation",
+      "qtype": "mcq",
+      "prompt": "R's father is the only son of S's grandmother. How is R related to S?",
+      "options": [
+        "Brother",
+        "Cousin",
+        "Uncle",
+        "Nephew"
+      ],
+      "answer": 0,
+      "explanation": "S's grandmother's only son is S's father, and R's father is that man, so R and S are siblings; the usual answer is brother.",
+      "shortcut": "Rewrite each relationship as a one-step link, then chain them.",
+      "section": "lr",
+      "difficulty": "Easy",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-1": {
+      "id": "roh-lr-direction-1",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "How far is he from his starting point, and in which direction? He walks 5 km north, 3 km east, 5 km south.",
+      "options": [
+        "3 km, east",
+        "1 km, east",
+        "0 km, east",
+        "2 km, east"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: +3 east-west and +0 north-south. The distance is the hypotenuse, sqrt(3^2 + 0^2) = sqrt(9) = 3 km, in the east direction.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-2": {
+      "id": "roh-lr-direction-2",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "How far is he from his starting point, and in which direction? He walks 4 km south, 6 km west, 4 km north.",
+      "options": [
+        "6 km, west",
+        "4 km, west",
+        "3 km, west",
+        "2 km, west"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: -6 east-west and +0 north-south. The distance is the hypotenuse, sqrt(-6^2 + 0^2) = sqrt(36) = 6 km, in the west direction.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-3": {
+      "id": "roh-lr-direction-3",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "How far is he from his starting point, and in which direction?",
+      "options": [
+        "At the starting point",
+        "3 km east",
+        "5 km north",
+        "4 km west"
+      ],
+      "answer": 0,
+      "explanation": "The north and south legs cancel (6 up, 6 down) and the east and west legs cancel (8 east, 8 west), so he is back where he began.",
+      "shortcut": "Track the net movement on each axis separately.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-4": {
+      "id": "roh-lr-direction-4",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "In which direction is he from his starting point, and how far? He walks 10 km north, 10 km east, 4 km south.",
+      "options": [
+        "north-east",
+        "north",
+        "south",
+        "east"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: +10 east-west and +6 north-south, giving a position 10 east and 6 north of the start, which is north-east.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-5": {
+      "id": "roh-lr-direction-5",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "In which direction is he from his starting point, and how far? He walks 7 km west, 7 km south.",
+      "options": [
+        "south-west",
+        "north",
+        "south",
+        "east"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: -7 east-west and -7 north-south, giving a position 7 west and 7 south of the start, which is south-west.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-6": {
+      "id": "roh-lr-direction-6",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "How far is he from his starting point, and in which direction? He walks 3 km north, 4 km east.",
+      "options": [
+        "5 km, north-east",
+        "3 km, north-east",
+        "2 km, north-east",
+        "1 km, north-east"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: +4 east-west and +3 north-south. The distance is the hypotenuse, sqrt(4^2 + 3^2) = sqrt(25) = 5 km, in the north-east direction.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-7": {
+      "id": "roh-lr-direction-7",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "How far is he from his starting point, and in which direction? He walks 6 km south, 8 km east.",
+      "options": [
+        "10 km, south-east",
+        "8 km, south-east",
+        "7 km, south-east",
+        "6 km, south-east"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: +8 east-west and -6 north-south. The distance is the hypotenuse, sqrt(8^2 + -6^2) = sqrt(100) = 10 km, in the south-east direction.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-direction-8": {
+      "id": "roh-lr-direction-8",
+      "topic": "Direction",
+      "qtype": "mcq",
+      "prompt": "How far is he from his starting point, and in which direction? He walks 9 km north, 12 km west.",
+      "options": [
+        "15 km, north-west",
+        "13 km, north-west",
+        "12 km, north-west",
+        "11 km, north-west"
+      ],
+      "answer": 0,
+      "explanation": "Net movement: -12 east-west and +9 north-south. The distance is the hypotenuse, sqrt(-12^2 + 9^2) = sqrt(225) = 15 km, in the north-west direction.",
+      "shortcut": "Draw the walk on squared paper and join the start to the end.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-1": {
+      "id": "roh-lr-ranking-1",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a class of 40 students, Ravi ranks 12th from the top. What is his rank from the bottom?",
+      "options": [
+        "29",
+        "28",
+        "27",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "Students below Ravi = 40 - 12 = 28, so he is the 29th from the bottom.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-2": {
+      "id": "roh-lr-ranking-2",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a row of 35 children, Meera is 9th from the left end. What is her position from the right end?",
+      "options": [
+        "26",
+        "28",
+        "25",
+        "27"
+      ],
+      "answer": 3,
+      "explanation": "Children to her right = 35 - 9 = 26, so she is 27th from the right.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-3": {
+      "id": "roh-lr-ranking-3",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a queue of 25 people, Amit is 14th from the front. How many people are behind him?",
+      "options": [
+        "10",
+        "13",
+        "11",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "People behind = 25 - 14 = 11.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-4": {
+      "id": "roh-lr-ranking-4",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a row of 30 students, Sunita is 11th from the left and Kavita is 15th from the right. How many students are between them?",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Kavita's position from the left = 30 - 15 + 1 = 16. Sunita is 11th, so the students between them occupy positions 12 to 15, which is 4 students.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-5": {
+      "id": "roh-lr-ranking-5",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a row of 50 people, P is 18th from the left and Q is 22nd from the right. How many people are between P and Q?",
+      "options": [
+        "10",
+        "9",
+        "11",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Q's position from the left = 50 - 22 + 1 = 29. Between positions 18 and 29 there are 29 - 18 - 1 = 10 people.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-6": {
+      "id": "roh-lr-ranking-6",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a class, Geeta is 7th from the top and 26th from the bottom. How many students are in the class?",
+      "options": [
+        "33",
+        "31",
+        "30",
+        "32"
+      ],
+      "answer": 3,
+      "explanation": "Total = rank from top + rank from bottom - 1 = 7 + 26 - 1 = 32.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-7": {
+      "id": "roh-lr-ranking-7",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a row of 45 children, Ramesh is 21st from the left. What is his position from the right?",
+      "options": [
+        "26",
+        "23",
+        "25",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "Children to his right = 45 - 21 = 24, so he is 25th from the right.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-ranking-8": {
+      "id": "roh-lr-ranking-8",
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "In a row of 28 people, A is 13th from the left and B is 9th from the right. How many people are between them?",
+      "options": [
+        "8",
+        "6",
+        "5",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "B's position from the left = 28 - 9 + 1 = 20. Between positions 13 and 20 there are 20 - 13 - 1 = 6 people.",
+      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-1": {
+      "id": "roh-lr-cubes-1",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 4 cm x 4 cm x 4 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have exactly three faces painted?",
+      "options": [
+        "8",
+        "24",
+        "64",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "Only the 8 corner cubes of a cuboid touch three faces.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-2": {
+      "id": "roh-lr-cubes-2",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 5 cm x 5 cm x 5 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have exactly two faces painted?",
+      "options": [
+        "8",
+        "54",
+        "27",
+        "36"
+      ],
+      "answer": 3,
+      "explanation": "Each edge contributes its non-corner cubes. There are four edges of length 5, four of 5 and four of 5, each contributing (length - 2), giving 4(5-2) + 4(5-2) + 4(5-2) = 36.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-3": {
+      "id": "roh-lr-cubes-3",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 6 cm x 6 cm x 6 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have no face painted?",
+      "options": [
+        "48",
+        "8",
+        "64",
+        "96"
+      ],
+      "answer": 2,
+      "explanation": "Strip the outer layer from every face: the unpainted core is (6-2) x (6-2) x (6-2) = 64.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-4": {
+      "id": "roh-lr-cubes-4",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 4 cm x 4 cm x 3 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have exactly one face painted?",
+      "options": [
+        "4",
+        "16",
+        "20",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Total 48 minus three-face 8, two-face 20 and unpainted 4 leaves 16.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-5": {
+      "id": "roh-lr-cubes-5",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 5 cm x 5 cm x 4 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have exactly three faces painted?",
+      "options": [
+        "8",
+        "32",
+        "42",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Only the 8 corner cubes of a cuboid touch three faces.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-6": {
+      "id": "roh-lr-cubes-6",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 6 cm x 5 cm x 4 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have exactly two faces painted?",
+      "options": [
+        "8",
+        "52",
+        "24",
+        "36"
+      ],
+      "answer": 3,
+      "explanation": "Each edge contributes its non-corner cubes. There are four edges of length 6, four of 5 and four of 4, each contributing (length - 2), giving 4(6-2) + 4(5-2) + 4(4-2) = 36.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-7": {
+      "id": "roh-lr-cubes-7",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 7 cm x 7 cm x 7 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have no face painted?",
+      "options": [
+        "60",
+        "8",
+        "125",
+        "150"
+      ],
+      "answer": 2,
+      "explanation": "Strip the outer layer from every face: the unpainted core is (7-2) x (7-2) x (7-2) = 125.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-cubes-8": {
+      "id": "roh-lr-cubes-8",
+      "topic": "Cubes & Dice",
+      "qtype": "mcq",
+      "prompt": "A cuboid of dimensions 3 cm x 3 cm x 3 cm is painted on all faces and then cut into small cubes of side 1 cm. How many small cubes have exactly one face painted?",
+      "options": [
+        "1",
+        "6",
+        "12",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Total 27 minus three-face 8, two-face 12 and unpainted 1 leaves 6.",
+      "shortcut": "Count corners (3 faces), edges (2), faces (1) and the core (0) separately; the four counts must add to the total cubes.",
+      "section": "lr",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-1": {
+      "id": "roh-lr-series-1",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n2, 5, 11, 23, 47, 95, ?",
+      "options": [
+        "191",
+        "193",
+        "194",
+        "190"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: double it and add 1.\nWritten out, the series is 2, 5, 11, 23, 47, 95 and the next term is 191.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-2": {
+      "id": "roh-lr-series-2",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n1, 4, 13, 40, 121, 364, ?",
+      "options": [
+        "1093",
+        "1095",
+        "1096",
+        "1092"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: multiply by 3, add 1.\nWritten out, the series is 1, 4, 13, 40, 121, 364 and the next term is 1093.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-3": {
+      "id": "roh-lr-series-3",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n3, 6, 11, 18, 27, 38, ?",
+      "options": [
+        "51",
+        "53",
+        "54",
+        "50"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: squares plus 2.\nWritten out, the series is 3, 6, 11, 18, 27, 38 and the next term is 51.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-4": {
+      "id": "roh-lr-series-4",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n0, 7, 26, 63, 124, 215, ?",
+      "options": [
+        "342",
+        "344",
+        "345",
+        "341"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: cubes minus 1.\nWritten out, the series is 0, 7, 26, 63, 124, 215 and the next term is 342.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-5": {
+      "id": "roh-lr-series-5",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n2, 6, 14, 26, 42, 62, ?",
+      "options": [
+        "86",
+        "88",
+        "89",
+        "85"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: add 4, then 8, then 12 ....\nWritten out, the series is 2, 6, 14, 26, 42, 62 and the next term is 86.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-6": {
+      "id": "roh-lr-series-6",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n2, 6, 14, 30, 62, 126, ?",
+      "options": [
+        "254",
+        "256",
+        "257",
+        "253"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: multiply by 2, add 2.\nWritten out, the series is 2, 6, 14, 30, 62, 126 and the next term is 254.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-7": {
+      "id": "roh-lr-series-7",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n5, 9, 9, 13, 13, 17, ?",
+      "options": [
+        "17",
+        "19",
+        "20",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: add 4, then add 0, then add 4 again.\nWritten out, the series is 5, 9, 9, 13, 13, 17 and the next term is 17.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
+    },
+    "roh-lr-series-8": {
+      "id": "roh-lr-series-8",
+      "topic": "Series",
+      "qtype": "mcq",
+      "prompt": "Study the sequence given below and work out the number that should stand in place of the question mark.\n2, 3, 5, 9, 17, 33, ?",
+      "options": [
+        "65",
+        "67",
+        "68",
+        "64"
+      ],
+      "answer": 0,
+      "explanation": "The rule is that each term is obtained by the previous term's pattern: successive powers of 2 plus 1.\nWritten out, the series is 2, 3, 5, 9, 17, 33 and the next term is 65.\nCheck that your rule reproduces every given term before extrapolating; a rule that fits the first three but not the fourth is the commonest wrong turn here.",
+      "shortcut": "Take the differences or ratios of the first three terms; the pattern will repeat at most twice before the rule is visible.",
+      "section": "lr",
+      "difficulty": "Hard",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem."
     }
   },
   "papers": [
@@ -82823,46 +85389,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh1-qa-01",
-            "roh1-qa-02",
-            "roh1-qa-03",
-            "roh1-qa-04",
-            "roh1-qa-05",
-            "roh1-qa-06",
-            "roh1-qa-07",
-            "roh1-qa-08",
-            "roh1-qa-09",
-            "roh1-qa-10",
-            "roh1-qa-11",
-            "roh1-qa-12",
-            "roh1-qa-13",
-            "roh1-qa-14",
-            "roh1-qa-15",
-            "roh1-qa-16",
-            "roh1-qa-17",
-            "roh1-qa-18",
-            "roh1-qa-19",
-            "roh1-qa-20",
-            "roh1-qa-21",
-            "roh1-qa-22",
-            "roh1-qa-23",
-            "roh1-qa-24",
-            "roh1-qa-25",
-            "roh1-qa-26",
-            "roh1-qa-27",
-            "roh1-qa-28",
-            "roh1-qa-29",
-            "roh1-qa-30",
-            "roh1-qa-31",
-            "roh1-qa-32",
-            "roh1-qa-33",
-            "roh1-qa-34",
-            "roh1-qa-35",
-            "roh1-qa-36",
-            "roh1-qa-37",
-            "roh1-qa-38",
-            "roh1-qa-39",
-            "roh1-qa-40"
+            "sec-qa-m1-q23",
+            "sec-qa-m4-q05",
+            "sec-qa-m2-q28",
+            "sec-qa-m1-q15",
+            "sec-qa-m3-q03",
+            "sec-qa-m3-q08",
+            "pct2-mcq-16",
+            "pct2-mcq-15",
+            "pct1-mcq-19",
+            "pct1-mcq-22",
+            "ama1-mcq-11",
+            "ama1-mcq-21",
+            "ama2-mcq-08",
+            "ama2-mcq-01",
+            "int1-mcq-20",
+            "int2-mcq-09",
+            "int2-mcq-15",
+            "tsd2-mcq-19",
+            "tsd1-mcq-05",
+            "tsd2-mcq-10",
+            "rpv1-mcq-14",
+            "rpv1-mcq-07",
+            "rpv1-mcq-20",
+            "rpv1-sa-26",
+            "tw2-mcq-17",
+            "tw2-mcq-12",
+            "tw2-mcq-14",
+            "pl2-mcq-14",
+            "arith2-mcq-02",
+            "sec-qa-m6-q06",
+            "roh3-qa-11",
+            "roh3-qa-14",
+            "roh3-qa-27",
+            "sec-qa-m2-q04",
+            "sec-qa-m6-q11",
+            "sec-qa-m2-q03",
+            "sec-qa-m6-q14",
+            "sec-qa-m1-q25",
+            "sec-qa-m2-q20",
+            "sec-qa-m2-q29"
           ]
         },
         {
@@ -82873,46 +85439,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh1-lr-01",
-            "roh1-lr-02",
-            "roh1-lr-03",
-            "roh1-lr-04",
-            "roh1-lr-05",
-            "roh1-lr-06",
-            "roh1-lr-07",
-            "roh1-lr-08",
-            "roh1-lr-09",
-            "roh1-lr-10",
-            "roh1-lr-11",
-            "roh1-lr-12",
-            "roh1-lr-13",
-            "roh1-lr-14",
-            "roh1-lr-15",
-            "roh1-lr-16",
-            "roh1-lr-17",
-            "roh1-lr-18",
-            "roh1-lr-19",
-            "roh1-lr-20",
-            "roh1-lr-21",
-            "roh1-lr-22",
-            "roh1-lr-23",
-            "roh1-lr-24",
-            "roh1-lr-25",
-            "roh1-lr-26",
-            "roh1-lr-27",
-            "roh1-lr-28",
+            "roh-lr-ranking-4",
+            "roh3-lr-39",
+            "roh-lr-cubes-2",
+            "roh-lr-cubes-4",
+            "roh-lr-blood-7",
+            "roh2-lr-32",
+            "roh-lr-blood-5",
+            "roh-lr-direction-1",
+            "roh3-lr-35",
+            "roh-lr-direction-8",
+            "roh-lr-coding-1",
+            "roh-lr-coding-8",
+            "roh-lr-coding-4",
+            "roh-lr-syllogism-1",
             "roh1-lr-29",
-            "roh1-lr-30",
-            "roh1-lr-31",
-            "roh1-lr-32",
-            "roh1-lr-33",
-            "roh1-lr-34",
-            "roh1-lr-35",
-            "roh1-lr-36",
-            "roh1-lr-37",
-            "roh1-lr-38",
-            "roh1-lr-39",
-            "roh1-lr-40"
+            "roh-lr-syllogism-4",
+            "roh-lr-syllogism-8",
+            "roh-lr-analogy-2",
+            "roh1-lr-25",
+            "roh-lr-analogy-5",
+            "roh-lr-analogy-1",
+            "roh-lr-clock-8",
+            "roh-lr-clock-5",
+            "roh-lr-clock-1",
+            "roh-lr-series-2",
+            "roh2-lr-22",
+            "roh-lr-series-1",
+            "roh-lr-series-8",
+            "roh-lr-arrangement-1",
+            "roh-lr-arrangement-19",
+            "roh-lr-arrangement-4",
+            "roh-lr-arrangement-15",
+            "roh-lr-arrangement-10",
+            "roh-lr-arrangement-11",
+            "roh-lr-arrangement-22",
+            "roh-lr-arrangement-5",
+            "cr-06-06",
+            "cr-02-18",
+            "cr-01-04",
+            "cr-03-07"
           ]
         },
         {
@@ -82923,46 +85489,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh1-varc-01",
-            "roh1-varc-02",
-            "roh1-varc-03",
-            "roh1-varc-04",
-            "roh1-varc-05",
-            "roh1-varc-06",
-            "roh1-varc-07",
-            "roh1-varc-08",
-            "roh1-varc-09",
-            "roh1-varc-10",
-            "roh1-varc-11",
-            "roh1-varc-12",
             "roh1-varc-13",
-            "roh1-varc-14",
-            "roh1-varc-15",
+            "roh3-varc-15",
             "roh1-varc-16",
-            "roh1-varc-17",
-            "roh1-varc-18",
-            "roh1-varc-19",
-            "roh1-varc-20",
-            "roh1-varc-21",
-            "roh1-varc-22",
-            "roh1-varc-23",
-            "roh1-varc-24",
-            "roh1-varc-25",
-            "roh1-varc-26",
-            "roh1-varc-27",
-            "roh1-varc-28",
-            "roh-1-rc-R1-1",
-            "roh-1-rc-R1-2",
-            "roh-1-rc-R1-3",
-            "roh-1-rc-R1-4",
-            "roh-1-rc-R1-5",
-            "roh-1-rc-R1-6",
+            "roh2-varc-16",
             "roh1-varc-35",
-            "roh1-varc-36",
-            "roh1-varc-37",
+            "roh3-varc-37",
+            "roh2-varc-36",
+            "roh2-varc-40",
             "roh1-varc-38",
-            "roh1-varc-39",
-            "roh1-varc-40"
+            "roh2-varc-37",
+            "roh2-varc-26",
+            "roh3-varc-23",
+            "roh1-varc-27",
+            "roh2-varc-23",
+            "roh3-varc-24",
+            "roh2-varc-28",
+            "roh2-varc-18",
+            "roh3-varc-22",
+            "roh3-varc-17",
+            "roh2-varc-22",
+            "roh1-varc-17",
+            "roh1-varc-22",
+            "roh1-varc-01",
+            "roh3-varc-05",
+            "roh1-varc-04",
+            "roh3-varc-02",
+            "roh1-varc-07",
+            "roh2-varc-11",
+            "roh1-varc-10",
+            "roh2-varc-08",
+            "roh2-varc-01",
+            "roh2-varc-05",
+            "roh3-varc-07",
+            "roh3-varc-08",
+            "roh-rc1-1",
+            "roh-rc1-2",
+            "roh-rc1-3",
+            "roh-rc1-4",
+            "roh-rc1-5",
+            "roh-rc1-6"
           ]
         }
       ]
@@ -83003,46 +85569,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh2-qa-01",
-            "roh2-qa-02",
-            "roh2-qa-03",
-            "roh2-qa-04",
-            "roh2-qa-05",
-            "roh2-qa-06",
-            "roh2-qa-07",
-            "roh2-qa-08",
-            "roh2-qa-09",
-            "roh2-qa-10",
-            "roh2-qa-11",
-            "roh2-qa-12",
-            "roh2-qa-13",
-            "roh2-qa-14",
-            "roh2-qa-15",
-            "roh2-qa-16",
-            "roh2-qa-17",
-            "roh2-qa-18",
-            "roh2-qa-19",
-            "roh2-qa-20",
-            "roh2-qa-21",
-            "roh2-qa-22",
-            "roh2-qa-23",
-            "roh2-qa-24",
-            "roh2-qa-25",
-            "roh2-qa-26",
-            "roh2-qa-27",
-            "roh2-qa-28",
-            "roh2-qa-29",
-            "roh2-qa-30",
-            "roh2-qa-31",
-            "roh2-qa-32",
-            "roh2-qa-33",
-            "roh2-qa-34",
-            "roh2-qa-35",
-            "roh2-qa-36",
-            "roh2-qa-37",
-            "roh2-qa-38",
-            "roh2-qa-39",
-            "roh2-qa-40"
+            "sec-qa-m4-q01",
+            "sec-qa-m4-q03",
+            "sec-qa-m3-q18",
+            "sec-qa-m3-q06",
+            "sec-qa-m3-q10",
+            "pct2-mcq-21",
+            "pct1-mcq-17",
+            "pct1-mcq-14",
+            "pct2-mcq-18",
+            "ama2-mcq-10",
+            "ama1-mcq-07",
+            "ama2-mcq-16",
+            "ama1-mcq-15",
+            "int2-mcq-10",
+            "int2-mcq-08",
+            "int2-mcq-14",
+            "tsd1-mcq-11",
+            "tsd2-mcq-09",
+            "tsd2-mcq-06",
+            "rpv1-mcq-13",
+            "rpv2-mcq-22",
+            "rpv2-mcq-02",
+            "rpv1-mcq-09",
+            "tw2-mcq-22",
+            "tw2-mcq-25",
+            "tw2-mcq-08",
+            "pl1-mcq-23",
+            "arith2-mcq-18",
+            "sec-qa-m1-q02",
+            "roh3-qa-08",
+            "sec-qa-m1-q06",
+            "roh3-qa-15",
+            "sec-qa-m6-q13",
+            "sec-qa-m2-q06",
+            "sec-qa-m1-q12",
+            "sec-qa-m2-q01",
+            "sec-qa-m2-q18",
+            "sec-qa-m2-q19",
+            "sec-qa-m6-q28",
+            "sec-qa-m4-q02"
           ]
         },
         {
@@ -83053,46 +85619,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh2-lr-01",
-            "roh2-lr-02",
-            "roh2-lr-03",
-            "roh2-lr-04",
-            "roh2-lr-05",
-            "roh2-lr-06",
-            "roh2-lr-07",
-            "roh2-lr-08",
-            "roh2-lr-09",
-            "roh2-lr-10",
-            "roh2-lr-11",
-            "roh2-lr-12",
-            "roh2-lr-13",
-            "roh2-lr-14",
-            "roh2-lr-15",
-            "roh2-lr-16",
-            "roh2-lr-17",
-            "roh2-lr-18",
-            "roh2-lr-19",
-            "roh2-lr-20",
-            "roh2-lr-21",
-            "roh2-lr-22",
-            "roh2-lr-23",
-            "roh2-lr-24",
-            "roh2-lr-25",
-            "roh2-lr-26",
-            "roh2-lr-27",
-            "roh2-lr-28",
-            "roh2-lr-29",
-            "roh2-lr-30",
-            "roh2-lr-31",
-            "roh2-lr-32",
+            "roh-lr-ranking-1",
+            "roh-lr-ranking-8",
+            "roh-lr-cubes-5",
+            "roh-lr-cubes-1",
             "roh2-lr-33",
-            "roh2-lr-34",
+            "roh-lr-blood-2",
+            "roh1-lr-32",
+            "roh-lr-direction-6",
+            "roh-lr-direction-4",
             "roh2-lr-35",
-            "roh2-lr-36",
-            "roh2-lr-37",
-            "roh2-lr-38",
-            "roh2-lr-39",
-            "roh2-lr-40"
+            "roh-lr-coding-9",
+            "roh-lr-coding-3",
+            "roh-lr-coding-6",
+            "roh2-lr-27",
+            "roh-lr-syllogism-3",
+            "roh1-lr-27",
+            "roh-lr-syllogism-6",
+            "roh1-lr-26",
+            "roh-lr-analogy-4",
+            "roh1-lr-23",
+            "roh-lr-analogy-7",
+            "roh-lr-clock-6",
+            "roh-lr-clock-12",
+            "roh-lr-clock-3",
+            "roh3-lr-18",
+            "roh-lr-series-6",
+            "roh1-lr-21",
+            "roh-lr-series-5",
+            "roh-lr-arrangement-20",
+            "roh-lr-arrangement-3",
+            "roh-lr-arrangement-17",
+            "roh-lr-arrangement-7",
+            "roh-lr-arrangement-12",
+            "roh-lr-arrangement-16",
+            "roh-lr-arrangement-8",
+            "roh-lr-arrangement-27",
+            "cr-03-03",
+            "cr-04-05",
+            "cr-01-02",
+            "cr-03-10"
           ]
         },
         {
@@ -83103,46 +85669,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh2-varc-01",
-            "roh2-varc-02",
-            "roh2-varc-03",
-            "roh2-varc-04",
-            "roh2-varc-05",
-            "roh2-varc-06",
-            "roh2-varc-07",
-            "roh2-varc-08",
-            "roh2-varc-09",
-            "roh2-varc-10",
-            "roh2-varc-11",
-            "roh2-varc-12",
-            "roh2-varc-13",
+            "roh3-varc-16",
+            "roh1-varc-15",
+            "roh3-varc-13",
             "roh2-varc-14",
-            "roh2-varc-15",
-            "roh2-varc-16",
-            "roh2-varc-17",
-            "roh2-varc-18",
-            "roh2-varc-19",
-            "roh2-varc-20",
-            "roh2-varc-21",
-            "roh2-varc-22",
-            "roh2-varc-23",
-            "roh2-varc-24",
-            "roh2-varc-25",
-            "roh2-varc-26",
-            "roh2-varc-27",
-            "roh2-varc-28",
-            "roh-2-rc-R2-1",
-            "roh-2-rc-R2-2",
-            "roh-2-rc-R2-3",
-            "roh-2-rc-R2-4",
-            "roh-2-rc-R2-5",
-            "roh-2-rc-R2-6",
+            "roh3-varc-40",
             "roh2-varc-35",
-            "roh2-varc-36",
-            "roh2-varc-37",
+            "roh3-varc-35",
+            "roh1-varc-36",
             "roh2-varc-38",
-            "roh2-varc-39",
-            "roh2-varc-40"
+            "roh1-varc-40",
+            "roh3-varc-27",
+            "roh1-varc-25",
+            "roh2-varc-25",
+            "roh2-varc-24",
+            "roh1-varc-24",
+            "roh3-varc-28",
+            "roh2-varc-19",
+            "roh2-varc-17",
+            "roh3-varc-18",
+            "roh3-varc-21",
+            "roh2-varc-20",
+            "roh1-varc-19",
+            "roh3-varc-06",
+            "roh1-varc-03",
+            "roh3-varc-03",
+            "roh1-varc-06",
+            "roh2-varc-12",
+            "roh1-varc-09",
+            "roh2-varc-09",
+            "roh1-varc-12",
+            "roh2-varc-06",
+            "roh2-varc-03",
+            "roh3-varc-09",
+            "roh3-varc-10",
+            "roh-rc2-1",
+            "roh-rc2-2",
+            "roh-rc2-3",
+            "roh-rc2-4",
+            "roh-rc2-5",
+            "roh-rc2-6"
           ]
         }
       ]
@@ -83183,46 +85749,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh3-qa-01",
-            "roh3-qa-02",
-            "roh3-qa-03",
-            "roh3-qa-04",
-            "roh3-qa-05",
+            "sec-qa-m6-q22",
+            "sec-qa-m4-q08",
+            "sec-qa-m2-q25",
+            "sec-qa-m5-q22",
+            "sec-qa-m3-q17",
+            "pct1-mcq-15",
+            "pct1-mcq-25",
+            "pct1-mcq-24",
+            "pct1-mcq-04",
+            "ama1-mcq-19",
+            "ama1-mcq-14",
+            "ama2-mcq-13",
+            "ama2-mcq-20",
+            "int1-mcq-23",
+            "int1-mcq-05",
+            "int2-mcq-13",
+            "tsd2-mcq-15",
+            "tsd1-mcq-10",
+            "tsd2-mcq-14",
+            "rpv1-mcq-16",
+            "rpv2-mcq-09",
+            "rpv1-mcq-05",
+            "rpv2-mcq-16",
+            "tw1-mcq-13",
+            "tw2-mcq-09",
+            "tw2-mcq-20",
+            "arith-mcq-02",
+            "arith2-mcq-07",
             "roh3-qa-06",
-            "roh3-qa-07",
-            "roh3-qa-08",
+            "sec-qa-m1-q07",
             "roh3-qa-09",
-            "roh3-qa-10",
-            "roh3-qa-11",
-            "roh3-qa-12",
-            "roh3-qa-13",
-            "roh3-qa-14",
-            "roh3-qa-15",
-            "roh3-qa-16",
-            "roh3-qa-17",
-            "roh3-qa-18",
-            "roh3-qa-19",
-            "roh3-qa-20",
-            "roh3-qa-21",
             "roh3-qa-22",
-            "roh3-qa-23",
-            "roh3-qa-24",
-            "roh3-qa-25",
-            "roh3-qa-26",
-            "roh3-qa-27",
-            "roh3-qa-28",
-            "roh3-qa-29",
-            "roh3-qa-30",
-            "roh3-qa-31",
-            "roh3-qa-32",
-            "roh3-qa-33",
-            "roh3-qa-34",
-            "roh3-qa-35",
-            "roh3-qa-36",
-            "roh3-qa-37",
-            "roh3-qa-38",
-            "roh3-qa-39",
-            "roh3-qa-40"
+            "sec-qa-m2-q05",
+            "sec-qa-m1-q13",
+            "sec-qa-m2-q22",
+            "sec-qa-m6-q12",
+            "sec-qa-m1-q24",
+            "sec-qa-m1-q20",
+            "sec-qa-m6-q26",
+            "sec-qa-m4-q04"
           ]
         },
         {
@@ -83233,46 +85799,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh3-lr-01",
-            "roh3-lr-02",
-            "roh3-lr-03",
-            "roh3-lr-04",
-            "roh3-lr-05",
-            "roh3-lr-06",
-            "roh3-lr-07",
-            "roh3-lr-08",
-            "roh3-lr-09",
-            "roh3-lr-10",
-            "roh3-lr-11",
-            "roh3-lr-12",
-            "roh3-lr-13",
-            "roh3-lr-14",
-            "roh3-lr-15",
-            "roh3-lr-16",
-            "roh3-lr-17",
-            "roh3-lr-18",
-            "roh3-lr-19",
-            "roh3-lr-20",
-            "roh3-lr-21",
-            "roh3-lr-22",
-            "roh3-lr-23",
-            "roh3-lr-24",
-            "roh3-lr-25",
-            "roh3-lr-26",
-            "roh3-lr-27",
-            "roh3-lr-28",
-            "roh3-lr-29",
-            "roh3-lr-30",
-            "roh3-lr-31",
-            "roh3-lr-32",
-            "roh3-lr-33",
+            "roh-lr-ranking-5",
+            "roh2-lr-39",
+            "roh-lr-cubes-6",
+            "roh-lr-cubes-3",
+            "roh-lr-blood-1",
+            "roh1-lr-33",
+            "roh-lr-blood-8",
+            "roh-lr-direction-2",
             "roh3-lr-34",
-            "roh3-lr-35",
-            "roh3-lr-36",
-            "roh3-lr-37",
-            "roh3-lr-38",
-            "roh3-lr-39",
-            "roh3-lr-40"
+            "roh1-lr-34",
+            "roh-lr-coding-2",
+            "roh-lr-coding-7",
+            "roh-lr-coding-5",
+            "roh-lr-syllogism-2",
+            "roh1-lr-28",
+            "roh-lr-syllogism-5",
+            "roh-lr-syllogism-7",
+            "roh-lr-analogy-3",
+            "roh1-lr-24",
+            "roh-lr-analogy-6",
+            "roh-lr-analogy-8",
+            "roh-lr-clock-11",
+            "roh-lr-clock-4",
+            "roh-lr-clock-2",
+            "roh-lr-series-4",
+            "roh2-lr-20",
+            "roh-lr-series-3",
+            "roh-lr-series-7",
+            "roh-lr-arrangement-2",
+            "roh-lr-arrangement-18",
+            "roh-lr-arrangement-6",
+            "roh-lr-arrangement-14",
+            "roh-lr-arrangement-13",
+            "roh-lr-arrangement-9",
+            "roh-lr-arrangement-26",
+            "roh-lr-arrangement-45",
+            "cr-01-09",
+            "cr-01-03",
+            "cr-01-20",
+            "cr-09-02"
           ]
         },
         {
@@ -83283,46 +85849,46 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh3-varc-01",
-            "roh3-varc-02",
-            "roh3-varc-03",
+            "roh1-varc-14",
+            "roh3-varc-14",
+            "roh2-varc-13",
+            "roh2-varc-15",
+            "roh1-varc-37",
+            "roh3-varc-36",
+            "roh3-varc-39",
+            "roh2-varc-39",
+            "roh1-varc-39",
+            "roh3-varc-38",
+            "roh3-varc-25",
+            "roh2-varc-27",
+            "roh1-varc-28",
+            "roh1-varc-26",
+            "roh3-varc-26",
+            "roh1-varc-23",
+            "roh1-varc-20",
+            "roh3-varc-20",
+            "roh3-varc-19",
+            "roh2-varc-21",
+            "roh1-varc-18",
+            "roh1-varc-21",
+            "roh1-varc-02",
             "roh3-varc-04",
-            "roh3-varc-05",
-            "roh3-varc-06",
-            "roh3-varc-07",
-            "roh3-varc-08",
-            "roh3-varc-09",
-            "roh3-varc-10",
+            "roh1-varc-05",
+            "roh3-varc-01",
+            "roh1-varc-08",
+            "roh2-varc-10",
+            "roh1-varc-11",
+            "roh2-varc-07",
+            "roh2-varc-02",
+            "roh2-varc-04",
             "roh3-varc-11",
             "roh3-varc-12",
-            "roh3-varc-13",
-            "roh3-varc-14",
-            "roh3-varc-15",
-            "roh3-varc-16",
-            "roh3-varc-17",
-            "roh3-varc-18",
-            "roh3-varc-19",
-            "roh3-varc-20",
-            "roh3-varc-21",
-            "roh3-varc-22",
-            "roh3-varc-23",
-            "roh3-varc-24",
-            "roh3-varc-25",
-            "roh3-varc-26",
-            "roh3-varc-27",
-            "roh3-varc-28",
-            "roh-3-rc-R3-1",
-            "roh-3-rc-R3-2",
-            "roh-3-rc-R3-3",
-            "roh-3-rc-R3-4",
-            "roh-3-rc-R3-5",
-            "roh-3-rc-R3-6",
-            "roh3-varc-35",
-            "roh3-varc-36",
-            "roh3-varc-37",
-            "roh3-varc-38",
-            "roh3-varc-39",
-            "roh3-varc-40"
+            "roh-rc3-1",
+            "roh-rc3-2",
+            "roh-rc3-3",
+            "roh-rc3-4",
+            "roh-rc3-5",
+            "roh-rc3-6"
           ]
         }
       ]
