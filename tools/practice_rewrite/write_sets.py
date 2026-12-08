@@ -1,0 +1,170 @@
+"""Splice the rewritten sets into src/mock-data.js.
+
+The rewrite keeps every existing question id. That is deliberate: practice-set
+records list their questions by id, the repaired-gap tool matches on ids, and
+progress records on the live site are keyed by them. So a rewrite means "same
+id, new question", not "delete and re-add" - the set keeps its slot in the
+shelf, its duration, its negative marking and the user's history, and only the
+content changes.
+
+What this does, in order:
+
+  1. loads the data object out of mock-data.js;
+  2. builds each registered paper and runs the full verify gate on it, refusing
+     to write anything if a single item fails;
+  3. deletes the old bank entries whose id carries the paper's prefix;
+  4. inserts the new items under the same ids;
+  5. rewrites each set's questionIds to the builder's ordering, so the short
+     answers land where the builder placed them;
+  6. writes the file back through the same text splice the rest of tools/ uses,
+     leaving the surrounding JavaScript untouched.
+
+`--check` runs steps 1, 2 and a dry run of 3-5, reporting what would change.
+"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+DATA_PATH = HERE.parent.parent / "src" / "mock-data.js"
+PRE = r"window\.ORBIT_MOCK_DATA\s*=\s*(\{.*\})\s*;?\s*$"
+
+# (module, paper, practice-set id) - one row per set being rewritten.
+REGISTRY: list[tuple[str, int, str]] = [
+    ("lin_part1", 1, "topic-qa-algebra-lin-01"),
+    ("lin_part1", 2, "topic-qa-algebra-lin-02"),
+    ("quad", 1, "topic-qa-algebra-quad-01"),
+    ("quad", 2, "topic-qa-algebra-quad-02"),
+]
+
+
+def load():
+    src = DATA_PATH.read_text()
+    m = re.search(PRE, src, re.S)
+    if not m:
+        raise SystemExit("could not find the data object in mock-data.js")
+    return src, m.start(1), m.end(1), json.loads(m.group(1))
+
+
+def find_set(data, set_id):
+    """Practice records live under data['practice'] -> groups -> items."""
+    for stream in data["practice"]:
+        for group in stream.get("groups", []):
+            for item in group.get("items", []):
+                if item["id"] == set_id:
+                    return item
+    return None
+
+
+def build_all():
+    papers = {}
+    for module_name, paper, set_id in REGISTRY:
+        mod = importlib.import_module(module_name)
+        fn = getattr(mod, "mock%02d" % paper)
+        items, builder = fn()
+        papers[set_id] = (items, builder)
+    return papers
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="report without writing")
+    args = ap.parse_args(argv)
+
+    src, start, end, data = load()
+    bank = data["bank"]
+
+    # ---- 1. gate: never write a paper that has not passed verify ---------- #
+    import verify
+    papers = build_all()
+    for set_id, (items, builder) in papers.items():
+        verify.check_structure(set_id, items)
+        verify.check_short_answers(set_id, items)
+        verify.check_solver(set_id, items)
+        if builder.filler:
+            verify.fail(set_id, f"{builder.filler} fallback distractors")
+        print(f"{set_id}: {len(items)} items, {builder.filler} fallback")
+    if verify.failures:
+        print(f"\n{len(verify.failures)} gate failures - nothing written")
+        for f in verify.failures:
+            print("  -", f)
+        return 1
+
+    # ---- 2. swap the bank entries ---------------------------------------- #
+    # Only the ids this paper actually re-authors are replaced. A prefix sweep
+    # looks tidier and is wrong: topic-qa-algebra-master-02 borrows alg-lin-m1-q26
+    # and q27 from these papers, so deleting "everything with the prefix" would
+    # break a set that has not been rewritten yet. Leftovers are reported, not
+    # silently removed.
+    replaced = 0
+    for set_id, (items, builder) in papers.items():
+        prefix = builder.prefix
+        mine = {it["id"] for it in items}
+        for it in items:
+            if it["id"] in bank:
+                replaced += 1
+            bank[it["id"]] = it
+        leftover = sorted(
+            k for k in bank
+            if (k == prefix or k.startswith(prefix + "-")) and k not in mine
+        )
+        if leftover:
+            print(f"{set_id}: {len(leftover)} ids left in place (still referenced "
+                  f"elsewhere): {', '.join(leftover)}")
+        print(f"{set_id}: {len(items)} items replaced in place")
+
+    # ---- 3. rewire each set's question order ----------------------------- #
+    touched = []
+    for set_id, (items, builder) in papers.items():
+        rec = find_set(data, set_id)
+        if rec is None:
+            print(f"  ! {set_id} is not on the practice shelf - bank only")
+            continue
+        order = builder.record(
+            set_id, rec["title"], rec.get("subtopicGroup", ""), rec.get("note", "")
+        )["sections"][0]["questionIds"]
+        if len(rec["sections"]) != 1:
+            print(f"  ! {set_id} has {len(rec['sections'])} sections; updating the first only")
+        before = rec["sections"][0]["questionIds"]
+        rec["sections"][0]["questionIds"] = order
+        rec["questionCount"] = len(order)
+        touched.append((set_id, len(before), len(order)))
+        print(f"{set_id}: rewired {len(before)} -> {len(order)} question ids")
+
+    # ---- 4. sanity: every referenced id exists ---------------------------- #
+    missing = []
+    for stream in data["practice"]:
+        for group in stream.get("groups", []):
+            for item in group.get("items", []):
+                for sec in item.get("sections", []):
+                    for q in sec.get("questionIds", []):
+                        if q not in bank:
+                            missing.append((item["id"], q))
+    if missing:
+        print(f"\n{len(missing)} dangling references, refused to write")
+        for row in missing[:10]:
+            print("  -", row)
+        return 1
+
+    print(f"\nbank: {len(bank)} items, {replaced} replaced in place, {len(touched)} sets rewired")
+
+    if args.check:
+        print("--check: nothing written")
+        return 0
+
+    payload = json.dumps(data, ensure_ascii=False, indent=2)
+    DATA_PATH.write_text(src[:start] + payload + src[end:])
+    print(f"wrote {DATA_PATH}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

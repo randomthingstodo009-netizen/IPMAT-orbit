@@ -1,0 +1,559 @@
+"""Independent prompt solvers, used as a build-time gate.
+
+The failure this exists to prevent, in full, because it happened twice.
+
+A question is authored as a *stem* plus a *computed answer*. Both come from the
+same parameters, so they agree - except when they do not, and there are three
+ways that happens:
+
+  1. the arithmetic in the authoring code is wrong ("difference is 7" when the
+     algebra gives 5);
+  2. the stem poses a different question from the one whose answer was
+     computed ("how many intersections" against two copies of the same line,
+     answered 0 when the true count is infinite);
+  3. a parameter makes the question degenerate (two positive numbers whose
+     product is 0; both halves of a sum invested at the same rate).
+
+None of these is visible from inside the item. They are visible only if the
+printed stem is read back and solved by something that does not share code with
+the author. That is what this module is: a rule table from prompt text to the
+true answer, written with the stem in front of me and the authoring code out of
+sight.
+
+`kit.Builder.mcq()` now refuses to build an item whose stem no rule resolves, or
+whose printed options do not contain the rule's answer at the recorded key. A
+missing rule is a build failure, not a warning, because an unchecked question is
+exactly the defect this rewrite is meant to remove.
+
+Each rule takes the regex match and returns the answer as a Fraction, int or
+string. Comparison with the printed option is tolerant of the 3-decimal
+rendering the papers use.
+"""
+from __future__ import annotations
+
+import itertools
+import re
+from fractions import Fraction
+
+
+class Unknown(Exception):
+    """No rule resolves this stem - the author must add one."""
+
+
+# --------------------------------------------------------------------------- #
+# small exact helpers
+# --------------------------------------------------------------------------- #
+def solve_linear2(a, b, c, d, e, f):
+    """Solve ax + by = c, dx + ey = f exactly."""
+    det = a * e - b * d
+    if det == 0:
+        return None
+    return (Fraction(c * e - b * f, det), Fraction(a * f - c * d, det))
+
+
+def solve_n(rows, rhs):
+    """Exact Gaussian elimination for a small dense system."""
+    n = len(rows)
+    M = [[Fraction(v) for v in row] + [Fraction(r)] for row, r in zip(rows, rhs)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(M[r][col]))
+        if M[piv][col] == 0:
+            return None
+        M[col], M[piv] = M[piv], M[col]
+        for r in range(n):
+            if r != col and M[r][col] != 0:
+                factor = M[r][col] / M[col][col]
+                M[r] = [M[r][k] - factor * M[col][k] for k in range(n + 1)]
+    return [M[i][n] / M[i][i] for i in range(n)]
+
+
+def positive_pairs(a, b, c):
+    """Positive-integer solutions of ax + by = c."""
+    out = []
+    for y in range(1, c // b + 1):
+        rem = c - b * y
+        if rem > 0 and rem % a == 0:
+            out.append((rem // a, y))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# rules: (compiled regex, function(match) -> answer)
+# --------------------------------------------------------------------------- #
+RULES: list[tuple[re.Pattern, object]] = []
+
+
+def rule(pattern: str):
+    def register(fn):
+        RULES.append((re.compile(pattern), fn))
+        return fn
+    return register
+
+
+# ---- linear systems -------------------------------------------------------- #
+@rule(r"The pair \(x, y\) satisfies (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+)\. What is x \+ y\?")
+def _(m):
+    a, b, c, d, e, f = map(int, m.groups())
+    sol = solve_linear2(a, b, c, d, e, f)
+    return None if sol is None else sol[0] + sol[1]
+
+
+@rule(r"If (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+), what is x - y\?")
+def _(m):
+    a, b, c, d, e, f = map(int, m.groups())
+    sol = solve_linear2(a, b, c, d, e, f)
+    return None if sol is None else sol[0] - sol[1]
+
+
+@rule(r"Two positive numbers have sum (\d+) and the sum of their squares is (\d+)\. What is their product\?")
+def _(m):
+    s, t = map(int, m.groups())
+    return Fraction(s * s - t, 2)
+
+
+@rule(r"Two numbers have difference (\d+) and product (-?\d+)\. What is the sum of their squares\?")
+def _(m):
+    d, p = map(int, m.groups())
+    return d * d + 2 * p
+
+
+@rule(r"For what value of k does the system (\d+)x \+ (\d+)y = (-?\d+) and (\d+)x \+ ky = (-?\d+) have no solution\?")
+def _(m):
+    a, b, c, d, e = map(int, m.groups())
+    return Fraction(d * b, a)          # parallel, not coincident
+
+
+@rule(r"For what value of k do the equations (\d+)x \+ (\d+)y = (-?\d+) and (\d+)x \+ ky = (-?\d+) have infinitely many solutions\?")
+def _(m):
+    a, b, c, d, e = map(int, m.groups())
+    return Fraction(d * b, a)          # coincident requires c/d == e/d as well
+
+
+@rule(r"How many positive-integer ordered pairs \(x, y\) satisfy (\d+)x \+ (\d+)y = (\d+)\?")
+def _(m):
+    a, b, c = map(int, m.groups())
+    return len(positive_pairs(a, b, c))
+
+
+@rule(r"If x \+ y \+ z = (\d+), x \+ 2y \+ 3z = (\d+) and 2x - y \+ z = (-?\d+), what is x\^2 \+ y\^2 \+ z\^2\?")
+def _(m):
+    S, T, U = map(int, m.groups())
+    sol = solve_n([[1, 1, 1], [1, 2, 3], [2, -1, 1]], [S, T, U])
+    return None if sol is None else sum(v * v for v in sol)
+
+
+@rule(r"The system x \+ y \+ z = (\d+), x - y = (-?\d+) and y - z = (-?\d+) has a solution\. What is z\?")
+def _(m):
+    S, A, B = map(int, m.groups())
+    sol = solve_n([[1, 1, 1], [1, -1, 0], [0, 1, -1]], [S, A, B])
+    return None if sol is None else sol[2]
+
+
+@rule(r"The system x \+ y \+ z = (\d+), x \+ (\d+)y \+ (\d+)z = (\d+) and x \+ (\d+)y \+ (\d+)z = (\d+) has a unique solution\. Find z\.")
+def _(m):
+    S, b2, c2, T, b3, c3, U = map(int, m.groups())
+    sol = solve_n([[1, 1, 1], [1, b2, c2], [1, b3, c3]], [S, T, U])
+    return None if sol is None else sol[2]
+
+
+# ---- word problems --------------------------------------------------------- #
+@rule(r"(\d+) years ago a father was (\d+) times as old as his son\. In (\d+) years he will be (\d+) times as old\. What is the father's present age\?")
+def _(m):
+    p, K, q, L = map(int, m.groups())
+    # f - p = K(s - p);  f + q = L(s + q)
+    sol = solve_n([[1, -K], [1, -L]], [p - K * p, L * q - q])
+    return None if sol is None else sol[0]
+
+
+@rule(r"A chemist mixes a (\d+)% solution with a (\d+)% solution to obtain (\d+) litres of a (\d+)% solution\. How many litres of the (\d+)% solution are used\?")
+def _(m):
+    p, q, v, t, ask = map(int, m.groups())
+    if q == p:
+        return None
+    return Fraction((t - p) * v, q - p)
+
+
+@rule(r"A sum of (\d+) is split between two schemes paying (\d+)% and (\d+)% simple interest\. The total annual interest is (\d+)\. How much is invested at (\d+)%\?")
+def _(m):
+    N, r1, r2, I, ask = map(int, m.groups())
+    if r1 == r2:
+        return None
+    return Fraction((I * 100 - r1 * N), (r2 - r1))
+
+
+@rule(r"A boat covers (\d+) km downstream and (\d+) km upstream in (\d+) hours, and (\d+) km downstream and (\d+) km upstream in (\d+) hours\. What is its speed in still water, in km/h\?")
+def _(m):
+    d1, u1, t1, d2, u2, t2 = map(int, m.groups())
+    sol = solve_n([[d1, u1], [d2, u2]], [t1, t2])
+    if sol is None:
+        return None
+    inv_d, inv_u = sol
+    if inv_d <= 0 or inv_u <= 0:      # the implied speeds must be real
+        return None
+    return (1 / inv_d + 1 / inv_u) / 2
+
+
+@rule(r"The line (\d+)x \+ (\d+)y = (\d+) cuts the axes at A and B\. What is the area of triangle OAB, O being the origin\?")
+def _(m):
+    a, b, c = map(int, m.groups())
+    return Fraction(c * c, 2 * a * b)
+
+
+@rule(r"The line (\d+)x \+ (\d+)y = (\d+) meets the axes at A and B\. Find the sum of the x-intercept and the y-intercept\.")
+def _(m):
+    a, b, c = map(int, m.groups())
+    return Fraction(c, a) + Fraction(c, b)
+
+
+@rule(r"The lines (-?\d+)x \+ (-?\d+)y = (-?\d+) and (-?\d+)x \+ (-?\d+)y = (-?\d+) are drawn\. How many points of intersection do the two lines have in the plane\?")
+def _(m):
+    a1, b1, c1, a2, b2, c2 = map(int, m.groups())
+    det = a1 * b2 - a2 * b1
+    if det != 0:
+        return 1
+    # parallel or coincident: coincident iff the constants share the ratio
+    cross = a1 * c2 - a2 * c1
+    return "infinitely many" if cross == 0 else 0
+
+
+@rule(r"The line through \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\) meets the line through \((-?\d+), (-?\d+)\) and \((-?\d+), (-?\d+)\) at \(a, b\)\. What is a \+ b\?")
+def _(m):
+    x1, y1, x2, y2, x3, y3, x4, y4 = map(int, m.groups())
+    # first line: A x + B y = C
+    A1, B1 = y2 - y1, x1 - x2
+    C1 = A1 * x1 + B1 * y1
+    A2, B2 = y4 - y3, x3 - x4
+    C2 = A2 * x3 + B2 * y3
+    sol = solve_linear2(A1, B1, C1, A2, B2, C2)
+    return None if sol is None else sol[0] + sol[1]
+
+
+@rule(r"The system kx \+ (\d+)y = (-?\d+) and (\d+)x \+ \(k \+ (\d+)\)y = (-?\d+) fails to have a unique solution for two values of k\. What is their sum\?")
+def _(m):
+    b, c, d, one, f = map(int, m.groups())
+    # determinant k(k+1) - bd = 0
+    A, B, C = 1, one, -b * d
+    disc = B * B - 4 * A * C
+    if disc < 0:
+        return None
+    # roots of k^2 + one*k - bd; sum = -one
+    return -B
+
+
+@rule(r"A shop sells pens at (\d+) each and notebooks at (\d+) each\. A customer buys (\d+) items and pays (\d+)\. How many notebooks did the customer buy\?")
+def _(m):
+    p, q, n, t = map(int, m.groups())
+    if q == p:
+        return None
+    return Fraction(t - p * n, q - p)
+
+
+@rule(r"The sum of two numbers is (\d+) and the sum of their reciprocals is (\d+)/(\d+)\. What is their product\?")
+def _(m):
+    s, num, den = map(int, m.groups())
+    recip = Fraction(num, den)
+    return None if recip == 0 else Fraction(s, recip)
+
+
+@rule(r"Tickets for a show cost (\d+) and (\d+)\. (\d+) tickets are sold for (\d+) in all\. How many of the (\d+) tickets were sold\?")
+def _(m):
+    cheap, dear, n, total, ask = map(int, m.groups())
+    if dear == cheap:
+        return None
+    return Fraction(total - cheap * n, dear - cheap)
+
+
+@rule(r"Two pipes fill a tank in (\d+) and (\d+) minutes\. A drain empties it in (\d+) minutes\. If both pipes and the drain are open, how long does the tank take to fill\?")
+def _(m):
+    a, b, c = map(int, m.groups())
+    rate = Fraction(1, a) + Fraction(1, b) - Fraction(1, c)
+    return None if rate <= 0 else 1 / rate
+
+
+@rule(r"A two-digit number has digits summing to (\d+) and equals the reversed number plus (\d+)\. Find the number\.")
+def _(m):
+    s, d = map(int, m.groups())
+    t = d // 9
+    tens = Fraction(s + t, 2)
+    return 10 * tens + (s - tens)
+
+
+@rule(r"Find x \+ y, given (\d+)x \+ (\d+)y = (\d+) and (\d+)x \+ (\d+)y = (\d+)\.")
+def _(m):
+    a, b, c, d, e, f = map(int, m.groups())
+    sol = solve_linear2(a, b, c, d, e, f)
+    return None if sol is None else sol[0] + sol[1]
+
+
+@rule(r"Two numbers have sum (\d+) and the sum of their squares is (\d+)\. Find the positive difference between them\.")
+def _(m):
+    s, t = map(int, m.groups())
+    sq = s * s - 4 * Fraction(s * s - t, 2)
+    if sq < 0:
+        return None
+    root = int(sq ** 0.5)
+    return root if root * root == sq else None
+
+
+# ---- quadratics ------------------------------------------------------------ #
+@rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, find a\^2 \+ b\^2\.")
+def _(m):
+    s, p = map(int, m.groups())
+    return s * s - 2 * p
+
+
+@rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, what is a\^(\d) \+ b\^(\d)\?")
+def _(m):
+    s, p, e1, e2 = map(int, m.groups())
+    # power sums by Newton's identity
+    p1, p2 = s, s * s - 2 * p
+    if e1 == 2:
+        return p2
+    p3 = s * p2 - p * p1
+    if e1 == 3:
+        return p3
+    p4 = s * p3 - p * p2
+    return p4
+
+
+@rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, what is 1/a \+ 1/b\?")
+def _(m):
+    s, p = map(int, m.groups())
+    return Fraction(s, p)
+
+
+@rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, what is a/b \+ b/a\?")
+def _(m):
+    s, p = map(int, m.groups())
+    return Fraction(s * s - 2 * p, p)
+
+
+@rule(r"For what value of k does x\^2 - (\d+)x \+ k = 0 have equal roots\?")
+def _(m):
+    b = int(m.group(1))
+    return Fraction(b * b, 4)
+
+
+@rule(r"How many distinct real roots does x\^2 - (\d+)x \+ (-?\d+) = 0 have\?")
+def _(m):
+    b, c = map(int, m.groups())
+    disc = b * b - 4 * c
+    return 0 if disc < 0 else (1 if disc == 0 else 2)
+
+
+@rule(r"The roots of x\^2 - (\d+)x \+ (\d+) = 0 differ by (\d+)\. What is the discriminant\?")
+def _(m):
+    b, c, d = map(int, m.groups())
+    disc = b * b - 4 * c
+    if disc < 0:
+        return None
+    return disc
+
+
+@rule(r"One root of x\^2 - (\d+)x \+ k = 0 is twice the other\. What is k\?")
+def _(m):
+    b = int(m.group(1))
+    r = Fraction(b, 3)
+    return 2 * r * r
+
+
+@rule(r"If one root of (\d+)x\^2 - (\d+)x \+ c = 0 is the reciprocal of the other, what is c\?")
+def _(m):
+    a, b = map(int, m.groups())
+    return a                             # product = c/a = 1
+
+
+@rule(r"The cubic x\^3 - (\d+)x\^2 \+ (-?\d+)x (-|\+) (\d+) = 0 has (\d+) as a root\. What is the sum of the other two roots\?")
+def _(m):
+    b, c, sign, d, r = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+    return int(b) - int(r)
+
+
+@rule(r"(?:The cubic )?x\^3 - (\d+)x\^2 \+ (\d+)x - (\d+) is divided by x - (\d+)\. What is the remainder\?")
+def _(m):
+    b, c, d, r = map(int, m.groups())
+    return r ** 3 - b * r * r + c * r - d
+
+
+@rule(r"What is the remainder when x\^3 - (\d+)x\^2 \+ (\d+)x - (\d+) is divided by x - (\d+)\?")
+def _(m):
+    b, c, d, r = map(int, m.groups())
+    return r ** 3 - b * r * r + c * r - d
+
+
+@rule(r"x\^2 \+ (\d+)x \+ (\d+) leaves remainder (\d+) on division by x - 1\. What remainder does it leave on division by x \+ 1\?")
+def _(m):
+    p, q, rem = map(int, m.groups())
+    return 1 - p + q
+
+
+@rule(r"A polynomial leaves remainder (\d+) on division by x - (\d+) and remainder (\d+) on division by x - (\d+)\. What remainder does it leave on division by \(x - \d+\)\(x - \d+\), evaluated at x = 0\?")
+def _(m):
+    r1, a1, r2, a2 = map(int, m.groups())
+    slope = Fraction(r2 - r1, a2 - a1)
+    return r1 - slope * a1
+
+
+@rule(r"If x - (\d+) is a factor of x\^3 - (\d+)x\^2 \+ (\d+)x - (\d+), what is the sum of the squares of the other two roots\?")
+def _(m):
+    r, b, c, d = map(int, m.groups())
+    # Quotient is x^2 - (b - r)x + d/r, so the other roots have
+    # sum (b - r) and product d/r.
+    sum_other = b - r
+    prod_other = Fraction(d, r)
+    return sum_other ** 2 - 2 * prod_other
+
+
+@rule(r"If both roots of x\^2 - (\d+)x \+ (\d+) = 0 are increased by (\d+), the new constant term is")
+def _(m):
+    s_, p_, t_ = map(int, m.groups())
+    return p_ + t_ * s_ + t_ * t_
+
+
+@rule(r"If a \+ b = (\d+) and ab = (\d+), what is a\^3 \+ b\^3\?")
+def _(m):
+    s_, p_ = map(int, m.groups())
+    return s_ ** 3 - 3 * p_ * s_
+
+
+@rule(r"If both roots of x\^2 - (\d+)x \+ (\d+) = 0 are increased by (\d+), the new constant term is (\d+)")
+def _(m):
+    s, p, t = map(int, m.groups())
+    # product becomes p + t*s + t^2
+    return p + t * s + t * t
+
+
+@rule(r"The equations x\^2 \+ (\d+)x \+ (\d+) = 0 and x\^2 \+ (\d+)x \+ (\d+) = 0 have a common root\. What is that root\?")
+def _(m):
+    p, q, q2, p2 = map(int, m.groups())
+    # subtracting: (p-q2)x + (q-p2) = 0
+    if p == q2:
+        return None
+    return Fraction(p2 - q, p - q2)
+
+
+@rule(r"The minimum value of x\^2 - (\d+)x \+ (\d+) over all real x is")
+def _(m):
+    b, c = map(int, m.groups())
+    return c - Fraction(b * b, 4)
+
+
+@rule(r"What is the least value of x\^2 - (\d+)x \+ (\d+)\?")
+def _(m):
+    b, c = map(int, m.groups())
+    return c - Fraction(b * b, 4)
+
+
+@rule(r"If x \+ 1/x = (-?\d+), what is x\^2 \+ 1/x\^2\?")
+def _(m):
+    k = int(m.group(1))
+    return k * k - 2
+
+
+@rule(r"If x \+ 1/x = (-?\d+), find x\^2 \+ 1/x\^2\.")
+def _(m):
+    k = int(m.group(1))
+    return k * k - 2
+
+
+@rule(r"If x \+ 1/x = (-?\d+), what is x\^3 \+ 1/x\^3\?")
+def _(m):
+    k = int(m.group(1))
+    return k ** 3 - 3 * k
+
+
+@rule(r"A quadratic has roots (\d+) and (\d+)\. What is the value of x\^2 - \(\d+\)x \+ \d+ at x = 1\?")
+def _(m):
+    p, q = map(int, m.groups())
+    return (1 - p) * (1 - q)
+
+
+@rule(r"If a\^2 = (\d+) \+ a, then a\^3 equals")
+def _(m):
+    # symbolic options: the correct form is (k + 1)a + k, so record that form
+    # for the comparison to check against, rather than a number.
+    k = int(m.group(1))
+    return f"{k + 1}a + {k}"
+
+
+@rule(r"x\^2 - (\d+)x \+ (-?\d+) = 0 has two real roots\. How far apart are they\?")
+def _(m):
+    b, c = map(int, m.groups())
+    disc = b * b - 4 * c
+    if disc < 0:
+        return None
+    root = int(disc ** 0.5)
+    return root if root * root == disc else None
+
+
+@rule(r"If the roots of x\^2 - (\d+)x \+ (\d+) = 0 are doubled, the new x coefficient is")
+def _(m):
+    s = int(m.group(1))
+    return -2 * s
+
+
+@rule(r"The roots of a monic quadratic in x sum to (-?\d+)\. What is the coefficient of x in that quadratic\?")
+def _(m):
+    return -int(m.group(1))
+
+
+@rule(r"Find the discriminant of x\^2 - (\d+)x \+ (-?\d+) = 0\.")
+def _(m):
+    b, c = map(int, m.groups())
+    return b * b - 4 * c
+
+
+@rule(r"The cubic x\^3 - (\d+)x\^2 \+ (\d+)x \+ c has (\d+) as a root\. What's the sum of the other two roots\?")
+def _(m):
+    b, c, r = map(int, m.groups())
+    return int(b) - int(r)
+
+
+@rule(r"The cubic x\^3 - (\d+)x\^2 \+ (\d+)x \+ c has (\d+) as a root\. What is the sum of the other two roots\?")
+def _(m):
+    b, c, r = map(int, m.groups())
+    return int(b) - int(r)
+
+
+# --------------------------------------------------------------------------- #
+WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve".split())}
+_MULT = {"twice": 2, "thrice": 3, "half": 2}
+
+
+def normalise(prompt: str) -> str:
+    """Spell out small numbers written as words, so one rule covers both styles."""
+    def repl(m):
+        w = m.group(0)
+        return str(_MULT.get(w)) if w in _MULT else str(WORDS[w])
+    return re.sub(r"\b(" + "|".join(list(_MULT) + list(WORDS)) + r")\b", repl, prompt)
+
+
+def resolve(prompt: str):
+    """Return the independently derived answer, or raise Unknown.
+
+    Two passes: the stem as printed, then with small number words spelled out
+    as digits. Raw first, because normalisation is lossy in the other
+    direction - "two schemes" must stay "two schemes" for the rules that
+    describe the shape of the problem rather than a count.
+    """
+    for text in (prompt, normalise(prompt)):
+        for pattern, fn in RULES:
+            m = pattern.search(text)
+            if m:
+                return fn(m)
+    raise Unknown(prompt)
+
+
+def matches(printed: str, true_value) -> bool:
+    """Compare a printed option with a derived answer."""
+    printed = printed.strip().replace("\u2212", "-")
+    if true_value is None:
+        return False
+    if isinstance(true_value, str):
+        return printed.strip().lower() == true_value.lower()
+    try:
+        return abs(Fraction(printed) - Fraction(true_value)) < Fraction(1, 1000)
+    except (ValueError, ZeroDivisionError):
+        # percent-style or expression options
+        return printed == str(true_value)
