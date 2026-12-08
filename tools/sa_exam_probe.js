@@ -114,7 +114,12 @@ setTimeout(() => {
     ok('marks badge says no negative', /no negative/i.test(t('.mx-question-bar')), t('.mx-question-bar'));
     ok('palette has 15 items', $$('.mx-palette-item').length === 15, String($$('.mx-palette-item').length));
     ok('section tab is labelled SA', /SA/.test(t('.mx-section-tab')), t('.mx-section-tab'));
-    ok('section tabs still present', $$('.mx-section-tab').length === 1);
+    // A sectional paper has one section, and the header now renders its tabs
+    // twice — once for the laptop row, once for the phone's — so the count of
+    // tab elements is 2 while the count of SECTIONS is still 1.
+    ok('section tabs still present',
+      new Set($$('.mx-section-tab').map((x) => x.textContent.trim())).size === 1,
+      String(new Set($$('.mx-section-tab').map((x) => x.textContent.trim())).size));
     ok('Prev / Next controls present',
       [...$('.mx-actions').querySelectorAll('button')].some(b => /Save & next/i.test(b.textContent)));
 

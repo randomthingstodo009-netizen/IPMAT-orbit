@@ -217,8 +217,13 @@ const overlayButton = (re) => {
   // ---- cross into the MCQ section -------------------------------------- //
   // The first section is locked until the student moves on; the runner asks
   // before the switch, and the MCQ section has to come up with four options.
+  // The header carries the tabs twice — once for the laptop row and once for
+  // the phone's — because an element cannot live in two parents and only one
+  // row is ever displayed. The paper has three SECTIONS, so that is what is
+  // counted, by name, not the number of tab elements in the document.
   const mockSectionTabs = [...document.querySelectorAll('.mx-section-tab')];
-  check('three section tabs', mockSectionTabs.length === 3, String(mockSectionTabs.length));
+  const sectionNames = [...new Set(mockSectionTabs.map((t) => t.textContent.trim()))];
+  check('three section tabs', sectionNames.length === 3, sectionNames.join('/'));
   click(mockSectionTabs[1]);
   await wait(20);
   const gate = document.querySelector('.mx-overlay');

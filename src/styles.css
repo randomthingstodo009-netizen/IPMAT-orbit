@@ -2739,6 +2739,13 @@ body.formulas-open { overflow: hidden; }
 .mx-btn-palette,
 .mx-exam-scrim { display: none; }
 
+/* The phone's own header furniture — the menu strip, the chip row and the
+   phone tab strip — is rendered into the exam shell on every screen so the
+   JavaScript has one code path, and hidden here. A laptop therefore shows the
+   single-row header it always had, and each of these is switched on only by
+   the phone rules further down. */
+.mx-phone-head { display: none; }
+
 @media (max-width: 56.25rem) {
   /* One column: the question owns the screen. */
   .mock-dialog.exam-mode .mx-exam {
@@ -2752,126 +2759,174 @@ body.formulas-open { overflow: hidden; }
     border-right: 0 !important;
   }
 
-  /* Top bar: three tidy rows instead of a vertical stack. */
-  /* Row 1: Back, section tabs, clock.  Row 2: the three tools a phone needs —
-     palette, calculator, exit — spread across the width so each is a full
-     thumb target instead of a 6mm chip. */
+  /* The header is the phone stack, in its media-query form: the same four
+     parts the pinned block below builds, so a phone that never pins a layout
+     and a tablet that does look identical. Anything here that is missing from
+     the pinned block is a bug; tools/mobile_layout_audit.py compares the two. */
   .mock-dialog.exam-mode .mx-exam-top {
-    display: grid !important;
-    grid-template-columns: auto auto 1fr auto auto;
-    grid-template-areas:
-      "back tabs tabs  timer timer"
-      "paltog calc exit exit exit";
-    gap: 0.4rem 0.45rem !important;
-    padding: 0.5rem 0.6rem !important;
-    align-items: center !important;
+    display: block !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #d8dee7 !important;
     position: sticky;
     top: 0;
     z-index: 20;
   }
-
-  .mock-dialog.exam-mode .mx-exam-back-btn {
-    grid-area: back;
-    padding: 0.4rem 0.55rem !important;
-    font-size: 0.75rem !important;
-    white-space: nowrap;
+  .mock-dialog.exam-mode .mx-exam-top > *:not(.mx-phone-head) {
+    display: none !important;
   }
+  .mock-dialog.exam-mode .mx-phone-head { display: block !important; }
 
-  /* Section chips scroll sideways rather than wrapping into a tall stack. */
-  .mock-dialog.exam-mode .mx-section-tabs {
-    grid-area: tabs;
+  /* ---- the four parts of the stack -------------------------------------- */
+  .mock-dialog.exam-mode .mx-ph-menu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #d8dee7;
+  }
+  .mock-dialog.exam-mode .mx-ph-menu-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.25rem;
+    min-height: 3rem;
+    background: #ffffff;
+    border: 0;
+    border-right: 1px solid #e6ebf2;
+    color: #1f2a37;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+  }
+  .mock-dialog.exam-mode .mx-ph-menu-btn:last-child { border-right: 0; }
+  .mock-dialog.exam-mode .mx-ph-menu-btn:active { background: #eef2f8; }
+  .mock-dialog.exam-mode .mx-ph-menu-btn .mx-btn-glyph { font-size: 1rem; line-height: 1; }
+  .mock-dialog.exam-mode .mx-ph-menu-btn.on { background: #e8f0fe; color: #1a56c4; }
+
+  .mock-dialog.exam-mode .mx-ph-sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    border-bottom: 1px solid #d8dee7;
+  }
+  .mock-dialog.exam-mode .mx-ph-tabs {
     display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 0.3rem !important;
+    gap: 0 !important;
   }
-  .mock-dialog.exam-mode .mx-section-tabs::-webkit-scrollbar { display: none; }
-
-  .mock-dialog.exam-mode .mx-section-tab {
-    padding: 0.3rem 0.6rem !important;
-    font-size: 0.7rem !important;
-    white-space: nowrap;
+  .mock-dialog.exam-mode .mx-ph-tabs::-webkit-scrollbar { display: none; }
+  .mock-dialog.exam-mode .mx-ph-tabs .mx-section-tab {
     flex: 0 0 auto;
-  }
-
-  .mock-dialog.exam-mode .mx-timers {
-    grid-area: timer;
-    width: auto !important;
-    justify-content: flex-end !important;
-    gap: 0.3rem !important;
-  }
-
-  .mock-dialog.exam-mode .mx-timer,
-  .mock-dialog.exam-mode .mx-total-timer {
+    padding: 0.7rem 1rem !important;
     font-size: 0.8rem !important;
-    padding: 0.2rem 0.4rem !important;
-  }
-
-  /* The timer label is redundant once the clock itself is visible. */
-  .mock-dialog.exam-mode .mx-timer-label { display: none; }
-
-  .mock-dialog.exam-mode .mx-btn-fs { display: none !important; }
-
-  /* Palette button: the only way to the question grid on a phone. */
-  .mock-dialog.exam-mode .mx-btn-palette {
-    grid-area: paltog;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #ffffff;
-    border-radius: 0.4rem;
-    padding: 0.28rem 0.5rem;
-    font-size: 0.75rem;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    color: #334155;
+    background: #f4f6f9;
+    border: 0;
+    border-right: 1px solid #d8dee7;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+  .mock-dialog.exam-mode .mx-ph-tabs .mx-section-tab.active {
+    background: #1a56c4;
+    color: #ffffff;
+  }
+  .mock-dialog.exam-mode .mx-ph-submit {
+    padding: 0 1rem;
+    min-width: 5.5rem;
+    background: #2d7ff0;
+    color: #ffffff;
+    border: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
     cursor: pointer;
-    white-space: nowrap;
+  }
+  .mock-dialog.exam-mode .mx-ph-submit:active { background: #1a56c4; }
+
+  .mock-dialog.exam-mode .mx-ph-chips {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.5rem 0.6rem;
+    background: #f4f6f9;
+    border-bottom: 1px solid #d8dee7;
+  }
+  .mock-dialog.exam-mode .mx-ph-chips::-webkit-scrollbar { display: none; }
+  .mock-dialog.exam-mode .mx-ph-chip {
+    flex: 0 0 auto;
+    width: 2.6rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1f2a37;
+    background: #eef1f5;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .mock-dialog.exam-mode .mx-ph-chip.answered {
+    background: #2e7d32; border-color: #1b5e20; color: #ffffff;
+    border-radius: 12px 12px 3px 3px;
+  }
+  .mock-dialog.exam-mode .mx-ph-chip.visited {
+    background: #d32f2f; border-color: #b71c1c; color: #ffffff;
+    border-radius: 3px 3px 12px 12px;
+  }
+  .mock-dialog.exam-mode .mx-ph-chip.marked,
+  .mock-dialog.exam-mode .mx-ph-chip.answered-marked {
+    background: #7b1fa2; border-color: #4a148c; color: #ffffff;
+    border-radius: 50%;
+  }
+  .mock-dialog.exam-mode .mx-ph-chip.current {
+    box-shadow: 0 0 0 2px #1a56c4;
   }
 
-  .mock-dialog.exam-mode .mx-exam-exit-btn {
-    grid-area: exit;
-    justify-self: end;
-    padding: 0.5rem 0.7rem !important;
-    font-size: 0.78rem !important;
-    border: 1px solid #cfd4da !important;
-    border-radius: 0.3rem !important;
+  /* The clocks strip is restyled below, in the header block. */
+  /* Action bar: two columns, with Previous moved beside Save & Next. */
+  .mock-dialog.exam-mode .mx-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
   }
+  .mock-dialog.exam-mode .mx-act-left .mx-btn-prev { display: none !important; }
+  .mock-dialog.exam-mode .mx-act-right {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    align-content: start;
+  }
+  .mock-dialog.exam-mode .mx-act-right .mx-btn-prev-phone { display: inline-flex !important; }
+  .mock-dialog.exam-mode .mx-actions .secondary-button,
+  .mock-dialog.exam-mode .mx-actions .solid-button { width: 100%; }
+  .mock-dialog.exam-mode .mx-card, .mock-dialog.exam-mode .mx-status-strip { border-bottom: 1px solid #d8dee7; }
 
-  /* The calculator button becomes a real target on a phone. */
-  .mock-dialog.exam-mode .mx-btn-calc {
-    grid-area: calc;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.5rem 0.7rem !important;
-    font-size: 0.78rem !important;
-    border: 1px solid #cfd4da !important;
-    border-radius: 0.3rem !important;
-    background: #f7f8fa !important;
-  }
-  .mock-dialog.exam-mode .mx-btn-calc.on {
-    background: #e8f0fe !important;
-    border-color: #8fb4ee !important;
-    color: #1a56c4 !important;
-  }
-  /* The clock row keeps its own line; the exit button has moved out of it. */
-  .mock-dialog.exam-mode .mx-timers { grid-area: timer; }
-
-  /* "Show Time Spent" on a phone: one line, no wrapping. */
+  /* "Show Time Spent" on a phone: one line, no wrapping. The strip is the only
+     place the clock appears here, because the laptop header that carries it is
+     replaced by the menu stack, so it lays itself out as a row with the
+     remaining time at its right-hand end. */
   .mx-status-strip {
-    padding: 0.4rem 0.7rem !important;
-    font-size: 0.72rem !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.78rem !important;
     gap: 0.5rem !important;
+    background: #ffffff;
   }
-  .mx-status-strip .mx-strip-right {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .mx-status-strip .mx-strip-right { display: none; }
+  .mx-status-strip .mx-ph-timeleft {
+    font-weight: 700;
+    color: #1f2a37;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
+  .mx-status-strip .mx-ph-timeleft.urgent { color: #c62828; }
 
   /* Question bar: wrap the marks line instead of clipping it. */
   .mock-dialog.exam-mode .mx-question-bar {
@@ -3009,8 +3064,18 @@ body.formulas-open { overflow: hidden; }
   }
 }
 /* The same phone layout, chosen explicitly (a tablet used like a phone, or a
-   laptop the student wants to keep in exam mode). Generated from the block
-   above so the two cannot drift. */
+   laptop the student wants to keep in exam mode).
+
+   This block is what a student on a phone actually sees, and it is shaped by
+   the centre's own screen: a menu strip across the top, the section tabs with
+   Submit at their right-hand end, a scrolling row of question chips beneath
+   them, then the strip carrying "Show Time Spent" and "Time Left". The
+   previous version stacked six controls into a wrapped grid, which on a 412px
+   screen pushed the clock out of sight and left the header taller than the
+   question.
+
+   The chip row, the phone tabs and the phone menu are all rendered by
+   mock.js and hidden by default, so a laptop is unaffected. */
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam{
     grid-template-columns: minmax(0, 1fr) !important;
     height: 100dvh !important;
@@ -3020,104 +3085,180 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-main{
     height: 100dvh !important;
     border-right: 0 !important;
   }
+
+/* The laptop header is replaced wholesale: its Back, tabs, timers and Exit all
+   live inside the phone stack now, and leaving them in the flow doubles the
+   header. */
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-top{
-    display: grid !important;
-    grid-template-columns: auto auto 1fr auto auto;
-    grid-template-areas:
-      "back tabs tabs  timer timer"
-      "paltog calc exit exit exit";
-    gap: 0.4rem 0.45rem !important;
-    padding: 0.5rem 0.6rem !important;
-    align-items: center !important;
+    display: block !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #d8dee7 !important;
     position: sticky;
     top: 0;
     z-index: 20;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-back-btn{
-    grid-area: back;
-    padding: 0.4rem 0.55rem !important;
-    font-size: 0.75rem !important;
-    white-space: nowrap;
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-top > *:not(.mx-phone-head){
+    display: none !important;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-section-tabs{
-    grid-area: tabs;
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-phone-head{
+    display: block !important;
+  }
+
+/* ---- 1. the menu strip -------------------------------------------------- */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-menu{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #d8dee7;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-menu-btn{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.25rem;
+    min-height: 3rem;
+    background: #ffffff;
+    border: 0;
+    border-right: 1px solid #e6ebf2;
+    color: #1f2a37;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-menu-btn:last-child{ border-right: 0; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-menu-btn:active{ background: #eef2f8; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-menu-btn .mx-btn-glyph{
+    font-size: 1rem;
+    line-height: 1;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-menu-btn.on{
+    background: #e8f0fe;
+    color: #1a56c4;
+  }
+
+/* ---- 2. section tabs and Submit ----------------------------------------- */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-sections{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    border-bottom: 1px solid #d8dee7;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-tabs{
     display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 0.3rem !important;
+    gap: 0 !important;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-section-tabs::-webkit-scrollbar{ display: none; }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-section-tab{
-    padding: 0.3rem 0.6rem !important;
-    font-size: 0.7rem !important;
-    white-space: nowrap;
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-tabs::-webkit-scrollbar{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-tabs .mx-section-tab{
     flex: 0 0 auto;
-  }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timers{
-    grid-area: timer;
-    width: auto !important;
-    justify-content: flex-end !important;
-    gap: 0.3rem !important;
-  }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timer, html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-total-timer{
+    padding: 0.7rem 1rem !important;
     font-size: 0.8rem !important;
-    padding: 0.2rem 0.4rem !important;
-  }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timer-label{ display: none; }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-fs{ display: none !important; }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-palette{
-    grid-area: paltog;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #ffffff;
-    border-radius: 0.4rem;
-    padding: 0.28rem 0.5rem;
-    font-size: 0.75rem;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    color: #334155;
+    background: #f4f6f9;
+    border: 0;
+    border-right: 1px solid #d8dee7;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-tabs .mx-section-tab.active{
+    background: #1a56c4;
+    color: #ffffff;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-submit{
+    padding: 0 1rem;
+    min-width: 5.5rem;
+    background: #2d7ff0;
+    color: #ffffff;
+    border: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
     cursor: pointer;
-    white-space: nowrap;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-exit-btn{
-    grid-area: exit;
-    justify-self: end;
-    padding: 0.5rem 0.7rem !important;
-    font-size: 0.78rem !important;
-    border: 1px solid #cfd4da !important;
-    border-radius: 0.3rem !important;
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-submit:active{ background: #1a56c4; }
+
+/* ---- 3. question chips -------------------------------------------------- */
+/* Same five states as the palette, in the centre's shapes: answered is a green
+   house, visited a red one, marked a violet circle, and a question not yet
+   opened is a plain grey box. */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chips{
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.5rem 0.6rem;
+    background: #f4f6f9;
+    border-bottom: 1px solid #d8dee7;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-calc{
-    grid-area: calc;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    padding: 0.5rem 0.7rem !important;
-    font-size: 0.78rem !important;
-    border: 1px solid #cfd4da !important;
-    border-radius: 0.3rem !important;
-    background: #f7f8fa !important;
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chips::-webkit-scrollbar{ display: none; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip{
+    flex: 0 0 auto;
+    width: 2.6rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1f2a37;
+    background: #eef1f5;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    cursor: pointer;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-btn-calc.on{
-    background: #e8f0fe !important;
-    border-color: #8fb4ee !important;
-    color: #1a56c4 !important;
+/* not-visited: grey box */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip.not-visited{
+    background: #f1f5f9; border-color: #cbd5e1; color: #334155;
+    border-radius: 3px;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-timers{ grid-area: timer; }
+/* answered: green house */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip.answered{
+    background: #2e7d32; border-color: #1b5e20; color: #ffffff;
+    border-radius: 12px 12px 3px 3px;
+  }
+/* visited but unanswered: red house */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip.visited{
+    background: #d32f2f; border-color: #b71c1c; color: #ffffff;
+    border-radius: 3px 3px 12px 12px;
+  }
+/* marked: violet circle */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip.marked,
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip.answered-marked{
+    background: #7b1fa2; border-color: #4a148c; color: #ffffff;
+    border-radius: 50%;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-ph-chip.current{
+    box-shadow: 0 0 0 2px #1a56c4;
+    outline: 0;
+  }
+
+/* ---- 4. the strip with both clocks -------------------------------------- */
 html[data-viewmode="phone"] .mx-status-strip{
-    padding: 0.4rem 0.7rem !important;
-    font-size: 0.72rem !important;
-    gap: 0.5rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.75rem !important;
+    background: #ffffff;
+    border-bottom: 1px solid #d8dee7;
   }
-html[data-viewmode="phone"] .mx-status-strip .mx-strip-right{
-    overflow: hidden;
-    text-overflow: ellipsis;
+/* The section-and-question label is already on the chip row and in the bar
+   below, so on a phone it would be the third copy of the same fact. */
+html[data-viewmode="phone"] .mx-status-strip .mx-strip-right{ display: none; }
+html[data-viewmode="phone"] .mx-status-strip .mx-ph-timeleft{
+    font-weight: 700;
+    color: #1f2a37;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
+html[data-viewmode="phone"] .mx-status-strip .mx-ph-timeleft.urgent{ color: #c62828; }
+/* ---- question and options ----------------------------------------------- */
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-bar{
     flex-wrap: wrap;
     gap: 0.25rem 0.6rem;
@@ -3141,32 +3282,51 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-option{
     font-size: 0.95rem !important;
     min-height: 3rem;
   }
+
+/* ---- action bar --------------------------------------------------------- */
+/* Two columns, as at the centre: Mark for review and Clear response on the
+   left, Previous above Save & Next on the right. Both columns are equal so
+   neither button drifts under the student's thumb between questions. */
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions{
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
     gap: 0.4rem !important;
     padding: 0.5rem 0.6rem !important;
     padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
-    border-top: 1px solid #e2e8f0 !important;
+    border-top: 1px solid #d8dee7 !important;
     background: #f7f8fa !important;
   }
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left{
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: 1fr !important;
     gap: 0.4rem !important;
-    flex: 1 1 100% !important;
     min-width: 0;
     overflow: visible !important;
   }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right{ flex: 1 1 100% !important; }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right .solid-button{ width: 100%; }
-html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .secondary-button, html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .solid-button{
-    flex: 1 1 auto !important;
+/* The left column's Previous moves to the right column on a phone. */
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-left .mx-btn-prev{ display: none !important; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right{
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0.4rem !important;
+    align-content: start;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right .mx-btn-prev-phone{
+    display: inline-flex !important;
+    order: 0;
+  }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-act-right .solid-button{ order: 1; }
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .secondary-button,
+html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-actions .solid-button{
     font-size: 0.8rem !important;
     padding: 0.7rem 0.5rem !important;
     min-height: 2.75rem;
     white-space: nowrap;
-    border-radius: 0.3rem !important;
+    border-radius: 0.25rem !important;
+    width: 100%;
   }
+
+/* ---- palette as a sheet ------------------------------------------------- */
 html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-exam-side{
     position: fixed !important;
     top: 0;

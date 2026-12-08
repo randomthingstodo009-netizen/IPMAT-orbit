@@ -122,6 +122,12 @@ def parse_rules(css, width):
         else:
             continue
         for selector, prop, value, important in decls:
+            # A rule on a pseudo-element styles a box that is not the element,
+            # so it is dropped here rather than in the matcher: leaving it in
+            # would let `::-webkit-scrollbar { display: none }` win `display`
+            # for the chip row itself, which reads as the row being hidden.
+            if "::" in selector:
+                continue
             rules.append((specificity(selector), important, order, selector, prop, value))
             order += 1
     if unknown:
@@ -253,12 +259,36 @@ def main():
                         f"(got {opened[1] if opened else None!r})")
     else:
         print(f"  opened palette slides in: transform = {opened[1]}")
-    expect("palette button is shown", TOGGLE, "button", "display",
-           lambda v: v != "none", "a visible display value")
+    expect("palette button stays hidden in the laptop row", TOGGLE, "button", "display",
+           lambda v: v == "none", "none")
     expect("question column fills the screen", MAIN, "div", "height",
            lambda v: "100dvh" in v, "100dvh")
-    expect("top bar is a grid, not a stack", TOP, "div", "display",
-           lambda v: v == "grid", "grid")
+    # The header is deliberately a block, not a grid: it holds the four-part
+    # stack (menu, tabs, chips, clocks), and each part lays itself out. A grid
+    # here would fight the chip row's horizontal scroll.
+    expect("top bar hosts the phone stack", TOP, "div", "display",
+           lambda v: v == "block", "block")
+    for label, classes, prop, want in (
+        ("phone menu is four across", {"mx-ph-menu"}, "grid-template-columns", "repeat(4, 1fr)"),
+        ("tabs and Submit share a row", {"mx-ph-sections"}, "grid-template-columns", "minmax(0, 1fr) auto"),
+        ("chip row scrolls sideways", {"mx-ph-chips"}, "display", "flex"),
+        ("action bar is two columns", {"mx-actions"}, "grid-template-columns", "1fr 1fr"),
+    ):
+        got = winner(rules, classes, "div", prop, ANCESTORS)
+        if got is None or got[1] != want:
+            problems.append(f"[{PHONE}px] {label}: {prop} = "
+                            f"{got[1] if got else None!r}, expected {want!r}")
+        else:
+            print(f"  [{PHONE}px] {label}: {prop} = {got[1]}")
+    # The phone's Previous lives in the right-hand column; the left one is
+    # hidden there, or a phone would show two.
+    left_prev = winner(rules, {"mx-btn-prev"}, "button", "display",
+                      ANCESTORS + [{"mx-act-left"}])
+    if left_prev is None or left_prev[1] != "none":
+        problems.append(f"[{PHONE}px] the left-column Previous is still shown "
+                        f"({left_prev[1] if left_prev else 'no rule'!r})")
+    else:
+        print(f"  [{PHONE}px] left-column Previous hidden: display = none")
 
     # Daily VARC: one column on a phone, two on a laptop, and tap-sized options.
     print("\nDaily VARC")
@@ -323,6 +353,26 @@ def main():
              lambda v: v in ("sticky", "static", "relative"), "in flow")
     expect_l("palette button stays hidden", TOGGLE, "button", "display",
              lambda v: v == "none", "none")
+    # A laptop must not see any of the phone furniture. This is the regression
+    # that matters most: the chip row and the menu are rendered on every screen
+    # and hidden by CSS, so a rule that leaks out of the media query would put a
+    # second, unusable header on a laptop.
+    for label, classes in (("phone stack", {"mx-phone-head"}),
+                           ("phone menu", {"mx-ph-menu"}),
+                           ("chip row", {"mx-ph-chips"}),
+                           ("phone tab strip", {"mx-ph-tabs"})):
+        got = winner(rules_l, classes, "div", "display", ANCESTORS)
+        if got is not None and got[1] != "none":
+            problems.append(f"[{LAPTOP}px] the {label} is visible on a laptop "
+                            f"(display = {got[1]!r} from {got[2]})")
+        else:
+            print(f"  [{LAPTOP}px] {label} stays hidden: display = none")
+    # And the phone's Previous must not be duplicated into the right column.
+    right_prev = winner(rules_l, {"mx-btn-prev-phone"}, "button", "display",
+                        ANCESTORS + [{"mx-act-right"}])
+    if right_prev is not None and right_prev[1] != "none":
+        problems.append(f"[{LAPTOP}px] a second Previous is visible "
+                        f"(display = {right_prev[1]!r})")
 
     # Daily VARC on a laptop: two columns and a roomy revision row.
     DV_ANCESTORS = [{"content-dialog"}]
@@ -467,10 +517,9 @@ def main():
     print("\nSmall phone (360px)")
     rules_s = parse_rules(CSS_PATH.read_text(), SMALL_PHONE)
     for name, classes, tag, prop, want in (
-        ("toolbar stays a two-row grid", {"mx-exam-top"}, "div",
-         "grid-template-areas", None),
         ("calculator docks to the bottom", {"mx-calc"}, "div", "position", "fixed"),
-        ("calculator button is still shown", {"mx-btn-calc"}, "button", "display", None),
+        ("the chip row still scrolls", {"mx-ph-chips"}, "div", "display", "flex"),
+        ("Submit is still reachable", {"mx-ph-submit"}, "button", "min-width", "5.5rem"),
     ):
         got = winner(rules_s, classes, tag, prop, ANCESTORS)
         if got is None:
@@ -479,9 +528,6 @@ def main():
             problems.append(f"[{SMALL_PHONE}px] {name}: {prop} = {got[1]!r} ({got[2]}), expected {want}")
         else:
             print(f"  [{SMALL_PHONE}px] {name}: {prop} = {got[1]}")
-    areas = winner(rules_s, {"mx-exam-top"}, "div", "grid-template-areas", ANCESTORS)
-    if areas is not None and areas[1].count('"') > 4:
-        problems.append(f"[{SMALL_PHONE}px] the toolbar has more than two rows")
 
     problems += problems_l
     print()
