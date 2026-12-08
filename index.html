@@ -29743,21 +29743,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Hard",
-      "prompt": "Consider three urns holding P, Q and R counters. They satisfy all of these conditions: P : Q = 753 : 745, Q : R = 1490 : 1451, P is at least 1506, and P + Q + R is a multiple of 3313015. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A bag holds exactly 120 red and 84 blue balls. Two are drawn at random, one after the other and without replacement. Given that exactly one of those two draws was red, 45 more red balls are added to the bag and a single ball is then drawn. What is the probability that this final ball is red?",
       "options": [
-        "2161990",
-        "1080995",
-        "1110050",
-        "1121970"
+        "0.67",
+        "0.66",
+        "0.59",
+        "0.80"
       ],
       "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 753 : 745 and Q : R = 1490 : 1451 give P : Q : R = 1121970 : 1110050 : 1080995.\\nSo any solution is (1121970k, 1110050k, 1080995k) with total 3313015k.\\nP = 1121970k must be at least 1506, so k is at least 0.0013, and the smallest integer k is 1.\\nThat gives P = 1121970, Q = 1110050, R = 1080995, and the total 3313015 x 1 = 3313015 is a multiple of 3313015 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "The conditioning event is that one red and one blue have left the bag, which happens with probability 0.49. That probability is given, so it cancels: it is not multiplied in.\nThe bag now holds 119 reds and 83 blues, and 45 reds are added, giving 164 red and 83 blue.\nThe probability the final draw is red is 164/247 = 0.66.",
       "passage": null,
       "tags": [
         "Probability",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A stated condition fixes the bag's contents; its probability cancels.",
       "trap": "Only subtracting P(0)."
     },
     "iimb2-qa-17": {
@@ -29789,21 +29789,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Calculus",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3319 : 3303, Q : R = 1101 : 1088, P is at least 3319, and P + Q + R is a multiple of 10884486. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A quantity y is given by y = 2x^2. What is the value of dy/dx at x = 2?",
       "options": [
-        "3636603",
-        "3654219",
-        "7187328",
-        "3593664"
+        "8",
+        "9",
+        "4",
+        "10"
       ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 3319 : 3303 and Q : R = 1101 : 1088 give P : Q : R = 3654219 : 3636603 : 3593664.\\nSo any solution is (3654219k, 3636603k, 3593664k) with total 10884486k.\\nP = 3654219k must be at least 3319, so k is at least 0.0009, and the smallest integer k is 1.\\nThat gives P = 3654219, Q = 3636603, R = 3593664, and the total 10884486 x 1 = 10884486 is a multiple of 10884486 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "By the power rule, the derivative of ax^n is nax^(n-1).\nHere that is 2 x 2 x^1 = 4x.\nAt x = 2 this is 4 x 2 = 8.\n8 is the value of y itself at x = 2, not its derivative.",
       "passage": null,
       "tags": [
         "Calculus",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Power rule: multiply by the exponent, then drop it by one.",
       "trap": "Minimizing total cost instead of marginal cost."
     },
     "iimb2-qa-19": {
@@ -29812,21 +29812,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Combinatorics",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 1653 : 1649, Q : R = 6596 : 6557, P is at least 6612, and P + Q + R is a multiple of 32592485. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "From a panel of 5 candidates, a committee of 2 is to be chosen. In how many ways can the committee be formed?",
       "options": [
-        "21624986",
-        "10812493",
-        "10876804",
-        "10903188"
+        "20",
+        "21",
+        "12",
+        "10"
       ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1653 : 1649 and Q : R = 6596 : 6557 give P : Q : R = 10903188 : 10876804 : 10812493.\\nSo any solution is (10903188k, 10876804k, 10812493k) with total 32592485k.\\nP = 10903188k must be at least 6612, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 10903188, Q = 10876804, R = 10812493, and the total 32592485 x 1 = 32592485 is a multiple of 32592485 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "The order of the members does not matter, so this is a combination: C(5, 2).\nC(5, 2) = 5! / (2! x 3!) = 10.\n20 is the number of ordered selections; dividing by the 2! = 2 orderings of each committee gives 10.",
       "passage": null,
       "tags": [
         "Combinatorics",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Choosing without order is a combination: divide by r!.",
       "trap": "Forgetting the upper bound constraint ≤ 4."
     },
     "iimb2-qa-20": {
@@ -29858,21 +29858,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Statistics",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 404 : 403, Q : R = 496 : 493, P is at least 6464, and P + Q + R is a multiple of 598951. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "The daily sales at a shop over 4 days were 8, 11, 14, 17 units. What was the mean daily sales over those 4 days?",
       "options": [
-        "198679",
-        "199888",
-        "200384",
-        "397358"
+        "10",
+        "7.50",
+        "12.50",
+        "16"
       ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 404 : 403 and Q : R = 496 : 493 give P : Q : R = 200384 : 199888 : 198679.\\nSo any solution is (200384k, 199888k, 198679k) with total 598951k.\\nP = 200384k must be at least 6464, so k is at least 0.0323, and the smallest integer k is 1.\\nThat gives P = 200384, Q = 199888, R = 198679, and the total 598951 x 1 = 598951 is a multiple of 598951 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 2,
+      "explanation": "The mean is the total divided by the count.\nTotal = 8 + 11 + 14 + 17 = 50.\nMean = 50 / 4 = 12.50 units.\n16 would be the mean after a further day of 30 units, which is a different question.",
       "passage": null,
       "tags": [
         "Statistics",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Mean is total over count; a further day changes both.",
       "trap": "Adding 10 to the standard deviation."
     },
     "iimb2-qa-22": {
@@ -29904,21 +29904,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 655 : 639, Q : R = 213 : 200, P is at least 655, and P + Q + R is a multiple of 403422. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 4 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "139515",
-        "255600",
-        "127800",
-        "136107"
+        "251.43 sq cm",
+        "150.86 sq cm",
+        "301.71 cubic cm",
+        "301.71 sq cm"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 655 : 639 and Q : R = 213 : 200 give P : Q : R = 139515 : 136107 : 127800.\\nSo any solution is (139515k, 136107k, 127800k) with total 403422k.\\nP = 139515k must be at least 655, so k is at least 0.0047, and the smallest integer k is 1.\\nThat gives P = 139515, Q = 136107, R = 127800, and the total 403422 x 1 = 403422 is a multiple of 403422 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 4 x 6 = 150.86 sq cm.\nEach end = (22/7) x 4 x 4 = 50.29 sq cm, and there are two.\nTotal = 150.86 + 2 x 50.29 = 251.43 sq cm.\n301.71 is the volume: a solid measure, not an area.",
       "passage": null,
       "tags": [
         "Geometry",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A closed cylinder has two circular ends; an open one has none.",
       "trap": "Subtracting 15 − 10 = 5."
     },
     "iimb2-qa-24": {
@@ -30042,21 +30042,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider three points whose x-coordinates are P, Q and R. They satisfy all of these conditions: P : Q = 617 : 613, Q : R = 2452 : 2413, P is at least 2468, and P + Q + R is a multiple of 4495129. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A survey line runs between the points (1, 2) and (4, 5) on a coordinate grid. What is the length of the line?",
       "options": [
-        "1512884",
-        "2958338",
-        "1479169",
-        "1503076"
+        "5.24",
+        "4.24",
+        "3",
+        "4.50"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 617 : 613 and Q : R = 2452 : 2413 give P : Q : R = 1512884 : 1503076 : 1479169.\\nSo any solution is (1512884k, 1503076k, 1479169k) with total 4495129k.\\nP = 1512884k must be at least 2468, so k is at least 0.0016, and the smallest integer k is 1.\\nThat gives P = 1512884, Q = 1503076, R = 1479169, and the total 4495129 x 1 = 4495129 is a multiple of 4495129 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 1,
+      "explanation": "Length comes from the distance formula: the square root of (4 - 1)^2 + (5 - 2)^2.\nThe differences are 3 and 3, so the sum of squares is 9 + 9 = 18.\nThe square root of 18 is 4.24.\n3 is the mean of the differences, not a length.",
       "passage": null,
       "tags": [
         "Coordinate Geometry",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Difference the coordinates, square, add, then take the root.",
       "trap": "Using radius instead of coordinates in expansion."
     },
     "iimb2-qa-30": {
@@ -31170,21 +31170,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Calculus",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 1641 : 1633, Q : R = 3266 : 3227, P is at least 3282, and P + Q + R is a multiple of 15962575. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A quantity y is given by y = 3x^3. What is the value of dy/dx at x = 2?",
       "options": [
-        "5269691",
-        "5333378",
-        "5359506",
-        "10539382"
+        "24",
+        "12",
+        "39",
+        "36"
       ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 1641 : 1633 and Q : R = 3266 : 3227 give P : Q : R = 5359506 : 5333378 : 5269691.\\nSo any solution is (5359506k, 5333378k, 5269691k) with total 15962575k.\\nP = 5359506k must be at least 3282, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 5359506, Q = 5333378, R = 5269691, and the total 15962575 x 1 = 15962575 is a multiple of 15962575 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "By the power rule, the derivative of ax^n is nax^(n-1).\nHere that is 3 x 3 x^2 = 9x.\nAt x = 2 this is 9 x 2 = 36.\n24 is the value of y itself at x = 2, not its derivative.",
       "passage": null,
       "tags": [
         "Calculus",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Power rule: multiply by the exponent, then drop it by one.",
       "trap": "Sign error at lower bound x=0."
     },
     "iimb3-qa-19": {
@@ -31193,21 +31193,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Combinatorics",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 6575 : 6559, Q : R = 6559 : 6520, P is at least 6575, and P + Q + R is a multiple of 128910586. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "From a panel of 6 candidates, a committee of 3 is to be chosen. In how many ways can the committee be formed?",
       "options": [
-        "43125425",
-        "85529360",
-        "42764680",
-        "43020481"
+        "60",
+        "18",
+        "20",
+        "120"
       ],
       "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 6575 : 6559 and Q : R = 6559 : 6520 give P : Q : R = 43125425 : 43020481 : 42764680.\\nSo any solution is (43125425k, 43020481k, 42764680k) with total 128910586k.\\nP = 43125425k must be at least 6575, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 43125425, Q = 43020481, R = 42764680, and the total 128910586 x 1 = 128910586 is a multiple of 128910586 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "The order of the members does not matter, so this is a combination: C(6, 3).\nC(6, 3) = 6! / (3! x 3!) = 20.\n120 is the number of ordered selections; dividing by the 3! = 6 orderings of each committee gives 20.",
       "passage": null,
       "tags": [
         "Combinatorics",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Choosing without order is a combination: divide by r!.",
       "trap": "Placing odd digits in 5! ways."
     },
     "iimb3-qa-20": {
@@ -31239,21 +31239,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Statistics",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 6427 : 6411, Q : R = 2137 : 2124, P is at least 6427, and P + Q + R is a multiple of 41051770. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "The daily sales at a shop over 5 days were 13, 16, 19, 22, 25 units. What was the mean daily sales over those 5 days?",
       "options": [
-        "27233928",
-        "13616964",
-        "13700307",
-        "13734499"
+        "6",
+        "19",
+        "20.83",
+        "15.83"
       ],
       "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 6427 : 6411 and Q : R = 2137 : 2124 give P : Q : R = 13734499 : 13700307 : 13616964.\\nSo any solution is (13734499k, 13700307k, 13616964k) with total 41051770k.\\nP = 13734499k must be at least 6427, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 13734499, Q = 13700307, R = 13616964, and the total 41051770 x 1 = 41051770 is a multiple of 41051770 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "The mean is the total divided by the count.\nTotal = 13 + 16 + 19 + 22 + 25 = 95.\nMean = 95 / 5 = 19 units.\n20.83 would be the mean after a further day of 30 units, which is a different question.",
       "passage": null,
       "tags": [
         "Statistics",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Mean is total over count; a further day changes both.",
       "trap": "Squaring r to get 0.64 (which is R²)."
     },
     "iimb3-qa-22": {
@@ -31354,21 +31354,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 173 : 169, Q : R = 52 : 49, P is at least 692, and P + Q + R is a multiple of 26065. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 5 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "16562",
-        "8281",
-        "8788",
-        "8996"
+        "188.57 sq cm",
+        "471.43 cubic cm",
+        "424.29 sq cm",
+        "345.71 sq cm"
       ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 173 : 169 and Q : R = 52 : 49 give P : Q : R = 8996 : 8788 : 8281.\\nSo any solution is (8996k, 8788k, 8281k) with total 26065k.\\nP = 8996k must be at least 692, so k is at least 0.0769, and the smallest integer k is 1.\\nThat gives P = 8996, Q = 8788, R = 8281, and the total 26065 x 1 = 26065 is a multiple of 26065 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 5 x 6 = 188.57 sq cm.\nEach end = (22/7) x 5 x 5 = 78.57 sq cm, and there are two.\nTotal = 188.57 + 2 x 78.57 = 345.71 sq cm.\n471.43 is the volume: a solid measure, not an area.",
       "passage": null,
       "tags": [
         "Geometry",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A closed cylinder has two circular ends; an open one has none.",
       "trap": "Forgetting to multiply half-chord by 2.",
       "_paper": "iimb-ug-03"
     },
@@ -31425,21 +31425,21 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Hard",
-      "prompt": "Consider three urns holding P, Q and R counters. They satisfy all of these conditions: P : Q = 179 : 177, Q : R = 472 : 459, P is at least 1432, and P + Q + R is a multiple of 249275. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A bag holds exactly 90 red and 60 blue balls. Two are drawn at random, one after the other and without replacement. Given that exactly one of those two draws was red, 40 more red balls are added to the bag and a single ball is then drawn. What is the probability that this final ball is red?",
       "options": [
-        "83544",
-        "84488",
-        "162486",
-        "81243"
+        "0.86",
+        "0.68",
+        "0.69",
+        "0.60"
       ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 179 : 177 and Q : R = 472 : 459 give P : Q : R = 84488 : 83544 : 81243.\\nSo any solution is (84488k, 83544k, 81243k) with total 249275k.\\nP = 84488k must be at least 1432, so k is at least 0.0169, and the smallest integer k is 1.\\nThat gives P = 84488, Q = 83544, R = 81243, and the total 249275 x 1 = 249275 is a multiple of 249275 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 2,
+      "explanation": "The conditioning event is that one red and one blue have left the bag, which happens with probability 0.48. That probability is given, so it cancels: it is not multiplied in.\nThe bag now holds 89 reds and 59 blues, and 40 reds are added, giving 129 red and 59 blue.\nThe probability the final draw is red is 129/188 = 0.69.",
       "passage": null,
       "tags": [
         "Probability",
         "QADI"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A stated condition fixes the bag's contents; its probability cancels.",
       "trap": "Adding without subtracting intersection."
     },
     "iimb3-qa-30": {
@@ -52259,17 +52259,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Number System",
       "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 71 : 70, Q : R = 1120 : 1081, P is at least 1136, and P + Q + R is a multiple of 233590. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "What is the smallest integer greater than 800 that leaves a remainder of 3 when divided by 11 and a remainder of 5 when divided by 15?",
       "options": [
-        "79520",
-        "151340",
-        "75670",
-        "78400"
+        "906",
+        "879",
+        "800",
+        "905"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 71 : 70 and Q : R = 1120 : 1081 give P : Q : R = 79520 : 78400 : 75670.\\nSo any solution is (79520k, 78400k, 75670k) with total 233590k.\\nP = 79520k must be at least 1136, so k is at least 0.0143, and the smallest integer k is 1.\\nThat gives P = 79520, Q = 78400, R = 75670, and the total 233590 x 1 = 233590 is a multiple of 233590 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "A number leaving remainder 3 on division by 11 has the form 11k + 3.\nTesting upward from 800, the first value that also leaves remainder 5 on division by 15 is 905.\nCheck: 905 = 11 x 82 + 3, and 905 = 15 x 60 + 5.\nBy the Chinese remainder theorem the solutions repeat every 165, so no larger value is the least one.",
       "tags": "Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Write each condition as a congruence, then search once.",
       "trap": "Do not add HCF and LCM."
     },
     "jip-qa-10": {
@@ -52278,17 +52278,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Number System",
       "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 1321 : 1305, Q : R = 435 : 422, P is at least 1321, and P + Q + R is a multiple of 1693020. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "What is the smallest integer greater than 937 that leaves a remainder of 4 when divided by 12 and a remainder of 6 when divided by 16?",
       "options": [
-        "1101420",
-        "550710",
-        "567675",
-        "574635"
+        "5910",
+        "937",
+        "5938",
+        "5939"
       ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1321 : 1305 and Q : R = 435 : 422 give P : Q : R = 574635 : 567675 : 550710.\\nSo any solution is (574635k, 567675k, 550710k) with total 1693020k.\\nP = 574635k must be at least 1321, so k is at least 0.0023, and the smallest integer k is 1.\\nThat gives P = 574635, Q = 567675, R = 550710, and the total 1693020 x 1 = 1693020 is a multiple of 1693020 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 2,
+      "explanation": "A number leaving remainder 4 on division by 12 has the form 12k + 4.\nTesting upward from 937, the first value that also leaves remainder 6 on division by 16 is 5938.\nCheck: 5938 = 12 x 494 + 10, and 5938 = 16 x 371 + 2.\nBy the Chinese remainder theorem the solutions repeat every 192, so no larger value is the least one.",
       "tags": "Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Write each condition as a congruence, then search once.",
       "trap": "Do not reduce the exponent modulo 7."
     },
     "jip-qa-11": {
@@ -52297,17 +52297,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Quadratic Equations",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 3121 : 3113, Q : R = 6226 : 6187, P is at least 6242, and P + Q + R is a multiple of 58073015. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A quadratic in x has exactly two roots, 1 and 2. Without expanding it into its standard form, what is the sum of those two roots?",
       "options": [
-        "38520262",
-        "19260131",
-        "19381538",
-        "19431346"
+        "5",
+        "3",
+        "2",
+        "-3"
       ],
       "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 3121 : 3113 and Q : R = 6226 : 6187 give P : Q : R = 19431346 : 19381538 : 19260131.\\nSo any solution is (19431346k, 19381538k, 19260131k) with total 58073015k.\\nP = 19431346k must be at least 6242, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 19431346, Q = 19381538, R = 19260131, and the total 58073015 x 1 = 58073015 is a multiple of 58073015 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "A quadratic with roots 1 and 2 factors as (x - 1)(x - 2) = x^2 - 3x + 2.\nThe coefficient of x is minus the sum of the roots, so the sum is 1 + 2 = 3.\n2 is the product of the roots, which is the constant term.",
       "tags": "Quadratic Equations",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Sum of roots = -b/a; product = c/a.",
       "trap": "Do not square the difference only."
     },
     "jip-qa-12": {
@@ -52316,17 +52316,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Progressions",
       "difficulty": "Hard",
-      "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 1049 : 1041, Q : R = 694 : 681, P is at least 2098, and P + Q + R is a multiple of 2159381. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "The first six terms of an arithmetic progression are 1, 3, 5, 7, 9, 11. Working from the common difference, what term comes next?",
       "options": [
-        "728006",
-        "1417842",
-        "708921",
-        "722454"
+        "13",
+        "15",
+        "11",
+        "22"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 1049 : 1041 and Q : R = 694 : 681 give P : Q : R = 728006 : 722454 : 708921.\\nSo any solution is (728006k, 722454k, 708921k) with total 2159381k.\\nP = 728006k must be at least 2098, so k is at least 0.0029, and the smallest integer k is 1.\\nThat gives P = 728006, Q = 722454, R = 708921, and the total 2159381 x 1 = 2159381 is a multiple of 2159381 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "The common difference is 3 - 1 = 2, which holds throughout the list.\nThe seventh term is the sixth plus the difference: 11 + 2 = 13.\n22 doubles the last term, which is right only for a geometric progression with ratio 2.",
       "tags": "Progressions",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Find the common difference first, then add it to the last term.",
       "trap": "Do not use term number 20 as n−1."
     },
     "jip-qa-13": {
@@ -52335,17 +52335,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 309 : 301, Q : R = 602 : 563, P is at least 618, and P + Q + R is a multiple of 536683. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 6 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "181202",
-        "186018",
-        "338926",
-        "169463"
+        "678.86 cubic cm",
+        "565.71 sq cm",
+        "452.57 sq cm",
+        "226.29 sq cm"
       ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 309 : 301 and Q : R = 602 : 563 give P : Q : R = 186018 : 181202 : 169463.\\nSo any solution is (186018k, 181202k, 169463k) with total 536683k.\\nP = 186018k must be at least 618, so k is at least 0.0033, and the smallest integer k is 1.\\nThat gives P = 186018, Q = 181202, R = 169463, and the total 536683 x 1 = 536683 is a multiple of 536683 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 2,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 6 x 6 = 226.29 sq cm.\nEach end = (22/7) x 6 x 6 = 113.14 sq cm, and there are two.\nTotal = 226.29 + 2 x 113.14 = 452.57 sq cm.\n678.86 is the volume: a solid measure, not an area.",
       "tags": "Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A closed cylinder has two circular ends; an open one has none.",
       "trap": "Do not use hypotenuse as a leg.",
       "_paper": "jipmat-01"
     },
@@ -52355,17 +52355,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 729 : 713, Q : R = 713 : 674, P is at least 729, and P + Q + R is a multiple of 1508708. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 7 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "480562",
-        "508369",
-        "519777",
-        "961124"
+        "726 sq cm",
+        "572 sq cm",
+        "264 sq cm",
+        "924 cubic cm"
       ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 729 : 713 and Q : R = 713 : 674 give P : Q : R = 519777 : 508369 : 480562.\\nSo any solution is (519777k, 508369k, 480562k) with total 1508708k.\\nP = 519777k must be at least 729, so k is at least 0.0014, and the smallest integer k is 1.\\nThat gives P = 519777, Q = 508369, R = 480562, and the total 1508708 x 1 = 1508708 is a multiple of 1508708 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 1,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 7 x 6 = 264 sq cm.\nEach end = (22/7) x 7 x 7 = 154 sq cm, and there are two.\nTotal = 264 + 2 x 154 = 572 sq cm.\n924 is the volume: a solid measure, not an area.",
       "tags": "Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A closed cylinder has two circular ends; an open one has none.",
       "trap": "Do not subtract radius from distance."
     },
     "jip-qa-15": {
@@ -52374,17 +52374,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Hard",
-      "prompt": "Consider three urns holding P, Q and R counters. They satisfy all of these conditions: P : Q = 1765 : 1749, Q : R = 583 : 570, P is at least 1765, and P + Q + R is a multiple of 3045592. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A bag holds exactly 180 red and 120 blue balls. Two are drawn at random, one after the other and without replacement. Given that exactly one of those two draws was red, 80 more red balls are added to the bag and a single ball is then drawn. What is the probability that this final ball is red?",
       "options": [
-        "1028995",
-        "1993860",
-        "996930",
-        "1019667"
+        "0.68",
+        "0.69",
+        "0.60",
+        "0.86"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 1765 : 1749 and Q : R = 583 : 570 give P : Q : R = 1028995 : 1019667 : 996930.\\nSo any solution is (1028995k, 1019667k, 996930k) with total 3045592k.\\nP = 1028995k must be at least 1765, so k is at least 0.0017, and the smallest integer k is 1.\\nThat gives P = 1028995, Q = 1019667, R = 996930, and the total 3045592 x 1 = 3045592 is a multiple of 3045592 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 1,
+      "explanation": "The conditioning event is that one red and one blue have left the bag, which happens with probability 0.48. That probability is given, so it cancels: it is not multiplied in.\nThe bag now holds 179 reds and 119 blues, and 80 reds are added, giving 259 red and 119 blue.\nThe probability the final draw is red is 259/378 = 0.69.",
       "tags": "Probability",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A stated condition fixes the bag's contents; its probability cancels.",
       "trap": "Do not treat sums as equally likely.",
       "_paper": "jipmat-01"
     },
@@ -52413,17 +52413,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Set Theory",
       "difficulty": "Hard",
-      "prompt": "Consider three groups of P, Q and R members. They satisfy all of these conditions: P : Q = 2283 : 2267, Q : R = 2267 : 2228, P is at least 2283, and P + Q + R is a multiple of 15365726. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "In a class of 50 students, 15 study mathematics, 12 study physics and 3 study both. How many study mathematics or physics?",
       "options": [
-        "5175561",
-        "10101752",
-        "5050876",
-        "5139289"
+        "3",
+        "26",
+        "24",
+        "27"
       ],
       "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 2283 : 2267 and Q : R = 2267 : 2228 give P : Q : R = 5175561 : 5139289 : 5050876.\\nSo any solution is (5175561k, 5139289k, 5050876k) with total 15365726k.\\nP = 5175561k must be at least 2283, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 5175561, Q = 5139289, R = 5050876, and the total 15365726 x 1 = 15365726 is a multiple of 15365726 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "By inclusion-exclusion the union is |M| + |P| - |M and P|.\nThat is 15 + 12 - 3 = 24.\n27 double-counts the 3 students who are in both sets, which is exactly what the subtraction removes.\nThe number studying neither is 50 - 24 = 26.",
       "tags": "Set Theory",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Add the two sets, then subtract the overlap once.",
       "trap": "Do not subtract the intersection twice."
     },
     "jip-qa-18": {
@@ -53443,19 +53443,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Quadratic Equations",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 6353 : 6337, Q : R = 6337 : 6298, P is at least 6353, and P + Q + R is a multiple of 120326956. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A quadratic in x has exactly two roots, 2 and 5. Without expanding it into its standard form, what is the sum of those two roots?",
       "options": [
-        "40258961",
-        "79820852",
-        "39910426",
-        "40157569"
+        "7",
+        "10",
+        "-7",
+        "17"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 6353 : 6337 and Q : R = 6337 : 6298 give P : Q : R = 40258961 : 40157569 : 39910426.\\nSo any solution is (40258961k, 40157569k, 39910426k) with total 120326956k.\\nP = 40258961k must be at least 6353, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 40258961, Q = 40157569, R = 39910426, and the total 120326956 x 1 = 120326956 is a multiple of 120326956 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "A quadratic with roots 2 and 5 factors as (x - 2)(x - 5) = x^2 - 7x + 10.\nThe coefficient of x is minus the sum of the roots, so the sum is 2 + 5 = 7.\n10 is the product of the roots, which is the constant term.",
       "tags": [
         "Quadratic Equations"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
+      "shortcut": "Sum of roots = -b/a; product = c/a."
     },
     "jip2-qa-10": {
       "id": "jip2-qa-10",
@@ -53482,19 +53482,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 383 : 375, Q : R = 250 : 237, P is at least 766, and P + Q + R is a multiple of 278375. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 8 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "93750",
-        "88875",
-        "95750",
-        "177750"
+        "704 sq cm",
+        "301.71 sq cm",
+        "1206.86 cubic cm",
+        "905.14 sq cm"
       ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 383 : 375 and Q : R = 250 : 237 give P : Q : R = 95750 : 93750 : 88875.\\nSo any solution is (95750k, 93750k, 88875k) with total 278375k.\\nP = 95750k must be at least 766, so k is at least 0.0080, and the smallest integer k is 1.\\nThat gives P = 95750, Q = 93750, R = 88875, and the total 278375 x 1 = 278375 is a multiple of 278375 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 8 x 6 = 301.71 sq cm.\nEach end = (22/7) x 8 x 8 = 201.14 sq cm, and there are two.\nTotal = 301.71 + 2 x 201.14 = 704 sq cm.\n1206.86 is the volume: a solid measure, not an area.",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
+      "shortcut": "A closed cylinder has two circular ends; an open one has none."
     },
     "jip2-qa-12": {
       "id": "jip2-qa-12",
@@ -53521,19 +53521,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Trigonometry",
       "difficulty": "Hard",
-      "prompt": "Consider three lengths P, Q and R. They satisfy all of these conditions: P : Q = 1567 : 1559, Q : R = 3118 : 3079, P is at least 3134, and P + Q + R is a multiple of 14547029. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "In a right triangle one acute angle measures 30 degrees. What is the tangent of that angle?",
       "options": [
-        "4860962",
-        "4885906",
-        "9600322",
-        "4800161"
+        "0.58",
+        "0.50",
+        "0.87",
+        "0.43"
       ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1567 : 1559 and Q : R = 3118 : 3079 give P : Q : R = 4885906 : 4860962 : 4800161.\\nSo any solution is (4885906k, 4860962k, 4800161k) with total 14547029k.\\nP = 4885906k must be at least 3134, so k is at least 0.0006, and the smallest integer k is 1.\\nThat gives P = 4885906, Q = 4860962, R = 4800161, and the total 14547029 x 1 = 14547029 is a multiple of 14547029 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "For 30 degrees the standard values are sin = 0.50 and cos = 0.87.\ntan is sin / cos = 0.50 / 0.87 = 0.58.\n0.50 is the sine and 0.87 the cosine; tan is their quotient.",
       "tags": [
         "Trigonometry"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
+      "shortcut": "tan is sine over cosine; use the standard values."
     },
     "jip2-qa-14": {
       "id": "jip2-qa-14",
@@ -53541,19 +53541,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider three points whose x-coordinates are P, Q and R. They satisfy all of these conditions: P : Q = 2431 : 2415, Q : R = 805 : 792, P is at least 2431, and P + Q + R is a multiple of 5813710. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A survey line runs between the points (2, 3) and (5, 6) on a coordinate grid. What is the length of the line?",
       "options": [
-        "1912680",
-        "1944075",
-        "1956955",
-        "3825360"
+        "4.24",
+        "3",
+        "4.50",
+        "5.24"
       ],
       "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 2431 : 2415 and Q : R = 805 : 792 give P : Q : R = 1956955 : 1944075 : 1912680.\\nSo any solution is (1956955k, 1944075k, 1912680k) with total 5813710k.\\nP = 1956955k must be at least 2431, so k is at least 0.0012, and the smallest integer k is 1.\\nThat gives P = 1956955, Q = 1944075, R = 1912680, and the total 5813710 x 1 = 5813710 is a multiple of 5813710 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "Length comes from the distance formula: the square root of (5 - 2)^2 + (6 - 3)^2.\nThe differences are 3 and 3, so the sum of squares is 9 + 9 = 18.\nThe square root of 18 is 4.24.\n3 is the mean of the differences, not a length.",
       "tags": [
         "Coordinate Geometry"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
+      "shortcut": "Difference the coordinates, square, add, then take the root."
     },
     "jip2-qa-15": {
       "id": "jip2-qa-15",
@@ -53581,20 +53581,20 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Hard",
-      "prompt": "Consider three urns holding P, Q and R counters. They satisfy all of these conditions: P : Q = 395 : 391, Q : R = 1564 : 1525, P is at least 1580, and P + Q + R is a multiple of 1825579. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A bag holds exactly 240 red and 180 blue balls. Two are drawn at random, one after the other and without replacement. Given that exactly one of those two draws was red, 100 more red balls are added to the bag and a single ball is then drawn. What is the probability that this final ball is red?",
       "options": [
-        "611524",
-        "617780",
-        "596275",
-        "1192550"
+        "0.65",
+        "0.57",
+        "0.81",
+        "0.66"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 395 : 391 and Q : R = 1564 : 1525 give P : Q : R = 617780 : 611524 : 596275.\\nSo any solution is (617780k, 611524k, 596275k) with total 1825579k.\\nP = 617780k must be at least 1580, so k is at least 0.0026, and the smallest integer k is 1.\\nThat gives P = 617780, Q = 611524, R = 596275, and the total 1825579 x 1 = 1825579 is a multiple of 1825579 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 0,
+      "explanation": "The conditioning event is that one red and one blue have left the bag, which happens with probability 0.49. That probability is given, so it cancels: it is not multiplied in.\nThe bag now holds 239 reds and 179 blues, and 100 reds are added, giving 339 red and 179 blue.\nThe probability the final draw is red is 339/518 = 0.65.",
       "tags": [
         "Probability"
       ],
       "_paper": "jipmat-02",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
+      "shortcut": "A stated condition fixes the bag's contents; its probability cancels."
     },
     "jip2-qa-17": {
       "id": "jip2-qa-17",
@@ -53602,19 +53602,19 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Progressions",
       "difficulty": "Hard",
-      "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 2135 : 2119, Q : R = 163 : 160, P is at least 2135, and P + Q + R is a multiple of 1032442. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "The first six terms of an arithmetic progression are 2, 5, 8, 11, 14, 17. Working from the common difference, what term comes next?",
       "options": [
-        "678080",
-        "345397",
-        "348005",
-        "339040"
+        "23",
+        "18",
+        "34",
+        "20"
       ],
       "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 2135 : 2119 and Q : R = 163 : 160 give P : Q : R = 348005 : 345397 : 339040.\\nSo any solution is (348005k, 345397k, 339040k) with total 1032442k.\\nP = 348005k must be at least 2135, so k is at least 0.0061, and the smallest integer k is 1.\\nThat gives P = 348005, Q = 345397, R = 339040, and the total 1032442 x 1 = 1032442 is a multiple of 1032442 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "The common difference is 5 - 2 = 3, which holds throughout the list.\nThe seventh term is the sixth plus the difference: 17 + 3 = 20.\n34 doubles the last term, which is right only for a geometric progression with ratio 2.",
       "tags": [
         "Progressions"
       ],
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share."
+      "shortcut": "Find the common difference first, then add it to the last term."
     },
     "jip2-qa-18": {
       "id": "jip2-qa-18",
@@ -54408,17 +54408,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Logarithms",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R. They satisfy all of these conditions: P : Q = 3393 : 3377, Q : R = 3377 : 3338, P is at least 3393, and P + Q + R is a multiple of 34134716. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "Given that log to the base 2 of 64 is m and log to the base 2 of 4 is n, what is m / n?",
       "options": [
-        "11458161",
-        "22544852",
-        "11272426",
-        "11404129"
+        "2",
+        "6",
+        "3",
+        "4"
       ],
       "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 3393 : 3377 and Q : R = 3377 : 3338 give P : Q : R = 11458161 : 11404129 : 11272426.\\nSo any solution is (11458161k, 11404129k, 11272426k) with total 34134716k.\\nP = 11458161k must be at least 3393, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 11458161, Q = 11404129, R = 11272426, and the total 34134716 x 1 = 34134716 is a multiple of 34134716 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "log to the base 2 of 2^6 is 6, since the exponent comes straight out; similarly the second logarithm is 2.\nSo m = 6 and n = 2, and m / n = 3.\n4 follows from subtracting the exponents rather than dividing the logarithms.",
       "tags": "Logarithms",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "The exponent pulls out of the log; divide those.",
       "trap": "Do not add the bases."
     },
     "koz-qa-03": {
@@ -54427,17 +54427,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Functions",
       "difficulty": "Hard",
-      "prompt": "Consider three values P, Q and R. They satisfy all of these conditions: P : Q = 1789 : 1781, Q : R = 274 : 271, P is at least 3578, and P + Q + R is a multiple of 1460831. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A function is defined by f(x) = 2x + -4 for every real x. What is the value of f(f(4))?",
       "options": [
-        "965302",
-        "482651",
-        "487994",
-        "490186"
+        "8",
+        "0",
+        "9",
+        "4"
       ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1789 : 1781 and Q : R = 274 : 271 give P : Q : R = 490186 : 487994 : 482651.\\nSo any solution is (490186k, 487994k, 482651k) with total 1460831k.\\nP = 490186k must be at least 3578, so k is at least 0.0073, and the smallest integer k is 1.\\nThat gives P = 490186, Q = 487994, R = 482651, and the total 1460831 x 1 = 1460831 is a multiple of 1460831 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "Work from the inside out. f(4) = 2 x 4 + -4 = 4.\nThen f(f(4)) = f(4) = 2 x 4 + -4 = 4.\n8 is 2 times the inner value without adding -4 again.",
       "tags": "Functions",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Compose inside out: apply f to the inner result, not to x.",
       "trap": "Do not compute f(2)−g(2) first."
     },
     "koz-qa-04": {
@@ -54446,17 +54446,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Inequalities",
       "difficulty": "Hard",
-      "prompt": "Consider three positive reals P, Q and R. They satisfy all of these conditions: P : Q = 765 : 761, Q : R = 3044 : 3005, P is at least 3060, and P + Q + R is a multiple of 6931949. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A real quantity x satisfies both x > -5 and x <= -3. Which interval describes every such x?",
       "options": [
-        "2286805",
-        "2316484",
-        "2328660",
-        "4573610"
+        "-5 < x <= -3",
+        "-5 <= x < -3",
+        "-5 < x < -3",
+        "-5 <= x <= -3"
       ],
       "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 765 : 761 and Q : R = 3044 : 3005 give P : Q : R = 2328660 : 2316484 : 2286805.\\nSo any solution is (2328660k, 2316484k, 2286805k) with total 6931949k.\\nP = 2328660k must be at least 3060, so k is at least 0.0013, and the smallest integer k is 1.\\nThat gives P = 2328660, Q = 2316484, R = 2286805, and the total 6931949 x 1 = 6931949 is a multiple of 6931949 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "Both conditions must hold at once, so the answer is their intersection.\nx > -5 excludes -5 itself, so the lower end is open.\nx <= -3 includes -3, so the upper end is closed.\nThat is -5 < x <= -3. Swapping the bracket types would admit -5 or exclude -3.",
       "tags": "Inequalities",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Strict inequalities open the bracket; non-strict ones close it.",
       "trap": "Do not count only positive integers."
     },
     "koz-qa-05": {
@@ -54465,17 +54465,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
       "difficulty": "Hard",
-      "prompt": "Consider three shelves holding P, Q and R books. They satisfy all of these conditions: P : Q = 1913 : 1897, Q : R = 1897 : 1858, P is at least 1913, and P + Q + R is a multiple of 10752196. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "From a panel of 7 candidates, a committee of 4 is to be chosen. In how many ways can the committee be formed?",
       "options": [
-        "3598609",
-        "3628961",
-        "7049252",
-        "3524626"
+        "840",
+        "140",
+        "28",
+        "35"
       ],
       "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 1913 : 1897 and Q : R = 1897 : 1858 give P : Q : R = 3628961 : 3598609 : 3524626.\\nSo any solution is (3628961k, 3598609k, 3524626k) with total 10752196k.\\nP = 3628961k must be at least 1913, so k is at least 0.0005, and the smallest integer k is 1.\\nThat gives P = 3628961, Q = 3598609, R = 3524626, and the total 10752196 x 1 = 10752196 is a multiple of 10752196 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "The order of the members does not matter, so this is a combination: C(7, 4).\nC(7, 4) = 7! / (4! x 3!) = 35.\n840 is the number of ordered selections; dividing by the 4! = 24 orderings of each committee gives 35.",
       "tags": "Permutations & Combinations|Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Choosing without order is a combination: divide by r!.",
       "trap": "Do not allow a leading zero."
     },
     "koz-qa-06": {
@@ -54504,17 +54504,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Number System",
       "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 1173 : 1157, Q : R = 89 : 86, P is at least 1173, and P + Q + R is a multiple of 306872. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "What is the smallest integer greater than 1074 that leaves a remainder of 5 when divided by 13 and a remainder of 7 when divided by 17?",
       "options": [
-        "199004",
-        "99502",
-        "102973",
-        "104397"
+        "1074",
+        "1214",
+        "1215",
+        "1184"
       ],
       "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 1173 : 1157 and Q : R = 89 : 86 give P : Q : R = 104397 : 102973 : 99502.\\nSo any solution is (104397k, 102973k, 99502k) with total 306872k.\\nP = 104397k must be at least 1173, so k is at least 0.0112, and the smallest integer k is 1.\\nThat gives P = 104397, Q = 102973, R = 99502, and the total 306872 x 1 = 306872 is a multiple of 306872 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "A number leaving remainder 5 on division by 13 has the form 13k + 5.\nTesting upward from 1074, the first value that also leaves remainder 7 on division by 17 is 1214.\nCheck: 1214 = 13 x 93 + 5, and 1214 = 17 x 71 + 7.\nBy the Chinese remainder theorem the solutions repeat every 221, so no larger value is the least one.",
       "tags": "Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Write each condition as a congruence, then search once.",
       "trap": "Do not reduce the exponent modulo 13."
     },
     "koz-qa-08": {
@@ -54523,17 +54523,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 803 : 787, Q : R = 787 : 748, P is at least 803, and P + Q + R is a multiple of 1840006. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 9 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "631961",
-        "1177352",
-        "588676",
-        "619369"
+        "339.43 sq cm",
+        "1527.43 cubic cm",
+        "1103.14 sq cm",
+        "848.57 sq cm"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 803 : 787 and Q : R = 787 : 748 give P : Q : R = 631961 : 619369 : 588676.\\nSo any solution is (631961k, 619369k, 588676k) with total 1840006k.\\nP = 631961k must be at least 803, so k is at least 0.0013, and the smallest integer k is 1.\\nThat gives P = 631961, Q = 619369, R = 588676, and the total 1840006 x 1 = 1840006 is a multiple of 1840006 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 9 x 6 = 339.43 sq cm.\nEach end = (22/7) x 9 x 9 = 254.57 sq cm, and there are two.\nTotal = 339.43 + 2 x 254.57 = 848.57 sq cm.\n1527.43 is the volume: a solid measure, not an area.",
       "tags": "Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A closed cylinder has two circular ends; an open one has none.",
       "trap": "Do not use the circumradius a√3/3.",
       "_paper": "kozhikode-01"
     },
@@ -54543,17 +54543,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Coordinate Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider three points whose x-coordinates are P, Q and R. They satisfy all of these conditions: P : Q = 2505 : 2489, Q : R = 2489 : 2450, P is at least 2505, and P + Q + R is a multiple of 18528116. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A survey line runs between the points (3, 4) and (6, 7) on a coordinate grid. What is the length of the line?",
       "options": [
-        "12196100",
-        "6098050",
-        "6195121",
-        "6234945"
+        "3",
+        "4.50",
+        "5.24",
+        "4.24"
       ],
-      "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 2505 : 2489 and Q : R = 2489 : 2450 give P : Q : R = 6234945 : 6195121 : 6098050.\\nSo any solution is (6234945k, 6195121k, 6098050k) with total 18528116k.\\nP = 6234945k must be at least 2505, so k is at least 0.0004, and the smallest integer k is 1.\\nThat gives P = 6234945, Q = 6195121, R = 6098050, and the total 18528116 x 1 = 18528116 is a multiple of 18528116 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "Length comes from the distance formula: the square root of (6 - 3)^2 + (7 - 4)^2.\nThe differences are 3 and 3, so the sum of squares is 9 + 9 = 18.\nThe square root of 18 is 4.24.\n3 is the mean of the differences, not a length.",
       "tags": "Coordinate Geometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Difference the coordinates, square, add, then take the root.",
       "trap": "Do not use the normal line."
     },
     "koz-qa-10": {
@@ -54562,17 +54562,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Trigonometry",
       "difficulty": "Hard",
-      "prompt": "Consider three lengths P, Q and R. They satisfy all of these conditions: P : Q = 3245 : 3229, Q : R = 3229 : 3190, P is at least 3245, and P + Q + R is a multiple of 31205056. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "In a right triangle one acute angle measures 45 degrees. What is the tangent of that angle?",
       "options": [
-        "10300510",
-        "10426441",
-        "10478105",
-        "20601020"
+        "0.71",
+        "1.71",
+        "0.50",
+        "1"
       ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 3245 : 3229 and Q : R = 3229 : 3190 give P : Q : R = 10478105 : 10426441 : 10300510.\\nSo any solution is (10478105k, 10426441k, 10300510k) with total 31205056k.\\nP = 10478105k must be at least 3245, so k is at least 0.0003, and the smallest integer k is 1.\\nThat gives P = 10478105, Q = 10426441, R = 10300510, and the total 31205056 x 1 = 31205056 is a multiple of 31205056 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "For 45 degrees the standard values are sin = 0.71 and cos = 0.71.\ntan is sin / cos = 0.71 / 0.71 = 1.\n0.71 is the sine and 0.71 the cosine; tan is their quotient.",
       "tags": "Trigonometry",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "tan is sine over cosine; use the standard values.",
       "trap": "Do not assume cos2θ is positive."
     },
     "koz-qa-11": {
@@ -54581,17 +54581,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Matrices & Determinants",
       "difficulty": "Hard",
-      "prompt": "Consider three entries P, Q and R. They satisfy all of these conditions: P : Q = 839 : 835, Q : R = 3340 : 3301, P is at least 3356, and P + Q + R is a multiple of 8347495. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A matrix A has first row (1, 2) and second row (1, 3). What is the determinant of A?",
       "options": [
-        "5512670",
-        "2756335",
-        "2788900",
-        "2802260"
+        "-1",
+        "1",
+        "5",
+        "2"
       ],
       "answer": 1,
-      "explanation": "Chaining the ratios: P : Q = 839 : 835 and Q : R = 3340 : 3301 give P : Q : R = 2802260 : 2788900 : 2756335.\\nSo any solution is (2802260k, 2788900k, 2756335k) with total 8347495k.\\nP = 2802260k must be at least 3356, so k is at least 0.0012, and the smallest integer k is 1.\\nThat gives P = 2802260, Q = 2788900, R = 2756335, and the total 8347495 x 1 = 8347495 is a multiple of 8347495 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "For a 2x2 matrix the determinant is ad - bc.\nHere that is 1 x 3 - 2 x 1 = 3 - 2 = 1.\n5 adds the cross-products instead of subtracting them.",
       "tags": "Matrices & Determinants",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "For 2x2, subtract the off-diagonal product from the main one.",
       "trap": "Do not multiply every entry by 10."
     },
     "koz-qa-12": {
@@ -54600,17 +54600,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Progressions",
       "difficulty": "Hard",
-      "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 543 : 539, Q : R = 2156 : 2117, P is at least 2172, and P + Q + R is a multiple of 3473855. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "The first six terms of an arithmetic progression are 3, 7, 11, 15, 19, 23. Working from the common difference, what term comes next?",
       "options": [
-        "1141063",
-        "1162084",
-        "1170708",
-        "2282126"
+        "25",
+        "46",
+        "27",
+        "31"
       ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 543 : 539 and Q : R = 2156 : 2117 give P : Q : R = 1170708 : 1162084 : 1141063.\\nSo any solution is (1170708k, 1162084k, 1141063k) with total 3473855k.\\nP = 1170708k must be at least 2172, so k is at least 0.0019, and the smallest integer k is 1.\\nThat gives P = 1170708, Q = 1162084, R = 1141063, and the total 3473855 x 1 = 3473855 is a multiple of 3473855 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 2,
+      "explanation": "The common difference is 7 - 3 = 4, which holds throughout the list.\nThe seventh term is the sixth plus the difference: 23 + 4 = 27.\n46 doubles the last term, which is right only for a geometric progression with ratio 2.",
       "tags": "Progressions|Algebra",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Find the common difference first, then add it to the last term.",
       "trap": "Do not square the sum 12."
     },
     "koz-qa-13": {
@@ -54714,17 +54714,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Quadratic Equations",
       "difficulty": "Hard",
-      "prompt": "Consider three quantities P, Q and R, all counted in the same units and all greater than zero. They satisfy all of these conditions: P : Q = 6279 : 6263, Q : R = 6263 : 6224, P is at least 6279, and P + Q + R is a multiple of 117531458. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A quadratic in x has exactly two roots, 3 and 8. Without expanding it into its standard form, what is the sum of those two roots?",
       "options": [
-        "38980912",
-        "39225169",
-        "39325377",
-        "77961824"
+        "24",
+        "-11",
+        "35",
+        "11"
       ],
-      "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 6279 : 6263 and Q : R = 6263 : 6224 give P : Q : R = 39325377 : 39225169 : 38980912.\\nSo any solution is (39325377k, 39225169k, 38980912k) with total 117531458k.\\nP = 39325377k must be at least 6279, so k is at least 0.0002, and the smallest integer k is 1.\\nThat gives P = 39325377, Q = 39225169, R = 38980912, and the total 117531458 x 1 = 117531458 is a multiple of 117531458 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 3,
+      "explanation": "A quadratic with roots 3 and 8 factors as (x - 3)(x - 8) = x^2 - 11x + 24.\nThe coefficient of x is minus the sum of the roots, so the sum is 3 + 8 = 11.\n24 is the product of the roots, which is the constant term.",
       "tags": "Quadratic Equations",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Sum of roots = -b/a; product = c/a.",
       "trap": "Do not take the reciprocal of the sum."
     },
     "koz-qa-19": {
@@ -54733,17 +54733,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Permutations & Combinations",
       "difficulty": "Hard",
-      "prompt": "Consider three shelves holding P, Q and R books. They satisfy all of these conditions: P : Q = 975 : 967, Q : R = 1934 : 1895, P is at least 1950, and P + Q + R is a multiple of 5588293. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "From a panel of 8 candidates, a committee of 5 is to be chosen. In how many ways can the committee be formed?",
       "options": [
-        "1885650",
-        "3664930",
-        "1832465",
-        "1870178"
+        "280",
+        "40",
+        "56",
+        "6720"
       ],
       "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 975 : 967 and Q : R = 1934 : 1895 give P : Q : R = 1885650 : 1870178 : 1832465.\\nSo any solution is (1885650k, 1870178k, 1832465k) with total 5588293k.\\nP = 1885650k must be at least 1950, so k is at least 0.0010, and the smallest integer k is 1.\\nThat gives P = 1885650, Q = 1870178, R = 1832465, and the total 5588293 x 1 = 5588293 is a multiple of 5588293 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "The order of the members does not matter, so this is a combination: C(8, 5).\nC(8, 5) = 8! / (5! x 3!) = 56.\n6720 is the number of ordered selections; dividing by the 5! = 120 orderings of each committee gives 56.",
       "tags": "Permutations & Combinations",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Choosing without order is a combination: divide by r!.",
       "trap": "Do not use 7! for circular arrangements."
     },
     "koz-qa-20": {
@@ -54771,17 +54771,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Geometry",
       "difficulty": "Hard",
-      "prompt": "Consider the three angles of a triangle, P, Q and R (in degrees). They satisfy all of these conditions: P : Q = 457 : 449, Q : R = 898 : 859, P is at least 914, and P + Q + R is a multiple of 1199279. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "A closed cylindrical drum stands 6 cm high and its base has a radius of 10 cm. Taking pi as 22/7, what is the total surface area of the drum, in square centimetres?",
       "options": [
-        "403202",
-        "410386",
-        "771382",
-        "385691"
+        "1885.71 cubic cm",
+        "1320 sq cm",
+        "1005.71 sq cm",
+        "377.14 sq cm"
       ],
-      "answer": 3,
-      "explanation": "Chaining the ratios: P : Q = 457 : 449 and Q : R = 898 : 859 give P : Q : R = 410386 : 403202 : 385691.\\nSo any solution is (410386k, 403202k, 385691k) with total 1199279k.\\nP = 410386k must be at least 914, so k is at least 0.0022, and the smallest integer k is 1.\\nThat gives P = 410386, Q = 403202, R = 385691, and the total 1199279 x 1 = 1199279 is a multiple of 1199279 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 2,
+      "explanation": "Total surface area is the curved surface plus the two circular ends.\nCurved surface = 2 x (22/7) x 10 x 6 = 377.14 sq cm.\nEach end = (22/7) x 10 x 10 = 314.29 sq cm, and there are two.\nTotal = 377.14 + 2 x 314.29 = 1005.71 sq cm.\n1885.71 is the volume: a solid measure, not an area.",
       "tags": "Geometry|Algebra",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "A closed cylinder has two circular ends; an open one has none.",
       "trap": "Do not assume sides are integers without checking.",
       "_paper": "kozhikode-01"
     },
@@ -54791,17 +54791,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Number System",
       "difficulty": "Hard",
-      "prompt": "Consider three numbers P, Q and R written on a board. They satisfy all of these conditions: P : Q = 605 : 597, Q : R = 398 : 385, P is at least 1210, and P + Q + R is a multiple of 708241. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "What is the smallest integer greater than 1211 that leaves a remainder of 6 when divided by 14 and a remainder of 8 when divided by 18?",
       "options": [
-        "229845",
-        "237606",
-        "240790",
-        "459690"
+        "1322",
+        "1323",
+        "1290",
+        "1211"
       ],
       "answer": 0,
-      "explanation": "Chaining the ratios: P : Q = 605 : 597 and Q : R = 398 : 385 give P : Q : R = 240790 : 237606 : 229845.\\nSo any solution is (240790k, 237606k, 229845k) with total 708241k.\\nP = 240790k must be at least 1210, so k is at least 0.0050, and the smallest integer k is 1.\\nThat gives P = 240790, Q = 237606, R = 229845, and the total 708241 x 1 = 708241 is a multiple of 708241 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "explanation": "A number leaving remainder 6 on division by 14 has the form 14k + 6.\nTesting upward from 1211, the first value that also leaves remainder 8 on division by 18 is 1322.\nCheck: 1322 = 14 x 94 + 6, and 1322 = 18 x 73 + 8.\nBy the Chinese remainder theorem the solutions repeat every 252, so no larger value is the least one.",
       "tags": "Number System",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Write each condition as a congruence, then search once.",
       "trap": "Do not confuse 12 divisors with divisible by 12."
     },
     "koz-qa-23": {
@@ -54830,17 +54830,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Progressions",
       "difficulty": "Hard",
-      "prompt": "Consider three terms P, Q and R of a sequence. They satisfy all of these conditions: P : Q = 1123 : 1115, Q : R = 2230 : 2191, P is at least 2246, and P + Q + R is a multiple of 7433705. If P + Q + R is the smallest total satisfying every condition, what is R?",
+      "prompt": "The first six terms of an arithmetic progression are 4, 9, 14, 19, 24, 29. Working from the common difference, what term comes next?",
       "options": [
-        "2504290",
-        "4885930",
-        "2442965",
-        "2486450"
+        "58",
+        "34",
+        "39",
+        "32"
       ],
-      "answer": 2,
-      "explanation": "Chaining the ratios: P : Q = 1123 : 1115 and Q : R = 2230 : 2191 give P : Q : R = 2504290 : 2486450 : 2442965.\\nSo any solution is (2504290k, 2486450k, 2442965k) with total 7433705k.\\nP = 2504290k must be at least 2246, so k is at least 0.0009, and the smallest integer k is 1.\\nThat gives P = 2504290, Q = 2486450, R = 2442965, and the total 7433705 x 1 = 7433705 is a multiple of 7433705 as required.\\nTaking k one lower would put P at 0, below the stated minimum.",
+      "answer": 1,
+      "explanation": "The common difference is 9 - 4 = 5, which holds throughout the list.\nThe seventh term is the sixth plus the difference: 29 + 5 = 34.\n58 doubles the last term, which is right only for a geometric progression with ratio 2.",
       "tags": "Progressions",
-      "shortcut": "Chain the ratios, then impose the bound on the smallest share.",
+      "shortcut": "Find the common difference first, then add it to the last term.",
       "trap": "Do not add 19 terms numerically."
     },
     "koz-qa-25": {

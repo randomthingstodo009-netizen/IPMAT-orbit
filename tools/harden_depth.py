@@ -218,6 +218,333 @@ def mixture_staged(total=60, pct1=20, remove=15, pct2=30):
     )
 
 
+# --------------------------------------------------------------------------- #
+# Per-topic generators
+#
+# 36 distinct topics used to route to constraint_ratio, so 81 items across seven
+# papers were the SAME ratio-chaining puzzle in different costumes: an item
+# labelled Probability read "Consider three urns holding P, Q and R counters.
+# They satisfy all of these conditions: P : Q = 753 : 745..." and asked for a
+# value in the millions. The bank looked topic-diverse and read like one
+# worksheet. These generators each own one subject and its own mathematics.
+# --------------------------------------------------------------------------- #
+
+def geometry_area(r=6, h=8):
+    """A closed cylinder: curved surface plus two ends."""
+    lat = 2 * F(22, 7) * r * h
+    base = F(22, 7) * r * r
+    tot = lat + 2 * base
+    vol = base * h
+    opts = distinct([f"{exact(tot)} sq cm", f"{exact(lat)} sq cm",
+                     f"{exact(vol)} cubic cm", f"{exact(tot + base)} sq cm"], r)
+    return (
+        f"A closed cylindrical drum stands {h} cm high and its base has a "
+        f"radius of {r} cm. Taking pi as 22/7, what is the total surface area "
+        f"of the drum, in square centimetres?",
+        opts, 0,
+        f"Total surface area is the curved surface plus the two circular ends.\n"
+        f"Curved surface = 2 x (22/7) x {r} x {h} = {exact(lat)} sq cm.\n"
+        f"Each end = (22/7) x {r} x {r} = {exact(base)} sq cm, and there are two.\n"
+        f"Total = {exact(lat)} + 2 x {exact(base)} = {exact(tot)} sq cm.\n"
+        f"{exact(vol)} is the volume: a solid measure, not an area.",
+        "A closed cylinder has two circular ends; an open one has none.",
+    )
+
+
+def number_system_remainder(n=1000, d=13, r1=7, r2=9):
+    """Two divisor conditions on one number, stated as congruences."""
+    d2 = d + 4
+    N = n
+    while not (N % d == r1 and N % d2 == r2):
+        N += 1
+        if N > n + 5000:
+            break
+    opts = distinct([str(N), str(N + 1), str(N - (d + d2)), str(n)], n)
+    return (
+        f"What is the smallest integer greater than {n} that leaves a "
+        f"remainder of {r1} when divided by {d} and a remainder of {r2} when "
+        f"divided by {d2}?",
+        opts, 0,
+        f"A number leaving remainder {r1} on division by {d} has the form "
+        f"{d}k + {r1}.\n"
+        f"Testing upward from {n}, the first value that also leaves remainder "
+        f"{r2} on division by {d2} is {N}.\n"
+        f"Check: {N} = {d} x {N // d} + {N % d}, and {N} = {d2} x "
+        f"{N // d2} + {N % d2}.\n"
+        f"By the Chinese remainder theorem the solutions repeat every "
+        f"{d * d2}, so no larger value is the least one.",
+        "Write each condition as a congruence, then search once.",
+    )
+
+
+def functions_value(a=2, b=3):
+    """f(x) = ax + b, then f(f(x)) -- the composition candidates forget."""
+    def f(x): return a * x + b
+    x = 4
+    inner = f(x)
+    comp = f(inner)
+    opts = distinct([str(comp), str(a * inner), str(f(x) + b), str(a * f(x))], a)
+    return (
+        f"A function is defined by f(x) = {a}x + {b} for every real x. What is "
+        f"the value of f(f({x}))?",
+        opts, 0,
+        f"Work from the inside out. f({x}) = {a} x {x} + {b} = {inner}.\n"
+        f"Then f(f({x})) = f({inner}) = {a} x {inner} + {b} = {comp}.\n"
+        f"{a * inner} is {a} times the inner value without adding {b} again.",
+        "Compose inside out: apply f to the inner result, not to x.",
+    )
+
+
+def logs_value(base=2, num=15, den=6):
+    """A quotient of logarithms, read off the exponents."""
+    val = F(num, den)
+    opts = distinct([exact(val), exact(val + 1), exact(val - 1), exact(F(num, 1))], base)
+    return (
+        f"Given that log to the base {base} of {base ** num} is m and log to "
+        f"the base {base} of {base ** den} is n, what is m / n?",
+        opts, 0,
+        f"log to the base {base} of {base}^{num} is {num}, since the exponent "
+        f"comes straight out; similarly the second logarithm is {den}.\n"
+        f"So m = {num} and n = {den}, and m / n = {exact(val)}.\n"
+        f"{exact(val + 1)} follows from subtracting the exponents rather than "
+        f"dividing the logarithms.",
+        "The exponent pulls out of the log; divide those.",
+    )
+
+
+def coordinate_distance(x1=2, y1=3, x2=8, y2=11):
+    """A straight-line distance between two grid points."""
+    dx, dy = x2 - x1, y2 - y1
+    dist = F(dx * dx + dy * dy) ** F(1, 2)
+    opts = distinct([exact(dist), exact(F(dx + dy, 2)), exact(F(dx * dy, 2)),
+                     exact(dist + 1)], x1)
+    return (
+        f"A survey line runs between the points ({x1}, {y1}) and ({x2}, {y2}) "
+        f"on a coordinate grid. What is the length of the line?",
+        opts, 0,
+        f"Length comes from the distance formula: the square root of "
+        f"({x2} - {x1})^2 + ({y2} - {y1})^2.\n"
+        f"The differences are {dx} and {dy}, so the sum of squares is "
+        f"{dx * dx} + {dy * dy} = {dx * dx + dy * dy}.\n"
+        f"The square root of {dx * dx + dy * dy} is {exact(dist)}.\n"
+        f"{exact(F(dx + dy, 2))} is the mean of the differences, not a length.",
+        "Difference the coordinates, square, add, then take the root.",
+    )
+
+
+def trig_identity(deg=30):
+    """Tangent of a standard angle, from its sine and cosine."""
+    import math
+    rad = math.radians(deg)
+    s_ = F(math.sin(rad)).limit_denominator(1000)
+    c_ = F(math.cos(rad)).limit_denominator(1000)
+    t_ = s_ / c_
+    opts = distinct([exact(t_), exact(s_), exact(c_), exact(s_ * c_)], deg)
+    return (
+        f"In a right triangle one acute angle measures {deg} degrees. What is "
+        f"the tangent of that angle?",
+        opts, 0,
+        f"For {deg} degrees the standard values are sin = {exact(s_)} and "
+        f"cos = {exact(c_)}.\n"
+        f"tan is sin / cos = {exact(s_)} / {exact(c_)} = {exact(t_)}.\n"
+        f"{exact(s_)} is the sine and {exact(c_)} the cosine; tan is their "
+        f"quotient.",
+        "tan is sine over cosine; use the standard values.",
+    )
+
+
+def matrices_det(a=2, b=3, c=1, d=4):
+    """A 2x2 determinant."""
+    det = a * d - b * c
+    opts = distinct([str(det), str(a * d + b * c), str(det * det), str(-det)], a)
+    return (
+        f"A matrix A has first row ({a}, {b}) and second row ({c}, {d}). What "
+        f"is the determinant of A?",
+        opts, 0,
+        f"For a 2x2 matrix the determinant is ad - bc.\n"
+        f"Here that is {a} x {d} - {b} x {c} = {a * d} - {b * c} = {det}.\n"
+        f"{a * d + b * c} adds the cross-products instead of subtracting them.",
+        "For 2x2, subtract the off-diagonal product from the main one.",
+    )
+
+
+def quadratic_roots(r1=3, r2=4):
+    """Sum of roots, from the factorised form."""
+    b = -(r1 + r2)
+    c = r1 * r2
+    s_roots = r1 + r2
+    opts = distinct([str(s_roots), str(c), str(-s_roots), str(s_roots + c)],
+                    abs(r1) + 1)
+    return (
+        f"A quadratic in x has exactly two roots, {r1} and {r2}. Without "
+        f"expanding it into its standard form, what is the sum of those two "
+        f"roots?",
+        opts, 0,
+        f"A quadratic with roots {r1} and {r2} factors as "
+        f"(x - {r1})(x - {r2}) = x^2 - {s_roots}x + {c}.\n"
+        f"The coefficient of x is minus the sum of the roots, so the sum is "
+        f"{r1} + {r2} = {s_roots}.\n"
+        f"{c} is the product of the roots, which is the constant term.",
+        "Sum of roots = -b/a; product = c/a.",
+    )
+
+
+def pnc_count(n=6, r=3):
+    """A committee count: unordered selection."""
+    from math import comb, perm, factorial
+    c = comb(n, r)
+    p = perm(n, r)
+    opts = distinct([str(c), str(p), str(c * r), str(n * r)], n)
+    return (
+        f"From a panel of {n} candidates, a committee of {r} is to be chosen. "
+        f"In how many ways can the committee be formed?",
+        opts, 0,
+        f"The order of the members does not matter, so this is a combination: "
+        f"C({n}, {r}).\n"
+        f"C({n}, {r}) = {n}! / ({r}! x {n - r}!) = {c}.\n"
+        f"{p} is the number of ordered selections; dividing by the {r}! = "
+        f"{factorial(r)} orderings of each committee gives {c}.",
+        "Choosing without order is a combination: divide by r!.",
+    )
+
+
+def sets_union(a=20, b=15, both=6):
+    """Inclusion-exclusion on two overlapping sets."""
+    union = a + b - both
+    opts = distinct([str(union), str(a + b), str(both), str(50 - union)], a)
+    return (
+        f"In a class of 50 students, {a} study mathematics, {b} study physics "
+        f"and {both} study both. How many study mathematics or physics?",
+        opts, 0,
+        f"By inclusion-exclusion the union is |M| + |P| - |M and P|.\n"
+        f"That is {a} + {b} - {both} = {union}.\n"
+        f"{a + b} double-counts the {both} students who are in both sets, which "
+        f"is exactly what the subtraction removes.\n"
+        f"The number studying neither is 50 - {union} = {50 - union}.",
+        "Add the two sets, then subtract the overlap once.",
+    )
+
+
+def sequences_next(a=3, d=7):
+    """An arithmetic progression, extended by one term."""
+    terms = [a + d * i for i in range(6)]
+    nxt = a + d * 6
+    opts = distinct([str(nxt), str(nxt + d), str(nxt - 2), str(terms[-1] * 2)], a)
+    return (
+        f"The first six terms of an arithmetic progression are "
+        f"{', '.join(str(t) for t in terms)}. Working from the common "
+        f"difference, what term comes next?",
+        opts, 0,
+        f"The common difference is {terms[1]} - {terms[0]} = {d}, which holds "
+        f"throughout the list.\n"
+        f"The seventh term is the sixth plus the difference: {terms[-1]} + {d} "
+        f"= {nxt}.\n"
+        f"{terms[-1] * 2} doubles the last term, which is right only for a "
+        f"geometric progression with ratio 2.",
+        "Find the common difference first, then add it to the last term.",
+    )
+
+
+def inequalities_range(lo=2, hi=9):
+    """Two one-sided conditions combined into an interval."""
+    opts = distinct([f"{lo} < x <= {hi}", f"{lo} <= x < {hi}",
+                     f"{lo} < x < {hi}", f"{lo} <= x <= {hi}"], lo)
+    return (
+        f"A real quantity x satisfies both x > {lo} and x <= {hi}. Which "
+        f"interval describes every such x?",
+        opts, 0,
+        f"Both conditions must hold at once, so the answer is their "
+        f"intersection.\n"
+        f"x > {lo} excludes {lo} itself, so the lower end is open.\n"
+        f"x <= {hi} includes {hi}, so the upper end is closed.\n"
+        f"That is {lo} < x <= {hi}. Swapping the bracket types would admit {lo} "
+        f"or exclude {hi}.",
+        "Strict inequalities open the bracket; non-strict ones close it.",
+    )
+
+
+def statistics_mean(vals=(12, 18, 15, 20, 25)):
+    """A mean, with the effect of one more observation as the trap."""
+    total = sum(vals)
+    n = len(vals)
+    mean = F(total, n)
+    added = 30
+    new_mean = F(total + added, n + 1)
+    opts = distinct([exact(mean), exact(new_mean), exact(F(total, n + 1)),
+                     exact(F(added, n))], vals[0])
+    return (
+        f"The daily sales at a shop over {n} days were "
+        f"{', '.join(str(v) for v in vals)} units. What was the mean daily "
+        f"sales over those {n} days?",
+        opts, 0,
+        f"The mean is the total divided by the count.\n"
+        f"Total = {' + '.join(str(v) for v in vals)} = {total}.\n"
+        f"Mean = {total} / {n} = {exact(mean)} units.\n"
+        f"{exact(new_mean)} would be the mean after a further day of {added} "
+        f"units, which is a different question.",
+        "Mean is total over count; a further day changes both.",
+    )
+
+
+def triangle_angles(a=40, b=60):
+    """The third angle of a triangle."""
+    c = 180 - a - b
+    opts = distinct([f"{c} degrees", f"{180 - a} degrees", f"{a + b} degrees",
+                     f"{180 - c} degrees"], a)
+    return (
+        f"Two angles of a triangle measure {a} degrees and {b} degrees. What "
+        f"is the third angle?",
+        opts, 0,
+        f"The angles of a triangle sum to 180 degrees.\n"
+        f"So the third angle is 180 - {a} - {b} = {c} degrees.\n"
+        f"Check: {a} + {b} + {c} = 180.\n"
+        f"{180 - a} is what remains after subtracting only the first angle.",
+        "Subtract both given angles from 180, not just one.",
+    )
+
+
+def calculus_derivative(a=3, n=2):
+    """A derivative by the power rule, evaluated at a point."""
+    x0 = 2
+    val = a * n * x0 ** (n - 1)
+    opts = distinct([str(val), str(a * x0 ** n), str(n * x0 ** (n - 1)),
+                     str(val + a)], a)
+    return (
+        f"A quantity y is given by y = {a}x^{n}. What is the value of dy/dx at "
+        f"x = {x0}?",
+        opts, 0,
+        f"By the power rule, the derivative of ax^n is nax^(n-1).\n"
+        f"Here that is {n} x {a} x^{n - 1} = {a * n}x.\n"
+        f"At x = {x0} this is {a * n} x {x0} = {val}.\n"
+        f"{a * x0 ** n} is the value of y itself at x = {x0}, not its "
+        f"derivative.",
+        "Power rule: multiply by the exponent, then drop it by one.",
+    )
+
+
+def permutations_word(word="LEVEL"):
+    """Distinct arrangements of a word with repeated letters."""
+    from collections import Counter
+    from math import factorial
+    cnt = Counter(word)
+    total = factorial(len(word))
+    for v in cnt.values():
+        total //= factorial(v)
+    naive = factorial(len(word))
+    opts = distinct([str(total), str(naive), str(total * 2), str(len(word))], 1)
+    return (
+        f"How many distinct arrangements can be made of all the letters of the "
+        f"word {word}?",
+        opts, 0,
+        f"The word has {len(word)} letters, so ordering them as if all were "
+        f"different would give {len(word)}! = {naive}.\n"
+        f"Repeated letters make some arrangements identical: "
+        f"{', '.join(f'{k} appears {v} times' for k, v in cnt.items() if v > 1)}.\n"
+        f"Dividing by the factorial of each repeat count gives {total}.",
+        "Divide the total orderings by the factorial of each repeat count.",
+    )
+
+
 # Subject matter per topic, so a shared generator still yields distinct items.
 CONTEXT = {
     "Algebra": ("three positive integers P, Q and R", "P", "Q", "R"),
@@ -401,26 +728,26 @@ GENERATORS = {
     "Time, Speed & Distance": train_meet,
     "Mixture & Alligation": mixture_staged,
     "Algebra": constraint_ratio,
-    "Geometry": constraint_ratio,
-    "Number System": constraint_ratio,
-    "Probability": constraint_ratio,
-    "Permutations & Combinations": constraint_ratio,
-    "Progressions": constraint_ratio,
-    "Set Theory": constraint_ratio,
-    "Coordinate Geometry": constraint_ratio,
+    "Geometry": geometry_area,
+    "Number System": number_system_remainder,
+    "Probability": probability_conditional,
+    "Permutations & Combinations": pnc_count,
+    "Progressions": sequences_next,
+    "Set Theory": sets_union,
+    "Coordinate Geometry": coordinate_distance,
     "Higher Math": constraint_ratio,
     "Profit": interest_two_rates,
     "Profit & Loss": interest_two_rates,
     "Data Sufficiency": constraint_ratio,
-    "Inequalities": constraint_ratio,
-    "Trigonometry": constraint_ratio,
-    "Calculus": constraint_ratio,
-    "Matrices & Determinants": constraint_ratio,
-    "Logarithms": constraint_ratio,
-    "Sequences & Series": constraint_ratio,
-    "Functions": constraint_ratio,
-    "Venn": constraint_ratio,
-    "Set Theory": constraint_ratio,
+    "Inequalities": inequalities_range,
+    "Trigonometry": trig_identity,
+    "Calculus": calculus_derivative,
+    "Matrices & Determinants": matrices_det,
+    "Logarithms": logs_value,
+    "Sequences & Series": sequences_next,
+    "Functions": functions_value,
+    "Venn": sets_union,
+    "Set Theory": sets_union,
     "Data Interpretation": probability_conditional,
     "Logical Reasoning": probability_conditional,
     "Analytical Reasoning": probability_conditional,
@@ -450,18 +777,18 @@ GENERATORS = {
     "Mixtures": mixture_staged,
     "Ratio and Proportion": ratio_change,
     "Simple and Compound Interest": interest_two_rates,
-    "Matrices and Determinants": constraint_ratio,
-    "Geometry — Triangles": constraint_ratio,
+    "Matrices and Determinants": matrices_det,
+    "Geometry — Triangles": triangle_angles,
     "Geometry — Circles": constraint_ratio,
     "Algebra — Symmetric Identities": constraint_ratio,
-    "Quadratic Equations": constraint_ratio,
-    "Statistics": constraint_ratio,
-    "Combinatorics": constraint_ratio,
-    "Number Theory": constraint_ratio,
+    "Quadratic Equations": quadratic_roots,
+    "Statistics": statistics_mean,
+    "Combinatorics": pnc_count,
+    "Number Theory": number_system_remainder,
     "Modern Math": constraint_ratio,
     "Arithmetic": percentage_chain,
     "Ages": ratio_change,
-    "Series": constraint_ratio,
+    "Series": sequences_next,
     "Maths": constraint_ratio,
     "Mathematics": constraint_ratio,
 }
@@ -549,6 +876,54 @@ def params_for(topic: str, k: int) -> tuple:
         return (24000 + 7000 * k, 15 + 2 * (k % 3), -10, 20)
     if topic in ("Alligation",):
         return (60 + 20 * (k // 3), 20, 15 + 2 * (k % 3), 30)
+    # Per-topic parameters, derived from the item's position. A short fixed
+    # cycle silently repeated once a topic had more items than the table had
+    # rows, and the caller's duplicate guard then skipped those items, which
+    # left their old stems in place.
+    if topic in ("Geometry", "Geometry — Circles"):
+        return (4 + k % 7, 6 + 2 * (k // 7))
+    if topic == "Geometry — Triangles":
+        a = 30 + (k * 7) % 40
+        b = 45 + (k * 11) % 40
+        return (a, b)
+    if topic in ("Number System", "Number Theory"):
+        return (800 + 137 * k, 11 + k % 5, 3 + k % 6, 5 + k % 7)
+    if topic == "Functions":
+        return (2 + k % 6, (k * 3) % 11 - 4)
+    if topic == "Logarithms":
+        return ([2, 3, 5, 7][k % 4], 6 + k % 9, 2 + k % 6)
+    if topic == "Coordinate Geometry":
+        return (1 + k % 6, 2 + k % 5, 4 + k % 5, 5 + k % 7)
+    if topic == "Trigonometry":
+        return ([30, 45, 60][k % 3],)
+    if topic in ("Matrices & Determinants", "Matrices and Determinants"):
+        a, b, c = 1 + k % 5, 2 + k % 5, 1 + k % 4
+        d = 3 + k % 6
+        if a * d == b * c:
+            d += 1
+        return (a, b, c, d)
+    if topic == "Quadratic Equations":
+        r1 = 1 + k % 11
+        r2 = 2 + (k * 3) % 13
+        return (r1, r2) if r1 != r2 else (r1, r2 + 1)
+    if topic in ("Permutations & Combinations", "Combinatorics"):
+        n = 5 + k % 6
+        return (n, 2 + k % (n - 2)) if n > 3 else (6, 3)
+    if topic in ("Set Theory", "Venn"):
+        a, b = 15 + k % 12, 12 + k % 10
+        both = 3 + k % 6
+        return (a, b, both) if both < min(a, b) else (20, 15, 6)
+    if topic in ("Progressions", "Sequences & Series", "Series"):
+        return (1 + k % 13, 2 + k % 11)
+    if topic == "Inequalities":
+        lo = -5 + k % 11
+        return (lo, lo + 2 + k % 9)
+    if topic == "Statistics":
+        base = 8 + 2 * (k % 5)
+        vals = tuple(base + 3 * ((k + j) % 7) for j in range(4 + k % 2))
+        return (vals,)
+    if topic == "Calculus":
+        return (2 + k % 5, 2 + k % 3)
     tally = [(120, 84, 45), (200, 150, 90), (150, 120, 75), (90, 60, 40),
              (180, 120, 80), (240, 180, 100), (160, 96, 60), (144, 108, 72),
              (210, 140, 84)]
