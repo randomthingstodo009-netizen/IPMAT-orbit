@@ -65,6 +65,15 @@ jobs:
           print("standard gate: 0 flagged")
           PY
 
+      # level_gate holds the 31 practice sets to their area's bar; this holds
+      # every question in the bank to its own subject's bar. The ceiling is the
+      # number that remain after the pass described in tools/raise_standard.py:
+      # 111 number-system items the paper itself asks bare, 78 compact but
+      # situational arithmetic items, and a handful of others. A later edit that
+      # adds a thin question raises this number and fails here.
+      - name: Every bank question meets its own subject's paper standard
+        run: python3 tools/bank_standard.py --assert-max 202
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.

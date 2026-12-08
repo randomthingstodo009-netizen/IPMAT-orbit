@@ -94,7 +94,21 @@ SUBJECT_OF_TOPIC = (
     (r"data interpretation", "Data Interpretation"),
 )
 
-MIN_BASELINE = 4
+# Subjects whose real median rests on too few questions to set a bar. Mensuration
+# has only four previous-year questions and all four are long situational
+# recasts, so its 57-word median says more about those four than about
+# mensuration; eight is the smallest sample this file will draw a bar from.
+MIN_BASELINE = 8
+
+# Where a subject's sample is too small, it is measured against this instead.
+FALLBACK_SUBJECT = {
+    "Mensuration": "Geometry",
+    "Number theory": "Number System",
+    "Progression & Series": "Sequences & Series",
+    "Time, Speed & Distance": "Speed Time & Distance",
+    "Ratio, Proportion & Variation": "Ratio & Proportion",
+    "Logical Reasoning": "Data Interpretation",
+}
 
 
 def load(path=DATA):
@@ -180,6 +194,8 @@ def audit(data=None):
         if qid in real:
             continue
         subject = subject_for(item)
+        if subject is not None and subject not in base:
+            subject = FALLBACK_SUBJECT.get(subject)
         if subject is None or subject not in base:
             unmapped[item.get("topic") or "?"] += 1
             continue
@@ -208,6 +224,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", action="store_true", help="list every short item")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--assert-max", type=int, default=None, metavar="N",
+                    help="exit 1 if more than N items fall below their floor, so a "
+                         "later edit cannot quietly add thin questions")
     args = ap.parse_args()
 
     res = audit()
@@ -235,6 +254,13 @@ def main():
         for item in sorted(short, key=lambda i: (i["subject"], i["words"])):
             print(f"  [{item['words']:2d}w / floor {item['floor']:4.1f}] {item['id']:18s} "
                   f"{item['subject'][:18]:18s} {item['prompt'][:80]}")
+
+    if args.assert_max is not None:
+        if len(short) > args.assert_max:
+            print(f"\nFAIL: {len(short)} items below their subject's floor, "
+                  f"ceiling is {args.assert_max}")
+            return 1
+        print(f"\nbelow floor: {len(short)} (ceiling {args.assert_max}) — OK")
     return 0
 
 
