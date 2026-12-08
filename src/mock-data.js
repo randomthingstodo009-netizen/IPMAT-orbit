@@ -371,20 +371,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "roh-qa-02",
       "section": "QA",
       "qtype": "mcq",
-      "topic": "Time & Work",
-      "difficulty": "exam-plus",
-      "prompt": "A+B finish a job in 12 days, B+C in 15 days and C+A in 20 days. How many days does A alone take?",
+      "topic": "Arithmetic — Time & Work",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "Three masons are being timed on a wall. A and B together lay it in 12 days, B and C together in 15 days, and C and A together in 20 days. The site supervisor is deciding whether to bring in a fourth mason and first wants to know how long mason A would take on his own. How long does A alone take?",
       "options": [
-        "40",
-        "30",
-        "24",
-        "36"
+        "30 days",
+        "60 days",
+        "20 days",
+        "24 days"
       ],
-      "answer": 1,
-      "explanation": "2(A+B+C)=1/12+1/15+1/20=1/5, so A+B+C=1/10. A=1/10−1/15=1/30, hence 30 days.",
-      "tags": "Time & Work",
-      "shortcut": "Add the three pair rates and halve.",
-      "trap": "Do not average the times."
+      "answer": 0,
+      "explanation": "Key Concept: Each pair gives the sum of two rates; adding all three pair-rates counts each mason twice, so half of that total is the rate of all three together.\nStep-by-Step Solution: The pair rates are 1/12, 1/15 and 1/20, summing to 1/5. Halving gives the three together at 1/10. Then A alone is 1/10 − 1/15 = 1/30, so A takes 30 days.\nShortcut: Add the three pair rates, halve, and subtract the pair that excludes the mason you want.\nExam Trap: 60 days subtracts in the wrong order and takes the reciprocal of the negative. 20 days is A and C's pair read as A alone.",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Add the three pair rates, halve, and subtract the pair that excludes the mason you want.",
+      "trap": "60 days subtracts in the wrong order and takes the reciprocal of the negative. 20 days is A and C's pair read as A alone."
     },
     "roh-qa-03": {
       "id": "roh-qa-03",
@@ -962,20 +964,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "jip-qa-03",
       "section": "QA",
       "qtype": "mcq",
-      "topic": "Time & Work",
-      "difficulty": "exam-plus",
-      "prompt": "12 men can complete a work in 15 days. After 5 days, 4 men leave. How many more days are needed to finish the work?",
+      "topic": "Arithmetic — Time & Work",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A contractor has promised a school building in stages. Twelve workers are put on the job, and at that pace they would finish in 15 days. After 5 days, 4 of the workers are pulled away to another site and the rest carry on at the same individual pace. The school asks how many further days the reduced crew needs.",
       "options": [
-        "18",
-        "20",
-        "15",
-        "12"
+        "15 days",
+        "10 days",
+        "12 days",
+        "18 days"
       ],
-      "answer": 2,
-      "explanation": "Total work=180 man-days. Work done in 5 days=60. Remaining=120. With 8 men, time=120/8=15 days.",
-      "tags": "Time & Work",
-      "shortcut": "Use man-days.",
-      "trap": "Do not use the original 12 men for the remaining work."
+      "answer": 0,
+      "explanation": "Key Concept: The job is a fixed amount of work measured in worker-days; what matters is the work already done, not the days elapsed.\nStep-by-Step Solution: The job is 12 × 15 = 180 worker-days. In 5 days the crew does 12 × 5 = 60, leaving 120 for the 8 workers who remain: 120/8 = 15 days.\nShortcut: Convert to worker-days before the crew changes size; after that the rate is simply the new crew size.\nExam Trap: 10 days divides the remaining work by the original 12 instead of by the 8 who are left. 12 days ignores the work already completed.",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "shortcut": "Convert to worker-days before the crew changes size; after that the rate is simply the new crew size.",
+      "trap": "10 days divides the remaining work by the original 12 instead of by the 8 who are left. 12 days ignores the work already completed."
     },
     "jip-qa-04": {
       "id": "jip-qa-04",
@@ -1249,20 +1253,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "jip-qa-18",
       "section": "QA",
       "qtype": "mcq",
-      "topic": "Boats & Streams",
-      "difficulty": "exam-plus",
-      "prompt": "A boat covers 12 km upstream in 2 h and 12 km downstream in 1 h. What is the speed of the stream?",
+      "topic": "Arithmetic — Speed, Time & Distance",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A ferry runs a 12 km stretch of river between two jetties. With the current behind it the crossing takes 1 hour, and against the current it takes 2 hours. The ferry company is buying a new engine and wants to know how much of the crossing time the river itself accounts for. What is the speed of the current?",
       "options": [
-        "3",
-        "2",
-        "4",
-        "6"
+        "3 km/h",
+        "6 km/h",
+        "1.5 km/h",
+        "9 km/h"
       ],
       "answer": 0,
-      "explanation": "Upstream speed=6, downstream=12. Stream=(12−6)/2=3 km/h.",
-      "tags": "Boats & Streams",
-      "shortcut": "Use half the difference of speeds.",
-      "trap": "Do not average the times."
+      "explanation": "Key Concept: Downstream speed is the ferry's own speed plus the current; upstream is the ferry's own speed minus the current, so the current is half the difference of the two speeds.\nStep-by-Step Solution: Downstream the ferry covers 12 km in 1 h, so 12 km/h; upstream, 12 km in 2 h, so 6 km/h. The current is (12 − 6)/2 = 3 km/h.\nShortcut: Halve the difference of the two speeds — the ferry's own speed is the average, the current is the gap.\nExam Trap: 6 km/h is the whole difference of the two speeds and counts the current twice in the ferry's own speed. 9 km/h is the ferry's speed, not the current's.",
+      "tags": [
+        "Arithmetic — Speed, Time & Distance"
+      ],
+      "shortcut": "Halve the difference of the two speeds — the ferry's own speed is the average, the current is the gap.",
+      "trap": "6 km/h is the whole difference of the two speeds and counts the current twice in the ferry's own speed. 9 km/h is the ferry's speed, not the current's."
     },
     "koz-qa-01": {
       "id": "koz-qa-01",
@@ -19796,17 +19802,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pct1-mcq-04",
       "topic": "Arithmetic — Percentages",
       "qtype": "mcq",
-      "prompt": "A student scored 32% and failed by 16 marks. Another scored 44% and got 32 marks above passing. Maximum marks of the exam?",
+      "prompt": "Two candidates sit the same recruitment test. One scores 32% and falls short of the qualifying mark by 16 marks; the other scores 44% and clears it by 32 marks. The recruiting board has mislaid the total and needs it before it can fix the qualifying mark. What are the paper's maximum marks?",
       "options": [
         "400",
-        "350",
-        "450",
-        "500"
+        "300",
+        "480",
+        "360"
       ],
       "answer": 0,
-      "explanation": "Key Concept: 12% gap corresponds to 16 + 32 = 48 marks.\nStep-by-Step Solution: 44% - 32% = 12% = 48 => 1% = 4 => 100% = 400.\nShortcut: 48 / 0.12 = 400 marks.\nExam Trap: Subtracting marks gap 32 - 16 = 16.",
+      "explanation": "Key Concept: The gap between the two candidates is the sum of the shortfall and the surplus, and that gap also equals the percentage difference applied to the maximum.\nStep-by-Step Solution: The marks between them are 16 + 32 = 48, which is 44% − 32% = 12% of the total. So the maximum is 48 ÷ 0.12 = 400.\nShortcut: Add the shortfall and the surplus to get the marks between the two candidates, then divide by the percentage gap.\nExam Trap: 300 divides by 16% by mistake, treating the shortfall alone as the percentage gap. 480 divides 48 by 10%, losing the 2%.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "shortcut": "Add the shortfall and the surplus to get the marks between the two candidates, then divide by the percentage gap.",
+      "trap": "300 divides by 16% by mistake, treating the shortfall alone as the percentage gap. 480 divides 48 by 10%, losing the 2%."
     },
     "pct1-mcq-05": {
       "id": "pct1-mcq-05",
@@ -21326,17 +21337,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "pl2-mcq-14",
       "topic": "Arithmetic — Profit & Loss",
       "qtype": "mcq",
-      "prompt": "A grocer cheats 10% while buying and 10% while selling using false weights. His profit %?",
+      "prompt": "A wholesale grocer is audited after complaints about his weights. When he buys, his 1,000 g pan actually holds 1,100 g of stock; when he sells, his 1,000 g pan holds only 900 g. The auditor wants the effective profit percentage before deciding on a penalty. What is it?",
       "options": [
+        "22.22%",
         "20.00%",
         "21.00%",
-        "22.22%",
-        "23.45%"
+        "11.11%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Factor = (1100 / 1000) * (1000 / 900) = 11 / 9 ≈ 1.2222 => 22.22%.\nStep-by-Step Solution: (11/9) - 1 = 2/9 ≈ 22.22%.\nShortcut: 2/9 = 22.22%.\nExam Trap: 21% (which assumes percentage of money, not false weight mechanics).",
+      "answer": 0,
+      "explanation": "Key Concept: Cheating at both ends compounds: he receives more than he pays for and delivers less than he charges for, so the two multipliers act one after the other rather than adding.\nStep-by-Step Solution: Take a cost of 1,000 g. He pays for 1,000 g and receives 1,100 g, so 1,100 g costs him ₹1,000. Selling in 900 g lots at ₹1,000 a lot brings in (1,100/900) × ₹1,000 = ₹1,222.22, a profit of ₹222.22 on ₹1,000. As a factor, 1/0.9 = 11.11% of cost, the same answer by the other route.\nShortcut: Only the selling-side shortfall has to be applied, because the buying-side gain is already inside the cost. Divide by 0.9; do not multiply by 1.1.\nExam Trap: 21% adds 10% and 10% and is the standard wrong answer: the two 10%s act on different quantities, so they compound. 20% applies the shortfall to the sale price instead of the cost.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "shortcut": "Only the selling-side shortfall has to be applied, because the buying-side gain is already inside the cost. Divide by 0.9; do not multiply by 1.1.",
+      "trap": "21% adds 10% and 10% and is the standard wrong answer: the two 10%s act on different quantities, so they compound. 20% applies the shortfall to the sale price instead of the cost."
     },
     "pl2-mcq-15": {
       "id": "pl2-mcq-15",
@@ -21564,17 +21580,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "int1-mcq-02",
       "topic": "Arithmetic — Interest (SI & CI)",
       "qtype": "mcq",
-      "prompt": "The difference between CI and SI on a certain sum for 2 years at 8% per annum is Rs 128. What is the principal sum?",
+      "prompt": "A cooperative bank offers a two-year deposit at 8% per annum, compounded annually, and a rival offers the same rate as simple interest. A depositor is told that the difference between what the two schemes return, on the sum deposited, is ₹128. The statement does not say what was deposited, and the depositor wants to check the figure. On what sum was the comparison made?",
       "options": [
-        "Rs 20,000",
-        "Rs 16,000",
-        "Rs 18,000",
-        "Rs 24,000"
+        "₹20,000",
+        "₹16,000",
+        "₹25,000",
+        "₹14,000"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Diff_2 = P * (r/100)².\nStep-by-Step Solution: 128 = P * (8/100)² = P * (64 / 10000) => P = 128 * 10000 / 64 = Rs 20,000.\nShortcut: 128 * (100/8)² = 128 * 156.25 = Rs 20,000.\nExam Trap: Using 3-year difference formula.",
+      "explanation": "Key Concept: For two years at rate r, compound interest exceeds simple interest by exactly P(r/100)² — the interest on the first year's interest.\nStep-by-Step Solution: The difference is P(8/100)² = 0.0064P = 128, so P = 128. Checking, CI is ₹3,328 and SI is ₹3,200, a gap of ₹128.\nShortcut: For two years the gap is a single term, P × (r/100)², so divide by the square of the rate rather than reconstructing both schemes.\nExam Trap: ₹16,000 treats the gap as a flat ₹128 step regardless of rate; ₹25,000 is the principal that would give a ₹200 gap at the same rate.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Interest (SI & CI)"
+      ],
+      "shortcut": "For two years the gap is a single term, P × (r/100)², so divide by the square of the rate rather than reconstructing both schemes.",
+      "trap": "₹16,000 treats the gap as a flat ₹128 step regardless of rate; ₹25,000 is the principal that would give a ₹200 gap at the same rate."
     },
     "int1-mcq-03": {
       "id": "int1-mcq-03",
@@ -24354,17 +24375,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama1-mcq-07",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "mcq",
-      "prompt": "The average of five consecutive multiples of 7 is 63. Find the largest of the five.",
+      "prompt": "A warehouse stacks five crates in a row, each holding a multiple of 7 items, and the five loads are consecutive multiples of 7. The dispatch clerk weighs the whole row and records that the average load is 63 items, then needs the heaviest single crate for the loading plan. How many items does the heaviest crate hold?",
       "options": [
         "77",
         "70",
         "84",
-        "91"
+        "63"
       ],
       "answer": 0,
-      "explanation": "Key Concept: For evenly spaced numbers the average equals the middle term, which fixes the whole list.\nStep-by-Step Solution: Five consecutive multiples of 7 average to their middle one, so the middle is 63 and the five are 49, 56, 63, 70 and 77. The largest is 77.\nShortcut: Average = middle term for an odd number of evenly spaced values; count off to the largest.\nExam Trap: Answering 63, the average, rather than the largest term.",
+      "explanation": "Key Concept: For an odd count of evenly spaced values the average is the middle value, so the middle crate holds 63 items and the others step by 7.\nStep-by-Step Solution: The five loads are 49, 56, 63, 70 and 77, so the heaviest is 77. The average of 49 and 77 is also 63, which checks the list.\nShortcut: Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.\nExam Trap: 63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Averages, Mixtures & Alligations"
+      ],
+      "shortcut": "Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.",
+      "trap": "63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it."
     },
     "ama1-mcq-08": {
       "id": "ama1-mcq-08",
@@ -25148,17 +25174,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-01",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "If A : B = 2 : 3 and B : C = 4 : 5, find the compound ratio A : B : C.",
+      "prompt": "A caterer mixes three juices in fixed proportions. Two suppliers quote their stocks as A : B = 2 : 3 and B : C = 4 : 5, and neither quote is in the units the caterer's own recipe uses. To convert both quotes to one recipe the caterer needs all three juices on one scale. What is A : B : C?",
       "options": [
         "8 : 12 : 15",
         "6 : 9 : 10",
         "8 : 10 : 15",
-        "10 : 12 : 15"
+        "2 : 12 : 5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Multiply A : B by 4 and B : C by 3 to equalize B: A : B = 8 : 12, B : C = 12 : 15 => A : B : C = 8 : 12 : 15.\nStep-by-Step Solution: A = 2*4 = 8, B = 3*4 = 12, C = 5*3 = 15 => 8 : 12 : 15.\nShortcut: 8 : 12 : 15.\nExam Trap: Direct combination without equalizing B (2 : 3 : 5).",
+      "explanation": "Key Concept: The term shared by both ratios, B, must take the same value in each, so each ratio is scaled until its B matches the other's.\nStep-by-Step Solution: Multiply A : B by 4 to get 8 : 12, and B : C by 3 to get 12 : 15. The shared 12 cancels the mismatch, leaving A : B : C = 8 : 12 : 15.\nShortcut: Scale each ratio so the repeated middle term matches, then read the three numbers off in order.\nExam Trap: 6 : 9 : 10 comes from cross-multiplying the outer terms instead of matching B. 8 : 10 : 15 scales one ratio and leaves the other alone.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Scale each ratio so the repeated middle term matches, then read the three numbers off in order.",
+      "trap": "6 : 9 : 10 comes from cross-multiplying the outer terms instead of matching B. 8 : 10 : 15 scales one ratio and leaves the other alone."
     },
     "rpv1-mcq-02": {
       "id": "rpv1-mcq-02",
@@ -25376,17 +25407,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "rpv1-mcq-14",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
       "qtype": "mcq",
-      "prompt": "The salaries of A, B, and C are in ratio 2 : 3 : 5. If their salaries are increased by 15%, 10%, and 20% respectively, what will be the new ratio of their salaries?",
+      "prompt": "Three branch managers have salaries in the ratio 2 : 3 : 5 against a total monthly salary bill of ₹20,000. At the annual review the first is raised by 15%, the second by 10% and the third by 20%. The finance head has to project next month's bill and needs the two highest revised salaries together. What do they come to?",
       "options": [
-        "22 : 33 : 60",
-        "23 : 31 : 55",
-        "23 : 33 : 60",
-        "21 : 32 : 58"
+        "₹17,300",
+        "₹16,000",
+        "₹18,400",
+        "₹17,000"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: New values: A = 2 * 1.15 = 2.30; B = 3 * 1.10 = 3.30; C = 5 * 1.20 = 6.00. Multiply by 10 => 23 : 33 : 60.\nStep-by-Step Solution: 2.3 : 3.3 : 6.0 = 23 : 33 : 60.\nShortcut: 23 : 33 : 60.\nExam Trap: Adding percentage points directly to ratio.",
+      "answer": 0,
+      "explanation": "Key Concept: Each share is a fraction of the total, and each raise applies to that manager's own share.\nStep-by-Step Solution: The shares are ₹4,000, ₹6,000 and ₹10,000. The revised salaries are ₹4,600, ₹6,600 and ₹12,000, so the top two add to 8300 = ₹17,300.\nShortcut: Apply each percentage to the share it belongs to, then add; averaging the three rates gives a wrong figure precisely because the shares differ.\nExam Trap: ₹16,000 raises the whole bill by 10%. ₹17,000 is the second and third shares before any raise.",
       "section": "QA",
-      "difficulty": "exam-plus"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation"
+      ],
+      "shortcut": "Apply each percentage to the share it belongs to, then add; averaging the three rates gives a wrong figure precisely because the shares differ.",
+      "trap": "₹16,000 raises the whole bill by 10%. ₹17,000 is the second and third shares before any raise."
     },
     "rpv1-mcq-15": {
       "id": "rpv1-mcq-15",
@@ -36368,11 +36404,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-m3-m1-q28",
       "topic": "Geometry — 3D Mensuration",
       "qtype": "sa",
-      "prompt": "A shoebox measures 8 cm by 5 cm by 3 cm. Its internal volume decides how much packing paper goes in, so give that volume.",
+      "prompt": "A stationer is packing cardboard gift boxes that are 8 cm long, 5 cm wide and 3 cm high on the inside, and charges the courier by internal volume. The courier's form wants the volume of one box in cubic centimetres before the consignment is accepted. What should the stationer enter?",
       "answerText": "120",
-      "explanation": "Key Concept: Multiply the three edges together.\nStep-by-Step Solution: 8 x 5 x 3 = 120 cm³.\nShortcut: The order of multiplication does not matter.\nExam Trap: Adding the edges gives the total length of the edges, not the volume.",
+      "explanation": "Key Concept: The volume of a cuboid is the product of its three edges, and the order of multiplication does not matter.\nStep-by-Step Solution: 8 × 5 × 3: the base area is 8 × 5 = 40 cm², and multiplying by the height gives 120 cm³.\nShortcut: Multiply the base area by the height; grouping the three edges this way keeps the units honest.\nExam Trap: Adding the edges (16) gives a total edge length, not a volume, and doubling one edge to 'allow for the lid' double-counts a dimension that is already inside the box.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry — 3D Mensuration"
+      ],
+      "shortcut": "Multiply the base area by the height; grouping the three edges this way keeps the units honest.",
+      "trap": "Adding the edges (16) gives a total edge length, not a volume, and doubling one edge to 'allow for the lid' double-counts a dimension that is already inside the box."
     },
     "geo-m3-m1-q29": {
       "id": "geo-m3-m1-q29",
@@ -36818,11 +36859,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-m3-m2-q28",
       "topic": "Geometry — 3D Mensuration",
       "qtype": "sa",
-      "prompt": "A shoebox measures 12 cm by 5 cm by 4 cm. Its internal volume decides how much packing paper goes in, so give that volume.",
+      "prompt": "A stationer is packing cardboard gift boxes that are 12 cm long, 5 cm wide and 4 cm high on the inside, and charges the courier by internal volume. The courier's form wants the volume of one box in cubic centimetres before the consignment is accepted. What should the stationer enter?",
       "answerText": "240",
-      "explanation": "Key Concept: Multiply the three edges together.\nStep-by-Step Solution: 12 x 5 x 4 = 240 cm³.\nShortcut: The order of multiplication does not matter.\nExam Trap: Adding the edges gives the total length of the edges, not the volume.",
+      "explanation": "Key Concept: The volume of a cuboid is the product of its three edges, and the order of multiplication does not matter.\nStep-by-Step Solution: 12 × 5 × 4: the base area is 12 × 5 = 60 cm², and multiplying by the height gives 240 cm³.\nShortcut: Multiply the base area by the height; grouping the three edges this way keeps the units honest.\nExam Trap: Adding the edges (21) gives a total edge length, not a volume, and doubling one edge to 'allow for the lid' double-counts a dimension that is already inside the box.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry — 3D Mensuration"
+      ],
+      "shortcut": "Multiply the base area by the height; grouping the three edges this way keeps the units honest.",
+      "trap": "Adding the edges (21) gives a total edge length, not a volume, and doubling one edge to 'allow for the lid' double-counts a dimension that is already inside the box."
     },
     "geo-m3-m2-q29": {
       "id": "geo-m3-m2-q29",
@@ -44102,11 +44148,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p1-q06",
       "topic": "Algebra",
       "qtype": "sa",
-      "prompt": "The roots of x² − 7x + c = 0 are α and β. If α² + β² = 25, find c.",
+      "prompt": "A stage designer is planning a symmetric arch whose two supports are the roots of x² − 7x + c = 0 metres from the centre line. The structural engineer needs the tension to balance, which happens when the supports sit so that the squares of their offsets add to 25. The drawing gives c as the one number still to be fixed. What is c?",
       "answerText": "12",
-      "explanation": "Key Concept: By Vieta, α + β = s and αβ = c. Every symmetric expression in the roots can be rewritten using only those two, so no root ever needs to be found.\nStep-by-Step Solution: Here α + β = 7 and αβ = c, so α² + β² equals (α + β)² minus 2αβ, i.e. 7² minus 2c. Setting that equal to 25 gives c = 12. Check: the discriminant 7² − 4(12) = 1 ≥ 0, so real roots exist.\nShortcut: Memorise the two symmetric identities and read c off in one substitution.\nExam Trap: Writing the roots as (s ± √(s²−4c))/2 and cubing both separately turns a one-line identity into a page of algebra.",
+      "explanation": "Key Concept: For roots α and β of x² − sx + c = 0, Vieta gives α + β = s and αβ = c, and α² + β² = (α + β)² − 2αβ.\nStep-by-Step Solution: α² + β² = 49 − 2c = 25, so 2c = 24 and c = 12. Checking directly, the roots are then 3 and 4: their sum is 7 and 9 + 16 = 25, as the engineer required.\nShortcut: Rewrite α² + β² as (α + β)² − 2αβ and never solve for the roots.\nExam Trap: Using α² + β² = (α + β)² + 2αβ gives 49 + 2c = 25 and a negative c, which is the sign error this question is built to catch.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Rewrite α² + β² as (α + β)² − 2αβ and never solve for the roots.",
+      "trap": "Using α² + β² = (α + β)² + 2αβ gives 49 + 2c = 25 and a negative c, which is the sign error this question is built to catch."
     },
     "sa-p1-q07": {
       "id": "sa-p1-q07",
@@ -44122,21 +44173,31 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p1-q08",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "A right-angled triangle has legs 5 cm and 12 cm. Its incircle has area kπ cm². Find k.",
+      "prompt": "A circular fountain is to be set inside a right-angled triangular courtyard whose two perpendicular sides are 5 m and 12 m, touching all three sides. The paving contractor charges for the circle and quotes its area as kπ m². What is k?",
       "answerText": "4",
-      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2, where c is the hypotenuse. The incircle area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(5² + 12²) = √169 = 13. Then r = (5 + 12 − 13)/2 = 2. So the area is π·2² = 4π, giving k = 4.\nShortcut: Right triangles also give r = (a + b − c)/2 directly and area = r·s — pick whichever you remember, both avoid solving for the touch points.\nExam Trap: Using the circumradius c/2 = 13/2 instead of the inradius confuses the circle inside the triangle with the one through its vertices.",
+      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2 with c the hypotenuse; more generally r = area/semi-perimeter, and the incircle's area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(5² + 12²) = 13, so r = (5 + 12 − 13)/2 = 2 and k = r² = 4. By the other route the area is 30 and the semi-perimeter is 15, so r = 2 again and k = 4.\nShortcut: Recognise the right angle and use (a + b − c)/2, which needs no trigonometry and no quadratic.\nExam Trap: Using the full perimeter instead of the semi-perimeter halves the radius and quarters k. Substituting the diameter for the radius gives k = 16.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Recognise the right angle and use (a + b − c)/2, which needs no trigonometry and no quadratic.",
+      "trap": "Using the full perimeter instead of the semi-perimeter halves the radius and quarters k. Substituting the diameter for the radius gives k = 16."
     },
     "sa-p1-q09": {
       "id": "sa-p1-q09",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 3 : 4. Find ∠D in degrees.",
+      "prompt": "A stained-glass window is cut as a cyclic quadrilateral ABCD, so its four corners all lie on one circle, and the glass-cutter has already set the three corners at A, B and C in the ratio 2 : 3 : 4. The fourth corner is cut last and the mullion that runs to it has to be ordered to the right angle. What is angle D, in degrees?",
       "answerText": "90",
-      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 2k, 3k, 4k. Then ∠A + ∠C = (2 + 4)k = 180°, so k = 30 and the three angles are 60°, 90°, 120°. Hence ∠D = 360° − (60° + 90° + 120°) = 90°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "explanation": "Key Concept: In a cyclic quadrilateral each pair of opposite angles is supplementary, so A + C = 180° and B + D = 180°; the four angles together come to 360°.\nStep-by-Step Solution: Write the angles as 2k, 3k and 4k. Then A + C = (2 + 4)k = 180°, so k = 30 and the three set corners are 60°, 90° and 120°. Angle D is the one opposite B, so D = 180 − 90 = 90°. As a check, the four angles add to 360°.\nShortcut: Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.\nExam Trap: Using the ratio total to get 360/9 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.",
+      "trap": "Using the ratio total to get 360/9 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D."
     },
     "sa-p1-q10": {
       "id": "sa-p1-q10",
@@ -44262,31 +44323,46 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p2-q07",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 1 : 2 : 3. Find ∠D in degrees.",
+      "prompt": "A stained-glass window is cut as a cyclic quadrilateral ABCD, so its four corners all lie on one circle, and the glass-cutter has already set the three corners at A, B and C in the ratio 1 : 2 : 3. The fourth corner is cut last and the mullion that runs to it has to be ordered to the right angle. What is angle D, in degrees?",
       "answerText": "90",
-      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 1k, 2k, 3k. Then ∠A + ∠C = (1 + 3)k = 180°, so k = 45 and the three angles are 45°, 90°, 135°. Hence ∠D = 360° − (45° + 90° + 135°) = 90°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "explanation": "Key Concept: In a cyclic quadrilateral each pair of opposite angles is supplementary, so A + C = 180° and B + D = 180°; the four angles together come to 360°.\nStep-by-Step Solution: Write the angles as 1k, 2k and 3k. Then A + C = (1 + 3)k = 180°, so k = 45 and the three set corners are 45°, 90° and 135°. Angle D is the one opposite B, so D = 180 − 90 = 90°. As a check, the four angles add to 360°.\nShortcut: Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.\nExam Trap: Using the ratio total to get 360/6 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.",
+      "trap": "Using the ratio total to get 360/6 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D."
     },
     "sa-p2-q08": {
       "id": "sa-p2-q08",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "Each interior angle of a regular polygon measures 144°. How many diagonals does the polygon have?",
+      "prompt": "A decorative iron grille is forged as a regular polygon, and the smith's jig sets each interior corner to 144°. Every pair of corners that is not already joined by an edge of the grille needs a cross-bar, and the order is placed per bar. How many cross-bars does the grille need?",
       "answerText": "35",
-      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 144° = 36°, so n = 360/36 = 10. Diagonals = 10(10 − 3)/2 = 10 × 7/2 = 35.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 10 sides as well as the 35 diagonals.",
+      "explanation": "Key Concept: The exterior angle is 180° minus the interior angle, and the exterior angles of any convex polygon add to 360°, which fixes the number of sides n; the number of diagonals is then n(n − 3)/2.\nStep-by-Step Solution: Exterior = 180 − 144 = 36°, so n = 360/36 = 10. Each corner joins to all but itself and its two neighbours, giving n(n − 3)/2 = 10 × 7/2 = 35 bars. Counted the other way, the 10 corners supply 45 pairs in all, of which 10 are edges, leaving 35.\nShortcut: Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.\nExam Trap: Taking 360/144 instead of 360/36 gives 2.5 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.",
+      "trap": "Taking 360/144 instead of 360/36 gives 2.5 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360."
     },
     "sa-p2-q09": {
       "id": "sa-p2-q09",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "A triangle has vertices (1, 2), (7, 2) and (1, 9) in the coordinate plane. Find its area in square units.",
+      "prompt": "A landscaper stakes three corners of a triangular flower bed on a site plan at (1, 2), (7, 2) and (1, 9), with the axes in metres, and has to order turf by surface area. No side of the bed runs along either axis line, so the dimensions cannot simply be read off the drawing. What is the area of the bed, in square metres?",
       "answerText": "21",
-      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half that determinant.\nStep-by-Step Solution: Shifting the first vertex to the origin and using the other two as vectors: (6, 0) and (0, 7). The determinant is (6)(7) − (0)(0) = 42 − 0 = 42. Area = 42/2 = 21.\nShortcut: Translate so one vertex sits at the origin first — the cross product then has two terms instead of six.\nExam Trap: Forgetting the factor ½ in the shoelace formula doubles the answer, which is why the key is 21 and not 42.",
+      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half of that determinant.\nStep-by-Step Solution: Shift the first corner to the origin: the other two become (6, 0) and (0, 7). The determinant is (6)(7) − (0)(0), and the area is half its size, 21 m².\nShortcut: Translate so one corner sits at the origin before applying the formula; the arithmetic then has zeros in it.\nExam Trap: Forgetting the half gives twice the area, and dropping the absolute value gives a negative area when the corners are listed the other way round the triangle.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Translate so one corner sits at the origin before applying the formula; the arithmetic then has zeros in it.",
+      "trap": "Forgetting the half gives twice the area, and dropping the absolute value gives a negative area when the corners are listed the other way round the triangle."
     },
     "sa-p2-q10": {
       "id": "sa-p2-q10",
@@ -44412,11 +44488,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p3-q07",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "A triangle has vertices (0, 0), (9, 0) and (0, 6) in the coordinate plane. Find its area in square units.",
+      "prompt": "A landscaper stakes three corners of a triangular flower bed on a site plan at (0, 0), (9, 0) and (0, 6), with the axes in metres, and has to order turf by surface area. No side of the bed runs along either axis line, so the dimensions cannot simply be read off the drawing. What is the area of the bed, in square metres?",
       "answerText": "27",
-      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half that determinant.\nStep-by-Step Solution: Shifting the first vertex to the origin and using the other two as vectors: (9, 0) and (0, 6). The determinant is (9)(6) − (0)(0) = 54 − 0 = 54. Area = 54/2 = 27.\nShortcut: Translate so one vertex sits at the origin first — the cross product then has two terms instead of six.\nExam Trap: Forgetting the factor ½ in the shoelace formula doubles the answer, which is why the key is 27 and not 54.",
+      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half of that determinant.\nStep-by-Step Solution: Shift the first corner to the origin: the other two become (9, 0) and (0, 6). The determinant is (9)(6) − (0)(0), and the area is half its size, 27 m².\nShortcut: Translate so one corner sits at the origin before applying the formula; the arithmetic then has zeros in it.\nExam Trap: Forgetting the half gives twice the area, and dropping the absolute value gives a negative area when the corners are listed the other way round the triangle.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Translate so one corner sits at the origin before applying the formula; the arithmetic then has zeros in it.",
+      "trap": "Forgetting the half gives twice the area, and dropping the absolute value gives a negative area when the corners are listed the other way round the triangle."
     },
     "sa-p3-q08": {
       "id": "sa-p3-q08",
@@ -44432,11 +44513,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p3-q09",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "Each interior angle of a regular polygon measures 156°. How many diagonals does the polygon have?",
+      "prompt": "A decorative iron grille is forged as a regular polygon, and the smith's jig sets each interior corner to 156°. Every pair of corners that is not already joined by an edge of the grille needs a cross-bar, and the order is placed per bar. How many cross-bars does the grille need?",
       "answerText": "90",
-      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 156° = 24°, so n = 360/24 = 15. Diagonals = 15(15 − 3)/2 = 15 × 12/2 = 90.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 15 sides as well as the 90 diagonals.",
+      "explanation": "Key Concept: The exterior angle is 180° minus the interior angle, and the exterior angles of any convex polygon add to 360°, which fixes the number of sides n; the number of diagonals is then n(n − 3)/2.\nStep-by-Step Solution: Exterior = 180 − 156 = 24°, so n = 360/24 = 15. Each corner joins to all but itself and its two neighbours, giving n(n − 3)/2 = 15 × 12/2 = 90 bars. Counted the other way, the 15 corners supply 105 pairs in all, of which 15 are edges, leaving 90.\nShortcut: Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.\nExam Trap: Taking 360/156 instead of 360/24 gives 2.31 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.",
+      "trap": "Taking 360/156 instead of 360/24 gives 2.31 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360."
     },
     "sa-p3-q10": {
       "id": "sa-p3-q10",
@@ -44562,31 +44648,46 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p4-q07",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "A right-angled triangle has legs 9 cm and 40 cm. Its incircle has area kπ cm². Find k.",
+      "prompt": "A circular fountain is to be set inside a right-angled triangular courtyard whose two perpendicular sides are 9 m and 40 m, touching all three sides. The paving contractor charges for the circle and quotes its area as kπ m². What is k?",
       "answerText": "16",
-      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2, where c is the hypotenuse. The incircle area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(9² + 40²) = √1681 = 41. Then r = (9 + 40 − 41)/2 = 4. So the area is π·4² = 16π, giving k = 16.\nShortcut: Right triangles also give r = (a + b − c)/2 directly and area = r·s — pick whichever you remember, both avoid solving for the touch points.\nExam Trap: Using the circumradius c/2 = 41/2 instead of the inradius confuses the circle inside the triangle with the one through its vertices.",
+      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2 with c the hypotenuse; more generally r = area/semi-perimeter, and the incircle's area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(9² + 40²) = 41, so r = (9 + 40 − 41)/2 = 4 and k = r² = 16. By the other route the area is 180 and the semi-perimeter is 45, so r = 4 again and k = 16.\nShortcut: Recognise the right angle and use (a + b − c)/2, which needs no trigonometry and no quadratic.\nExam Trap: Using the full perimeter instead of the semi-perimeter halves the radius and quarters k. Substituting the diameter for the radius gives k = 64.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Recognise the right angle and use (a + b − c)/2, which needs no trigonometry and no quadratic.",
+      "trap": "Using the full perimeter instead of the semi-perimeter halves the radius and quarters k. Substituting the diameter for the radius gives k = 64."
     },
     "sa-p4-q08": {
       "id": "sa-p4-q08",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "Each interior angle of a regular polygon measures 140°. How many diagonals does the polygon have?",
+      "prompt": "A decorative iron grille is forged as a regular polygon, and the smith's jig sets each interior corner to 140°. Every pair of corners that is not already joined by an edge of the grille needs a cross-bar, and the order is placed per bar. How many cross-bars does the grille need?",
       "answerText": "27",
-      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 140° = 40°, so n = 360/40 = 9. Diagonals = 9(9 − 3)/2 = 9 × 6/2 = 27.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 9 sides as well as the 27 diagonals.",
+      "explanation": "Key Concept: The exterior angle is 180° minus the interior angle, and the exterior angles of any convex polygon add to 360°, which fixes the number of sides n; the number of diagonals is then n(n − 3)/2.\nStep-by-Step Solution: Exterior = 180 − 140 = 40°, so n = 360/40 = 9. Each corner joins to all but itself and its two neighbours, giving n(n − 3)/2 = 9 × 6/2 = 27 bars. Counted the other way, the 9 corners supply 36 pairs in all, of which 9 are edges, leaving 27.\nShortcut: Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.\nExam Trap: Taking 360/140 instead of 360/40 gives 2.57 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.",
+      "trap": "Taking 360/140 instead of 360/40 gives 2.57 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360."
     },
     "sa-p4-q09": {
       "id": "sa-p4-q09",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 5 : 7. Find ∠D in degrees.",
+      "prompt": "A stained-glass window is cut as a cyclic quadrilateral ABCD, so its four corners all lie on one circle, and the glass-cutter has already set the three corners at A, B and C in the ratio 2 : 5 : 7. The fourth corner is cut last and the mullion that runs to it has to be ordered to the right angle. What is angle D, in degrees?",
       "answerText": "80",
-      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 2k, 5k, 7k. Then ∠A + ∠C = (2 + 7)k = 180°, so k = 20 and the three angles are 40°, 100°, 140°. Hence ∠D = 360° − (40° + 100° + 140°) = 80°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "explanation": "Key Concept: In a cyclic quadrilateral each pair of opposite angles is supplementary, so A + C = 180° and B + D = 180°; the four angles together come to 360°.\nStep-by-Step Solution: Write the angles as 2k, 5k and 7k. Then A + C = (2 + 7)k = 180°, so k = 20 and the three set corners are 40°, 100° and 140°. Angle D is the one opposite B, so D = 180 − 100 = 80°. As a check, the four angles add to 360°.\nShortcut: Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.\nExam Trap: Using the ratio total to get 360/14 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.",
+      "trap": "Using the ratio total to get 360/14 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D."
     },
     "sa-p4-q10": {
       "id": "sa-p4-q10",
@@ -44722,21 +44823,31 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p5-q08",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "A triangle has vertices (0, 0), (10, 0) and (0, 6) in the coordinate plane. Find its area in square units.",
+      "prompt": "A landscaper stakes three corners of a triangular flower bed on a site plan at (0, 0), (10, 0) and (0, 6), with the axes in metres, and has to order turf by surface area. No side of the bed runs along either axis line, so the dimensions cannot simply be read off the drawing. What is the area of the bed, in square metres?",
       "answerText": "30",
-      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half that determinant.\nStep-by-Step Solution: Shifting the first vertex to the origin and using the other two as vectors: (10, 0) and (0, 6). The determinant is (10)(6) − (0)(0) = 60 − 0 = 60. Area = 60/2 = 30.\nShortcut: Translate so one vertex sits at the origin first — the cross product then has two terms instead of six.\nExam Trap: Forgetting the factor ½ in the shoelace formula doubles the answer, which is why the key is 30 and not 60.",
+      "explanation": "Key Concept: The shoelace formula gives twice the area as |(x₂−x₁)(y₃−y₁) − (x₃−x₁)(y₂−y₁)|, so the area is half of that determinant.\nStep-by-Step Solution: Shift the first corner to the origin: the other two become (10, 0) and (0, 6). The determinant is (10)(6) − (0)(0), and the area is half its size, 30 m².\nShortcut: Translate so one corner sits at the origin before applying the formula; the arithmetic then has zeros in it.\nExam Trap: Forgetting the half gives twice the area, and dropping the absolute value gives a negative area when the corners are listed the other way round the triangle.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Translate so one corner sits at the origin before applying the formula; the arithmetic then has zeros in it.",
+      "trap": "Forgetting the half gives twice the area, and dropping the absolute value gives a negative area when the corners are listed the other way round the triangle."
     },
     "sa-p5-q09": {
       "id": "sa-p5-q09",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "A right-angled triangle has legs 20 cm and 21 cm. Its incircle has area kπ cm². Find k.",
+      "prompt": "A circular fountain is to be set inside a right-angled triangular courtyard whose two perpendicular sides are 20 m and 21 m, touching all three sides. The paving contractor charges for the circle and quotes its area as kπ m². What is k?",
       "answerText": "36",
-      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2, where c is the hypotenuse. The incircle area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(20² + 21²) = √841 = 29. Then r = (20 + 21 − 29)/2 = 6. So the area is π·6² = 36π, giving k = 36.\nShortcut: Right triangles also give r = (a + b − c)/2 directly and area = r·s — pick whichever you remember, both avoid solving for the touch points.\nExam Trap: Using the circumradius c/2 = 29/2 instead of the inradius confuses the circle inside the triangle with the one through its vertices.",
+      "explanation": "Key Concept: For a right triangle the inradius is r = (a + b − c)/2 with c the hypotenuse; more generally r = area/semi-perimeter, and the incircle's area is πr², so k = r².\nStep-by-Step Solution: The hypotenuse is √(20² + 21²) = 29, so r = (20 + 21 − 29)/2 = 6 and k = r² = 36. By the other route the area is 210 and the semi-perimeter is 35, so r = 6 again and k = 36.\nShortcut: Recognise the right angle and use (a + b − c)/2, which needs no trigonometry and no quadratic.\nExam Trap: Using the full perimeter instead of the semi-perimeter halves the radius and quarters k. Substituting the diameter for the radius gives k = 144.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Recognise the right angle and use (a + b − c)/2, which needs no trigonometry and no quadratic.",
+      "trap": "Using the full perimeter instead of the semi-perimeter halves the radius and quarters k. Substituting the diameter for the radius gives k = 144."
     },
     "sa-p5-q10": {
       "id": "sa-p5-q10",
@@ -44842,11 +44953,16 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p6-q05",
       "topic": "Algebra",
       "qtype": "sa",
-      "prompt": "The roots of x² − 15x + c = 0 are α and β. If α³ + β³ = 855, find c.",
+      "prompt": "A fountain's two jets are angled so that their reach in metres is given by the roots of x² − 15x + c = 0. The display is judged on the combined throw of both jets raised to the third power, which the designer wants to come to 855 for the pattern to close. The workshop order needs c. What is c?",
       "answerText": "56",
-      "explanation": "Key Concept: By Vieta, α + β = s and αβ = c. Every symmetric expression in the roots can be rewritten using only those two, so no root ever needs to be found.\nStep-by-Step Solution: Here α + β = 15 and αβ = c, so α³ + β³ equals (α + β)³ minus 3αβ(α + β), i.e. 15³ minus 45c. Setting that equal to 855 gives c = 56. Check: the discriminant 15² − 4(56) = 1 ≥ 0, so real roots exist.\nShortcut: Memorise the two symmetric identities and read c off in one substitution.\nExam Trap: Writing the roots as (s ± √(s²−4c))/2 and cubing both separately turns a one-line identity into a page of algebra.",
+      "explanation": "Key Concept: For roots α and β, α³ + β³ = (α + β)³ − 3αβ(α + β), so one equation in the sum and the product is enough.\nStep-by-Step Solution: 855 = 15³ − 3c(15) = 3375 − 45c, so 45c = 2520 and c = 56. Check with the roots 7 and 8: 343 + 512 = 855.\nShortcut: Cube the sum and subtract the product term 3c(sum) — never expand the roots themselves.\nExam Trap: Dropping the 3αβ(α + β) term leaves c = 0. Using (α + β)³ + 3αβ(α + β) gives the wrong sign and a c far beyond the sum of the roots.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Algebra"
+      ],
+      "shortcut": "Cube the sum and subtract the product term 3c(sum) — never expand the roots themselves.",
+      "trap": "Dropping the 3αβ(α + β) term leaves c = 0. Using (α + β)³ + 3αβ(α + β) gives the wrong sign and a c far beyond the sum of the roots."
     },
     "sa-p6-q06": {
       "id": "sa-p6-q06",
@@ -44862,21 +44978,31 @@ window.ORBIT_MOCK_DATA = {
       "id": "sa-p6-q07",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "Each interior angle of a regular polygon measures 165°. How many diagonals does the polygon have?",
+      "prompt": "A decorative iron grille is forged as a regular polygon, and the smith's jig sets each interior corner to 165°. Every pair of corners that is not already joined by an edge of the grille needs a cross-bar, and the order is placed per bar. How many cross-bars does the grille need?",
       "answerText": "252",
-      "explanation": "Key Concept: Interior and exterior angles at a vertex are supplementary, and the exterior angles of any convex polygon add to 360°, so n = 360/exterior. Diagonals number n(n−3)/2.\nStep-by-Step Solution: The exterior angle is 180° − 165° = 15°, so n = 360/15 = 24. Diagonals = 24(24 − 3)/2 = 24 × 21/2 = 252.\nShortcut: Get n in one division, then use n(n−3)/2 — no need to compute the interior-angle sum.\nExam Trap: Using n(n−1)/2 counts all pairs of vertices, which includes the 24 sides as well as the 252 diagonals.",
+      "explanation": "Key Concept: The exterior angle is 180° minus the interior angle, and the exterior angles of any convex polygon add to 360°, which fixes the number of sides n; the number of diagonals is then n(n − 3)/2.\nStep-by-Step Solution: Exterior = 180 − 165 = 15°, so n = 360/15 = 24. Each corner joins to all but itself and its two neighbours, giving n(n − 3)/2 = 24 × 21/2 = 252 bars. Counted the other way, the 24 corners supply 276 pairs in all, of which 24 are edges, leaving 252.\nShortcut: Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.\nExam Trap: Taking 360/165 instead of 360/15 gives 2.18 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Get n from the exterior angle first, then reach for n(n − 3)/2; do not try to count bars corner by corner.",
+      "trap": "Taking 360/165 instead of 360/15 gives 2.18 as n, which is not a whole number of sides — a quick way to see the exterior angle is the one to divide into 360."
     },
     "sa-p6-q08": {
       "id": "sa-p6-q08",
       "topic": "Geometry",
       "qtype": "sa",
-      "prompt": "In a cyclic quadrilateral ABCD, ∠A : ∠B : ∠C = 2 : 3 : 7. Find ∠D in degrees.",
+      "prompt": "A stained-glass window is cut as a cyclic quadrilateral ABCD, so its four corners all lie on one circle, and the glass-cutter has already set the three corners at A, B and C in the ratio 2 : 3 : 7. The fourth corner is cut last and the mullion that runs to it has to be ordered to the right angle. What is angle D, in degrees?",
       "answerText": "120",
-      "explanation": "Key Concept: In a cyclic quadrilateral opposite angles are supplementary, so ∠A + ∠C = 180° and ∠B + ∠D = 180°; all four angles together make 360°.\nStep-by-Step Solution: Write the angles as 2k, 3k, 7k. Then ∠A + ∠C = (2 + 7)k = 180°, so k = 20 and the three angles are 40°, 60°, 140°. Hence ∠D = 360° − (40° + 60° + 140°) = 120°.\nShortcut: Find k from the supplementary pair first, then subtract from 360° once.\nExam Trap: Using ∠A + ∠B = 180° instead of the opposite pair ∠A + ∠C = 180° — adjacent angles in a cyclic quadrilateral are not supplementary.",
+      "explanation": "Key Concept: In a cyclic quadrilateral each pair of opposite angles is supplementary, so A + C = 180° and B + D = 180°; the four angles together come to 360°.\nStep-by-Step Solution: Write the angles as 2k, 3k and 7k. Then A + C = (2 + 7)k = 180°, so k = 20 and the three set corners are 40°, 60° and 140°. Angle D is the one opposite B, so D = 180 − 60 = 120°. As a check, the four angles add to 360°.\nShortcut: Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.\nExam Trap: Using the ratio total to get 360/12 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Opposite angles, not adjacent ones: find the pair that shares no side and subtract from 180°.",
+      "trap": "Using the ratio total to get 360/12 for k gives the wrong scale entirely, because a cyclic quadrilateral's four angles do add to 360° but the three given corners do not include D."
     },
     "sa-p6-q09": {
       "id": "sa-p6-q09",
@@ -45412,24 +45538,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m1-q23": {
       "id": "sec-qa-m1-q23",
-      "topic": "Geometry",
+      "topic": "Coordinate Geometry",
       "qtype": "mcq",
-      "prompt": "The midpoint of the segment joining (2, 3) and (8, 11) lies on the line x + y = k. What is k?",
+      "prompt": "A landscape architect marks two opposite corners of a rectangular lawn at (2, 3) and (8, 11) on a site plan and is checking that the lawn's centre falls on a boundary line drawn as x + y = 12. The centre of a rectangle is the midpoint of a diagonal. Where does the midpoint of the two corners lie relative to that boundary?",
       "options": [
-        "12",
-        "24",
-        "14",
-        "8"
+        "On the line x + y = 12",
+        "One unit to its left",
+        "Two units to its right",
+        "Three units above it"
       ],
       "answer": 0,
-      "explanation": "The midpoint is (5, 7), so k = 5 + 7 = 12.",
+      "explanation": "Key Concept: The midpoint of a segment is the average of the endpoints' coordinates.\nStep-by-Step Solution: The midpoint is ((2+8)/2, (3+11)/2) = (5, 7), and 5 + 7 = 12, exactly the constant in x + y = 12, so the centre is on the line.\nShortcut: Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.\nExam Trap: Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
-        "Geometry"
+        "Coordinate Geometry"
       ],
-      "shortcut": "k is simply the average of the x's plus the average of the y's — half of (2 + 8 + 3 + 11) = 12.",
-      "trap": "Adding all four coordinates without halving counts the midpoint as the far corner; the midpoint is always the average."
+      "shortcut": "Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.",
+      "trap": "Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box."
     },
     "sec-qa-m1-q24": {
       "id": "sec-qa-m1-q24",
@@ -45918,22 +46044,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q17",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The side of a square is 10 cm. What is the square of its diagonal, in cm²?",
+      "prompt": "A carpenter is checking that a square table top is true by comparing its diagonal with the square of its side, which the drawing quotes as 10 cm. The workshop sheet asks for the square of the diagonal, in square centimetres, so that no square root is needed on site. What is it?",
       "options": [
-        "200",
-        "100",
-        "20",
-        "400"
+        "200 cm²",
+        "100 cm²",
+        "400 cm²",
+        "50 cm²"
       ],
       "answer": 0,
-      "explanation": "Diagonal = side × √2 = 10√2, so its square is 10² × 2 = 200.",
+      "explanation": "Key Concept: In a square the diagonal is a√2, so the square of the diagonal is 2a² — which is exactly double the area.\nStep-by-Step Solution: 2 × 10² = 200 cm². Directly: the diagonal is 10√2, whose square is 100 × 2 = 200.\nShortcut: Skip the square root: the square of the diagonal of a square is twice the square of its side.\nExam Trap: 100 cm² is the side squared, not the diagonal squared. 50 cm² halves instead of doubling; 400 cm² doubles the side before squaring.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "The square of the diagonal is always twice the square of the side — no need for the √2 at all.",
-      "trap": "100 is the area of the square, not the square of the diagonal; the two differ by exactly a factor of two."
+      "shortcut": "Skip the square root: the square of the diagonal of a square is twice the square of its side.",
+      "trap": "100 cm² is the side squared, not the diagonal squared. 50 cm² halves instead of doubling; 400 cm² doubles the side before squaring."
     },
     "sec-qa-m2-q18": {
       "id": "sec-qa-m2-q18",
@@ -46149,22 +46275,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q28",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:",
+      "prompt": "A surveyor sketches a triangular field whose three corners measure in the ratio 2 : 3 : 4. The drainage channel is to be cut along the longest of the three edges, so the surveyor needs the angle facing that edge. What is the largest of the three angles?",
       "options": [
-        "72°",
-        "60°",
         "80°",
-        "90°"
+        "60°",
+        "90°",
+        "100°"
       ],
-      "answer": 2,
-      "explanation": "The parts are 2 + 3 + 4 = 9 and the angles total 180°, so one part is 20°. The largest is 4 parts = 80°.",
+      "answer": 0,
+      "explanation": "Key Concept: The angles of a triangle sum to 180°, so each share is 180 divided by the sum of the ratio terms.\nStep-by-Step Solution: One share is 180/(2 + 3 + 4) = 20°, and the largest angle is 4 × 20 = 80°. The three angles are 40°, 60° and 80°.\nShortcut: Divide 180 by the total of the ratio terms once, then multiply by the term you want.\nExam Trap: 100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide 180 by the sum of the ratio parts, then multiply by the largest part.",
-      "trap": "Answering 90° assumes the triangle is right-angled; nothing in a 2 : 3 : 4 split produces a right angle."
+      "shortcut": "Divide 180 by the total of the ratio terms once, then multiply by the term you want.",
+      "trap": "100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right."
     },
     "sec-qa-m2-q29": {
       "id": "sec-qa-m2-q29",
@@ -46842,169 +46968,169 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q01",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "In a triangle the sides are 7 cm, 24 cm and 25 cm. The area of the triangle is:",
+      "prompt": "A surveyor measures a triangular plot as 7 m, 24 m and 25 m along its three boundaries and is quoting a buyer by area. The longest side is opposite the corner between the other two. What is the area of the plot?",
       "options": [
-        "96 cm²",
-        "84 cm²",
-        "168 cm²",
-        "150 cm²"
+        "84 m²",
+        "168 m²",
+        "420 m²",
+        "87.5 m²"
       ],
-      "answer": 1,
-      "explanation": "7-24-25 is a Pythagorean triple (49 + 576 = 625), so the triangle is right-angled with the legs 7 and 24. Area = ½ × 7 × 24 = 84 cm².",
+      "answer": 0,
+      "explanation": "Key Concept: 7² + 24² = 25², so the plot is right-angled at the corner between the 7 m and 24 m sides, and the area is half their product.\nStep-by-Step Solution: (1/2)(7)(24) = 84 m². Heron's formula with s = 28 gives √(28 × 21 × 4 × 3) = √7056 = 84, the same number by a longer route.\nShortcut: Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.\nExam Trap: 168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Spot the triple and use half the product of the two shorter sides — no Heron's formula needed.",
-      "trap": "Answering 168 forgets the half in the triangle-area formula and gives the area of the enclosing rectangle."
+      "shortcut": "Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.",
+      "trap": "168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle."
     },
     "sec-qa-m4-q02": {
       "id": "sec-qa-m4-q02",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The circumference of a circle is 44 cm. Its area, in cm², is: (take π = 22/7)",
+      "prompt": "A groundskeeper is buying grass seed for a circular lawn. The only fact recorded in the estate book is that the lawn's boundary is 44 m long, and the seed is sold by area. What is the area of the lawn? (take π = 22/7)",
       "options": [
-        "154",
-        "44",
-        "308",
-        "77"
+        "154 m²",
+        "308 m²",
+        "616 m²",
+        "49 m²"
       ],
       "answer": 0,
-      "explanation": "2πr = 44 gives r = 7. Area = πr² = 22/7 × 49 = 154 cm².",
+      "explanation": "Key Concept: The circumference fixes the radius through C = 2πr; only then does the area πr² follow.\nStep-by-Step Solution: 2πr = 44 gives r = 44 ÷ (2 × 22/7) = 7 m, and the area is (22/7)(49) = 154 m².\nShortcut: With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.\nExam Trap: 308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r².",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With π = 22/7, the circumference 2πr becomes 44 when r = 7 — a pair worth recognising on sight.",
-      "trap": "Reporting 44 repeats the circumference; 308 is 2 × area, the same slip as the half-forgotten factor."
+      "shortcut": "With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.",
+      "trap": "308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r²."
     },
     "sec-qa-m4-q03": {
       "id": "sec-qa-m4-q03",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The diagonal of a cube is 6√3 cm. Its total surface area is:",
+      "prompt": "A confectioner is ordering edible foil to cover a cubical gift box. The only measurement on the box is its space diagonal, printed as 6√3 cm, and the foil is sold by the square centimetre of surface. How much foil does the box need?",
       "options": [
+        "216 cm²",
         "108 cm²",
-        "144 cm²",
         "324 cm²",
-        "216 cm²"
+        "72 cm²"
       ],
-      "answer": 3,
-      "explanation": "For a cube, diagonal = side × √3, so the side is 6 cm. Total surface area = 6 × 6² = 216 cm².",
+      "answer": 0,
+      "explanation": "Key Concept: The space diagonal of a cube of side a is a√3, so the diagonal fixes the side at a = d/√3. The total surface area is 6a².\nStep-by-Step Solution: a = 6√3/√3 = 6 cm, so the area is 6 × 6² = 216 cm². Checking the other way: 6 × 36 = 216.\nShortcut: Divide the diagonal by √3 first — never square the diagonal and call it the surface area.\nExam Trap: 108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Cube diagonal is side√3; once the side is out, the surface area is 6a².",
-      "trap": "Answering 108 uses 3a² instead of 6a², counting only three of the six faces."
+      "shortcut": "Divide the diagonal by √3 first — never square the diagonal and call it the surface area.",
+      "trap": "108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6."
     },
     "sec-qa-m4-q04": {
       "id": "sec-qa-m4-q04",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A cone has radius 7 cm and height 24 cm. Its slant height is:",
+      "prompt": "A tent supplier is stitching a conical canopy whose base radius is 7 m and whose vertical height is 24 m. The canvas is cut to the slant edge, so the cutting table needs that length. What is the slant height of the canopy?",
       "options": [
-        "24 cm",
-        "17 cm",
-        "25 cm",
-        "31 cm"
+        "25 m",
+        "31 m",
+        "24.5 m",
+        "17 m"
       ],
-      "answer": 2,
-      "explanation": "l = √(r² + h²) = √(49 + 576) = √625 = 25 cm.",
+      "answer": 0,
+      "explanation": "Key Concept: The slant height, the radius and the vertical height form a right triangle with the slant height as hypotenuse: l² = r² + h².\nStep-by-Step Solution: l² = 7² + 24² = 49 + 576 = 625, so l = 25 m. The triple 7-24-25 confirms it without the square root.\nShortcut: Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.\nExam Trap: 31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Radius, height and slant height form a right triangle: 7-24-25 is a triple worth memorising.",
-      "trap": "Adding 7 and 24 to get 31 treats the slant height as a sum, but it is a hypotenuse."
+      "shortcut": "Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.",
+      "trap": "31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy."
     },
     "sec-qa-m4-q05": {
       "id": "sec-qa-m4-q05",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The volume of a cylinder of radius 7 cm and height 10 cm, in cm³, is: (π = 22/7)",
+      "prompt": "A dairy fills cylindrical cans of radius 7 cm and height 10 cm and sells them by volume. The filling line is calibrated in cubic centimetres and the invoice has to show the capacity of one can. What is it? (take π = 22/7)",
       "options": [
-        "220",
-        "1540",
-        "440",
-        "3080"
+        "440 cm³",
+        "1540 cm³",
+        "770 cm³",
+        "2200 cm³"
       ],
       "answer": 1,
-      "explanation": "V = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
+      "explanation": "Key Concept: The volume of a cylinder is πr²h, so the radius is squared before the height is applied.\nStep-by-Step Solution: πr²h = (22/7)(49)(10). The 7 in the denominator cancels one 7 in 49, leaving 22 × 7 × 10 = 1540 cm³.\nShortcut: With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.\nExam Trap: 440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Cancel the 7 in 22/7 against the 49 before multiplying — it stays in whole numbers.",
-      "trap": "Using 2πrh instead (440) gives the curved surface area, which has the same numbers rearranged but is an area, not a volume."
+      "shortcut": "With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.",
+      "trap": "440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten."
     },
     "sec-qa-m4-q06": {
       "id": "sec-qa-m4-q06",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The sum of the interior angles of a regular hexagon is:",
+      "prompt": "A landscaper is cutting a hexagonal pavement slab into a regular hexagon and needs the total of its six interior angles to set the cutting jig before the first cut. What is the sum of the interior angles of a regular hexagon?",
       "options": [
         "720°",
-        "360°",
         "540°",
-        "900°"
+        "900°",
+        "1080°"
       ],
       "answer": 0,
-      "explanation": "For a polygon with n sides the sum is (n − 2) × 180°. With n = 6 that is 4 × 180° = 720°, so each interior angle of a regular hexagon is 120°.",
+      "explanation": "Key Concept: The interior angles of any convex n-gon add to (n − 2) × 180°.\nStep-by-Step Solution: For n = 6 that is (6 − 2) × 180 = 720°. Each angle is 720/6 = 120°, and six of them give the same 720°.\nShortcut: Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.\nExam Trap: 540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Use (n − 2) × 180° for the sum and divide by n only when you want one angle.",
-      "trap": "Answering 540° is the pentagon; each extra side adds another 180°."
+      "shortcut": "Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.",
+      "trap": "540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well."
     },
     "sec-qa-m4-q07": {
       "id": "sec-qa-m4-q07",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "Two circles of radii 8 cm and 3 cm touch externally. The distance between their centres is:",
+      "prompt": "Two circular flower beds of radii 8 m and 3 m are laid so that their edges touch at a single point, and a paved path is to run from the centre of the larger bed to the centre of the smaller one. How long is that path?",
       "options": [
-        "5 cm",
-        "24 cm",
-        "8 cm",
-        "11 cm"
+        "11 m",
+        "5 m",
+        "24 m",
+        "√73 m"
       ],
-      "answer": 3,
-      "explanation": "Circles touching externally sit outside each other, so the gap between centres is r₁ + r₂ = 8 + 3 = 11 cm.",
+      "answer": 0,
+      "explanation": "Key Concept: When two circles touch externally the distance between their centres is the sum of the radii, because the point of contact lies on the line of centres.\nStep-by-Step Solution: 8 + 3 = 11 m. The centres, the contact point and the two radii all lie on one straight line, so there is nothing to subtract.\nShortcut: External contact: add the radii. Internal contact: subtract them.\nExam Trap: 5 m is the difference, which is the distance when one circle sits inside the other. √73 m treats the radii as perpendicular.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "External contact adds the radii; internal contact subtracts them. Read which one is asked.",
-      "trap": "Answering 5 subtracts the radii, which is the internal-tangency case, not external."
+      "shortcut": "External contact: add the radii. Internal contact: subtract them.",
+      "trap": "5 m is the difference, which is the distance when one circle sits inside the other. √73 m treats the radii as perpendicular."
     },
     "sec-qa-m4-q08": {
       "id": "sec-qa-m4-q08",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The radius of a circle is doubled. Its area becomes:",
+      "prompt": "A hotel is replacing the circular rug in its lobby. The new rug has twice the radius of the old one, and the management has budgeted for four times the carpet of the old rug on the assumption that the area grows with the radius. The purchase committee wants the correct multiplier before it releases the order. By what factor does the carpet area of the new rug exceed that of the old one?",
       "options": [
-        "3 times",
+        "2 times",
         "8 times",
         "4 times",
-        "2 times"
+        "16 times"
       ],
       "answer": 2,
-      "explanation": "Area = πr², so doubling r multiplies the area by 2² = 4.",
+      "explanation": "Key Concept: The area of a circle is πr², so it scales with the square of the radius, not with the radius.\nStep-by-Step Solution: Doubling the radius multiplies the area by 2² = 4. A rug of radius 1 m has area π; at radius 2 m it has area 4π, and 4π/π = 4.\nShortcut: Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.\nExam Trap: 2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Any linear scale factor k scales area by k² — no calculation needed.",
-      "trap": "Answering 2 times applies the linear scaling to an area; areas grow as the square of the scale."
+      "shortcut": "Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.",
+      "trap": "2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug."
     },
     "sec-qa-m4-q09": {
       "id": "sec-qa-m4-q09",
@@ -47031,22 +47157,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q10",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The diagonals of a rhombus are 10 cm and 24 cm. Its perimeter is:",
+      "prompt": "A tile in a hotel floor is a rhombus whose diagonals are 10 cm and 24 cm, and the edging is ordered by perimeter. The two diagonals are the only measurements given, and they cross at right angles at the tile's centre. What length of edging does one tile need?",
       "options": [
-        "48 cm",
         "52 cm",
+        "48 cm",
         "34 cm",
         "120 cm"
       ],
-      "answer": 1,
-      "explanation": "The diagonals bisect at right angles, so each side is √(5² + 12²) = 13 cm. The perimeter is 4 × 13 = 52 cm.",
+      "answer": 0,
+      "explanation": "Key Concept: The diagonals of a rhombus bisect each other at right angles, so each of the four triangles has legs half of each diagonal and hypotenuse one side.\nStep-by-Step Solution: The half-diagonals are 5 and 12, so one side is √(25 + 144) = 13 cm and the perimeter is 4 × 13 = 52 cm.\nShortcut: Halve both diagonals and look for a Pythagorean triple — 5-12-13 here — rather than working with the full diagonals.\nExam Trap: 48 cm is the area of the rhombus's bounding figure, not its perimeter. 34 cm adds the diagonals, and 120 cm is twice the area.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve both diagonals, use Pythagoras once for the side, then multiply by 4.",
-      "trap": "Answering 120 uses ½ × 10 × 24, which is the area in cm², not the perimeter in cm."
+      "shortcut": "Halve both diagonals and look for a Pythagorean triple — 5-12-13 here — rather than working with the full diagonals.",
+      "trap": "48 cm is the area of the rhombus's bounding figure, not its perimeter. 34 cm adds the diagonals, and 120 cm is twice the area."
     },
     "sec-qa-m4-q11": {
       "id": "sec-qa-m4-q11",
@@ -47260,24 +47386,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m4-q21": {
       "id": "sec-qa-m4-q21",
-      "topic": "Algebra",
+      "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "If 40% of a number is 96, what is 60% of the same number?",
+      "prompt": "A ferris wheel's cabin ring is a regular polygon, and the fabricated joint at each corner opens to exactly 144° on the inside. The steel order is placed per joint, so the number of corners has to be known before the order goes out. How many corners does the ring have?",
       "options": [
-        "120",
-        "160",
-        "136",
-        "144"
+        "10",
+        "8",
+        "12",
+        "15"
       ],
-      "answer": 3,
-      "explanation": "The number is 96/0.4 = 240, and 60% of 240 is 144. Directly: 96 × 60/40 = 144.",
+      "answer": 0,
+      "explanation": "Key Concept: The exterior angle is 180° − interior angle, and exterior angles of any convex polygon add to 360°.\nStep-by-Step Solution: Each exterior angle is 180 − 144 = 36°, so n = 360/36 = 10 sides. The interior-angle formula also gives (n − 2)180 = 144n, so 36n = 360.\nShortcut: Count exterior angles, not interior ones: 360 divided by the exterior angle is one step.\nExam Trap: 8 sides comes from dividing 1440 by the interior angle. 15 is what using 144 as the exterior angle gives.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
-        "Algebra"
+        "Geometry"
       ],
-      "shortcut": "Scale the known percentage by the ratio of the percentages — 60/40 = 1.5.",
-      "trap": "Answering 160 multiplies 96 by 5/3 by mistake; the ratio is 6/4 = 1.5."
+      "shortcut": "Count exterior angles, not interior ones: 360 divided by the exterior angle is one step.",
+      "trap": "8 sides comes from dividing 1440 by the interior angle. 15 is what using 144 as the exterior angle gives."
     },
     "sec-qa-m4-q22": {
       "id": "sec-qa-m4-q22",
@@ -47367,22 +47493,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q26",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The area of an equilateral triangle of side 6 cm is:",
+      "prompt": "A gardener is laying an equilateral triangular bed with each side 6 m long and has been quoted for turf by area. The nursery's price list is per square metre, so the bed's area has to be exact before the order goes in. What is the area of the bed?",
       "options": [
-        "36√3 cm²",
-        "9 cm²",
-        "9√3 cm²",
-        "18√3 cm²"
+        "18√3 m²",
+        "36 m²",
+        "6√3 m²",
+        "9√3 m²"
       ],
-      "answer": 2,
-      "explanation": "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm².",
+      "answer": 3,
+      "explanation": "Key Concept: An equilateral triangle of side a has area (√3/4)a², which follows from height = (√3/2)a and area = half base × height.\nStep-by-Step Solution: With a = 6, height = (√3/2)(6) = 3√3 and area = (1/2)(6)(3√3) = 15.59 m². The formula route gives (√3/4)(36) = 9√3, the same value.\nShortcut: Remember (√3/4)a² and square the side once: 36/4 = 9, so the area is 9√3.\nExam Trap: 36 m² squares the side and forgets the √3/4. 18√3 doubles the area by using the whole base instead of half of it.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "The formula is (√3/4)a² — square the side first, then take a quarter.",
-      "trap": "Answering 36√3 omits the /4, and 18√3 halves instead of quartering."
+      "shortcut": "Remember (√3/4)a² and square the side once: 36/4 = 9, so the area is 9√3.",
+      "trap": "36 m² squares the side and forgets the √3/4. 18√3 doubles the area by using the whole base instead of half of it."
     },
     "sec-qa-m4-q27": {
       "id": "sec-qa-m4-q27",
@@ -47997,64 +48123,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q26",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The perimeter of a rectangle is 40 cm and its length is 12 cm. Its area is:",
+      "prompt": "A farmer is fencing a rectangular vegetable patch whose boundary measures 40 m in all, and whose longer side measures 12 m. The seed order is priced per square metre of patch. What area will the order cover?",
       "options": [
-        "80 cm²",
-        "96 cm²",
-        "48 cm²",
-        "120 cm²"
+        "96 m²",
+        "240 m²",
+        "48 m²",
+        "480 m²"
       ],
-      "answer": 1,
-      "explanation": "Half the perimeter is 20, so the breadth is 20 − 12 = 8 cm. Area = 12 × 8 = 96 cm².",
+      "answer": 0,
+      "explanation": "Key Concept: The perimeter is 2(l + w), so the width is half the perimeter minus the length; the area is lw.\nStep-by-Step Solution: l + w = 20, so w = 20 − 12 = 8 and the area is 12 × 8 = 96 m².\nShortcut: Halve the perimeter once to get l + w, and never divide the area by 2 at the end.\nExam Trap: 240 m² multiplies the perimeter by the length instead of deriving the width. 48 m² halves the area for no reason.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide the perimeter by 2 first: length plus breadth is what that gives.",
-      "trap": "Answering 120 multiplies 12 by 10, taking half the perimeter as the breadth instead of subtracting."
+      "shortcut": "Halve the perimeter once to get l + w, and never divide the area by 2 at the end.",
+      "trap": "240 m² multiplies the perimeter by the length instead of deriving the width. 48 m² halves the area for no reason."
     },
     "sec-qa-m5-q27": {
       "id": "sec-qa-m5-q27",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The volume of a sphere of radius 3 cm, in cm³, is: (π = 3.14)",
+      "prompt": "A sweet shop sells a spherical laddu of radius 3 cm and prices it by volume, using 3.14 for π. The cook's batch of syrup is measured in cubic centimetres, so each laddu has to be costed for the syrup it holds. What is the volume of one laddu?",
       "options": [
-        "113.04",
-        "37.68",
-        "28.26",
-        "339.12"
+        "113.04 cm³",
+        "28.26 cm³",
+        "339.12 cm³",
+        "37.68 cm³"
       ],
       "answer": 0,
-      "explanation": "V = 4/3 πr³ = 4/3 × 3.14 × 27 = 4 × 3.14 × 9 = 113.04 cm³.",
+      "explanation": "Key Concept: The volume of a sphere is (4/3)πr³: the radius is cubed, and the whole thing is four-thirds of a cylinder of the same radius on a base of the same radius.\nStep-by-Step Solution: (4/3)(3.14)(27) = 4 × 3.14 × 9 = 113.04 cm³.\nShortcut: With r³ = 27 and the 4/3 outside, cancel to 4 × 3.14 × 9 before multiplying.\nExam Trap: 28.26 cm³ uses r² instead of r³ and forgets the factor 4/3. 339.12 cm³ multiplies by the diameter instead of the radius, and 37.68 cm³ is 4πr, a circumference rather than a volume.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "The 27 in r³ cancels neatly with the 3 in the denominator — do that first.",
-      "trap": "Answering 37.68 is the surface area (4πr²); here the two differ by a factor of r/3 = 3."
+      "shortcut": "With r³ = 27 and the 4/3 outside, cancel to 4 × 3.14 × 9 before multiplying.",
+      "trap": "28.26 cm³ uses r² instead of r³ and forgets the factor 4/3. 339.12 cm³ multiplies by the diameter instead of the radius, and 37.68 cm³ is 4πr, a circumference rather than a volume."
     },
     "sec-qa-m5-q28": {
       "id": "sec-qa-m5-q28",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "In a cyclic quadrilateral, one angle is 80°. The angle opposite to it is:",
+      "prompt": "A stained-glass window is a cyclic quadrilateral, so all four of its corners lie on one circle. The glass-cutter has set one corner to 80° and needs the corner directly across the window. What is that opposite angle?",
       "options": [
+        "100°",
         "80°",
         "90°",
-        "160°",
-        "100°"
+        "280°"
       ],
-      "answer": 3,
-      "explanation": "Opposite angles of a cyclic quadrilateral are supplementary, so the opposite angle is 180° − 80° = 100°.",
+      "answer": 0,
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary: together they make a straight angle.\nStep-by-Step Solution: 180 − 80 = 100°. The pair of them subtend the whole circle from opposite sides, which is why the two arcs add to 360 and the angles to 180.\nShortcut: In a cyclic quadrilateral, look for two angles that must add to 180 and subtract straight away.\nExam Trap: 80° repeats the given angle, which happens only in a rectangle. 280° subtracts from 360 and measures reflex angles the window does not have.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Cyclic quadrilateral means opposite angles add to 180° — nothing else is needed.",
-      "trap": "Answering 80° assumes a parallelogram, where opposite angles are equal; on a circle they are supplementary."
+      "shortcut": "In a cyclic quadrilateral, look for two angles that must add to 180 and subtract straight away.",
+      "trap": "80° repeats the given angle, which happens only in a rectangle. 280° subtracts from 360 and measures reflex angles the window does not have."
     },
     "sec-qa-m5-q29": {
       "id": "sec-qa-m5-q29",
@@ -48501,22 +48627,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q20",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The angle between the hands of a clock at 3:30 is:",
+      "prompt": "A watchman who takes an hourly reading glances at an analogue clock and records the angle between the hands, and the sheet has a blank at half past three. The hour hand is between the 3 and the 4 at that moment. What angle do the hands make?",
       "options": [
-        "60°",
-        "85°",
         "75°",
-        "90°"
+        "90°",
+        "105°",
+        "85°"
       ],
-      "answer": 2,
-      "explanation": "The hour hand is at 3.5 × 30° = 105° and the minute hand at 180°, so the gap is 75°.",
+      "answer": 0,
+      "explanation": "Key Concept: The hour hand moves 30° per hour plus half a degree per minute, so at 3:30 it has moved past the 3.\nStep-by-Step Solution: The minute hand is on the 6, at 180°. The hour hand is at 3 × 30 + 30 × 0.5 = 105°. The gap is 180 − 105 = 105°.\nShortcut: At each half hour, the hour hand sits halfway between two numbers, so the gap is 30° smaller than the whole-number guess.\nExam Trap: 90° ignores the hour hand's half-hour movement. 105° is the hour hand's own position rather than the gap.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Use 30° per hour for the hour hand plus 0.5° per minute — it is not stuck on 3.",
-      "trap": "Answering 90° ignores the hour hand's movement of 15° during the half hour."
+      "shortcut": "At each half hour, the hour hand sits halfway between two numbers, so the gap is 30° smaller than the whole-number guess.",
+      "trap": "90° ignores the hour hand's half-hour movement. 105° is the hour hand's own position rather than the gap."
     },
     "sec-qa-m6-q21": {
       "id": "sec-qa-m6-q21",
@@ -48543,22 +48669,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q22",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "The length of the longest side of a right triangle with legs 5 cm and 12 cm is:",
+      "prompt": "A rectangular park gate is braced by a diagonal strut. The gate is 5 m wide and 12 m tall, and the fabricator has to order the strut in one piece. How long is the strut?",
       "options": [
-        "13 cm",
-        "17 cm",
-        "7 cm",
-        "60 cm"
+        "13 m",
+        "17 m",
+        "7 m",
+        "√119 m"
       ],
       "answer": 0,
-      "explanation": "The hypotenuse is √(25 + 144) = √169 = 13 cm.",
+      "explanation": "Key Concept: The strut is the hypotenuse of a right triangle with legs 5 and 12: c² = a² + b².\nStep-by-Step Solution: c² = 25 + 144 = 169, so c = 13 m. The 5-12-13 triple confirms it.\nShortcut: Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.\nExam Trap: 17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg.",
       "section": "QA",
-      "difficulty": "exam-plus",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "5-12-13 is a standard triple; recognise it instead of computing the root.",
-      "trap": "Answering 17 adds the legs, which is only valid along a straight line, never across a right angle."
+      "shortcut": "Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.",
+      "trap": "17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg."
     },
     "sec-qa-m6-q23": {
       "id": "sec-qa-m6-q23",
@@ -70014,15 +70140,18 @@ window.ORBIT_MOCK_DATA = {
     },
     "fl4-sa-11": {
       "id": "fl4-sa-11",
-      "section": "qa-sa",
+      "section": "QA",
       "qtype": "sa",
       "topic": "Geometry — Triangles",
-      "difficulty": "Hard",
-      "prompt": "A triangle has sides 13, 14 and 15. The length of the altitude drawn to the side of length 14 is",
+      "difficulty": "IIM Indore focus · Advanced",
+      "prompt": "A surveyor has to check that a triangular paddock with sides 13 m, 14 m and 15 m is level along one edge. The levelling instrument is set on the 14 m edge, so the surveyor needs the perpendicular distance from that edge to the opposite corner. No angle of the paddock was measured. What is that distance, in metres?",
       "answerText": "12",
-      "explanation": "Semi-perimeter s = (13 + 14 + 15)/2 = 21.\nBy Heron's formula the area is √(21 x 8 x 7 x 6) = √7056 = 84.\nArea is also half of base times height, so 84 = (1/2) x 14 x h, giving h = 12.\nAnswer: 12.",
-      "shortcut": "The 13-14-15 triangle is the standard Heron example and its area is 84, so only the final division remains. If you do not remember 84, drop the altitude and solve the two right triangles instead.",
-      "trap": "Dividing the area by the base without the factor of one half, which would produce 24. Area = (1/2) x base x height in every triangle."
+      "explanation": "Key Concept: Heron's formula gives the area from the three sides alone, and the area is also half base times height; equating the two fixes the altitude.\nStep-by-Step Solution: The semi-perimeter is (13 + 14 + 15)/2 = 21, so the area is √(21 × 8 × 7 × 6) = √7056 = 84 m². With base 14, 84 = (1/2)(14)h, so h = 12 m.\nShortcut: Find the area first, then divide twice the area by the base you need the height to.\nExam Trap: Dividing the area by the base and stopping there gives 6, half the altitude, because the half in (1/2)(base)(height) was dropped.",
+      "shortcut": "Find the area first, then divide twice the area by the base you need the height to.",
+      "trap": "Dividing the area by the base and stopping there gives 6, half the altitude, because the half in (1/2)(base)(height) was dropped.",
+      "tags": [
+        "Geometry — Triangles"
+      ]
     },
     "fl4-sa-12": {
       "id": "fl4-sa-12",
