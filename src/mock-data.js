@@ -32348,7 +32348,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q01",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "From an external point P, a tangent PT is 15 cm and a secant meets the circle at A and B, with PA = 9 cm. Find PB.",
+      "prompt": "A laser rangefinder at P outside a circular silo sights a tangent of length 15 cm to the wall, and a second sightline cuts the wall first at A with PA = 9 cm. The survey sheet needs the far distance PB to close the plot. Find PB.",
       "options": [
         "9 cm",
         "16 cm",
@@ -32364,7 +32364,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q02",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "From an external point P, a secant meets a circle at A and B with PA = 8 cm and PB = 18 cm. Find the length of the tangent from P.",
+      "prompt": "A survey tape from a peg P to a circular water tank runs as a secant, meeting the rim at A and B with PA = 8 cm and PB = 18 cm. The fitter must cut a tangent stay from the peg to the tank wall, so that length has to be worked out first. Find the length of the tangent from P.",
       "options": [
         "12 cm",
         "10 cm",
@@ -32380,7 +32380,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q03",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle has radius 13 cm. A chord is 5 cm from the centre. Find the chord's length.",
+      "prompt": "A circular manhole cover of radius 13 cm carries a straight stiffening chord fixed 5 cm from the centre. The fabricator has to cut the bar to the chord's length before welding it in place. Find the chord's length.",
       "options": [
         "12 cm",
         "24 cm",
@@ -32396,7 +32396,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q04",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A chord of length 126 cm is drawn in a circle of radius 65 cm. How far is the chord from the centre?",
+      "prompt": "A circular arch of radius 65 cm carries a tie chord of length 126 cm across its span. The mason must know how far that chord sits from the centre before sizing the hangers. How far is the chord from the centre?",
       "options": [
         "2 cm",
         "16 cm",
@@ -32412,7 +32412,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q05",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two chords intersect inside a circle. One chord is split into 4 cm and 9 cm; the other into 6 cm and a second part. Find the second part.",
+      "prompt": "Two bracing rods cross inside a circular drum and each is cut into two lengths at the crossing. One rod gives parts of 4 cm and 9 cm, the other gives 6 cm and a second part. The welder needs that second part to cut the rod. Find it.",
       "options": [
         "6 cm",
         "8/3 cm",
@@ -32428,7 +32428,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q06",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 13 cm and 5 cm and their centres are 17 cm apart. Find the length of a direct common tangent.",
+      "prompt": "Two pulleys of radii 13 cm and 5 cm are mounted with their centres 17 cm apart, and a flat belt runs over both on the same side, never crossing. The belt maker needs the length of that straight run between the pulleys. Find the length of the direct common tangent.",
       "options": [
         "17 cm",
         "18 cm",
@@ -32444,7 +32444,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q07",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 10 cm and 2 cm and their centres are 15 cm apart. Find the length of a transverse common tangent.",
+      "prompt": "Two gears of radii 10 cm and 2 cm sit with their centres 15 cm apart, and a crossed belt runs over them on opposite sides. The belt maker must cut that crossed straight run, so its length is needed first. Find the length of the transverse common tangent.",
       "options": [
         "3 cm",
         "12.6886 cm",
@@ -32460,7 +32460,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q08",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A sector of a circle has radius 14 cm and central angle 90 degrees. Using pi = 22/7, find its area.",
+      "prompt": "A windscreen wiper of radius 14 cm sweeps across the glass through a central angle of 90 degrees before it returns. The fitter has to quote the area the blade clears in one pass. Using pi = 22/7, find that area.",
       "options": [
         "616 cm²",
         "154 cm²",
@@ -32476,7 +32476,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q09",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle of radius 28 cm has an arc subtending 45 degrees at the centre. Using pi = 22/7, find the arc length.",
+      "prompt": "A curved railing follows a circle of radius 28 cm and covers the arc that subtends 45 degrees at the centre of that circle. The fabricator orders the railing by length, so the arc has to be measured first. Using pi = 22/7, find the arc length.",
       "options": [
         "88 cm",
         "176 cm",
@@ -32492,7 +32492,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q10",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A chord subtends a right angle at the centre of a circle of radius 7 cm. Using pi = 22/7, find the area of the minor segment.",
+      "prompt": "A glazier cuts a small pane from a disc of radius 7 cm by running a chord that subtends a right angle at the centre and taking the piece beyond it. The scrap sheet needs the pane's area. Using pi = 22/7, find the area of the minor segment.",
       "options": [
         "63 cm²",
         "38.5 cm²",
@@ -32508,7 +32508,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q11",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "ABCD is a cyclic quadrilateral with angle A = 75 degrees and angle C = (2x + 10) degrees. Find x.",
+      "prompt": "A field survey records four corners A, B, C and D lying on a circle, with angle A = 75 degrees and angle C = (2x + 10) degrees. The plot closes on the circle, so the draughtsman needs x to finish the plan. Find x.",
       "options": [
         "137.5°",
         "52.5°",
@@ -32524,7 +32524,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q12",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "AB is a diameter of a circle and C lies on the circle with angle ABC = 35 degrees. Find angle BAC.",
+      "prompt": "A tunnel arch is a semicircle on the diameter AB, and a surveyor sights a point C on the rim so that angle ABC = 35 degrees. The set-out sheet needs the other base angle. Find angle BAC.",
       "options": [
         "55°",
         "145°",
@@ -32540,7 +32540,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q13",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "An arc of a circle subtends 44 degrees at the circumference. What angle does it subtend at the centre?",
+      "prompt": "A church window's arc subtends 44 degrees at a point on the circumference of the circle it is drawn from. The glazier's template is laid out from the centre, so the angle the same arc subtends there is needed. What angle does it subtend at the centre?",
       "options": [
         "22°",
         "88°",
@@ -32556,7 +32556,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q14",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A tangent touches a circle at A, and a chord AB makes 62 degrees with the tangent. What is the angle the chord subtends in the alternate segment?",
+      "prompt": "A straight rail is tangent to a circular table top at A, and a chord AB from A makes 62 degrees with that rail. A joiner laying out the top needs the angle the chord subtends on the far side. What is the angle in the alternate segment?",
       "options": [
         "28°",
         "118°",
@@ -32572,7 +32572,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q15",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two tangents from an external point P touch a circle at A and B, with PA = 8 cm. A third tangent touches the circle at C and meets PA at X and PB at Y. Find the perimeter of triangle PXY.",
+      "prompt": "Two taut guy ropes from a mast top P touch a circular tank at A and B, and PA = 8 cm. A third rope touches the tank at C and meets PA at X and PB at Y. The rigger has to order cable for the triangle PXY, so its perimeter is needed. Find that perimeter.",
       "options": [
         "12 cm",
         "8 cm",
@@ -32588,7 +32588,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q16",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle is inscribed in a triangle with sides 13 cm, 14 cm and 15 cm. Find its radius.",
+      "prompt": "A circular badge is to be cut from a triangular plate whose sides are 13 cm, 14 cm and 15 cm, with the circle touching all three edges. The die maker needs the badge's radius before the tool is ground. Find its radius.",
       "options": [
         "4 cm",
         "8 cm",
@@ -32604,7 +32604,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q17",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A right triangle has legs 9 cm and 12 cm. Find the radius of its circumcircle.",
+      "prompt": "A right-angled bracket has legs 9 cm and 12 cm, and a circular washer has to pass through all three corners of the bracket. The fitter needs the washer's radius to pick the part. Find the radius of its circumcircle.",
       "options": [
         "7.5 cm",
         "15 cm",
@@ -32620,7 +32620,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q18",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle in the first quadrant touches both coordinate axes and its centre lies on 2x + y = 24. Find its radius.",
+      "prompt": "A circular mirror is set in the first quadrant so that it touches both coordinate axes, and its centre is fixed on the line 2x + y = 24. The frame maker must bend the rim to the right size. Find its radius.",
       "options": [
         "8 units",
         "12 units",
@@ -32636,7 +32636,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q19",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Find the length of the tangent from the point (13, 0) to the circle with centre (0, 0) and radius 5.",
+      "prompt": "A street light stands at the point (13, 0) and a spherical lamp of radius 5 sits with its centre at (0, 0). A straight wire runs from the light and just grazes the lamp, so the electrician needs the free length of that wire. Find the length of the tangent from that point.",
       "options": [
         "5",
         "13.9284",
@@ -32652,7 +32652,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q20",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "The circle x^2 + y^2 - 6x - 8y + 21 = 0 has radius",
+      "prompt": "A surveyor's plot boundary is the circle x^2 + y^2 - 6x - 8y + 21 = 0, and the plan has to be redrawn to a scale set by its size. The circle's radius is",
       "options": [
         "-14",
         "2",
@@ -32668,7 +32668,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q21",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 14 cm, find the length of the chord.",
+      "prompt": "A circular porthole of radius 14 cm takes a straight brace along a chord that subtends a right angle at its centre. The machinist needs the brace's length before cutting stock. Find the length of the chord.",
       "options": [
         "14 cm",
         "19.799 cm",
@@ -32684,7 +32684,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q22",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A ring is bounded by two concentric circles of radii 14 cm and 7 cm. Using pi = 22/7, find the area of the ring.",
+      "prompt": "A metal washer is stamped as the ring between two concentric circles of radii 14 cm and 7 cm. The machinist is paid by the area of metal used, so the ring's area has to be worked out first. Using pi = 22/7, find the area of the ring.",
       "options": [
         "770 cm²",
         "462 cm²",
@@ -32700,7 +32700,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q23",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles of radii 25 cm and 17 cm intersect, and their centres are 28 cm apart. Find the length of their common chord.",
+      "prompt": "Two circular pipes of radii 25 cm and 17 cm overlap, and their centres are 28 cm apart. A clamp is bolted along the line where the two outlines cross, so the fitter must measure that span. Find the length of their common chord.",
       "options": [
         "15 cm",
         "30 cm",
@@ -32716,7 +32716,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q24",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 4 cm and 10 cm and their centres are 8 cm apart. How many common tangents do they have?",
+      "prompt": "Two roundabouts of radii 4 cm and 10 cm are laid out with their centres 8 cm apart, and the engineer has to say how many straight shared kerbs the layout allows before the roadworks are drawn. How many common tangents do the two circles have?",
       "options": [
         "3",
         "4",
@@ -32732,7 +32732,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q25",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "P is inside a circle and two chords through P have parts 3 cm and 4 cm on one chord and 6 cm on the other. Find the missing part.",
+      "prompt": "A hub pin P sits inside a circular wheel and two spoke holes pass through it: one hole is split into 3 cm and 4 cm, the other into 6 cm and a second part. The mechanic needs that missing part to match the spoke. Find it.",
       "options": [
         "1 cm",
         "4.5 cm",
@@ -32748,7 +32748,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q26",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "A sector of a circle of radius 14 cm has central angle 90 degrees. Using pi = 22/7, give its area.",
+      "prompt": "A circular sprinkler of radius 14 cm wets a sector of 90 degrees before it resets and starts again. The groundsman orders seed by the area covered in one sweep, so that area is needed. Using pi = 22/7, give its area.",
       "answerText": "154",
       "explanation": "Key Concept: Scale the full circle by the angle fraction.\nStep-by-Step Solution: (90/360) x 22/7 x 14^2 = 154 cm².\nShortcut: Cancel the 7 against the radius before multiplying.\nExam Trap: Using the whole circle's area forgets the angle.",
       "section": "QA",
@@ -32758,7 +32758,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q27",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "A chord of a circle of radius 13 cm lies 5 cm from the centre. Give the chord's length.",
+      "prompt": "A round hatch of radius 13 cm takes a straight stiffener fixed 5 cm from the centre. The fabricator has the bar cut to order, so the stiffener's length is needed. Give the chord's length.",
       "answerText": "24",
       "explanation": "Key Concept: The perpendicular from the centre bisects the chord.\nStep-by-Step Solution: Half the chord is 12, so the chord is 24 cm.\nShortcut: Double the half-chord.\nExam Trap: Reporting the half-chord answers half the question.",
       "section": "QA",
@@ -32768,7 +32768,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q28",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "From an external point P, a tangent PT is 15 cm and a secant through P has external segment PA = 9 cm. Give PB.",
+      "prompt": "A cable from a mast foot P runs tangent to a circular silo with length 15 cm, and a second cable from the same foot grazes the silo at A with PA = 9 cm. The rigger needs the full run of the second cable. Give PB.",
       "answerText": "25",
       "explanation": "Key Concept: Tangent squared equals external segment times the whole secant.\nStep-by-Step Solution: 15^2 / 9 = 25 cm.\nShortcut: The tangent is the geometric mean of the two secant lengths.\nExam Trap: Dividing by PA is right; dividing by PB is circular.",
       "section": "QA",
@@ -32778,7 +32778,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q29",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "Two circles have radii 13 cm and 5 cm and their centres are 17 cm apart. Give the length of a direct common tangent.",
+      "prompt": "Two rollers of radii 13 cm and 5 cm are set with their centres 17 cm apart, and a flat belt runs over both without crossing. The belt is ordered by the length of its straight runs, so that length is needed. Give the length of the direct common tangent.",
       "answerText": "15",
       "explanation": "Key Concept: The right triangle has the centre distance as hypotenuse and the difference of the radii as a leg.\nStep-by-Step Solution: sqrt(17^2 - 8^2) = 15 cm.\nShortcut: Difference of radii for a direct tangent.\nExam Trap: The sum of the radii belongs to the transverse tangent.",
       "section": "QA",
@@ -32788,7 +32788,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m1-q30",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "ABCD is a cyclic quadrilateral with angle A = 75 degrees and angle C = (2x + 10) degrees. Give x.",
+      "prompt": "A four-sided plot ABCD has all its corners on one circle, with angle A = 75 degrees and angle C = (2x + 10) degrees. The surveyor's notebook needs x before the closing line can be drawn. Give x.",
       "answerText": "47.5",
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x = 95, so x = 47.5.\nShortcut: Form the equation straight from the supplement.\nExam Trap: Setting the two angles equal instead of supplementary is the usual error.",
       "section": "QA",
@@ -32798,7 +32798,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q01",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "From an external point P, a tangent PT is 20 cm and a secant meets the circle at A and B, with PA = 10 cm. Find PB.",
+      "prompt": "A laser rangefinder at P outside a circular silo sights a tangent of length 20 cm to the wall, and a second sightline cuts the wall first at A with PA = 10 cm. The survey sheet needs the far distance PB to close the plot. Find PB.",
       "options": [
         "40 cm",
         "30 cm",
@@ -32814,7 +32814,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q02",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "From an external point P, a secant meets a circle at A and B with PA = 9 cm and PB = 25 cm. Find the length of the tangent from P.",
+      "prompt": "A survey tape from a peg P to a circular water tank runs as a secant, meeting the rim at A and B with PA = 9 cm and PB = 25 cm. The fitter must cut a tangent stay from the peg to the tank wall, so that length has to be worked out first. Find the length of the tangent from P.",
       "options": [
         "34 cm",
         "16 cm",
@@ -32830,7 +32830,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q03",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle has radius 25 cm. A chord is 7 cm from the centre. Find the chord's length.",
+      "prompt": "A circular manhole cover of radius 25 cm carries a straight stiffening chord fixed 7 cm from the centre. The fabricator has to cut the bar to the chord's length before welding it in place. Find the chord's length.",
       "options": [
         "24 cm",
         "48 cm",
@@ -32846,7 +32846,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q04",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A chord of length 136 cm is drawn in a circle of radius 85 cm. How far is the chord from the centre?",
+      "prompt": "A circular arch of radius 85 cm carries a tie chord of length 136 cm across its span. The mason must know how far that chord sits from the centre before sizing the hangers. How far is the chord from the centre?",
       "options": [
         "68 cm",
         "17 cm",
@@ -32862,7 +32862,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q05",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two chords intersect inside a circle. One chord is split into 10 cm and 21 cm; the other into 14 cm and a second part. Find the second part.",
+      "prompt": "Two bracing rods cross inside a circular drum and each is cut into two lengths at the crossing. One rod gives parts of 10 cm and 21 cm, the other gives 14 cm and a second part. The welder needs that second part to cut the rod. Find it.",
       "options": [
         "17 cm",
         "20/3 cm",
@@ -32878,7 +32878,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q06",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 25 cm and 7 cm and their centres are 30 cm apart. Find the length of a direct common tangent.",
+      "prompt": "Two pulleys of radii 25 cm and 7 cm are mounted with their centres 30 cm apart, and a flat belt runs over both on the same side, never crossing. The belt maker needs the length of that straight run between the pulleys. Find the length of the direct common tangent.",
       "options": [
         "12 cm",
         "27 cm",
@@ -32894,7 +32894,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q07",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 18 cm and 6 cm and their centres are 30 cm apart. Find the length of a transverse common tangent.",
+      "prompt": "Two gears of radii 18 cm and 6 cm sit with their centres 30 cm apart, and a crossed belt runs over them on opposite sides. The belt maker must cut that crossed straight run, so its length is needed first. Find the length of the transverse common tangent.",
       "options": [
         "6 cm",
         "27.4955 cm",
@@ -32910,7 +32910,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q08",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A sector of a circle has radius 21 cm and central angle 120 degrees. Using pi = 22/7, find its area.",
+      "prompt": "A windscreen wiper of radius 21 cm sweeps across the glass through a central angle of 120 degrees before it returns. The fitter has to quote the area the blade clears in one pass. Using pi = 22/7, find that area.",
       "options": [
         "924 cm²",
         "1386 cm²",
@@ -32926,7 +32926,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q09",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle of radius 35 cm has an arc subtending 72 degrees at the centre. Using pi = 22/7, find the arc length.",
+      "prompt": "A curved railing follows a circle of radius 35 cm and covers the arc that subtends 72 degrees at the centre of that circle. The fabricator orders the railing by length, so the arc has to be measured first. Using pi = 22/7, find the arc length.",
       "options": [
         "110 cm",
         "220 cm",
@@ -32942,7 +32942,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q10",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A chord subtends a right angle at the centre of a circle of radius 14 cm. Using pi = 22/7, find the area of the minor segment.",
+      "prompt": "A glazier cuts a small pane from a disc of radius 14 cm by running a chord that subtends a right angle at the centre and taking the piece beyond it. The scrap sheet needs the pane's area. Using pi = 22/7, find the area of the minor segment.",
       "options": [
         "154 cm²",
         "56 cm²",
@@ -32958,7 +32958,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q11",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "ABCD is a cyclic quadrilateral with angle A = 95 degrees and angle C = (2x + 10) degrees. Find x.",
+      "prompt": "A field survey records four corners A, B, C and D lying on a circle, with angle A = 95 degrees and angle C = (2x + 10) degrees. The plot closes on the circle, so the draughtsman needs x to finish the plan. Find x.",
       "options": [
         "127.5°",
         "42.5°",
@@ -32974,7 +32974,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q12",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "AB is a diameter of a circle and C lies on the circle with angle ABC = 52 degrees. Find angle BAC.",
+      "prompt": "A tunnel arch is a semicircle on the diameter AB, and a surveyor sights a point C on the rim so that angle ABC = 52 degrees. The set-out sheet needs the other base angle. Find angle BAC.",
       "options": [
         "38°",
         "128°",
@@ -32990,7 +32990,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q13",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "An arc of a circle subtends 68 degrees at the circumference. What angle does it subtend at the centre?",
+      "prompt": "A church window's arc subtends 68 degrees at a point on the circumference of the circle it is drawn from. The glazier's template is laid out from the centre, so the angle the same arc subtends there is needed. What angle does it subtend at the centre?",
       "options": [
         "68°",
         "34°",
@@ -33006,7 +33006,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q14",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A tangent touches a circle at A, and a chord AB makes 41 degrees with the tangent. What is the angle the chord subtends in the alternate segment?",
+      "prompt": "A straight rail is tangent to a circular table top at A, and a chord AB from A makes 41 degrees with that rail. A joiner laying out the top needs the angle the chord subtends on the far side. What is the angle in the alternate segment?",
       "options": [
         "41°",
         "139°",
@@ -33022,7 +33022,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q15",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two tangents from an external point P touch a circle at A and B, with PA = 12 cm. A third tangent touches the circle at C and meets PA at X and PB at Y. Find the perimeter of triangle PXY.",
+      "prompt": "Two taut guy ropes from a mast top P touch a circular tank at A and B, and PA = 12 cm. A third rope touches the tank at C and meets PA at X and PB at Y. The rigger has to order cable for the triangle PXY, so its perimeter is needed. Find that perimeter.",
       "options": [
         "24 cm",
         "12 cm",
@@ -33038,7 +33038,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q16",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle is inscribed in a triangle with sides 10 cm, 17 cm and 21 cm. Find its radius.",
+      "prompt": "A circular badge is to be cut from a triangular plate whose sides are 10 cm, 17 cm and 21 cm, with the circle touching all three edges. The die maker needs the badge's radius before the tool is ground. Find its radius.",
       "options": [
         "2 cm",
         "7 cm",
@@ -33054,7 +33054,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q17",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A right triangle has legs 7 cm and 24 cm. Find the radius of its circumcircle.",
+      "prompt": "A right-angled bracket has legs 7 cm and 24 cm, and a circular washer has to pass through all three corners of the bracket. The fitter needs the washer's radius to pick the part. Find the radius of its circumcircle.",
       "options": [
         "25 cm",
         "12.5 cm",
@@ -33070,7 +33070,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q18",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A circle in the first quadrant touches both coordinate axes and its centre lies on 2x + y = 36. Find its radius.",
+      "prompt": "A circular mirror is set in the first quadrant so that it touches both coordinate axes, and its centre is fixed on the line 2x + y = 36. The frame maker must bend the rim to the right size. Find its radius.",
       "options": [
         "36 units",
         "18 units",
@@ -33086,7 +33086,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q19",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Find the length of the tangent from the point (25, 0) to the circle with centre (0, 0) and radius 7.",
+      "prompt": "A street light stands at the point (25, 0) and a spherical lamp of radius 7 sits with its centre at (0, 0). A straight wire runs from the light and just grazes the lamp, so the electrician needs the free length of that wire. Find the length of the tangent from that point.",
       "options": [
         "25.9615",
         "24",
@@ -33102,7 +33102,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q20",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "The circle x^2 + y^2 - 10x - 24y + 160 = 0 has radius",
+      "prompt": "A surveyor's plot boundary is the circle x^2 + y^2 - 10x - 24y + 160 = 0, and the plan has to be redrawn to a scale set by its size. The circle's radius is",
       "options": [
         "-143",
         "3",
@@ -33118,7 +33118,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q21",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A chord of a circle subtends a right angle at the centre. If the radius is 20 cm, find the length of the chord.",
+      "prompt": "A circular porthole of radius 20 cm takes a straight brace along a chord that subtends a right angle at its centre. The machinist needs the brace's length before cutting stock. Find the length of the chord.",
       "options": [
         "28.2843 cm",
         "20 cm",
@@ -33134,7 +33134,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q22",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "A ring is bounded by two concentric circles of radii 21 cm and 14 cm. Using pi = 22/7, find the area of the ring.",
+      "prompt": "A metal washer is stamped as the ring between two concentric circles of radii 21 cm and 14 cm. The machinist is paid by the area of metal used, so the ring's area has to be worked out first. Using pi = 22/7, find the area of the ring.",
       "options": [
         "770 cm²",
         "2002 cm²",
@@ -33150,7 +33150,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q23",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles of radii 17 cm and 10 cm intersect, and their centres are 21 cm apart. Find the length of their common chord.",
+      "prompt": "Two circular pipes of radii 17 cm and 10 cm overlap, and their centres are 21 cm apart. A clamp is bolted along the line where the two outlines cross, so the fitter must measure that span. Find the length of their common chord.",
       "options": [
         "32 cm",
         "8 cm",
@@ -33166,7 +33166,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q24",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 9 cm and 4 cm and their centres are 10 cm apart. How many common tangents do they have?",
+      "prompt": "Two roundabouts of radii 9 cm and 4 cm are laid out with their centres 10 cm apart, and the engineer has to say how many straight shared kerbs the layout allows before the roadworks are drawn. How many common tangents do the two circles have?",
       "options": [
         "3",
         "4",
@@ -33182,7 +33182,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q25",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "mcq",
-      "prompt": "P is inside a circle and two chords through P have parts 5 cm and 6 cm on one chord and 9 cm on the other. Find the missing part.",
+      "prompt": "A hub pin P sits inside a circular wheel and two spoke holes pass through it: one hole is split into 5 cm and 6 cm, the other into 9 cm and a second part. The mechanic needs that missing part to match the spoke. Find it.",
       "options": [
         "20 cm",
         "7.5 cm",
@@ -33198,7 +33198,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q26",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "A sector of a circle of radius 21 cm has central angle 120 degrees. Using pi = 22/7, give its area.",
+      "prompt": "A circular sprinkler of radius 21 cm wets a sector of 120 degrees before it resets and starts again. The groundsman orders seed by the area covered in one sweep, so that area is needed. Using pi = 22/7, give its area.",
       "answerText": "462",
       "explanation": "Key Concept: Scale the full circle by the angle fraction.\nStep-by-Step Solution: (120/360) x 22/7 x 21^2 = 462 cm².\nShortcut: Cancel the 7 against the radius before multiplying.\nExam Trap: Using the whole circle's area forgets the angle.",
       "section": "QA",
@@ -33208,7 +33208,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q27",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "A chord of a circle of radius 25 cm lies 7 cm from the centre. Give the chord's length.",
+      "prompt": "A round hatch of radius 25 cm takes a straight stiffener fixed 7 cm from the centre. The fabricator has the bar cut to order, so the stiffener's length is needed. Give the chord's length.",
       "answerText": "48",
       "explanation": "Key Concept: The perpendicular from the centre bisects the chord.\nStep-by-Step Solution: Half the chord is 24, so the chord is 48 cm.\nShortcut: Double the half-chord.\nExam Trap: Reporting the half-chord answers half the question.",
       "section": "QA",
@@ -33218,7 +33218,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q28",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "From an external point P, a tangent PT is 20 cm and a secant through P has external segment PA = 10 cm. Give PB.",
+      "prompt": "A cable from a mast foot P runs tangent to a circular silo with length 20 cm, and a second cable from the same foot grazes the silo at A with PA = 10 cm. The rigger needs the full run of the second cable. Give PB.",
       "answerText": "40",
       "explanation": "Key Concept: Tangent squared equals external segment times the whole secant.\nStep-by-Step Solution: 20^2 / 10 = 40 cm.\nShortcut: The tangent is the geometric mean of the two secant lengths.\nExam Trap: Dividing by PA is right; dividing by PB is circular.",
       "section": "QA",
@@ -33228,7 +33228,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q29",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "Two circles have radii 25 cm and 7 cm and their centres are 30 cm apart. Give the length of a direct common tangent.",
+      "prompt": "Two rollers of radii 25 cm and 7 cm are set with their centres 30 cm apart, and a flat belt runs over both without crossing. The belt is ordered by the length of its straight runs, so that length is needed. Give the length of the direct common tangent.",
       "answerText": "24",
       "explanation": "Key Concept: The right triangle has the centre distance as hypotenuse and the difference of the radii as a leg.\nStep-by-Step Solution: sqrt(30^2 - 18^2) = 24 cm.\nShortcut: Difference of radii for a direct tangent.\nExam Trap: The sum of the radii belongs to the transverse tangent.",
       "section": "QA",
@@ -33238,7 +33238,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-cir-m2-q30",
       "topic": "Geometry — Circles & Tangency",
       "qtype": "sa",
-      "prompt": "ABCD is a cyclic quadrilateral with angle A = 95 degrees and angle C = (2x + 10) degrees. Give x.",
+      "prompt": "A four-sided plot ABCD has all its corners on one circle, with angle A = 95 degrees and angle C = (2x + 10) degrees. The surveyor's notebook needs x before the closing line can be drawn. Give x.",
       "answerText": "37.5",
       "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary.\nStep-by-Step Solution: 2x = 75, so x = 37.5.\nShortcut: Form the equation straight from the supplement.\nExam Trap: Setting the two angles equal instead of supplementary is the usual error.",
       "section": "QA",

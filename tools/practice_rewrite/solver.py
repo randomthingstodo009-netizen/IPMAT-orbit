@@ -2741,6 +2741,206 @@ def _(m):
         return None
     return v ** 0.5
 
+# ---- circles and tangency, rewritten as exam-level situations -------------- #
+# Each stem now belongs to a trade - a surveyor's plot, a belt drive, a
+# glazier's pane - so the rules read the trade and the figure it asks for
+# rather than the old one-line "Find PB."
+@rule(r"sights a tangent of length (\d+) cm to the wall, and a second sightline cuts the wall first at A with PA = (\d+) cm")
+def _(m):
+    t, pa = map(int, m.groups())
+    return Fraction(t * t, pa)
+
+
+@rule(r"runs as a secant, meeting the rim at A and B with PA = (\d+) cm and PB = (\d+) cm")
+def _(m):
+    pa, pb = map(int, m.groups())
+    return _m2_root(pa * pb)
+
+
+@rule(r"manhole cover of radius (\d+) cm carries a straight stiffening chord fixed (\d+) cm from the centre")
+def _(m):
+    r, d = map(int, m.groups())
+    half = _m2_root(r * r - d * d)
+    return 2 * half
+
+
+@rule(r"arch of radius (\d+) cm carries a tie chord of length (\d+) cm")
+def _(m):
+    r, c = map(int, m.groups())
+    return _m2_root(r * r - (c // 2) ** 2)
+
+
+@rule(r"Two bracing rods cross inside a circular drum and each is cut into two lengths at the crossing\. One rod gives parts of (\d+) cm and (\d+) cm, the other gives (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return Fraction(a * b_, c)
+
+
+@rule(r"Two pulleys of radii (\d+) cm and (\d+) cm are mounted with their centres (\d+) cm apart")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    return _m2_root(d * d - (r1 - r2) ** 2)
+
+
+@rule(r"Two gears of radii (\d+) cm and (\d+) cm sit with their centres (\d+) cm apart")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    return _m2_root(d * d - (r1 + r2) ** 2)
+
+
+@rule(r"windscreen wiper of radius (\d+) cm sweeps across the glass through a central angle of (\d+) degrees")
+def _(m):
+    r, a = map(int, m.groups())
+    return Fraction(22, 7) * r * r * Fraction(a, 360)
+
+
+@rule(r"curved railing follows a circle of radius (\d+) cm and covers the arc that subtends (\d+) degrees")
+def _(m):
+    r, a = map(int, m.groups())
+    return 2 * Fraction(22, 7) * r * Fraction(a, 360)
+
+
+@rule(r"glazier cuts a small pane from a disc of radius (\d+) cm by running a chord that subtends a right angle")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(22, 7) * r * r * Fraction(90, 360) - Fraction(r * r, 2)
+
+
+@rule(r"field survey records four corners A, B, C and D lying on a circle, with angle A = (\d+) degrees and angle C = \(2x \+ 10\) degrees")
+def _(m):
+    return Fraction(180 - int(m.group(1)) - 10, 2)
+
+
+@rule(r"tunnel arch is a semicircle on the diameter AB, and a surveyor sights a point C on the rim so that angle ABC = (\d+) degrees")
+def _(m):
+    return 90 - int(m.group(1))
+
+
+@rule(r"church window's arc subtends (\d+) degrees at a point on the circumference")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"straight rail is tangent to a circular table top at A, and a chord AB from A makes (\d+) degrees")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"Two taut guy ropes from a mast top P touch a circular tank at A and B, and PA = (\d+) cm")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"circular badge is to be cut from a triangular plate whose sides are (\d+) cm, (\d+) cm and (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    s = Fraction(a + b_ + c, 2)
+    area2 = s * (s - a) * (s - b_) * (s - c)
+    num, den = area2.numerator, area2.denominator
+    rn, rd = math.isqrt(num), math.isqrt(den)
+    if rn * rn != num or rd * rd != den:
+        return None
+    return Fraction(rn, rd) / s
+
+
+@rule(r"right-angled bracket has legs (\d+) cm and (\d+) cm, and a circular washer has to pass through all three corners")
+def _(m):
+    a, b_ = map(int, m.groups())
+    hyp = _m2_root(a * a + b_ * b_)
+    return Fraction(hyp, 2)
+
+
+@rule(r"circular mirror is set in the first quadrant so that it touches both coordinate axes, and its centre is fixed on the line 2x \+ y = (\d+)")
+def _(m):
+    return Fraction(int(m.group(1)), 3)
+
+
+@rule(r"street light stands at the point \((\d+), (\d+)\) and a spherical lamp of radius (\d+) sits with its centre at \((\d+), (\d+)\)")
+def _(m):
+    px, py, r, hx, hy = map(int, m.groups())
+    return _m2_root((px - hx) ** 2 + (py - hy) ** 2 - r * r)
+
+
+@rule(r"A surveyor's plot boundary is the circle x\^2 \+ y\^2 - (\d+)x - (\d+)y \+ (\d+) = 0")
+def _(m):
+    bx, by, const = map(int, m.groups())
+    g, k = Fraction(bx, 2), Fraction(by, 2)
+    return _m2_root(g * g + k * k - const)
+
+
+@rule(r"circular porthole of radius (\d+) cm takes a straight brace along a chord that subtends a right angle at its centre")
+def _(m):
+    r = int(m.group(1))
+    v = r * r * 2
+    return _m2_root(v)
+
+
+@rule(r"metal washer is stamped as the ring between two concentric circles of radii (\d+) cm and (\d+) cm")
+def _(m):
+    ro, ri = map(int, m.groups())
+    return Fraction(22, 7) * (ro * ro - ri * ri)
+
+
+@rule(r"Two circular pipes of radii (\d+) cm and (\d+) cm overlap, and their centres are (\d+) cm apart")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    x = Fraction(d * d + r1 * r1 - r2 * r2, 2 * d)
+    half2 = r1 * r1 - x * x
+    if half2 <= 0:
+        return None
+    return 2 * _m2_root(half2)
+
+
+@rule(r"Two roundabouts of radii (\d+) cm and (\d+) cm are laid out with their centres (\d+) cm apart")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    lo, hi = abs(r1 - r2), r1 + r2
+    if d > hi:
+        return 4
+    if d == hi:
+        return 3
+    if d > lo:
+        return 2
+    if d == lo:
+        return 1
+    return 0
+
+
+@rule(r"A hub pin P sits inside a circular wheel and two spoke holes pass through it: one hole is split into (\d+) cm and (\d+) cm, the other into (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return Fraction(a * b_, c)
+
+
+@rule(r"A circular sprinkler of radius (\d+) cm wets a sector of (\d+) degrees")
+def _(m):
+    r, a = map(int, m.groups())
+    return Fraction(22, 7) * r * r * Fraction(a, 360)
+
+
+@rule(r"A round hatch of radius (\d+) cm takes a straight stiffener fixed (\d+) cm from the centre")
+def _(m):
+    r, d = map(int, m.groups())
+    return 2 * _m2_root(r * r - d * d)
+
+
+@rule(r"A cable from a mast foot P runs tangent to a circular silo with length (\d+) cm, and a second cable from the same foot grazes the silo at A with PA = (\d+) cm")
+def _(m):
+    t, pa = map(int, m.groups())
+    return Fraction(t * t, pa)
+
+
+@rule(r"Two rollers of radii (\d+) cm and (\d+) cm are set with their centres (\d+) cm apart")
+def _(m):
+    r1, r2, d = map(int, m.groups())
+    return _m2_root(d * d - (r1 - r2) ** 2)
+
+
+@rule(r"A four-sided plot ABCD has all its corners on one circle, with angle A = (\d+) degrees and angle C = \(2x \+ 10\) degrees")
+def _(m):
+    return Fraction(180 - int(m.group(1)) - 10, 2)
+
+
 # ---- geometry: quadrilaterals and polygons --------------------------------- #
 @rule(r"A trapezoid has parallel sides (\d+) cm and (\d+) cm and height (\d+) cm\. (?:Find|Give) its area\.")
 def _(m):
