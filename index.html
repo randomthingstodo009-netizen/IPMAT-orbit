@@ -82183,14 +82183,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The first census of the district recorded eleven trades.\n2. By the second census, four of those trades had no practitioners at all.\n3. Historians have used the gap to argue for a sudden collapse in local manufacture.\n4. The argument is probably wrong, because the enumerators were paid by the entry.\n5. A trade could vanish from the record simply by ceasing to be worth an enumerator's time.",
-      "answerText": "12345",
-      "explanation": "The paragraph runs in strict chronological and logical order. Sentence 1 gives the first count, and 2 gives the second with 'those trades' referring back to 1's eleven. Sentence 3 reports the historian's inference from 'the gap' that 2 has just created. Sentence 4 rebuts it, and 'The argument' names 3's inference. Sentence 5 explains the rebuttal's mechanism, and 'a trade could vanish' expands 4's point about enumerators' pay. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. By the second census, four of those trades had no practitioners at all.\n2. The argument is probably wrong, because the enumerators were paid by the entry.\n3. The first census of the district recorded eleven trades.\n4. A trade could vanish from the record simply by ceasing to be worth an enumerator's time.\n5. Historians have used the gap to argue for a sudden collapse in local manufacture.",
+      "answerText": "31524",
+      "explanation": "Sentence 3 opens with the first count. Sentence 1 follows with the second count, and 'those trades' refers back to 3's eleven. Sentence 5 reports the historian's inference from 'the gap' that 1 has just created. Sentence 2 rebuts it, and 'The argument' names 5's inference. Sentence 4 explains the rebuttal's mechanism, and 'a trade could vanish' expands 2's point about enumerators' pay. Order: 3 1 5 2 4.",
       "tags": [
         "Para Jumbles"
       ],
-      "shortcut": "When a paragraph narrates a sequence of counts, the counts set the order before anything else.",
-      "trap": "The apparent simplicity invites a search for a hidden reordering; here the natural order is correct.",
+      "shortcut": "The two census sentences carry the whole story; the historian's inference and its rebuttal have to follow them in that order.",
+      "trap": "Reading order is tempting because sentence 4 explains the mechanism, but 'The argument' in 2 has no referent until 5 states it.",
       "section": "VARC"
     },
     "ind2-sa-01": {
@@ -83941,14 +83941,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The bridge was designed to carry carts, and it carried them for a century.\n2. When it was built, the river it crossed was the busiest crossing point in the county.\n3. By the time motor traffic arrived, the road had been rerouted twice and the bridge carried almost nothing.\n4. The county therefore declined to widen it, on the grounds that the cost could not be justified.\n5. It survives today as a footpath, which is the only reason it survives at all.",
-      "answerText": "21345",
-      "explanation": "Sentence 2 gives the original circumstance and opens, since 'When it was built' needs no antecedent. Sentence 1 follows with what the design was for. Sentence 3 advances the chronology and introduces the change in traffic, and 'the bridge' and 'the road' refer back to 1. Sentence 4 gives the decision that follows from 3, and 'therefore' requires 3 immediately before it. Sentence 5 closes with the present outcome, and 'it survives ... which is the only reason it survives' is a summary that must come last. Order: 2 1 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The county therefore declined to widen it, on the grounds that the cost could not be justified.\n2. The bridge was designed to carry carts, and it carried them for a century.\n3. It survives today as a footpath, which is the only reason it survives at all.\n4. When it was built, the river it crossed was the busiest crossing point in the county.\n5. By the time motor traffic arrived, the road had been rerouted twice and the bridge carried almost nothing.",
+      "answerText": "42513",
+      "explanation": "Sentence 4 gives the original circumstance and opens, since 'When it was built' needs no antecedent. Sentence 2 follows with what the design was for. Sentence 5 advances the chronology and introduces the change in traffic, and 'the bridge' and 'the road' refer back to 2. Sentence 1 gives the decision that follows from 5, and 'therefore' requires 5 immediately before it. Sentence 3 closes with the present outcome, and 'it survives ... which is the only reason it survives' is a summary that must come last. Order: 4 2 5 1 3.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "Find the sentence that can only be a conclusion, then check the referents behind it.",
-      "trap": "Sentence 1 reads like an opening because it names the bridge, but 'When it was built' must come first.",
+      "trap": "Sentence 2 reads like an opening because it names the bridge, but 'When it was built' must come first.",
       "section": "VARC"
     },
     "ind2-varc-42": {
@@ -83956,14 +83956,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The finding was reported in three newspapers before the paper had been reviewed.\n2. A preprint claiming that a common additive affected sleep was posted last spring.\n3. Two journals then declined it, citing the impossibility of finding impartial reviewers.\n4. That difficulty was itself a consequence of the coverage, not of the science.\n5. By the time a reviewer was found, the original authors had withdrawn it.",
-      "answerText": "21345",
-      "explanation": "Sentence 2 introduces the preprint and opens. Sentence 1 reports the publicity, which must follow the thing publicised. Sentence 3 gives the consequence for publication, and 'then' marks the sequence after coverage. Sentence 4 explains why reviewers were hard to find, and 'That difficulty' refers only to 3. Sentence 5 closes the story with the withdrawal, and 'By the time a reviewer was found' concludes the sequence begun in 3. Order: 2 1 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A preprint claiming that a common additive affected sleep was posted last spring.\n2. Two journals then declined it, citing the impossibility of finding impartial reviewers.\n3. That difficulty was itself a consequence of the coverage, not of the science.\n4. By the time a reviewer was found, the original authors had withdrawn it.\n5. The finding was reported in three newspapers before the paper had been reviewed.",
+      "answerText": "15234",
+      "explanation": "Sentence 1 introduces the preprint and opens. Sentence 5 reports the publicity, which must follow the thing publicised. Sentence 2 gives the consequence for publication, and 'then' marks the sequence after coverage. Sentence 3 explains why reviewers were hard to find, and 'That difficulty' refers only to 2. Sentence 4 closes the story with the withdrawal, and 'By the time a reviewer was found' concludes the sequence begun in 2. Order: 1 5 2 3 4.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "'That difficulty' and 'then' are forward references: each pins the sentence before it.",
-      "trap": "Sentence 3 reads like the end of the story, but 5 depends on it having happened.",
+      "trap": "Sentence 2 reads like the end of the story, but 4 depends on it having happened.",
       "section": "VARC"
     },
     "ind2-varc-43": {
@@ -83971,14 +83971,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Almost every city that has tried to price road use has met the same objection.\n2. The charge falls hardest on drivers who cannot change when they travel.\n3. Stockholm and London both answered it by exempting certain vehicles and recycling the revenue into public transport.\n4. The objection is real, and it is the reason several schemes have been abandoned.\n5. What both cities did, in effect, was buy the consent of the group that would otherwise have blocked the scheme.",
-      "answerText": "12435",
-      "explanation": "Sentence 1 states the pattern and opens. Sentence 2 specifies the objection the pattern produces, so it follows immediately. Sentence 4 assesses the objection - real, and fatal in several cases - which must come before the examples that answered it. Sentence 3 introduces those examples, and 'it' refers to the objection just discussed. Sentence 5 interprets the examples, and 'What both cities did' needs both named. Order: 1 2 4 3 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. What both cities did, in effect, was buy the consent of the group that would otherwise have blocked the scheme.\n2. Almost every city that has tried to price road use has met the same objection.\n3. Stockholm and London both answered it by exempting certain vehicles and recycling the revenue into public transport.\n4. The charge falls hardest on drivers who cannot change when they travel.\n5. The objection is real, and it is the reason several schemes have been abandoned.",
+      "answerText": "24531",
+      "explanation": "Sentence 2 states the pattern and opens. Sentence 4 specifies the objection the pattern produces, so it follows immediately. Sentence 5 assesses the objection - real, and fatal in several cases - which must come before the examples that answered it. Sentence 3 introduces those examples, and 'it' refers to the objection just discussed. Sentence 1 interprets the examples, and 'What both cities did' needs both named. Order: 2 4 5 3 1.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "'Both cities' forces the sentence with two named cities to precede it.",
-      "trap": "Sentence 4 sounds like a conclusion and tempts you to place it near the end.",
+      "trap": "Sentence 5 sounds like a conclusion and tempts you to place it near the end.",
       "section": "VARC"
     },
     "ind2-varc-44": {
@@ -83986,9 +83986,9 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The library's collection policy was written in 1954 and has been amended once.\n2. That amendment, in 1988, added a single sentence about electronic media.\n3. The sentence says that the library will acquire such media where the medium is stable.\n4. Nobody has ever defined what stable means in this context.\n5. In practice the policy has been read to exclude everything published on a disk.",
-      "answerText": "12345",
-      "explanation": "The paragraph proceeds strictly by anaphora, each sentence picking up the last thing mentioned: the policy, then 'That amendment', then 'The sentence', then the undefined word 'stable', then the practical reading. Any other order leaves a pronoun or a definite article with no antecedent, so the natural order is the only valid one. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The sentence says that the library will acquire such media where the medium is stable.\n2. The library's collection policy was written in 1954 and has been amended once.\n3. In practice the policy has been read to exclude everything published on a disk.\n4. That amendment, in 1988, added a single sentence about electronic media.\n5. Nobody has ever defined what stable means in this context.",
+      "answerText": "24153",
+      "explanation": "The paragraph proceeds strictly by anaphora, each sentence picking up the last thing mentioned: the policy, then 'That amendment', then 'The sentence', then the undefined word 'stable', then the practical reading. Any other order leaves a pronoun or a definite article with no antecedent, so the natural order is the only valid one. Order: 2 4 1 5 3.",
       "tags": [
         "Para Jumbles"
       ],
@@ -84001,14 +84001,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A language with no written form is not thereby a language with no history.\n2. Its history is carried in loanwords, in place names, and in the accounts of the people who tried to write it down.\n3. Those accounts are the problem, because they were made by outsiders with their own purposes.\n4. Reading them against each other is the only method available.\n5. It is a poor method, and it is not a reason to say the history does not exist.",
-      "answerText": "12345",
-      "explanation": "Sentence 1 makes the claim and opens. Sentence 2 lists where the history lives, which elaborates on 1. Sentence 3 turns on 'Those accounts', which can only refer to 2's accounts. Sentence 4 proposes the method, and 'them' refers to 3's accounts. Sentence 5 evaluates that method and restates the opening claim, which is what closes a paragraph of this shape. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A language with no written form is not thereby a language with no history.\n2. Those accounts are the problem, because they were made by outsiders with their own purposes.\n3. Its history is carried in loanwords, in place names, and in the accounts of the people who tried to write it down.\n4. It is a poor method, and it is not a reason to say the history does not exist.\n5. Reading them against each other is the only method available.",
+      "answerText": "13254",
+      "explanation": "Sentence 1 makes the claim and opens. Sentence 3 lists where the history lives, which elaborates on 1. Sentence 2 turns on 'Those accounts', which can only refer to 3's accounts. Sentence 5 proposes the method, and 'them' refers to 2's accounts. Sentence 4 evaluates that method and restates the opening claim, which is what closes a paragraph of this shape. Order: 1 3 2 5 4.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "'Those' and 'them' both point back at the same noun, which fixes three gaps at once.",
-      "trap": "Sentence 4 looks like a conclusion, but 5 comments on it and must follow.",
+      "trap": "Sentence 5 looks like a conclusion, but 4 comments on it and must follow.",
       "section": "VARC"
     },
     "ind3-sa-01": {
@@ -85759,14 +85759,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A word can survive for centuries in a language that has stopped needing the thing it names.\n2. The English word for the officer who collected a tax that was abolished in 1555 is still in use.\n3. Nobody who uses it today knows what the tax was.\n4. That is not ignorance so much as how vocabulary works: the word outlives the institution and becomes a name for the post.\n5. What the word preserves is the shape of an office, not the reach of a treasury.",
-      "answerText": "21345",
-      "explanation": "Sentence 2 gives the concrete case, and it must come before any sentence that refers to 'the word'. Sentence 1 states the general principle that 2 illustrates, so 2 comes first and 1 generalises it. Sentence 3 continues from 2's word, and 4 explains 3's fact with 'That'. Sentence 5 closes by restating the point. Order: 2 1 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. That is not ignorance so much as how vocabulary works: the word outlives the institution and becomes a name for the post.\n2. Nobody who uses it today knows what the tax was.\n3. The English word for the officer who collected a tax that was abolished in 1555 is still in use.\n4. What the word preserves is the shape of an office, not the reach of a treasury.\n5. A word can survive for centuries in a language that has stopped needing the thing it names.",
+      "answerText": "35214",
+      "explanation": "Sentence 3 gives the concrete case, and it must come before any sentence that refers to 'the word'. Sentence 5 states the general principle that 3 illustrates, so 3 comes first and 5 generalises it. Sentence 2 continues from 3's word, and 1 explains 2's fact with 'That'. Sentence 4 closes by restating the point. Order: 3 5 2 1 4.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "'That is not ignorance so much as' must follow the observation it explains.",
-      "trap": "Sentence 1 reads like a topic sentence, but the referent of 'the word' in 3 needs 2 first.",
+      "trap": "Sentence 5 reads like a topic sentence, but the referent of 'the word' in 2 needs 3 first.",
       "section": "VARC"
     },
     "ind3-varc-42": {
@@ -85774,14 +85774,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Every attempt to measure the value of a park has run into the same difficulty.\n2. The benefit is real, felt by many people, and attached to no transaction.\n3. Economists answer with surveys that ask what people would pay to keep it.\n4. Those answers are hypothetical, and hypothetical answers are known to be generous.\n5. The result is a number that is probably too high and is still better than zero.",
-      "answerText": "12345",
-      "explanation": "Sentence 1 states the difficulty and opens. Sentence 2 says what the difficulty is - a real benefit with no transaction. Sentence 3 gives the response, and 'those answers' in 4 requires 3. Sentence 5 evaluates the whole procedure and closes. Every sentence after the first picks up a referent from its predecessor, so the order is fixed. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The benefit is real, felt by many people, and attached to no transaction.\n2. The result is a number that is probably too high and is still better than zero.\n3. Every attempt to measure the value of a park has run into the same difficulty.\n4. Economists answer with surveys that ask what people would pay to keep it.\n5. Those answers are hypothetical, and hypothetical answers are known to be generous.",
+      "answerText": "31452",
+      "explanation": "Sentence 3 states the difficulty and opens. Sentence 1 says what the difficulty is - a real benefit with no transaction. Sentence 4 gives the response, and 'those answers' in 5 requires 4. Sentence 2 evaluates the whole procedure and closes. Every sentence after the first picks up a referent from its predecessor, so the order is fixed. Order: 3 1 4 5 2.",
       "tags": [
         "Para Jumbles"
       ],
-      "shortcut": "'Those answers' points back to the survey answers, which pins 4 behind 3.",
-      "trap": "Sentence 5 sounds like it could be a summary placed early, but its 'The result' needs the survey.",
+      "shortcut": "'Those answers' points back to the survey answers, which pins 5 behind 4.",
+      "trap": "Sentence 2 sounds like it could be a summary placed early, but its 'The result' needs the survey.",
       "section": "VARC"
     },
     "ind3-varc-43": {
@@ -85789,14 +85789,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The first railway timetables were printed in local time, of which there were several.\n2. A passenger changing trains could therefore find that his arrival preceded his departure.\n3. The railways solved it by imposing a single time on every station they served.\n4. That solution was resisted for years by towns that resented the imposition.\n5. It was nevertheless adopted nationally within two decades, which is fast for a change of that kind.",
-      "answerText": "12345",
-      "explanation": "Sentence 1 establishes the plurality of local times. Sentence 2 draws the consequence, and 'therefore' requires 1. Sentence 3 gives the remedy, whose 'it' is the problem in 2. Sentence 4 records the resistance, whose 'That solution' is 3's. Sentence 5 closes with the eventual outcome and comments on its speed. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. It was nevertheless adopted nationally within two decades, which is fast for a change of that kind.\n2. The first railway timetables were printed in local time, of which there were several.\n3. The railways solved it by imposing a single time on every station they served.\n4. A passenger changing trains could therefore find that his arrival preceded his departure.\n5. That solution was resisted for years by towns that resented the imposition.",
+      "answerText": "24351",
+      "explanation": "Sentence 2 establishes the plurality of local times. Sentence 4 draws the consequence, and 'therefore' requires 2. Sentence 3 gives the remedy, whose 'it' is the problem in 4. Sentence 5 records the resistance, whose 'That solution' is 3's. Sentence 1 closes with the eventual outcome and comments on its speed. Order: 2 4 3 5 1.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "'Therefore' and 'That solution' each lock a sentence behind the one before it.",
-      "trap": "Sentence 4 looks like a closing caveat, but 5 explicitly answers the resistance it describes.",
+      "trap": "Sentence 5 looks like a closing caveat, but 1 explicitly answers the resistance it describes.",
       "section": "VARC"
     },
     "ind3-varc-44": {
@@ -85804,9 +85804,9 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Two of the three reviewers recommended acceptance.\n2. The third recommended rejection on a ground the other two had not considered.\n3. The editor asked all three to comment on that ground.\n4. Two then withdrew their recommendations and the third hardened hers.\n5. The paper was rejected, and the file records that the decision was unanimous.",
-      "answerText": "12345",
-      "explanation": "The paragraph is a strict narrative, each sentence advancing one step: the majority, the dissent, the editor's response, the changed positions, the outcome. 'The third', 'that ground' and 'then' all refer backwards, so no other order is available. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The editor asked all three to comment on that ground.\n2. The paper was rejected, and the file records that the decision was unanimous.\n3. The third recommended rejection on a ground the other two had not considered.\n4. Two then withdrew their recommendations and the third hardened hers.\n5. Two of the three reviewers recommended acceptance.",
+      "answerText": "53142",
+      "explanation": "The paragraph is a strict narrative, each sentence advancing one step: the majority, the dissent, the editor's response, the changed positions, the outcome. 'The third', 'that ground' and 'then' all refer backwards, so no other order is available. Order: 5 3 1 4 2.",
       "tags": [
         "Para Jumbles"
       ],
@@ -85819,14 +85819,14 @@ window.ORBIT_CONFIG = {
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
-      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A definition of poverty that counts only income will always misdescribe a household with savings.\n2. The household can be above the line and still unable to meet a sudden expense.\n3. Broader measures add assets, and they immediately raise a different problem.\n4. Assets are harder to value than income, and harder still to compare across households.\n5. The choice between the two is therefore not between a right measure and a wrong one.",
-      "answerText": "12345",
-      "explanation": "The paragraph proceeds by critique and counter-critique: the income measure's flaw, its consequence, the broader measure, the broader measure's own flaw, then the conclusion that neither is simply right. 'The household', 'a different problem' and 'the two' all depend on what precedes, so the order is fixed. Order: 1 2 3 4 5.",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Assets are harder to value than income, and harder still to compare across households.\n2. A definition of poverty that counts only income will always misdescribe a household with savings.\n3. Broader measures add assets, and they immediately raise a different problem.\n4. The choice between the two is therefore not between a right measure and a wrong one.\n5. The household can be above the line and still unable to meet a sudden expense.",
+      "answerText": "25314",
+      "explanation": "The paragraph proceeds by critique and counter-critique: the income measure's flaw, its consequence, the broader measure, the broader measure's own flaw, then the conclusion that neither is simply right. 'The household', 'a different problem' and 'the two' all depend on what precedes, so the order is fixed. Order: 2 5 3 1 4.",
       "tags": [
         "Para Jumbles"
       ],
       "shortcut": "A paragraph that criticises two options in turn ends by declining to choose.",
-      "trap": "Sentence 3's 'different problem' invites placing it before 1, but the problem is different from the one 1 and 2 describe.",
+      "trap": "Sentence 3's 'different problem' invites placing it before 2, but the problem is different from the one 2 and 5 describe.",
       "section": "VARC"
     }
   },

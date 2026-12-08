@@ -614,91 +614,59 @@ CONVERSATION_QUESTIONS_B = [
 
 JUMBLES_B = [
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. The bridge was designed to carry carts, and it carried them for a century.\n"
-                "2. When it was built, the river it crossed was the busiest crossing point in the county.\n"
-                "3. By the time motor traffic arrived, the road had been rerouted twice and the bridge carried almost nothing.\n"
-                "4. The county therefore declined to widen it, on the grounds that the cost could not be justified.\n"
-                "5. It survives today as a footpath, which is the only reason it survives at all."),
-     "answerText": "21345",
-     "explanation": ("Sentence 2 gives the original circumstance and opens, since 'When it was built' "
-                     "needs no antecedent. Sentence 1 follows with what the design was for. "
-                     "Sentence 3 advances the chronology and introduces the change in traffic, and "
-                     "'the bridge' and 'the road' refer back to 1. Sentence 4 gives the decision "
-                     "that follows from 3, and 'therefore' requires 3 immediately before it. "
-                     "Sentence 5 closes with the present outcome, and 'it survives ... which is the "
-                     "only reason it survives' is a summary that must come last. Order: 2 1 3 4 5."),
+     "prompt": ("The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The county therefore declined to widen it, on the grounds that the cost could not be justified.\n2. The bridge was designed to carry carts, and it carried them for a century.\n3. It survives today as a footpath, which is the only reason it survives at all.\n4. When it was built, the river it crossed was the busiest crossing point in the county.\n5. By the time motor traffic arrived, the road had been rerouted twice and the bridge carried almost nothing."),
+     "answerText": "42513",
+     "explanation": ("Sentence 4 gives the original circumstance and opens, since 'When it was built' needs no antecedent. Sentence 2 follows with what the design was for. Sentence 5 advances the chronology and introduces the change in traffic, and 'the bridge' and 'the road' refer back to 2. Sentence 1 gives the decision that follows from 5, and 'therefore' requires 5 immediately before it. Sentence 3 closes with the present outcome, and 'it survives ... which is the only reason it survives' is a summary that must come last. Order: 4 2 5 1 3."),
      "shortcut": "Find the sentence that can only be a conclusion, then check the referents behind it.",
-     "trap": "Sentence 1 reads like an opening because it names the bridge, but 'When it was built' must come first."},
+     "trap": "Sentence 2 reads like an opening because it names the bridge, but 'When it was built' must come first."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. The finding was reported in three newspapers before the paper had been reviewed.\n"
-                "2. A preprint claiming that a common additive affected sleep was posted last spring.\n"
-                "3. Two journals then declined it, citing the impossibility of finding impartial reviewers.\n"
-                "4. That difficulty was itself a consequence of the coverage, not of the science.\n"
-                "5. By the time a reviewer was found, the original authors had withdrawn it."),
-     "answerText": "21345",
-     "explanation": ("Sentence 2 introduces the preprint and opens. Sentence 1 reports the "
-                     "publicity, which must follow the thing publicised. Sentence 3 gives the "
-                     "consequence for publication, and 'then' marks the sequence after coverage. "
-                     "Sentence 4 explains why reviewers were hard to find, and 'That difficulty' "
-                     "refers only to 3. Sentence 5 closes the story with the withdrawal, and 'By "
-                     "the time a reviewer was found' concludes the sequence begun in 3. "
-                     "Order: 2 1 3 4 5."),
+     "prompt": ("The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A preprint claiming that a common additive affected sleep was posted last spring.\n2. Two journals then declined it, citing the impossibility of finding impartial reviewers.\n3. That difficulty was itself a consequence of the coverage, not of the science.\n4. By the time a reviewer was found, the original authors had withdrawn it.\n5. The finding was reported in three newspapers before the paper had been reviewed."),
+     "answerText": "15234",
+     "explanation": ("Sentence 1 introduces the preprint and opens. Sentence 5 reports the publicity, which must follow the thing publicised. Sentence 2 gives the consequence for publication, and 'then' marks the sequence after coverage. Sentence 3 explains why reviewers were hard to find, and 'That difficulty' refers only to 2. Sentence 4 closes the story with the withdrawal, and 'By the time a reviewer was found' concludes the sequence begun in 2. Order: 1 5 2 3 4."),
      "shortcut": "'That difficulty' and 'then' are forward references: each pins the sentence before it.",
-     "trap": "Sentence 3 reads like the end of the story, but 5 depends on it having happened."},
+     "trap": "Sentence 2 reads like the end of the story, but 4 depends on it having happened."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. Almost every city that has tried to price road use has met the same objection.\n"
-                "2. The charge falls hardest on drivers who cannot change when they travel.\n"
-                "3. Stockholm and London both answered it by exempting certain vehicles and recycling the revenue into public transport.\n"
-                "4. The objection is real, and it is the reason several schemes have been abandoned.\n"
-                "5. What both cities did, in effect, was buy the consent of the group that would otherwise have blocked the scheme."),
-     "answerText": "12435",
-     "explanation": ("Sentence 1 states the pattern and opens. Sentence 2 specifies the objection "
-                     "the pattern produces, so it follows immediately. Sentence 4 assesses the "
-                     "objection - real, and fatal in several cases - which must come before the "
-                     "examples that answered it. Sentence 3 introduces those examples, and 'it' "
-                     "refers to the objection just discussed. Sentence 5 interprets the examples, "
-                     "and 'What both cities did' needs both named. Order: 1 2 4 3 5."),
+     "prompt": ("The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. What both cities did, in effect, was buy the consent of the group that would otherwise have blocked the scheme.\n2. Almost every city that has tried to price road use has met the same objection.\n3. Stockholm and London both answered it by exempting certain vehicles and recycling the revenue into public transport.\n4. The charge falls hardest on drivers who cannot change when they travel.\n5. The objection is real, and it is the reason several schemes have been abandoned."),
+     "answerText": "24531",
+     "explanation": ("Sentence 2 states the pattern and opens. Sentence 4 specifies the objection the pattern produces, so it follows immediately. Sentence 5 assesses the objection - real, and fatal in several cases - which must come before the examples that answered it. Sentence 3 introduces those examples, and 'it' refers to the objection just discussed. Sentence 1 interprets the examples, and 'What both cities did' needs both named. Order: 2 4 5 3 1."),
      "shortcut": "'Both cities' forces the sentence with two named cities to precede it.",
-     "trap": "Sentence 4 sounds like a conclusion and tempts you to place it near the end."},
+     "trap": "Sentence 5 sounds like a conclusion and tempts you to place it near the end."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. The library's collection policy was written in 1954 and has been amended once.\n"
-                "2. That amendment, in 1988, added a single sentence about electronic media.\n"
-                "3. The sentence says that the library will acquire such media where the medium is stable.\n"
-                "4. Nobody has ever defined what stable means in this context.\n"
-                "5. In practice the policy has been read to exclude everything published on a disk."),
-     "answerText": "12345",
-     "explanation": ("The paragraph proceeds strictly by anaphora, each sentence picking up the "
-                     "last thing mentioned: the policy, then 'That amendment', then 'The "
-                     "sentence', then the undefined word 'stable', then the practical reading. "
-                     "Any other order leaves a pronoun or a definite article with no antecedent, "
-                     "so the natural order is the only valid one. Order: 1 2 3 4 5."),
+     "prompt": (
+         "The sentences below belong to one paragraph. Type the order as a "
+         "single five-digit string.\n"
+         "\n"
+         "1. The sentence says that the library will acquire such media where"
+         " the medium is stable.\n"
+         "2. The library's collection policy was written in 1954 and has been"
+         " amended once.\n"
+         "3. In practice the policy has been read to exclude everything "
+         "published on a disk.\n"
+         "4. That amendment, in 1988, added a single sentence about "
+         "electronic media.\n"
+         "5. Nobody has ever defined what stable means in this context."
+     ),
+     "answerText": "24153",
+     "explanation": ((
+         "The paragraph proceeds strictly by anaphora, each sentence picking "
+         "up the last thing mentioned: the policy, then 'That amendment', "
+         "then 'The sentence', then the undefined word 'stable', then the "
+         "practical reading. Any other order leaves a pronoun or a definite "
+         "article with no antecedent, so the natural order is the only valid "
+         "one. Order: 2 4 1 5 3."
+     )),
      "shortcut": "If every sentence after the first starts with a referring phrase, the order is fixed.",
      "trap": "The apparent ease invites a search for a trick; here the text is genuinely sequential."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. A language with no written form is not thereby a language with no history.\n"
-                "2. Its history is carried in loanwords, in place names, and in the accounts of the people who tried to write it down.\n"
-                "3. Those accounts are the problem, because they were made by outsiders with their own purposes.\n"
-                "4. Reading them against each other is the only method available.\n"
-                "5. It is a poor method, and it is not a reason to say the history does not exist."),
-     "answerText": "12345",
-     "explanation": ("Sentence 1 makes the claim and opens. Sentence 2 lists where the history "
-                     "lives, which elaborates on 1. Sentence 3 turns on 'Those accounts', which "
-                     "can only refer to 2's accounts. Sentence 4 proposes the method, and 'them' "
-                     "refers to 3's accounts. Sentence 5 evaluates that method and restates the "
-                     "opening claim, which is what closes a paragraph of this shape. "
-                     "Order: 1 2 3 4 5."),
+     "prompt": (
+         "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. A language with no written form is not thereby a language with no history.\n2. Those accounts are the problem, because they were made by outsiders with their own purposes.\n3. Its history is carried in loanwords, in place names, and in the accounts of the people who tried to write it down.\n4. It is a poor method, and it is not a reason to say the history does not exist.\n5. Reading them against each other is the only method available."
+     ),
+     "answerText": "13254",
+     "explanation": ((
+         "Sentence 1 makes the claim and opens. Sentence 3 lists where the history lives, which elaborates on 1. Sentence 2 turns on 'Those accounts', which can only refer to 3's accounts. Sentence 5 proposes the method, and 'them' refers to 2's accounts. Sentence 4 evaluates that method and restates the opening claim, which is what closes a paragraph of this shape. Order: 1 3 2 5 4."
+     )),
      "shortcut": "'Those' and 'them' both point back at the same noun, which fixes three gaps at once.",
-     "trap": "Sentence 4 looks like a conclusion, but 5 comments on it and must follow."},
+     "trap": "Sentence 5 looks like a conclusion, but 4 comments on it and must follow."},
 ]
 
 RC_B = RC_SET_B

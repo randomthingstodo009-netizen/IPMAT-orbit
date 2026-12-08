@@ -607,84 +607,113 @@ CONVERSATION_QUESTIONS_C = [
 
 JUMBLES_C = [
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. A word can survive for centuries in a language that has stopped needing the thing it names.\n"
-                "2. The English word for the officer who collected a tax that was abolished in 1555 is still in use.\n"
-                "3. Nobody who uses it today knows what the tax was.\n"
-                "4. That is not ignorance so much as how vocabulary works: the word outlives the institution and becomes a name for the post.\n"
-                "5. What the word preserves is the shape of an office, not the reach of a treasury."),
-     "answerText": "21345",
-     "explanation": ("Sentence 2 gives the concrete case, and it must come before any sentence "
-                     "that refers to 'the word'. Sentence 1 states the general principle that 2 "
-                     "illustrates, so 2 comes first and 1 generalises it. Sentence 3 continues "
-                     "from 2's word, and 4 explains 3's fact with 'That'. Sentence 5 closes by "
-                     "restating the point. Order: 2 1 3 4 5."),
+     "prompt": ("The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. That is not ignorance so much as how vocabulary works: the word outlives the institution and becomes a name for the post.\n2. Nobody who uses it today knows what the tax was.\n3. The English word for the officer who collected a tax that was abolished in 1555 is still in use.\n4. What the word preserves is the shape of an office, not the reach of a treasury.\n5. A word can survive for centuries in a language that has stopped needing the thing it names."),
+     "answerText": "35214",
+     "explanation": ("Sentence 3 gives the concrete case, and it must come before any sentence that refers to 'the word'. Sentence 5 states the general principle that 3 illustrates, so 3 comes first and 5 generalises it. Sentence 2 continues from 3's word, and 1 explains 2's fact with 'That'. Sentence 4 closes by restating the point. Order: 3 5 2 1 4."),
      "shortcut": "'That is not ignorance so much as' must follow the observation it explains.",
-     "trap": "Sentence 1 reads like a topic sentence, but the referent of 'the word' in 3 needs 2 first."},
+     "trap": "Sentence 5 reads like a topic sentence, but the referent of 'the word' in 2 needs 3 first."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. Every attempt to measure the value of a park has run into the same difficulty.\n"
-                "2. The benefit is real, felt by many people, and attached to no transaction.\n"
-                "3. Economists answer with surveys that ask what people would pay to keep it.\n"
-                "4. Those answers are hypothetical, and hypothetical answers are known to be generous.\n"
-                "5. The result is a number that is probably too high and is still better than zero."),
-     "answerText": "12345",
-     "explanation": ("Sentence 1 states the difficulty and opens. Sentence 2 says what the "
-                     "difficulty is - a real benefit with no transaction. Sentence 3 gives the "
-                     "response, and 'those answers' in 4 requires 3. Sentence 5 evaluates the "
-                     "whole procedure and closes. Every sentence after the first picks up a "
-                     "referent from its predecessor, so the order is fixed. Order: 1 2 3 4 5."),
-     "shortcut": "'Those answers' points back to the survey answers, which pins 4 behind 3.",
-     "trap": "Sentence 5 sounds like it could be a summary placed early, but its 'The result' needs the survey."},
+     "prompt": (
+         "The sentences below belong to one paragraph. Type the order as a "
+         "single five-digit string.\n"
+         "\n"
+         "1. The benefit is real, felt by many people, and attached to no "
+         "transaction.\n"
+         "2. The result is a number that is probably too high and is still "
+         "better than zero.\n"
+         "3. Every attempt to measure the value of a park has run into the "
+         "same difficulty.\n"
+         "4. Economists answer with surveys that ask what people would pay to"
+         " keep it.\n"
+         "5. Those answers are hypothetical, and hypothetical answers are "
+         "known to be generous."
+     ),
+     "answerText": "31452",
+     "explanation": ((
+         "Sentence 3 states the difficulty and opens. Sentence 1 says what "
+         "the difficulty is - a real benefit with no transaction. Sentence 4 "
+         "gives the response, and 'those answers' in 5 requires 4. Sentence 2"
+         " evaluates the whole procedure and closes. Every sentence after the"
+         " first picks up a referent from its predecessor, so the order is "
+         "fixed. Order: 3 1 4 5 2."
+     )),
+     "shortcut": "'Those answers' points back to the survey answers, which pins 5 behind 4.",
+     "trap": "Sentence 2 sounds like it could be a summary placed early, but its 'The result' needs the survey."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. The first railway timetables were printed in local time, of which there were several.\n"
-                "2. A passenger changing trains could therefore find that his arrival preceded his departure.\n"
-                "3. The railways solved it by imposing a single time on every station they served.\n"
-                "4. That solution was resisted for years by towns that resented the imposition.\n"
-                "5. It was nevertheless adopted nationally within two decades, which is fast for a change of that kind."),
-     "answerText": "12345",
-     "explanation": ("Sentence 1 establishes the plurality of local times. Sentence 2 draws the "
-                     "consequence, and 'therefore' requires 1. Sentence 3 gives the remedy, whose "
-                     "'it' is the problem in 2. Sentence 4 records the resistance, whose 'That "
-                     "solution' is 3's. Sentence 5 closes with the eventual outcome and comments "
-                     "on its speed. Order: 1 2 3 4 5."),
+     "prompt": (
+         "The sentences below belong to one paragraph. Type the order as a "
+         "single five-digit string.\n"
+         "\n"
+         "1. It was nevertheless adopted nationally within two decades, which"
+         " is fast for a change of that kind.\n"
+         "2. The first railway timetables were printed in local time, of "
+         "which there were several.\n"
+         "3. The railways solved it by imposing a single time on every "
+         "station they served.\n"
+         "4. A passenger changing trains could therefore find that his "
+         "arrival preceded his departure.\n"
+         "5. That solution was resisted for years by towns that resented the "
+         "imposition."
+     ),
+     "answerText": "24351",
+     "explanation": ((
+         "Sentence 2 establishes the plurality of local times. Sentence 4 "
+         "draws the consequence, and 'therefore' requires 2. Sentence 3 gives"
+         " the remedy, whose 'it' is the problem in 4. Sentence 5 records the"
+         " resistance, whose 'That solution' is 3's. Sentence 1 closes with "
+         "the eventual outcome and comments on its speed. Order: 2 4 3 5 1."
+     )),
      "shortcut": "'Therefore' and 'That solution' each lock a sentence behind the one before it.",
-     "trap": "Sentence 4 looks like a closing caveat, but 5 explicitly answers the resistance it describes."},
+     "trap": "Sentence 5 looks like a closing caveat, but 1 explicitly answers the resistance it describes."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. Two of the three reviewers recommended acceptance.\n"
-                "2. The third recommended rejection on a ground the other two had not considered.\n"
-                "3. The editor asked all three to comment on that ground.\n"
-                "4. Two then withdrew their recommendations and the third hardened hers.\n"
-                "5. The paper was rejected, and the file records that the decision was unanimous."),
-     "answerText": "12345",
-     "explanation": ("The paragraph is a strict narrative, each sentence advancing one step: the "
-                     "majority, the dissent, the editor's response, the changed positions, the "
-                     "outcome. 'The third', 'that ground' and 'then' all refer backwards, so no "
-                     "other order is available. Order: 1 2 3 4 5."),
+     "prompt": (
+         "The sentences below belong to one paragraph. Type the order as a "
+         "single five-digit string.\n"
+         "\n"
+         "1. The editor asked all three to comment on that ground.\n"
+         "2. The paper was rejected, and the file records that the decision "
+         "was unanimous.\n"
+         "3. The third recommended rejection on a ground the other two had "
+         "not considered.\n"
+         "4. Two then withdrew their recommendations and the third hardened "
+         "hers.\n"
+         "5. Two of the three reviewers recommended acceptance."
+     ),
+     "answerText": "53142",
+     "explanation": ((
+         "The paragraph is a strict narrative, each sentence advancing one "
+         "step: the majority, the dissent, the editor's response, the changed"
+         " positions, the outcome. 'The third', 'that ground' and 'then' all "
+         "refer backwards, so no other order is available. Order: 5 3 1 4 2."
+     )),
      "shortcut": "Ordinal references (the third, the other two) depend on their antecedents being already stated.",
      "trap": "The final sentence's 'unanimous' looks inconsistent, but it is the point of the paragraph."},
     {"topic": "Para-jumbles",
-     "prompt": ("The sentences below belong to one paragraph. Type the order as a single "
-                "five-digit string.\n\n"
-                "1. A definition of poverty that counts only income will always misdescribe a household with savings.\n"
-                "2. The household can be above the line and still unable to meet a sudden expense.\n"
-                "3. Broader measures add assets, and they immediately raise a different problem.\n"
-                "4. Assets are harder to value than income, and harder still to compare across households.\n"
-                "5. The choice between the two is therefore not between a right measure and a wrong one."),
-     "answerText": "12345",
-     "explanation": ("The paragraph proceeds by critique and counter-critique: the income "
-                     "measure's flaw, its consequence, the broader measure, the broader "
-                     "measure's own flaw, then the conclusion that neither is simply right. "
-                     "'The household', 'a different problem' and 'the two' all depend on what "
-                     "precedes, so the order is fixed. Order: 1 2 3 4 5."),
+     "prompt": (
+         "The sentences below belong to one paragraph. Type the order as a "
+         "single five-digit string.\n"
+         "\n"
+         "1. Assets are harder to value than income, and harder still to "
+         "compare across households.\n"
+         "2. A definition of poverty that counts only income will always "
+         "misdescribe a household with savings.\n"
+         "3. Broader measures add assets, and they immediately raise a "
+         "different problem.\n"
+         "4. The choice between the two is therefore not between a right "
+         "measure and a wrong one.\n"
+         "5. The household can be above the line and still unable to meet a "
+         "sudden expense."
+     ),
+     "answerText": "25314",
+     "explanation": ((
+         "The paragraph proceeds by critique and counter-critique: the income"
+         " measure's flaw, its consequence, the broader measure, the broader "
+         "measure's own flaw, then the conclusion that neither is simply "
+         "right. 'The household', 'a different problem' and 'the two' all "
+         "depend on what precedes, so the order is fixed. Order: 2 5 3 1 4."
+     )),
      "shortcut": "A paragraph that criticises two options in turn ends by declining to choose.",
-     "trap": "Sentence 3's 'different problem' invites placing it before 1, but the problem is different from the one 1 and 2 describe."},
+     "trap": "Sentence 3's 'different problem' invites placing it before 2, but the problem is different from the one 2 and 5 describe."},
 ]
 
 RC_C = RC_SET_C

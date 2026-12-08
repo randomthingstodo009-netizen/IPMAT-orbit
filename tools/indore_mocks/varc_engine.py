@@ -1149,28 +1149,28 @@ JUMBLES = [
         "prompt": (
             "The sentences below belong to one paragraph. Type the order as a "
             "single five-digit string.\n\n"
-            "1. The first census of the district recorded eleven trades.\n"
-            "2. By the second census, four of those trades had no practitioners "
-            "at all.\n"
-            "3. Historians have used the gap to argue for a sudden collapse in "
-            "local manufacture.\n"
-            "4. The argument is probably wrong, because the enumerators were "
+            "1. By the second census, four of those trades had no "
+            "practitioners at all.\n"
+            "2. The argument is probably wrong, because the enumerators were "
             "paid by the entry.\n"
-            "5. A trade could vanish from the record simply by ceasing to be "
-            "worth an enumerator's time."
+            "3. The first census of the district recorded eleven trades.\n"
+            "4. A trade could vanish from the record simply by ceasing to be "
+            "worth an enumerator's time.\n"
+            "5. Historians have used the gap to argue for a sudden collapse in "
+            "local manufacture."
         ),
-        "answerText": "12345",
+        "answerText": "31524",
         "explanation": (
-            "The paragraph runs in strict chronological and logical order. "
-            "Sentence 1 gives the first count, and 2 gives the second with "
-            "'those trades' referring back to 1's eleven. Sentence 3 reports the "
-            "historian's inference from 'the gap' that 2 has just created. "
-            "Sentence 4 rebuts it, and 'The argument' names 3's inference. "
-            "Sentence 5 explains the rebuttal's mechanism, and 'a trade could "
-            "vanish' expands 4's point about enumerators' pay. Order: 1 2 3 4 5."
+            "Sentence 3 opens with the first count. Sentence 1 follows with the "
+            "second count, and 'those trades' refers back to 3's eleven. "
+            "Sentence 5 reports the historian's inference from 'the gap' that 1 "
+            "has just created. Sentence 2 rebuts it, and 'The argument' names "
+            "5's inference. Sentence 4 explains the rebuttal's mechanism, and "
+            "'a trade could vanish' expands 2's point about enumerators' pay. "
+            "Order: 3 1 5 2 4."
         ),
-        "shortcut": "When a paragraph narrates a sequence of counts, the counts set the order before anything else.",
-        "trap": "The apparent simplicity invites a search for a hidden reordering; here the natural order is correct.",
+        "shortcut": "The two census sentences carry the whole story; the historian's inference and its rebuttal have to follow them in that order.",
+        "trap": "Reading order is tempting because sentence 4 explains the mechanism, but 'The argument' in 2 has no referent until 5 states it.",
     },
 ]
 

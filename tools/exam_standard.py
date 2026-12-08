@@ -185,6 +185,45 @@ def is_hard(difficulty):
     return True
 
 
+def pre_solved(data=None):
+    """Items whose printed order already gives the answer away.
+
+    A para-jumble prints five numbered sentences and asks for the order. If
+    the sentences are printed in reading order the typed answer is 12345 and
+    the item tests nothing; four of the five shipped that way in two sets.
+    An answer that leaves most sentences where they already sit is the same
+    defect in weaker form, so only a scramble that moves at least four of the
+    five sentences counts as a real jumble.
+    """
+    data = data or load()
+    bank = data["bank"]
+    found = []
+    for paper in authored_mocks(data):
+        for sec in paper.get("sections", []):
+            for qid in sec.get("questionIds", []):
+                item = bank.get(qid)
+                if not item or str(item.get("qtype")) != "pj":
+                    continue
+                raw = item.get("answerText")
+                if not isinstance(raw, str):
+                    found.append(
+                        f"{qid}: typed key {raw!r} is a "
+                        f"{type(raw).__name__}, not a string — the printable "
+                        f"key and the app's matcher both expect text")
+                key = str(raw or "").strip()
+                if sorted(key) != list("12345"):
+                    found.append(f"{qid}: typed order {key!r} is not a "
+                                 f"permutation of 1-5")
+                    continue
+                settled = sum(1 for i, c in enumerate(key) if int(c) - 1 == i)
+                if settled > 1:
+                    found.append(
+                        f"{qid}: printed order already puts {settled} of 5 "
+                        f"sentences in place (key {key}) — the jumble is "
+                        f"partly pre-solved")
+    return found
+
+
 def authored_mocks(data):
     """Indore-pattern papers this repo wrote, as opposed to previous-year papers."""
     return [p for p in data["papers"]
@@ -321,7 +360,7 @@ def main():
     args = ap.parse_args()
 
     data = load()
-    findings = audit(data) + unanswerable(data)
+    findings = audit(data) + unanswerable(data) + pre_solved(data)
     if args.json:
         print(json.dumps(findings, indent=2))
         return 1 if findings else 0
