@@ -847,6 +847,17 @@ def audit(data: dict):
         if len(v) >= 5:
             warnings.append(("TEMPLATE", v[0], f"{len(v)} questions share one template: {k[:80]}"))
 
+    # ---- malformed stems ---------------------------------------------- #
+    # A subject phrase once arrived as a Python tuple and was interpolated
+    # straight into 72 prompts, which shipped. Nothing in this file looked at
+    # it, because a stem can be well-formed as a string and still be wrong as
+    # English. Check for the shape rather than trusting the producer.
+    for qid, q in bank.items():
+        prompt = q.get("prompt") or ""
+        if "('" in prompt and "', '" in prompt:
+            errors.append(("MALFORMED", qid,
+                           f"stem contains a rendered tuple: {prompt[:70]}"))
+
     # ---- degenerate distractors --------------------------------------- #
     for qid, q in bank.items():
         if q.get("qtype") == "mcq":

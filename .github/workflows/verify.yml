@@ -44,6 +44,27 @@ jobs:
       - name: Brute-force check every puzzle key
         run: python3 tools/verify_puzzles.py
 
+      # Every pattern-mock question is held to the standard the real papers
+      # set. Without this, a later edit to the bank can quietly drop questions
+      # below that standard and nothing in the build would notice.
+      #
+      # The gate has two independent halves: a hard gate that flags any single
+      # question below the floor (must stay at zero), and a calibration report
+      # that compares the bank's shape against the real papers. Both are
+      # asserted here, so a regression in either one fails the build.
+      - name: Hold the mocks to the real-paper standard
+        run: |
+          set -e
+          python3 tools/standard_gate.py
+          python3 tools/standard_gate.py --json /tmp/standard.json
+          python3 - <<'PY'
+          import json
+          flagged = json.load(open("/tmp/standard.json"))
+          assert isinstance(flagged, list), "unexpected standard_gate --json shape"
+          assert not flagged, f"{len(flagged)} mock questions fall below the real-paper standard"
+          print("standard gate: 0 flagged")
+          PY
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.
