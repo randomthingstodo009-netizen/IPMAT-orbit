@@ -2822,10 +2822,22 @@ def _(m):
     return Fraction(s * s) - _P22_7 * Fraction(s, 2) ** 2
 
 
-@rule(r"A square is inscribed in a circle of radius (\d+) cm\. Find the area of the square\.")
+@rule(r"A rectangle has perimeter (\d+) cm and one side (\d+) cm\. Its four corners lie on a circle\. "
+      r"How long is the chord of that circle which the (\d+) cm side subtends\?")
 def _(m):
-    r = int(m.group(1))
-    return 2 * r * r
+    per, side, asked = map(int, m.groups())
+    semi = per // 2
+    other = semi - side
+    if other <= 0 or asked != side:
+        return None
+    sq = side * side + other * other
+    root = int(round(sq ** 0.5))
+    if root * root != sq:
+        return None
+    # The rectangle's sides are chords of its circumcircle, so the chord the
+    # side subtends is the side itself. Computed, not restated, so that a stem
+    # whose numbers are impossible is refused rather than echoed.
+    return side
 
 
 @rule(r"The length of a rectangle increases by (\d+)% and its breadth decreases by (\d+)%\. What is the "
@@ -3421,252 +3433,83 @@ def _(m):
     return "12/13"
 
 
-# ---- geometry master mock: stems recombined across the six geometry topics --- #
-@rule(r"The interior angles of a convex polygon add up to (\d+) degrees\. How many sides does it have\?")
+# ---- algebra master mock: the recombined stems ----------------------------- #
+@rule(r"If a and b are the roots of x\^2 - (\d+)x \+ (\d+) = 0, what is \(a - b\)\^2\?")
+def _(m):
+    bcoef, c = map(int, m.groups())
+    return bcoef * bcoef - 4 * c
+
+
+@rule(r"If a \+ b = (\d+) and ab = (\d+), what is 1/a\^2 \+ 1/b\^2\?")
+def _(m):
+    ssum, prod = map(int, m.groups())
+    if prod == 0:
+        return None
+    return Fraction(ssum * ssum - 2 * prod, prod * prod)
+
+
+@rule(r"A quadratic has roots that are each (\d+) more than the roots of x\^2 - (\d+)x \+ (\d+) = 0\. "
+      r"What is the sum of the roots of that quadratic\?")
+def _(m):
+    shift, bcoef, _c = map(int, m.groups())
+    return bcoef + 2 * shift
+
+
+@rule(r"The inequality x\^2 - (\d+)x \+ (\d+) < 0 holds exactly when x is in which interval\?")
+def _(m):
+    bcoef, c = map(int, m.groups())
+    disc = bcoef * bcoef - 4 * c
+    root = int(round(disc ** 0.5))
+    if root * root != disc:
+        return None
+    lo, hi = Fraction(bcoef - root, 2), Fraction(bcoef + root, 2)
+    if lo.denominator != 1 or hi.denominator != 1:
+        return None
+    return f"{int(lo)} < x < {int(hi)}"
+
+
+@rule(r"A geometric progression has first term (\d+) and common ratio (\d+)\. What is the sum of its "
+      r"first (\d+) terms\?")
+def _(m):
+    a, r, n = map(int, m.groups())
+    if r == 1:
+        return a * n
+    return a * (r ** n - 1) // (r - 1)
+
+
+@rule(r"If f\(x\) = (\d+)x - (\d+) and g\(x\) = x\^2, what is g\(f\((\d+)\)\)\?")
+def _(m):
+    acoef, bcoef, x = map(int, m.groups())
+    return (acoef * x - bcoef) ** 2
+
+
+@rule(r"What is the least value taken by f\(x\) = x\^2 - (\d+)x \+ (\d+)\?")
+def _(m):
+    bcoef, c = map(int, m.groups())
+    return c - (bcoef // 2) ** 2
+
+# ---- geometry master mock: stems that join two topics ---------------------- #
+@rule(r"The interior angles of a convex polygon add up to (\d+) degrees\. If the polygon is regular, "
+      r"what is the size of each exterior angle\?")
 def _(m):
     total = int(m.group(1))
     if total % 180:
         return None
-    return total // 180 + 2
+    n = total // 180 + 2
+    return solver_tidy(Fraction(360, n)) if 360 % n == 0 else Fraction(360, n)
 
 
-@rule(r"ABCD is a cyclic quadrilateral\. Angle A is (\d+) degrees and angle C is (\d+)x degrees\. Find x\.")
+@rule(r"ABCD is a cyclic quadrilateral\. Angle A is (\d+) degrees, angle C is (\d+)x degrees and "
+      r"angle D is x degrees\. What is angle B\?")
 def _(m):
     a, coef = map(int, m.groups())
-    if coef == 0:
+    if coef == 0 or (180 - a) % coef:
         return None
-    return Fraction(180 - a, coef)
+    x = (180 - a) // coef
+    return 180 - x
 
 
-@rule(r"A triangle has sides (\d+) cm, (\d+) cm and (\d+) cm\. Find its area\.")
-def _(m):
-    a, b, c = map(int, m.groups())
-    s = Fraction(a + b + c, 2)
-    prod = s * (s - a) * (s - b) * (s - c)
-    if prod <= 0:
-        return None
-    root = int(round(float(prod) ** 0.5))
-    return root if root * root == prod else None
-
-
-@rule(r"A right triangle has legs (\d+) cm and (\d+) cm and hypotenuse (\d+) cm\. "
-      r"Find the radius of its incircle\.")
-def _(m):
-    a, b, c = map(int, m.groups())
-    return solver_tidy(Fraction(a + b - c, 2))
-
-
-@rule(r"A chord of a circle of radius (\d+) cm is (\d+) cm from the centre\. "
-      r"Find the length of the chord\.")
-def _(m):
-    r, d = map(int, m.groups())
-    if d >= r:
-        return None
-    half_sq = r * r - d * d
-    half = int(round(half_sq ** 0.5))
-    return 2 * half if half * half == half_sq else None
-
-
-@rule(r"Two circles have radii (\d+) cm and (\d+) cm and their centres are (\d+) cm apart\. "
-      r"How many common tangents do they have\?")
-def _(m):
-    r1, r2, d = map(int, m.groups())
-    if d > r1 + r2:
-        return 4
-    if d == r1 + r2:
-        return 3
-    if d > abs(r1 - r2):
-        return 2
-    if d == abs(r1 - r2):
-        return 1
-    return 0
-
-
-@rule(r"The point P divides the segment from A\((\d+), (\d+)\) to B\((\d+), (\d+)\) in the ratio "
-      r"(\d+) : (\d+) from A\. Find the sum of P's coordinates\.")
-def _(m):
-    x1, y1, x2, y2, p, q = map(int, m.groups())
-    return solver_tidy(Fraction(p * x2 + q * x1, p + q) + Fraction(p * y2 + q * y1, p + q))
-
-
-@rule(r"A line with slope (-?\d+) passes through \((\d+), (\d+)\)\. What is its x-intercept\?")
-def _(m):
-    s, x0, y0 = map(int, m.groups())
-    if s == 0:
-        return None
-    return solver_tidy(Fraction(x0) - Fraction(y0, s))
-
-
-@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y(?: \+ (\d+))? = 0 has radius")
-def _(m):
-    g, f = int(m.group(1)) // 2, int(m.group(2)) // 2
-    c = int(m.group(3) or 0)
-    sq = g * g + f * f - c
-    if sq < 0:
-        return None
-    root = int(round(sq ** 0.5))
-    return root if root * root == sq else None
-
-
-@rule(r"An annulus has outer radius (\d+) cm and inner radius (\d+) cm\. "
-      r"Using pi = 22/7, find its area\.")
-def _(m):
-    ro, ri = map(int, m.groups())
-    return solver_tidy(Fraction(22, 7) * (ro * ro - ri * ri))
-
-
-@rule(r"A sector of a circle of radius (\d+) cm has arc length (\d+) cm\. "
-      r"Using pi = 22/7, find its area\.")
-def _(m):
-    r, arc = map(int, m.groups())
-    return solver_tidy(Fraction(r * arc, 2))
-
-
-@rule(r"A cone has base radius (\d+) cm and height (\d+) cm\. "
-      r"Using pi = 22/7, find its total surface area\.")
-def _(m):
-    r, h = map(int, m.groups())
-    sq = r * r + h * h
-    slant = int(round(sq ** 0.5))
-    if slant * slant != sq:
-        return None
-    return solver_tidy(Fraction(22, 7) * r * (slant + r))
-
-
-@rule(r"A solid sphere of radius (\d+) cm is melted and recast into a cylinder of radius (\d+) cm\. "
-      r"Using pi = 22/7, find the height of the cylinder\.")
-def _(m):
-    rs, rc = map(int, m.groups())
-    if rc == 0:
-        return None
-    return solver_tidy(Fraction(4 * rs ** 3, 3 * rc * rc))
-
-
-@rule(r"The dimensions of a cuboid are in the ratio (\d+) : (\d+) : (\d+) and its volume is "
-      r"(\d+) cm\^3\. Find its total surface area\.")
-def _(m):
-    a, b, c, v = map(int, m.groups())
-    prod = a * b * c
-    if prod == 0 or v % prod:
-        return None
-    cube = v // prod
-    k = int(round(round(cube ** (1 / 3))))
-    while (k + 1) ** 3 <= cube:
-        k += 1
-    while k ** 3 > cube:
-        k -= 1
-    if k ** 3 != cube:
-        return None
-    return 2 * k * k * (a * b + b * c + a * c)
-
-
-@rule(r"From a point (\d+) m from the foot of a tower on level ground, the angle of elevation of the "
-      r"top is 30 degrees\. The height of the tower is k times the square root of 3\. Find k\.")
-def _(m):
-    return solver_tidy(Fraction(int(m.group(1)), 3))
-
-
-@rule(r"Two points on the same level line from a tower are (\d+) m apart\. The nearer point sees the "
-      r"top at 45 degrees and the further at 30 degrees\. The height of the tower is "
-      r"k\(1 \+ sqrt 3\)\. Find k\.")
-def _(m):
-    return solver_tidy(Fraction(int(m.group(1)), 2))
-
-
-@rule(r"Two similar triangles have corresponding sides in the ratio (\d+) : (\d+)\. "
-      r"What is the ratio of their areas\?")
-def _(m):
-    a, b = map(int, m.groups())
-    return f"{a * a} : {b * b}"
-
-
-@rule(r"Two sides of a triangle measure (\d+) cm and (\d+) cm\. What is the largest whole number of "
-      r"centimetres the third side can have\?")
-def _(m):
-    a, b = map(int, m.groups())
-    return a + b - 1
-
-
-@rule(r"A parallelogram has base (\d+) cm and one slant side (\d+) cm\. The slant side leans so that "
-      r"its horizontal offset is (\d+) cm\. Find the area of the parallelogram\.")
-def _(m):
-    base, slant, off = map(int, m.groups())
-    sq = slant * slant - off * off
-    if sq <= 0:
-        return None
-    height = int(round(sq ** 0.5))
-    return base * height if height * height == sq else None
-
-
-@rule(r"A regular hexagon has side (\d+) cm\. Its area is k times the square root of 3\. Find k\.")
-def _(m):
-    s = int(m.group(1))
-    return solver_tidy(Fraction(3 * s * s, 2))
-
-
-# ---- the same paper's short answers ---------------------------------------- #
-@rule(r"A polygon has exactly (\d+) diagonals\. Give the number of its sides\.")
-def _(m):
-    n_dg = int(m.group(1))
-    n = (3 + int(round((9 + 8 * n_dg) ** 0.5))) // 2
-    return n if n * (n - 3) == 2 * n_dg else None
-
-
-@rule(r"A (\d+) cm wide path surrounds a rectangle of (\d+) cm by (\d+) cm\. "
-      r"Give the area of the path\.")
-def _(m):
-    w, L, B = map(int, m.groups())
-    return (L + 2 * w) * (B + 2 * w) - L * B
-
-
-@rule(r"In a right triangle the altitude to the hypotenuse divides it into segments of (\d+) cm and "
-      r"(\d+) cm\. Give the altitude\.")
-def _(m):
-    p, q = map(int, m.groups())
-    sq = p * q
-    root = int(round(sq ** 0.5))
-    return root if root * root == sq else None
-
-
-@rule(r"A cone has radius (\d+) cm and height (\d+) cm\. Using pi = 22/7, give its volume\.")
-def _(m):
-    r, h = map(int, m.groups())
-    return solver_tidy(Fraction(22, 7) * r * r * h / 3)
-
-
-@rule(r"Find the perpendicular distance from the origin to the line (\d+)x \+ (\d+)y = (\d+)\.")
-def _(m):
-    a, b, c = map(int, m.groups())
-    sq = a * a + b * b
-    if sq == 0:
-        return None
-    root = int(round(sq ** 0.5))
-    if root * root != sq:
-        return None
-    return solver_tidy(Fraction(c, root))
-
-
-@rule(r"A circle of radius (\d+) cm has an arc subtending (\d+) degrees at the centre\. "
-      r"Using pi = 22/7, give the arc length\.")
-def _(m):
-    r, theta = map(int, m.groups())
-    return solver_tidy(Fraction(2 * 22 * r * theta, 7 * 360))
-
-
-@rule(r"A vertical tower casts a shadow (\d+) m long when the sun's elevation is 45 degrees\. "
-      r"Give the height of the tower\.")
-def _(m):
-    return int(m.group(1))
-
-
-@rule(r"A kite has perpendicular diagonals of length (\d+) cm and (\d+) cm\. Give its area\.")
-def _(m):
-    d1, d2 = map(int, m.groups())
-    return solver_tidy(Fraction(d1 * d2, 2))
-
-
-@rule(r"A triangle has sides (\d+) cm, (\d+) cm and (\d+) cm\. "
-      r"Give the radius of its circumcircle\.")
+@rule(r"A triangle has sides (\d+) cm, (\d+) cm and (\d+) cm\. What is the radius of its incircle\?")
 def _(m):
     a, b, c = map(int, m.groups())
     s = Fraction(a + b + c, 2)
@@ -3676,25 +3519,285 @@ def _(m):
     root = int(round(float(prod) ** 0.5))
     if root * root != prod:
         return None
-    return solver_tidy(Fraction(a * b * c, 4 * root))
+    return solver_tidy(Fraction(root) / s)
 
 
-@rule(r"A cuboidal tank measures (\d+) m by (\d+) m by (\d+) m\. Give its capacity in litres\.")
+@rule(r"Two chords of a circle intersect inside it\. One is cut into (\d+) cm and (\d+) cm, the other "
+      r"into (\d+) cm and x cm\. The value of x is one leg of a right triangle whose other leg is "
+      r"(\d+) cm\. How long is that triangle's hypotenuse\?")
+def _(m):
+    a, b, c, leg = map(int, m.groups())
+    if c == 0 or (a * b) % c:
+        return None
+    x = a * b // c
+    sq = x * x + leg * leg
+    root = int(round(sq ** 0.5))
+    return root if root * root == sq else None
+
+
+@rule(r"A chord of length (\d+) cm is (\d+) cm from the centre of its circle\. How far is the chord "
+      r"from the nearer arc\?")
+def _(m):
+    length, d = map(int, m.groups())
+    if length % 2:
+        return None
+    half = length // 2
+    sq = half * half + d * d
+    r = int(round(sq ** 0.5))
+    return r - d if r * r == sq else None
+
+
+@rule(r"Two circles of radii (\d+) cm and (\d+) cm touch externally\. How long is a direct common "
+      r"tangent\?")
+def _(m):
+    a, b = map(int, m.groups())
+    prod = 4 * a * b
+    root = int(round(prod ** 0.5))
+    return root if root * root == prod else None
+
+
+@rule(r"The point P divides the segment from A\((\d+), (\d+)\) to B\((\d+), (\d+)\) in the ratio "
+      r"1 : (\d+) from A\. How far is P from the origin\?")
+def _(m):
+    x1, y1, x2, y2, k = map(int, m.groups())
+    den = 1 + k
+    px, py = x2 + k * x1, y2 + k * y1
+    if px % den or py % den:
+        return None
+    px, py = px // den, py // den
+    sq = px * px + py * py
+    root = int(round(sq ** 0.5))
+    return root if root * root == sq else None
+
+
+@rule(r"A line with slope (-?\d+) passes through \((\d+), (\d+)\)\. Find the area of the triangle it "
+      r"cuts off from the coordinate axes\.")
+def _(m):
+    slope, x0, y0 = map(int, m.groups())
+    if slope == 0:
+        return None
+    c = y0 - slope * x0                 # y = slope x + c
+    if c == 0 or c % slope:
+        return None
+    xi = -c // slope
+    return solver_tidy(Fraction(xi * c, 2))
+
+
+@rule(r"The circle x\^2 \+ y\^2 - (\d+)x - (\d+)y - (\d+) = 0 encloses a disc\. Using pi = 22/7, "
+      r"find the area of that disc\.")
+def _(m):
+    g, f, c = map(int, m.groups())
+    sq = (g // 2) ** 2 + (f // 2) ** 2 + c
+    r = int(round(sq ** 0.5))
+    if r * r != sq:
+        return None
+    return solver_tidy(Fraction(22, 7) * r * r)
+
+
+@rule(r"A circular track has an outer edge of (\d+) m and an inner edge of (\d+) m, both measured as "
+      r"circumferences\. Using pi = 22/7, find the area of the track\.")
+def _(m):
+    co, ci = map(int, m.groups())
+    if (co * 7) % 44 or (ci * 7) % 44:
+        return None
+    ro, ri = co * 7 // 44, ci * 7 // 44
+    return solver_tidy(Fraction(22, 7) * (ro * ro - ri * ri))
+
+
+@rule(r"A sector of a circle of radius (\d+) cm has arc length (\d+) cm\. Find the perimeter of the "
+      r"sector\.")
+def _(m):
+    r, arc = map(int, m.groups())
+    return arc + 2 * r
+
+
+@rule(r"A cone has base radius (\d+) cm and vertical height (\d+) cm\. Using pi = 22/7, find its "
+      r"curved surface area\.")
+def _(m):
+    r, h = map(int, m.groups())
+    sq = r * r + h * h
+    slant = int(round(sq ** 0.5))
+    if slant * slant != sq:
+        return None
+    return solver_tidy(Fraction(22, 7) * r * slant)
+
+
+@rule(r"A solid sphere of radius (\d+) cm is melted and recast into a cone whose base radius is also "
+      r"(\d+) cm\. Using pi = 22/7, find the height of the cone\.")
+def _(m):
+    rs, rc = map(int, m.groups())
+    if rc == 0 or rs != rc:
+        return None
+    # (4/3) pi r^3 = (1/3) pi r^2 h  ->  h = 4r
+    return 4 * rs
+
+
+@rule(r"The dimensions of a cuboid are in the ratio (\d+) : (\d+) : (\d+) and its volume is "
+      r"(\d+) cm\^3\. Find the length of its space diagonal\.")
+def _(m):
+    a, b, c, v = map(int, m.groups())
+    prod = a * b * c
+    if prod == 0 or v % prod:
+        return None
+    cube = v // prod
+    k = int(round(cube ** (1 / 3)))
+    while (k + 1) ** 3 <= cube:
+        k += 1
+    while k ** 3 > cube:
+        k -= 1
+    if k ** 3 != cube:
+        return None
+    sq = (a * k) ** 2 + (b * k) ** 2 + (c * k) ** 2
+    root = int(round(sq ** 0.5))
+    return root if root * root == sq else None
+
+
+@rule(r"From a point (\d+) m from the foot of a tower on level ground, the angle of elevation of the "
+      r"top is 30 degrees\. How much nearer to the tower must one walk, on the same level, for the "
+      r"elevation to become 60 degrees\?")
+def _(m):
+    d = int(m.group(1))
+    if d % 3:
+        return None
+    # far = h sqrt3, near = h/sqrt3 = far/3, walked = far - near
+    return d - d // 3
+
+
+@rule(r"A ladder (\d+) m long reaches a window (\d+) m above the ground\. Its foot is then pulled "
+      r"along the ground until the top reaches a lower window (\d+) m above the ground\. How far does "
+      r"the foot move\?")
+def _(m):
+    lad, hi, lo = map(int, m.groups())
+    a = lad * lad - hi * hi
+    bb = lad * lad - lo * lo
+    if a < 0 or bb < 0:
+        return None
+    ra, rb = int(round(a ** 0.5)), int(round(bb ** 0.5))
+    if ra * ra != a or rb * rb != bb:
+        return None
+    return abs(rb - ra)
+
+
+@rule(r"Two similar triangles have perimeters in the ratio (\d+) : (\d+), and their areas differ by "
+      r"(\d+) cm²\. What is the area of the smaller triangle\?")
+def _(m):
+    a, b, diff = map(int, m.groups())
+    gap = b * b - a * a
+    if gap == 0 or diff % gap:
+        return None
+    return diff // gap * a * a
+
+
+@rule(r"Two sides of a triangle measure (\d+) cm and (\d+) cm\. Its third side is 2x cm, where x is a "
+      r"whole number\. What is the largest value x can take\?")
+def _(m):
+    a, b = map(int, m.groups())
+    return (a + b - 1) // 2
+
+
+@rule(r"A rhombus has perimeter (\d+) cm and one diagonal of length (\d+) cm\. Find its area\.")
+def _(m):
+    per, d1 = map(int, m.groups())
+    if per % 4:
+        return None
+    side, half = per // 4, d1 // 2
+    sq = side * side - half * half
+    other = int(round(sq ** 0.5))
+    if other * other != sq:
+        return None
+    return d1 * other
+
+
+@rule(r"A square is inscribed in a circle of radius (\d+) cm\. Find the area of the square\.")
+def _(m):
+    r = int(m.group(1))
+    return 2 * r * r
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"Each interior angle of a regular polygon measures (\d+) degrees\. Give the number of its "
+      r"diagonals\.")
+def _(m):
+    interior = int(m.group(1))
+    ext = 180 - interior
+    if ext <= 0 or 360 % ext:
+        return None
+    n = 360 // ext
+    return n * (n - 3) // 2
+
+
+@rule(r"A path (\d+) cm wide runs inside the edge of a rectangular lawn of (\d+) cm by (\d+) cm\. "
+      r"Give the area of the path\.")
+def _(m):
+    w, L, B = map(int, m.groups())
+    if L - 2 * w <= 0 or B - 2 * w <= 0:
+        return None
+    return L * B - (L - 2 * w) * (B - 2 * w)
+
+
+@rule(r"In a right triangle the altitude to the hypotenuse is (\d+) cm and cuts the hypotenuse into "
+      r"segments, one of which is (\d+) cm\. Give the hypotenuse\.")
+def _(m):
+    h, seg = map(int, m.groups())
+    if seg == 0 or (h * h) % seg:
+        return None
+    return seg + h * h // seg
+
+
+@rule(r"A cone and a cylinder stand on equal bases and hold equal volumes\. If the cone is (\d+) cm "
+      r"tall, give the height of the cylinder\.")
+def _(m):
+    h = int(m.group(1))
+    return h // 3 if h % 3 == 0 else Fraction(h, 3)
+
+
+@rule(r"The line (\d+)x \+ (\d+)y = (\d+) cuts the axes at A and B\. Give the area of triangle OAB, "
+      r"where O is the origin\.")
 def _(m):
     a, b, c = map(int, m.groups())
-    return a * b * c * 1000
+    if a == 0 or b == 0 or c % a or c % b:
+        return None
+    return solver_tidy(Fraction(c // a * (c // b), 2))
 
-@rule(r"The top of a tower is seen at 30 degrees from one point on level ground and at 60 degrees from a "
-      r"point (\d+) m nearer to the tower\. The height of the tower is k times the square root of 3\. Find k\.")
+
+@rule(r"A sector of a circle of radius (\d+) cm has area (\d+) cm²\. Give the length of its arc\.")
 def _(m):
-    # far distance h*sqrt3, near distance h/sqrt3, gap = 2h/sqrt3, so h = gap*sqrt3/2.
-    return solver_tidy(Fraction(int(m.group(1)), 2))
+    r, area = map(int, m.groups())
+    if r == 0:
+        return None
+    return solver_tidy(Fraction(2 * area, r))
 
 
-@rule(r"Give the total number of diagonals of a polygon with (\d+) sides\.")
+@rule(r"A man walks (\d+) km due north and then (\d+) km due east\. Give his distance, in km, from the "
+      r"point he started\.")
 def _(m):
-    n = int(m.group(1))
-    return n * (n - 3) // 2
+    n, e = map(int, m.groups())
+    sq = n * n + e * e
+    root = int(round(sq ** 0.5))
+    return root if root * root == sq else None
+
+
+@rule(r"A regular octagon has side (\d+) cm\. Its area is of the form a \+ b times the square root of "
+      r"2\. Give a \+ b\.")
+def _(m):
+    s = int(m.group(1))
+    return 4 * s * s
+
+
+@rule(r"A rectangle has sides (\d+) cm and (\d+) cm\. Give the distance from a corner to the centre\.")
+def _(m):
+    a, b = map(int, m.groups())
+    sq = a * a + b * b
+    root = int(round(sq ** 0.5))
+    if root * root != sq:
+        return None
+    return solver_tidy(Fraction(root, 2)) if root % 2 else root // 2
+
+
+@rule(r"The space diagonal of a cube is (\d+) times the square root of 3 cm\. Give its volume\.")
+def _(m):
+    k = int(m.group(1))
+    return k ** 3
 
 
 def normalise(prompt: str) -> str:
@@ -3726,7 +3829,8 @@ def resolve(prompt: str):
 # number, and a unit mismatch is a different defect, checked by the audit.
 # The lookbehind for a digit is not decoration: without it "parallelogram" loses
 # its final "m" to the unit pattern and no string answer ever matches its key.
-_UNIT = re.compile(r"(?<=\d)\s*(cm2|cm|m2|m|km|mm|kg|g|litre|litres|liter|liters|ml|%|km/h|m/s|cm3|m3|cm\^3|cm\^2|degrees?|units?|\u00b0)\s*$", re.I)
+_UNIT = re.compile(r"(?<=\d)\s*(square\s+units?|cubic\s+units?|cm2|cm|m2|m|km|mm|kg|g|litre|litres|"
+                   r"liter|liters|ml|%|km/h|m/s|cm3|m3|cm\^3|cm\^2|degrees?|units?|\u00b0)\s*$", re.I)
 # The Superscript two is handled separately so the pattern above stays readable.
 _UNIT2 = re.compile(r"(?<=\d)\s*(cm|m|sq\.? ?cm|sq\.? ?m)[\u00b2\u00b3]\s*$", re.I)
 

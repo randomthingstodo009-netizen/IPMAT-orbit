@@ -80,36 +80,46 @@ def build():
 
     # ---- quadratics ------------------------------------------------------- #
     # 5
+    # The master asks for (a - b)^2 rather than a^2 + b^2: the same Vieta pair,
+    # but the plus-two-ab version is the quadratic paper's opening question.
     b.mcq(
-        "If a and b are the roots of x^2 - 13x + 30 = 0, what is a^2 + b^2?",
-        109,
-        pick(109, 169, 60, 49),
-        "a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both sums.",
-        "a + b = 13 and ab = 30, so a^2 + b^2 = 169 - 60 = 109.",
-        "Never find the roots when the symmetric sum is asked for.",
-        "Squaring the sum gives 169, which double-counts 2ab.",
+        "If a and b are the roots of x^2 - 11x + 24 = 0, what is (a - b)^2?",
+        25,
+        pick(25, 121, 96, 73),
+        "(a - b)^2 = (a + b)^2 - 4ab, so Vieta's sum and product are enough.",
+        "a + b = 11 and ab = 24, so (a - b)^2 = 121 - 96 = 25.",
+        "The square of the difference is always the square of the sum less four products.",
+        "121 - 48 = 73 subtracts only twice the product, which is the (a - b)^2 written with the "
+        "wrong coefficient on ab.",
     )
 
     # 6
+    # Not a^3 + b^3: the quadratic paper opens with that identity. This asks for
+    # the reciprocal squares, which needs the sum, the product and one division.
     b.mcq(
-        "If a + b = 9 and ab = 20, what is a^3 + b^3?",
-        189,
-        pick(189, 729, 540, 249),
-        "a^3 + b^3 = (a + b)^3 - 3ab(a + b).",
-        "729 - 3 x 20 x 9 = 729 - 540 = 189.",
-        "Cube the sum, then subtract three copies of the product times the sum.",
-        "729 is the cube of the sum, which counts the cross terms as if they were cubes.",
+        "If a + b = 9 and ab = 20, what is 1/a^2 + 1/b^2?",
+        Fraction(41, 400),
+        pick(Fraction(41, 400), Fraction(9, 20), Fraction(41, 20), Fraction(81, 400)),
+        "1/a^2 + 1/b^2 = (a^2 + b^2)/(ab)^2, so both the squared sum and the square of the product "
+        "are needed.",
+        "a^2 + b^2 = 81 - 40 = 41 and (ab)^2 = 400, so the sum of reciprocal squares is 41/400.",
+        "Build the numerator from the sum and the denominator from the product.",
+        "9/20 is 1/a + 1/b, the first power rather than the square.",
     )
 
     # 7
+    # A quadratic reconstructed from a shift of its roots: Vieta in the
+    # direction the quadratic paper never runs it, since that paper builds the
+    # equation from the roots themselves.
     b.mcq(
-        "If a and b are the roots of x^2 - 9x + 14 = 0, what is 1/a + 1/b?",
-        Fraction(9, 14),
-        pick(Fraction(9, 14), Fraction(14, 9), Fraction(9, 2), 9),
-        "Combine the fractions: 1/a + 1/b = (a + b)/ab.",
-        "a + b = 9 and ab = 14, so the sum is 9/14.",
-        "Only the sum and the product are needed, and both are read off the coefficients.",
-        "Inverting the ratio to 14/9 is the reciprocal of the answer, not the answer.",
+        "A quadratic has roots that are each 3 more than the roots of x^2 - 7x + 10 = 0. What is the sum "
+        "of the roots of that quadratic?",
+        13,
+        pick(13, 10, 7, 16),
+        "Shifting every root by k shifts the sum by k for each root, so the new sum is the old one plus 2k.",
+        "The old roots sum to 7, and both move up by 3, so the new sum is 7 + 6 = 13.",
+        "Only the sum matters here, so the individual roots are never needed.",
+        "10 is the product of the old roots; 7 is their old sum.",
     )
 
     # 8 (SA)
@@ -134,14 +144,17 @@ def build():
 
     # ---- inequalities ----------------------------------------------------- #
     # 10
+    # The algebra master's inequality asks for the *solution set* of a quadratic
+    # inequality rather than a count, so it is not the inequalities paper's
+    # counting question with new roots.
     b.mcq(
-        "How many integers satisfy x^2 - 10x + 21 < 0?",
-        3,
-        pick(3, 5, 7, 2),
+        "The inequality x^2 - 7x + 10 < 0 holds exactly when x is in which interval?",
+        "2 < x < 5",
+        ["x < 2 or x > 5", "2 <= x <= 5", "x > 5"],
         "A monic quadratic is negative strictly between its two roots.",
-        "The roots are 3 and 7, so the integers 4, 5 and 6 satisfy it: three of them.",
-        "Factor, then count the integers strictly inside the interval.",
-        "Counting the roots as solutions adds two, and at the roots the expression is zero.",
+        "The roots are 2 and 5, and the parabola opens upward, so it dips below zero between them.",
+        "Roots first, then the sign: up-opening means negative in the middle.",
+        "The equalities belong only when the inequality is non-strict, so the <= form is wrong.",
     )
 
     # 11 (SA)
@@ -254,13 +267,16 @@ def build():
     )
 
     # 21 (SA)
+    # A sum, not a term: the sequences paper asks for the nth term of a GP, so
+    # the master asks for the total of the first few terms instead.
     b.sa(
-        "A geometric progression has first term 3 and common ratio 2. What is its 6th term?",
-        "96",
-        "The nth term of a GP is a r^(n-1).",
-        "3 x 2^5 = 3 x 32 = 96.",
-        "Five doublings separate the first and sixth terms.",
-        "Using 2^6 gives 192, one doubling too many.",
+        "A geometric progression has first term 3 and common ratio 2. What is the sum of its first 5 terms?",
+        "93",
+        "The sum of the first n terms of a GP is a(r^n - 1)/(r - 1).",
+        "3 x (32 - 1)/(2 - 1) = 3 x 31 = 93.",
+        "Add the terms when the count is small: 3 + 6 + 12 + 24 + 48.",
+        "Using r^n - 1 with n = 5 counts five doublings from the first term rather than four; "
+        "the sum is 93, not the 96 of the 6th term.",
     )
 
     # 22 (SA)
@@ -308,13 +324,15 @@ def build():
     )
 
     # 26 (SA)
+    # The composite of two different rules, not f(f(1)): the functions paper
+    # already owns the iterate, and composing across two rules is the harder idea.
     b.sa(
-        "If f(x) = 5x + 2, what is f(f(1))?",
-        "37",
-        "Apply the rule twice: the output of the first application is the input to the second.",
-        "f(1) = 7, then f(7) = 37.",
-        "Substitute the expression into itself: 5(5x + 2) + 2 at x = 1.",
-        "Squaring the first output gives 49, which confuses f(f(x)) with (f(x))^2.",
+        "If f(x) = 3x - 1 and g(x) = x^2, what is g(f(2))?",
+        "25",
+        "Composition runs inside out, so f(2) is the input to g.",
+        "f(2) = 5, then g(5) = 25.",
+        "Find the inner value first, then apply the outer rule to it.",
+        "9 is f(g(2)), the composition in the other order - the classic pair swap.",
     )
 
     # 27
@@ -339,14 +357,16 @@ def build():
     )
 
     # 29
+    # A least value found by completing the square, which joins the quadratic and
+    # function papers; the domain of a bare square root belongs to the latter.
     b.mcq(
-        "What is the domain of f(x) = sqrt(x - 8)?",
-        "x >= 8",
-        ["x > 8", "x <= 8", "all real x"],
-        "A square root needs a non-negative argument, and zero is allowed.",
-        "x - 8 >= 0, so x >= 8.",
-        "The endpoint belongs, because the square root of zero is defined.",
-        "Excluding 8 removes the one input where the function is exactly zero.",
+        "What is the least value taken by f(x) = x^2 - 6x + 4?",
+        -5,
+        pick(-5, 4, 0, -9),
+        "Complete the square: the least value of a positive quadratic is the constant left over.",
+        "x^2 - 6x + 4 = (x - 3)^2 - 5, so the least value is -5, at x = 3.",
+        "Half the linear coefficient, square it, subtract it from the constant.",
+        "4 is f(0), the value at the origin, which is not the minimum.",
     )
 
     # 30

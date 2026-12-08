@@ -36,6 +36,14 @@ TIERS = ("Key Concept:", "Step-by-Step Solution:", "Shortcut:", "Exam Trap:")
 MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills", "master",
            "geo_tri", "geo_cir", "geo_poly", "geo_coord", "geo_m2", "geo_m3", "geo_trig", "geo_master"]
 
+# The cumulative papers, and the topic sets they are cumulative *over*. A
+# master question is checked against every one of those sets for the kind of
+# question it asks, not just for a repeated stem.
+MASTER_TOPICS = {
+    "master": ["lin_part1", "quad", "ineq", "log", "seq", "fun"],
+    "geo_master": ["geo_tri", "geo_cir", "geo_poly", "geo_coord", "geo_m2", "geo_m3", "geo_trig"],
+}
+
 failures: list[str] = []
 
 
@@ -143,7 +151,55 @@ def shape(prompt: str) -> str:
     return re.sub(r"\d+", "#", prompt)
 
 
-def check_shapes(name: str, items: list[dict], seen_elsewhere: dict[str, str]) -> None:
+def deep_shape(prompt: str) -> str:
+    """A topic-level signature: numbers and the nouns after them collapsed.
+
+    `shape` catches a paper that asks the same question twice. It cannot catch
+    a paper that asks the same question twice with different subjects - "a
+    triangle has sides 13, 14 and 15" and "a quadrilateral has sides 9, 10 and
+    11" are different shapes, and both are the same Heron question. The noun
+    after each number is what makes a stem a *kind* of question rather than an
+    instance of one, so collapsing it out leaves a signature that survives the
+    subjects changing.
+    """
+    text = re.sub(r"\b\d+(?:\.\d+)?(?:\s*[x^]\s*\d+)?\s*(?:cm|m|km|mm|kg|g|litres?|liters?|ml|"
+                  r"percent|%|degrees?|units?|square\s+units?|cm²|m²|cm³|m³|km/h|m/s)?",
+                  "#", prompt.lower())
+    text = re.sub(r"\b(a|an|the|of|is|are|has|have|with|and|its|their|that|each|per)\b", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def load_topic_shapes(mods) -> dict[str, str]:
+    """Every question kind the topic sets already ask, keyed by deep signature.
+
+    A master mock is the paper a candidate sits *after* the topic sets. Its job
+    is to ask something those sets did not, so the surest check that a master
+    question is worth the slot is that its kind of question does not appear in
+    any of them. Building the reference from the topic modules at run time keeps
+    the check honest as those modules change.
+    """
+    out: dict[str, str] = {}
+    for mod in mods:
+        for suffix in ("01", "02")[:getattr(mod, "PAPERS", 2)]:
+            fn = getattr(mod, "mock" + suffix, None)
+            if fn is None:
+                continue
+            for it in fn()[0]:
+                out.setdefault(deep_shape(it["prompt"]), it["id"])
+    return out
+
+
+def check_topic_overlap(name: str, items: list[dict], topic_shapes: dict[str, str]) -> None:
+    """A master question must not be a kind the topic sets already teach."""
+    for it in items:
+        sig = deep_shape(it["prompt"])
+        if sig in topic_shapes:
+            fail(it["id"], f"asks the same kind of question as the topic set's "
+                           f"{topic_shapes[sig]}: {sig[:80]}")
+
+
+def check_shapes(name: str, items: list[dict], seen_elsewhere: dict[str, str],
+                seen_deep: dict[str, tuple[str, str]] | None = None) -> None:
     """No stem shape may dominate a paper, and no prompt may repeat verbatim.
 
     Two different rules, because two different things are wrong.
@@ -158,6 +214,8 @@ def check_shapes(name: str, items: list[dict], seen_elsewhere: dict[str, str]) -
     the identical prompt with one digit swapped, which turns paper 2 into a
     memory test on paper 1.
     """
+    if seen_deep is None:
+        seen_deep = {}
     counts: dict[str, int] = {}
     for it in items:
         sig = shape(it["prompt"])
@@ -167,6 +225,20 @@ def check_shapes(name: str, items: list[dict], seen_elsewhere: dict[str, str]) -
             fail(it["id"], f"same stem as {seen_elsewhere[exact]}")
         else:
             seen_elsewhere[exact] = it["id"]
+        # Across papers a fresh instance of an old shape is fine - that is what a
+        # second paper is for. What is not fine is the same *kind* of question
+        # wearing a different subject, which `shape` cannot see: "a triangle has
+        # sides 13, 14 and 15" and "a quadrilateral has sides 9, 10 and 11" have
+        # different shapes and are the same Heron question. A repeat is reported
+        # only when its instance shape differs, so a paper that deliberately
+        # revisits a shape twice is left to the `shape` count above.
+        deep = deep_shape(it["prompt"])
+        if deep in seen_deep:
+            other = seen_deep[deep]
+            if other[1] != shape(it["prompt"]):
+                fail(it["id"], f"same kind of question as {other[0]}")
+        else:
+            seen_deep[deep] = (it["id"], shape(it["prompt"]))
     for sig, n in counts.items():
         if n > 2:
             fail(name, f"stem shape used {n} times: {sig[:70]}")
@@ -177,7 +249,11 @@ def main(argv: list[str]) -> int:
     mods = argv[1:] or MODULES
     total = 0
     seen: dict[str, str] = {}
+    topic_shapes: dict[str, dict[str, str]] = {}
     for name in mods:
+        if name in MASTER_TOPICS:
+            ref = [importlib.import_module(t) for t in MASTER_TOPICS[name]]
+            topic_shapes[name] = load_topic_shapes(ref)
         mod = importlib.import_module(name)
         # A module builds one paper per registered paper; the master mock is a
         # single cumulative paper, not a pair, and says so with PAPERS = 1.
@@ -193,6 +269,8 @@ def main(argv: list[str]) -> int:
             check_structure(label, items, want_items, want_sa)
             check_solver(label, items)
             check_shapes(label, items, seen)
+            if name in topic_shapes:
+                check_topic_overlap(label, items, topic_shapes[name])
             filler = getattr(builder, "filler", None)
             if filler:
                 fail(label, f"{filler} options came from the perturbation fallback")

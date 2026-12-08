@@ -152,8 +152,26 @@ def main(argv=None) -> int:
             if (k == prefix or k.startswith(prefix + "-")) and k not in mine
         )
         if leftover:
-            print(f"{set_id}: {len(leftover)} ids left in place (still referenced "
-                  f"elsewhere): {', '.join(leftover)}")
+            # An old id whose only reference was this set is dead weight: the
+            # set's questionIds have just been rewritten, so nothing can reach
+            # it any more. It survived the prefix sweep above only because the
+            # sweep is per-set and the check is per-bank; distinguish the two
+            # cases rather than reporting both as "still referenced".
+            referenced = {
+                q for stream in data["practice"] for group in stream.get("groups", [])
+                for item in group.get("items", [])
+                for sec in item.get("sections", []) for q in sec.get("questionIds", [])
+            }
+            orphaned = [k for k in leftover if k not in referenced]
+            kept = [k for k in leftover if k in referenced]
+            for k in orphaned:
+                del bank[k]
+            if orphaned:
+                print(f"{set_id}: {len(orphaned)} orphaned ids removed "
+                      f"(replaced by -sNN short answers): {', '.join(orphaned)}")
+            if kept:
+                print(f"{set_id}: {len(kept)} ids left in place (still referenced "
+                      f"elsewhere): {', '.join(kept)}")
         print(f"{set_id}: {len(items)} items replaced in place")
 
     # ---- 3. rewire each set's question order ----------------------------- #

@@ -44702,15 +44702,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q01",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The interior angles of a convex polygon add up to 1800 degrees. How many sides does it have?",
+      "prompt": "The interior angles of a convex polygon add up to 1440 degrees. If the polygon is regular, what is the size of each exterior angle?",
       "options": [
-        "14",
-        "5",
-        "10",
-        "12"
+        "10 degrees",
+        "360 degrees",
+        "144 degrees",
+        "36 degrees"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The angle sum of an n-gon is (n - 2) times 180.\nStep-by-Step Solution: (n - 2) x 180 = 1800, so n - 2 = 10 and n = 12.\nShortcut: Divide by 180 first, then add two.\nExam Trap: The quotient before adding two is the number of triangles, not the number of sides.",
+      "explanation": "Key Concept: The angle sum gives the number of sides; only then can 360 be shared between the exterior angles.\nStep-by-Step Solution: 1440/180 + 2 = 10 sides, and a regular polygon's exterior angles add to 360, so each is 360/10 = 36 degrees.\nShortcut: Exterior angles sum to 360 whatever the number of sides - get n first, then divide.\nExam Trap: 144 degrees is the interior angle: the other half of the same pair, and not what was asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44718,15 +44718,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q02",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "ABCD is a cyclic quadrilateral. Angle A is 105 degrees and angle C is 2x degrees. Find x.",
+      "prompt": "ABCD is a cyclic quadrilateral. Angle A is 110 degrees, angle C is 2x degrees and angle D is x degrees. What is angle B?",
       "options": [
-        "52.5",
-        "127.5",
-        "37.5",
-        "75"
+        "215 degrees",
+        "70 degrees",
+        "145 degrees",
+        "35 degrees"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral sum to 180 degrees.\nStep-by-Step Solution: 105 + 2x = 180, so 2x = 75 and x = 75/2.\nShortcut: The supplement of A gives 2x directly, so halve at the end.\nExam Trap: Using 360 for a pair of opposite angles is wrong; that is the total for all four.",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary, and angle B sits opposite angle D.\nStep-by-Step Solution: A + C = 180 gives 2x = 70, so x = 35; then B + D = 180 gives B = 180 - 35 = 145 degrees.\nShortcut: Find x from the pair you are given, then one subtraction finishes the other pair.\nExam Trap: 35 degrees is angle D itself; angle B is what supplements it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44734,15 +44734,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q03",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 13 cm, 14 cm and 15 cm. Find its area.",
+      "prompt": "A triangle has sides 13 cm, 14 cm and 15 cm. What is the radius of its incircle?",
       "options": [
-        "91 cm²",
-        "168 cm²",
-        "84 cm²",
-        "42 cm²"
+        "2 cm",
+        "8 cm",
+        "4 cm",
+        "15 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Use Heron's formula with the semi-perimeter.\nStep-by-Step Solution: s = 21, and the root of s(s-a)(s-b)(s-c) is 84.\nShortcut: Look for a perfect square under the root before expanding.\nExam Trap: Using half the product of two sides needs the included angle, which is not given.",
+      "explanation": "Key Concept: Heron's formula gives the area, and the inradius is the area over the semi-perimeter.\nStep-by-Step Solution: s = 21 and Heron gives area 84 cm², so r = 84/21 = 4 cm.\nShortcut: Inradius is area over semi-perimeter; the circumradius puts the three sides in the numerator.\nExam Trap: Dividing by the whole perimeter instead of half of it halves the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44750,15 +44750,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q04",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A right triangle has legs 6 cm and 8 cm and hypotenuse 10 cm. Find the radius of its incircle.",
+      "prompt": "Two chords of a circle intersect inside it. One is cut into 4 cm and 9 cm, the other into 6 cm and x cm. The value of x is one leg of a right triangle whose other leg is 8 cm. How long is that triangle's hypotenuse?",
       "options": [
+        "10 cm",
         "2 cm",
-        "5 cm",
-        "4 cm",
-        "7 cm"
+        "14 cm",
+        "6 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: For a right triangle the inradius is half the sum of the legs minus the hypotenuse.\nStep-by-Step Solution: (6 + 8 - 10)/2 = 2 cm.\nShortcut: Area over the semi-perimeter gives the same number, and the area is half the product of the legs.\nExam Trap: Twice the inradius is the diameter, which no side of this triangle equals.",
+      "explanation": "Key Concept: The intersecting-chords theorem gives x; the hypotenuse then comes from Pythagoras.\nStep-by-Step Solution: 4 x 9 = 6 x 6, so x = 6, and the hypotenuse is sqrt(6^2 + 8^2) = 10 cm.\nShortcut: x turns out to be a leg of a familiar triple, so recognise it rather than rooting.\nExam Trap: 14 adds the legs, which is a bound on the hypotenuse and not its length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44766,15 +44766,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q05",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A chord of a circle of radius 17 cm is 8 cm from the centre. Find the length of the chord.",
+      "prompt": "A chord of length 24 cm is 5 cm from the centre of its circle. How far is the chord from the nearer arc?",
       "options": [
-        "15 cm",
-        "30 cm",
-        "17 cm",
-        "25 cm"
+        "13 cm",
+        "8 cm",
+        "18 cm",
+        "5 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The perpendicular from the centre bisects the chord, so half the chord is a leg of a right triangle.\nStep-by-Step Solution: Half the chord is 15, so the chord is 30 cm.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
+      "explanation": "Key Concept: Half the chord and its distance from the centre form a right triangle whose hypotenuse is the radius.\nStep-by-Step Solution: The radius is sqrt(12^2 + 5^2) = 13 cm, so the chord is 13 - 5 = 8 cm from the nearer arc.\nShortcut: 5-12-13 and 7-24-25 are worth knowing by sight.\nExam Trap: 13 cm is the radius: the distance from the centre, not from the chord.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44782,15 +44782,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q06",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 9 cm and 3 cm and their centres are 20 cm apart. How many common tangents do they have?",
+      "prompt": "Two circles of radii 9 cm and 16 cm touch externally. How long is a direct common tangent?",
       "options": [
-        "3",
-        "4",
-        "1",
-        "2"
+        "25 cm",
+        "24 cm",
+        "12 cm",
+        "7 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Disjoint circles have two direct tangents and two transverse ones.\nStep-by-Step Solution: The centres are 20 cm apart, more than the 12 cm the radii add to, so the circles do not touch and all four tangents exist.\nShortcut: Two plus two: direct pair and transverse pair.\nExam Trap: Three would be right only if the circles touched externally.",
+      "explanation": "Key Concept: Touching circles put the centres a sum of radii apart, and the direct tangent squared simplifies to four times the product of the radii.\nStep-by-Step Solution: sqrt((9 + 16)^2 - (16 - 9)^2) = sqrt(4 x 9 x 16) = 24 cm.\nShortcut: For touching circles the tangent is twice the geometric mean of the radii - no large squares needed.\nExam Trap: 25 cm is the distance between the centres.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44798,15 +44798,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q07",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The point P divides the segment from A(2, 3) to B(10, 19) in the ratio 1 : 3 from A. Find the sum of P's coordinates.",
+      "prompt": "The point P divides the segment from A(1, 2) to B(9, 10) in the ratio 1 : 3 from A. How far is P from the origin?",
       "options": [
-        "7",
-        "11",
-        "17",
-        "4"
+        "3 units",
+        "5 units",
+        "7 units",
+        "12 units"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The section formula weights each endpoint by the opposite part of the ratio.\nStep-by-Step Solution: P = (4, 7), so the coordinates sum to 11.\nShortcut: The weights cross: the part nearer B multiplies A's coordinates.\nExam Trap: The midpoint is the answer only when the ratio is 1 : 1.",
+      "explanation": "Key Concept: The section formula gives P, and the distance formula then gives OP.\nStep-by-Step Solution: P = ((9 + 3 x 1)/4, (10 + 3 x 2)/4) = (3, 4), so OP = 5.\nShortcut: A 1 : 3 division splits the segment into four equal parts.\nExam Trap: 7 adds the coordinates; the distance squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44814,15 +44814,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q08",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A line with slope 3 passes through (4, 1). What is its x-intercept?",
+      "prompt": "A line with slope -2 passes through (3, 2). Find the area of the triangle it cuts off from the coordinate axes.",
       "options": [
-        "-11",
-        "1/3",
-        "4",
-        "11/3"
+        "32 square units",
+        "12 square units",
+        "4 square units",
+        "16 square units"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Put y = 0 in y = mx + c and solve for x, or use the point directly.\nStep-by-Step Solution: 0 = 3x + c with c = -11, so x = 11/3.\nShortcut: The x-intercept is where the line crosses the axis, not where it crosses the y-axis.\nExam Trap: Reporting the y-intercept answers a different question.",
+      "explanation": "Key Concept: Write the line, read both intercepts, then halve their product.\nStep-by-Step Solution: y = -2x + 8, so the intercepts are 4 and 8, and the area is (4 x 8)/2 = 16.\nShortcut: Both intercepts attach to the same constant term - one is c, the other -c/m.\nExam Trap: 32 is the rectangle on the same intercepts, which is twice the triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44830,15 +44830,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q09",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The circle x^2 + y^2 - 8x - 6y + 9 = 0 has radius",
+      "prompt": "The circle x^2 + y^2 - 8x - 6y - 24 = 0 encloses a disc. Using pi = 22/7, find the area of that disc.",
       "options": [
-        "-2",
-        "5.831",
-        "4",
-        "3.5"
+        "22 cm²",
+        "44 cm²",
+        "154 cm²",
+        "49 cm²"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Complete both squares; the right-hand side is the square of the radius.\nStep-by-Step Solution: (x - 4)^2 + (y - 3)^2 = 16, so the radius is 4.\nShortcut: Halve the x and y coefficients to find the centre first.\nExam Trap: Adding the constant instead of subtracting gives the wrong square.",
+      "explanation": "Key Concept: Complete both squares to read off the radius; the area of the disc follows.\nStep-by-Step Solution: The centre is (4, 3) and r^2 = 4^2 + 3^2 + 24 = 49, so r = 7 and the area is 22/7 x 49 = 154.\nShortcut: Halve the x and y coefficients to get the centre; the constant moves across with its sign flipped.\nExam Trap: 25 is r^2 before the constant term is added in.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44846,15 +44846,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q10",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "An annulus has outer radius 16 cm and inner radius 9 cm. Using pi = 22/7, find its area.",
+      "prompt": "A circular track has an outer edge of 88 m and an inner edge of 44 m, both measured as circumferences. Using pi = 22/7, find the area of the track.",
       "options": [
-        "154 cm²",
-        "550 cm²",
-        "7414/7 cm²",
-        "5632/7 cm²"
+        "154 m²",
+        "462 m²",
+        "770 m²",
+        "616 m²"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Subtract the inner disc from the outer.\nStep-by-Step Solution: 22/7 x (16^2 - 9^2) = 550 cm².\nShortcut: Factor the difference of squares before multiplying by pi.\nExam Trap: Adding the squares counts the inner disc twice.",
+      "explanation": "Key Concept: Each circumference gives a radius first; the track is the outer disc minus the inner one.\nStep-by-Step Solution: The radii are 14 m and 7 m, so the area is 22/7 x (196 - 49) = 462 m².\nShortcut: With pi = 22/7 a circumference that is a multiple of 44 gives a whole-number radius.\nExam Trap: 44 m is a difference of lengths, not an area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44862,15 +44862,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q11",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A sector of a circle of radius 21 cm has arc length 33 cm. Using pi = 22/7, find its area.",
+      "prompt": "A sector of a circle of radius 21 cm has arc length 33 cm. Find the perimeter of the sector.",
       "options": [
-        "346.5 cm²",
-        "11/7 cm²",
-        "363/7 cm²",
-        "693 cm²"
+        "75 cm",
+        "66 cm",
+        "33 cm",
+        "54 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The sector's area is half the radius times the arc length.\nStep-by-Step Solution: (21 x 33)/2 = 693/2 cm².\nShortcut: Arc length times radius over two, which is the same as the angle fraction times the circle.\nExam Trap: Forgetting the half doubles the area.",
+      "explanation": "Key Concept: A sector's boundary is its arc plus the two radii that close the shape.\nStep-by-Step Solution: 33 + 21 + 21 = 75 cm.\nShortcut: After the arc, remember the two straight edges.\nExam Trap: 33 cm is the arc alone, which is only the curved part of the boundary.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44878,15 +44878,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q12",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A cone has base radius 7 cm and height 24 cm. Using pi = 22/7, find its total surface area.",
+      "prompt": "A cone has base radius 7 cm and vertical height 24 cm. Using pi = 22/7, find its curved surface area.",
       "options": [
-        "704 cm²",
-        "154 cm²",
         "550 cm²",
-        "858 cm²"
+        "154 cm²",
+        "704 cm²",
+        "175 cm²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Total surface is the curved area plus the base: pi r l plus pi r squared.\nStep-by-Step Solution: The slant is 25, so 22/7 x 7 x (25 + 7) = 704 cm².\nShortcut: Factor out pi r and add the slant to the radius.\nExam Trap: The curved area alone leaves the base unpainted.",
+      "explanation": "Key Concept: The slant is the hypotenuse of the radius and the height, and the curved surface is pi r l.\nStep-by-Step Solution: l = sqrt(7^2 + 24^2) = 25, so the curved area is 22/7 x 7 x 25 = 550 cm².\nShortcut: 7-24-25 and its double 14-48-50: the slant is a familiar triple.\nExam Trap: Feeding the vertical height in place of the slant understates the curved surface.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44894,15 +44894,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q13",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A solid sphere of radius 6 cm is melted and recast into a cylinder of radius 3 cm. Using pi = 22/7, find the height of the cylinder.",
+      "prompt": "A solid sphere of radius 6 cm is melted and recast into a cone whose base radius is also 6 cm. Using pi = 22/7, find the height of the cone.",
       "options": [
-        "4 cm",
+        "48 cm",
         "8 cm",
-        "32 cm",
-        "6 cm"
+        "24 cm",
+        "12 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Volume is conserved; the pi cancels between the sphere and the cylinder.\nStep-by-Step Solution: Sphere = 6336/7 cm³, and dividing by the base area pi x 3^2 gives 32 cm.\nShortcut: Write the two volumes, cancel pi, then divide.\nExam Trap: The radius of the sphere is not the height of the cylinder.",
+      "explanation": "Key Concept: Volume is conserved, and both solids carry the same pi r squared, so only the four thirds and the one third need reconciling.\nStep-by-Step Solution: The sphere holds 6336/7 cm³, and a third of pi r squared h must equal it, so h = 4r = 24 cm.\nShortcut: A cone is a third of the cylinder on the same base, so an equal volume needs three times the height the sphere's equal cylinder would have.\nExam Trap: 8 cm is the height of a cylinder of the same volume, not of the cone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44910,15 +44910,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q14",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The dimensions of a cuboid are in the ratio 2 : 3 : 6 and its volume is 288 cm^3. Find its total surface area.",
+      "prompt": "The dimensions of a cuboid are in the ratio 2 : 3 : 6 and its volume is 288 cm^3. Find the length of its space diagonal.",
       "options": [
-        "288 cm²",
-        "2 cm²",
-        "144 cm²",
-        "36 cm²"
+        "14 cm",
+        "7 cm",
+        "22 cm",
+        "12 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The volume fixes the scale factor: it is the cube root of volume over the product of the ratio terms.\nStep-by-Step Solution: Volume = 36k^3, so k = 2 and the sides are 4, 6 and 12.\nShortcut: Get k first, then apply the surface formula to the real dimensions.\nExam Trap: Using the ratio numbers as the dimensions ignores k.",
+      "explanation": "Key Concept: The volume fixes the scale factor; the space diagonal is the root of the sum of the squared sides.\nStep-by-Step Solution: 36k^3 = 288, so k = 2 and the sides are (4, 6, 12); the diagonal is sqrt(4^2 + 6^2 + 12^2) = 14 cm.\nShortcut: The 2-3-6 triple is the shape; every scaled copy keeps the same proportions.\nExam Trap: 22 cm adds the three edges; the diagonal squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44926,15 +44926,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q15",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "From a point 60 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. The height of the tower is k times the square root of 3. Find k.",
+      "prompt": "From a point 60 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. How much nearer to the tower must one walk, on the same level, for the elevation to become 60 degrees?",
       "options": [
-        "180",
-        "20",
-        "30",
-        "60"
+        "80 m",
+        "40 m",
+        "60 m",
+        "20 m"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The height is the distance times tan 30, which is the distance over the root of three.\nStep-by-Step Solution: h = 60/sqrt 3 = 20 sqrt 3.\nShortcut: At 30 degrees the shadow is longer than the tower.\nExam Trap: Using the distance itself would be right only at 45 degrees.",
+      "explanation": "Key Concept: At 30 degrees the distance is h sqrt 3; at 60 degrees it is h/sqrt 3, exactly a third of it.\nStep-by-Step Solution: h = 60/sqrt 3, so the 60-degree distance is 60/3 = 20 m and one walks 60 - 20 = 40 m.\nShortcut: The distances stand in the ratio 3 : 1, so two thirds of the way in turns 30 degrees into 60.\nExam Trap: 20 m is where one ends up, not how far one walks.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44942,15 +44942,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q16",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The top of a tower is seen at 30 degrees from one point on level ground and at 60 degrees from a point 40 m nearer to the tower. The height of the tower is k times the square root of 3. Find k.",
+      "prompt": "A ladder 13 m long reaches a window 12 m above the ground. Its foot is then pulled along the ground until the top reaches a lower window 5 m above the ground. How far does the foot move?",
       "options": [
-        "80",
-        "40/3",
-        "20",
-        "40"
+        "17 m",
+        "5 m",
+        "7 m",
+        "12 m"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The two distances are h/sqrt 3 and h sqrt 3, and the gap between them is the distance walked.\nStep-by-Step Solution: h sqrt 3 - h/sqrt 3 = 40, so 2h = 40 sqrt 3 and h = 20 sqrt 3.\nShortcut: Rationalise: the difference of the two distances is 2h over the root of three.\nExam Trap: The gap is the difference of the two distances, not the height itself.",
+      "explanation": "Key Concept: Two right triangles sharing the ladder as hypotenuse: solve each for the foot, then subtract.\nStep-by-Step Solution: The feet are 5 m and 12 m from the wall, so the foot moves 7 m.\nShortcut: The ladder never changes length, so it is the hypotenuse both times.\nExam Trap: 7 m subtracts window heights; the question is about the ground.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44958,15 +44958,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q17",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 5. What is the ratio of their areas?",
+      "prompt": "Two similar triangles have perimeters in the ratio 3 : 5, and their areas differ by 64 cm². What is the area of the smaller triangle?",
       "options": [
-        "27 : 125",
-        "3 : 5",
-        "9 : 25",
-        "25 : 9"
+        "64 cm²",
+        "100 cm²",
+        "36 cm²",
+        "18 cm²"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: The square of 3 to the square of 5 is 9 : 25.\nShortcut: Square each side of the length ratio.\nExam Trap: The unsquared ratio is the perimeter ratio, not the area ratio.",
+      "explanation": "Key Concept: Perimeters follow the length ratio, areas its square; the difference fixes the size of one part.\nStep-by-Step Solution: The areas are in the ratio 9 : 25, a gap of 16 parts worth 64, so one part is 4 and the smaller area is 9 x 4 = 36 cm².\nShortcut: Square the perimeter ratio before doing anything with the areas.\nExam Trap: 64 cm² is the gap between the two areas, not the smaller one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44974,15 +44974,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q18",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "Two sides of a triangle measure 7 cm and 9 cm. What is the largest whole number of centimetres the third side can have?",
+      "prompt": "Two sides of a triangle measure 7 cm and 9 cm. Its third side is 2x cm, where x is a whole number. What is the largest value x can take?",
       "options": [
-        "16 cm",
-        "17 cm",
-        "2 cm",
-        "15 cm"
+        "8",
+        "6",
+        "16",
+        "7"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The third side is strictly less than the sum of the other two.\nStep-by-Step Solution: The bound is under 16, so the largest whole number is 15.\nShortcut: Come down by one, since equality collapses the triangle.\nExam Trap: The difference of the sides is the lower bound, not the upper one.",
+      "explanation": "Key Concept: The third side is strictly less than the sum of the other two, and it is twice x, so the bound is halved.\nStep-by-Step Solution: 2x < 16, so x < 8 and the largest whole x is 7.\nShortcut: Halve the bound first, then round down - x is under half the sum, not under the sum.\nExam Trap: 16 is the bound on the third side, which is 2x, not on x.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -44990,15 +44990,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q19",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A parallelogram has base 12 cm and one slant side 5 cm. The slant side leans so that its horizontal offset is 3 cm. Find the area of the parallelogram.",
+      "prompt": "A rhombus has perimeter 40 cm and one diagonal of length 12 cm. Find its area.",
       "options": [
-        "17 cm²",
-        "30 cm²",
-        "60 cm²",
-        "48 cm²"
+        "48 cm²",
+        "120 cm²",
+        "192 cm²",
+        "96 cm²"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The perpendicular height comes from Pythagoras on the slant side and its offset.\nStep-by-Step Solution: height = sqrt(5^2 - 3^2) = 4, so the area is 12 x 4 = 48 cm².\nShortcut: Only the vertical component of the slant side is the height.\nExam Trap: Multiplying by the slant side itself overstates the area.",
+      "explanation": "Key Concept: The perimeter gives the side, half the known diagonal with Pythagoras gives half the other, and the area is half the product of the diagonals.\nStep-by-Step Solution: Side 10 and half-diagonal 6 give the other half-diagonal sqrt(10^2 - 36) = 8, so the second diagonal is 16 and the area is (12 x 16)/2 = 96 cm².\nShortcut: A rhombus's diagonals bisect each other at right angles - that is where the right triangle comes from.\nExam Trap: Multiplying the diagonals without halving doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45006,181 +45006,31 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-q20",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A regular hexagon has side 8 cm. Its area is k times the square root of 3. Find k.",
+      "prompt": "A rectangle has perimeter 46 cm and one side 8 cm. Its four corners lie on a circle. How long is the chord of that circle which the 8 cm side subtends?",
       "options": [
-        "192",
-        "96",
-        "32",
-        "12"
+        "17 cm",
+        "8 cm",
+        "15 cm",
+        "24 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: A regular hexagon is six equilateral triangles whose side is the hexagon's side.\nStep-by-Step Solution: Six triangles of area (8^2/4) sqrt 3 make (192/2) sqrt 3, so k = 96.\nShortcut: Six times one equilateral triangle, each being (sqrt 3 / 4) times the square of the side.\nExam Trap: One triangle's coefficient answers a sixth of the hexagon.",
+      "explanation": "Key Concept: A rectangle's diagonals are diameters, so the rectangle's own sides are chords; the one asked for is the side given.\nStep-by-Step Solution: The other side is 23 - 8 = 15 cm and the diameter is sqrt(15^2 + 8^2) = 17 cm, but the chord wanted is the 8 cm side itself.\nShortcut: Half the perimeter gives the two sides; the diagonal is only needed to see it is the diameter.\nExam Trap: 17 cm is the diameter, which is a chord only if it passes through the centre - it does, but it is not the chord this side subtends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
-    },
-    "geo-master1-q21": {
-      "id": "geo-master1-q21",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the midpoint of A(12, 24) and B(48, 60); report the sum of its coordinates.",
-      "answerText": "72",
-      "explanation": "Key Concept: Midpoint coordinates are the averages of corresponding coordinates.\nStep-by-Step Solution: Midpoint=(5k,7k); coordinate sum=12k.\nShortcut: Average x and y separately.\nExam Trap: Using differences instead of averages.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q22": {
-      "id": "geo-master1-q22",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Two tangents from an external point P touch a circle at A and B. If PA=48 cm, find PB.",
-      "answerText": "48",
-      "explanation": "Key Concept: Tangents from the same external point are equal.\nStep-by-Step Solution: PA=PB, so PB=8k cm.\nShortcut: Equal tangent lengths.\nExam Trap: Using the circle’s diameter.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q23": {
-      "id": "geo-master1-q23",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle has legs 54 cm and 72 cm. Find the tangent of the angle opposite the 9k leg.",
-      "answerText": "0.75",
-      "explanation": "Key Concept: Tangent is opposite over adjacent.\nStep-by-Step Solution: tanθ=9k/12k=3/4.\nShortcut: Reduce the leg ratio.\nExam Trap: Using hypotenuse as the adjacent side.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q24": {
-      "id": "geo-master1-q24",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A quarter-circle sector has radius 84 cm. Using π=22/7, find its area.",
-      "answerText": "5544",
-      "explanation": "Key Concept: Sector area is the relevant fraction of πr².\nStep-by-Step Solution: A=¼×22/7×(14k)²=154k².\nShortcut: One quarter of the full disk.\nExam Trap: Using the circumference formula.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q25": {
-      "id": "geo-master1-q25",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A rectangle has diagonal 78 cm and one side 30 cm. Find its perimeter.",
-      "answerText": "204",
-      "explanation": "Key Concept: The sides and diagonal form a right triangle.\nStep-by-Step Solution: Other side=√[(13k)²−(5k)²]=12k; perimeter=2(5k+12k)=34k.\nShortcut: Use the 5-12-13 triple, then double the side sum.\nExam Trap: Reporting the diagonal as a side.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q26": {
-      "id": "geo-master1-q26",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle of area 720 cm² is divided by a cevian into two triangles whose bases on the same line are in ratio 2:3. Find the area of the smaller part.",
-      "answerText": "288",
-      "explanation": "Key Concept: Triangles on the same altitude have areas proportional to their bases.\nStep-by-Step Solution: Smaller area=(2/5)×120k=48k cm².\nShortcut: Take 2/5 of the total area.\nExam Trap: Using a 2:3 area split as 2/3 of the whole.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q27": {
-      "id": "geo-master1-q27",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cylinder’s radius is doubled and its height is halved. What is the ratio of new volume to original volume?",
-      "answerText": "2",
-      "explanation": "Key Concept: Cylinder volume varies as r²h.\nStep-by-Step Solution: Factor=2²×½=2, so the ratio is 2:1.\nShortcut: Square the radius factor and multiply by the height factor.\nExam Trap: Treating volume as linear in radius.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q28": {
-      "id": "geo-master1-q28",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A line has slope 3 and passes through (6, 12). Find its y-intercept.",
-      "answerText": "-6",
-      "explanation": "Key Concept: Use y=mx+c and substitute the known point.\nStep-by-Step Solution: 2k=3(k)+c, so c=−k.\nShortcut: c=y−mx.\nExam Trap: Using the x-intercept formula.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q29": {
-      "id": "geo-master1-q29",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle has radius 60 cm. A chord is 36 cm from the centre. Find the chord length.",
-      "answerText": "96",
-      "explanation": "Key Concept: A radius, the perpendicular to a chord, and half-chord form a right triangle.\nStep-by-Step Solution: Half-chord=√[(10k)²−(6k)²]=8k; chord=16k.\nShortcut: Use the 6-8-10 triple.\nExam Trap: Forgetting to double the half-chord.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master1-q30": {
-      "id": "geo-master1-q30",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 01",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 78 m ladder reaches a point 72 m high on a wall. Find the distance of its foot from the wall.",
-      "answerText": "30",
-      "explanation": "Key Concept: Apply Pythagoras to the ladder, wall height and ground distance.\nStep-by-Step Solution: x=√[(13k)²−(12k)²]=5k.\nShortcut: Use the 5-12-13 triple.\nExam Trap: Subtracting lengths rather than squared lengths.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 01",
-        "IIM Indore focus"
-      ]
     },
     "geo-master2-q01": {
       "id": "geo-master2-q01",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The interior angles of a convex polygon add up to 2340 degrees. How many sides does it have?",
+      "prompt": "The interior angles of a convex polygon add up to 2880 degrees. If the polygon is regular, what is the size of each exterior angle?",
       "options": [
-        "6.5",
-        "15",
-        "17",
-        "13"
+        "360 degrees",
+        "20 degrees",
+        "18 degrees",
+        "160 degrees"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The angle sum of an n-gon is (n - 2) times 180.\nStep-by-Step Solution: (n - 2) x 180 = 2340, so n - 2 = 13 and n = 15.\nShortcut: Divide by 180 first, then add two.\nExam Trap: The quotient before adding two is the number of triangles, not the number of sides.",
+      "explanation": "Key Concept: The angle sum gives the number of sides; only then can 360 be shared between the exterior angles.\nStep-by-Step Solution: 2880/180 + 2 = 18 sides, and a regular polygon's exterior angles add to 360, so each is 360/18 = 20 degrees.\nShortcut: Exterior angles sum to 360 whatever the number of sides - get n first, then divide.\nExam Trap: 160 degrees is the interior angle: the other half of the same pair, and not what was asked.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45188,15 +45038,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q02",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "ABCD is a cyclic quadrilateral. Angle A is 125 degrees and angle C is 2x degrees. Find x.",
+      "prompt": "ABCD is a cyclic quadrilateral. Angle A is 130 degrees, angle C is 2x degrees and angle D is x degrees. What is angle B?",
       "options": [
-        "117.5",
-        "62.5",
-        "27.5",
-        "55"
+        "50 degrees",
+        "205 degrees",
+        "155 degrees",
+        "25 degrees"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral sum to 180 degrees.\nStep-by-Step Solution: 125 + 2x = 180, so 2x = 55 and x = 55/2.\nShortcut: The supplement of A gives 2x directly, so halve at the end.\nExam Trap: Using 360 for a pair of opposite angles is wrong; that is the total for all four.",
+      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary, and angle B sits opposite angle D.\nStep-by-Step Solution: A + C = 180 gives 2x = 50, so x = 25; then B + D = 180 gives B = 180 - 25 = 155 degrees.\nShortcut: Find x from the pair you are given, then one subtraction finishes the other pair.\nExam Trap: 25 degrees is angle D itself; angle B is what supplements it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45204,15 +45054,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q03",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 10 cm, 17 cm and 21 cm. Find its area.",
+      "prompt": "A triangle has sides 9 cm, 10 cm and 17 cm. What is the radius of its incircle?",
       "options": [
-        "85 cm²",
-        "84 cm²",
-        "168 cm²",
-        "48 cm²"
+        "1 cm",
+        "2 cm",
+        "4 cm",
+        "17 cm"
       ],
       "answer": 1,
-      "explanation": "Key Concept: Use Heron's formula with the semi-perimeter.\nStep-by-Step Solution: s = 24, and the root of s(s-a)(s-b)(s-c) is 84.\nShortcut: Look for a perfect square under the root before expanding.\nExam Trap: Using half the product of two sides needs the included angle, which is not given.",
+      "explanation": "Key Concept: Heron's formula gives the area, and the inradius is the area over the semi-perimeter.\nStep-by-Step Solution: s = 18 and Heron gives area 36 cm², so r = 36/18 = 2 cm.\nShortcut: Inradius is area over semi-perimeter; the circumradius puts the three sides in the numerator.\nExam Trap: Dividing by the whole perimeter instead of half of it halves the answer.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45220,15 +45070,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q04",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A right triangle has legs 9 cm and 12 cm and hypotenuse 15 cm. Find the radius of its incircle.",
+      "prompt": "Two chords of a circle intersect inside it. One is cut into 3 cm and 12 cm, the other into 4 cm and x cm. The value of x is one leg of a right triangle whose other leg is 12 cm. How long is that triangle's hypotenuse?",
       "options": [
-        "7.5 cm",
-        "6 cm",
-        "10.5 cm",
-        "3 cm"
+        "3 cm",
+        "21 cm",
+        "9 cm",
+        "15 cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: For a right triangle the inradius is half the sum of the legs minus the hypotenuse.\nStep-by-Step Solution: (9 + 12 - 15)/2 = 3 cm.\nShortcut: Area over the semi-perimeter gives the same number, and the area is half the product of the legs.\nExam Trap: Twice the inradius is the diameter, which no side of this triangle equals.",
+      "explanation": "Key Concept: The intersecting-chords theorem gives x; the hypotenuse then comes from Pythagoras.\nStep-by-Step Solution: 3 x 12 = 4 x 9, so x = 9, and the hypotenuse is sqrt(9^2 + 12^2) = 15 cm.\nShortcut: x turns out to be a leg of a familiar triple, so recognise it rather than rooting.\nExam Trap: 21 adds the legs, which is a bound on the hypotenuse and not its length.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45236,15 +45086,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q05",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A chord of a circle of radius 25 cm is 7 cm from the centre. Find the length of the chord.",
+      "prompt": "A chord of length 48 cm is 7 cm from the centre of its circle. How far is the chord from the nearer arc?",
       "options": [
-        "48 cm",
-        "24 cm",
+        "18 cm",
         "25 cm",
-        "32 cm"
+        "32 cm",
+        "7 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The perpendicular from the centre bisects the chord, so half the chord is a leg of a right triangle.\nStep-by-Step Solution: Half the chord is 24, so the chord is 48 cm.\nShortcut: Double the half-chord at the end.\nExam Trap: Reporting the half-chord answers half the question.",
+      "explanation": "Key Concept: Half the chord and its distance from the centre form a right triangle whose hypotenuse is the radius.\nStep-by-Step Solution: The radius is sqrt(24^2 + 7^2) = 25 cm, so the chord is 25 - 7 = 18 cm from the nearer arc.\nShortcut: 5-12-13 and 7-24-25 are worth knowing by sight.\nExam Trap: 25 cm is the radius: the distance from the centre, not from the chord.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45252,15 +45102,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q06",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "Two circles have radii 12 cm and 5 cm and their centres are 25 cm apart. How many common tangents do they have?",
+      "prompt": "Two circles of radii 4 cm and 25 cm touch externally. How long is a direct common tangent?",
       "options": [
-        "1",
-        "3",
-        "4",
-        "2"
+        "10 cm",
+        "29 cm",
+        "20 cm",
+        "21 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Disjoint circles have two direct tangents and two transverse ones.\nStep-by-Step Solution: The centres are 25 cm apart, more than the 17 cm the radii add to, so the circles do not touch and all four tangents exist.\nShortcut: Two plus two: direct pair and transverse pair.\nExam Trap: Three would be right only if the circles touched externally.",
+      "explanation": "Key Concept: Touching circles put the centres a sum of radii apart, and the direct tangent squared simplifies to four times the product of the radii.\nStep-by-Step Solution: sqrt((4 + 25)^2 - (25 - 4)^2) = sqrt(4 x 4 x 25) = 20 cm.\nShortcut: For touching circles the tangent is twice the geometric mean of the radii - no large squares needed.\nExam Trap: 29 cm is the distance between the centres.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45268,15 +45118,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q07",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The point P divides the segment from A(4, 1) to B(16, 13) in the ratio 3 : 1 from A. Find the sum of P's coordinates.",
+      "prompt": "The point P divides the segment from A(4, 4) to B(12, 20) in the ratio 1 : 3 from A. How far is P from the origin?",
       "options": [
-        "10",
-        "17",
-        "13",
-        "23"
+        "6 units",
+        "14 units",
+        "48 units",
+        "10 units"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The section formula weights each endpoint by the opposite part of the ratio.\nStep-by-Step Solution: P = (13, 10), so the coordinates sum to 23.\nShortcut: The weights cross: the part nearer B multiplies A's coordinates.\nExam Trap: The midpoint is the answer only when the ratio is 1 : 1.",
+      "explanation": "Key Concept: The section formula gives P, and the distance formula then gives OP.\nStep-by-Step Solution: P = ((12 + 3 x 4)/4, (20 + 3 x 4)/4) = (6, 8), so OP = 10.\nShortcut: A 1 : 3 division splits the segment into four equal parts.\nExam Trap: 14 adds the coordinates; the distance squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45284,15 +45134,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q08",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A line with slope -2 passes through (3, 2). What is its x-intercept?",
+      "prompt": "A line with slope -3 passes through (2, 6). Find the area of the triangle it cuts off from the coordinate axes.",
       "options": [
-        "-1",
-        "3",
-        "8",
-        "4"
+        "16 square units",
+        "4 square units",
+        "48 square units",
+        "24 square units"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Put y = 0 in y = mx + c and solve for x, or use the point directly.\nStep-by-Step Solution: 0 = -2x + c with c = 8, so x = 4.\nShortcut: The x-intercept is where the line crosses the axis, not where it crosses the y-axis.\nExam Trap: Reporting the y-intercept answers a different question.",
+      "explanation": "Key Concept: Write the line, read both intercepts, then halve their product.\nStep-by-Step Solution: y = -3x + 12, so the intercepts are 4 and 12, and the area is (4 x 12)/2 = 24.\nShortcut: Both intercepts attach to the same constant term - one is c, the other -c/m.\nExam Trap: 48 is the rectangle on the same intercepts, which is twice the triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45300,15 +45150,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q09",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The circle x^2 + y^2 - 16x - 12y = 0 has radius",
+      "prompt": "The circle x^2 + y^2 - 16x - 12y - 96 = 0 encloses a disc. Using pi = 22/7, find the area of that disc.",
       "options": [
-        "7",
-        "14",
-        "10",
-        "0"
+        "88 cm²",
+        "44 cm²",
+        "616 cm²",
+        "196 cm²"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Complete both squares; the right-hand side is the square of the radius.\nStep-by-Step Solution: (x - 8)^2 + (y - 6)^2 = 100, so the radius is 10.\nShortcut: Halve the x and y coefficients to find the centre first.\nExam Trap: Adding the constant instead of subtracting gives the wrong square.",
+      "explanation": "Key Concept: Complete both squares to read off the radius; the area of the disc follows.\nStep-by-Step Solution: The centre is (8, 6) and r^2 = 8^2 + 6^2 + 96 = 196, so r = 14 and the area is 22/7 x 196 = 616.\nShortcut: Halve the x and y coefficients to get the centre; the constant moves across with its sign flipped.\nExam Trap: 100 is r^2 before the constant term is added in.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45316,15 +45166,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q10",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "An annulus has outer radius 20 cm and inner radius 13 cm. Using pi = 22/7, find its area.",
+      "prompt": "A circular track has an outer edge of 132 m and an inner edge of 88 m, both measured as circumferences. Using pi = 22/7, find the area of the track.",
       "options": [
-        "726 cm²",
-        "154 cm²",
-        "12518/7 cm²",
-        "8800/7 cm²"
+        "770 m²",
+        "154 m²",
+        "2002 m²",
+        "1386 m²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Subtract the inner disc from the outer.\nStep-by-Step Solution: 22/7 x (20^2 - 13^2) = 726 cm².\nShortcut: Factor the difference of squares before multiplying by pi.\nExam Trap: Adding the squares counts the inner disc twice.",
+      "explanation": "Key Concept: Each circumference gives a radius first; the track is the outer disc minus the inner one.\nStep-by-Step Solution: The radii are 21 m and 14 m, so the area is 22/7 x (441 - 196) = 770 m².\nShortcut: With pi = 22/7 a circumference that is a multiple of 44 gives a whole-number radius.\nExam Trap: 44 m is a difference of lengths, not an area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45332,15 +45182,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q11",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A sector of a circle of radius 28 cm has arc length 44 cm. Using pi = 22/7, find its area.",
+      "prompt": "A sector of a circle of radius 28 cm has arc length 44 cm. Find the perimeter of the sector.",
       "options": [
-        "616 cm²",
-        "1232 cm²",
-        "484/7 cm²",
-        "11/7 cm²"
+        "100 cm",
+        "72 cm",
+        "44 cm",
+        "88 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The sector's area is half the radius times the arc length.\nStep-by-Step Solution: (28 x 44)/2 = 616 cm².\nShortcut: Arc length times radius over two, which is the same as the angle fraction times the circle.\nExam Trap: Forgetting the half doubles the area.",
+      "explanation": "Key Concept: A sector's boundary is its arc plus the two radii that close the shape.\nStep-by-Step Solution: 44 + 28 + 28 = 100 cm.\nShortcut: After the arc, remember the two straight edges.\nExam Trap: 44 cm is the arc alone, which is only the curved part of the boundary.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45348,15 +45198,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q12",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A cone has base radius 14 cm and height 48 cm. Using pi = 22/7, find its total surface area.",
+      "prompt": "A cone has base radius 14 cm and vertical height 48 cm. Using pi = 22/7, find its curved surface area.",
       "options": [
-        "3432 cm²",
-        "2200 cm²",
+        "700 cm²",
+        "2816 cm²",
         "616 cm²",
-        "2816 cm²"
+        "2200 cm²"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Total surface is the curved area plus the base: pi r l plus pi r squared.\nStep-by-Step Solution: The slant is 50, so 22/7 x 14 x (50 + 14) = 2816 cm².\nShortcut: Factor out pi r and add the slant to the radius.\nExam Trap: The curved area alone leaves the base unpainted.",
+      "explanation": "Key Concept: The slant is the hypotenuse of the radius and the height, and the curved surface is pi r l.\nStep-by-Step Solution: l = sqrt(14^2 + 48^2) = 50, so the curved area is 22/7 x 14 x 50 = 2200 cm².\nShortcut: 7-24-25 and its double 14-48-50: the slant is a familiar triple.\nExam Trap: Feeding the vertical height in place of the slant understates the curved surface.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45364,15 +45214,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q13",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A solid sphere of radius 9 cm is melted and recast into a cylinder of radius 2 cm. Using pi = 22/7, find the height of the cylinder.",
+      "prompt": "A solid sphere of radius 9 cm is melted and recast into a cone whose base radius is also 9 cm. Using pi = 22/7, find the height of the cone.",
       "options": [
-        "6 cm",
+        "72 cm",
         "12 cm",
-        "243 cm",
-        "9 cm"
+        "36 cm",
+        "18 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: Volume is conserved; the pi cancels between the sphere and the cylinder.\nStep-by-Step Solution: Sphere = 21384/7 cm³, and dividing by the base area pi x 2^2 gives 243 cm.\nShortcut: Write the two volumes, cancel pi, then divide.\nExam Trap: The radius of the sphere is not the height of the cylinder.",
+      "explanation": "Key Concept: Volume is conserved, and both solids carry the same pi r squared, so only the four thirds and the one third need reconciling.\nStep-by-Step Solution: The sphere holds 21384/7 cm³, and a third of pi r squared h must equal it, so h = 4r = 36 cm.\nShortcut: A cone is a third of the cylinder on the same base, so an equal volume needs three times the height the sphere's equal cylinder would have.\nExam Trap: 12 cm is the height of a cylinder of the same volume, not of the cone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45380,15 +45230,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q14",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The dimensions of a cuboid are in the ratio 1 : 2 : 3 and its volume is 162 cm^3. Find its total surface area.",
+      "prompt": "The dimensions of a cuboid are in the ratio 2 : 3 : 6 and its volume is 972 cm^3. Find the length of its space diagonal.",
       "options": [
-        "108 cm²",
-        "99 cm²",
-        "198 cm²",
-        "162 cm²"
+        "10 cm",
+        "33 cm",
+        "21 cm",
+        "18 cm"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The volume fixes the scale factor: it is the cube root of volume over the product of the ratio terms.\nStep-by-Step Solution: Volume = 6k^3, so k = 3 and the sides are 3, 6 and 9.\nShortcut: Get k first, then apply the surface formula to the real dimensions.\nExam Trap: Using the ratio numbers as the dimensions ignores k.",
+      "explanation": "Key Concept: The volume fixes the scale factor; the space diagonal is the root of the sum of the squared sides.\nStep-by-Step Solution: 36k^3 = 972, so k = 3 and the sides are (6, 9, 18); the diagonal is sqrt(6^2 + 9^2 + 18^2) = 21 cm.\nShortcut: The 2-3-6 triple is the shape; every scaled copy keeps the same proportions.\nExam Trap: 33 cm adds the three edges; the diagonal squares them first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45396,15 +45246,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q15",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. The height of the tower is k times the square root of 3. Find k.",
+      "prompt": "From a point 45 m from the foot of a tower on level ground, the angle of elevation of the top is 30 degrees. How much nearer to the tower must one walk, on the same level, for the elevation to become 60 degrees?",
       "options": [
-        "135",
-        "45",
-        "15",
-        "22.5"
+        "60 m",
+        "15 m",
+        "30 m",
+        "45 m"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The height is the distance times tan 30, which is the distance over the root of three.\nStep-by-Step Solution: h = 45/sqrt 3 = 15 sqrt 3.\nShortcut: At 30 degrees the shadow is longer than the tower.\nExam Trap: Using the distance itself would be right only at 45 degrees.",
+      "explanation": "Key Concept: At 30 degrees the distance is h sqrt 3; at 60 degrees it is h/sqrt 3, exactly a third of it.\nStep-by-Step Solution: h = 45/sqrt 3, so the 60-degree distance is 45/3 = 15 m and one walks 45 - 15 = 30 m.\nShortcut: The distances stand in the ratio 3 : 1, so two thirds of the way in turns 30 degrees into 60.\nExam Trap: 15 m is where one ends up, not how far one walks.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45412,15 +45262,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q16",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "The top of a tower is seen at 30 degrees from one point on level ground and at 60 degrees from a point 80 m nearer to the tower. The height of the tower is k times the square root of 3. Find k.",
+      "prompt": "A ladder 25 m long reaches a window 24 m above the ground. Its foot is then pulled along the ground until the top reaches a lower window 7 m above the ground. How far does the foot move?",
       "options": [
-        "160",
-        "80",
-        "80/3",
-        "40"
+        "31 m",
+        "24 m",
+        "7 m",
+        "17 m"
       ],
       "answer": 3,
-      "explanation": "Key Concept: The two distances are h/sqrt 3 and h sqrt 3, and the gap between them is the distance walked.\nStep-by-Step Solution: h sqrt 3 - h/sqrt 3 = 80, so 2h = 80 sqrt 3 and h = 40 sqrt 3.\nShortcut: Rationalise: the difference of the two distances is 2h over the root of three.\nExam Trap: The gap is the difference of the two distances, not the height itself.",
+      "explanation": "Key Concept: Two right triangles sharing the ladder as hypotenuse: solve each for the foot, then subtract.\nStep-by-Step Solution: The feet are 7 m and 24 m from the wall, so the foot moves 17 m.\nShortcut: The ladder never changes length, so it is the hypotenuse both times.\nExam Trap: 17 m subtracts window heights; the question is about the ground.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45428,15 +45278,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q17",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have corresponding sides in the ratio 2 : 7. What is the ratio of their areas?",
+      "prompt": "Two similar triangles have perimeters in the ratio 2 : 7, and their areas differ by 180 cm². What is the area of the smaller triangle?",
       "options": [
-        "4 : 49",
-        "2 : 7",
-        "49 : 4",
-        "8 : 343"
+        "16 cm²",
+        "196 cm²",
+        "8 cm²",
+        "180 cm²"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Areas of similar figures are in the ratio of the squares of corresponding lengths.\nStep-by-Step Solution: The square of 2 to the square of 7 is 4 : 49.\nShortcut: Square each side of the length ratio.\nExam Trap: The unsquared ratio is the perimeter ratio, not the area ratio.",
+      "explanation": "Key Concept: Perimeters follow the length ratio, areas its square; the difference fixes the size of one part.\nStep-by-Step Solution: The areas are in the ratio 4 : 49, a gap of 45 parts worth 180, so one part is 4 and the smaller area is 4 x 4 = 16 cm².\nShortcut: Square the perimeter ratio before doing anything with the areas.\nExam Trap: 180 cm² is the gap between the two areas, not the smaller one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45444,15 +45294,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q18",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "Two sides of a triangle measure 11 cm and 14 cm. What is the largest whole number of centimetres the third side can have?",
+      "prompt": "Two sides of a triangle measure 11 cm and 14 cm. Its third side is 2x cm, where x is a whole number. What is the largest value x can take?",
       "options": [
-        "26 cm",
-        "24 cm",
-        "25 cm",
-        "3 cm"
+        "11",
+        "12",
+        "13",
+        "25"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The third side is strictly less than the sum of the other two.\nStep-by-Step Solution: The bound is under 25, so the largest whole number is 24.\nShortcut: Come down by one, since equality collapses the triangle.\nExam Trap: The difference of the sides is the lower bound, not the upper one.",
+      "explanation": "Key Concept: The third side is strictly less than the sum of the other two, and it is twice x, so the bound is halved.\nStep-by-Step Solution: 2x < 25, so x < 25/2 and the largest whole x is 12.\nShortcut: Halve the bound first, then round down - x is under half the sum, not under the sum.\nExam Trap: 25 is the bound on the third side, which is 2x, not on x.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45460,15 +45310,15 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q19",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A parallelogram has base 16 cm and one slant side 10 cm. The slant side leans so that its horizontal offset is 6 cm. Find the area of the parallelogram.",
+      "prompt": "A rhombus has perimeter 52 cm and one diagonal of length 10 cm. Find its area.",
       "options": [
-        "80 cm²",
-        "128 cm²",
-        "26 cm²",
-        "160 cm²"
+        "130 cm²",
+        "120 cm²",
+        "60 cm²",
+        "240 cm²"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The perpendicular height comes from Pythagoras on the slant side and its offset.\nStep-by-Step Solution: height = sqrt(10^2 - 6^2) = 8, so the area is 16 x 8 = 128 cm².\nShortcut: Only the vertical component of the slant side is the height.\nExam Trap: Multiplying by the slant side itself overstates the area.",
+      "explanation": "Key Concept: The perimeter gives the side, half the known diagonal with Pythagoras gives half the other, and the area is half the product of the diagonals.\nStep-by-Step Solution: Side 13 and half-diagonal 5 give the other half-diagonal sqrt(13^2 - 25) = 12, so the second diagonal is 24 and the area is (10 x 24)/2 = 120 cm².\nShortcut: A rhombus's diagonals bisect each other at right angles - that is where the right triangle comes from.\nExam Trap: Multiplying the diagonals without halving doubles the area.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -45476,174 +45326,17 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-q20",
       "topic": "Geometry — Master Mock",
       "qtype": "mcq",
-      "prompt": "A regular hexagon has side 10 cm. Its area is k times the square root of 3. Find k.",
+      "prompt": "A rectangle has perimeter 42 cm and one side 9 cm. Its four corners lie on a circle. How long is the chord of that circle which the 9 cm side subtends?",
       "options": [
-        "300",
-        "15",
-        "50",
-        "150"
+        "15 cm",
+        "22 cm",
+        "12 cm",
+        "9 cm"
       ],
       "answer": 3,
-      "explanation": "Key Concept: A regular hexagon is six equilateral triangles whose side is the hexagon's side.\nStep-by-Step Solution: Six triangles of area (10^2/4) sqrt 3 make (300/2) sqrt 3, so k = 150.\nShortcut: Six times one equilateral triangle, each being (sqrt 3 / 4) times the square of the side.\nExam Trap: One triangle's coefficient answers a sixth of the hexagon.",
+      "explanation": "Key Concept: A rectangle's diagonals are diameters, so the rectangle's own sides are chords; the one asked for is the side given.\nStep-by-Step Solution: The other side is 21 - 9 = 12 cm and the diameter is sqrt(12^2 + 9^2) = 15 cm, but the chord wanted is the 9 cm side itself.\nShortcut: Half the perimeter gives the two sides; the diagonal is only needed to see it is the diameter.\nExam Trap: 15 cm is the diameter, which is a chord only if it passes through the centre - it does, but it is not the chord this side subtends.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
-    },
-    "geo-master2-q21": {
-      "id": "geo-master2-q21",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A 14 cm wide path surrounds a rectangle of 140 cm by 84 cm. Find the path area.",
-      "answerText": "7056",
-      "explanation": "Key Concept: Subtract the original rectangle from the enlarged outer rectangle.\nStep-by-Step Solution: Outer dimensions=24k by16k. Path area=384k²−240k²=144k².\nShortcut: Expand both dimensions by twice the path width.\nExam Trap: Adding the path width only once.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q22": {
-      "id": "geo-master2-q22",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "How many diagonals does a convex polygon with 15 sides have?",
-      "answerText": "90",
-      "explanation": "Key Concept: A convex n-gon has n(n−3)/2 diagonals.\nStep-by-Step Solution: Substitute n=8+k: n(n−3)/2=(8+k)(5+k)/2.\nShortcut: Each vertex connects to n−3 nonadjacent vertices; divide by 2.\nExam Trap: Counting each diagonal from both endpoints.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q23": {
-      "id": "geo-master2-q23",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A right triangle’s altitude to its hypotenuse divides it into segments 63 cm and 112 cm. Find the altitude.",
-      "answerText": "84",
-      "explanation": "Key Concept: The altitude is the geometric mean of the two hypotenuse segments.\nStep-by-Step Solution: h²=(9k)(16k), so h=12k.\nShortcut: h=√(pq).\nExam Trap: Adding the two projections.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q24": {
-      "id": "geo-master2-q24",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A cone has radius 49 cm and height 84 cm. Using π=22/7, find its volume.",
-      "answerText": "211288",
-      "explanation": "Key Concept: Cone volume is one-third the corresponding cylinder volume.\nStep-by-Step Solution: V=⅓×22/7×49k²×12k=616k³.\nShortcut: Use πr²h/3.\nExam Trap: Forgetting the factor 1/3.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q25": {
-      "id": "geo-master2-q25",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "Find the perpendicular distance from (0,35) to the line 3x+4y−70=0.",
-      "answerText": "14",
-      "explanation": "Key Concept: Point-to-line distance is |Ax₀+By₀+C|/√(A²+B²).\nStep-by-Step Solution: Distance=|20k−10k|/5=2k.\nShortcut: Denominator is √(3²+4²)=5.\nExam Trap: Forgetting the absolute value or the normal length.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q26": {
-      "id": "geo-master2-q26",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A circle of radius 98 cm has a 90° arc. Using π=22/7, find the arc length.",
-      "answerText": "154",
-      "explanation": "Key Concept: Arc length is the same fraction of circumference as the angle is of 360°.\nStep-by-Step Solution: Length=(90/360)×2×(22/7)×14k=22k.\nShortcut: A quarter of the circumference.\nExam Trap: Using 90 rather than 1/4 as the fraction.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q27": {
-      "id": "geo-master2-q27",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A vertical tower casts a 84 m shadow when the sun’s elevation is 45°. Find the tower height.",
-      "answerText": "84",
-      "explanation": "Key Concept: tan θ=height/shadow.\nStep-by-Step Solution: At 45°, tan=1, so height=12k m.\nShortcut: At 45°, height equals shadow length.\nExam Trap: Using sine instead of tangent.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q28": {
-      "id": "geo-master2-q28",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "The dimensions of a cuboid are in the ratio 2 : 3 : 6 and its volume is 288 cm³. Find its total surface area, in cm².",
-      "answerText": "8",
-      "explanation": "Key Concept: Turn the ratio into 2k, 3k, 6k, use the volume to fix k, then substitute into 2(lb + bh + hl).\nStep-by-Step Solution: Write the sides as 2k, 3k and 6k. Their product is 36k³ = 288, so k³ = 8 and k = 2. The edges are therefore 4, 6 and 12 cm. The three distinct faces are 4×6 = 24, 6×12 = 72 and 4×12 = 48, so the total surface area is 2(24 + 72 + 48) = 2 × 144 = 288 cm².\nShortcut: Total surface area = 2(lb + bh + hl); the bracketed sum is exactly one of each pair of faces.\nExam Trap: Counting only three faces (144 cm²) or forgetting the leading 2.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ],
-      "options": [
-        "432",
-        "288",
-        "216",
-        "144"
-      ],
-      "answer": 1
-    },
-    "geo-master2-q29": {
-      "id": "geo-master2-q29",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A kite has perpendicular diagonals 70 cm and 84 cm. Find its area.",
-      "answerText": "2940",
-      "explanation": "Key Concept: For a kite, area is half the product of diagonals.\nStep-by-Step Solution: A=½(10k)(12k)=60k².\nShortcut: Half the diagonal product.\nExam Trap: Using the sum of diagonals as area.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
-    },
-    "geo-master2-q30": {
-      "id": "geo-master2-q30",
-      "section": "QA",
-      "qtype": "sa",
-      "topic": "Geometry Master Mock 02",
-      "difficulty": "IIM Indore focus · Advanced",
-      "prompt": "A triangle has side lengths 91, 98, and 105 cm. Find the radius of its circumcircle.",
-      "answerText": "56.875",
-      "explanation": "Key Concept: Circumradius R=abc/(4Δ).\nStep-by-Step Solution: Δ=84k²; R=(13k·14k·15k)/(4·84k²)=65k/8 cm.\nShortcut: Use R=abc/(4Δ).\nExam Trap: Using 2Δ in the denominator.",
-      "tags": [
-        "Geometry",
-        "Geometry Master Mock 02",
-        "IIM Indore focus"
-      ]
     },
     "nsx-fac-m1-q01": {
       "id": "nsx-fac-m1-q01",
@@ -88023,15 +87716,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-q04",
       "topic": "Algebra — Master Mock",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 13x + 30 = 0, what is a^2 + b^2?",
+      "prompt": "If a and b are the roots of x^2 - 11x + 24 = 0, what is (a - b)^2?",
       "options": [
-        "109",
-        "169",
-        "60",
-        "49"
+        "25",
+        "121",
+        "96",
+        "73"
       ],
       "answer": 0,
-      "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab, and Vieta supplies both sums.\nStep-by-Step Solution: a + b = 13 and ab = 30, so a^2 + b^2 = 169 - 60 = 109.\nShortcut: Never find the roots when the symmetric sum is asked for.\nExam Trap: Squaring the sum gives 169, which double-counts 2ab.",
+      "explanation": "Key Concept: (a - b)^2 = (a + b)^2 - 4ab, so Vieta's sum and product are enough.\nStep-by-Step Solution: a + b = 11 and ab = 24, so (a - b)^2 = 121 - 96 = 25.\nShortcut: The square of the difference is always the square of the sum less four products.\nExam Trap: 121 - 48 = 73 subtracts only twice the product, which is the (a - b)^2 written with the wrong coefficient on ab.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88039,15 +87732,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-q05",
       "topic": "Algebra — Master Mock",
       "qtype": "mcq",
-      "prompt": "If a + b = 9 and ab = 20, what is a^3 + b^3?",
+      "prompt": "If a + b = 9 and ab = 20, what is 1/a^2 + 1/b^2?",
       "options": [
-        "540",
-        "729",
-        "249",
-        "189"
+        "2.05",
+        "0.45",
+        "0.2025",
+        "0.1025"
       ],
       "answer": 3,
-      "explanation": "Key Concept: a^3 + b^3 = (a + b)^3 - 3ab(a + b).\nStep-by-Step Solution: 729 - 3 x 20 x 9 = 729 - 540 = 189.\nShortcut: Cube the sum, then subtract three copies of the product times the sum.\nExam Trap: 729 is the cube of the sum, which counts the cross terms as if they were cubes.",
+      "explanation": "Key Concept: 1/a^2 + 1/b^2 = (a^2 + b^2)/(ab)^2, so both the squared sum and the square of the product are needed.\nStep-by-Step Solution: a^2 + b^2 = 81 - 40 = 41 and (ab)^2 = 400, so the sum of reciprocal squares is 41/400.\nShortcut: Build the numerator from the sum and the denominator from the product.\nExam Trap: 9/20 is 1/a + 1/b, the first power rather than the square.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88055,15 +87748,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-q06",
       "topic": "Algebra — Master Mock",
       "qtype": "mcq",
-      "prompt": "If a and b are the roots of x^2 - 9x + 14 = 0, what is 1/a + 1/b?",
+      "prompt": "A quadratic has roots that are each 3 more than the roots of x^2 - 7x + 10 = 0. What is the sum of the roots of that quadratic?",
       "options": [
-        "9",
-        "14/9",
-        "4.5",
-        "9/14"
+        "16",
+        "10",
+        "7",
+        "13"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Combine the fractions: 1/a + 1/b = (a + b)/ab.\nStep-by-Step Solution: a + b = 9 and ab = 14, so the sum is 9/14.\nShortcut: Only the sum and the product are needed, and both are read off the coefficients.\nExam Trap: Inverting the ratio to 14/9 is the reciprocal of the answer, not the answer.",
+      "explanation": "Key Concept: Shifting every root by k shifts the sum by k for each root, so the new sum is the old one plus 2k.\nStep-by-Step Solution: The old roots sum to 7, and both move up by 3, so the new sum is 7 + 6 = 13.\nShortcut: Only the sum matters here, so the individual roots are never needed.\nExam Trap: 10 is the product of the old roots; 7 is their old sum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88091,15 +87784,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-q07",
       "topic": "Algebra — Master Mock",
       "qtype": "mcq",
-      "prompt": "How many integers satisfy x^2 - 10x + 21 < 0?",
+      "prompt": "The inequality x^2 - 7x + 10 < 0 holds exactly when x is in which interval?",
       "options": [
-        "3",
-        "5",
-        "2",
-        "7"
+        "2 < x < 5",
+        "x < 2 or x > 5",
+        "x > 5",
+        "2 <= x <= 5"
       ],
       "answer": 0,
-      "explanation": "Key Concept: A monic quadratic is negative strictly between its two roots.\nStep-by-Step Solution: The roots are 3 and 7, so the integers 4, 5 and 6 satisfy it: three of them.\nShortcut: Factor, then count the integers strictly inside the interval.\nExam Trap: Counting the roots as solutions adds two, and at the roots the expression is zero.",
+      "explanation": "Key Concept: A monic quadratic is negative strictly between its two roots.\nStep-by-Step Solution: The roots are 2 and 5, and the parabola opens upward, so it dips below zero between them.\nShortcut: Roots first, then the sign: up-opening means negative in the middle.\nExam Trap: The equalities belong only when the inequality is non-strict, so the <= form is wrong.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88249,9 +87942,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-s07",
       "topic": "Algebra — Master Mock",
       "qtype": "sa",
-      "prompt": "A geometric progression has first term 3 and common ratio 2. What is its 6th term?",
-      "answerText": "96",
-      "explanation": "Key Concept: The nth term of a GP is a r^(n-1).\nStep-by-Step Solution: 3 x 2^5 = 3 x 32 = 96.\nShortcut: Five doublings separate the first and sixth terms.\nExam Trap: Using 2^6 gives 192, one doubling too many.",
+      "prompt": "A geometric progression has first term 3 and common ratio 2. What is the sum of its first 5 terms?",
+      "answerText": "93",
+      "explanation": "Key Concept: The sum of the first n terms of a GP is a(r^n - 1)/(r - 1).\nStep-by-Step Solution: 3 x (32 - 1)/(2 - 1) = 3 x 31 = 93.\nShortcut: Add the terms when the count is small: 3 + 6 + 12 + 24 + 48.\nExam Trap: Using r^n - 1 with n = 5 counts five doublings from the first term rather than four; the sum is 93, not the 96 of the 6th term.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88317,9 +88010,9 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-s09",
       "topic": "Algebra — Master Mock",
       "qtype": "sa",
-      "prompt": "If f(x) = 5x + 2, what is f(f(1))?",
-      "answerText": "37",
-      "explanation": "Key Concept: Apply the rule twice: the output of the first application is the input to the second.\nStep-by-Step Solution: f(1) = 7, then f(7) = 37.\nShortcut: Substitute the expression into itself: 5(5x + 2) + 2 at x = 1.\nExam Trap: Squaring the first output gives 49, which confuses f(f(x)) with (f(x))^2.",
+      "prompt": "If f(x) = 3x - 1 and g(x) = x^2, what is g(f(2))?",
+      "answerText": "25",
+      "explanation": "Key Concept: Composition runs inside out, so f(2) is the input to g.\nStep-by-Step Solution: f(2) = 5, then g(5) = 25.\nShortcut: Find the inner value first, then apply the outer rule to it.\nExam Trap: 9 is f(g(2)), the composition in the other order - the classic pair swap.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88353,15 +88046,15 @@ window.ORBIT_CONFIG = {
       "id": "alg-mst-m02-q19",
       "topic": "Algebra — Master Mock",
       "qtype": "mcq",
-      "prompt": "What is the domain of f(x) = sqrt(x - 8)?",
+      "prompt": "What is the least value taken by f(x) = x^2 - 6x + 4?",
       "options": [
-        "all real x",
-        "x <= 8",
-        "x >= 8",
-        "x > 8"
+        "-9",
+        "0",
+        "-5",
+        "4"
       ],
       "answer": 2,
-      "explanation": "Key Concept: A square root needs a non-negative argument, and zero is allowed.\nStep-by-Step Solution: x - 8 >= 0, so x >= 8.\nShortcut: The endpoint belongs, because the square root of zero is defined.\nExam Trap: Excluding 8 removes the one input where the function is exactly zero.",
+      "explanation": "Key Concept: Complete the square: the least value of a positive quadratic is the constant left over.\nStep-by-Step Solution: x^2 - 6x + 4 = (x - 3)^2 - 5, so the least value is -5, at x = 3.\nShortcut: Half the linear coefficient, square it, subtract it from the constant.\nExam Trap: 4 is f(0), the value at the origin, which is not the minimum.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88385,9 +88078,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s01",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "Give the total number of diagonals of a polygon with 14 sides.",
-      "answerText": "77",
-      "explanation": "Key Concept: Each vertex joins every non-adjacent vertex, and each diagonal is counted from both ends.\nStep-by-Step Solution: 14 x (14 - 3)/2 = 77 diagonals.\nShortcut: Halve the product, since each diagonal has two endpoints.\nExam Trap: Forgetting the half counts every diagonal twice.",
+      "prompt": "Each interior angle of a regular polygon measures 150 degrees. Give the number of its diagonals.",
+      "answerText": "54",
+      "explanation": "Key Concept: The exterior angle is 180 minus the interior angle and gives the number of sides; the diagonals then come from n(n - 3)/2.\nStep-by-Step Solution: The exterior angle is 30 degrees, so n = 360/30 = 12 and the diagonals number 12 x 9/2 = 54.\nShortcut: Exterior angle, then sides, then diagonals: three short steps.\nExam Trap: 12 is the number of sides, which is not the number of diagonals.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88395,9 +88088,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s02",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A 3 cm wide path surrounds a rectangle of 30 cm by 18 cm. Give the area of the path.",
-      "answerText": "324",
-      "explanation": "Key Concept: The outer rectangle grows by twice the width in each direction.\nStep-by-Step Solution: (30 + 6)(18 + 6) - 30 x 18 = 324 cm².\nShortcut: Add the width twice before multiplying.\nExam Trap: Adding it once omits the four corner squares.",
+      "prompt": "A path 3 cm wide runs inside the edge of a rectangular lawn of 30 cm by 18 cm. Give the area of the path.",
+      "answerText": "252",
+      "explanation": "Key Concept: The lawn left inside the path shrinks by twice the width in each direction, and the path is the difference of the two rectangles.\nStep-by-Step Solution: 30 x 18 - 24 x 12 = 540 - 288 = 252 cm².\nShortcut: Take the width off twice per side, then subtract the inner rectangle.\nExam Trap: Adding the width instead of subtracting it would describe a path outside the lawn.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88405,9 +88098,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s03",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 16 cm. Give the altitude.",
-      "answerText": "12",
-      "explanation": "Key Concept: The altitude is the geometric mean of the two segments.\nStep-by-Step Solution: sqrt(9 x 16) = 12 cm.\nShortcut: Geometric mean, not arithmetic mean.\nExam Trap: Averaging the segments makes the altitude too large.",
+      "prompt": "In a right triangle the altitude to the hypotenuse is 12 cm and cuts the hypotenuse into segments, one of which is 9 cm. Give the hypotenuse.",
+      "answerText": "25",
+      "explanation": "Key Concept: The altitude is the geometric mean of the two segments, so the missing segment is the square of the altitude over the known one.\nStep-by-Step Solution: The other segment is 12^2/9 = 16 cm, so the hypotenuse is 9 + 16 = 25 cm.\nShortcut: Square the altitude, divide by the known segment, add the two segments.\nExam Trap: Averaging the altitude with the segment has no geometric meaning.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88415,9 +88108,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s04",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A cone has radius 7 cm and height 24 cm. Using pi = 22/7, give its volume.",
-      "answerText": "1232",
-      "explanation": "Key Concept: A cone is one third of the cylinder with the same base and height.\nStep-by-Step Solution: 22/7 x 7^2 x 24/3 = 1232 cm³.\nShortcut: One factor of three, applied once.\nExam Trap: Omitting the third triples the answer.",
+      "prompt": "A cone and a cylinder stand on equal bases and hold equal volumes. If the cone is 24 cm tall, give the height of the cylinder.",
+      "answerText": "8",
+      "explanation": "Key Concept: A cone is a third of the cylinder on the same base, so equal volumes need the cylinder to be a third as tall.\nStep-by-Step Solution: 24/3 = 8 cm.\nShortcut: The one third in the cone's volume is the entire question.\nExam Trap: Making the cylinder three times as tall inverts the relation.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88425,9 +88118,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s05",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "Find the perpendicular distance from the origin to the line 3x + 4y = 24.",
-      "answerText": "4.8",
-      "explanation": "Key Concept: The distance is the constant over the root of the squared coefficients.\nStep-by-Step Solution: 24/sqrt(3^2 + 4^2) = 4.8.\nShortcut: No substitution is needed at the origin; the numerator is just the constant.\nExam Trap: Dividing by the sum of the coefficients instead of their root of squares is wrong.",
+      "prompt": "The line 3x + 4y = 12 cuts the axes at A and B. Give the area of triangle OAB, where O is the origin.",
+      "answerText": "6",
+      "explanation": "Key Concept: Each intercept is the constant over one coefficient, and the area is half the product of the two intercepts.\nStep-by-Step Solution: A is (4, 0) and B is (0, 3), so the area is (4 x 3)/2 = 6.\nShortcut: Intercepts first, then halve their product.\nExam Trap: The product of the intercepts is twice the triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88435,9 +88128,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s06",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A circle of radius 35 cm has an arc subtending 72 degrees at the centre. Using pi = 22/7, give the arc length.",
-      "answerText": "44",
-      "explanation": "Key Concept: The arc is that fraction of the circumference.\nStep-by-Step Solution: (72/360) x 2 x 22/7 x 35 = 44 cm.\nShortcut: Scale 2 pi r, not the area.\nExam Trap: Scaling the area gives square centimetres for a length.",
+      "prompt": "A sector of a circle of radius 21 cm has area 231 cm². Give the length of its arc.",
+      "answerText": "22",
+      "explanation": "Key Concept: A sector's area is half the radius times its arc, so the arc is twice the area over the radius.\nStep-by-Step Solution: 2 x 231/21 = 22 cm.\nShortcut: Half radius times arc works in both directions.\nExam Trap: Using the area as the arc leaves the factor of the radius unaccounted for.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88445,9 +88138,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s07",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A vertical tower casts a shadow 36 m long when the sun's elevation is 45 degrees. Give the height of the tower.",
-      "answerText": "36",
-      "explanation": "Key Concept: At 45 degrees the height equals the shadow.\nStep-by-Step Solution: h = 36 x tan 45 = 36 m.\nShortcut: No arithmetic needed at 45 degrees.\nExam Trap: Doubling the shadow would need a tangent of two.",
+      "prompt": "A man walks 9 km due north and then 12 km due east. Give his distance, in km, from the point he started.",
+      "answerText": "15",
+      "explanation": "Key Concept: The two legs are perpendicular, so the distance from the start is the hypotenuse.\nStep-by-Step Solution: sqrt(9^2 + 12^2) = 15 km.\nShortcut: A 3-4-5 triangle scaled by three and by four.\nExam Trap: 21 km is the distance walked, not the distance from the start.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88455,9 +88148,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s08",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A kite has perpendicular diagonals of length 35 cm and 42 cm. Give its area.",
-      "answerText": "735",
-      "explanation": "Key Concept: Perpendicular diagonals give half their product as the area.\nStep-by-Step Solution: 35 x 42/2 = 735 cm².\nShortcut: The same formula as the rhombus, for the same reason.\nExam Trap: Multiplying without halving doubles the answer.",
+      "prompt": "A regular octagon has side 6 cm. Its area is of the form a + b times the square root of 2. Give a + b.",
+      "answerText": "144",
+      "explanation": "Key Concept: An octagon is a square of side 2a with four corner triangles of area a squared over two cut away, which leaves 2a squared times one plus root two.\nStep-by-Step Solution: Area = 2 x 6^2 x (1 + sqrt 2) = 72 + 72 sqrt 2, so a + b = 144.\nShortcut: The coefficient is 2a squared, and it multiplies both 1 and the root.\nExam Trap: 72 is a alone; the question asks for a + b.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88465,9 +88158,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s09",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A triangle has sides 13 cm, 14 cm and 15 cm. Give the radius of its circumcircle.",
-      "answerText": "8.125",
-      "explanation": "Key Concept: The circumradius is the product of the sides over four times the area.\nStep-by-Step Solution: The area is 84, so R = 2730/(4 x 84) = 8.125 cm.\nShortcut: Get the area by Heron first; the rest is one division.\nExam Trap: Using twice the area rather than four times halves the radius.",
+      "prompt": "A rectangle has sides 16 cm and 12 cm. Give the distance from a corner to the centre.",
+      "answerText": "10",
+      "explanation": "Key Concept: The centre bisects the diagonal, so the distance wanted is half the diagonal, which is the hypotenuse of the two half-sides.\nStep-by-Step Solution: sqrt(8^2 + 6^2) = 10 cm, which is half the diagonal sqrt(16^2 + 12^2).\nShortcut: Half the diagonal, computed from the half-sides, keeps the numbers small.\nExam Trap: The full diagonal reaches the opposite corner, not the centre.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88475,9 +88168,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master1-s10",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A cuboidal tank measures 5 m by 4 m by 3 m. Give its capacity in litres.",
-      "answerText": "60000",
-      "explanation": "Key Concept: One cubic metre holds 1000 litres.\nStep-by-Step Solution: 5 x 4 x 3 = 60 m³, which is 60000 litres.\nShortcut: Convert at the end, once the cubic metres are known.\nExam Trap: Reporting the cubic metres leaves the conversion undone.",
+      "prompt": "The space diagonal of a cube is 12 times the square root of 3 cm. Give its volume.",
+      "answerText": "1728",
+      "explanation": "Key Concept: A cube's space diagonal is side times root three, so the side is the coefficient; the volume is its cube.\nStep-by-Step Solution: The side is 12 cm and the volume is 12^3 = 1728 cm³.\nShortcut: Root three in the diagonal cancels against root three in the side.\nExam Trap: 36 is the face diagonal, three times a side is nothing in a cube.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88485,9 +88178,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s01",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "Give the total number of diagonals of a polygon with 20 sides.",
-      "answerText": "170",
-      "explanation": "Key Concept: Each vertex joins every non-adjacent vertex, and each diagonal is counted from both ends.\nStep-by-Step Solution: 20 x (20 - 3)/2 = 170 diagonals.\nShortcut: Halve the product, since each diagonal has two endpoints.\nExam Trap: Forgetting the half counts every diagonal twice.",
+      "prompt": "Each interior angle of a regular polygon measures 144 degrees. Give the number of its diagonals.",
+      "answerText": "35",
+      "explanation": "Key Concept: The exterior angle is 180 minus the interior angle and gives the number of sides; the diagonals then come from n(n - 3)/2.\nStep-by-Step Solution: The exterior angle is 36 degrees, so n = 360/36 = 10 and the diagonals number 10 x 7/2 = 35.\nShortcut: Exterior angle, then sides, then diagonals: three short steps.\nExam Trap: 10 is the number of sides, which is not the number of diagonals.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88495,9 +88188,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s02",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A 5 cm wide path surrounds a rectangle of 40 cm by 25 cm. Give the area of the path.",
-      "answerText": "750",
-      "explanation": "Key Concept: The outer rectangle grows by twice the width in each direction.\nStep-by-Step Solution: (40 + 10)(25 + 10) - 40 x 25 = 750 cm².\nShortcut: Add the width twice before multiplying.\nExam Trap: Adding it once omits the four corner squares.",
+      "prompt": "A path 5 cm wide runs inside the edge of a rectangular lawn of 40 cm by 25 cm. Give the area of the path.",
+      "answerText": "550",
+      "explanation": "Key Concept: The lawn left inside the path shrinks by twice the width in each direction, and the path is the difference of the two rectangles.\nStep-by-Step Solution: 40 x 25 - 30 x 15 = 1000 - 450 = 550 cm².\nShortcut: Take the width off twice per side, then subtract the inner rectangle.\nExam Trap: Adding the width instead of subtracting it would describe a path outside the lawn.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88505,9 +88198,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s03",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 25 cm. Give the altitude.",
-      "answerText": "20",
-      "explanation": "Key Concept: The altitude is the geometric mean of the two segments.\nStep-by-Step Solution: sqrt(16 x 25) = 20 cm.\nShortcut: Geometric mean, not arithmetic mean.\nExam Trap: Averaging the segments makes the altitude too large.",
+      "prompt": "In a right triangle the altitude to the hypotenuse is 20 cm and cuts the hypotenuse into segments, one of which is 16 cm. Give the hypotenuse.",
+      "answerText": "41",
+      "explanation": "Key Concept: The altitude is the geometric mean of the two segments, so the missing segment is the square of the altitude over the known one.\nStep-by-Step Solution: The other segment is 20^2/16 = 25 cm, so the hypotenuse is 16 + 25 = 41 cm.\nShortcut: Square the altitude, divide by the known segment, add the two segments.\nExam Trap: Averaging the altitude with the segment has no geometric meaning.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88515,9 +88208,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s04",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A cone has radius 14 cm and height 9 cm. Using pi = 22/7, give its volume.",
-      "answerText": "1848",
-      "explanation": "Key Concept: A cone is one third of the cylinder with the same base and height.\nStep-by-Step Solution: 22/7 x 14^2 x 9/3 = 1848 cm³.\nShortcut: One factor of three, applied once.\nExam Trap: Omitting the third triples the answer.",
+      "prompt": "A cone and a cylinder stand on equal bases and hold equal volumes. If the cone is 36 cm tall, give the height of the cylinder.",
+      "answerText": "12",
+      "explanation": "Key Concept: A cone is a third of the cylinder on the same base, so equal volumes need the cylinder to be a third as tall.\nStep-by-Step Solution: 36/3 = 12 cm.\nShortcut: The one third in the cone's volume is the entire question.\nExam Trap: Making the cylinder three times as tall inverts the relation.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88525,9 +88218,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s05",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "Find the perpendicular distance from the origin to the line 5x + 12y = 52.",
-      "answerText": "4",
-      "explanation": "Key Concept: The distance is the constant over the root of the squared coefficients.\nStep-by-Step Solution: 52/sqrt(5^2 + 12^2) = 4.\nShortcut: No substitution is needed at the origin; the numerator is just the constant.\nExam Trap: Dividing by the sum of the coefficients instead of their root of squares is wrong.",
+      "prompt": "The line 5x + 12y = 60 cuts the axes at A and B. Give the area of triangle OAB, where O is the origin.",
+      "answerText": "30",
+      "explanation": "Key Concept: Each intercept is the constant over one coefficient, and the area is half the product of the two intercepts.\nStep-by-Step Solution: A is (12, 0) and B is (0, 5), so the area is (12 x 5)/2 = 30.\nShortcut: Intercepts first, then halve their product.\nExam Trap: The product of the intercepts is twice the triangle.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88535,9 +88228,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s06",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A circle of radius 42 cm has an arc subtending 45 degrees at the centre. Using pi = 22/7, give the arc length.",
-      "answerText": "33",
-      "explanation": "Key Concept: The arc is that fraction of the circumference.\nStep-by-Step Solution: (45/360) x 2 x 22/7 x 42 = 33 cm.\nShortcut: Scale 2 pi r, not the area.\nExam Trap: Scaling the area gives square centimetres for a length.",
+      "prompt": "A sector of a circle of radius 28 cm has area 308 cm². Give the length of its arc.",
+      "answerText": "22",
+      "explanation": "Key Concept: A sector's area is half the radius times its arc, so the arc is twice the area over the radius.\nStep-by-Step Solution: 2 x 308/28 = 22 cm.\nShortcut: Half radius times arc works in both directions.\nExam Trap: Using the area as the arc leaves the factor of the radius unaccounted for.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88545,9 +88238,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s07",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A vertical tower casts a shadow 52 m long when the sun's elevation is 45 degrees. Give the height of the tower.",
-      "answerText": "52",
-      "explanation": "Key Concept: At 45 degrees the height equals the shadow.\nStep-by-Step Solution: h = 52 x tan 45 = 52 m.\nShortcut: No arithmetic needed at 45 degrees.\nExam Trap: Doubling the shadow would need a tangent of two.",
+      "prompt": "A man walks 12 km due north and then 16 km due east. Give his distance, in km, from the point he started.",
+      "answerText": "20",
+      "explanation": "Key Concept: The two legs are perpendicular, so the distance from the start is the hypotenuse.\nStep-by-Step Solution: sqrt(12^2 + 16^2) = 20 km.\nShortcut: A 3-4-5 triangle scaled by three and by four.\nExam Trap: 28 km is the distance walked, not the distance from the start.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88555,9 +88248,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s08",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A kite has perpendicular diagonals of length 24 cm and 40 cm. Give its area.",
-      "answerText": "480",
-      "explanation": "Key Concept: Perpendicular diagonals give half their product as the area.\nStep-by-Step Solution: 24 x 40/2 = 480 cm².\nShortcut: The same formula as the rhombus, for the same reason.\nExam Trap: Multiplying without halving doubles the answer.",
+      "prompt": "A regular octagon has side 8 cm. Its area is of the form a + b times the square root of 2. Give a + b.",
+      "answerText": "256",
+      "explanation": "Key Concept: An octagon is a square of side 2a with four corner triangles of area a squared over two cut away, which leaves 2a squared times one plus root two.\nStep-by-Step Solution: Area = 2 x 8^2 x (1 + sqrt 2) = 128 + 128 sqrt 2, so a + b = 256.\nShortcut: The coefficient is 2a squared, and it multiplies both 1 and the root.\nExam Trap: 128 is a alone; the question asks for a + b.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88565,9 +88258,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s09",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A triangle has sides 10 cm, 17 cm and 21 cm. Give the radius of its circumcircle.",
-      "answerText": "10.625",
-      "explanation": "Key Concept: The circumradius is the product of the sides over four times the area.\nStep-by-Step Solution: The area is 84, so R = 3570/(4 x 84) = 10.625 cm.\nShortcut: Get the area by Heron first; the rest is one division.\nExam Trap: Using twice the area rather than four times halves the radius.",
+      "prompt": "A rectangle has sides 10 cm and 24 cm. Give the distance from a corner to the centre.",
+      "answerText": "13",
+      "explanation": "Key Concept: The centre bisects the diagonal, so the distance wanted is half the diagonal, which is the hypotenuse of the two half-sides.\nStep-by-Step Solution: sqrt(5^2 + 12^2) = 13 cm, which is half the diagonal sqrt(10^2 + 24^2).\nShortcut: Half the diagonal, computed from the half-sides, keeps the numbers small.\nExam Trap: The full diagonal reaches the opposite corner, not the centre.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -88575,9 +88268,9 @@ window.ORBIT_CONFIG = {
       "id": "geo-master2-s10",
       "topic": "Geometry — Master Mock",
       "qtype": "sa",
-      "prompt": "A cuboidal tank measures 8 m by 5 m by 2 m. Give its capacity in litres.",
-      "answerText": "80000",
-      "explanation": "Key Concept: One cubic metre holds 1000 litres.\nStep-by-Step Solution: 8 x 5 x 2 = 80 m³, which is 80000 litres.\nShortcut: Convert at the end, once the cubic metres are known.\nExam Trap: Reporting the cubic metres leaves the conversion undone.",
+      "prompt": "The space diagonal of a cube is 6 times the square root of 3 cm. Give its volume.",
+      "answerText": "216",
+      "explanation": "Key Concept: A cube's space diagonal is side times root three, so the side is the coefficient; the volume is its cube.\nStep-by-Step Solution: The side is 6 cm and the volume is 6^3 = 216 cm³.\nShortcut: Root three in the diagonal cancels against root three in the side.\nExam Trap: 18 is the face diagonal, three times a side is nothing in a cube.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     }
