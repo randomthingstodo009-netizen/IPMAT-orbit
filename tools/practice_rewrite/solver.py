@@ -2575,6 +2575,258 @@ def _(m):
 def _(m):
     return "its sides need not all be equal"
 
+# ---- quadrilaterals and polygons, rewritten as exam-level situations ------- #
+def _poly_root(v):
+    v = Fraction(v)
+    if v < 0:
+        return None
+    r = int(round(float(v) ** 0.5))
+    if r * r == v:
+        return r
+    return round(float(v) ** 0.5, 4)
+
+
+@rule(r"A plot of land is shaped like a trapezoid, with its two parallel edges measuring (\d+) m and "
+      r"(\d+) m and the distance between them (\d+) m")
+def _(m):
+    a, b_, h = map(int, m.groups())
+    return Fraction((a + b_) * h, 2)
+
+
+@rule(r"A trapezoidal tank cover has parallel edges (\d+) cm and (\d+) cm, and the manufacturer quotes its "
+      r"area as (\d+) cm2|A trapezoidal tank cover has parallel edges (\d+) cm and (\d+) cm, and the "
+      r"manufacturer quotes its\s+area as (\d+) cm\xb2")
+def _(m):
+    vals = [g for g in m.groups() if g]
+    a, b_, ar = map(int, vals)
+    return Fraction(2 * ar, a + b_)
+
+
+@rule(r"A car park bay is a parallelogram whose front edge is (\d+) m long, with (\d+) m measured square")
+def _(m):
+    a, h = map(int, m.groups())
+    return a * h
+
+
+@rule(r"A diamond-shaped window pane has diagonals of (\d+) cm and (\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a * b_, 2)
+
+
+@rule(r"A kite-frame strut is a rhombus of side (\d+) cm with one diagonal (\d+) cm")
+def _(m):
+    s, d = map(int, m.groups())
+    half = _poly_root(s * s - (d // 2) ** 2)
+    if half is None:
+        return None
+    return Fraction(d * 2 * half, 2)
+
+
+@rule(r"A kite is to be cut from a sheet of card\. Its frame has two spars that cross at right angles, "
+      r"and\s+they measure (\d+) cm and (\d+) cm")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a * b_, 2)
+
+
+@rule(r"A rectangular table top is stiffened by a diagonal brace of (\d+) cm\. One edge of the top is\s+"
+      r"(\d+) cm")
+def _(m):
+    d, s = map(int, m.groups())
+    other = _poly_root(d * d - s * s)
+    if other is None:
+        return None
+    return 2 * (s + other)
+
+
+@rule(r"A landscape gardener plans a garden seat along every diagonal that can be drawn inside a "
+      r"regular bed with (\d+) straight edges")
+def _(m):
+    n = int(m.group(1))
+    return Fraction(n * (n - 3), 2)
+
+
+@rule(r"A manufacturer stamps out a regular polygonal badge whose internal corners are each (\d+) "
+      r"degrees")
+def _(m):
+    a = int(m.group(1))
+    if a >= 180 or (180 - a) == 0:
+        return None
+    return Fraction(360, 180 - a)
+
+
+@rule(r"A stained-glass panel is made from a single polygon whose interior angles have been measured and "
+      r"add up to exactly (\d+) degrees")
+def _(m):
+    return Fraction(int(m.group(1)), 180) + 2
+
+
+@rule(r"A robot mower follows the edge of a convex garden with (\d+) straight sides")
+def _(m):
+    return 360
+
+
+@rule(r"regular (\d+)-sided notice board are each 180 degrees minus one\s+equal share of a full turn")
+def _(m):
+    return int(m.group(1)) - 2
+
+
+@rule(r"A tiler is cutting tiles for a countertop whose two diagonals are equal in length and cut each "
+      r"other exactly in half, but meet at an angle that is not a right angle")
+def _(m):
+    return "rectangle"
+
+
+@rule(r"A surveyor measures a four-sided field whose diagonals cut each other exactly in half, and finds "
+      r"that the two diagonals are the same length")
+def _(m):
+    return "rectangle"
+
+
+@rule(r"A joiner marks the midpoint of each of the four sides of an oddly shaped scrap of board")
+def _(m):
+    return "a parallelogram"
+
+
+@rule(r"A square tile of side (\d+) cm has a smaller square cut from it by joining the midpoints")
+def _(m):
+    s = int(m.group(1))
+    inner = _poly_root(2 * s * s)
+    if inner is None:
+        return None
+    v = inner * 4 / 2
+    return v if isinstance(v, int) else round(v, 4)
+
+
+@rule(r"A square ceiling panel is fixed by a diagonal stay of (\d+) m")
+def _(m):
+    d = int(m.group(1))
+    return Fraction(d * d, 2)
+
+
+@rule(r"A gazebo's roof frame is an (\d+)-sided polygon")
+def _(m):
+    return 180 * (int(m.group(1)) - 2)
+
+
+@rule(r"A regular (\d+)-sided mirror is being framed")
+def _(m):
+    n = int(m.group(1))
+    return Fraction(180 * (n - 2), n)
+
+
+@rule(r"A kite-flier's bowed frame is built on a rhombus of four equal spars")
+def _(m):
+    return "are perpendicular and bisect each other"
+
+
+@rule(r"A rhombus-shaped floor tile is laid face up and both diagonals are scored")
+def _(m):
+    return "four congruent right triangles"
+
+
+@rule(r"A garden bed is trapezoidal, with its parallel edges (\d+) m and (\d+) m apart along the top and")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a + b_, 2)
+
+
+@rule(r"A square board of side (\d+) cm is trimmed by cutting off its four corners")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(s * s, 2)
+
+
+@rule(r"Four lamp posts stand on the rim of a circular park and are joined by cables into a quadrilateral\. "
+      r"The corner at the first post measures (\d+) degrees")
+def _(m):
+    return 180 - int(m.group(1))
+
+
+@rule(r"A parallelogram-shaped field has both diagonals walked out with a measuring wheel")
+def _(m):
+    return "bisect each other"
+
+
+@rule(r"A parallelogram of canvas is divided into four panels by stitching along both of its diagonals")
+def _(m):
+    return "equal areas"
+
+
+@rule(r"A regular (\d+)-sided tower has cladding panels fixed one per side")
+def _(m):
+    return Fraction(360, int(m.group(1)))
+
+
+@rule(r"A shape-sorting machine is taught that every square it sees must also be filed as a rectangle")
+def _(m):
+    return "it has four right angles"
+
+
+@rule(r"A quality check rejects any rectangle that is not also a square")
+def _(m):
+    return "its sides need not all be equal"
+
+
+@rule(r"A window is built as an isosceles trapezium with both base angles at the bottom edge measuring "
+      r"(\d+) degrees")
+def _(m):
+    return 180 - int(m.group(1))
+
+
+@rule(r"A honeycomb cell is a regular hexagon of side (\d+) mm")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(3 * s * s, 2)
+
+
+# ---- the same paper's short answers ---------------------------------------- #
+@rule(r"A rhombus-shaped floor tile has diagonals (\d+) cm and (\d+) cm\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _poly_root((a // 2) ** 2 + (b_ // 2) ** 2)
+
+
+@rule(r"A committee wants to run one cable between every pair of non-adjacent corners of a regular "
+      r"polygon, and a trial drawing shows exactly (\d+) such cables")
+def _(m):
+    d = int(m.group(1))
+    disc = 9 + 8 * d
+    r = int(round(disc ** 0.5))
+    if r * r != disc:
+        return None
+    n = Fraction(3 + r, 2)
+    if n * (n - 3) / 2 != d:
+        return None
+    return n
+
+
+@rule(r"A landscaper walks right round a regular polygon, turning by the same angle at every corner, and "
+      r"measures that turn as (\d+) degrees")
+def _(m):
+    a = int(m.group(1))
+    if a == 0 or 360 % a:
+        return None
+    return 360 // a
+
+
+@rule(r"A trapezoidal solar panel has area (\d+) cm2 and parallel edges (\d+) cm and (\d+) cm|"
+      r"A trapezoidal solar panel has area (\d+) cm\xb2 and parallel edges (\d+) cm and (\d+) cm")
+def _(m):
+    vals = [g for g in m.groups() if g]
+    ar, a, b_ = map(int, vals)
+    return Fraction(2 * ar, a + b_)
+
+
+@rule(r"A square notice board has perimeter (\d+) cm")
+def _(m):
+    p = int(m.group(1))
+    if p % 4:
+        return None
+    return p // 4
+
+
 # ---- geometry: coordinate geometry ----------------------------------------- #
 def _dist(x1, y1, x2, y2):
     v = (x2 - x1) ** 2 + (y2 - y1) ** 2
