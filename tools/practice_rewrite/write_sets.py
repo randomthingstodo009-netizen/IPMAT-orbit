@@ -60,6 +60,10 @@ REGISTRY: list[tuple[str, int, str]] = [
     ("geo_poly", 2, "topic-qa-geo-poly-02"),
     ("geo_coord", 1, "topic-qa-geo-coord-01"),
     ("geo_coord", 2, "topic-qa-geo-coord-02"),
+    ("geo_m2", 1, "topic-qa-geo-m2-01"),
+    ("geo_m2", 2, "topic-qa-geo-m2-02"),
+    ("geo_m3", 1, "topic-qa-geo-m3-01"),
+    ("geo_m3", 2, "topic-qa-geo-m3-02"),
     ("drills", 1, "drill-algebra"),
     ("drills", 2, "drill-modern"),
 ]

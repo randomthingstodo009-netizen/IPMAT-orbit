@@ -2739,6 +2739,435 @@ def _(m):
     v = (a * a + b_ * b_) ** 0.5
     return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
 
+# ---- geometry: 2D mensuration ---------------------------------------------- #
+_P22_7 = Fraction(22, 7)
+
+
+@rule(r"A triangle has base (\d+) cm and the corresponding altitude (\d+) cm\. (?:Find|Give) its area\.")
+def _(m):
+    b_, h = map(int, m.groups())
+    return Fraction(b_ * h, 2)
+
+
+@rule(r"Find the area of a circle of radius (\d+) cm, using pi = 22/7\.")
+def _(m):
+    r = int(m.group(1))
+    return _P22_7 * r * r
+
+
+@rule(r"Find the circumference of a circle of radius (\d+) cm, using pi = 22/7\.")
+def _(m):
+    r = int(m.group(1))
+    return 2 * _P22_7 * r
+
+
+@rule(r"A semicircle has radius (\d+) cm\. Using pi = 22/7, find its perimeter including the diameter\.")
+def _(m):
+    r = int(m.group(1))
+    return _P22_7 * r + 2 * r
+
+
+@rule(r"A semicircle has radius (\d+) cm\. Using pi = 22/7, give its area\.")
+def _(m):
+    r = int(m.group(1))
+    return _P22_7 * r * r / 2
+
+
+@rule(r"A quarter circle has radius (\d+) cm\. Using pi = 22/7, find its perimeter\.")
+def _(m):
+    r = int(m.group(1))
+    return _P22_7 * r / 2 + 2 * r
+
+
+@rule(r"A sector of radius (\d+) cm has central angle (\d+) degrees\. Using pi = 22/7, find its area\.")
+def _(m):
+    r, a = map(int, m.groups())
+    return _P22_7 * r * r * Fraction(a, 360)
+
+
+@rule(r"An annulus has outer radius (\d+) cm and inner radius (\d+) cm\. Using pi = 22/7, (?:find|give) its area\.")
+def _(m):
+    ro, ri = map(int, m.groups())
+    return _P22_7 * (ro * ro - ri * ri)
+
+
+@rule(r"A circular track has inner radius (\d+) m and outer radius (\d+) m\. Using pi = 22/7, find the area "
+      r"of the track\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _P22_7 * (b_ * b_ - a * a)
+
+
+@rule(r"A rectangular (?:lawn|hall) measures (\d+) m by (\d+) m\. A (?:uniform )?path (\d+) m wide "
+      r"(?:runs around it|built around it|surrounds it)\. (?:Find|Give) (?:the area of )?the path(?: area)?\."
+      r"|A rectangular lawn measures (\d+) m by (\d+) m\. A uniform path (\d+) m wide is built around it\. "
+      r"Find the area of the path\.")
+def _(m):
+    g = [x for x in m.groups() if x is not None]
+    l, b_, w = map(int, g[:3])
+    return (l + 2 * w) * (b_ + 2 * w) - l * b_
+
+
+@rule(r"A rectangular garden (\d+) m by (\d+) m has a uniform flower bed (\d+) m wide running inside its "
+      r"edge\. Find the area of the flower bed\.")
+def _(m):
+    l, b_, w = map(int, m.groups())
+    return l * b_ - (l - 2 * w) * (b_ - 2 * w)
+
+
+@rule(r"A circle is inscribed in a square of side (\d+) cm\. Using pi = 22/7, find the total area of the four "
+      r"corners outside the circle\.")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(s * s) - _P22_7 * Fraction(s, 2) ** 2
+
+
+@rule(r"A square is inscribed in a circle of radius (\d+) cm\. Find the area of the square\.")
+def _(m):
+    r = int(m.group(1))
+    return 2 * r * r
+
+
+@rule(r"The length of a rectangle increases by (\d+)% and its breadth decreases by (\d+)%\. What is the "
+      r"percentage change in its area\?")
+def _(m):
+    up, down = map(int, m.groups())
+    f = (1 + Fraction(up, 100)) * (1 - Fraction(down, 100))
+    return (f - 1) * 100
+
+
+@rule(r"The length of a rectangle increases by (\d+)% while its breadth is unchanged\. Give the percentage "
+      r"increase in its area\.")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"A square and a circle have equal perimeters\. If the side of the square is (\d+) cm, find the radius "
+      r"of the circle, to two decimal places\.")
+def _(m):
+    s = int(m.group(1))
+    return round(float(Fraction(4 * s, 1) / (2 * _P22_7)), 2)
+
+
+@rule(r"A square and an equilateral triangle have equal perimeters\. If the side of the square is (\d+) cm, "
+      r"give the side of the triangle\.")
+def _(m):
+    return Fraction(4 * int(m.group(1)), 3)
+
+
+@rule(r"A floor (\d+) m by (\d+) m is tiled with square tiles of side (\d+) m\. How many tiles are needed\?")
+def _(m):
+    l, b_, t = map(int, m.groups())
+    return Fraction(l * b_, t * t)
+
+
+@rule(r"A wall measures (\d+) m by (\d+) m\. Painting costs (\d+) per square metre\. Find the total cost\.")
+def _(m):
+    l, b_, r = map(int, m.groups())
+    return l * b_ * r
+
+
+@rule(r"A wheel of radius (\d+) cm covers (\d+) m in a given time\. Using pi = 22/7, how many complete "
+      r"revolutions does it make\?")
+def _(m):
+    r, d = map(int, m.groups())
+    per = 2 * _P22_7 * r
+    if per.denominator != 1:
+        return None
+    return Fraction(d * 100, int(per))
+
+
+@rule(r"A wheel of radius (\d+) cm makes (\d+) complete revolutions\. Using pi = 22/7, give the distance "
+      r"covered in metres\.")
+def _(m):
+    r, n = map(int, m.groups())
+    per = 2 * _P22_7 * r
+    if per.denominator != 1:
+        return None
+    return Fraction(int(per) * n, 100)
+
+
+@rule(r"A wire is bent into a circle of radius (\d+) cm, then straightened and bent into a square\. Using "
+      r"pi = 22/7, find the side of the square\.")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(int(2 * _P22_7 * r), 4)
+
+
+@rule(r"A circle of radius (\d+) cm is bent from a wire which is then bent into a square\. Using pi = 22/7, "
+      r"give the side of the square\.")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(int(2 * _P22_7 * r), 4)
+
+
+@rule(r"A circle has area (\d+) cm²\. Using pi = 22/7, give its circumference\.")
+def _(m):
+    area = int(m.group(1))
+    r2 = Fraction(area) * 7 / 22
+    if r2.denominator != 1:
+        return None
+    r = int(r2 ** Fraction(1, 2)) if (int(r2) ** 0.5).is_integer() else None
+    if r is None:
+        return None
+    return 2 * _P22_7 * r
+
+
+@rule(r"A rectangular field measures (\d+) m by (\d+) m\. Find the length of its diagonal\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    v = (a * a + b_ * b_) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
+
+
+@rule(r"Two concentric squares have sides (\d+) cm and (\d+) cm\. Find the area between them\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return a * a - b_ * b_
+
+
+@rule(r"A rectangle (\d+) cm by (\d+) cm has a square of side (\d+) cm cut from each corner\. Find the "
+      r"remaining area\.")
+def _(m):
+    l, b_, c = map(int, m.groups())
+    return l * b_ - 4 * c * c
+
+
+@rule(r"A rectangle has area (\d+) cm² and one side (\d+) cm\. Find its perimeter\.")
+def _(m):
+    a, s = map(int, m.groups())
+    return 2 * (s + a // s)
+
+
+@rule(r"A field is a trapezium with parallel sides (\d+) m and (\d+) m and the distance between them (\d+) m\. "
+      r"Find its area\.")
+def _(m):
+    a, b_, h = map(int, m.groups())
+    return Fraction((a + b_) * h, 2)
+
+
+@rule(r"A square has side (\d+) cm\. A quarter circle of radius (\d+) cm is drawn inside it with one corner "
+      r"as centre\. Using pi = 22/7, find the area of the region outside the quarter circle\.")
+def _(m):
+    s, r = map(int, m.groups())
+    if s != r:
+        return None
+    return Fraction(s * s) - _P22_7 * s * s / 4
+
+
+@rule(r"A circle's radius is multiplied by (\d+)\. By what factor does its area grow\?")
+def _(m):
+    return int(m.group(1)) ** 2
+
+
+@rule(r"A parallelogram has base (\d+) cm and perpendicular height (\d+) cm\. Give its area\.")
+def _(m):
+    b_, h = map(int, m.groups())
+    return b_ * h
+
+# ---- geometry: 3D mensuration ---------------------------------------------- #
+@rule(r"A cylinder has radius (\d+) cm and height (\d+) cm\. Using pi = 22/7, (?:find|give) its volume\.")
+def _(m):
+    r, h = map(int, m.groups())
+    return _P22_7 * r * r * h
+
+
+@rule(r"A cone has radius (\d+) cm and height (\d+) cm\. Using pi = 22/7, (?:find|give) its volume\.")
+def _(m):
+    r, h = map(int, m.groups())
+    return _P22_7 * r * r * h / 3
+
+
+@rule(r"A cone has base radius (\d+) cm and height (\d+) cm\. (?:Find|Give) its slant height\.")
+def _(m):
+    r, h = map(int, m.groups())
+    v = (r * r + h * h) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
+
+
+@rule(r"A cone has base radius (\d+) cm and slant height (\d+) cm\. Using pi = 22/7, find its curved surface "
+      r"area\.")
+def _(m):
+    r, s = map(int, m.groups())
+    return _P22_7 * r * s
+
+
+@rule(r"A sphere has radius (\d+) cm\. Using pi = 22/7, (?:find|give) its surface area\.")
+def _(m):
+    r = int(m.group(1))
+    return 4 * _P22_7 * r * r
+
+
+@rule(r"A sphere has radius (\d+) cm\. Using pi = 22/7, find its volume\.")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(4, 3) * _P22_7 * r * r * r
+
+
+@rule(r"A sphere of radius (\d+) cm is placed inside the cylinder that just contains it\. Find the ratio of "
+      r"the sphere's volume to the cylinder's\.")
+def _(m):
+    return Fraction(2, 3)
+
+
+@rule(r"If the radius of a sphere is doubled, its volume increases by a factor of")
+def _(m):
+    return 8
+
+
+@rule(r"If the radius of a sphere is trebled, its surface area increases by a factor of")
+def _(m):
+    return 9
+
+
+@rule(r"A metal sphere of radius (\d+) cm is melted into smaller spheres of radius (\d+) cm\. How many smaller "
+      r"spheres are produced\?")
+def _(m):
+    big, small = map(int, m.groups())
+    if big % small:
+        return None
+    return Fraction(big ** 3, small ** 3)
+
+
+@rule(r"A solid sphere of radius (\d+) cm is recast into spheres of radius (\d+) cm\. Give the number of "
+      r"small spheres\.")
+def _(m):
+    big, small = map(int, m.groups())
+    if big % small:
+        return None
+    return Fraction(big ** 3, small ** 3)
+
+
+@rule(r"A cube has side (\d+) cm\. If the side is tripled, by what factor does the volume increase\?")
+def _(m):
+    return 27
+
+
+@rule(r"A frustum has height (\d+) cm and end radii (\d+) cm and (\d+) cm\. Using pi = 22/7, find its volume\.")
+def _(m):
+    h, r, R = map(int, m.groups())
+    return _P22_7 * h * Fraction(R * R + R * r + r * r, 3)
+
+
+@rule(r"A solid is dropped into a cylinder of radius (\d+) cm and the water level rises by (\d+) cm\. Using "
+      r"pi = 22/7, find the volume of the solid\.")
+def _(m):
+    r, h = map(int, m.groups())
+    return _P22_7 * r * r * h
+
+
+@rule(r"A cylinder of maximum volume is inscribed in a cone of height (\d+) cm\. What is the cylinder's "
+      r"height\?")
+def _(m):
+    return Fraction(2 * int(m.group(1)), 3)
+
+
+@rule(r"A cuboid measures (\d+) cm by (\d+) cm by (\d+) cm\. Find its total surface area\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return 2 * (a * b_ + b_ * c + a * c)
+
+
+@rule(r"A cuboid measures (\d+) cm by (\d+) cm by (\d+) cm\. Give its volume\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return a * b_ * c
+
+
+@rule(r"A cube of side (\d+) cm is cut into smaller cubes of side (\d+) cm\. How many smaller cubes result\?")
+def _(m):
+    big, small = map(int, m.groups())
+    if big % small:
+        return None
+    return Fraction(big ** 3, small ** 3)
+
+
+@rule(r"A closed cylinder has radius (\d+) cm and height (\d+) cm\. Using pi = 22/7, find its total surface "
+      r"area\.")
+def _(m):
+    r, h = map(int, m.groups())
+    return 2 * _P22_7 * r * (r + h)
+
+
+@rule(r"A cuboid measures (\d+) cm by (\d+) cm by (\d+) cm\. Find the length of its space diagonal\.")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    v = (a * a + b_ * b_ + c * c) ** 0.5
+    return int(v) if abs(v - round(v)) < 1e-9 else round(v, 4)
+
+
+@rule(r"A hemisphere has radius (\d+) cm\. Using pi = 22/7, find its volume\.")
+def _(m):
+    r = int(m.group(1))
+    return Fraction(2, 3) * _P22_7 * r * r * r
+
+
+@rule(r"A hollow pipe has outer radius (\d+) cm, inner radius (\d+) cm and length (\d+) cm\. Using pi = 22/7, "
+      r"find the volume of the metal in it\.")
+def _(m):
+    R, r, h = map(int, m.groups())
+    return _P22_7 * h * (R * R - r * r)
+
+
+@rule(r"A cone of radius (\d+) cm and height (\d+) cm is melted and recast into spheres of radius (\d+) cm\. "
+      r"Using pi = 22/7, how many whole spheres can be made\?")
+def _(m):
+    r, h, s = map(int, m.groups())
+    cone = _P22_7 * r * r * h / 3
+    ball = Fraction(4, 3) * _P22_7 * s ** 3
+    return int(cone / ball)
+
+
+@rule(r"Two similar solids have volumes in the ratio (\d+) : (\d+)\. What is the ratio of their surface "
+      r"areas\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    ra, rb = round(a ** (1 / 3)), round(b_ ** (1 / 3))
+    if ra ** 3 != a or rb ** 3 != b_:
+        return None
+    return "%d : %d" % (ra * ra, rb * rb)
+
+
+@rule(r"Two similar solids have surface areas in the ratio (\d+) : (\d+)\. What is the ratio of their "
+      r"volumes\?")
+def _(m):
+    a, b_ = map(int, m.groups())
+    ra, rb = round(a ** 0.5), round(b_ ** 0.5)
+    if ra * ra != a or rb * rb != b_:
+        return None
+    return "%d : %d" % (ra ** 3, rb ** 3)
+
+
+@rule(r"A cuboidal tank with a base of (\d+) m by (\d+) m holds (\d+) litres of water\. Find the depth of the "
+      r"water\.")
+def _(m):
+    l, w, litres = map(int, m.groups())
+    return Fraction(litres, 1000 * l * w)
+
+
+@rule(r"A cuboidal tank measures (\d+) m by (\d+) m by (\d+) m\. How many litres does it hold when full\?")
+def _(m):
+    l, w, d = map(int, m.groups())
+    return l * w * d * 1000
+
+
+@rule(r"A cone and a cylinder have the same radius and the same height\. The ratio of the cone's volume to "
+      r"the cylinder's is")
+def _(m):
+    return Fraction(1, 3)
+
+
+@rule(r"A cone and a hemisphere have the same radius, and the cone's height equals that radius\. The ratio "
+      r"of the cone's volume to the hemisphere's is")
+def _(m):
+    return Fraction(1, 2)
+
+
+@rule(r"A cube has side (\d+) cm\. Find its total surface area\.")
+def _(m):
+    s = int(m.group(1))
+    return 6 * s * s
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""
@@ -2769,9 +3198,9 @@ def resolve(prompt: str):
 # number, and a unit mismatch is a different defect, checked by the audit.
 # The lookbehind for a digit is not decoration: without it "parallelogram" loses
 # its final "m" to the unit pattern and no string answer ever matches its key.
-_UNIT = re.compile(r"(?<=\d)\s*(cm2|cm|m2|m|km|mm|kg|g|litre|litres|liter|liters|ml|%|km/h|m/s|degrees?|units?|\u00b0)\s*$", re.I)
+_UNIT = re.compile(r"(?<=\d)\s*(cm2|cm|m2|m|km|mm|kg|g|litre|litres|liter|liters|ml|%|km/h|m/s|cm3|m3|cm\^3|cm\^2|degrees?|units?|\u00b0)\s*$", re.I)
 # The Superscript two is handled separately so the pattern above stays readable.
-_UNIT2 = re.compile("(?<=\\d)\\s*(cm|m|sq\\.? ?cm|sq\\.? ?m)\\u00b2\\s*$", re.I)
+_UNIT2 = re.compile(r"(?<=\d)\s*(cm|m|sq\.? ?cm|sq\.? ?m)[\u00b2\u00b3]\s*$", re.I)
 
 
 def strip_unit(text: str) -> str:

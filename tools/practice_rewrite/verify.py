@@ -34,7 +34,7 @@ TIERS = ("Key Concept:", "Step-by-Step Solution:", "Shortcut:", "Exam Trap:")
 
 # Modules that expose mock01()/mock02(). Grep this line to see what is done.
 MODULES = ["lin_part1", "quad", "ineq", "log", "seq", "fun", "drills", "master",
-           "geo_tri", "geo_cir", "geo_poly", "geo_coord"]
+           "geo_tri", "geo_cir", "geo_poly", "geo_coord", "geo_m2", "geo_m3"]
 
 failures: list[str] = []
 
