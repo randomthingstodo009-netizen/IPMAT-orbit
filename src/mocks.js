@@ -1203,12 +1203,14 @@ window.initOrbitMocks = function (deps) {
     return calc;
   }
   function syncCalcToggle() {
-    const t = $('#mx-calc-toggle');
-    if (!t) return;
+    // Both headers have a calculator button; whichever is on screen has to
+    // show the state, so every copy is updated rather than the first found.
     const on = !!(calc && calc.isOpen());
     calcOpen = on;
-    t.classList.toggle('on', on);
-    t.setAttribute('aria-expanded', on ? 'true' : 'false');
+    $$('.mx-calc-btn').forEach((t) => {
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
   }
   function destroyCalculator() {
     if (calc) calc.destroy();
@@ -1218,19 +1220,18 @@ window.initOrbitMocks = function (deps) {
 
   function toggleMobilePalette(open) {
     const shell = document.querySelector('.mx-exam');
-    const toggle = document.getElementById('mx-palette-toggle');
     if (!shell) return;
     shell.classList.toggle('palette-open', !!open);
-    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $$('.mx-palette-btn').forEach((t) => t.setAttribute('aria-expanded', open ? 'true' : 'false'));
     document.body.classList.toggle('mx-no-scroll', !!open);
   }
   function updatePaletteCount() {
-    const toggle = document.getElementById('mx-palette-toggle');
-    if (!toggle) return;
     const items = currentItems();
     const done = items.filter(it => isAnswered(it)).length;
-    toggle.textContent = `☰ ${done}/${items.length}`;
-    toggle.setAttribute('aria-label', `Question palette, ${done} of ${items.length} answered`);
+    $$('.mx-palette-btn').forEach((t) => {
+      t.textContent = `☰ ${done}/${items.length}`;
+      t.setAttribute('aria-label', `Question palette, ${done} of ${items.length} answered`);
+    });
   }
 
   function confirmExit(paper) {
@@ -1291,58 +1292,142 @@ window.initOrbitMocks = function (deps) {
     // top bar
     const top = h('div', 'mx-exam-top');
     const backBtn = btn('‹ Back', 'mx-exam-back-btn', () => confirmExit(paper));
+    const switchSection = (si) => {
+      if (si === session.currentSection) return;
+      const doSwitch = () => {
+        saveDraft();
+        session.currentSection = si;
+        session.currentIndex = 0;
+        saveSession();
+        renderRunner(paper, main, side);
+      };
+      if (pat.locked) {
+        showSwitchWarning(paper.sections[si].label || paper.sections[si].short, doSwitch,
+          (paper.patternKey === 'rohtak' ? 'the official IPMAT Rohtak exam' : 'the official IPMAT Indore exam'));
+      } else {
+        doSwitch();
+      }
+    };
     const tabs = h('div', 'mx-section-tabs');
     paper.sections.forEach((s, si) => {
-      const b = btn(s.short, 'mx-section-tab' + (si === session.currentSection ? ' active' : ''), () => {
-        if (si === session.currentSection) return;
-        const doSwitch = () => {
-          saveDraft();
-          session.currentSection = si;
-          session.currentIndex = 0;
-          saveSession();
-          renderRunner(paper, main, side);
-        };
-        if (pat.locked) {
-          showSwitchWarning(s.label || s.short, doSwitch,
-            (paper.patternKey === 'rohtak' ? 'the official IPMAT Rohtak exam' : 'the official IPMAT Indore exam'));
-        } else {
-          doSwitch();
-        }
+      tabs.append(btn(s.short, 'mx-section-tab' + (si === session.currentSection ? ' active' : ''),
+        () => switchSection(si)));
+    });
+    /* Two controls appear in both headers — the palette opener and the
+       calculator — and an element cannot live in two parents. Each is made by
+       a factory, so the laptop row and the phone stack get their own copy of
+       the same button instead of one of them silently losing it. Only one is
+       ever displayed at a time; the stylesheet decides which. */
+    function paletteButton(cls, isPhone) {
+      const b = btn('☰ 0/0', cls, () => toggleMobilePalette(true));
+      // Both copies answer to the class; only the phone copy carries the id,
+      // because an id must be unique and two headers exist in the document at
+      // once. The helpers below look the class up first.
+      b.classList.add('mx-palette-btn');
+      if (isPhone) b.id = 'mx-palette-toggle';
+      b.setAttribute('aria-controls', 'mx-exam-side');
+      b.setAttribute('aria-expanded', 'false');
+      return b;
+    }
+    function calculatorButton(cls, withWord, isPhone) {
+      // The exam provides a basic on-screen calculator in both the MCQ and the
+      // short-answer sections. It is a click-only window, as at the centre.
+      const b = btn('', cls, () => {
+        const c = ensureCalculator();
+        // ensureCalculator honours the remembered state, so toggle from it and
+        // then let syncCalcToggle publish the result to aria-expanded. Updating
+        // the attribute here as well is what keeps assistive technology honest
+        // when the window is opened by a tap rather than by the keyboard.
+        if (c) { c.toggle(); syncCalcToggle(); }
       });
-      tabs.append(b);
-    });
+      b.append(h('span', 'mx-btn-glyph', '🧮'));
+      if (withWord) b.append(h('span', 'mx-btn-word', 'Calculator'));
+      else b.append(h('span', 'mx-ph-menu-word', 'Calculator'));
+      b.setAttribute('aria-label', 'Calculator');
+      b.classList.add('mx-calc-btn');
+      if (isPhone) b.id = 'mx-calc-toggle';
+      b.setAttribute('aria-expanded', 'false');
+      b.title = 'Open the on-screen calculator (basic: + − × ÷, %, √, 1/x, memory)';
+      return b;
+    }
     const fsBtn = btn('⛶ Fullscreen', 'mx-btn-fs', () => toggleFullscreen(fsBtn));
-    // On a phone the palette cannot share the screen with the question, so it
-    // opens as a sheet from this button. Desktop never shows it.
-    const sheetBtn = btn('☰ 0/0', 'mx-btn-palette', () => toggleMobilePalette(true));
-    sheetBtn.id = 'mx-palette-toggle';
-    sheetBtn.setAttribute('aria-controls', 'mx-exam-side');
-    sheetBtn.setAttribute('aria-expanded', 'false');
-    // The exam provides a basic on-screen calculator in both the MCQ and the
-    // short-answer sections. It is a click-only window, as at the centre, and
-    // it is mounted once per question render and torn down with the runner.
-    // The word is in its own span so a narrow phone can drop it and keep the
-    // glyph; the accessible name stays "Calculator" through aria-label.
-    const calcBtn = btn('', 'mx-btn-calc', () => {
-      const c = ensureCalculator();
-      // ensureCalculator honours the remembered state, so toggle from it and
-      // then let syncCalcToggle publish the result to aria-expanded. Updating
-      // the attribute here as well is what keeps assistive technology honest
-      // when the window is opened by a tap rather than by the keyboard.
-      if (c) { c.toggle(); syncCalcToggle(); }
-    });
-    calcBtn.append(h('span', 'mx-btn-glyph', '🧮'), h('span', 'mx-btn-word', 'Calculator'));
-    calcBtn.setAttribute('aria-label', 'Calculator');
-    calcBtn.id = 'mx-calc-toggle';
-    calcBtn.setAttribute('aria-expanded', 'false');
-    calcBtn.title = 'Open the on-screen calculator (basic: + − × ÷, %, √, 1/x, memory)';
+    const sheetBtn = paletteButton('mx-btn-palette', false);
+    const calcBtn = calculatorButton('mx-btn-calc', true, false);
     const timers = h('div', 'mx-timers');
     const secTimer = h('span', 'mx-timer'); secTimer.id = 'mx-sec-timer';
     const totalTimer = h('span', 'mx-total-timer'); totalTimer.id = 'mx-total-timer';
     timers.append(h('span', 'mx-timer-label', 'Time Left:'), secTimer, totalTimer);
     const exitBtn = btn('✕ Exit', 'mx-exam-exit-btn', () => confirmExit(paper));
     timers.append(exitBtn);
-    top.append(backBtn, tabs, sheetBtn, calcBtn, fsBtn, timers);
+
+    /* A phone header in the shape of the centre's own screen.
+
+       The laptop header is a single row because there is width for one. On a
+       phone the same row wraps into a scramble of six controls, so it is
+       replaced by the four-part stack the real exam uses: a menu strip, then
+       the section tabs with Submit at the end, then a scrolling row of
+       question chips, then the strip with "Show Time Spent" and "Time Left".
+
+       Only the phone layout renders this; it is hidden by CSS everywhere else.
+       "Question Paper" has no counterpart here — the paper is not a PDF — so
+       its place is taken by the palette, which is the one thing a candidate
+       actually needs to reach from a phone. */
+    const phoneHead = h('div', 'mx-phone-head');
+    const menu = h('div', 'mx-ph-menu');
+    /* Full screen gets its own control here because the laptop button is
+       hidden in the phone layout, and a phone is where a candidate most wants
+       the browser chrome out of the way. Once the browser is fullscreen the
+       label flips, so the same tap always undoes itself. */
+    let fsPhone;
+    fsPhone = btn('⛶ Full screen', 'mx-ph-menu-btn', () => toggleFullscreen(fsPhone));
+    fsPhone.setAttribute('aria-label', 'Full screen');
+    const instrBtn = btn('View instructions', 'mx-ph-menu-btn', () => showInstructionsOverlay(paper));
+    menu.append(instrBtn, fsPhone, paletteButton('mx-ph-menu-btn', true), calculatorButton('mx-ph-menu-btn', false, true));
+
+    /* The tabs are built twice — once for the laptop row and once for the
+       phone's — because an element cannot sit in two parents. The switch
+       itself is one function, so the two strips cannot disagree about what a
+       tab does. */
+    const secRow = h('div', 'mx-ph-sections');
+    const phoneTabs = h('div', 'mx-section-tabs mx-ph-tabs');
+    paper.sections.forEach((s, si) => {
+      phoneTabs.append(btn(s.short, 'mx-section-tab' + (si === session.currentSection ? ' active' : ''),
+        () => switchSection(si)));
+    });
+    secRow.append(phoneTabs);
+    const submitPhone = btn('Submit', 'mx-ph-submit', () => confirmSubmit(paper));
+    secRow.append(submitPhone);
+
+    /* The chip row carries the same five states as the palette in the
+       reference, in the same shapes (answered is a green house, visited a red
+       one, marked a violet circle). It is built once per question render from
+       the current section, so a tap always lands on the question the chip
+       names. */
+    const chips = h('div', 'mx-ph-chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Questions in this section');
+    items.forEach((it, qi) => {
+      const state = statusOf(it);
+      const chip = btn(String(qi + 1), 'mx-ph-chip ' + state + (qi === session.currentIndex ? ' current' : ''), () => {
+        if (qi === session.currentIndex) return;
+        saveDraft();
+        session.currentIndex = qi;
+        saveSession();
+        renderRunner(paper, main, side);
+      });
+      chip.setAttribute('aria-label', `Question ${qi + 1}, ${state.replace('-', ' ')}`);
+      chip.setAttribute('aria-current', qi === session.currentIndex ? 'true' : 'false');
+      chips.append(chip);
+    });
+    // Open on the question in hand rather than at question 1: on a 45-question
+    // reading section the chip row is longer than the screen.
+    requestAnimationFrame(() => {
+      const cur = $('.mx-ph-chip.current', chips);
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+
+    phoneHead.append(menu, secRow, chips);
+    top.append(backBtn, tabs, sheetBtn, calcBtn, fsBtn, timers, phoneHead);
     main.append(top);
     // The calculator lives beside the question, absolutely positioned, so it
     // never pushes the paper around when it opens.
@@ -1356,9 +1441,14 @@ window.initOrbitMocks = function (deps) {
     const spentEl = h('span', 'mx-spent-timer');
     spentEl.id = 'mx-spent-timer';
     strip.append(spentEl);
+    /* On a phone this strip is the only place the clock is shown, because the
+       laptop header that carries it is replaced by the menu stack above. The
+       same tick updates both, so the two can never disagree. */
+    const stripLeft = h('span', 'mx-ph-timeleft');
     strip.append(h('span', 'mx-strip-right',
       paper.sections[session.currentSection].short + ' · Question ' +
       (session.currentIndex + 1) + ' of ' + items.length));
+    strip.append(stripLeft);
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
     const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? pat.negativeSA : pat.negative;
@@ -1534,16 +1624,21 @@ window.initOrbitMocks = function (deps) {
     
     // Previous is rendered on every question, disabled on the first. Hiding it
     // used to make the two-column phone bar reflow, so the buttons moved under
-    // the student's thumb from one question to the next.
-    const prevBtn = btn('‹ Previous', 'secondary-button mx-btn-prev', () => {
-      saveDraft(); session.currentIndex--; saveSession(); renderRunner(paper, main, side);
-    });
-    if (session.currentIndex === 0) {
-      prevBtn.disabled = true;
-      prevBtn.setAttribute('aria-disabled', 'true');
-      prevBtn.title = 'This is the first question of the section';
+    // the student's thumb from one question to the next. The phone bar wants it
+    // in the right-hand column beside Save & Next, so it is made by a factory
+    // and both bars get their own copy; only one is ever displayed.
+    function previousButton(cls) {
+      const b = btn('‹ Previous', 'secondary-button mx-btn-prev' + (cls ? ' ' + cls : ''), () => {
+        saveDraft(); session.currentIndex--; saveSession(); renderRunner(paper, main, side);
+      });
+      if (session.currentIndex === 0) {
+        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
+        b.title = 'This is the first question of the section';
+      }
+      return b;
     }
-    actLeft.append(prevBtn);
+    actLeft.append(previousButton(''));
     actLeft.append(btn('Clear response', 'secondary-button', () => {
       draft = { choice: null, typed: '' };
       delete session.answers[item.id]; delete session.typed[item.id]; delete session.marked[item.id];
@@ -1554,6 +1649,11 @@ window.initOrbitMocks = function (deps) {
     }));
     
     const actRight = h('div', 'mx-act-right');
+    // The phone bar puts Previous and Save & Next in one right-hand column,
+    // above Mark for review and Clear response, so the two buttons a candidate
+    // moves with are stacked under the same thumb. The copy in the left column
+    // is hidden there by CSS; neither is duplicated in behaviour.
+    actRight.append(previousButton('mx-btn-prev-phone'));
     actRight.append(btn('Save & next ›', 'solid-button mx-btn-save-next', () => {
       saveDraft(); delete session.marked[item.id]; saveSession(); nextQuestion(paper, main, side);
     }));
@@ -1655,12 +1755,17 @@ window.initOrbitMocks = function (deps) {
     const pat = patternFor(paper);
     const now = Date.now();
     const secEl = $('#mx-sec-timer'), totalEl = $('#mx-total-timer'), spentEl = $('#mx-spent-timer');
+    const phoneEl = $('.mx-ph-timeleft');
     const totalLeft = Math.max(0, (session.overallDeadline - now) / 1000);
     if (totalEl) totalEl.textContent = 'Total ' + fmtTime(totalLeft);
     if (secEl) {
       const left = pat.locked ? Math.max(0, (session.deadlines[session.currentSection] - now) / 1000) : totalLeft;
       secEl.textContent = fmtTime(left);
       secEl.classList.toggle('urgent', left < 300);
+      if (phoneEl) {
+        phoneEl.textContent = 'Time Left: ' + fmtTime(left);
+        phoneEl.classList.toggle('urgent', left < 300);
+      }
     }
     // The real interface carries a "Show Time Spent" readout beside the clock.
     // It is off by default there and nobody finds it in time, so here it is
