@@ -644,11 +644,11 @@ def algebra():
     a = agree("sa-p1-q06", c_vieta, c_roots, "Vieta vs explicit roots")
     out.append(sa(
         "sa-p1-q06", "Algebra",
-        "A stage designer is planning a symmetric arch whose two supports are the "
-        "roots of x² − 7x + c = 0 metres from the centre line. The structural "
-        "engineer needs the tension to balance, which happens when the supports sit "
-        "so that the squares of their offsets add to 25. The drawing gives c as the "
-        "one number still to be fixed. What is c?",
+        "A stage designer is planning a symmetric arch whose two supports stand at "
+        "the roots of x² − 7x + c = 0, measured in metres from the centre line. "
+        "The structural engineer will sign the drawing off only if the tension "
+        "balances, which needs α² + β² = 25 for the two root offsets α and β. The "
+        "drawing shows c as the one number still to be fixed. What is c?",
         a,
         "For roots α and β of x² − sx + c = 0, Vieta gives α + β = s and αβ = c, "
         "and α² + β² = (α + β)² − 2αβ.",
@@ -669,8 +669,8 @@ def algebra():
         "sa-p6-q05", "Algebra",
         "A fountain's two jets are angled so that their reach in metres is given "
         "by the roots of x² − 15x + c = 0. The display is judged on the combined "
-        "throw of both jets raised to the third power, which the designer wants to "
-        "come to 855 for the pattern to close. The workshop order needs c. What is c?",
+        "cube of both reaches, and the pattern only closes if α³ + β³ = 855 for the "
+        "two roots. The fabricator needs c before the nozzles are cut. What is c?",
         a,
         "For roots α and β, α³ + β³ = (α + β)³ − 3αβ(α + β), so one equation in "
         "the sum and the product is enough.",

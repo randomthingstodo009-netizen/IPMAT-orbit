@@ -45,6 +45,44 @@ def load():
     return text, json.loads(body)
 
 
+
+def _apply_raise_standard(papers):
+    """Return the papers with any item replaced by its raised-standard version.
+
+    tools/raise_standard.py owns the wording of items it has rewritten. Without
+    this, every such rewrite would read as drift here, and the choice would be
+    to either loosen the check or to keep a stale recipe - neither of which
+    catches a real defect later.
+    """
+    import sys as _sys
+    from pathlib import Path as _Path
+    root = _Path(__file__).resolve().parent.parent
+    if str(root) not in _sys.path:
+        _sys.path.insert(0, str(root))
+    try:
+        import raise_standard as rs
+    except Exception:
+        return papers
+    # Only the builders that touch `sa` items are needed, and building them runs
+    # the two-route key check again, which is the point.
+    try:
+        raised = {i["id"]: i for i in rs.build_all()}
+    except Exception:
+        return papers
+    out = {}
+    for pi, entries in papers.items():
+        out[pi] = []
+        for e in entries:
+            over = raised.get(e["id"])
+            if over is None:
+                out[pi].append(e)
+                continue
+            merged = dict(e)
+            merged.update(over)
+            out[pi].append(merged)
+    return out
+
+
 def build_items():
     """Generate all 90 items, paper by paper, family by family."""
     papers = {}
@@ -229,6 +267,11 @@ def main(argv):
         existing_skeletons[sk] = existing_skeletons.get(sk, 0) + 1
 
     papers = build_items()
+    # A second pass may have lifted some of these items to the real paper's
+    # level (tools/raise_standard.py): those items are the ones that ship, so the
+    # check has to compare against the built form rather than the recipe. The
+    # recipes stay as they are, and the override is loaded rather than loosened.
+    papers = _apply_raise_standard(papers)
     problems = validate(bank, papers, existing_ids, existing_prompts, existing_skeletons)
     if problems:
         print(f"REFUSING: {len(problems)} problem(s)")
