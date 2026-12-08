@@ -2285,6 +2285,219 @@ def _(m):
         return None
     return v ** 0.5
 
+# ---- geometry: quadrilaterals and polygons --------------------------------- #
+@rule(r"A trapezoid has parallel sides (\d+) cm and (\d+) cm and height (\d+) cm\. (?:Find|Give) its area\.")
+def _(m):
+    a, b_, h = map(int, m.groups())
+    return Fraction((a + b_) * h, 2)
+
+
+@rule(r"The parallel sides of a trapezoid are (\d+) cm and (\d+) cm and its area is (\d+) cm²\. Find its "
+      r"height\.")
+def _(m):
+    a, b_, area = map(int, m.groups())
+    return Fraction(2 * area, a + b_)
+
+
+@rule(r"A parallelogram has base (\d+) cm and perpendicular height (\d+) cm\. Find its area\.")
+def _(m):
+    a, h = map(int, m.groups())
+    return a * h
+
+
+@rule(r"A rhombus has diagonals (\d+) cm and (\d+) cm\. (?:Find|Give) its area\.")
+def _(m):
+    d1, d2 = map(int, m.groups())
+    return Fraction(d1 * d2, 2)
+
+
+@rule(r"A rhombus has diagonals (\d+) cm and (\d+) cm\. Give the length of its side\.")
+def _(m):
+    d1, d2 = map(int, m.groups())
+    return ((d1 / 2) ** 2 + (d2 / 2) ** 2) ** 0.5
+
+
+@rule(r"A rhombus has side (\d+) cm and one diagonal (\d+) cm\. Find its area\.")
+def _(m):
+    s, d = map(int, m.groups())
+    v = s * s - (d / 2) ** 2
+    if v <= 0:
+        return None
+    return round(d * (2 * v ** 0.5) / 2, 6)
+
+
+@rule(r"A kite has perpendicular diagonals of length (\d+) cm and (\d+) cm\. Find its area\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a * b_, 2)
+
+
+@rule(r"A rectangle has diagonal (\d+) cm and one side (\d+) cm\. Find its perimeter\.")
+def _(m):
+    d, s = map(int, m.groups())
+    other = (d * d - s * s) ** 0.5
+    return round(2 * (s + other), 6)
+
+
+@rule(r"How many diagonals does a convex polygon with (\d+) sides have\?")
+def _(m):
+    n = int(m.group(1))
+    return Fraction(n * (n - 3), 2)
+
+
+@rule(r"A polygon has exactly (\d+) diagonals\. Give the number of its sides\.")
+def _(m):
+    d = int(m.group(1))
+    disc = 9 + 8 * d
+    r = round(disc ** 0.5)
+    if r * r != disc:
+        return None
+    return Fraction(3 + r, 2)
+
+
+@rule(r"Each interior angle of a regular polygon measures (\d+) degrees\. How many sides does it have\?")
+def _(m):
+    a = int(m.group(1))
+    if 180 - a <= 0:
+        return None
+    return Fraction(360, 180 - a)
+
+
+@rule(r"Each exterior angle of a regular polygon measures (\d+) degrees\. Give the number of its sides\.")
+def _(m):
+    return Fraction(360, int(m.group(1)))
+
+
+@rule(r"The interior angles of a polygon add up to (\d+) degrees\. How many sides does it have\?")
+def _(m):
+    return Fraction(int(m.group(1)), 180) + 2
+
+
+@rule(r"What is the sum of the exterior angles of a convex polygon with (\d+) sides\?")
+def _(m):
+    return 360
+
+
+@rule(r"A regular polygon has (\d+) sides\. What is the sum of all its interior angles divided by 180\?")
+def _(m):
+    return int(m.group(1)) - 2
+
+
+@rule(r"A square has diagonal (\d+) cm\. (?:Find|Give) its area\.")
+def _(m):
+    d = int(m.group(1))
+    return Fraction(d * d, 2)
+
+
+@rule(r"What is the sum of the interior angles of a polygon with (\d+) sides\?")
+def _(m):
+    return 180 * (int(m.group(1)) - 2)
+
+
+@rule(r"What is each interior angle of a regular polygon with (\d+) sides\?")
+def _(m):
+    n = int(m.group(1))
+    return Fraction(180 * (n - 2), n)
+
+
+@rule(r"A trapezoid has parallel sides (\d+) cm and (\d+) cm\. Find the length of the segment joining the "
+      r"midpoints of the non-parallel sides\.")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return Fraction(a + b_, 2)
+
+
+@rule(r"The midpoints of the sides of a square of side (\d+) cm are joined to form a smaller square\. Find "
+      r"its area\.")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(s * s, 2)
+
+
+@rule(r"A square of side (\d+) cm has its side midpoints joined in order\. What is the perimeter of the "
+      r"smaller square formed\?")
+def _(m):
+    s = int(m.group(1))
+    return round(2 * (s * s + s * s) ** 0.5, 4)
+
+
+@rule(r"ABCD is a cyclic quadrilateral with angle A = (\d+) degrees\. Find angle C\.")
+def _(m):
+    return 180 - int(m.group(1))
+
+
+@rule(r"Find each exterior angle of a regular polygon with (\d+) sides\.")
+def _(m):
+    return Fraction(360, int(m.group(1)))
+
+
+@rule(r"An isosceles trapezoid has base angles of (\d+) degrees\. What is each of its other two angles\?")
+def _(m):
+    return 180 - int(m.group(1))
+
+
+@rule(r"A regular hexagon has side (\d+) cm\. Its area is k times the square root of 3\. Report k\.")
+def _(m):
+    s = int(m.group(1))
+    return Fraction(3 * s * s, 2)
+
+
+@rule(r"A trapezoid has area (\d+) cm² and parallel sides (\d+) cm and (\d+) cm\. Give its height\.")
+def _(m):
+    area, a, b_ = map(int, m.groups())
+    return Fraction(2 * area, a + b_)
+
+
+@rule(r"A square has perimeter (\d+) cm\. Its diagonal is k times the square root of 2\. Report k\.")
+def _(m):
+    return Fraction(int(m.group(1)), 4)
+
+
+# conceptual
+@rule(r"Which quadrilateral has diagonals that are equal and bisect each other but are not perpendicular\?")
+def _(m):
+    return "rectangle"
+
+
+@rule(r"A parallelogram whose diagonals are equal in length must be a")
+def _(m):
+    return "rectangle"
+
+
+@rule(r"The midpoints of the sides of any quadrilateral are joined in order\. The figure formed is always")
+def _(m):
+    return "a parallelogram"
+
+
+@rule(r"The diagonals of a rhombus are")
+def _(m):
+    return "perpendicular and bisect each other"
+
+
+@rule(r"In a rhombus, the diagonals divide the figure into")
+def _(m):
+    return "four congruent right triangles"
+
+
+@rule(r"In a parallelogram, the diagonals")
+def _(m):
+    return "bisect each other"
+
+
+@rule(r"The diagonals of a parallelogram divide it into")
+def _(m):
+    return "four triangles of equal area"
+
+
+@rule(r"Every square is a rectangle because")
+def _(m):
+    return "it has four right angles"
+
+
+@rule(r"Every rectangle is not a square because")
+def _(m):
+    return "its sides need not all be equal"
+
 
 def normalise(prompt: str) -> str:
     """Spell out small numbers written as words, so one rule covers both styles."""
@@ -2313,9 +2526,11 @@ def resolve(prompt: str):
 # Units the papers print after a number. Stripped before parsing, so "84 cm2"
 # and the derived 84 compare equal - the arithmetic question is about the
 # number, and a unit mismatch is a different defect, checked by the audit.
-_UNIT = re.compile(r"\s*(cm2|cm|m2|m|km|mm|kg|g|litre|litres|liter|liters|ml|%|degrees?|units?|\u00b0)\s*$", re.I)
+# The lookbehind for a digit is not decoration: without it "parallelogram" loses
+# its final "m" to the unit pattern and no string answer ever matches its key.
+_UNIT = re.compile(r"(?<=\d)\s*(cm2|cm|m2|m|km|mm|kg|g|litre|litres|liter|liters|ml|%|km/h|m/s|degrees?|units?|\u00b0)\s*$", re.I)
 # The Superscript two is handled separately so the pattern above stays readable.
-_UNIT2 = re.compile("\\s*(cm|m|sq\\.? ?cm|sq\\.? ?m)\\u00b2\\s*$", re.I)
+_UNIT2 = re.compile("(?<=\\d)\\s*(cm|m|sq\\.? ?cm|sq\\.? ?m)\\u00b2\\s*$", re.I)
 
 
 def strip_unit(text: str) -> str:
