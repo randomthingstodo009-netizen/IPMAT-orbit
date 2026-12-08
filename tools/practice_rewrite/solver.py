@@ -3032,6 +3032,254 @@ def _(m):
     return t
 
 
+def F_tidy(v):
+    """Return v as a Fraction, or None when it is not exact."""
+    if v is None:
+        return None
+    if isinstance(v, float):
+        f = Fraction(v).limit_denominator(10 ** 6)
+        return f if abs(float(f) - v) < 1e-9 else None
+    return Fraction(v)
+
+
+# ---- triangles and similarity, rewritten as exam-level situations ---------- #
+def _tri_root(v):
+    v = Fraction(v)
+    if v < 0:
+        return None
+    if v.denominator == 1:
+        r = int(round(v.numerator ** 0.5))
+        if r * r == v.numerator:
+            return r
+    return round(float(v) ** 0.5, 4)
+
+
+def _heron(a, b_, c):
+    s = Fraction(a + b_ + c, 2)
+    return _tri_root(s * (s - a) * (s - b_) * (s - c))
+
+
+@rule(r"A triangular plot has sides (\d+) m, (\d+) m and (\d+) m")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return _heron(a, b_, c)
+
+
+@rule(r"A circular drain-cover casting must fit inside a triangular plate whose sides are (\d+) cm, "
+      r"(\d+) cm\s+and (\d+) cm")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    k = F_tidy(_heron(a, b_, c))
+    if k is None:
+        return None
+    return Fraction(k) / Fraction(a + b_ + c, 2)
+
+
+@rule(r"Three lamp posts stand at the corners of a triangular park with sides (\d+) m, (\d+) m and (\d+) m")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    k = F_tidy(_heron(a, b_, c))
+    if k is None or k == 0:
+        return None
+    return Fraction(a * b_ * c, 4) / Fraction(k)
+
+
+@rule(r"A roof truss is right-angled, and the drop from the right angle to the long beam splits that beam "
+      r"into parts of (\d+) cm and (\d+) cm")
+def _(m):
+    p, q = map(int, m.groups())
+    return _tri_root(p * q)
+
+
+@rule(r"The same roof truss drops its vertical strut onto the long beam at a point that splits the beam "
+      r"into (\d+) cm and (\d+) cm")
+def _(m):
+    p, q = map(int, m.groups())
+    return _tri_root((p + q) * q)
+
+
+@rule(r"A garden sail is an isosceles triangle with two equal edges of (\d+) m and a base of (\d+) m")
+def _(m):
+    s, b_ = map(int, m.groups())
+    return _tri_root(s * s - Fraction(b_, 2) ** 2)
+
+
+@rule(r"A pennant is cut as an isosceles triangle with two equal edges of (\d+) cm and a base of (\d+) cm")
+def _(m):
+    s, b_ = map(int, m.groups())
+    h = _tri_root(s * s - Fraction(b_, 2) ** 2)
+    if h is None:
+        return None
+    return Fraction(b_, 2) * Fraction(h)
+
+
+@rule(r"ratio (\d+) : (\d+) and BC measures\s+(\d+) m")
+def _(m):
+    m1, n1, bc = map(int, m.groups())
+    if m1 + n1 == 0:
+        return None
+    return Fraction(bc * m1, m1 + n1)
+
+
+@rule(r"corresponding edges in the\s+ratio (\d+) : (\d+)\. The smaller bed covers (\d+) square")
+def _(m):
+    r1, r2, small = map(int, m.groups())
+    if r1 == 0:
+        return None
+    return Fraction(small * r2 * r2, r1 * r1)
+
+
+@rule(r"areas come out in the ratio\s+(\d+) : (\d+)")
+def _(m):
+    a2, b2 = map(int, m.groups())
+    ra = int(round(a2 ** 0.5))
+    rb = int(round(b2 ** 0.5))
+    if ra * ra != a2 or rb * rb != b2:
+        return None
+    return f"{ra} : {rb}"
+
+
+@rule(r"A wheelchair ramp is set out as a right triangle, with a run of (\d+) m along the ground and\s+"
+      r"a rise of (\d+) m")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return _tri_root(a * a + b_ * b_)
+
+
+@rule(r"A ladder of length (\d+) m rests against a wall with its foot (\d+) m")
+def _(m):
+    h, l = map(int, m.groups())
+    return _tri_root(h * h - l * l)
+
+
+@rule(r"field of area (\d+) square metres is split by a fence.*?ratio (\d+) : (\d+)")
+def _(m):
+    tot, m3, n3 = map(int, m.groups())
+    if m3 + n3 == 0:
+        return None
+    return Fraction(tot * min(m3, n3), m3 + n3)
+
+
+@rule(r"Two of them measure (\d+) cm and (\d+) cm, and the\s+third")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return a + b_ - 1
+
+
+@rule(r"records the three sides as (\d+) m, (\d+) m and\s+(\d+) m")
+def _(m):
+    sides = sorted(map(int, m.groups()))
+    x, y, z = sides
+    if x * x + y * y == z * z:
+        return "right-angled"
+    return "obtuse-angled" if x * x + y * y < z * z else "acute-angled"
+
+
+@rule(r"to the midpoint of the opposite edge, a length of (\d+) cm")
+def _(m):
+    L = int(m.group(1))
+    return Fraction(2 * L, 3)
+
+
+@rule(r"altitudes of an obtuse-angled plot")
+def _(m):
+    return "outside the triangle"
+
+
+@rule(r"altitudes of a right-angled triangular field meet")
+def _(m):
+    return "at the vertex with the right angle"
+
+
+@rule(r"pattern-cutter measures two triangular templates")
+def _(m):
+    return "similar but not necessarily congruent"
+
+
+@rule(r"two similar triangular panels and finds their areas to be exactly equal")
+def _(m):
+    return "they are congruent"
+
+
+@rule(r"A road sign is an equilateral triangle of side (\d+) cm")
+def _(m):
+    e = int(m.group(1))
+    return Fraction(e * e, 4)
+
+
+@rule(r"side opposite the 30 degree\s+angle measuring (\d+) m")
+def _(m):
+    return 2 * int(m.group(1))
+
+
+@rule(r"Two cables run from corners of a triangular frame to the midpoints of the opposite sides")
+def _(m):
+    return "isosceles"
+
+
+@rule(r"A fabricator checks a triangular bracket and finds all three of its medians to be equal")
+def _(m):
+    return "equilateral"
+
+
+@rule(r"A church spire's face is an isosceles triangle with base (\d+) m and two equal edges of\s+"
+      r"(\d+) m")
+def _(m):
+    b_, s = map(int, m.groups())
+    return _tri_root(s * s - Fraction(b_, 2) ** 2)
+
+
+@rule(r"measures one exterior angle at a corner as\s+(\d+) degrees")
+def _(m):
+    return int(m.group(1))
+
+
+@rule(r"allotment of (\d+) square metres is divided by a path.*?ratio (\d+) : (\d+)")
+def _(m):
+    tot, m4, n4 = map(int, m.groups())
+    if m4 + n4 == 0:
+        return None
+    return Fraction(tot * max(m4, n4), m4 + n4)
+
+
+@rule(r"A triangular canvas of area (\d+) square metres is divided into two")
+def _(m):
+    return Fraction(int(m.group(1)), 2)
+
+
+@rule(r"A triangular flower bed is right-angled, with edges of (\d+) m and (\d+) m meeting at the\s+corner")
+def _(m):
+    a, b_ = map(int, m.groups())
+    return a + b_ + _tri_root(a * a + b_ * b_)
+
+
+@rule(r"Two similar triangular panels have corresponding edges in the ratio (\d+) : (\d+), and the smaller\s+"
+      r"covers (\d+) square")
+def _(m):
+    r1, r2, small = map(int, m.groups())
+    if r1 == 0:
+        return None
+    return Fraction(small * r2 * r2, r1 * r1)
+
+
+@rule(r"A triangular field has sides (\d+) m, (\d+) m and (\d+) m, and no angle")
+def _(m):
+    a, b_, c = map(int, m.groups())
+    return _heron(a, b_, c)
+
+
+@rule(r"splitting the beam into parts\s+of (\d+) cm and (\d+) cm")
+def _(m):
+    p, q = map(int, m.groups())
+    return _tri_root(p * q)
+
+
+@rule(r"An isosceles sail has two equal edges of (\d+) m and a base of (\d+) m")
+def _(m):
+    s, b_ = map(int, m.groups())
+    return _tri_root(s * s - Fraction(b_, 2) ** 2)
+
+
 # ---- quadrilaterals and polygons, rewritten as exam-level situations ------- #
 def _poly_root(v):
     v = Fraction(v)

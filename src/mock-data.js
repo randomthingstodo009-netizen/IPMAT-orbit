@@ -31448,7 +31448,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q01",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 13, 14 and 15 cm. Find its area.",
+      "prompt": "A triangular plot has sides 13 m, 14 m and 15 m, and the owner needs its exact area to arrange a soil order. No angle between the sides has been measured. What is the area of the plot?",
       "options": [
         "84 cm²",
         "168 cm²",
@@ -31464,7 +31464,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q02",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 13, 14 and 15 cm. Find its inradius.",
+      "prompt": "A circular drain-cover casting must fit inside a triangular plate whose sides are 13 cm, 14 cm and 15 cm. The foundry needs the largest radius the casting can have, which is the inradius of the triangle. What is that radius?",
       "options": [
         "8 cm",
         "4 cm",
@@ -31480,7 +31480,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q03",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 13, 14 and 15 cm. Find the radius of its circumcircle.",
+      "prompt": "Three lamp posts stand at the corners of a triangular park with sides 13 m, 14 m and 15 m. A single ring of lights is to pass through all three, so the landscaper needs the radius of the circle that carries them. What is that radius?",
       "options": [
         "4.0625 cm",
         "16.25 cm",
@@ -31496,7 +31496,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q04",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the altitude.",
+      "prompt": "A roof truss is right-angled, and the drop from the right angle to the long beam splits that beam into parts of 9 cm and 4 cm. The fabricator must cut the vertical strut, so its length is needed. How long is that strut?",
       "options": [
         "13 cm",
         "6 cm",
@@ -31512,7 +31512,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q05",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Find the longer leg.",
+      "prompt": "The same roof truss drops its vertical strut onto the long beam at a point that splits the beam into 9 cm and 4 cm. The longer rafter has to be ordered from a supplier, so its length must be worked out. How long is that rafter?",
       "options": [
         "13 cm",
         "10.8167 cm",
@@ -31528,7 +31528,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q06",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An isosceles triangle has equal sides 5 cm and base 6 cm. Find the median to the base.",
+      "prompt": "A garden sail is an isosceles triangle with two equal edges of 5 m and a base of 6 m. A support cable runs from the apex to the midpoint of the base, and it must be cut to length. How long is that cable?",
       "options": [
         "5 cm",
         "3 cm",
@@ -31544,7 +31544,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q07",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An isosceles triangle has equal sides 17 cm and base 16 cm. Find the area.",
+      "prompt": "A pennant is cut as an isosceles triangle with two equal edges of 17 cm and a base of 16 cm. The cloth is ordered by area, so the cut area must be exact. What is the area of the pennant?",
       "options": [
         "112.5 cm²",
         "240 cm²",
@@ -31560,7 +31560,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q08",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In triangle ABC, AD bisects angle A. AB : AC = 2 : 3 and BC = 25 cm. Find BD.",
+      "prompt": "A surveyor at corner A of a triangular field runs a tape along the angle bisector to the far side BC, meeting it at D. The two sides meeting at A are in the ratio 2 : 3 and BC measures 25 m. The boundary stone must be placed at D, so the distance BD is needed. How long is BD?",
       "options": [
         "15 cm",
         "10 cm",
@@ -31576,7 +31576,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q09",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have corresponding sides in the ratio 2 : 3. The smaller has area 16 cm². Find the larger area.",
+      "prompt": "Two triangular flower beds are exact scale models of one another, with corresponding edges in the ratio 2 : 3. The smaller bed covers 16 square metres and the turf supplier prices the larger one by area. What is the area of the larger bed?",
       "options": [
         "17 cm²",
         "24 cm²",
@@ -31592,7 +31592,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q10",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have areas in the ratio 4 : 9. Find the ratio of their perimeters.",
+      "prompt": "An architect's two triangular window designs are similar, and their areas come out in the ratio 4 : 9. The glazier quotes by the length of lead needed around each pane, so the ratio of the perimeters is required. What is that ratio?",
       "options": [
         "2 : 3",
         "4 : 9",
@@ -31608,7 +31608,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q11",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A right triangle has legs 3 cm and 4 cm. Find the hypotenuse.",
+      "prompt": "A wheelchair ramp is set out as a right triangle, with a run of 3 m along the ground and a rise of 4 m. The handrail runs along the sloping edge, so its length is needed before the order goes in. How long is the ramp?",
       "options": [
         "6 cm",
         "7 cm",
@@ -31624,7 +31624,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q12",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A right triangle has hypotenuse 25 cm and one leg 7 cm. Find the other leg.",
+      "prompt": "A ladder of length 25 m rests against a wall with its foot 7 m out from the base. A safety officer needs the height the ladder reaches, which is the other leg of the right triangle. What is that height?",
       "options": [
         "24 cm",
         "32 cm",
@@ -31640,7 +31640,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q13",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle of area 120 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 2 : 3. Find the area of the smaller part.",
+      "prompt": "A triangular field of area 120 square metres is split by a fence running from one corner to the opposite boundary, meeting it at a point that divides that boundary in the ratio 2 : 3. The smaller half is to be sown, and seed is bought by area. What is the area of the smaller part?",
       "options": [
         "48 cm²",
         "72 cm²",
@@ -31656,7 +31656,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q14",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two sides of a triangle measure 4 cm and 7 cm. What is the largest whole number of centimetres the third side can have?",
+      "prompt": "A metal frame is built from three straight rods. Two of them measure 4 cm and 7 cm, and the third is to be cut from stock in whole centimetres. The longest third rod that still lets the three close into a triangle is wanted. How many centimetres is it?",
       "options": [
         "12 cm",
         "11 cm",
@@ -31672,7 +31672,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q15",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 9, 12 and 15 cm. What kind of triangle is it?",
+      "prompt": "A surveyor measures a triangular plot and records the three sides as 9 m, 12 m and 15 m. Before the plan is filed, the shape must be classified from the measurements alone. What kind of triangle is the plot?",
       "options": [
         "equilateral",
         "acute-angled",
@@ -31688,7 +31688,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q16",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a triangle, a median of length 18 cm is drawn. The centroid divides it in the ratio 2 : 1. What is the distance from the centroid to the vertex?",
+      "prompt": "A signboard hangs from a single cable running from one corner to the midpoint of the opposite edge, a length of 18 cm. The board balances at the centroid of the triangle, which divides that cable in the ratio 2 : 1. The bracket must be fixed at the centroid, so the distance from the corner to it is needed. How far along the cable is that?",
       "options": [
         "18 cm",
         "6 cm",
@@ -31704,7 +31704,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q17",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In an obtuse triangle, the point where the altitudes meet lies",
+      "prompt": "A surveyor is marking all three altitudes of an obtuse-angled plot, raising a perpendicular to each side from the opposite corner. The three lines have to be extended to a single point where a theodolite can be set up, so the surveyor must know where that point falls. It lies",
       "options": [
         "on the longest side",
         "inside the triangle",
@@ -31720,7 +31720,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q18",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "If the three pairs of corresponding sides of two triangles are in the same ratio, the triangles are",
+      "prompt": "A pattern-cutter measures two triangular templates and finds that all three pairs of corresponding sides are in the same ratio, though the ratio is not one. Before committing to the fabric, the cutter must record what that measurement proves. The two triangles are",
       "options": [
         "both equilateral",
         "congruent",
@@ -31736,7 +31736,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q19",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An equilateral triangle has side 6 cm. Find its area in the form k times the square root of 3, and report k.",
+      "prompt": "A road sign is an equilateral triangle of side 6 cm, and the reflective sheeting is priced by area. The supplier's catalogue states the size as k times the square root of 3 square centimetres, so the exact coefficient is needed. Report k.",
       "options": [
         "18",
         "9",
@@ -31752,7 +31752,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q20",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a 30-60-90 triangle the side opposite the 30 degree angle is 5 cm. Find the hypotenuse.",
+      "prompt": "A surveyor's offset is laid out as a 30-60-90 triangle, with the side opposite the 30 degree angle measuring 5 m. A tape is to be run along the sloping side opposite the right angle, so its length is needed. How long is that side?",
       "options": [
         "10 cm",
         "8.6603 cm",
@@ -31768,7 +31768,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q21",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has two medians of equal length. The triangle must be",
+      "prompt": "Two cables run from corners of a triangular frame to the midpoints of the opposite sides, and the rigger measures them to be exactly equal. Before ordering the third cable the workshop needs to know what that equality forces about the frame. The triangle must be",
       "options": [
         "equilateral",
         "isosceles",
@@ -31784,7 +31784,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q22",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An isosceles triangle has base 10 cm and equal sides 13 cm. Find its height.",
+      "prompt": "A church spire's face is an isosceles triangle with base 10 m and two equal edges of 13 m. Scaffolding has to be erected up the centre line from the base to the apex, so that vertical height is needed. How high is the spire's face?",
       "options": [
         "12 cm",
         "16.9706 cm",
@@ -31800,7 +31800,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q23",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "One exterior angle of a triangle measures 40 degrees. What is the sum of the two interior angles remote from it?",
+      "prompt": "A steel gusset plate is triangular, and an engineer measures one exterior angle at a corner as 40 degrees. The two interior angles at the other corners must be checked against the drawing, so their sum is needed. What is that sum?",
       "options": [
         "50°",
         "140°",
@@ -31816,7 +31816,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q24",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle of area 90 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 1 : 5. Find the area of the larger part.",
+      "prompt": "A triangular allotment of 90 square metres is divided by a path from one corner to a point on the opposite boundary, cutting that boundary in the ratio 1 : 5. The larger share is to be let as a garden plot and priced by area. What is the area of that larger share?",
       "options": [
         "15 cm²",
         "75 cm²",
@@ -31832,7 +31832,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q25",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A median is drawn in a triangle of area 96 cm². What is the area of each part?",
+      "prompt": "A triangular canvas of area 96 square metres is divided into two by a seam running from one corner to the midpoint of the opposite edge. Two buyers will take one part each, so the area of each part must be stated. What is it?",
       "options": [
         "32 cm²",
         "96 cm²",
@@ -31848,7 +31848,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q26",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "A right triangle has legs 3 cm and 4 cm. What is its perimeter?",
+      "prompt": "A triangular flower bed is right-angled, with edges of 3 m and 4 m meeting at the corner. Edging strip is sold by total length, so the distance right round the bed is needed. Give the perimeter of the bed, in metres.",
       "answerText": "12",
       "explanation": "Key Concept: Find the hypotenuse first, then add all three sides.\nStep-by-Step Solution: The hypotenuse is 5.0 and the perimeter is 3 + 4 + 5.0 = 12 cm.\nShortcut: The triple is familiar, so the third side needs no arithmetic.\nExam Trap: Reporting the hypotenuse alone answers only one of the three sides.",
       "section": "QA",
@@ -31858,7 +31858,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q27",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "Two similar triangles have corresponding sides in the ratio 2 : 3. The smaller has area 16 cm². Give the larger area.",
+      "prompt": "Two similar triangular panels have corresponding edges in the ratio 2 : 3, and the smaller covers 16 square metres. Paint is ordered by area, so the larger panel's area must be worked out. Give the larger area.",
       "answerText": "36",
       "explanation": "Key Concept: The area ratio is the square of the side ratio.\nStep-by-Step Solution: 16 x (3/2)^2 = 36 cm².\nShortcut: Square first, then multiply.\nExam Trap: Applying the unsquared ratio understates the area.",
       "section": "QA",
@@ -31868,7 +31868,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q28",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "A triangle has sides 13, 14 and 15 cm. Give its area.",
+      "prompt": "A triangular field has sides 13 m, 14 m and 15 m, and no angle has been measured. The land agent must quote its area to the buyer. Give the area, in square metres.",
       "answerText": "84",
       "explanation": "Key Concept: Heron's formula, with the semi-perimeter.\nStep-by-Step Solution: s = 21 and the area is 84 cm².\nShortcut: The product under the root is a perfect square here.\nExam Trap: Using the full perimeter in place of s doubles the answer.",
       "section": "QA",
@@ -31878,7 +31878,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q29",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 9 cm and 4 cm. Give the altitude.",
+      "prompt": "A right-angled truss drops its vertical strut onto the long beam, splitting the beam into parts of 9 cm and 4 cm. The strut is cut from stock, so its length is needed. Give the strut's length, in centimetres.",
       "answerText": "6",
       "explanation": "Key Concept: The altitude is the geometric mean of the two segments.\nStep-by-Step Solution: sqrt(9 x 4) = 6.0 cm.\nShortcut: Geometric mean, not average.\nExam Trap: Averaging the segments makes the altitude too large.",
       "section": "QA",
@@ -31888,7 +31888,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m1-q30",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "An isosceles triangle has equal sides 5 cm and base 6 cm. Give the median to the base.",
+      "prompt": "An isosceles sail has two equal edges of 5 m and a base of 6 m. The support cable runs from the apex to the midpoint of the base and must be cut before the boat leaves. Give the cable's length, in metres.",
       "answerText": "4",
       "explanation": "Key Concept: The median to the base is the altitude, so use Pythagoras on the half-base.\nStep-by-Step Solution: sqrt(5^2 - 3^2) = 4 cm.\nShortcut: Halve the base first.\nExam Trap: Using the whole base gives an impossible triangle.",
       "section": "QA",
@@ -31898,7 +31898,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q01",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 10, 17 and 21 cm. Find its area.",
+      "prompt": "A triangular plot has sides 10 m, 17 m and 21 m, and the owner needs its exact area to arrange a soil order. No angle between the sides has been measured. What is the area of the plot?",
       "options": [
         "86 cm²",
         "168 cm²",
@@ -31914,7 +31914,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q02",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 10, 17 and 21 cm. Find its inradius.",
+      "prompt": "A circular drain-cover casting must fit inside a triangular plate whose sides are 10 cm, 17 cm and 21 cm. The foundry needs the largest radius the casting can have, which is the inradius of the triangle. What is that radius?",
       "options": [
         "7 cm",
         "3.5 cm",
@@ -31930,7 +31930,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q03",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 10, 17 and 21 cm. Find the radius of its circumcircle.",
+      "prompt": "Three lamp posts stand at the corners of a triangular park with sides 10 m, 17 m and 21 m. A single ring of lights is to pass through all three, so the landscaper needs the radius of the circle that carries them. What is that radius?",
       "options": [
         "16 cm",
         "21.25 cm",
@@ -31946,7 +31946,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q04",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the altitude.",
+      "prompt": "A roof truss is right-angled, and the drop from the right angle to the long beam splits that beam into parts of 16 cm and 9 cm. The fabricator must cut the vertical strut, so its length is needed. How long is that strut?",
       "options": [
         "12.5 cm",
         "25 cm",
@@ -31962,7 +31962,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q05",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Find the longer leg.",
+      "prompt": "The same roof truss drops its vertical strut onto the long beam at a point that splits the beam into 16 cm and 9 cm. The longer rafter has to be ordered from a supplier, so its length must be worked out. How long is that rafter?",
       "options": [
         "25 cm",
         "20 cm",
@@ -31978,7 +31978,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q06",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An isosceles triangle has equal sides 13 cm and base 10 cm. Find the median to the base.",
+      "prompt": "A garden sail is an isosceles triangle with two equal edges of 13 m and a base of 10 m. A support cable runs from the apex to the midpoint of the base, and it must be cut to length. How long is that cable?",
       "options": [
         "12 cm",
         "5 cm",
@@ -31994,7 +31994,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q07",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An isosceles triangle has equal sides 25 cm and base 14 cm. Find the area.",
+      "prompt": "A pennant is cut as an isosceles triangle with two equal edges of 25 cm and a base of 14 cm. The cloth is ordered by area, so the cut area must be exact. What is the area of the pennant?",
       "options": [
         "288 cm²",
         "336 cm²",
@@ -32010,7 +32010,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q08",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In triangle ABC, AD bisects angle A. AB : AC = 3 : 5 and BC = 40 cm. Find BD.",
+      "prompt": "A surveyor at corner A of a triangular field runs a tape along the angle bisector to the far side BC, meeting it at D. The two sides meeting at A are in the ratio 3 : 5 and BC measures 40 m. The boundary stone must be placed at D, so the distance BD is needed. How long is BD?",
       "options": [
         "40 cm",
         "25 cm",
@@ -32026,7 +32026,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q09",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 4. The smaller has area 27 cm². Find the larger area.",
+      "prompt": "Two triangular flower beds are exact scale models of one another, with corresponding edges in the ratio 3 : 4. The smaller bed covers 27 square metres and the turf supplier prices the larger one by area. What is the area of the larger bed?",
       "options": [
         "48 cm²",
         "36 cm²",
@@ -32042,7 +32042,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q10",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have areas in the ratio 9 : 16. Find the ratio of their perimeters.",
+      "prompt": "An architect's two triangular window designs are similar, and their areas come out in the ratio 9 : 16. The glazier quotes by the length of lead needed around each pane, so the ratio of the perimeters is required. What is that ratio?",
       "options": [
         "3 : 4",
         "9 : 16",
@@ -32058,7 +32058,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q11",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A right triangle has legs 5 cm and 12 cm. Find the hypotenuse.",
+      "prompt": "A wheelchair ramp is set out as a right triangle, with a run of 5 m along the ground and a rise of 12 m. The handrail runs along the sloping edge, so its length is needed before the order goes in. How long is the ramp?",
       "options": [
         "17 cm",
         "13 cm",
@@ -32074,7 +32074,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q12",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A right triangle has hypotenuse 41 cm and one leg 9 cm. Find the other leg.",
+      "prompt": "A ladder of length 41 m rests against a wall with its foot 9 m out from the base. A safety officer needs the height the ladder reaches, which is the other leg of the right triangle. What is that height?",
       "options": [
         "32 cm",
         "50 cm",
@@ -32090,7 +32090,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q13",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle of area 150 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 3 : 7. Find the area of the smaller part.",
+      "prompt": "A triangular field of area 150 square metres is split by a fence running from one corner to the opposite boundary, meeting it at a point that divides that boundary in the ratio 3 : 7. The smaller half is to be sown, and seed is bought by area. What is the area of the smaller part?",
       "options": [
         "105 cm²",
         "45 cm²",
@@ -32106,7 +32106,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q14",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two sides of a triangle measure 5 cm and 9 cm. What is the largest whole number of centimetres the third side can have?",
+      "prompt": "A metal frame is built from three straight rods. Two of them measure 5 cm and 9 cm, and the third is to be cut from stock in whole centimetres. The longest third rod that still lets the three close into a triangle is wanted. How many centimetres is it?",
       "options": [
         "15 cm",
         "14 cm",
@@ -32122,7 +32122,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q15",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle has sides 15, 20 and 25 cm. What kind of triangle is it?",
+      "prompt": "A surveyor measures a triangular plot and records the three sides as 15 m, 20 m and 25 m. Before the plan is filed, the shape must be classified from the measurements alone. What kind of triangle is the plot?",
       "options": [
         "acute-angled",
         "right-angled",
@@ -32138,7 +32138,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q16",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a triangle, a median of length 27 cm is drawn. The centroid divides it in the ratio 2 : 1. What is the distance from the centroid to the vertex?",
+      "prompt": "A signboard hangs from a single cable running from one corner to the midpoint of the opposite edge, a length of 27 cm. The board balances at the centroid of the triangle, which divides that cable in the ratio 2 : 1. The bracket must be fixed at the centroid, so the distance from the corner to it is needed. How far along the cable is that?",
       "options": [
         "9 cm",
         "18 cm",
@@ -32154,7 +32154,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q17",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a right-angled triangle, where do the three altitudes meet?",
+      "prompt": "A theodolite is set up where all three altitudes of a right-angled triangular field meet, so that one reading serves all three perpendiculars. The survey party needs to know where that point falls before leaving the office. The three altitudes meet",
       "options": [
         "inside the triangle",
         "at the vertex with the right angle",
@@ -32170,7 +32170,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q18",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Two similar triangles have equal areas. What follows?",
+      "prompt": "An inspector compares two similar triangular panels and finds their areas to be exactly equal. The purchasing sheet requires a stated consequence before the panels are accepted as interchangeable. What follows from equal areas?",
       "options": [
         "they are congruent",
         "they are equilateral",
@@ -32186,7 +32186,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q19",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An equilateral triangle has side 10 cm. Find its area in the form k times the square root of 3, and report k.",
+      "prompt": "A road sign is an equilateral triangle of side 10 cm, and the reflective sheeting is priced by area. The supplier's catalogue states the size as k times the square root of 3 square centimetres, so the exact coefficient is needed. Report k.",
       "options": [
         "5",
         "50",
@@ -32202,7 +32202,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q20",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "In a 30-60-90 triangle the side opposite the 30 degree angle is 8 cm. Find the hypotenuse.",
+      "prompt": "A surveyor's offset is laid out as a 30-60-90 triangle, with the side opposite the 30 degree angle measuring 8 m. A tape is to be run along the sloping side opposite the right angle, so its length is needed. How long is that side?",
       "options": [
         "13.8564 cm",
         "16 cm",
@@ -32218,7 +32218,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q21",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "Three medians of a triangle are equal in length. The triangle is",
+      "prompt": "A fabricator checks a triangular bracket and finds all three of its medians to be equal in length. The drawing must be stamped with the correct classification before the batch is released. The bracket is",
       "options": [
         "equilateral",
         "isosceles but not equilateral",
@@ -32234,7 +32234,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q22",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "An isosceles triangle has base 16 cm and equal sides 17 cm. Find its height.",
+      "prompt": "A church spire's face is an isosceles triangle with base 16 m and two equal edges of 17 m. Scaffolding has to be erected up the centre line from the base to the apex, so that vertical height is needed. How high is the spire's face?",
       "options": [
         "8 cm",
         "21.2132 cm",
@@ -32250,7 +32250,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q23",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "One exterior angle of a triangle measures 55 degrees. What is the sum of the two interior angles remote from it?",
+      "prompt": "A steel gusset plate is triangular, and an engineer measures one exterior angle at a corner as 55 degrees. The two interior angles at the other corners must be checked against the drawing, so their sum is needed. What is that sum?",
       "options": [
         "125°",
         "55°",
@@ -32266,7 +32266,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q24",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A triangle of area 144 cm² is cut by a cevian into two triangles whose bases on the same line are in the ratio 2 : 7. Find the area of the larger part.",
+      "prompt": "A triangular allotment of 144 square metres is divided by a path from one corner to a point on the opposite boundary, cutting that boundary in the ratio 2 : 7. The larger share is to be let as a garden plot and priced by area. What is the area of that larger share?",
       "options": [
         "72 cm²",
         "32 cm²",
@@ -32282,7 +32282,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q25",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "mcq",
-      "prompt": "A median is drawn in a triangle of area 132 cm². What is the area of each part?",
+      "prompt": "A triangular canvas of area 132 square metres is divided into two by a seam running from one corner to the midpoint of the opposite edge. Two buyers will take one part each, so the area of each part must be stated. What is it?",
       "options": [
         "44 cm²",
         "132 cm²",
@@ -32298,7 +32298,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q26",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "A right triangle has legs 5 cm and 12 cm. What is its perimeter?",
+      "prompt": "A triangular flower bed is right-angled, with edges of 5 m and 12 m meeting at the corner. Edging strip is sold by total length, so the distance right round the bed is needed. Give the perimeter of the bed, in metres.",
       "answerText": "30",
       "explanation": "Key Concept: Find the hypotenuse first, then add all three sides.\nStep-by-Step Solution: The hypotenuse is 13.0 and the perimeter is 5 + 12 + 13.0 = 30 cm.\nShortcut: The triple is familiar, so the third side needs no arithmetic.\nExam Trap: Reporting the hypotenuse alone answers only one of the three sides.",
       "section": "QA",
@@ -32308,7 +32308,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q27",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 4. The smaller has area 27 cm². Give the larger area.",
+      "prompt": "Two similar triangular panels have corresponding edges in the ratio 3 : 4, and the smaller covers 27 square metres. Paint is ordered by area, so the larger panel's area must be worked out. Give the larger area.",
       "answerText": "48",
       "explanation": "Key Concept: The area ratio is the square of the side ratio.\nStep-by-Step Solution: 27 x (4/3)^2 = 48 cm².\nShortcut: Square first, then multiply.\nExam Trap: Applying the unsquared ratio understates the area.",
       "section": "QA",
@@ -32318,7 +32318,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q28",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "A triangle has sides 10, 17 and 21 cm. Give its area.",
+      "prompt": "A triangular field has sides 10 m, 17 m and 21 m, and no angle has been measured. The land agent must quote its area to the buyer. Give the area, in square metres.",
       "answerText": "84",
       "explanation": "Key Concept: Heron's formula, with the semi-perimeter.\nStep-by-Step Solution: s = 24 and the area is 84 cm².\nShortcut: The product under the root is a perfect square here.\nExam Trap: Using the full perimeter in place of s doubles the answer.",
       "section": "QA",
@@ -32328,7 +32328,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q29",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "In a right triangle the altitude to the hypotenuse divides it into segments of 16 cm and 9 cm. Give the altitude.",
+      "prompt": "A right-angled truss drops its vertical strut onto the long beam, splitting the beam into parts of 16 cm and 9 cm. The strut is cut from stock, so its length is needed. Give the strut's length, in centimetres.",
       "answerText": "12",
       "explanation": "Key Concept: The altitude is the geometric mean of the two segments.\nStep-by-Step Solution: sqrt(16 x 9) = 12.0 cm.\nShortcut: Geometric mean, not average.\nExam Trap: Averaging the segments makes the altitude too large.",
       "section": "QA",
@@ -32338,7 +32338,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "geo-tri-m2-q30",
       "topic": "Geometry — Triangles & Similarity",
       "qtype": "sa",
-      "prompt": "An isosceles triangle has equal sides 13 cm and base 10 cm. Give the median to the base.",
+      "prompt": "An isosceles sail has two equal edges of 13 m and a base of 10 m. The support cable runs from the apex to the midpoint of the base and must be cut before the boat leaves. Give the cable's length, in metres.",
       "answerText": "12",
       "explanation": "Key Concept: The median to the base is the altitude, so use Pythagoras on the half-base.\nStep-by-Step Solution: sqrt(13^2 - 5^2) = 12 cm.\nShortcut: Halve the base first.\nExam Trap: Using the whole base gives an impossible triangle.",
       "section": "QA",
