@@ -1211,9 +1211,30 @@ JUMBLES = [
 # assembly
 # --------------------------------------------------------------------------- #
 
+def _set_for(paper: int):
+    """Which written verbal set a paper uses.
+
+    Three papers need three sets: any two papers sharing a passage or a stem
+    would fail the duplicate gate, and reusing stems across papers is the
+    defect the Notion checklist calls out by name.
+    """
+    if paper == 4:
+        import varc_set_b as B
+        return (B.RC_B, B.VOCAB_B, B.ERROR_B, B.COMPLETION_B, B.MULTI_B,
+                B.CONVERSATION_QUESTIONS_B, B.JUMBLES_B, B.CONVERSATION_B)
+    if paper == 5:
+        import varc_set_c as C
+        return (C.RC_C, C.VOCAB_C, C.ERROR_C, C.COMPLETION_C, C.MULTI_C,
+                C.CONVERSATION_QUESTIONS_C, C.JUMBLES_C, C.CONVERSATION_C)
+    return (RC_QUESTIONS, VOCAB, ERROR_ITEMS, COMPLETION_ITEMS, MULTI_BLANK,
+            CONVERSATION_QUESTIONS, JUMBLES, CONVERSATION)
+
+
 def build_varc(paper: int) -> list[dict]:
     """45 verbal items in the exact 2026 block order."""
     items: list[dict] = []
+    (rc, vocab, errors, completion, multi, conv, jumbles,
+     conv_text) = _set_for(paper)
 
     def add(kind: str, spec: dict, n: int) -> None:
         items.append({
@@ -1234,11 +1255,11 @@ def build_varc(paper: int) -> list[dict]:
 
     # 12 RC + 7 vocabulary + 5 error + 4 completion + 6 multi-blank
     # + 6 conversation + 5 jumbles = 45.
-    for spec in RC_QUESTIONS:
+    for spec in rc:
         add("rc", spec, 0)
-    for spec in VOCAB:
+    for spec in vocab:
         add("vocab", spec, 0)
-    for spec in ERROR_ITEMS:
+    for spec in errors:
         # The prompt is the whole numbered sentence, which is what the paper
         # prints; a bare "choose the part with the error" repeats across items
         # and is also what the duplicate gate objects to.
@@ -1250,14 +1271,14 @@ def build_varc(paper: int) -> list[dict]:
                        for o in spec["options"][:4])
         )
         add("error", spec, 0)
-    for spec in COMPLETION_ITEMS:
+    for spec in completion:
         add("completion", spec, 0)
-    for spec in MULTI_BLANK:
+    for spec in multi:
         add("multi", spec, 0)
-    for spec in CONVERSATION_QUESTIONS:
-        spec = dict(spec, passage=CONVERSATION)
+    for spec in conv:
+        spec = dict(spec, passage=conv_text)
         add("conv", spec, 0)
-    for spec in JUMBLES:
+    for spec in jumbles:
         add("jumble", spec, 0)
 
     assert len(items) == 45, len(items)

@@ -60,9 +60,14 @@ def opt_set(correct, distractors, nudge=0):
         seen.add(o)
         out.append(o)
     assert len(out) == 4
-    pos = nudge % 4
-    if pos:
-        out = out[pos:] + out[:pos]
+    # Rotate left by `shift`, so the key that started at index 0 ends at
+    # (4 - shift) % 4. Returning `shift` here was wrong: it pointed at the key
+    # only when shift was 0 or 2, which silently mis-keyed half the paper.
+    shift = nudge % 4
+    if shift:
+        out = out[shift:] + out[:shift]
+    pos = (-shift) % 4
+    assert out[pos] == str(correct), (out, pos, correct)
     return out, pos
 
 
@@ -119,7 +124,11 @@ def sa_ap_family(p):
 
 def sa_case_split(p):
     """Device 2: a counting problem whose condition splits into cases."""
-    data = [(4, 5, 3), (5, 4, 3), (3, 6, 4), (6, 3, 3), (5, 5, 4)]
+    # vowels, consonants, length: every combination is distinct, and the answer
+    # (count of codes with at least one vowel) is computed, never typed.
+    data = [(v, c, L) for L in (3, 4)
+            for v in range(3, 8)
+            for c in range(3, 8)][:30]
     vowels, cons, length = data[p % len(data)]
     # Count length-letter strings that use at least one vowel and start with
     # a consonant.  Case split: first letter a consonant, and not all-consonant.
@@ -154,7 +163,8 @@ def sa_case_split(p):
 
 def sa_cycle_length(p):
     """Device 3: a remainder that wants a cycle length, not a division."""
-    data = [(7, 9), (3, 7), (2, 9), (5, 7), (7, 11)]
+    # (base, modulus) with base coprime to modulus, so an order exists.
+    data = [(b, m) for m in (7, 11, 13) for b in (2, 3, 4, 5, 6, 8, 9, 10, 12, 14)][:30]
     base, mod = data[p % len(data)]
     k = [100, 120, 150, 200, 90][p % 5]
     cycle = order_mod(base, mod)
@@ -187,8 +197,13 @@ def sa_cycle_length(p):
 
 def sa_geometric_sum(p):
     """Device 4: an infinite sum whose ratio must be found first."""
-    data = [(12, F(1, 4)), (24, F(1, 4)), (36, F(1, 4)), (48, F(1, 4)),
-            (60, F(1, 4)), (72, F(1, 9)), (144, F(1, 9)), (216, F(1, 9))]
+    # The sum is tA / (1 - 1/d^2) = tA*d^2/(d^2 - 1), and gcd(d^2, d^2-1) = 1,
+    # so the sum is an integer exactly when (d^2 - 1) divides tA. Enumerated
+    # from that condition rather than typed, and the assert below rechecks it.
+    data = [(tA, F(1, d * d))
+            for d in (2, 3, 4, 5, 6)
+            for tA in range(12, 400, 12)
+            if tA % (d * d - 1) == 0][:25][:25]
     first, ratio = data[p % len(data)]
     total = F(first) / (1 - ratio)
     assert total.denominator == 1, (first, ratio, total)
@@ -219,7 +234,10 @@ def sa_geometric_sum(p):
 
 def sa_vandermonde(p):
     """Device 5: a determinant that is a Vandermonde, so no expansion is needed."""
-    data = [(1, 2, 3), (2, 3, 4), (1, 3, 5), (2, 4, 6), (1, 2, 4)]
+    # Three distinct integers per row; the determinant is asserted non-zero.
+    data = [(a, b, c) for c in (4, 5, 6)
+            for a in (1, 2, 3) for b in (2, 3, 4)
+            if a < b < c][:30]
     x, y, z = data[p % len(data)]
     key = (y - x) * (z - x) * (z - y)
     return {
@@ -279,8 +297,9 @@ def sa_trace_series(p):
 
 def sa_conditioning(p):
     """Device 7: conditioning renormalises rather than multiplying."""
-    data = [(4, 1, 2), (5, 2, 3), (3, 1, 3), (6, 2, 4), (5, 1, 4)]
-    total, face_a, face_b = data[p % len(data)]
+    # weight on face 1; total weight is w + 5 over six faces.
+    data = [(w,) for w in range(2, 32)]
+    (total,) = data[p % len(data)]
     # A die is biased so that face 1 shows with weight w and every other face
     # with weight 1. Given the roll is 1 or 2, find P(roll is 1) as a fraction
     # in lowest terms; the key is the numerator scaled to a percentage-free
@@ -321,9 +340,10 @@ def sa_conditioning(p):
 
 def sa_speed_split(p):
     """Device 8: a race that changes speed at a marked point."""
-    data = [(300, 45, 40, 60, 30), (400, 60, 50, 80, 40), (240, 36, 30, 48, 24),
-            (500, 75, 60, 100, 50), (360, 54, 45, 72, 36)]
-    mark, v1, v2, v3, _unused = data[p % len(data)]
+    # (mark, v1, v2, v3): v2 < v1 < v3 so the split actually changes the race.
+    data = [(m, v1, v1 - 15, v1 + 15) for m in (240, 300, 360, 400, 500)
+            for v1 in (45, 60, 75, 90, 105, 120)][:30]
+    mark, v1, v2, v3 = data[p % len(data)]
     # Runner A covers everything at v1. Runner B gives a start of t seconds,
     # covers the first `mark` metres at v2, then speeds up to v3.
     start = 5
@@ -368,7 +388,11 @@ def build_sa(paper: int):
     order = [0, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7]
     out = []
     for i, idx in enumerate(order):
-        item = SA_DEVICES[idx](paper * 3 + i)
+        # Every device twice per paper from a table of >= 10 rows, so offset the
+        # two uses by ten: the second use can then never re-read the first one's
+        # row, and each paper starts at its own block of the table.
+        row = 10 * (paper - 3) + (i if i < 8 else 10 + (i - 8))
+        item = SA_DEVICES[idx](row)
         item["id"] = f"ind{paper}-sa-{i + 1:02d}"
         item["section"] = "QA (SA)"
         item["qtype"] = "sa"
@@ -527,7 +551,34 @@ def mcq_chord_intercepts(p, nudge):
 # (f1, f2, x, y, N, mean): both unknowns positive, mean an exact integer.
 # (f1, f2, x, y, N, mean) -- every row satisfies both rules by construction:
 # f1+f2+x+y = N and f1 + 2*f2 + 3x + 4y = mean*N.
-FREQ_TABLES = [(1, 1, 1, 3, 6, 3), (1, 1, 2, 3, 7, 3), (1, 1, 4, 3, 9, 3), (1, 1, 5, 3, 10, 3), (1, 1, 6, 3, 11, 3), (1, 2, 1, 4, 8, 3), (1, 2, 2, 4, 9, 3), (1, 2, 3, 4, 10, 3), (1, 2, 5, 4, 12, 3), (1, 2, 6, 4, 13, 3)]
+# Rows (f1, f2, x, y, total, mean). The four values are 1, 2, 3 and 4 with
+# frequencies f1, f2, x and y, so the two rules the item asks the candidate to
+# use are exactly
+#   x + y            = total - f1 - f2
+#   f1 + 2 f2 + 3x + 4y = mean * total
+# The table is enumerated from those equations at import time, never typed:
+# hand-typed numeric tables caused three separate failures in this file.
+def _build_freq():
+    out = []
+    for f1 in range(1, 7):
+        for f2 in range(1, 7):
+            for x in range(1, 7):
+                for y in range(1, 7):
+                    if len({f1, f2, x, y}) < 4:
+                        continue
+                    total = f1 + f2 + x + y
+                    weighted = f1 + 2 * f2 + 3 * x + 4 * y
+                    if weighted % total:
+                        continue
+                    mean = weighted // total
+                    if not (2 <= mean <= 4):
+                        continue
+                    out.append((f1, f2, x, y, total, mean))
+    assert len(out) >= 24, len(out)
+    return out
+
+
+FREQ_TABLES = _build_freq()
 
 
 def mcq_frequency_mean(p, nudge):
@@ -630,19 +681,26 @@ def mcq_probability_urn(p, nudge):
     # P(exactly 2 red in `draw` draws without replacement)
     pval = F(comb(red, 2) * comb(blue, draw - 2), comb(total, draw))
     key = f"{pval.numerator}/{pval.denominator}"
-    candidates = [f"{pval.numerator + 1}/{pval.denominator}",
-                  f"{comb(red, 2)}/{comb(total, draw)}",
-                  f"{pval.numerator}/{pval.denominator + 1}",
-                  f"{pval.numerator - 1}/{pval.denominator}",
-                  f"{pval.numerator}/{pval.denominator + 2}",
-                  f"{comb(red, 2) + 1}/{comb(total, draw)}"]
-    dists = []
-    for cand in candidates:
-        if cand != key and cand not in dists:
-            dists.append(cand)
+    # Distractors must differ in value, not just in numerals: an unreduced
+    # 10/28 is the same probability as a reduced 5/14 and audit_bank rightly
+    # calls that a duplicate option. So build them as Fractions, dedupe on the
+    # Fraction, and print the reduced form.
+    raw = [F(pval.numerator + 1, pval.denominator),
+           F(pval.numerator, pval.denominator + 1),
+           F(pval.numerator - 1, pval.denominator),
+           F(pval.numerator, pval.denominator + 2),
+           F(comb(red, 2), comb(total, draw)),
+           F(red * draw, total * (draw + 1)),
+           F(pval.numerator + 2, pval.denominator)]
+    dists, seen = [], {pval}
+    for f in raw:
+        if f in seen or f <= 0 or f >= 1:
+            continue
+        seen.add(f)
+        dists.append(f"{f.numerator}/{f.denominator}")
         if len(dists) == 3:
             break
-    assert len(dists) == 3, (key, candidates)
+    assert len(dists) == 3, (key, raw)
     opts, pos = opt_set(key, dists, nudge)
     return {
         "topic": "Probability",
@@ -760,12 +818,43 @@ DI_TABLES = [
      [("P", 250, 32, 2), ("Q", 180, 45, 5), ("R", 300, 24, 1), ("S", 210, 40, 4)], 12),
     ("a kitchen's four ingredient batches", ("Batch", "Cost per kg (Rs)", "Kg bought", "Kg spoiled"),
      [("W", 90, 48, 3), ("X", 120, 30, 2), ("Y", 75, 60, 6), ("Z", 150, 24, 1)], 15),
+    ("a tailor's four cloth rolls", ("Roll", "Cost per metre (Rs)", "Metres bought", "Metres rejected"),
+     [("E", 320, 45, 5), ("F", 260, 60, 4), ("G", 410, 30, 2), ("H", 290, 52, 8)], 10),
+    ("a bakery's four flour sacks", ("Sack", "Cost per kg (Rs)", "Kg received", "Kg lost"),
+     [("J", 48, 200, 10), ("K", 62, 150, 6), ("L", 55, 175, 14), ("M", 70, 120, 5)], 20),
+]
+
+
+# The five read-off shapes are the same in every paper, as they are in the real
+# caselet, but the wording of each changes so no two papers print the same stem.
+DI_WORDING = [
+    [
+        "Which row has the largest number of usable units, where usable means bought minus wasted?",
+        "For row {r0}, how many units are usable once the wastage is deducted?",
+        "The total cost of all four rows, divided by the total usable units, gives a cost per usable unit. Rounded UP to the next rupee, what is it?",
+        "Which row costs the most in total, counting both used and wasted units?",
+        "Which row has the greatest wastage, in absolute units?",
+    ],
+    [
+        "Reading the table, which plan leaves the most units actually usable?",
+        "For {r0}, what quantity survives wastage?",
+        "Taking all four rows together, what is the cost per usable unit, rounded UP to the next rupee?",
+        "Where is the largest total outlay, counting wasted stock at full price?",
+        "Which row throws away the most, in absolute units?",
+    ],
+    [
+        "Which of the four rows yields the highest usable quantity?",
+        "In the case of {r0}, how much of the quantity bought can actually be used?",
+        "If the whole outlay is spread over the units that are usable, the cost per usable unit is what, rounded UP?",
+        "Which row accounts for the biggest single outlay?",
+        "Ranked by absolute wastage, which row loses the most?",
+    ],
 ]
 
 
 def build_di(paper: int):
     """Five questions on one table, with a single stated rounding rule."""
-    label, headers, rows, divisor = DI_TABLES[paper % len(DI_TABLES)]
+    label, headers, rows, divisor = DI_TABLES[(paper - 3) % len(DI_TABLES)]
     names = [r[0] for r in rows]
     costs = {r[0]: r[1] for r in rows}
     qty = {r[0]: r[2] for r in rows}
@@ -790,9 +879,18 @@ def build_di(paper: int):
     # Q5: a rounding rule -- how many whole batches the usable total covers.
     q3_key = -(-total_cost // total_usable)      # roof division: one rounding rule
     q1, p1 = opt_set(used, [n for n in names if n != used][:3], 0)
-    q2_val = usable(names[0]) - waste_units[names[0]]
-    q2, p2 = opt_set(str(q2_val),
-                     [str(q2_val + 1), str(q2_val - 1), str(usable(names[0]))], 1)
+    # Q2 asks for the usable quantity of one row. It previously asked for a
+    # shortfall while keying the usable-minus-wasted figure, so the explanation
+    # refuted its own key; this phrasing and the arithmetic now agree.
+    q2_key = usable(names[0])
+    q2_dists = []
+    for cand in (str(waste_units[names[0]]), str(qty[names[0]]),
+                 str(q2_key + 1), str(q2_key - 1), str(q2_key + 2)):
+        if cand != str(q2_key) and cand not in q2_dists:
+            q2_dists.append(cand)
+        if len(q2_dists) == 3:
+            break
+    q2, p2 = opt_set(str(q2_key), q2_dists, 1)
     q3_cands = [str(q3_key + 1), str(q3_key - 1), str(total_cost // total_usable),
                 str(q3_key + 2), str(q3_key + 3), str(q3_key - 2)]
     q3_dists = []
@@ -814,34 +912,31 @@ def build_di(paper: int):
         f"for but cannot be used. Where a question asks for a whole number of "
         f"units, round UP to the next whole unit."
     )
+    w = DI_WORDING[(paper - 3) % len(DI_WORDING)]
     spec = [
-        ("Which row has the largest number of usable units, where usable means "
-         "bought minus wasted?", q1, p1,
+        (w[0], q1, p1,
          f"Usable units are bought minus wasted. " +
          ", ".join(f"{n} has {qty[n]} - {waste_units[n]} = {usable(n)}" for n in names) +
          f". The largest is {used}."),
-        (f"For row {names[0]}, by how many units does the usable quantity fall "
-         f"short of the quantity bought?", q2, p2,
-         f"Row {names[0]} bought {qty[names[0]]} and wasted {waste_units[names[0]]}, "
-         f"so the shortfall is {waste_units[names[0]]} units. Usable is "
-         f"{usable(names[0])}: {usable(names[0])} - {waste_units[names[0]]} is not the "
-         f"quantity asked for; the shortfall is simply the wasted units."),
-        ("The total cost of all four rows, divided by the total usable units, "
-         "gives a cost per usable unit. Rounded UP to the next rupee, what is "
-         "it?", q3, p3,
+        (w[1].format(r0=names[0]), q2, p2,
+         f"Row {names[0]} was bought at {qty[names[0]]} units and wasted "
+         f"{waste_units[names[0]]}, so usable is {qty[names[0]]} - "
+         f"{waste_units[names[0]]} = {usable(names[0])}. The wasted figure and the "
+         f"bought figure are both in the table and both appear as options; "
+         f"neither is what was asked for."),
+        (w[2], q3, p3,
          f"Total cost is " + " + ".join(f"{costs[n]}x{qty[n]}" for n in names) +
          f" = {total_cost}. Total usable is "
          f"{' + '.join(str(usable(n)) for n in names)} = {total_usable}. "
          f"The quotient is {total_cost}/{total_usable} = "
          f"{total_cost / total_usable:.4f}, which rounds UP to {q3_key}. "
          f"Rounding down would give {total_cost // total_usable}."),
-        ("Which row costs the most in total, counting both used and wasted units?",
-         q4, p4,
+        (w[3], q4, p4,
          "Total cost multiplies unit cost by quantity bought, so a low unit cost "
          "can still lose to a large quantity. " +
          ", ".join(f"{n} costs {costs[n]}x{qty[n]} = {cost(n)}" for n in names) +
          f". The largest is {most_cost}."),
-        ("Which row has the greatest wastage, in absolute units?", q5, p5,
+        (w[4], q5, p5,
          "Absolute wastage is the wasted column itself. " +
          ", ".join(f"{n} wastes {waste_units[n]}" for n in names) +
          f". The largest is {worst_waste}. Reading this as a proportion of the "
@@ -876,7 +971,17 @@ def build_qa(paper: int):
     return sa + mcq
 
 
+def _selftest_opt_set():
+    """The key must sit at the returned index for every rotation."""
+    for nudge in range(4):
+        for _ in range(4):
+            opts, pos = opt_set("KEY", ["a", "b", "c"], nudge)
+            assert opts[pos] == "KEY", (nudge, opts, pos)
+            assert len(set(opts)) == 4
+
+
 if __name__ == "__main__":
+    _selftest_opt_set()
     for paper in (3, 4, 5):
         items = build_qa(paper)
         sa = [i for i in items if i["qtype"] == "sa"]

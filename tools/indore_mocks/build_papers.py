@@ -87,26 +87,36 @@ def load():
 def balance_positions(items, seed: int):
     """Spread the keys across A/B/C/D, as the Notion checklist requires.
 
-    A paper with 21 of 30 keys in one slot is guessable without reading. The
-    rotation is deterministic so the paper is reproducible: each MCQ is
-    shifted by a fixed stride, and the option list moves with its key.
+    A paper with half its keys in one slot is guessable without reading, so
+    each slot should hold roughly a quarter of the MCQs. The generators each
+    pass a fixed nudge, which biases the paper; rather than re-rotating on top
+    of that (which drifts), this assigns each item a target slot directly and
+    rotates its four options until the key sits there.
     """
     mcq = [i for i in items if i["qtype"] == "mcq"]
-    target = Counter()
+    quota = (len(mcq) + 3) // 4
+    counts = [0, 0, 0, 0]
     for n, it in enumerate(mcq):
-        shift = (n * 3 + seed) % 4
-        if shift:
+        want = (n + seed) % 4
+        tried = 0
+        while counts[want] >= quota and tried < 4:
+            want = (want + 1) % 4
+            tried += 1
+        cur = it["answer"]
+        if want != cur:
+            shift = (cur - want) % 4
             it["options"] = it["options"][shift:] + it["options"][:shift]
-            it["answer"] = (it["answer"] - shift) % 4
-        target[it["answer"]] += 1
+            # The key must still be the key after rotating.
+            assert it["options"][want] == it["options"][(cur - shift) % 4], it
+            it["answer"] = want
+        counts[it["answer"]] += 1
+    print(f"  key slots: {counts} of {len(mcq)} MCQs")
     return items
 
 
 def build_items(paper: int):
     qa = qa_engine.build_qa(paper)
     varc = varc_engine.build_varc(paper)
-    for it in qa:
-        it.pop("section", None) if "section" not in it else None
     items = qa + varc
     for it in items:
         # qa_engine sets its own section labels; varc_engine's are already right.
@@ -242,6 +252,9 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--paper", type=int, default=0,
                     help="build one paper only (3, 4 or 5)")
+    ap.add_argument("--replace", action="store_true",
+                    help="rebuild a paper that is already in the bank, "
+                         "removing its old items first")
     args = ap.parse_args()
 
     data = load()
@@ -251,13 +264,31 @@ def main() -> int:
     have_ids = {p["id"] for p in data["papers"]}
 
     new_papers, new_items, failures = [], [], []
+    replace = args.replace
     wanted = [args.paper] if args.paper else sorted(PAPERS)
     for paper in wanted:
-        if PAPERS[paper]["id"] in have_ids:
-            failures.append(f"paper id {PAPERS[paper]['id']} already exists")
+        if PAPERS[paper]["id"] in have_ids and not args.replace:
+            failures.append(f"paper id {PAPERS[paper]['id']} already exists "
+                            f"(pass --replace to rebuild it)")
             continue
         items = balance_positions(build_items(paper), paper)
-        problems = validate(paper, items, existing_prompts, existing_ids)
+        # When rebuilding an existing paper, its own old items are the "bank" it
+        # is about to replace, so they must not be treated as collisions.
+        drop_ids, drop_prompts = set(), set()
+        if replace:
+            for old in data["papers"]:
+                if old["id"] != PAPERS[paper]["id"]:
+                    continue
+                for sec in old.get("sections", []):
+                    for qid in sec.get("questionIds", []):
+                        drop_ids.add(qid)
+                        old_item = data["bank"].get(qid)
+                        if old_item:
+                            drop_prompts.add(norm(old_item.get("prompt")))
+        problems = validate(paper, items,
+                            {k for k in existing_prompts
+                             if k not in drop_prompts},
+                            existing_ids - drop_ids)
         if problems:
             failures.extend(f"paper {paper}: {p}" for p in problems)
             continue
@@ -280,6 +311,13 @@ def main() -> int:
         print("\ndry run: nothing written")
         return 0
 
+    if replace:
+        old_ids = {p["id"] for p in new_papers}
+        for old in [p for p in data["papers"] if p["id"] in old_ids]:
+            for sec in old.get("sections", []):
+                for qid in sec.get("questionIds", []):
+                    data["bank"].pop(qid, None)
+        data["papers"] = [p for p in data["papers"] if p["id"] not in old_ids]
     for it in new_items:
         coarse = "VARC" if it["section"] == "VARC" else "QA"
         bank[it["id"]] = {k: v for k, v in it.items() if k != "section"}
