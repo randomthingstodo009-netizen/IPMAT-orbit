@@ -102,7 +102,7 @@ def _mcq(topic, prompt, correct, distractors, explanation, shortcut, trap,
 # Algebra
 # --------------------------------------------------------------------------- #
 
-def mcq_ap_sum(p, nudge):
+def mcq_ap_sum(p, nudge, form=0):
     """Sum of an AP and one term given; find the common difference."""
     rows = [(5, 2, 100, 9), (6, 13, 153, 5), (7, 15, 168, 3), (8, 15, 316, 7),
             (9, 15, 423, 8), (10, 15, 375, 5), (11, 15, 220, 1),
@@ -115,6 +115,26 @@ def mcq_ap_sum(p, nudge):
     d = int(d)
     last = a + (n - 1) * d
     assert n * (a + last) // 2 == total, (n, a, total, d)
+    # Two AP items sit in the same paper, so alternate what is asked. Asking
+    # for the common difference twice produced two rows of one table printed
+    # one after the other -- the same question with different numbers.
+    if form % 2:
+        return _mcq(
+            "Sequences & Series",
+            f"An arithmetic progression of {n} terms has first term {a} and "
+            f"last term {last}. What is its common difference?",
+            d,
+            [d + 1, last - a, d - 1, d + 2][:3],
+            f"Every term after the first is the previous term plus d, and there "
+            f"are {n} - 1 = {n - 1} steps from the first term to the last. So "
+            f"{last} = {a} + {n - 1}d, giving {n - 1}d = {last - a} and "
+            f"d = {d}. Dividing the span by {n} instead of {n - 1} is the usual "
+            f"error, because there are one fewer gaps than terms.",
+            "The common difference is (last - first)/(number of terms - 1).",
+            f"Dividing {last - a} by {n} rather than by {n - 1}.",
+            "Moderate",
+            nudge,
+        )
     return _mcq(
         "Sequences & Series",
         f"The first term of an arithmetic progression is {a} and the sum of "
@@ -135,7 +155,7 @@ def mcq_ap_sum(p, nudge):
     )
 
 
-def mcq_gp_ratio(p, nudge):
+def mcq_gp_ratio(p, nudge, form=0):
     """A geometric progression pinned by two terms."""
     rows = [(2, 3, 18), (3, 2, 12), (2, 4, 32), (5, 3, 45), (4, 3, 36),
             (3, 4, 48), (2, 5, 50)]
@@ -162,12 +182,35 @@ def mcq_gp_ratio(p, nudge):
     )
 
 
-def mcq_log_value(p, nudge):
+def mcq_log_value(p, nudge, form=0):
     """A log expression that collapses to an integer."""
     rows = [(2, 8, 3), (3, 9, 2), (5, 25, 2), (2, 32, 5),
             (4, 16, 2), (10, 1000, 3), (7, 49, 2)]
     base, arg, power = rows[p % len(rows)]
     assert base ** power == arg, (base, arg, power)
+    # Two log items sit in the same paper, so alternate the form. The plain
+    # pair subtraction was printed twice; the product form asks for
+    # log_b(arg^2 * b^3), which needs the addition rule added to the power rule.
+    if form % 2:
+        key_prod = 2 * power + 3
+        return _mcq(
+            "Logarithms",
+            f"What is the value of log to the base {base} of "
+            f"({arg}^2 x {base}^3)?",
+            key_prod,
+            [2 * power, power + 3, 2 * power - 3],
+            f"Use both rules. A product inside a logarithm is a sum outside it, "
+            f"and a power inside is a multiplier outside: "
+            f"log_{base}({arg}^2 x {base}^3) = 2 log_{base}({arg}) + "
+            f"3 log_{base}({base}). Now log_{base}({arg}) = {power}, because "
+            f"{base}^{power} = {arg}, and log_{base}({base}) = 1. So the value "
+            f"is 2 x {power} + 3 x 1 = {key_prod}. Using only the power rule "
+            f"answers {2 * power} and drops the second factor.",
+            "A product becomes a sum; a power becomes a multiplier.",
+            f"Answering {2 * power}, which is log of {arg}^2 alone.",
+            "Moderate",
+            nudge,
+        )
     # ask for log_b(arg^2) - log_b(b^3)
     key = 2 * power - 3
     return _mcq(
@@ -191,7 +234,7 @@ def mcq_log_value(p, nudge):
 # Higher maths: P&C and probability
 # --------------------------------------------------------------------------- #
 
-def mcq_pnc_line(p, nudge):
+def mcq_pnc_line(p, nudge, form=0):
     """Arrangements where a named group must occupy consecutive seats.
 
     The old version printed "{n} people in a row of {extra} seats" but keyed
@@ -211,6 +254,69 @@ def mcq_pnc_line(p, nudge):
             (9, 2, 10), (4, 2, 4), (7, 2, 11), (5, 3, 5)]
     n, group, extra = rows[p % len(rows)]
     assert extra >= n, (n, extra)
+    if form % 3 == 1:
+        # Ask for the complementary condition instead of a second copy of the
+        # "together" count: the group must be split up, which is every seating
+        # minus the ones where they occupy consecutive seats.
+        total = _perm(extra, n)
+        together = (extra - group + 1) * math.factorial(group) * \
+            _perm(extra - group, n - group)
+        apart = total - together
+        return _mcq(
+            "Permutations & Combinations",
+            f"{n} people are to be seated in a row of {extra} seats, one to a "
+            f"seat. In how many ways can they be seated so that a particular "
+            f"group of {group} do not occupy {group} consecutive seats?",
+            apart,
+            [together, total, apart - total + together + 12],
+            f"Seat everyone first: P({extra}, {n}) = {total} ways. Now count the "
+            f"forbidden seatings, in which the {group} occupy a run of "
+            f"{group} consecutive seats. The run can start at any of "
+            f"{extra} - {group} + 1 = {extra - group + 1} positions, the "
+            f"{group} can be ordered inside it in {group}! ways, and the other "
+            f"{n - group} people take seats from the {extra - group} left over "
+            f"in P({extra - group}, {n - group}) ways, giving {together}. The "
+            f"answer is {total} - {together} = {apart}.",
+            "Count the forbidden configuration and subtract; 'not all "
+            "together' is the complement of one block, because the group is "
+            "one group.",
+            f"Answering {together}, which is the count the question rules out.",
+            "Moderate",
+            nudge,
+        )
+    if form % 3 == 2 and extra > n:
+        # Third form, and only when a spare seat exists: the pair must sit in
+        # a named pair of adjacent seats. That is one window out of many, so
+        # the count is g! x P(m-g, n-g) with no freedom of position, and the
+        # item no longer repeats the "insist on sitting together" count.
+        start = 1 + (p % (extra - group))
+        key = math.factorial(group) * _perm(extra - group, n - group)
+        total = (extra - group + 1) * math.factorial(group) * \
+            _perm(extra - group, n - group)
+        return _mcq(
+            "Permutations & Combinations",
+            f"{n} people are to be seated in a row of {extra} seats, one to a "
+            f"seat. A particular group of {group} insist on sitting together, "
+            f"and in addition they will accept only the seats numbered "
+            f"{start} to {start + group - 1}. In how many ways can the "
+            f"seating be arranged?",
+            key,
+            [total, math.factorial(n), key * group],
+            f"Fixing the seats removes the choice of where the block goes, "
+            f"which is the whole difference from the unconstrained case. The "
+            f"{group} people can be ordered inside those {group} seats in "
+            f"{group}! = {math.factorial(group)} ways, and the other "
+            f"{n - group} people take distinct seats from the {extra - group} "
+            f"left over in P({extra - group}, {n - group}) = "
+            f"{_perm(extra - group, n - group)} ways. The product is {key}. "
+            f"Multiplying by the number of possible windows as well gives "
+            f"{total}, which answers the easier question.",
+            "If the block's position is fixed, do not multiply by the number "
+            "of positions.",
+            f"Answering {total}, which forgets that the seats are named.",
+            "Moderate",
+            nudge,
+        )
     key = (extra - group + 1) * math.factorial(group) * _perm(extra - group, n - group)
     others = [math.factorial(n - group + 1) * math.factorial(group),
               math.factorial(n),
@@ -274,7 +380,7 @@ def check_against_brute():
     return fails
 
 
-def mcq_prob_two(p, nudge):
+def mcq_prob_two(p, nudge, form=0):
     """Independent events, asked as 'exactly one'."""
     rows = [(F(1, 3), F(1, 4)), (F(1, 2), F(1, 3)), (F(1, 4), F(2, 5)),
             (F(2, 3), F(1, 5)), (F(3, 5), F(1, 2)), (F(1, 6), F(1, 2)),
@@ -306,7 +412,7 @@ def mcq_prob_two(p, nudge):
 # Venn
 # --------------------------------------------------------------------------- #
 
-def mcq_venn(p, nudge):
+def mcq_venn(p, nudge, form=0):
     """A two-set Venn question where the overlap is the only unknown."""
     # (universe, maths, physics, neither, overlap) -- the overlap is what the
     # candidate has to recover, so the row stores no overlap for printing.
@@ -342,12 +448,31 @@ def mcq_venn(p, nudge):
 # Geometry
 # --------------------------------------------------------------------------- #
 
-def mcq_coord_area(p, nudge):
+def mcq_coord_area(p, nudge, form=0):
     """Area of the triangle a line cuts off the axes."""
     rows = [(6, 8), (5, 12), (9, 12), (10, 24), (8, 15), (7, 24), (12, 16)]
     x0, y0 = rows[p % len(rows)]
     area = x0 * y0 // 2
     assert x0 * y0 % 2 == 0
+    if form % 2:
+        # Same figure, different question: the area trap is gone, so the item
+        # is not a second copy. Asking for a + b in x/a + y/b = 1 needs the
+        # intercept form rather than the half-product.
+        return _mcq(
+            "Coordinate Geometry",
+            f"A straight line meets the x-axis at ({x0}, 0) and the y-axis at "
+            f"(0, {y0}). Written as x/a + y/b = 1, what is the value of a + b?",
+            x0 + y0,
+            [x0 * y0, abs(x0 - y0), x0 + y0 + 2],
+            f"In the intercept form x/a + y/b = 1 the denominators are the "
+            f"intercepts themselves, so a = {x0} and b = {y0}. Their sum is "
+            f"{x0 + y0}. Multiplying the intercepts, {x0 * y0}, is the area "
+            f"before the halving and is not what the question asks.",
+            "In x/a + y/b = 1, a and b are the intercepts.",
+            f"Answering {x0 * y0}, the product rather than the sum.",
+            "Easy",
+            nudge,
+        )
     return _mcq(
         "Coordinate Geometry",
         f"A straight line cuts the x-axis at ({x0}, 0) and the y-axis at "
@@ -366,7 +491,7 @@ def mcq_coord_area(p, nudge):
     )
 
 
-def mcq_circle_tangent(p, nudge):
+def mcq_circle_tangent(p, nudge, form=0):
     """Tangent length from an external point."""
     rows = [(5, 13), (8, 17), (7, 25), (9, 15), (12, 20), (20, 29), (6, 10)]
     r, d = rows[p % len(rows)]
@@ -396,7 +521,7 @@ def mcq_circle_tangent(p, nudge):
 # Arithmetic
 # --------------------------------------------------------------------------- #
 
-def mcq_complex_si(p, nudge):
+def mcq_complex_si(p, nudge, form=0):
     """Which of two investments earns more, and by how much."""
     rows = [(10000, 10, 12000, 8), (8000, 12, 9000, 10), (15000, 8, 14000, 9),
             (6000, 15, 7000, 12), (20000, 6, 18000, 7), (5000, 20, 6000, 15)]
@@ -422,7 +547,7 @@ def mcq_complex_si(p, nudge):
     )
 
 
-def mcq_mixture(p, nudge):
+def mcq_mixture(p, nudge, form=0):
     """Two mixtures combined: the ratio of a component in the result."""
     rows = [(3, 2, 5), (4, 1, 3), (5, 3, 2), (2, 3, 4), (7, 2, 3),
             (1, 4, 5), (6, 5, 2)]
@@ -465,7 +590,7 @@ def mcq_mixture(p, nudge):
 # number-system MCQ at all, which is why every mock showed zero.
 # --------------------------------------------------------------------------- #
 
-def mcq_unit_digit(p, nudge):
+def mcq_unit_digit(p, nudge, form=0):
     """A units digit reached by a cycle of length four or two."""
     # Bases 5 and 6 were in this table with cycle length 1, which made the
     # item a one-line fact ("5^anything ends in 5") and the explanation
@@ -497,7 +622,7 @@ def mcq_unit_digit(p, nudge):
     )
 
 
-def mcq_remainder(p, nudge):
+def mcq_remainder(p, nudge, form=0):
     """A remainder found by splitting off a convenient multiple."""
     rows = [(7, 100, 2), (9, 200, 5), (11, 150, 3), (13, 90, 4),
             (6, 175, 5), (8, 130, 2), (12, 95, 7)]

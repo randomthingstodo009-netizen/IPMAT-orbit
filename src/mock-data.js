@@ -24947,7 +24947,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(5) = 243, what is f(-10)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(5) = 243, what is f(-10)?",
       "options": [
         "1/59049",
         "-59049",
@@ -24968,7 +24968,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Inequalities",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 5) < 0?",
+      "prompt": "How many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 5) < 0?",
       "options": [
         "9",
         "7",
@@ -25010,17 +25010,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "7 people are to be seated in a row of 8 seats, one to a seat. 3 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "7 people are to be seated in a row of 8 seats, one to a seat. In how many ways can they be seated so that a particular group of 3 do not occupy 3 consecutive seats?",
       "options": [
-        "720",
-        "5040",
-        "12960",
-        "4320"
+        "4320",
+        "40320",
+        "12",
+        "36000"
       ],
       "answer": 3,
-      "explanation": "Tie the 3 together into one block. A block of 3 consecutive seats can begin at any of the 8 - 3 + 1 = 6 positions in the row, and inside the block the 3 people can be ordered in 3! = 6 ways, giving 6 x 6 = 36 ways to place the block. The remaining 4 people then take distinct seats from the 5 left outside the block, which they can do in P(5, 4) = 120 ways. The product is 4320. With 8 seats exactly filled the same sum collapses to 720 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 720, which is right only when every seat is taken.",
+      "explanation": "Seat everyone first: P(8, 7) = 40320 ways. Now count the forbidden seatings, in which the 3 occupy a run of 3 consecutive seats. The run can start at any of 8 - 3 + 1 = 6 positions, the 3 can be ordered inside it in 3! ways, and the other 4 people take seats from the 5 left over in P(5, 4) ways, giving 4320. The answer is 40320 - 4320 = 36000.",
+      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
+      "trap": "Answering 4320, which is the count the question rules out.",
       "id": "ind1-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -25031,7 +25031,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Probability",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A box holds two colours of bead and several are drawn at once.\n\nThe probability that event A occurs is 3/5, and the probability that event B occurs is 1/2. The two events are independent. What is the probability that exactly one of them occurs?",
+      "prompt": "The probability that event A occurs is 3/5, and the probability that event B occurs is 1/2. The two events are independent. What is the probability that exactly one of them occurs?",
       "options": [
         "1/2",
         "3/10",
@@ -25052,7 +25052,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Probability",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nA bag holds exactly 5 red and 3 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "prompt": "A bag holds exactly 5 red and 3 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
       "options": [
         "2/7",
         "5/14",
@@ -25094,7 +25094,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Statistics",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A small dataset has four distinct values, and the tallies for the two largest are missing.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 5, 4, x and y respectively, where x and y are unknown positive integers. The observations total 12 and their mean is exactly 2. What is x?",
+      "prompt": "A frequency table records the values 1, 2, 3 and 4 with frequencies 5, 4, x and y respectively, where x and y are unknown positive integers. The observations total 12 and their mean is exactly 2. What is x?",
       "options": [
         "2",
         "3",
@@ -25157,7 +25157,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A chord of a circle has its endpoints on the two coordinate axes, at the distances given.\n\nA straight line cuts the x-axis at (5, 0) and the y-axis at (0, 12). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line cuts the x-axis at (5, 0) and the y-axis at (0, 12). What is the area of the triangle the line forms with the two axes, in square units?",
       "options": [
         "15",
         "17",
@@ -25199,7 +25199,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.\n\nA chord of a circle cuts the x-axis at (8, 0) and the y-axis at (0, 15). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "prompt": "A chord of a circle cuts the x-axis at (8, 0) and the y-axis at (0, 15). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
       "options": [
         "17",
         "23",
@@ -25220,7 +25220,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.\n\nA sum of money is increased by 15%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "A sum of money is increased by 15%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "37% higher",
         "38% higher",
@@ -25241,17 +25241,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.\n\nA sum of money is increased by 25%, then decreased by 10%, then increased by 20%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "Rs 5000 is increased by 25%, then decreased by 10%, then increased by 20%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "34% higher",
-        "40% higher",
-        "35% higher",
-        "37% higher"
+        "7250",
+        "7000",
+        "6750",
+        "5000"
       ],
       "answer": 2,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.25 x 0.90 x 1.20 = 1.3500, which is 35% above 1. So the final amount is 35% higher than the original. Adding the percentages gives 35%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 35%, not 35%.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 25/100) x (1 - 10/100) x (1 + 20/100) = 5000 x 27/20 = 6750. Adding the rates first gives 6750, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.25, 0.9 and 1.2, then multiply by the principal once.",
+      "trap": "Answering 6750, from adding the rates.",
       "id": "ind1-mcq-18",
       "tags": [
         "Percentages"
@@ -25304,17 +25304,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 3 of (9^2) minus log to the base 3 of (3^3)?",
+      "prompt": "What is the value of log to the base 3 of (9^2 x 3^3)?",
       "options": [
-        "4",
         "1",
         "7",
-        "-1"
+        "4",
+        "5"
       ],
       "answer": 1,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_3(9) = 2 x 2 = 4, because 3^2 = 9. The second term is exactly 3, because log_b(b^3) = 3. The difference is 4 - 3 = 1.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
-      "trap": "Adding instead of subtracting gives 7.",
+      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_3(9^2 x 3^3) = 2 log_3(9) + 3 log_3(3). Now log_3(9) = 2, because 3^2 = 9, and log_3(3) = 1. So the value is 2 x 2 + 3 x 1 = 7. Using only the power rule answers 4 and drops the second factor.",
+      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
+      "trap": "Answering 4, which is log of 9^2 alone.",
       "id": "ind1-mcq-21",
       "tags": [
         "Logarithms"
@@ -25325,17 +25325,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 7 terms is 168. What is its common difference?",
+      "prompt": "An arithmetic progression of 7 terms has first term 15 and last term 33. What is its common difference?",
       "options": [
+        "18",
         "2",
-        "8",
         "3",
         "4"
       ],
       "answer": 2,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 168 = 7/2 x (2 x 15 + 6d). That gives 7x15 + 21d = 168, so 21d = 63 and d = 3. Check the last term: 15 + 6 x 3 = 33, and the average of the first and last terms, 24, times 7 is 168.",
-      "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
-      "trap": "Reporting the last term, 33, instead of the difference.",
+      "explanation": "Every term after the first is the previous term plus d, and there are 7 - 1 = 6 steps from the first term to the last. So 33 = 15 + 6d, giving 6d = 18 and d = 3. Dividing the span by 7 instead of 6 is the usual error, because there are one fewer gaps than terms.",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "trap": "Dividing 18 by 7 rather than by 6.",
       "id": "ind1-mcq-22",
       "tags": [
         "Sequences & Series"
@@ -25346,17 +25346,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "9 people are to be seated in a row of 10 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "9 people are to be seated in a row of 10 seats, one to a seat. A particular group of 2 insist on sitting together, and in addition they will accept only the seats numbered 6 to 7. In how many ways can the seating be arranged?",
       "options": [
-        "80640",
+        "725760",
         "362880",
-        "1451520",
-        "725760"
+        "161280",
+        "80640"
       ],
       "answer": 3,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 10 - 2 + 1 = 9 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 9 x 2 = 18 ways to place the block. The remaining 7 people then take distinct seats from the 8 left outside the block, which they can do in P(8, 7) = 40320 ways. The product is 725760. With 10 seats exactly filled the same sum collapses to 80640 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 80640, which is right only when every seat is taken.",
+      "explanation": "Fixing the seats removes the choice of where the block goes, which is the whole difference from the unconstrained case. The 2 people can be ordered inside those 2 seats in 2! = 2 ways, and the other 7 people take distinct seats from the 8 left over in P(8, 7) = 40320 ways. The product is 80640. Multiplying by the number of possible windows as well gives 725760, which answers the easier question.",
+      "shortcut": "If the block's position is fixed, do not multiply by the number of positions.",
+      "trap": "Answering 725760, which forgets that the seats are named.",
       "id": "ind1-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -25367,17 +25367,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A thread is stretched between a point on the x-axis and a point on the y-axis.\n\nA straight line cuts the x-axis at (10, 0) and the y-axis at (0, 24). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line meets the x-axis at (10, 0) and the y-axis at (0, 24). Written as x/a + y/b = 1, what is the value of a + b?",
       "options": [
-        "120",
+        "34",
         "240",
-        "60",
-        "34"
+        "14",
+        "36"
       ],
       "answer": 0,
-      "explanation": "The two intercepts are the legs of a right triangle at the origin, so the area is (1/2) x 10 x 24 = 120. The distance between the intercepts, 26, is the hypotenuse, not the area.",
-      "shortcut": "Intercepts on the axes give the legs directly: area = xy/2.",
-      "trap": "Answering 240, which forgets the half.",
+      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 10 and b = 24. Their sum is 34. Multiplying the intercepts, 240, is the area before the halving and is not what the question asks.",
+      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
+      "trap": "Answering 240, the product rather than the sum.",
       "id": "ind1-mcq-24",
       "tags": [
         "Coordinate Geometry"
@@ -25387,18 +25387,18 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "difficulty": "Hard",
+      "prompt": "A quantity is increased by 10%, then decreased by 25%, then increased by 60%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "31% higher",
-        "32% higher",
-        "45% higher",
-        "34% higher"
+        "95.00% higher",
+        "32.00% higher",
+        "45.00% higher",
+        "34.00% higher"
       ],
       "answer": 1,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.75 x 1.60 = 1.3200, which is 32% above 1. So the final amount is 32% higher than the original. Adding the percentages gives 45%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 45%, not 32%.",
+      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 25/100)(1 + 60/100) = 33/25. A single multiplier of 33/25 is a change of 32.00%, that is 32.00% higher. Adding the three rates gives 45%, which is not the same thing, because each rate is taken on a different base.",
+      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
+      "trap": "Answering 45%, the sum of the stated rates.",
       "id": "ind1-mcq-25",
       "tags": [
         "Percentages"
@@ -26233,7 +26233,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "The consultants spent four months producing a report that repeated what the staff had said in the first week. Getting it printed and bound, the finance officer noted drily, had ___ .",
+      "prompt": "The consultants spent four months producing a report that repeated what the staff had said in the first week. Getting it printed and bound, the finance officer noted drily, had ___",
       "options": [
         "cost an arm and a leg",
         "cost next to nothing",
@@ -26254,7 +26254,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "For eleven months the departmental meeting had been the place where nothing was decided. When the new secretary proposed to abolish it, she was, in effect, ___ .",
+      "prompt": "For eleven months the departmental meeting had been the place where nothing was decided. When the new secretary proposed to abolish it, she was, in effect, ___",
       "options": [
         "flogging a dead horse",
         "taking the bull by the horns",
@@ -26275,7 +26275,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "The bank's statement said the branch closure was 'driven by changing customer behaviour'. Its own internal survey, released by mistake, showed the branch was profitable. Someone had ___ .",
+      "prompt": "The bank's statement said the branch closure was 'driven by changing customer behaviour'. Its own internal survey, released by mistake, showed the branch was profitable. Someone had ___",
       "options": [
         "looked a gift horse in the mouth",
         "made a mountain out of a molehill",
@@ -28825,7 +28825,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 16, what is f(-6)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 16, what is f(-6)?",
       "options": [
         "-1/64",
         "1/64",
@@ -28846,7 +28846,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Inequalities",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "Find how many integers lie in the interval below and satisfy the strict inequality given.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
+      "prompt": "How many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
       "options": [
         "4",
         "7",
@@ -28888,17 +28888,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "6 people are to be seated in a row of 6 seats, one to a seat. 3 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "6 people are to be seated in a row of 6 seats, one to a seat. In how many ways can they be seated so that a particular group of 3 do not occupy 3 consecutive seats?",
       "options": [
+        "576",
         "144",
-        "156",
         "720",
-        "432"
+        "12"
       ],
       "answer": 0,
-      "explanation": "Tie the 3 together into one block. A block of 3 consecutive seats can begin at any of the 6 - 3 + 1 = 4 positions in the row, and inside the block the 3 people can be ordered in 3! = 6 ways, giving 4 x 6 = 24 ways to place the block. The remaining 3 people then take distinct seats from the 3 left outside the block, which they can do in P(3, 3) = 6 ways. The product is 144. With 6 seats exactly filled the same sum collapses to 144 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 144, which is right only when every seat is taken.",
+      "explanation": "Seat everyone first: P(6, 6) = 720 ways. Now count the forbidden seatings, in which the 3 occupy a run of 3 consecutive seats. The run can start at any of 6 - 3 + 1 = 4 positions, the 3 can be ordered inside it in 3! ways, and the other 3 people take seats from the 3 left over in P(3, 3) ways, giving 144. The answer is 720 - 144 = 576.",
+      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
+      "trap": "Answering 144, which is the count the question rules out.",
       "id": "ind2-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -28909,7 +28909,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Probability",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nThe probability that event A occurs is 1/2, and the probability that event B occurs is 1/3. The two events are independent. What is the probability that exactly one of them occurs?",
+      "prompt": "The probability that event A occurs is 1/2, and the probability that event B occurs is 1/3. The two events are independent. What is the probability that exactly one of them occurs?",
       "options": [
         "3/2",
         "1/2",
@@ -28930,7 +28930,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Probability",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A drawer contains socks of two colours and a handful is taken out at once.\n\nA bag holds exactly 4 red and 4 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "prompt": "A bag holds exactly 4 red and 4 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
       "options": [
         "3/8",
         "2/7",
@@ -28972,7 +28972,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Statistics",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "Two entries in a frequency table have been erased, though the totals were kept.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 3, x and y respectively, where x and y are unknown positive integers. The observations total 13 and their mean is exactly 3. What is x?",
+      "prompt": "A frequency table records the values 1, 2, 3 and 4 with frequencies 1, 3, x and y respectively, where x and y are unknown positive integers. The observations total 13 and their mean is exactly 3. What is x?",
       "options": [
         "4",
         "5",
@@ -29035,7 +29035,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.\n\nA straight line cuts the x-axis at (7, 0) and the y-axis at (0, 24). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line cuts the x-axis at (7, 0) and the y-axis at (0, 24). What is the area of the triangle the line forms with the two axes, in square units?",
       "options": [
         "168",
         "42",
@@ -29077,7 +29077,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A thread is stretched between a point on the x-axis and a point on the y-axis.\n\nA chord of a circle cuts the x-axis at (5, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "prompt": "A chord of a circle cuts the x-axis at (5, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
       "options": [
         "19",
         "13",
@@ -29098,7 +29098,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.\n\nA sum of money is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "A sum of money is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "34% higher",
         "31% higher",
@@ -29119,17 +29119,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 25%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "Rs 4000 is increased by 25%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "30% higher",
-        "27% higher",
-        "24% higher",
-        "25% higher"
+        "5200",
+        "4000",
+        "5400",
+        "5000"
       ],
       "answer": 3,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.25 x 0.80 x 1.25 = 1.2500, which is 25% above 1. So the final amount is 25% higher than the original. Adding the percentages gives 30%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 30%, not 25%.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 4000 x (1 + 25/100) x (1 - 20/100) x (1 + 25/100) = 4000 x 5/4 = 5000. Adding the rates first gives 5200, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.25, 0.8 and 1.25, then multiply by the principal once.",
+      "trap": "Answering 5200, from adding the rates.",
       "id": "ind2-mcq-18",
       "tags": [
         "Percentages"
@@ -29182,17 +29182,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 10 of (1000^2) minus log to the base 10 of (10^3)?",
+      "prompt": "What is the value of log to the base 10 of (1000^2 x 10^3)?",
       "options": [
-        "0",
-        "6",
         "3",
-        "9"
+        "10",
+        "9",
+        "6"
       ],
       "answer": 2,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_10(1000) = 2 x 3 = 6, because 10^3 = 1000. The second term is exactly 3, because log_b(b^3) = 3. The difference is 6 - 3 = 3.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
-      "trap": "Adding instead of subtracting gives 9.",
+      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_10(1000^2 x 10^3) = 2 log_10(1000) + 3 log_10(10). Now log_10(1000) = 3, because 10^3 = 1000, and log_10(10) = 1. So the value is 2 x 3 + 3 x 1 = 9. Using only the power rule answers 6 and drops the second factor.",
+      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
+      "trap": "Answering 6, which is log of 1000^2 alone.",
       "id": "ind2-mcq-21",
       "tags": [
         "Logarithms"
@@ -29203,17 +29203,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 10 terms is 375. What is its common difference?",
+      "prompt": "An arithmetic progression of 10 terms has first term 15 and last term 60. What is its common difference?",
       "options": [
         "6",
+        "45",
         "4",
-        "8",
         "5"
       ],
       "answer": 3,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 375 = 10/2 x (2 x 15 + 9d). That gives 10x15 + 45d = 375, so 45d = 225 and d = 5. Check the last term: 15 + 9 x 5 = 60, and the average of the first and last terms, 75/2, times 10 is 375.",
-      "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
-      "trap": "Reporting the last term, 60, instead of the difference.",
+      "explanation": "Every term after the first is the previous term plus d, and there are 10 - 1 = 9 steps from the first term to the last. So 60 = 15 + 9d, giving 9d = 45 and d = 5. Dividing the span by 10 instead of 9 is the usual error, because there are one fewer gaps than terms.",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "trap": "Dividing 45 by 10 rather than by 9.",
       "id": "ind2-mcq-22",
       "tags": [
         "Sequences & Series"
@@ -29224,17 +29224,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. A particular group of 2 insist on sitting together, and in addition they will accept only the seats numbered 8 to 9. In how many ways can the seating be arranged?",
       "options": [
+        "30240",
         "302400",
-        "1440",
         "5040",
-        "604800"
+        "60480"
       ],
       "answer": 0,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 11 - 2 + 1 = 10 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 10 x 2 = 20 ways to place the block. The remaining 5 people then take distinct seats from the 9 left outside the block, which they can do in P(9, 5) = 15120 ways. The product is 302400. With 11 seats exactly filled the same sum collapses to 1440 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 1440, which is right only when every seat is taken.",
+      "explanation": "Fixing the seats removes the choice of where the block goes, which is the whole difference from the unconstrained case. The 2 people can be ordered inside those 2 seats in 2! = 2 ways, and the other 5 people take distinct seats from the 9 left over in P(9, 5) = 15120 ways. The product is 30240. Multiplying by the number of possible windows as well gives 302400, which answers the easier question.",
+      "shortcut": "If the block's position is fixed, do not multiply by the number of positions.",
+      "trap": "Answering 302400, which forgets that the seats are named.",
       "id": "ind2-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -29245,17 +29245,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A ladder is placed so that it touches the two axes at the points given below.\n\nA straight line cuts the x-axis at (6, 0) and the y-axis at (0, 8). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line meets the x-axis at (6, 0) and the y-axis at (0, 8). Written as x/a + y/b = 1, what is the value of a + b?",
       "options": [
+        "16",
         "14",
-        "24",
         "48",
-        "12"
+        "2"
       ],
       "answer": 1,
-      "explanation": "The two intercepts are the legs of a right triangle at the origin, so the area is (1/2) x 6 x 8 = 24. The distance between the intercepts, 10, is the hypotenuse, not the area.",
-      "shortcut": "Intercepts on the axes give the legs directly: area = xy/2.",
-      "trap": "Answering 48, which forgets the half.",
+      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 6 and b = 8. Their sum is 14. Multiplying the intercepts, 48, is the area before the halving and is not what the question asks.",
+      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
+      "trap": "Answering 48, the product rather than the sum.",
       "id": "ind2-mcq-24",
       "tags": [
         "Coordinate Geometry"
@@ -29265,18 +29265,18 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.\n\nA sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "difficulty": "Hard",
+      "prompt": "A quantity is increased by 10%, then decreased by 20%, then increased by 25%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "12% higher",
-        "9% higher",
-        "10% higher",
-        "15% higher"
+        "12.00% higher",
+        "55.00% higher",
+        "10.00% higher",
+        "15.00% higher"
       ],
       "answer": 2,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.80 x 1.25 = 1.1000, which is 10% above 1. So the final amount is 10% higher than the original. Adding the percentages gives 15%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 15%, not 10%.",
+      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 20/100)(1 + 25/100) = 11/10. A single multiplier of 11/10 is a change of 10.00%, that is 10.00% higher. Adding the three rates gives 15%, which is not the same thing, because each rate is taken on a different base.",
+      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
+      "trap": "Answering 15%, the sum of the stated rates.",
       "id": "ind2-mcq-25",
       "tags": [
         "Percentages"
@@ -30111,7 +30111,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "The new head of department inherited four unfunded commitments and a staff that had not been consulted for two years. Nobody envied her; she had been handed ___ .",
+      "prompt": "The new head of department inherited four unfunded commitments and a staff that had not been consulted for two years. Nobody envied her; she had been handed ___",
       "options": [
         "the lion's share",
         "a poisoned chalice",
@@ -30153,7 +30153,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "The council approved the plan in June, withdrew it in July, reinstated it in September and suspended it again in November. By December nobody could say the policy had any direction at all: it was, as one resident put it, ___ .",
+      "prompt": "The council approved the plan in June, withdrew it in July, reinstated it in September and suspended it again in November. By December nobody could say the policy had any direction at all: it was, as one resident put it, ___",
       "options": [
         "a case of sour grapes",
         "a bolt from the blue",
@@ -42431,7 +42431,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(3) = 125, what is f(6)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(3) = 125, what is f(6)?",
       "options": [
         "1/15625",
         "-1/15625",
@@ -42452,7 +42452,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Inequalities",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A sign chart would settle this inequality; the question is only how many integers satisfy it.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 3) < 0?",
+      "prompt": "How many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 3) < 0?",
       "options": [
         "6",
         "4",
@@ -42494,17 +42494,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "4 people are to be seated in a row of 4 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "4 people are to be seated in a row of 4 seats, one to a seat. In how many ways can they be seated so that a particular group of 2 do not occupy 2 consecutive seats?",
       "options": [
-        "26",
+        "11",
         "12",
         "24",
-        "25"
+        "13"
       ],
       "answer": 1,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 4 - 2 + 1 = 3 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 3 x 2 = 6 ways to place the block. The remaining 2 people then take distinct seats from the 2 left outside the block, which they can do in P(2, 2) = 2 ways. The product is 12. With 4 seats exactly filled the same sum collapses to 12 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 12, which is right only when every seat is taken.",
+      "explanation": "Seat everyone first: P(4, 4) = 24 ways. Now count the forbidden seatings, in which the 2 occupy a run of 2 consecutive seats. The run can start at any of 4 - 2 + 1 = 3 positions, the 2 can be ordered inside it in 2! ways, and the other 2 people take seats from the 2 left over in P(2, 2) ways, giving 12. The answer is 24 - 12 = 12.",
+      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
+      "trap": "Answering 12, which is the count the question rules out.",
       "id": "ind3-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -42515,7 +42515,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Probability",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A drawer contains socks of two colours and a handful is taken out at once.\n\nThe probability that event A occurs is 1/6, and the probability that event B occurs is 1/2. The two events are independent. What is the probability that exactly one of them occurs?",
+      "prompt": "The probability that event A occurs is 1/6, and the probability that event B occurs is 1/2. The two events are independent. What is the probability that exactly one of them occurs?",
       "options": [
         "11/12",
         "2/3",
@@ -42536,7 +42536,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Probability",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "Tokens of two colours are mixed in a jar and some are drawn off together.\n\nA bag holds exactly 6 red and 2 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
+      "prompt": "A bag holds exactly 6 red and 2 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
       "options": [
         "4/7",
         "15/29",
@@ -42578,7 +42578,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Statistics",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 5, 2, x and y respectively, where x and y are unknown positive integers. The observations total 11 and their mean is exactly 2. What is x?",
+      "prompt": "A frequency table records the values 1, 2, 3 and 4 with frequencies 5, 2, x and y respectively, where x and y are unknown positive integers. The observations total 11 and their mean is exactly 2. What is x?",
       "options": [
         "5",
         "3",
@@ -42641,7 +42641,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A thread is stretched between a point on the x-axis and a point on the y-axis.\n\nA straight line cuts the x-axis at (9, 0) and the y-axis at (0, 12). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line cuts the x-axis at (9, 0) and the y-axis at (0, 12). What is the area of the triangle the line forms with the two axes, in square units?",
       "options": [
         "54",
         "108",
@@ -42683,7 +42683,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A ladder is placed so that it touches the two axes at the points given below.\n\nA chord of a circle cuts the x-axis at (9, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
+      "prompt": "A chord of a circle cuts the x-axis at (9, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
       "options": [
         "3",
         "23",
@@ -42704,7 +42704,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "A sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "15% higher",
         "12% higher",
@@ -42725,17 +42725,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.\n\nA sum of money is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "Rs 2000 is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "15% higher",
-        "20% higher",
-        "17% higher",
-        "14% higher"
+        "2300",
+        "2400",
+        "2000",
+        "2500"
       ],
       "answer": 0,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.15 x 0.80 x 1.25 = 1.1500, which is 15% above 1. So the final amount is 15% higher than the original. Adding the percentages gives 20%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 20%, not 15%.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 2000 x (1 + 15/100) x (1 - 20/100) x (1 + 25/100) = 2000 x 23/20 = 2300. Adding the rates first gives 2400, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.15, 0.8 and 1.25, then multiply by the principal once.",
+      "trap": "Answering 2400, from adding the rates.",
       "id": "ind3-mcq-18",
       "tags": [
         "Percentages"
@@ -42788,17 +42788,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 5 of (25^2) minus log to the base 5 of (5^3)?",
+      "prompt": "What is the value of log to the base 5 of (25^2 x 5^3)?",
       "options": [
-        "7",
-        "-1",
         "4",
-        "1"
+        "5",
+        "1",
+        "7"
       ],
       "answer": 3,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_5(25) = 2 x 2 = 4, because 5^2 = 25. The second term is exactly 3, because log_b(b^3) = 3. The difference is 4 - 3 = 1.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
-      "trap": "Adding instead of subtracting gives 7.",
+      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_5(25^2 x 5^3) = 2 log_5(25) + 3 log_5(5). Now log_5(25) = 2, because 5^2 = 25, and log_5(5) = 1. So the value is 2 x 2 + 3 x 1 = 7. Using only the power rule answers 4 and drops the second factor.",
+      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
+      "trap": "Answering 4, which is log of 25^2 alone.",
       "id": "ind3-mcq-21",
       "tags": [
         "Logarithms"
@@ -42809,17 +42809,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 2 and the sum of its first 5 terms is 100. What is its common difference?",
+      "prompt": "An arithmetic progression of 5 terms has first term 2 and last term 38. What is its common difference?",
       "options": [
         "9",
         "10",
-        "8",
-        "18"
+        "36",
+        "8"
       ],
       "answer": 0,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 100 = 5/2 x (2 x 2 + 4d). That gives 5x2 + 10d = 100, so 10d = 90 and d = 9. Check the last term: 2 + 4 x 9 = 38, and the average of the first and last terms, 20, times 5 is 100.",
-      "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
-      "trap": "Reporting the last term, 38, instead of the difference.",
+      "explanation": "Every term after the first is the previous term plus d, and there are 5 - 1 = 4 steps from the first term to the last. So 38 = 2 + 4d, giving 4d = 36 and d = 9. Dividing the span by 5 instead of 4 is the usual error, because there are one fewer gaps than terms.",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "trap": "Dividing 36 by 5 rather than by 4.",
       "id": "ind3-mcq-22",
       "tags": [
         "Sequences & Series"
@@ -42830,17 +42830,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "6 people are to be seated in a row of 8 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "6 people are to be seated in a row of 8 seats, one to a seat. A particular group of 2 insist on sitting together, and in addition they will accept only the seats numbered 4 to 5. In how many ways can the seating be arranged?",
       "options": [
-        "10080",
+        "721",
+        "720",
         "5040",
-        "240",
-        "720"
+        "1440"
       ],
       "answer": 1,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 8 - 2 + 1 = 7 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 7 x 2 = 14 ways to place the block. The remaining 4 people then take distinct seats from the 6 left outside the block, which they can do in P(6, 4) = 360 ways. The product is 5040. With 8 seats exactly filled the same sum collapses to 240 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 240, which is right only when every seat is taken.",
+      "explanation": "Fixing the seats removes the choice of where the block goes, which is the whole difference from the unconstrained case. The 2 people can be ordered inside those 2 seats in 2! = 2 ways, and the other 4 people take distinct seats from the 6 left over in P(6, 4) = 360 ways. The product is 720. Multiplying by the number of possible windows as well gives 5040, which answers the easier question.",
+      "shortcut": "If the block's position is fixed, do not multiply by the number of positions.",
+      "trap": "Answering 5040, which forgets that the seats are named.",
       "id": "ind3-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -42851,17 +42851,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A straight line cuts both coordinate axes, meeting them at two stated points.\n\nA straight line cuts the x-axis at (8, 0) and the y-axis at (0, 15). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line meets the x-axis at (8, 0) and the y-axis at (0, 15). Written as x/a + y/b = 1, what is the value of a + b?",
       "options": [
-        "30",
+        "7",
+        "25",
         "23",
-        "60",
         "120"
       ],
       "answer": 2,
-      "explanation": "The two intercepts are the legs of a right triangle at the origin, so the area is (1/2) x 8 x 15 = 60. The distance between the intercepts, 17, is the hypotenuse, not the area.",
-      "shortcut": "Intercepts on the axes give the legs directly: area = xy/2.",
-      "trap": "Answering 120, which forgets the half.",
+      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 8 and b = 15. Their sum is 23. Multiplying the intercepts, 120, is the area before the halving and is not what the question asks.",
+      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
+      "trap": "Answering 120, the product rather than the sum.",
       "id": "ind3-mcq-24",
       "tags": [
         "Coordinate Geometry"
@@ -42871,18 +42871,18 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.\n\nA sum of money is increased by 5%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "difficulty": "Hard",
+      "prompt": "A quantity is increased by 5%, then decreased by 20%, then increased by 50%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "35% higher",
-        "28% higher",
-        "25% higher",
-        "26% higher"
+        "35.00% higher",
+        "28.00% higher",
+        "75.00% higher",
+        "26.00% higher"
       ],
       "answer": 3,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.05 x 0.80 x 1.50 = 1.2600, which is 26% above 1. So the final amount is 26% higher than the original. Adding the percentages gives 35%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 35%, not 26%.",
+      "explanation": "Multiply the three multipliers: (1 + 5/100)(1 - 20/100)(1 + 50/100) = 63/50. A single multiplier of 63/50 is a change of 26.00%, that is 26.00% higher. Adding the three rates gives 35%, which is not the same thing, because each rate is taken on a different base.",
+      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
+      "trap": "Answering 35%, the sum of the stated rates.",
       "id": "ind3-mcq-25",
       "tags": [
         "Percentages"
@@ -43738,7 +43738,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "The panel had three months and forty applications. Reading them in the order they arrived, it had approved the first six before noticing that they were all from one department. The chair called a halt, warning against ___ .",
+      "prompt": "The panel had three months and forty applications. Reading them in the order they arrived, it had approved the first six before noticing that they were all from one department. The chair called a halt, warning against ___",
       "options": [
         "sitting on the fence",
         "throwing in the towel",
@@ -43759,7 +43759,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
-      "prompt": "The committee spent two hours on the colour of the signage and four minutes on the budget, which had already overspent by a fifth. A member who had said nothing all morning finally observed that they were ___ .",
+      "prompt": "The committee spent two hours on the colour of the signage and four minutes on the budget, which had already overspent by a fifth. A member who had said nothing all morning finally observed that they were ___",
       "options": [
         "putting the cart before the horse",
         "beating about the bush",
@@ -43864,7 +43864,7 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
-      "prompt": "The town's flood defence had been designed for a once-in-fifty-years event. It failed in the third year running, and the inquiry found the design sound. The failure was not the engineer's but the statistician's: the estimate of the risk had been ___ .",
+      "prompt": "The town's flood defence had been designed for a once-in-fifty-years event. It failed in the third year running, and the inquiry found the design sound. The failure was not the engineer's but the statistician's: the estimate of the risk had been ___",
       "options": [
         "too expensive",
         "too sanguine",

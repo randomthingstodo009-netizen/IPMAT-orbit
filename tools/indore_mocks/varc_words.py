@@ -185,7 +185,7 @@ IDIOMS = {
         {
             "prompt": "The consultants spent four months producing a report that "
                       "repeated what the staff had said in the first week. Getting it "
-                      "printed and bound, the finance officer noted drily, had ___ .",
+                      "printed and bound, the finance officer noted drily, had ___",
             "options": ["cost an arm and a leg", "cost next to nothing",
                         "paid its way", "come cheap at the price"],
             "answer": 0,
@@ -203,7 +203,7 @@ IDIOMS = {
         {
             "prompt": "For eleven months the departmental meeting had been the place "
                       "where nothing was decided. When the new secretary proposed to "
-                      "abolish it, she was, in effect, ___ .",
+                      "abolish it, she was, in effect, ___",
             "options": ["preaching to the converted", "cutting off her nose to spite "
                         "her face", "flogging a dead horse", "taking the bull by the "
                         "horns"],
@@ -223,7 +223,7 @@ IDIOMS = {
         {
             "prompt": "The bank's statement said the branch closure was 'driven by "
                       "changing customer behaviour'. Its own internal survey, released "
-                      "by mistake, showed the branch was profitable. Someone had ___ .",
+                      "by mistake, showed the branch was profitable. Someone had ___",
             "options": ["let the cat out of the bag", "put the cart before the horse",
                         "looked a gift horse in the mouth", "made a mountain out of a "
                         "molehill"],
@@ -245,7 +245,7 @@ IDIOMS = {
         {
             "prompt": "The new head of department inherited four unfunded commitments "
                       "and a staff that had not been consulted for two years. Nobody "
-                      "envied her; she had been handed ___ .",
+                      "envied her; she had been handed ___",
             "options": ["a poisoned chalice", "a blank cheque", "a fair deal",
                         "the lion's share"],
             "answer": 0,
@@ -281,7 +281,7 @@ IDIOMS = {
             "prompt": "The council approved the plan in June, withdrew it in July, "
                       "reinstated it in September and suspended it again in "
                       "November. By December nobody could say the policy had any "
-                      "direction at all: it was, as one resident put it, ___ .",
+                      "direction at all: it was, as one resident put it, ___",
             "options": ["neither here nor there", "all at sea", "a case of sour "
                         "grapes", "a bolt from the blue"],
             "answer": 1,
@@ -317,7 +317,7 @@ IDIOMS = {
             "prompt": "The panel had three months and forty applications. Reading them "
                       "in the order they arrived, it had approved the first six before "
                       "noticing that they were all from one department. The chair "
-                      "called a halt, warning against ___ .",
+                      "called a halt, warning against ___",
             "options": ["jumping to conclusions", "sitting on the fence",
                         "throwing in the towel", "resting on one's laurels"],
             "answer": 0,
@@ -335,7 +335,7 @@ IDIOMS = {
             "prompt": "The committee spent two hours on the colour of the signage and "
                       "four minutes on the budget, which had already overspent by a "
                       "fifth. A member who had said nothing all morning finally "
-                      "observed that they were ___ .",
+                      "observed that they were ___",
             "options": ["barking up the wrong tree", "making a rod for their own back",
                         "putting the cart before the horse", "beating about the bush"],
             "answer": 2,
@@ -398,7 +398,7 @@ EXTRA_COMPLETION = {
         "prompt": "The town's flood defence had been designed for a once-in-fifty-"
                   "years event. It failed in the third year running, and the inquiry "
                   "found the design sound. The failure was not the engineer's but "
-                  "the statistician's: the estimate of the risk had been ___ .",
+                  "the statistician's: the estimate of the risk had been ___",
         "options": ["too sanguine", "too conservative", "too technical",
                     "too expensive"],
         "answer": 0,

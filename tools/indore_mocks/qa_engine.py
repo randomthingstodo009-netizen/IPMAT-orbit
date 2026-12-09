@@ -566,7 +566,7 @@ def mcq_functional(p, nudge):
     }
 
 
-def mcq_rounding_chain(p, nudge):
+def mcq_rounding_chain(p, nudge, form=0):
     """A percentage chain where each step applies to the previous result."""
     # Net integer change verified by enumeration over multiples of five;
     # kept as literals so the paper is reproducible without re-running the search.
@@ -580,6 +580,85 @@ def mcq_rounding_chain(p, nudge):
     key = int(net)
     assert key != 0, (a, b, c)
     word = "higher" if key > 0 else "lower"
+    if form % 3 == 1:
+        # Three percentage chains sat in one paper with identical wording.
+        # This form asks for the money instead of the percentage, using the
+        # same three rates on a stated principal, so the working differs even
+        # though the arithmetic is related.
+        principal = [2000, 4000, 5000, 8000][p % 4]
+        final = F(principal) * factor
+        assert final.denominator == 1, (principal, factor)
+        final = int(final)
+        naive = principal + principal * (a - b + c) // 100
+        dists = []
+        for cand in (naive, principal, final + principal // 10,
+                     final + principal // 20, principal * 2):
+            if cand != final and cand > 0 and cand not in dists:
+                dists.append(cand)
+            if len(dists) == 3:
+                break
+        opts, pos = opt_set(final, dists, nudge)
+        return {
+            "topic": "Percentages",
+            "qtype": "mcq",
+            "difficulty": "Moderate",
+            "prompt": (
+                f"Rs {principal} is increased by {a}%, then decreased by {b}%, "
+                f"then increased by {c}%, and each change applies to the amount "
+                f"at the start of that step rather than to the original. What "
+                f"is the final amount, in rupees?"
+            ),
+            "options": opts,
+            "answer": pos,
+            "explanation": (
+                f"Percentages compound, so the rates cannot be added. The final "
+                f"amount is {principal} x (1 + {a}/100) x (1 - {b}/100) x "
+                f"(1 + {c}/100) = {principal} x {factor} = {final}. Adding the "
+                f"rates first gives {naive}, which ignores that each step is "
+                f"taken on a different base."
+            ),
+            "shortcut": (
+                f"Chain the multipliers {1 + a / 100}, {1 - b / 100} and "
+                f"{1 + c / 100}, then multiply by the principal once."
+            ),
+            "trap": f"Answering {naive}, from adding the rates.",
+        }
+    if form % 3 == 2:
+        # Third form: ask what single rate is equivalent to the three moves.
+        single_key = float(factor - 1) * 100
+        correct_single = f"{abs(single_key):.2f}% {word}"
+        opts, pos = opt_set(
+            correct_single,
+            [f"{abs(a - b + c):.2f}% {word}",
+             f"{abs(single_key) + 2:.2f}% {word}",
+             f"{abs(a + b + c):.2f}% higher"],
+            nudge)
+        return {
+            "topic": "Percentages",
+            "qtype": "mcq",
+            "difficulty": "Hard",
+            "prompt": (
+                f"A quantity is increased by {a}%, then decreased by {b}%, then "
+                f"increased by {c}%, each change taken on the value at that "
+                f"point. What single percentage change is equivalent to all "
+                f"three?"
+            ),
+            "options": opts,
+            "answer": pos,
+            "explanation": (
+                f"Multiply the three multipliers: (1 + {a}/100)(1 - {b}/100)"
+                f"(1 + {c}/100) = {factor}. A single multiplier of {factor} is "
+                f"a change of {single_key:.2f}%, that is {correct_single}. "
+                f"Adding the three rates gives {a - b + c}%, which is not the "
+                f"same thing, because each rate is taken on a different base."
+            ),
+            "shortcut": (
+                "Combine a chain of percentage changes by multiplying the "
+                "multipliers, never by adding the rates."
+            ),
+            "trap": f"Answering {a - b + c}%, the sum of the stated rates.",
+        }
+
     correct = f"{abs(key)}% {word}"
     naive = a - b + c
     naive_word = "higher" if naive > 0 else "lower"
@@ -845,52 +924,9 @@ def mcq_probability_urn(p, nudge):
 
 
 
-# Distinct scenario wording per item, so repeating a device five times in a
-# paper does not produce five near-identical stems.
-SCENARIOS = {
-    "Functions": [
-        "A function of a real variable satisfies f(x + y) = f(x)f(y) for all real x and y, and its value at one positive argument is given below.",
-        "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.",
-        "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.",
-        "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.",
-        "A drug's concentration follows a law in which f(x + y) = f(x)f(y); a single measurement is provided.",
-    ],
-    "Percentages": [
-        "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.",
-        "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.",
-        "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.",
-        "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.",
-        "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.",
-    ],
-    "Coordinate Geometry": [
-        "A straight line cuts both coordinate axes, meeting them at two stated points.",
-        "A chord of a circle has its endpoints on the two coordinate axes, at the distances given.",
-        "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.",
-        "A thread is stretched between a point on the x-axis and a point on the y-axis.",
-        "A ladder is placed so that it touches the two axes at the points given below.",
-    ],
-    "Statistics": [
-        "A survey records four categories; two of the four frequencies have been lost from the sheet.",
-        "A small dataset has four distinct values, and the tallies for the two largest are missing.",
-        "Two entries in a frequency table have been erased, though the totals were kept.",
-        "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.",
-        "A stock count lists four sizes; two of the quantities are unknown and must be recovered.",
-    ],
-    "Inequalities": [
-        "An inequality has a repeated linear factor, and the question asks how many whole numbers satisfy it.",
-        "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.",
-        "Find how many integers lie in the interval below and satisfy the strict inequality given.",
-        "A sign chart would settle this inequality; the question is only how many integers satisfy it.",
-        "The inequality below has a factor that can never be negative; count the integer solutions.",
-    ],
-    "Probability": [
-        "A bag of coloured counters is sampled without replacement.",
-        "A box holds two colours of bead and several are drawn at once.",
-        "A committee is formed by drawing balls from an urn without replacing them.",
-        "A drawer contains socks of two colours and a handful is taken out at once.",
-        "Tokens of two colours are mixed in a jar and some are drawn off together.",
-    ],
-}
+# (The SCENARIOS pool that lived here has been deleted. It was the source of the
+# contradictory stems described at its former call site: it prepended a second,
+# unrelated scenario to questions that already stated their own.)
 
 MCQ_GENERATORS = [mcq_functional, mcq_rounding_chain, mcq_chord_intercepts,
                   mcq_frequency_mean, mcq_inequality_repeat_root,
@@ -926,6 +962,15 @@ MCQ_BUILDERS = {
 }
 
 
+# Every prompt already emitted this run, so no generator can print one twice.
+_SEEN_PROMPTS: set[str] = set()
+
+
+def _norm_prompt(text):
+    """A prompt key that ignores whitespace and letter case only."""
+    return " ".join(str(text).split()).lower()
+
+
 def build_mcq_standalone(paper: int, count: int = 25):
     """25 standalone MCQs in the 2026 paper's proportions, not in a cycle."""
     import qa_mcq_extra as X
@@ -952,12 +997,36 @@ def build_mcq_standalone(paper: int, count: int = 25):
     for i, name in enumerate(plan):
         fn = fn_by_name[name]
         seed = paper * 11 + i * 3
-        item = fn(seed, i)
-        pool = SCENARIOS.get(item["topic"])
-        if pool:
-            k = per_shape[(paper, item["topic"])]
-            per_shape[(paper, item["topic"])] += 1
-            item["prompt"] = pool[(k + paper) % len(pool)] + "\n\n" + item["prompt"]
+        # `form` counts how many times this builder has already been used in
+        # this paper, so the nth copy is asked a different way. Without it the
+        # second and third uses printed the same question with new numbers.
+        form = per_shape[(paper, name)]
+        try:
+            item = fn(seed, i, form=form)
+        except TypeError:                      # builders with no form branch
+            item = fn(seed, i)
+        # No scenario paragraph is prepended. The SCENARIOS pool used to be
+        # glued on as a second paragraph, and the generators already write a
+        # complete stem, so what shipped was a story followed by an unrelated
+        # question: "A box holds two colours of bead and several are drawn at
+        # once" over an independent-events probability question. 33 of 270
+        # items contradicted themselves that way, and no real paper prints a
+        # preamble separated from its question by a blank line.
+        per_shape[(paper, name)] += 1
+        # Two generators sharing a row table printed the same prompt twice
+        # across the set: paper 2's percentage chain reproduced paper 1's
+        # exactly. Shift the seed until the stem is new, so a repeated prompt
+        # is impossible rather than merely unlikely.
+        for _ in range(40):
+            key = _norm_prompt(item["prompt"])
+            if key not in _SEEN_PROMPTS:
+                break
+            seed += 1
+            item = fn(seed, i)
+        else:                                    # pragma: no cover
+            raise AssertionError(
+                f"{name} cannot produce a new stem for paper {paper}")
+        _SEEN_PROMPTS.add(_norm_prompt(item["prompt"]))
         item["id"] = f"ind{paper}-mcq-{i + 1:02d}"
         item["section"] = "QA (MCQ)"
         item["qtype"] = "mcq"
