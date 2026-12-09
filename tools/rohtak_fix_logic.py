@@ -226,7 +226,7 @@ def build_replacements():
         assert len(hits) == 1, f"{question!r}: {len(hits)} options are correct {hits}"
         return make(TOPIC_BY_SET["committee"], question, options,
                     options.index(hits[0]),
-                    hits[0] + ". " + wrong_note + "\n"
+                    "The answer is " + hits[0] + ". " + wrong_note + "\n"
                     + _working(LS.COMMITTEE_PASSAGE),
                     "A committee question is decided by the clauses, not by which "
                     "option looks balanced: test each option against one clause at "

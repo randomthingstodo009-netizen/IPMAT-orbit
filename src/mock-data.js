@@ -60043,37 +60043,37 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-30": {
       "topic": "Coding",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word CHAIR is written as FKDLU. Applying the same rule, how would STORM be written?",
+      "prompt": "In a certain code, STORM is written as VXTXT. The rule is not a single uniform shift. How is MOUNT written in that code?",
       "options": [
-        "ULDKF",
-        "GLEMV",
-        "VWRUP",
-        "ZEXFO"
+        "WRZUT",
+        "PRXQW",
+        "PSZTA",
+        "JKPHM"
       ],
       "answer": 2,
-      "explanation": "C becomes F, so every letter moves 3 places forward. Applying the same shift to the letters of STORM gives VWRUP.",
-      "shortcut": "Find the shift from the first letter alone, then apply it.",
-      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "explanation": "Read the example letter by letter: S becomes V and T becomes X, so the shift grows by one place with each letter: the first moves 3 forward, the second 4, the third 5. Decoding VXTXT back gives STORM, which confirms the direction as well as the size.\nApplying that rule to MOUNT letter by letter gives PSZTA. A uniform shift fitted to S alone produces one of the other options, which is why the first letter is not enough here.",
+      "shortcut": "Test the rule on the second and fourth letters before encoding anything; a rule that only fits the first letter is the trap.",
+      "trap": "Reading the code as one uniform shift from the first pair of letters, which reproduces the example's first letter and breaks on the rest.",
       "id": "roh1-lr-30",
       "section": "LR"
     },
     "roh1-lr-31": {
       "topic": "Coding",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word PLANT is written as TPERX. Applying the same rule, how would MOUSE be written?",
+      "prompt": "In a certain code, LIGHT is written as MJEFU. The rule is not a single uniform shift. How is GRAPE written in that code?",
       "options": [
-        "XREPT",
-        "UQFSY",
-        "LHWJP",
-        "QSYWI"
+        "FQYPH",
+        "HSBQF",
+        "FQCRD",
+        "HSYNF"
       ],
       "answer": 3,
-      "explanation": "P becomes T, so every letter moves 4 places forward. Applying the same shift to the letters of MOUSE gives QSYWI.",
-      "shortcut": "Find the shift from the first letter alone, then apply it.",
-      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "explanation": "Read the example letter by letter: L and I become M and J, while G becomes E, so letters move in pairs: the first two move 1 forward and the next two move 3 back, then the pattern repeats. Decoding MJEFU back gives LIGHT, which confirms the direction as well as the size.\nApplying that rule to GRAPE letter by letter gives HSYNF. A uniform shift fitted to L alone produces one of the other options, which is why the first letter is not enough here.",
+      "shortcut": "Test the rule on the second and fourth letters before encoding anything; a rule that only fits the first letter is the trap.",
+      "trap": "Reading the code as one uniform shift from the first pair of letters, which reproduces the example's first letter and breaks on the rest.",
       "id": "roh1-lr-31",
       "section": "LR"
     },
@@ -60115,37 +60115,37 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-34": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "A man starts from his house and walks along straight roads as follows: 12 km north, 16 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 10 km east, 18 km north, 5 km west, 6 km south. He then stops. In which direction is he from his starting point?",
       "options": [
-        "21 km",
-        "28 km",
-        "19 km",
-        "20 km"
+        "east",
+        "south-east",
+        "north",
+        "north-east"
       ],
       "answer": 3,
-      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 12 km north and 16 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 144 + 256 = 20 km.",
-      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "explanation": "Resolve each leg into north-south and east-west. The north-south legs net to 12 km north and the east-west legs to 5 km east. Both components are non-zero, so the direction is north-east.",
+      "shortcut": "Add the two axes separately; the signs give the quadrant without any square roots.",
+      "trap": "Using the last leg's direction, which is where he last walked, not where he ended up.",
       "id": "roh1-lr-34",
       "section": "LR"
     },
     "roh1-lr-35": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "A man starts from his house and walks along straight roads as follows: 3 km north, 4 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 11 km north, 17 km east, 3 km south, 2 km west. He then stops. How far is he from his starting point, and in which direction?",
       "options": [
-        "7 km",
-        "4 km",
-        "6 km",
-        "5 km"
+        "23 km, south-east",
+        "16 km, north-east",
+        "18 km, north-east",
+        "17 km, north-east"
       ],
       "answer": 3,
-      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 3 km north and 4 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 9 + 16 = 5 km.",
-      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 8 km north and 15 km east, so the straight-line distance is the hypotenuse of those two perpendicular components: the square root of 64 + 225 = 17 km, in the north-east direction.",
+      "shortcut": "Cancel opposing legs first, then apply Pythagoras to what is left -- and read the direction off the signs, which the arithmetic already gave you.",
+      "trap": "Adding every distance walked gives the distance travelled, not the displacement, and the direction is the quadrant of the net legs rather than the direction of the last one.",
       "id": "roh1-lr-35",
       "section": "LR"
     },
@@ -64508,37 +64508,37 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-30": {
       "topic": "Coding",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word PLANT is written as UQFSY. Applying the same rule, how would MOUSE be written?",
+      "prompt": "In a certain code, TIGER is written as VKIGT. The rule is not a single uniform shift. How is LIGHT written in that code?",
       "options": [
-        "KGVIO",
-        "YSFQU",
-        "RTZXJ",
-        "VRGTZ"
+        "VJIKN",
+        "OLJKW",
+        "NKIJV",
+        "JGEFR"
       ],
       "answer": 2,
-      "explanation": "P becomes U, so every letter moves 5 places forward. Applying the same shift to the letters of MOUSE gives RTZXJ.",
-      "shortcut": "Find the shift from the first letter alone, then apply it.",
-      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "explanation": "Read the example letter by letter: T becomes V, so every letter moves 2 places forward. Decoding VKIGT back gives TIGER, which confirms the direction as well as the size.\nApplying that rule to LIGHT letter by letter gives NKIJV. A uniform shift fitted to T alone produces one of the other options, which is why the first letter is not enough here.",
+      "shortcut": "Test the rule on the second and fourth letters before encoding anything; a rule that only fits the first letter is the trap.",
+      "trap": "Reading the code as one uniform shift from the first pair of letters, which reproduces the example's first letter and breaks on the rest.",
       "id": "roh2-lr-30",
       "section": "LR"
     },
     "roh2-lr-31": {
       "topic": "Coding",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word STONE is written as TUPOF. Applying the same rule, how would TRAIN be written?",
+      "prompt": "In a certain code, GRASS is written as JNDOV. The rule is not a single uniform shift. How is SHEEP written in that code?",
       "options": [
-        "FOPUT",
-        "RSNMD",
-        "UVQPG",
-        "USBJO"
+        "SAHDV",
+        "PLBIM",
+        "VKHHS",
+        "VDHAS"
       ],
       "answer": 3,
-      "explanation": "S becomes T, so every letter moves 1 places forward. Applying the same shift to the letters of TRAIN gives USBJO.",
-      "shortcut": "Find the shift from the first letter alone, then apply it.",
-      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "explanation": "Read the example letter by letter: G becomes J and R becomes N, so the letters move 3 forward, then 4 back, then 3 forward again. Decoding JNDOV back gives GRASS, which confirms the direction as well as the size.\nApplying that rule to SHEEP letter by letter gives VDHAS. A uniform shift fitted to G alone produces one of the other options, which is why the first letter is not enough here.",
+      "shortcut": "Test the rule on the second and fourth letters before encoding anything; a rule that only fits the first letter is the trap.",
+      "trap": "Reading the code as one uniform shift from the first pair of letters, which reproduces the example's first letter and breaks on the rest.",
       "id": "roh2-lr-31",
       "section": "LR"
     },
@@ -64580,37 +64580,37 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-34": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "A man starts from his house and walks along straight roads as follows: 7 km north, 24 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 10 km east, 18 km north, 2 km west, 3 km south. He then stops. In which direction is he from his starting point?",
       "options": [
-        "31 km",
-        "24 km",
-        "26 km",
-        "25 km"
+        "south-east",
+        "north",
+        "east",
+        "north-east"
       ],
       "answer": 3,
-      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 7 km north and 24 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 49 + 576 = 25 km.",
-      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "explanation": "Resolve each leg into north-south and east-west. The north-south legs net to 15 km north and the east-west legs to 8 km east. Both components are non-zero, so the direction is north-east.",
+      "shortcut": "Add the two axes separately; the signs give the quadrant without any square roots.",
+      "trap": "Using the last leg's direction, which is where he last walked, not where he ended up.",
       "id": "roh2-lr-34",
       "section": "LR"
     },
     "roh2-lr-35": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "A man starts from his house and walks along straight roads as follows: 11 km north, 60 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 30 km east, 9 km north, 6 km west, 2 km south. He then stops. How far is he from his starting point, and in which direction?",
       "options": [
-        "60 km",
-        "62 km",
-        "71 km",
-        "61 km"
+        "24 km, north-east",
+        "31 km, south-east",
+        "26 km, north-east",
+        "25 km, north-east"
       ],
       "answer": 3,
-      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 11 km north and 60 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 121 + 3600 = 61 km.",
-      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 7 km north and 24 km east, so the straight-line distance is the hypotenuse of those two perpendicular components: the square root of 49 + 576 = 25 km, in the north-east direction.",
+      "shortcut": "Cancel opposing legs first, then apply Pythagoras to what is left -- and read the direction off the signs, which the arithmetic already gave you.",
+      "trap": "Adding every distance walked gives the distance travelled, not the displacement, and the direction is the quadrant of the net legs rather than the direction of the last one.",
       "id": "roh2-lr-35",
       "section": "LR"
     },
@@ -68073,37 +68073,37 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-30": {
       "topic": "Coding",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word STONE is written as UVQPG. Applying the same rule, how would TRAIN be written?",
+      "prompt": "In a certain code, PEARL is written as QCBPM. The rule is not a single uniform shift. How is MANGO written in that code?",
       "options": [
-        "VWRQH",
-        "QRMLC",
-        "VTCKP",
-        "GPQVU"
+        "NBOHP",
+        "LCMIN",
+        "NYOEP",
+        "PEOYN"
       ],
       "answer": 2,
       "explanation": "Key Concept: Read each coded expression as a chain of relationships and check the one the question asks for.\nStep-by-Step Solution: 'A # B' means A is the daughter of B, so the left-hand name is the child and the right-hand name is the parent. We want P to be the grandmother of S, i.e. a chain of two mother-links ending at P. 'S # R # P' reads: S is the daughter of R, and R is the daughter of P. That makes P the mother of R and the grandmother of S. The other options either put P at the wrong end ('P # R # S' makes P the child of R) or use @ ('S @ R # P', 'S # R @ P'), which puts a brother in the chain and breaks the grandmother relationship.\nShortcut: Grandmother needs two '#' links in a row, with P on the right: S # R # P.\nExam Trap: Picking 'P # R # S', which has the right shape but points the relationship the wrong way.",
-      "shortcut": "Find the shift from the first letter alone, then apply it.",
-      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "shortcut": "Test the rule on the second and fourth letters before encoding anything; a rule that only fits the first letter is the trap.",
+      "trap": "Reading the code as one uniform shift from the first pair of letters, which reproduces the example's first letter and breaks on the rest.",
       "id": "roh3-lr-30",
       "section": "LR"
     },
     "roh3-lr-31": {
       "topic": "Coding",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "In a certain code language every letter of a word is moved forward in the alphabet by the same fixed number of places. On that rule the word RIVER is written as ULYHU. Applying the same rule, how would LIGHT be written?",
+      "prompt": "In a certain code, FLOUR is written as HOSZX. The rule is not a single uniform shift. How is BRICK written in that code?",
       "options": [
-        "OFSBO",
-        "UHYLU",
-        "VMZIV",
-        "OLJKW"
+        "ZOEXE",
+        "MFMWH",
+        "DTKEM",
+        "DUMHQ"
       ],
       "answer": 3,
-      "explanation": "R becomes U, so every letter moves 3 places forward. Applying the same shift to the letters of LIGHT gives OLJKW.",
-      "shortcut": "Find the shift from the first letter alone, then apply it.",
-      "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+      "explanation": "Read the example letter by letter: F becomes H and L becomes O, so the shift grows by one place with each letter: the first moves 2 forward, the second 3, the third 4. Decoding HOSZX back gives FLOUR, which confirms the direction as well as the size.\nApplying that rule to BRICK letter by letter gives DUMHQ. A uniform shift fitted to F alone produces one of the other options, which is why the first letter is not enough here.",
+      "shortcut": "Test the rule on the second and fourth letters before encoding anything; a rule that only fits the first letter is the trap.",
+      "trap": "Reading the code as one uniform shift from the first pair of letters, which reproduces the example's first letter and breaks on the rest.",
       "id": "roh3-lr-31",
       "section": "LR"
     },
@@ -68145,37 +68145,37 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-34": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "A man starts from his house and walks along straight roads as follows: 28 km north, 45 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 23 km east, 26 km north, 2 km west, 6 km south. He then stops. How far is he from his starting point, and in which direction?",
       "options": [
-        "52 km",
-        "73 km",
-        "54 km",
-        "53 km"
+        "28 km, north-east",
+        "41 km, south-east",
+        "30 km, north-east",
+        "29 km, north-east"
       ],
       "answer": 3,
-      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 28 km north and 45 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 784 + 2025 = 53 km.",
-      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 20 km north and 21 km east, so the straight-line distance is the hypotenuse of those two perpendicular components: the square root of 400 + 441 = 29 km, in the north-east direction.",
+      "shortcut": "Cancel opposing legs first, then apply Pythagoras to what is left -- and read the direction off the signs, which the arithmetic already gave you.",
+      "trap": "Adding every distance walked gives the distance travelled, not the displacement, and the direction is the quadrant of the net legs rather than the direction of the last one.",
       "id": "roh3-lr-34",
       "section": "LR"
     },
     "roh3-lr-35": {
       "topic": "Direction",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "A man starts from his house and walks along straight roads as follows: 33 km south, 56 km east. He then stops. How far is he from his starting point, measured in a straight line?",
+      "prompt": "A man starts from his house and walks along straight roads as follows: 23 km north, 22 km east, 2 km south, 2 km west. He then stops. In which direction is he from his starting point?",
       "options": [
-        "64 km",
-        "66 km",
-        "89 km",
-        "65 km"
+        "south-east",
+        "east",
+        "north",
+        "north-east"
       ],
       "answer": 3,
-      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 33 km south and 56 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 1089 + 3136 = 65 km.",
-      "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-      "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+      "explanation": "Resolve each leg into north-south and east-west. The north-south legs net to 21 km north and the east-west legs to 20 km east. Both components are non-zero, so the direction is north-east.",
+      "shortcut": "Add the two axes separately; the signs give the quadrant without any square roots.",
+      "trap": "Using the last leg's direction, which is where he last walked, not where he ended up.",
       "id": "roh3-lr-35",
       "section": "LR"
     },
@@ -80868,7 +80868,7 @@ window.ORBIT_MOCK_DATA = {
         "PQSV"
       ],
       "answer": 0,
-      "explanation": "PRSV. It takes P without Q, keeps R with S, and takes V while leaving Q out. Each wrong option breaks exactly one clause, and the enumeration above shows PRSV is one of only four committees that break none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "explanation": "The answer is PRSV. It takes P without Q, keeps R with S, and takes V while leaving Q out. Each wrong option breaks exactly one clause, and the enumeration above shows PRSV is one of only four committees that break none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
       "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
       "shortcut": "Check the P/Q and V/Q clauses first: between them they eliminate most options in one pass.",
       "difficulty": "Hard",
@@ -80887,7 +80887,7 @@ window.ORBIT_MOCK_DATA = {
         "T"
       ],
       "answer": 0,
-      "explanation": "S. The rule is a pair: R and S stand or fall together, so every valid committee containing R contains S. No other candidate is forced by R -- U, for instance, appears in only one of the two committees that carry R.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "explanation": "The answer is S. The rule is a pair: R and S stand or fall together, so every valid committee containing R contains S. No other candidate is forced by R -- U, for instance, appears in only one of the two committees that carry R.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
       "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
       "shortcut": "When a question says one person is selected, look for the clause that names them together with someone else.",
       "difficulty": "Hard",
@@ -80906,7 +80906,7 @@ window.ORBIT_MOCK_DATA = {
         "S"
       ],
       "answer": 0,
-      "explanation": "Q. Exactly one of V and Q is on the committee, so V rules Q out completely. P, S and U all appear alongside V in at least one valid committee, so none of them is excluded.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "explanation": "The answer is Q. Exactly one of V and Q is on the committee, so V rules Q out completely. P, S and U all appear alongside V in at least one valid committee, so none of them is excluded.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
       "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
       "shortcut": "Read 'exactly one of' as a two-way exclusion, not as a preference for one of the pair.",
       "difficulty": "Hard",
@@ -81039,7 +81039,7 @@ window.ORBIT_MOCK_DATA = {
         "PQSU"
       ],
       "answer": 0,
-      "explanation": "QRSU. It takes Q without P, keeps R with S, and takes U without needing T. The other options each break one clause, as the enumeration above shows by listing every committee that breaks none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "explanation": "The answer is QRSU. It takes Q without P, keeps R with S, and takes U without needing T. The other options each break one clause, as the enumeration above shows by listing every committee that breaks none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
       "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
       "shortcut": "Eliminate on the exclusivity clauses first, then confirm the pairing clause last.",
       "difficulty": "Hard",
@@ -81058,7 +81058,7 @@ window.ORBIT_MOCK_DATA = {
         "1"
       ],
       "answer": 0,
-      "explanation": "3. U is on three of the four valid committees -- PTUV, QRSU and RSUV. Only PRSV leaves U out, so 3 is the count and the other values come from counting a subset or double-counting PRSV.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "explanation": "The answer is 3. U is on three of the four valid committees -- PTUV, QRSU and RSUV. Only PRSV leaves U out, so 3 is the count and the other values come from counting a subset or double-counting PRSV.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
       "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
       "shortcut": "Fix the four valid committees once, then answer every counting question from that list.",
       "difficulty": "Hard",

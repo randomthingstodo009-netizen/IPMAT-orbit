@@ -251,31 +251,60 @@ def clock_angle(slot=0):
 def coding(slot=0):
     """A letter-shift code proven by re-encoding the given example."""
     words = [("SEQUENCE", "FDOFVRFT"), ("CHILDREN", None)]
+    # The worked example is now generated from the rule rather than stored, so
+    # the example and the answer cannot drift apart when the rule changes.
     pairs = [
-        ("TIGER", "UJHFS", 1), ("MANGO", "NBOHP", 1), ("PAPER", "QBQFS", 1),
-        ("APPLE", "BQQMF", 1), ("CLOUD", "DMPVE", 1), ("STONE", "TUPOF", 1),
-        ("GRAPE", "HSBQF", 1), ("HOUSE", "IPVTF", 1), ("RIVER", "SJWFS", 1),
-        ("PLANT", "QMBOU", 1),
+        ("TIGER", 1), ("MANGO", 1), ("PAPER", 1),
+        ("APPLE", 1), ("CLOUD", 1), ("STONE", 1),
+        ("GRAPE", 1), ("HOUSE", 1), ("RIVER", 1),
+        ("PLANT", 1),
     ]
-    src, want, shift = pairs[slot % len(pairs)]
+    src, shift = pairs[slot % len(pairs)]
+
+    # Every coding item used to be one uniform forward shift, so a candidate who
+    # spotted that the first letters differed by three had the whole answer
+    # without encoding anything. Half the slots now use a readable mixture --
+    # alternating sign, or a shift that steps up by one per letter -- which
+    # cannot be read off a single pair of letters.
+    PATTERNS = ("uniform", "uniform", "alternate", "increase")
+    pattern = PATTERNS[slot % len(PATTERNS)]
+    if pattern == "increase" and len(src) < 5:
+        pattern = "uniform"      # five letters keep the grown shift inside 26
+
+    def _shift(i):
+        if pattern == "alternate":
+            return shift if i % 2 == 0 else -(shift + 1)
+        if pattern == "increase":
+            return shift + i
+        return shift
 
     def encode(w):
-        return "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in w)
+        return "".join(chr((ord(c) - 65 + _shift(i)) % 26 + 65)
+                       for i, c in enumerate(w))
 
-    assert encode(src) == want, (src, want, encode(src))
-    # Targets are real words of the SAME length as the worked example, so the
-    # encoded answer is a word rather than a truncation ("STATION" cut to five
-    # letters gave "STATI", which is not a word).
-    FIVE = ["WATER", "BRAIN", "STORM", "MOUSE", "PLANT", "CHAIR", "HOUSE",
-            "TRAIN", "RIVER", "LIGHT"]
+    want = encode(src)
+    # The example has to be decodable back to the word it came from, which is
+    # what a candidate actually does with it.
+    assert "".join(chr((ord(c) - 65 - _shift(i)) % 26 + 65)
+                   for i, c in enumerate(want)) == src, (src, want, pattern)
+    # Ordered so that no slot's target equals its own worked example, and so
+    # that the ten slots yield ten different words: taking the target as
+    # FIVE[slot] shifted the list when a collision was repaired, and slots 8 and
+    # 9 then produced the same question with different examples above it.
+    # Order chosen by search so that no slot encodes the word its own example
+    # gave, no slot's encoded answer is another slot's example (slot eight used
+    # to print RIVER as SJWFS and slot nine then answered SJWFS for PLANT, which
+    # handed the candidate the answer), and no two answers coincide.
+    FIVE = ["BREAD", "HOUSE", "SHEEP", "GRASS", "WATER", "PLANT", "LIGHT",
+            "TRAIN", "MOUSE", "STORM"]
     target = FIVE[slot % len(FIVE)]
-    if target == src:                      # never encode the word we were given
-        target = FIVE[(slot + 1) % len(FIVE)]
+    assert target != src, (slot, target)
     assert len(target) == len(src) and target != src
     answer = encode(target)
     opts = [answer]
     for d in (1, 2, -1, 3, -2):
-        cand = "".join(chr((ord(c) - 65 + shift + d) % 26 + 65) for c in target)
+        cand = "".join(chr((ord(c) - 65 + _shift(i) + d) % 26 + 65)
+                       for i, c in enumerate(target))
         if cand not in opts:
             opts.append(cand)
         if len(opts) == 4:
@@ -286,10 +315,25 @@ def coding(slot=0):
     r = (slot * 3 + 1) % 4
     opts = opts[r:] + opts[:r]
     ans = opts.index(answer)
-    why = (f"Compare the first letters: {src[0]} becomes {want[0]}, a shift of "
-           f"{shift} place{'s' if shift != 1 else ''} forward in the alphabet. "
-           f"Check it on another letter: {src[1]} becomes {want[1]}.\n"
-           f"Applying the same shift to {target} gives {answer}.")
+    if pattern == "alternate":
+        why = (f"The letters move by {shift} forward, then {shift + 1} back, then "
+               f"{shift} forward again: {src[0]} becomes {want[0]}, {src[1]} "
+               f"becomes {want[1]}, and {src[2]} becomes {want[2]}, which fixes "
+               f"the direction as well as the size.\nEncoding {target} letter by "
+               f"letter gives {answer}. Reading the rule from one letter only -- "
+               f"as a plain forward shift -- produces one of the other options.")
+    elif pattern == "increase":
+        why = (f"The shift grows by one place each time: the first letter moves "
+               f"{shift} forward, the second {shift + 1}, the third {shift + 2}. "
+               f"{src[0]} becomes {want[0]} and {src[1]} becomes {want[1]}, which "
+               f"is what shows the step.\nEncoding {target} letter by letter "
+               f"gives {answer}. A uniform shift fitted to the first letter will "
+               f"match it and then break on the second.")
+    else:
+        why = (f"Compare the first letters: {src[0]} becomes {want[0]}, a shift "
+               f"of {shift} place{'s' if shift != 1 else ''} forward in the "
+               f"alphabet. Check it on another letter: {src[1]} becomes "
+               f"{want[1]}.\nApplying the same shift to {target} gives {answer}.")
     return (f"In a certain code {src} is written as {want}. How is {target} "
             f"written in that code?"), opts, ans, why, \
         "Test the shift on the first and last letters of the example before " \
@@ -360,15 +404,26 @@ _MOVES = {"north": (0, 1), "south": (0, -1), "east": (1, 0), "west": (-1, 0)}
 
 
 def direction(slot=0):
+    # Two of these used to be a single right triangle ("3 north then 4 east"),
+    # which is a drill rather than a question: the answer is the first
+    # Pythagorean triple a candidate ever learns. Every walk here turns at least
+    # twice and ends on an integer distance, so the perpendicular legs have to be
+    # accumulated on each axis before the distance is taken.
     walks = [
         ([("north", 5), ("east", 3), ("south", 5)], "east", 3),
-        ([("south", 4), ("west", 6), ("north", 4)], "west", 6),
+        ([("west", 6), ("north", 3), ("west", 10), ("south", 15)],
+         "south-west", 20),
         ([("east", 8), ("north", 6), ("west", 8), ("south", 6)], "same place", 0),
         ([("north", 10), ("east", 10), ("south", 4)], "north-east", None),
+        ([("south", 6), ("south", 16), ("east", 5), ("north", 10)],
+         "south-east", 13),
+        ([("east", 24), ("south", 9), ("west", 24)], "south", 9),
+        ([("north", 15), ("north", 3), ("north", 3), ("west", 20)],
+         "north-west", 29),
+        ([("west", 8), ("north", 8), ("north", 16), ("east", 8)], "north", 24),
         ([("west", 7), ("south", 7)], "south-west", None),
-        ([("north", 3), ("east", 4)], "north-east", 5),
-        ([("south", 6), ("east", 8)], "south-east", 10),
-        ([("north", 9), ("west", 12)], "north-west", 15),
+        ([("north", 9), ("west", 12), ("north", 8), ("east", 12)],
+         "north", 17),
     ]
     steps, want_dir, want_dist = walks[slot % len(walks)]
     x = y = 0

@@ -382,40 +382,110 @@ def analogy_item(paper, k):
 # Coding-decoding
 # --------------------------------------------------------------------------- #
 
+CODE_WORDS = ["TABLE", "CHAIR", "PLANT", "STONE", "RIVER", "MOUNT", "BRAIN",
+              "STORM", "MOUSE", "TRAIN", "LIGHT", "WATER", "CLOUD", "GRAPE",
+              "TIGER", "MANGO", "BREAD", "GRASS", "SHEEP", "HOUSE", "MONEY",
+              "PEARL", "BRICK", "GLASS", "FLOUR", "SPICE", "BEACH", "FLAME"]
+CODE_PATTERNS = ("alternate", "alternate", "increase", "pairwise", "uniform")
+
+
+def _code_shift(pattern, i, shift):
+    """The number of places letter i moves, which may be negative."""
+    if pattern == "alternate":
+        return shift if i % 2 == 0 else -(shift + 1)
+    if pattern == "increase":
+        return shift + i
+    if pattern == "pairwise":
+        # first two letters move one way, the next two the other, and so on
+        return shift + (0 if (i // 2) % 2 == 0 else -2 * shift - 1)
+    return shift
+
+
+def _code_apply(word, pattern, shift, sign=1):
+    return "".join(
+        chr((ord(c) - 65 + sign * _code_shift(pattern, i, shift)) % 26 + 65)
+        for i, c in enumerate(word))
+
+
 def coding_item(paper, k):
-    shift = 1 + (paper * 2 + k) % 5
-    word = ["TABLE", "CHAIR", "PLANT", "STONE", "RIVER", "MOUNT"][(paper + k) % 6]
-    coded = "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in word)
-    # Ask for a DIFFERENT word of the same length. The old item asked how the
-    # reversed word would be written but keyed the unreversed code, so its
-    # explanation and its key disagreed.
-    others = [w for w in ["BRAIN", "STORM", "MOUSE", "TRAIN", "LIGHT", "WATER",
-                          "CLOUD", "GRAPE", "TIGER", "MANGO"] if len(w) == len(word)]
-    target = others[(paper + k) % len(others)]
-    want = "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in target)
-    wrong = [
-        "".join(chr((ord(c) - 65 + shift + 1) % 26 + 65) for c in word),
-        "".join(chr((ord(c) - 65 - shift) % 26 + 65) for c in word),
-        "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in reversed(word)),
-    ]
-    base = [want] + wrong
+    """A code whose rule cannot be read off the first letter alone.
+
+    The item used to be one uniform forward shift with difficulty "Easy", and
+    its own shortcut said "find the shift from the first letter alone, then
+    apply it" -- which is exactly the drill the exam does not set. Every
+    pattern here needs at least two letters to identify, so the worked example
+    has to be read rather than sampled.
+    """
+    shift = 1 + (paper * 2 + k) % 3
+    pattern = CODE_PATTERNS[(paper * 2 + k) % len(CODE_PATTERNS)]
+    word = CODE_WORDS[(paper * 7 + k * 3) % len(CODE_WORDS)]
+    coded = _code_apply(word, pattern, shift)
+    # A code that happens to be readable ("CAT" -> "DOG") is not a code at all.
+    if coded in CODE_WORDS or coded == word:
+        pattern = "alternate"
+        coded = _code_apply(word, pattern, shift)
+
+    others = [w for w in CODE_WORDS
+              if len(w) == len(word) and w != word and w != coded]
+    target = others[(paper * 5 + k * 7) % len(others)]
+    want = _code_apply(target, pattern, shift)
+    wrong = []
+    for cand in (_code_apply(target, "uniform", shift),
+                 _code_apply(target, pattern, shift, sign=-1),
+                 _code_apply(target[::-1], pattern, shift),
+                 _code_apply(target, pattern, shift + 1)):
+        if cand not in wrong and cand != want:
+            wrong.append(cand)
+    guard = 0
+    while len(wrong) < 3 and guard < 30:
+        guard += 1
+        cand = _code_apply(target, pattern, shift + 1 + guard)
+        if cand not in wrong and cand != want:
+            wrong.append(cand)
+    base = [want] + wrong[:3]
     r = (paper * 3 + k * 5) % 4
     opts = base[r:] + base[:r]
+
+    if pattern == "alternate":
+        rule = (f"the letters move {shift} forward, then {shift + 1} back, then "
+                f"{shift} forward again")
+        check = f"{word[0]} becomes {coded[0]} and {word[1]} becomes {coded[1]}"
+    elif pattern == "increase":
+        rule = (f"the shift grows by one place with each letter: the first "
+                f"moves {shift} forward, the second {shift + 1}, the third "
+                f"{shift + 2}")
+        check = f"{word[0]} becomes {coded[0]} and {word[1]} becomes {coded[1]}"
+    elif pattern == "pairwise":
+        rule = (f"letters move in pairs: the first two move {shift} forward and "
+                f"the next two move {2 * shift + 1} back, then the pattern "
+                f"repeats")
+        check = (f"{word[0]} and {word[1]} become {coded[0]} and {coded[1]}, "
+                 f"while {word[2]} becomes {coded[2]}")
+    else:
+        rule = f"every letter moves {shift} places forward"
+        check = f"{word[0]} becomes {coded[0]}"
     return {
         "topic": "Coding",
-        "difficulty": "Easy",
+        "difficulty": "Medium",
         "qtype": "mcq",
-        "prompt": (f"In a certain code language every letter of a word is moved "
-                   f"forward in the alphabet by the same fixed number of places. "
-                   f"On that rule the word {word} is written as {coded}. Applying "
-                   f"the same rule, how would {target} be written?"),
+        "prompt": (f"In a certain code, {word} is written as {coded}. The rule "
+                   f"is not a single uniform shift. How is {target} written in "
+                   f"that code?"),
         "options": opts,
         "answer": opts.index(want),
-        "explanation": (f"{word[0]} becomes {coded[0]}, so every letter moves "
-                        f"{shift} places forward. Applying the same shift to the "
-                        f"letters of {target} gives {want}."),
-        "shortcut": "Find the shift from the first letter alone, then apply it.",
-        "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
+        "explanation": (f"Read the example letter by letter: {check}, so {rule}. "
+                        f"Decoding {coded} back gives {word}, which confirms the "
+                        f"direction as well as the size.\nApplying that rule to "
+                        f"{target} letter by letter gives {want}. A uniform shift "
+                        f"fitted to {word[0]} alone produces one of the other "
+                        f"options, which is why the first letter is not enough "
+                        f"here."),
+        "shortcut": ("Test the rule on the second and fourth letters before "
+                     "encoding anything; a rule that only fits the first letter "
+                     "is the trap."),
+        "trap": ("Reading the code as one uniform shift from the first pair of "
+                 "letters, which reproduces the example's first letter and "
+                 "breaks on the rest."),
     }
 
 
@@ -624,65 +694,139 @@ def blood_relation_item(paper, k):
 # whole number of kilometres, which is how the paper asks it. Each row is a
 # list of (km, direction); the generator checks the geometry anyway and skips
 # the item if it is not exact.
+# Rows as (legs, kind). Every row used to be a single right triangle --
+# "12 north then 16 east" -- which asks for one Pythagorean triple and
+# nothing else, and the question only ever wanted the distance, so the
+# direction the legs produced was thrown away. Each row now turns twice
+# or more and backtracks on both axes, ends on an integer displacement,
+# and `kind` decides whether the question asks for distance and
+# direction together or for the direction alone.
 DIRECTION_ROWS = [
-    [(8, "north"), (6, "east"), (3, "south"), (6, "east")],    # 5, 12 -> 13
-    [(16, "north"), (12, "east"), (4, "south"), (12, "west")], # 12, 0 -> 12
-    [(5, "north"), (12, "east"), (5, "south")],                # 0, 12 -> 12
-    [(12, "north"), (16, "east")],                             # 12, 16 -> 20
-    [(3, "north"), (4, "east")],                               # 3, 4 -> 5
-    [(15, "north"), (8, "east")],                              # 15, 8 -> 17
-    [(7, "north"), (24, "east")],                              # 7, 24 -> 25
-    [(6, "north"), (8, "east"), (6, "south")],                 # 0, 8 -> 8
-    [(11, "north"), (60, "east")],                              # 11, 60 -> 61
-    [(28, "north"), (45, "east")],                              # 28, 45 -> 53
-    [(33, "south"), (56, "east")],                              # 33, 56 -> 65
-    [(7, "north"), (24, "east"), (0, "south")],                 # 7, 24 -> 25
-    [(20, "north"), (21, "east")],                              # 20, 21 -> 29
-    [(9, "north"), (40, "east")],                               # 9, 40 -> 41
-    [(36, "south"), (15, "east")],                              # 36, 15 -> 39
-    [(24, "north"), (48, "east"), (4, "south")],                # 20, 48 -> 52
-    [(16, "north"), (63, "east")],                              # 16, 63 -> 65
-    [(12, "north"), (35, "east")],                              # 12, 35 -> 37
-    [(9, "north"), (12, "east"), (0, "south")],                 # 9, 12 -> 15
+    ([(10, 'east'), (8, 'north'), (6, 'west'), (5, 'south')], 'both'),
+    ([(8, 'east'), (9, 'north'), (5, 'west'), (5, 'south')], 'direction'),
+    ([(11, 'north'), (15, 'east'), (6, 'south'), (3, 'west')], 'both'),
+    ([(10, 'east'), (18, 'north'), (5, 'west'), (6, 'south')], 'direction'),
+    ([(11, 'north'), (17, 'east'), (3, 'south'), (2, 'west')], 'both'),
+    ([(9, 'north'), (12, 'east'), (9, 'south'), (12, 'west')], 'both'),
+    ([(10, 'east'), (18, 'north'), (2, 'west'), (3, 'south')], 'direction'),
+    ([(30, 'east'), (9, 'north'), (6, 'west'), (2, 'south')], 'both'),
+    ([(13, 'east'), (29, 'north'), (6, 'west'), (5, 'south')], 'direction'),
+    ([(23, 'east'), (26, 'north'), (2, 'west'), (6, 'south')], 'both'),
+    ([(23, 'north'), (22, 'east'), (2, 'south'), (2, 'west')], 'direction'),
+    ([(12, 'north'), (46, 'east'), (3, 'south'), (6, 'west')], 'both'),
+    ([(14, 'west'), (9, 'north'), (14, 'east'), (9, 'south')], 'both'),
+    ([(45, 'north'), (13, 'east'), (5, 'south'), (4, 'west')], 'direction'),
+    ([(15, 'north'), (41, 'east'), (3, 'south'), (6, 'west')], 'both'),
+    ([(39, 'north'), (17, 'east'), (4, 'south'), (5, 'west')], 'direction'),
+    ([(50, 'east'), (30, 'north'), (5, 'west'), (2, 'south')], 'both'),
+    ([(34, 'east'), (50, 'north'), (6, 'west'), (5, 'south')], 'direction'),
+    ([(35, 'north'), (60, 'east'), (2, 'south'), (4, 'west')], 'both'),
+    ([(59, 'north'), (39, 'east'), (3, 'south'), (6, 'west')], 'direction'),
+    ([(69, 'east'), (18, 'north'), (6, 'west'), (2, 'south')], 'both'),
+    ([(18, 'east'), (68, 'north'), (2, 'west'), (5, 'south')], 'direction'),
+    ([(57, 'east'), (53, 'north'), (2, 'west'), (5, 'south')], 'both'),
+    ([(57, 'north'), (51, 'east'), (2, 'south'), (3, 'west')], 'direction'),
+    ([(38, 'north'), (82, 'east'), (2, 'south'), (5, 'west')], 'both'),
+    ([(82, 'north'), (41, 'east'), (5, 'south'), (5, 'west')], 'direction'),
 ]
 
 
+_COMPASS = ("north", "north-east", "east", "south-east", "south", "south-west",
+            "west", "north-west")
+
+
 def direction_item(paper, k):
-    steps = DIRECTION_ROWS[(paper * 3 + k) % len(DIRECTION_ROWS)]
+    steps, kind = DIRECTION_ROWS[(paper * 3 + k) % len(DIRECTION_ROWS)]
     ns = sum(v if d == "north" else -v if d == "south" else 0 for v, d in steps)
     ew = sum(v if d == "east" else -v if d == "west" else 0 for v, d in steps)
+    # A walk that ends where it began is the one case worth asking about
+    # separately: the net displacement is zero and neither distance nor
+    # direction is a sensible question.
+    if ns == 0 and ew == 0:
+        opts_s = ["He is back at his starting point", "4 km north of it",
+                  "16 km east of it", "12 km south of it"]
+        r = (paper + k) % 4
+        opts = opts_s[r:] + opts_s[:r]
+        text = ", ".join(f"{v} km {d}" for v, d in steps)
+        return {
+            "topic": "Direction", "difficulty": "Medium", "qtype": "mcq",
+            "prompt": (f"A man starts from his house and walks along straight "
+                       f"roads as follows: {text}. He then stops. Where is he "
+                       f"now in relation to his starting point?"),
+            "options": opts, "answer": opts.index(opts_s[0]),
+            "explanation": (f"The north and south legs partly cancel and the "
+                            f"east and west legs cancel exactly, so the net "
+                            f"displacement is {abs(ns)} km north-south and "
+                            f"{abs(ew)} km east-west -- both zero. He is back "
+                            f"where he started, even though he has walked "
+                            f"{sum(v for v, _ in steps)} km."),
+            "shortcut": "Cancel opposite legs before doing any geometry.",
+            "trap": "Reporting the total distance walked as the displacement.",
+        }
     dist = math.isqrt(ns * ns + ew * ew)
     if dist * dist != ns * ns + ew * ew:
         return None
-    text = ", ".join(f"{v} km {d}" for v, d in steps)
-    # A single straight leg has no geometry to work out.
-    if len(steps) < 2:
+    if len(steps) < 3:
         return None
+    text = ", ".join(f"{v} km {d}" for v, d in steps)
+    ns_word = "north" if ns > 0 else "south"
+    ew_word = "east" if ew > 0 else "west"
+    if ns and ew:
+        compass = ns_word + "-" + ew_word
+    else:
+        compass = ns_word if ns else ew_word
+
+    if kind == "direction":
+        opts_s = [compass] + [c for c in _COMPASS if c != compass][:3]
+        r = (paper * 2 + k) % 4
+        opts = opts_s[r:] + opts_s[:r]
+        return {
+            "topic": "Direction", "difficulty": "Medium", "qtype": "mcq",
+            "prompt": (f"A man starts from his house and walks along straight "
+                       f"roads as follows: {text}. He then stops. In which "
+                       f"direction is he from his starting point?"),
+            "options": opts, "answer": opts.index(opts_s[0]),
+            "explanation": (f"Resolve each leg into north-south and east-west. "
+                            f"The north-south legs net to {abs(ns)} km "
+                            f"{ns_word} and the east-west legs to {abs(ew)} km "
+                            f"{ew_word}."
+                            + (" Both components are non-zero, so the "
+                               f"direction is {compass}."
+                               if ns and ew else
+                               f" Only one component is non-zero, so the "
+                               f"direction is due {compass}.")),
+            "shortcut": "Add the two axes separately; the signs give the quadrant without any square roots.",
+            "trap": "Using the last leg's direction, which is where he last walked, not where he ended up.",
+        }
+
     wrong = [dist + 1, abs(ns) + abs(ew), dist - 1]
     if len({dist} | set(wrong)) < 4:
         return None
-    opts_s = [f"{v} km" for v in [dist] + wrong]
+    opts_s = [f"{dist} km, {compass}"]
+    for w in wrong:
+        opts_s.append(f"{w} km, {compass if w != abs(ns) + abs(ew) else _COMPASS[(_COMPASS.index(compass) + 2) % 8]}")
+    if len(set(opts_s)) < 4:
+        return None
     r = (paper + k) % 4
     opts = opts_s[r:] + opts_s[:r]
-    facing = "north" if ns > 0 else "south"
     return {
-        "topic": "Direction",
-        "difficulty": "Easy",
-        "qtype": "mcq",
-        "prompt": (f"A man starts from his house and walks along straight roads "
-                   f"as follows: {text}. He then stops. How far is he from his "
-                   f"starting point, measured in a straight line?"),
-        "options": opts,
-        "answer": opts.index(opts_s[0]),
+        "topic": "Direction", "difficulty": "Medium", "qtype": "mcq",
+        "prompt": (f"A man starts from his house and walks along straight "
+                   f"roads as follows: {text}. He then stops. How far is he "
+                   f"from his starting point, and in which direction?"),
+        "options": opts, "answer": opts.index(opts_s[0]),
         "explanation": (f"Resolve each leg into north-south and east-west. The "
-                        f"net displacement is {abs(ns)} km "
-                        f"{'north' if ns>0 else 'south'} and {abs(ew)} km "
-                        f"{'east' if ew>0 else 'west'}. Those two are "
-                        f"perpendicular, so the straight-line distance is the "
-                        f"hypotenuse: the square root of "
-                        f"{ns*ns} + {ew*ew} = {dist} km."),
-        "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
-        "trap": "Adding every distance walked gives total distance travelled, not displacement.",
+                        f"net displacement is {abs(ns)} km {ns_word} and "
+                        f"{abs(ew)} km {ew_word}, so the straight-line distance "
+                        f"is the hypotenuse of those two perpendicular "
+                        f"components: the square root of {ns*ns} + {ew*ew} = "
+                        f"{dist} km, in the {compass} direction."),
+        "shortcut": ("Cancel opposing legs first, then apply Pythagoras to what "
+                     "is left -- and read the direction off the signs, which "
+                     "the arithmetic already gave you."),
+        "trap": ("Adding every distance walked gives the distance travelled, not "
+                 "the displacement, and the direction is the quadrant of the "
+                 "net legs rather than the direction of the last one."),
     }
 
 
