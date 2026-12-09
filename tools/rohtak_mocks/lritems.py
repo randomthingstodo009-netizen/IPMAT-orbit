@@ -158,31 +158,63 @@ def series_item(paper, k):
 # Letter series
 # --------------------------------------------------------------------------- #
 
-LETTER_ROWS = [
-    ("skip1", 1), ("skip2", 2), ("skip3", 3), ("skip1", 4), ("skip2", 5),
-]
+# (name, first gap, growth in the gap). The generator used five rows with four
+# distinct starting offsets, so it could only ever produce four different
+# questions -- not enough for three papers once duplicates are excluded. The
+# gaps now run 1..5 and grow 0..3, which is fifteen rules over five starting
+# positions: plenty, and every one of them stays inside the alphabet.
+LETTER_ROWS: list = []   # superseded; kept for imports that reference it
 
 
 def letter_series_item(paper, k):
-    kind, off = LETTER_ROWS[(paper * 2 + k) % len(LETTER_ROWS)]
-    skip = int(kind[-1])
-    start = 1 + (paper + k) % 5
-    idx, step = start, off
+    """A letter series where the gap itself changes by a constant amount.
+
+    The gap grows rather than stays fixed, so the answer cannot be read off by
+    adding the same number five times. A constant gap (the old "flat" row) was
+    both trivial and a giveaway, so it is gone. Start positions, first gaps and
+    growth of the gap all vary, and any run that would leave the alphabet is
+    rejected rather than wrapped around.
+    """
+    growth = 1 + (paper + k // 7) % 3         # 1, 2 or 3
+    first = 1 + (paper * 2 + k // 3) % 4      # first gap
+    start = 1 + k % 8                          # where in the alphabet
+    length = 4 + k % 2                         # four or five terms before the blank
+    idx, step = start, first
     letters = []
-    for _ in range(5):
+    for _ in range(length):
         if idx > 26:
             return None
         letters.append(chr(ord("A") + idx - 1))
         idx += step
-        step += skip
+        # The gap always grows. A constant gap makes the item a counting drill
+        # and gives itself away in the first two terms.
+        step += growth
     if idx > 26:
         return None
     nxt = chr(ord("A") + idx - 1)
-    wrong = [chr(ord(nxt) + 1), chr(ord(nxt) - 1), chr(ord(nxt) + 2)]
+    # Distractors are the plausible mis-readings: the gap never growing again,
+    # the growth applied twice, and an off-by-one. They are clamped to the
+    # alphabet, because stepping past Z produced characters like '[' as an
+    # "option", which no candidate should ever see.
+    def letter(shift):
+        pos = min(26, max(1, ord(nxt) - 64 + shift))
+        return chr(ord("A") + pos - 1)
+
+    # Clamping alone is not enough: near the end of the alphabet two shifts can
+    # clamp to the same letter, and the item would offer "Z" twice. Collect
+    # distinct letters, widening the search if the alphabet runs out.
+    wrong = []
+    for shift in (1, -1, 2, -2):
+        c = letter(shift)
+        if c != nxt and c not in wrong:
+            wrong.append(c)
+        if len(wrong) == 3:
+            break
+    if len(wrong) < 3:
+        return None
     opts = [nxt] + wrong
-    shift = (paper + k) % 4
-    base = opts
-    opts = base[shift:] + base[:shift]
+    r = (paper * 2 + k * 3) % 4
+    opts = opts[r:] + opts[:r]
     return {
         "topic": "Series",
         "difficulty": "Easy",
@@ -192,9 +224,12 @@ def letter_series_item(paper, k):
                    "comes next.\n\n" + ", ".join(letters) + ", ___"),
         "options": opts,
         "answer": opts.index(nxt),
-        "explanation": f"The gaps between the letters grow by {skip} each time.",
+        "explanation": (f"Number the letters: {', '.join(str(ord(c) - 64) for c in letters)}. "
+                        f"The gaps widen by {growth} each step, and the next "
+                        f"letter is {nxt}."),
         "shortcut": "Convert the letters to positions and read them as a number series.",
-        "trap": "The gap is not constant; it widens, which rules out the simple +skip answer.",
+        "trap": f"The gap is not constant; it widens by {growth}, which rules out "
+                f"the simple repeated addition most candidates try first.",
     }
 
 
@@ -232,22 +267,43 @@ ANALOGY_PAIRS = {
 
 
 def analogy_item(paper, k):
+    """A stated pair, and four candidate pairs of which one keeps its relation.
+
+    The stem pair is deliberately NOT one of the options. The earlier version
+    used the stem pair itself as the key, so "The pair 'war : famine' ... choose
+    the pair related in the same way" offered "war : famine" as an answer -- the
+    item gave itself away without asking the candidate to see the relation at
+    all. The key must be a second, different pair of the same kind.
+    """
     kind = ANALOGY_ROWS[(paper + k) % len(ANALOGY_ROWS)][0]
     pairs = ANALOGY_PAIRS.get(kind)
-    if not pairs:
+    if not pairs or len(pairs) < 2:
         return None
     a, b = pairs[(paper * 11 + k * 7) % len(pairs)]
-    # distractors use a different relation, so the relation is what decides
+    # the key: a different pair from the SAME relation
+    j = (pairs.index((a, b)) + 1) % len(pairs)
+    ka, kb = pairs[j]
+    correct = f"{ka} : {kb}"
+    # never let the stem pair, or its mirror, appear as an option at all
+    banned = {f"{a} : {b}", f"{b} : {a}"}
+    for x, y in pairs:
+        banned.add(f"{x} : {y}")
     others = []
-    for other_kind, other_pairs in ANALOGY_PAIRS.items():
+    for other_kind in sorted(ANALOGY_PAIRS):
         if other_kind == kind:
             continue
-        others.append(other_pairs[(paper + k + len(others)) % len(other_pairs)])
+        cand_pairs = ANALOGY_PAIRS[other_kind]
+        x, y = cand_pairs[(paper + k + len(others)) % len(cand_pairs)]
+        pair = f"{x} : {y}"
+        if pair in banned or f"{y} : {x}" in banned:
+            continue
+        banned.add(pair)
+        others.append(pair)
+        if len(others) == 3:
+            break
     if len(others) < 3:
         return None
-    distractors = [f"{x} : {y}" for x, y in others[:3]]
-    correct = f"{a} : {b}"
-    base = [correct] + distractors
+    base = [correct] + others[:3]
     shift = (paper * 2 + k * 5) % 4
     opts = base[shift:] + base[:shift]
     label = {"part": "is a part of", "whole": "contains", "cause": "causes",
@@ -275,13 +331,20 @@ def coding_item(paper, k):
     shift = 1 + (paper * 2 + k) % 5
     word = ["TABLE", "CHAIR", "PLANT", "STONE", "RIVER", "MOUNT"][(paper + k) % 6]
     coded = "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in word)
+    # Ask for a DIFFERENT word of the same length. The old item asked how the
+    # reversed word would be written but keyed the unreversed code, so its
+    # explanation and its key disagreed.
+    others = [w for w in ["BRAIN", "STORM", "MOUSE", "TRAIN", "LIGHT", "WATER",
+                          "CLOUD", "GRAPE", "TIGER", "MANGO"] if len(w) == len(word)]
+    target = others[(paper + k) % len(others)]
+    want = "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in target)
     wrong = [
         "".join(chr((ord(c) - 65 + shift + 1) % 26 + 65) for c in word),
         "".join(chr((ord(c) - 65 - shift) % 26 + 65) for c in word),
         "".join(chr((ord(c) - 65 + shift) % 26 + 65) for c in reversed(word)),
     ]
-    base = [coded] + wrong
-    r = (paper + k) % 4
+    base = [want] + wrong
+    r = (paper * 3 + k * 5) % 4
     opts = base[r:] + base[:r]
     return {
         "topic": "Coding",
@@ -290,13 +353,12 @@ def coding_item(paper, k):
         "prompt": (f"In a certain code language every letter of a word is moved "
                    f"forward in the alphabet by the same fixed number of places. "
                    f"On that rule the word {word} is written as {coded}. Applying "
-                   f"the same rule, how would {word[::-1]} be written?"),
+                   f"the same rule, how would {target} be written?"),
         "options": opts,
-        "answer": opts.index(coded),
+        "answer": opts.index(want),
         "explanation": (f"{word[0]} becomes {coded[0]}, so every letter moves "
                         f"{shift} places forward. Applying the same shift to the "
-                        f"letters of {word[::-1]} gives {coded} reversed, which is "
-                        f"the same string."),
+                        f"letters of {target} gives {want}."),
         "shortcut": "Find the shift from the first letter alone, then apply it.",
         "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
     }

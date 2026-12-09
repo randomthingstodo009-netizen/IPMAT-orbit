@@ -280,7 +280,12 @@ def coding(slot=0):
             opts.append(cand)
         if len(opts) == 4:
             break
-    ans = 0
+    # Rotating the key is not cosmetic: with ans fixed at 0 a candidate who
+    # picks A on all ten coding items scored full marks, which makes the
+    # section measure nothing.
+    r = (slot * 3 + 1) % 4
+    opts = opts[r:] + opts[:r]
+    ans = opts.index(answer)
     why = (f"Compare the first letters: {src[0]} becomes {want[0]}, a shift of "
            f"{shift} place{'s' if shift != 1 else ''} forward in the alphabet. "
            f"Check it on another letter: {src[1]} becomes {want[1]}.\n"
@@ -450,7 +455,9 @@ def series(slot=0):
             opts.append(str(cand))
         if len(opts) == 4:
             break
-    ans = 0
+    r = (slot * 3 + 2) % 4
+    opts = opts[r:] + opts[:r]
+    ans = opts.index(str(nxt))
     why = (f"The rule is that each term is obtained by the previous term's "
            f"pattern: {name}.\n"
            f"Written out, the series is {', '.join(str(t) for t in terms)} and the next "

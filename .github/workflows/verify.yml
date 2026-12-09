@@ -94,6 +94,13 @@ jobs:
       - name: The other seven mocks match their own paper
         run: python3 tools/paper_standard.py
 
+      # Shape gates count things; they cannot see that three quarters of the
+      # answer key sits on option A, that an analogy offers its own stem as the
+      # answer, or that a "correct this sentence" item has nothing to correct.
+      # Every one of those shipped while all thirteen other gates were green.
+      - name: The Rohtak mocks have no content faults
+        run: python3 tools/rohtak_content.py
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.

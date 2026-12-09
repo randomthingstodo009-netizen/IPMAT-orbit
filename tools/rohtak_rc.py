@@ -68,8 +68,12 @@ SETS = [
         "different set of expectations -- of reach, of balance, of "
         "demonstrable utility to a defined public -- and those expectations "
         "shape the product as surely as an advertiser's did. No funding "
+        "shape the product as surely as an advertiser's did. No funding "
         "arrangement is neutral, and the honest argument is between the "
-        "shapes they produce, not between funding and independence.",
+        "shapes they produce, not between funding and independence. Asking "
+        "who should pay is therefore the wrong question; asking what the "
+        "payer will demand of the work is the one that decides what readers "
+        "actually receive.",
         [
             ("Reading Comprehension",
              "The author's central claim is that",
@@ -207,7 +211,9 @@ SETS = [
         "invites a solution framed as restraint, and restraint is the one "
         "intervention that cannot work on a stock that does not refill. "
         "Framing is not decoration; it selects the policy, and a wrong frame "
-        "selects a policy that is well executed and still fails.",
+        "selects a policy that is well executed and still fails. The cost of "
+        "the wrong frame is not an argument lost but a decade spent proving, "
+        "expensively, that the frame was wrong.",
         [
             ("Reading Comprehension",
              "The passage is chiefly concerned with",
@@ -343,7 +349,9 @@ SETS = [
         "the standard has no way to reward more; a buyer who is told the "
         "margin by which it exceeds the standard does. The information "
         "design, not the number, is what decides whether a standard lifts an "
-        "industry or flattens it.",
+        "industry or flattens it. Every standard sends two instructions at "
+        "once, one about the floor and one about the ceiling, and the second "
+        "is rarely written down or intended.",
         [
             ("Reading Comprehension",
              "The central argument of the passage is that",

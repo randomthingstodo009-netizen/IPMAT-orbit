@@ -407,6 +407,13 @@ def gen_items(kind, paper, count, taken_prompts, section, shared=None,
         guard += 1
         if not item:
             continue
+        # `taken_prompts` is the set of prompts claimed so far in this paper --
+        # including the VARC section, which is built before LR. It was accepted
+        # as a parameter and then never read, so an analogy asked in VARC could
+        # be generated again for LR: roh1-lr-23 and roh3-varc-27 ended up the
+        # same question in two sections of two different papers.
+        if norm(item["prompt"]) in taken_prompts:
+            continue
         if norm(item["prompt"]) in paper_prompts:
             continue
         # `avoid` holds prompts this paper has already used in another
@@ -525,14 +532,18 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
     other_seen = set()
     k = 0
     guard = 0
-    while len(other) < VARC_MIX["Other Verbal"] and guard < 90:
+    while len(other) < VARC_MIX["Other Verbal"] and guard < 400:
         if k % 2 == 0:
             it = L.analogy_item(paper, 200 + k)
             if it:
                 it = dict(it)
                 it["topic"] = "Other Verbal - word analogy"
         else:
-            it = L.series_item(paper, 200 + k)
+            # A LETTER series, not a number series. The 2026 paper did put an
+            # LR-style series into VA, but a sequence of numbers is arithmetic
+            # wearing a verbal label: it cannot be answered from the alphabet
+            # and it duplicates the Series device in the LR section.
+            it = L.letter_series_item(paper, 200 + k)
             if it:
                 it = dict(it)
                 it["topic"] = "Other Verbal - series"
@@ -557,8 +568,27 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
     # One set of six, as the paper prints it. These passages belong to the
     # Rohtak shelf; borrowing the Indore builders' sets made eighteen questions
     # appear in two papers at once, which the bank audit flags.
+    #
+    # Two sources exist and only one may be used per paper. `rohtak_rc` holds
+    # three passages of ~396 words with six questions each, written for this
+    # shelf and deliberately longer than the real paper's four short passages
+    # (the agreed departure: same 6-question shape, more stamina). The older
+    # `rc_sets` passages are 468-514 words, above the 400-550 band this shelf
+    # settled on and the set the previous build replaced. Prefer the authored
+    # band and fall back to `rc_sets` only if it cannot supply a set.
     from tools.rohtak_mocks import rc_sets as RCS
-    for tag, passage, group in RCS.sets():
+    from tools import rohtak_rc as PRC
+    authored_sets = []
+    for si, (passage, qitems) in enumerate(PRC.SETS, 1):
+        group = []
+        for (topic, prompt, opts, ans, expl) in qitems:
+            group.append({"topic": topic, "prompt": prompt,
+                          "options": list(opts), "answer": ans,
+                          "explanation": expl,
+                          "shortcut": "Locate the line that settles the question "
+                                      "before weighing the options."})
+        authored_sets.append((f"A{si}", passage, group))
+    for tag, passage, group in authored_sets + list(RCS.sets()):
         if norm(passage[:80]) in taken_prompts:
             continue
         if len(group) < VARC_MIX["Reading Comprehension"]:
@@ -572,6 +602,7 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
             it["section"] = "varc"
             it["difficulty"] = it.get("difficulty", "Moderate")
             it["id"] = f"roh-{paper}-rc-{tag}-{j+1}"
+            taken_prompts.add(norm(it["prompt"]))
             items.append(it)
         break
 
@@ -967,6 +998,11 @@ def main() -> int:
         new_papers.append(paper_record(number, items))
         new_items.extend(items)
         accepted_prompts |= {norm(i.get("prompt")) for i in items}
+        # Feed this paper's prompts back into the shared set. Without it, paper
+        # 3 could not see what paper 1 had already used, and the same analogy
+        # was generated for both: roh1-lr-23 and roh3-varc-27 are the same
+        # question sitting in two different papers.
+        taken_prompts |= {norm(i.get("prompt")) for i in items}
 
     print(f"papers ready: {len(new_papers)}  items: {len(new_items)}")
     for p in new_papers:
@@ -1038,6 +1074,18 @@ def main() -> int:
     # builders left the same questions in a different sequence depending on
     # which ran first.
     data["bank"] = {k: data["bank"][k] for k in sorted(data["bank"])}
+
+    # Content checks the counting gates cannot make. The shape gates were all
+    # green while three quarters of the QA key sat on option A and an analogy
+    # offered its own stem as the answer, so those checks belong in the build.
+    from tools import rohtak_qc
+    print("\ncontent checks:")
+    stats = rohtak_qc.repair(data["bank"], data["papers"],
+                             [p["id"] for p in new_papers])
+    print(f"  balanced {stats['rotated']} answer keys across "
+          f"{len(new_papers)} papers x 3 sections")
+    if stats["degenerate"] or stats["numeric_in_verbal"]:
+        raise SystemExit("content check failed: fix the generators before writing")
 
     DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
                     encoding="utf-8")

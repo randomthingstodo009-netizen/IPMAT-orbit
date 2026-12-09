@@ -152,20 +152,30 @@ ITEMS = [
     },
     {
         "topic": "Grammar & Usage",
-        "prompt": "Choose the option that corrects the sentence.\n\n"
-                  "'Hardly had the meeting begun when the power failed.'",
+        # The original sentence is already correct, so it must not sit among the
+        # options: "correct it" with the answer being the sentence unchanged asks
+        # the candidate to notice nothing. The paper's own format handles this
+        # with "No improvement", so that is the key and the rest are faults.
+        "prompt": "Choose the option that best improves the underlined part of "
+                  "the sentence.\n\n"
+                  "'Hardly had the meeting begun when the power failed.' "
+                  "(Underlined part: 'Hardly had the meeting begun')",
         "options": [
-            "Hardly the meeting had begun when the power failed.",
-            "Hardly had the meeting begun than the power failed.",
-            "Hardly had the meeting begun when the power failed.",
-            "Hardly had begun the meeting when the power failed.",
+            "Hardly the meeting had begun",
+            "Hardly had begun the meeting",
+            "Scarcely the meeting had begun",
+            "No improvement",
         ],
-        "answer": 2,
-        "explanation": "The sentence as printed is already correct: 'hardly' in "
-                       "the inverted position takes 'when'. Option 2 pairs "
-                       "'hardly' with 'than', which belongs to 'no sooner'.",
-        "trap": "Option 2 is tempting because 'hardly ... than' sounds "
-                "parallel to 'no sooner ... than'.",
+        "answer": 3,
+        "explanation": "The printed sentence is already correct: 'hardly' in the "
+                       "inverted position takes 'when', not 'than', and the subject "
+                       "follows the auxiliary. 'Hardly the meeting had begun' puts "
+                       "the subject first and loses the inversion; 'Hardly had begun "
+                       "the meeting' inverts the wrong element; 'Scarcely the meeting "
+                       "had begun' changes the word but keeps the same broken order.",
+        "trap": "'Hardly ... than' is the commonest wrong pull here because it echoes "
+                "'no sooner ... than'; the two constructions do not share a "
+                "conjunction.",
         "shortcut": "Learn the pairings: 'no sooner ... than', 'hardly ... "
                     "when', 'scarcely ... when'.",
     },
@@ -261,25 +271,35 @@ ITEMS += [
         "prompt": "Choose the option that corrects the underlined part.\n\n"
                   "'Scarcely had she sat down when the telephone rang.' "
                   "(Underlined part: 'when the telephone rang')",
+        # Same fault as item 7: the sentence was already right, so printing it
+        # among the options made the item answer itself. The paper's own
+        # format gives "No correction required" for exactly this, so that is
+        # the key and the three faults are the distractors.
         "options": [
             "than the telephone rang",
-            "when the telephone rang",
             "then the telephone rang",
             "that the telephone rang",
+            "No correction required",
         ],
-        "answer": 1,
-        "explanation": "The sentence is already correct. 'Scarcely' pairs with "
-                       "'when', as 'no sooner' pairs with 'than'. Option 1 "
-                       "borrows the wrong partner and option 4 is used after "
-                       "'so ... that'.",
+        "answer": 3,
+        "explanation": "The underlined part needs no change. 'Scarcely ... when' "
+                       "is a fixed pair, exactly as 'no sooner ... than' is; "
+                       "'than' belongs to the second pair and is the trap here. "
+                       "'then' is a time adverb and cannot join the clauses, and "
+                       "'that' follows 'so/such ... that', not 'scarcely'.",
         "trap": "Candidates over-correct here because the sentence looks like it "
-                "needs fixing; the underlined part is the correct one.",
-        "shortcut": "Underline questions sometimes have 'no change' as the key — "
-                    "test the other options before rejecting it.",
+                "needs fixing, and 'than' is strongly primed by 'no sooner ... "
+                "than'. The underlined part is the correct one.",
+        "shortcut": "On improve-the-underlined-part items, check for a no-change "
+                    "option first and test it before rejecting it.",
     },
     {
         "topic": "Grammar & Usage",
-        "prompt": "Choose the grammatically correct sentence.",
+        # "Choose the correct sentence" was used as the rubric by two items, and
+        # the grader dedupes on the stem, so the two collided and one paper
+        # reprinted the other's question. The rubric now names what it tests.
+        "prompt": "Choose the sentence in which the verb is followed by the "
+                  "preposition English requires.",
         "options": [
             "He prefers coffee than tea.",
             "He prefers coffee to tea.",
@@ -288,11 +308,11 @@ ITEMS += [
         ],
         "answer": 1,
         "explanation": "'Prefer' takes 'to', not 'than': 'prefers coffee to tea'. "
-                       "Option 1 uses the comparison word that belongs with "
-                       "'rather', option 3 doubles the comparison, and option 4 "
-                       "is not English.",
-        "trap": "'More than' is the ordinary comparison and makes option 1 feel "
-                "natural after 'prefers'.",
+                       "The first option uses the comparison word that belongs "
+                       "with 'rather', the third doubles the comparison, and the "
+                       "fourth is not English.",
+        "trap": "'More than' is the ordinary comparison and makes the first "
+                "option feel natural after 'prefers'.",
         "shortcut": "Learn the verb pairs: prefer X to Y, superior to, inferior "
                     "to, different from.",
     },

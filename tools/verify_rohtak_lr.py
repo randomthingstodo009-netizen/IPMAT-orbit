@@ -78,9 +78,21 @@ for p in range(1,4):
         m=re.search(r'(\w+) is written as (\w+)', it['prompt'])
         word, coded = m.group(1), m.group(2)
         shift=(ord(coded[0])-ord(word[0]))%26
+        # The worked example must actually obey the shift it claims.
         expect=''.join(chr((ord(c)-65+shift)%26+65) for c in word)
         check(expect==coded, f"coding p{p}k{k}: {word}->{coded} shift {shift} gives {expect}")
-        check(key(it)==coded, f"coding p{p}k{k}: key mismatch")
+        # Re-derive the answer for the word the item ASKS about, not the word in
+        # the example. The old check required the key to equal the worked
+        # example's code, so it reported a mismatch for every correct item once
+        # the question started asking about a different word.
+        t=re.search(r'how (?:would|is) (\w+) be written', it['prompt'])
+        if t:
+            target=t.group(1)
+            wanted=''.join(chr((ord(c)-65+shift)%26+65) for c in target)
+            check(key(it)==wanted,
+                  f"coding p{p}k{k}: {target} should code to {wanted}, key is {key(it)}")
+        else:
+            check(key(it)==coded, f"coding p{p}k{k}: key mismatch")
 
         # --- calendar: recompute with the stdlib ---
         it=L.calendar_item(p,k)
