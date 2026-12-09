@@ -300,6 +300,15 @@ jobs:
       - name: UI smoke test
         run: node tools/smoke_test.js
 
+      # The motion layer is opt-in by data attribute, so the thing most likely
+      # to go wrong is not how a card tilts but where the effects reach. This
+      # probe opens a real paper and asserts that nothing inside the runner
+      # carries a motion hook and that no element of the question is left
+      # transparent -- plus that reduced-motion and touch devices get the
+      # static page rather than a blank one.
+      - name: Motion layer stays out of the exam, and degrades safely
+        run: node tools/motion_probe.js
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts
