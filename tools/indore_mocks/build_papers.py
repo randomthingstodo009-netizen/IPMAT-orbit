@@ -40,7 +40,7 @@ PAPERS = {
         "subtitle": (
             "Built to the published shape: three reading passages of six, "
             "twelve word items (six fillers, three phrasal verbs, three "
-            "idioms), a short-answer section graded Easy to Moderate, and a "
+            "idioms), a short-answer section running from Easy to Hard, and a "
             "three-question floor arrangement inside it."
         ),
     },
@@ -50,7 +50,7 @@ PAPERS = {
         "subtitle": (
             "Same published shape, fresh passages and numbers: 18 reading, 12 "
             "word items, 5 error correction, 5 completion, 5 jumbles; 15 short "
-            "answers in the paper's 5-4-1-1-4 split; 30 MCQs ending in a "
+            "answers, one notch above the published difficulty; 30 MCQs ending in a "
             "five-question caselet."
         ),
     },
@@ -59,8 +59,9 @@ PAPERS = {
         "title": "IPMAT Indore Pattern — Exam Mock 05",
         "subtitle": (
             "The third paper in the set, sat in sequence without repeating a "
-            "question. Difficulty is Easy to Moderate in the short answers and "
-            "harder in the MCQs, which is how the last two papers were graded."
+            "question. The short answers run from Easy to Hard and the "
+            "standalone MCQs are the hardest block, which is how the last two "
+            "papers were graded."
         ),
     },
 }
@@ -306,6 +307,78 @@ def validate(paper: int, items, existing_prompts, existing_ids):
     return problems
 
 
+BUCKET_NAMES = {
+    "Arithmetic": "arithmetic",
+    "Algebra": "algebra",
+    "Geometry": "geometry",
+    "Number System": "number system",
+    "Logical Reasoning": "logical reasoning",
+    "Permutations & Combinations": "permutations",
+    "Matrices & Determinants": "matrices",
+    "Probability": "probability",
+    "Set Theory": "set theory",
+    "Statistics": "statistics",
+    "Sequences & Series": "sequences",
+    "Functions": "functions",
+    "Inequalities": "inequalities",
+    "Logarithms": "logarithms",
+    "Coordinate Geometry": "coordinate geometry",
+}
+
+
+def _bucket(item):
+    """Fold a topic label onto its section heading: 'Arithmetic — Ratio' -> Arithmetic."""
+    return item["topic"].split(" —")[0].strip()
+
+
+def _join(parts):
+    """'a, b and c' — an Oxford-free list that reads as a sentence."""
+    if len(parts) == 1:
+        return parts[0]
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def _split_text(items):
+    """'arithmetic 4, algebra 3 and geometry 1' in descending order of size."""
+    from collections import Counter
+    counts = Counter(_bucket(i) for i in items)
+    return _join([f"{BUCKET_NAMES.get(name, name.lower())} {n}"
+                  for name, n in counts.most_common()])
+
+
+def _arrangement_text(items):
+    n = sum(1 for i in items if i["topic"].startswith("Logical Reasoning"))
+    if not n:
+        return ""
+    return (f"The last {n} share a single floor grid, so a wrong reading costs "
+            f"all {n}. ")
+
+
+def _grade_text(items):
+    from collections import Counter
+    c = Counter(i["difficulty"] for i in items)
+    hard = c.get("Hard", 0)
+    if not hard:
+        return "Graded Easy to Moderate, with no hard item."
+    return (f"Graded {c.get('Easy', 0)} Easy, {c.get('Moderate', 0)} Moderate and "
+            f"{hard} Hard.")
+
+
+def _varc_text(items):
+    """The vocabulary and verbal blocks after the passages, in paper order."""
+    from collections import Counter
+    order = ["Vocabulary in Context", "Phrasal Verbs", "Idioms",
+             "Error Correction", "Paragraph Completion", "Para Jumbles"]
+    c = Counter(i["topic"] for i in items)
+    labels = []
+    for topic in order:
+        n = c.get(topic, 0)
+        if n:
+            verb = "fillers" if topic == "Vocabulary in Context" else topic.lower()
+            labels.append(f"{n} {verb}")
+    return _join(labels) if labels else "vocabulary"
+
+
 def build_record(paper: int, items):
     spec = PAPERS[paper]
     secs = []
@@ -314,6 +387,10 @@ def build_record(paper: int, items):
         assert len(ids) == count, (key, len(ids))
         secs.append({"key": key, "short": short, "label": label, "qtype": qtype,
                      "count": count, "questionIds": ids, "durationMin": dur})
+    by_id = {i["id"]: i for i in items}
+    sa = [by_id[q] for q in secs[0]["questionIds"]]
+    mcq = [by_id[q] for q in secs[1]["questionIds"]]
+    varc = [by_id[q] for q in secs[2]["questionIds"]]
     return {
         "id": spec["id"],
         "kind": "full",
@@ -336,9 +413,8 @@ def build_record(paper: int, items):
             "2025 and 2026 papers, and tools/exam_standard.py checks every mock "
             "against them.",
             "The short-answer section is the easiest of the three in the real "
-            "paper, and it is graded that way here: five arithmetic, four "
-            "algebra, one geometry, one number system, four miscellaneous, and "
-            "a three-question floor arrangement that shares one grid.",
+            "paper, and it is graded a notch above that here rather than below "
+            "it, so it carries more hard items than the real section would.",
             "The five data-interpretation questions are the last five of the MCQ "
             "section: table read-offs with one stated rounding rule, exactly as "
             "in 2026, and deliberately easier than the standalone questions.",
@@ -353,20 +429,21 @@ def build_record(paper: int, items):
         "routes": ["IIM Indore"],
         "sourceIds": [],
         "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+        # Descriptions are written from the items that were actually built,
+        # never typed by hand. Every one of these had drifted: the short-answer
+        # section was described as "two hard items" while carrying five, and
+        # the MCQ proportions were said to sum to 25 when they summed to 21.
         "blueprint": {
-            "qa-sa": "15 short answers in the paper's split — arithmetic 5, "
-                     "algebra 4, geometry 1, number system 1, miscellaneous 4 — "
-                     "with a three-question arrangement sharing one grid. "
-                     "Graded Easy to Moderate with two hard items, because this "
-                     "is the easiest section of the real paper.",
-            "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (algebra 6, "
-                      "higher maths 6, arithmetic 4, geometry 2, P&C and "
-                      "probability 2, Venn 1), then the five-question caselet. "
-                      "The standalone set is the hardest part of the paper; the "
-                      "caselet is the easiest.",
-            "varc": "Three passages of six, then six fillers, three phrasal "
-                    "verbs, three idioms, five error correction, five paragraph "
-                    "completion, and five typed jumbles.",
+            "qa-sa": (
+                f"15 short answers across the paper's topics, {_split_text(sa)}. "
+                f"{_arrangement_text(sa)}{_grade_text(sa)}"),
+            "qa-mcq": (
+                f"30 MCQs: 25 standalone questions spread across the syllabus "
+                f"({_split_text(mcq[:25])}), then the five-question caselet. "
+                f"The standalone set is the harder of the two parts and the "
+                f"caselet the easier, as in the real paper."),
+            "varc": (
+                f"Three passages of six, then {_varc_text(varc)}."),
         },
     }
 

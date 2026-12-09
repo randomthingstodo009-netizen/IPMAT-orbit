@@ -25390,13 +25390,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A quantity is increased by 10%, then decreased by 25%, then increased by 60%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "95.00% higher",
-        "32.00% higher",
-        "45.00% higher",
-        "34.00% higher"
+        "95% higher",
+        "32% higher",
+        "45% higher",
+        "34% higher"
       ],
       "answer": 1,
-      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 25/100)(1 + 60/100) = 33/25. A single multiplier of 33/25 is a change of 32.00%, that is 32.00% higher. Adding the three rates gives 45%, which is not the same thing, because each rate is taken on a different base.",
+      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 25/100)(1 + 60/100) = 33/25. A single multiplier of 33/25 is a change of 32%, that is 32% higher. Adding the three rates gives 45%, which is not the same thing, because each rate is taken on a different base.",
       "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
       "trap": "Answering 45%, the sum of the stated rates.",
       "id": "ind1-mcq-25",
@@ -29121,13 +29121,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A quantity is increased by 25%, then decreased by 20%, then increased by 25%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "30.00% higher",
-        "27.00% higher",
-        "70.00% higher",
-        "25.00% higher"
+        "30% higher",
+        "27% higher",
+        "70% higher",
+        "25% higher"
       ],
       "answer": 3,
-      "explanation": "Multiply the three multipliers: (1 + 25/100)(1 - 20/100)(1 + 25/100) = 5/4. A single multiplier of 5/4 is a change of 25.00%, that is 25.00% higher. Adding the three rates gives 30%, which is not the same thing, because each rate is taken on a different base.",
+      "explanation": "Multiply the three multipliers: (1 + 25/100)(1 - 20/100)(1 + 25/100) = 5/4. A single multiplier of 5/4 is a change of 25%, that is 25% higher. Adding the three rates gives 30%, which is not the same thing, because each rate is taken on a different base.",
       "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
       "trap": "Answering 30%, the sum of the stated rates.",
       "id": "ind2-mcq-18",
@@ -42706,13 +42706,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A quantity is increased by 10%, then decreased by 20%, then increased by 25%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "15.00% higher",
-        "12.00% higher",
-        "55.00% higher",
-        "10.00% higher"
+        "15% higher",
+        "12% higher",
+        "55% higher",
+        "10% higher"
       ],
       "answer": 3,
-      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 20/100)(1 + 25/100) = 11/10. A single multiplier of 11/10 is a change of 10.00%, that is 10.00% higher. Adding the three rates gives 15%, which is not the same thing, because each rate is taken on a different base.",
+      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 20/100)(1 + 25/100) = 11/10. A single multiplier of 11/10 is a change of 10%, that is 10% higher. Adding the three rates gives 15%, which is not the same thing, because each rate is taken on a different base.",
       "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
       "trap": "Answering 15%, the sum of the stated rates.",
       "id": "ind3-mcq-17",
@@ -81671,7 +81671,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 03",
-      "subtitle": "Built to the published shape: three reading passages of six, twelve word items (six fillers, three phrasal verbs, three idioms), a short-answer section graded Easy to Moderate, and a three-question floor arrangement inside it.",
+      "subtitle": "Built to the published shape: three reading passages of six, twelve word items (six fillers, three phrasal verbs, three idioms), a short-answer section running from Easy to Hard, and a three-question floor arrangement inside it.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -81801,7 +81801,7 @@ window.ORBIT_MOCK_DATA = {
         "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
         "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
-        "The short-answer section is the easiest of the three in the real paper, and it is graded that way here: five arithmetic, four algebra, one geometry, one number system, four miscellaneous, and a three-question floor arrangement that shares one grid.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
         "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
@@ -81812,9 +81812,9 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers in the paper's split — arithmetic 5, algebra 4, geometry 1, number system 1, miscellaneous 4 — with a three-question arrangement sharing one grid. Graded Easy to Moderate with two hard items, because this is the easiest section of the real paper.",
-        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (algebra 6, higher maths 6, arithmetic 4, geometry 2, P&C and probability 2, Venn 1), then the five-question caselet. The standalone set is the hardest part of the paper; the caselet is the easiest.",
-        "varc": "Three passages of six, then six fillers, three phrasal verbs, three idioms, five error correction, five paragraph completion, and five typed jumbles."
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, number system 2, geometry 1, matrices 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 7 Easy, 3 Moderate and 5 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, coordinate geometry 3, percentages 3, logarithms 2, probability 2, number system 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "Three passages of six, then 6 fillers, 3 phrasal verbs, 3 idioms, 5 error correction, 5 paragraph completion and 5 para jumbles."
       }
     },
     {
@@ -81823,7 +81823,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 04",
-      "subtitle": "Same published shape, fresh passages and numbers: 18 reading, 12 word items, 5 error correction, 5 completion, 5 jumbles; 15 short answers in the paper's 5-4-1-1-4 split; 30 MCQs ending in a five-question caselet.",
+      "subtitle": "Same published shape, fresh passages and numbers: 18 reading, 12 word items, 5 error correction, 5 completion, 5 jumbles; 15 short answers, one notch above the published difficulty; 30 MCQs ending in a five-question caselet.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -81953,7 +81953,7 @@ window.ORBIT_MOCK_DATA = {
         "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
         "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
-        "The short-answer section is the easiest of the three in the real paper, and it is graded that way here: five arithmetic, four algebra, one geometry, one number system, four miscellaneous, and a three-question floor arrangement that shares one grid.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
         "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
@@ -81964,9 +81964,9 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers in the paper's split — arithmetic 5, algebra 4, geometry 1, number system 1, miscellaneous 4 — with a three-question arrangement sharing one grid. Graded Easy to Moderate with two hard items, because this is the easiest section of the real paper.",
-        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (algebra 6, higher maths 6, arithmetic 4, geometry 2, P&C and probability 2, Venn 1), then the five-question caselet. The standalone set is the hardest part of the paper; the caselet is the easiest.",
-        "varc": "Three passages of six, then six fillers, three phrasal verbs, three idioms, five error correction, five paragraph completion, and five typed jumbles."
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, number system 2, geometry 1, matrices 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 7 Easy, 3 Moderate and 5 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, coordinate geometry 3, percentages 3, logarithms 2, probability 2, number system 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "Three passages of six, then 6 fillers, 3 phrasal verbs, 3 idioms, 5 error correction, 5 paragraph completion and 5 para jumbles."
       }
     },
     {
@@ -81975,7 +81975,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 05",
-      "subtitle": "The third paper in the set, sat in sequence without repeating a question. Difficulty is Easy to Moderate in the short answers and harder in the MCQs, which is how the last two papers were graded.",
+      "subtitle": "The third paper in the set, sat in sequence without repeating a question. The short answers run from Easy to Hard and the standalone MCQs are the hardest block, which is how the last two papers were graded.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -82105,7 +82105,7 @@ window.ORBIT_MOCK_DATA = {
         "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
         "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
-        "The short-answer section is the easiest of the three in the real paper, and it is graded that way here: five arithmetic, four algebra, one geometry, one number system, four miscellaneous, and a three-question floor arrangement that shares one grid.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
         "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
@@ -82116,9 +82116,9 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers in the paper's split — arithmetic 5, algebra 4, geometry 1, number system 1, miscellaneous 4 — with a three-question arrangement sharing one grid. Graded Easy to Moderate with two hard items, because this is the easiest section of the real paper.",
-        "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions (algebra 6, higher maths 6, arithmetic 4, geometry 2, P&C and probability 2, Venn 1), then the five-question caselet. The standalone set is the hardest part of the paper; the caselet is the easiest.",
-        "varc": "Three passages of six, then six fillers, three phrasal verbs, three idioms, five error correction, five paragraph completion, and five typed jumbles."
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, number system 2, geometry 1, matrices 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 7 Easy, 3 Moderate and 5 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, coordinate geometry 3, percentages 3, logarithms 2, probability 2, number system 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "Three passages of six, then 6 fillers, 3 phrasal verbs, 3 idioms, 5 error correction, 5 paragraph completion and 5 para jumbles."
       }
     },
     {

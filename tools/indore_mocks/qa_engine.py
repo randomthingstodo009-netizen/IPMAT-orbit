@@ -626,12 +626,17 @@ def mcq_rounding_chain(p, nudge, form=0):
     if form % 3 == 2:
         # Third form: ask what single rate is equivalent to the three moves.
         single_key = float(factor - 1) * 100
-        correct_single = f"{abs(single_key):.2f}% {word}"
+        # These rates happen to give whole numbers. Printing "32.00%" would be
+        # a tell all by itself -- no real option list is padded to two decimals
+        # for no reason -- so drop the decimals when there are none.
+        def _pc(v):
+            return f"{abs(v):.2f}".rstrip("0").rstrip(".") + "%"
+        correct_single = f"{_pc(single_key)} {word}"
         opts, pos = opt_set(
             correct_single,
-            [f"{abs(a - b + c):.2f}% {word}",
-             f"{abs(single_key) + 2:.2f}% {word}",
-             f"{abs(a + b + c):.2f}% higher"],
+            [f"{_pc(a - b + c)} {word}",
+             f"{_pc(abs(single_key) + 2)} {word}",
+             f"{_pc(a + b + c)} higher"],
             nudge)
         return {
             "topic": "Percentages",
@@ -648,7 +653,7 @@ def mcq_rounding_chain(p, nudge, form=0):
             "explanation": (
                 f"Multiply the three multipliers: (1 + {a}/100)(1 - {b}/100)"
                 f"(1 + {c}/100) = {factor}. A single multiplier of {factor} is "
-                f"a change of {single_key:.2f}%, that is {correct_single}. "
+                f"a change of {_pc(single_key)}, that is {correct_single}. "
                 f"Adding the three rates gives {a - b + c}%, which is not the "
                 f"same thing, because each rate is taken on a different base."
             ),
