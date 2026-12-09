@@ -28762,17 +28762,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 11 terms is 220. What is its common difference?",
+      "prompt": "An arithmetic progression of 11 terms has first term 15 and last term 25. What is its common difference?",
       "options": [
-        "3",
-        "4",
+        "10",
+        "0",
         "1",
         "2"
       ],
       "answer": 2,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 220 = 11/2 x (2 x 15 + 10d). That gives 11x15 + 55d = 220, so 55d = 55 and d = 1. Check the last term: 15 + 10 x 1 = 25, and the average of the first and last terms, 20, times 11 is 220.",
-      "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
-      "trap": "Reporting the last term, 25, instead of the difference.",
+      "explanation": "Every term after the first is the previous term plus d, and there are 11 - 1 = 10 steps from the first term to the last. So 25 = 15 + 10d, giving 10d = 10 and d = 1. Dividing the span by 11 instead of 10 is the usual error, because there are one fewer gaps than terms.",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "trap": "Dividing 10 by 11 rather than by 10.",
       "id": "ind2-mcq-01",
       "tags": [
         "Sequences & Series"
@@ -28804,17 +28804,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 2 of (8^2) minus log to the base 2 of (2^3)?",
+      "prompt": "What is the value of log to the base 2 of (8^2 x 2^3)?",
       "options": [
-        "3",
         "9",
-        "0",
-        "6"
+        "6",
+        "3",
+        "10"
       ],
       "answer": 0,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_2(8) = 2 x 3 = 6, because 2^3 = 8. The second term is exactly 3, because log_b(b^3) = 3. The difference is 6 - 3 = 3.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
-      "trap": "Adding instead of subtracting gives 9.",
+      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_2(8^2 x 2^3) = 2 log_2(8) + 3 log_2(2). Now log_2(8) = 3, because 2^3 = 8, and log_2(2) = 1. So the value is 2 x 3 + 3 x 1 = 9. Using only the power rule answers 6 and drops the second factor.",
+      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
+      "trap": "Answering 6, which is log of 8^2 alone.",
       "id": "ind2-mcq-03",
       "tags": [
         "Logarithms"
@@ -28867,17 +28867,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "5 people are to be seated in a row of 7 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "5 people are to be seated in a row of 7 seats, one to a seat. In how many ways can they be seated so that a particular group of 2 do not occupy 2 consecutive seats?",
       "options": [
-        "48",
-        "120",
-        "1440",
-        "720"
+        "720",
+        "2520",
+        "12",
+        "1800"
       ],
       "answer": 3,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 7 - 2 + 1 = 6 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 6 x 2 = 12 ways to place the block. The remaining 3 people then take distinct seats from the 5 left outside the block, which they can do in P(5, 3) = 60 ways. The product is 720. With 7 seats exactly filled the same sum collapses to 48 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 48, which is right only when every seat is taken.",
+      "explanation": "Seat everyone first: P(7, 5) = 2520 ways. Now count the forbidden seatings, in which the 2 occupy a run of 2 consecutive seats. The run can start at any of 7 - 2 + 1 = 6 positions, the 2 can be ordered inside it in 2! ways, and the other 3 people take seats from the 5 left over in P(5, 3) ways, giving 720. The answer is 2520 - 720 = 1800.",
+      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
+      "trap": "Answering 720, which is the count the question rules out.",
       "id": "ind2-mcq-06",
       "tags": [
         "Permutations & Combinations"
@@ -28887,18 +28887,18 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-07": {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "6 people are to be seated in a row of 6 seats, one to a seat. In how many ways can they be seated so that a particular group of 3 do not occupy 3 consecutive seats?",
+      "difficulty": "Hard",
+      "prompt": "6 people are to be seated in a row of 6 seats, one to a seat. Two particular people insist on occupying seats that are mirror images of each other, counting from the two ends. In how many ways can the seating be arranged?",
       "options": [
-        "576",
+        "48",
         "144",
-        "720",
-        "12"
+        "24",
+        "240"
       ],
       "answer": 0,
-      "explanation": "Seat everyone first: P(6, 6) = 720 ways. Now count the forbidden seatings, in which the 3 occupy a run of 3 consecutive seats. The run can start at any of 6 - 3 + 1 = 4 positions, the 3 can be ordered inside it in 3! ways, and the other 3 people take seats from the 3 left over in P(3, 3) ways, giving 144. The answer is 720 - 144 = 576.",
-      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
-      "trap": "Answering 144, which is the count the question rules out.",
+      "explanation": "Number the seats 1 to 6. Two seats are mirror images when their numbers add to 6 + 1, and there are exactly 3 such pairs. The two named people can be placed in either order within the pair they choose, giving 2 ways, and the remaining 4 people fill the other seats in 4! ways. The product is 48. Adding the 3 choices of pair as well gives 144, which is the count for sitting together, not for mirror seats.",
+      "shortcut": "Mirror seats are the pairs summing to one more than the number of seats, and the pair is fixed up to order.",
+      "trap": "Answering 144, which counts adjacent blocks.",
       "id": "ind2-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -29035,17 +29035,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A straight line cuts the x-axis at (7, 0) and the y-axis at (0, 24). What is the area of the triangle the line forms with the two axes, in square units?",
+      "prompt": "A straight line meets the x-axis at (7, 0) and the y-axis at (0, 24). Written as x/a + y/b = 1, what is the value of a + b?",
       "options": [
         "168",
-        "42",
-        "31",
-        "84"
+        "17",
+        "33",
+        "31"
       ],
       "answer": 3,
-      "explanation": "The two intercepts are the legs of a right triangle at the origin, so the area is (1/2) x 7 x 24 = 84. The distance between the intercepts, 25, is the hypotenuse, not the area.",
-      "shortcut": "Intercepts on the axes give the legs directly: area = xy/2.",
-      "trap": "Answering 168, which forgets the half.",
+      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 7 and b = 24. Their sum is 31. Multiplying the intercepts, 168, is the area before the halving and is not what the question asks.",
+      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
+      "trap": "Answering 168, the product rather than the sum.",
       "id": "ind2-mcq-14",
       "tags": [
         "Coordinate Geometry"
@@ -29098,17 +29098,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "A sum of money is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "prompt": "Rs 5000 is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "34% higher",
-        "31% higher",
-        "32% higher",
-        "45% higher"
+        "5000",
+        "7100",
+        "6600",
+        "7250"
       ],
       "answer": 2,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.75 x 1.60 = 1.3200, which is 32% above 1. So the final amount is 32% higher than the original. Adding the percentages gives 45%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 45%, not 32%.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 10/100) x (1 - 25/100) x (1 + 60/100) = 5000 x 33/25 = 6600. Adding the rates first gives 7250, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.1, 0.75 and 1.6, then multiply by the principal once.",
+      "trap": "Answering 7250, from adding the rates.",
       "id": "ind2-mcq-17",
       "tags": [
         "Percentages"
@@ -29118,18 +29118,18 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-18": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "Rs 4000 is increased by 25%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
+      "difficulty": "Hard",
+      "prompt": "A quantity is increased by 25%, then decreased by 20%, then increased by 25%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "5200",
-        "4000",
-        "5400",
-        "5000"
+        "30.00% higher",
+        "27.00% higher",
+        "70.00% higher",
+        "25.00% higher"
       ],
       "answer": 3,
-      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 4000 x (1 + 25/100) x (1 - 20/100) x (1 + 25/100) = 4000 x 5/4 = 5000. Adding the rates first gives 5200, which ignores that each step is taken on a different base.",
-      "shortcut": "Chain the multipliers 1.25, 0.8 and 1.25, then multiply by the principal once.",
-      "trap": "Answering 5200, from adding the rates.",
+      "explanation": "Multiply the three multipliers: (1 + 25/100)(1 - 20/100)(1 + 25/100) = 5/4. A single multiplier of 5/4 is a change of 25.00%, that is 25.00% higher. Adding the three rates gives 30%, which is not the same thing, because each rate is taken on a different base.",
+      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
+      "trap": "Answering 30%, the sum of the stated rates.",
       "id": "ind2-mcq-18",
       "tags": [
         "Percentages"
@@ -29182,17 +29182,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 10 of (1000^2 x 10^3)?",
+      "prompt": "What is the value of log to the base 10 of (1000^2) minus log to the base 10 of (10^3)?",
       "options": [
+        "0",
+        "6",
         "3",
-        "10",
-        "9",
-        "6"
+        "9"
       ],
       "answer": 2,
-      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_10(1000^2 x 10^3) = 2 log_10(1000) + 3 log_10(10). Now log_10(1000) = 3, because 10^3 = 1000, and log_10(10) = 1. So the value is 2 x 3 + 3 x 1 = 9. Using only the power rule answers 6 and drops the second factor.",
-      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
-      "trap": "Answering 6, which is log of 1000^2 alone.",
+      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_10(1000) = 2 x 3 = 6, because 10^3 = 1000. The second term is exactly 3, because log_b(b^3) = 3. The difference is 6 - 3 = 3.",
+      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
+      "trap": "Adding instead of subtracting gives 9.",
       "id": "ind2-mcq-21",
       "tags": [
         "Logarithms"
@@ -29203,17 +29203,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "An arithmetic progression of 10 terms has first term 15 and last term 60. What is its common difference?",
+      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 10 terms is 375. What is its common difference?",
       "options": [
         "6",
-        "45",
         "4",
+        "8",
         "5"
       ],
       "answer": 3,
-      "explanation": "Every term after the first is the previous term plus d, and there are 10 - 1 = 9 steps from the first term to the last. So 60 = 15 + 9d, giving 9d = 45 and d = 5. Dividing the span by 10 instead of 9 is the usual error, because there are one fewer gaps than terms.",
-      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
-      "trap": "Dividing 45 by 10 rather than by 9.",
+      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 375 = 10/2 x (2 x 15 + 9d). That gives 10x15 + 45d = 375, so 45d = 225 and d = 5. Check the last term: 15 + 9 x 5 = 60, and the average of the first and last terms, 75/2, times 10 is 375.",
+      "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
+      "trap": "Reporting the last term, 60, instead of the difference.",
       "id": "ind2-mcq-22",
       "tags": [
         "Sequences & Series"
@@ -29224,17 +29224,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. A particular group of 2 insist on sitting together, and in addition they will accept only the seats numbered 8 to 9. In how many ways can the seating be arranged?",
+      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "30240",
         "302400",
+        "1440",
         "5040",
-        "60480"
+        "604800"
       ],
       "answer": 0,
-      "explanation": "Fixing the seats removes the choice of where the block goes, which is the whole difference from the unconstrained case. The 2 people can be ordered inside those 2 seats in 2! = 2 ways, and the other 5 people take distinct seats from the 9 left over in P(9, 5) = 15120 ways. The product is 30240. Multiplying by the number of possible windows as well gives 302400, which answers the easier question.",
-      "shortcut": "If the block's position is fixed, do not multiply by the number of positions.",
-      "trap": "Answering 302400, which forgets that the seats are named.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 11 - 2 + 1 = 10 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 10 x 2 = 20 ways to place the block. The remaining 5 people then take distinct seats from the 9 left outside the block, which they can do in P(9, 5) = 15120 ways. The product is 302400. With 11 seats exactly filled the same sum collapses to 1440 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 1440, which is right only when every seat is taken.",
       "id": "ind2-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -29245,17 +29245,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "A straight line meets the x-axis at (6, 0) and the y-axis at (0, 8). Written as x/a + y/b = 1, what is the value of a + b?",
+      "prompt": "A straight line cuts the x-axis at (6, 0) and the y-axis at (0, 8). What is the area of the triangle the line forms with the two axes, in square units?",
       "options": [
-        "16",
         "14",
+        "24",
         "48",
-        "2"
+        "12"
       ],
       "answer": 1,
-      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 6 and b = 8. Their sum is 14. Multiplying the intercepts, 48, is the area before the halving and is not what the question asks.",
-      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
-      "trap": "Answering 48, the product rather than the sum.",
+      "explanation": "The two intercepts are the legs of a right triangle at the origin, so the area is (1/2) x 6 x 8 = 24. The distance between the intercepts, 10, is the hypotenuse, not the area.",
+      "shortcut": "Intercepts on the axes give the legs directly: area = xy/2.",
+      "trap": "Answering 48, which forgets the half.",
       "id": "ind2-mcq-24",
       "tags": [
         "Coordinate Geometry"
@@ -29265,18 +29265,18 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Hard",
-      "prompt": "A quantity is increased by 10%, then decreased by 20%, then increased by 25%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
+      "difficulty": "Moderate",
+      "prompt": "A sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
-        "12.00% higher",
-        "55.00% higher",
-        "10.00% higher",
-        "15.00% higher"
+        "12% higher",
+        "9% higher",
+        "10% higher",
+        "15% higher"
       ],
       "answer": 2,
-      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 20/100)(1 + 25/100) = 11/10. A single multiplier of 11/10 is a change of 10.00%, that is 10.00% higher. Adding the three rates gives 15%, which is not the same thing, because each rate is taken on a different base.",
-      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
-      "trap": "Answering 15%, the sum of the stated rates.",
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.80 x 1.25 = 1.1000, which is 10% above 1. So the final amount is 10% higher than the original. Adding the percentages gives 15%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 15%, not 10%.",
       "id": "ind2-mcq-25",
       "tags": [
         "Percentages"
@@ -42473,17 +42473,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "8 people are to be seated in a row of 9 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
+      "prompt": "8 people are to be seated in a row of 9 seats, one to a seat. A particular group of 2 insist on sitting together, and in addition they will accept only the seats numbered 7 to 8. In how many ways can the seating be arranged?",
       "options": [
-        "80640",
         "10080",
+        "80640",
         "40320",
-        "161280"
+        "20160"
       ],
       "answer": 0,
-      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 9 - 2 + 1 = 8 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 8 x 2 = 16 ways to place the block. The remaining 6 people then take distinct seats from the 7 left outside the block, which they can do in P(7, 6) = 5040 ways. The product is 80640. With 9 seats exactly filled the same sum collapses to 10080 -- the case where no seat is spare.",
-      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
-      "trap": "Tying the block and stopping gives 10080, which is right only when every seat is taken.",
+      "explanation": "Fixing the seats removes the choice of where the block goes, which is the whole difference from the unconstrained case. The 2 people can be ordered inside those 2 seats in 2! = 2 ways, and the other 6 people take distinct seats from the 7 left over in P(7, 6) = 5040 ways. The product is 10080. Multiplying by the number of possible windows as well gives 80640, which answers the easier question.",
+      "shortcut": "If the block's position is fixed, do not multiply by the number of positions.",
+      "trap": "Answering 80640, which forgets that the seats are named.",
       "id": "ind3-mcq-06",
       "tags": [
         "Permutations & Combinations"
@@ -42494,17 +42494,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "4 people are to be seated in a row of 4 seats, one to a seat. In how many ways can they be seated so that a particular group of 2 do not occupy 2 consecutive seats?",
+      "prompt": "4 people are to be seated in a row of 4 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "11",
+        "26",
         "12",
         "24",
-        "13"
+        "25"
       ],
       "answer": 1,
-      "explanation": "Seat everyone first: P(4, 4) = 24 ways. Now count the forbidden seatings, in which the 2 occupy a run of 2 consecutive seats. The run can start at any of 4 - 2 + 1 = 3 positions, the 2 can be ordered inside it in 2! ways, and the other 2 people take seats from the 2 left over in P(2, 2) ways, giving 12. The answer is 24 - 12 = 12.",
-      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
-      "trap": "Answering 12, which is the count the question rules out.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 4 - 2 + 1 = 3 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 3 x 2 = 6 ways to place the block. The remaining 2 people then take distinct seats from the 2 left outside the block, which they can do in P(2, 2) = 2 ways. The product is 12. With 4 seats exactly filled the same sum collapses to 12 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 12, which is right only when every seat is taken.",
       "id": "ind3-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -42703,18 +42703,18 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-17": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "A sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "difficulty": "Hard",
+      "prompt": "A quantity is increased by 10%, then decreased by 20%, then increased by 25%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "15% higher",
-        "12% higher",
-        "9% higher",
-        "10% higher"
+        "15.00% higher",
+        "12.00% higher",
+        "55.00% higher",
+        "10.00% higher"
       ],
       "answer": 3,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.80 x 1.25 = 1.1000, which is 10% above 1. So the final amount is 10% higher than the original. Adding the percentages gives 15%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 15%, not 10%.",
+      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 20/100)(1 + 25/100) = 11/10. A single multiplier of 11/10 is a change of 10.00%, that is 10.00% higher. Adding the three rates gives 15%, which is not the same thing, because each rate is taken on a different base.",
+      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
+      "trap": "Answering 15%, the sum of the stated rates.",
       "id": "ind3-mcq-17",
       "tags": [
         "Percentages"
@@ -42725,17 +42725,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "Rs 2000 is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
+      "prompt": "A sum of money is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
-        "2300",
-        "2400",
-        "2000",
-        "2500"
+        "15% higher",
+        "20% higher",
+        "17% higher",
+        "14% higher"
       ],
       "answer": 0,
-      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 2000 x (1 + 15/100) x (1 - 20/100) x (1 + 25/100) = 2000 x 23/20 = 2300. Adding the rates first gives 2400, which ignores that each step is taken on a different base.",
-      "shortcut": "Chain the multipliers 1.15, 0.8 and 1.25, then multiply by the principal once.",
-      "trap": "Answering 2400, from adding the rates.",
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.15 x 0.80 x 1.25 = 1.1500, which is 15% above 1. So the final amount is 15% higher than the original. Adding the percentages gives 20%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 20%, not 15%.",
       "id": "ind3-mcq-18",
       "tags": [
         "Percentages"
@@ -42830,17 +42830,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "6 people are to be seated in a row of 8 seats, one to a seat. A particular group of 2 insist on sitting together, and in addition they will accept only the seats numbered 4 to 5. In how many ways can the seating be arranged?",
+      "prompt": "6 people are to be seated in a row of 8 seats, one to a seat. In how many ways can they be seated so that a particular group of 2 do not occupy 2 consecutive seats?",
       "options": [
-        "721",
-        "720",
+        "12",
+        "15120",
         "5040",
-        "1440"
+        "20160"
       ],
       "answer": 1,
-      "explanation": "Fixing the seats removes the choice of where the block goes, which is the whole difference from the unconstrained case. The 2 people can be ordered inside those 2 seats in 2! = 2 ways, and the other 4 people take distinct seats from the 6 left over in P(6, 4) = 360 ways. The product is 720. Multiplying by the number of possible windows as well gives 5040, which answers the easier question.",
-      "shortcut": "If the block's position is fixed, do not multiply by the number of positions.",
-      "trap": "Answering 5040, which forgets that the seats are named.",
+      "explanation": "Seat everyone first: P(8, 6) = 20160 ways. Now count the forbidden seatings, in which the 2 occupy a run of 2 consecutive seats. The run can start at any of 8 - 2 + 1 = 7 positions, the 2 can be ordered inside it in 2! ways, and the other 4 people take seats from the 6 left over in P(6, 4) ways, giving 5040. The answer is 20160 - 5040 = 15120.",
+      "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
+      "trap": "Answering 5040, which is the count the question rules out.",
       "id": "ind3-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -42871,18 +42871,18 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Hard",
-      "prompt": "A quantity is increased by 5%, then decreased by 20%, then increased by 50%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
+      "difficulty": "Moderate",
+      "prompt": "Rs 4000 is increased by 5%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "35.00% higher",
-        "28.00% higher",
-        "75.00% higher",
-        "26.00% higher"
+        "5400",
+        "4000",
+        "5440",
+        "5040"
       ],
       "answer": 3,
-      "explanation": "Multiply the three multipliers: (1 + 5/100)(1 - 20/100)(1 + 50/100) = 63/50. A single multiplier of 63/50 is a change of 26.00%, that is 26.00% higher. Adding the three rates gives 35%, which is not the same thing, because each rate is taken on a different base.",
-      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
-      "trap": "Answering 35%, the sum of the stated rates.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 4000 x (1 + 5/100) x (1 - 20/100) x (1 + 50/100) = 4000 x 63/50 = 5040. Adding the rates first gives 5400, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.05, 0.8 and 1.5, then multiply by the principal once.",
+      "trap": "Answering 5400, from adding the rates.",
       "id": "ind3-mcq-25",
       "tags": [
         "Percentages"

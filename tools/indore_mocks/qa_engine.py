@@ -1000,7 +1000,12 @@ def build_mcq_standalone(paper: int, count: int = 25):
         # `form` counts how many times this builder has already been used in
         # this paper, so the nth copy is asked a different way. Without it the
         # second and third uses printed the same question with new numbers.
-        form = per_shape[(paper, name)]
+        # Offset by the paper as well as by the ordinal, so the first use in
+        # paper 2 is not asked the same way as the first use in paper 1. The
+        # offset keeps successive uses inside a paper one apart, so the two
+        # guarantees hold at once: distinct within a paper, and staggered
+        # across the three.
+        form = per_shape[(paper, name)] + paper - 1
         try:
             item = fn(seed, i, form=form)
         except TypeError:                      # builders with no form branch

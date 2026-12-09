@@ -284,6 +284,36 @@ def mcq_pnc_line(p, nudge, form=0):
             "Moderate",
             nudge,
         )
+    if form % 3 == 2 and extra == n:
+        # Third form with no spare seat. The two named people must occupy
+        # mirror positions from the two ends -- first with last, second with
+        # second last, and so on -- which is a condition on the pair rather
+        # than on a block, so it is counted differently.
+        key = 2 * math.factorial(n - 2)
+        total = (extra - group + 1) * math.factorial(group) * \
+            _perm(extra - group, n - group)
+        return _mcq(
+            "Permutations & Combinations",
+            f"{n} people are to be seated in a row of {n} seats, one to a seat. "
+            f"Two particular people insist on occupying seats that are mirror "
+            f"images of each other, counting from the two ends. In how many "
+            f"ways can the seating be arranged?",
+            key,
+            [total, math.factorial(n - 2), 2 * math.factorial(n - 1)],
+            f"Number the seats 1 to {n}. Two seats are mirror images when "
+            f"their numbers add to {n} + 1, and there are exactly {n // 2} "
+            f"such pairs. The two named people can be placed in either order "
+            f"within the pair they choose, giving 2 ways, and the remaining "
+            f"{n - 2} people fill the other seats in {n - 2}! ways. The "
+            f"product is {key}. Adding the {n // 2} choices of pair as well "
+            f"gives {total}, which is the count for sitting together, not for "
+            f"mirror seats.",
+            "Mirror seats are the pairs summing to one more than the number of "
+            "seats, and the pair is fixed up to order.",
+            f"Answering {total}, which counts adjacent blocks.",
+            "Hard",
+            nudge,
+        )
     if form % 3 == 2 and extra > n:
         # Third form, and only when a spare seat exists: the pair must sit in
         # a named pair of adjacent seats. That is one window out of many, so
