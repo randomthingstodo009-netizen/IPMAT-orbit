@@ -494,3 +494,38 @@ The audit exists because jsdom cannot evaluate media queries and no browser is a
 CI, so it computes the cascade itself. It was written after a specificity bug: a later
 `.mock-dialog.exam-mode .mx-exam` rule pinned a 280px sidebar column over the small-screen
 media query, which squeezed the question into ~130px on a 412px phone.
+
+### The review screen on a phone
+
+Review mode had the same bug, one screen further on. `.mock-dialog.review-mode .mx-rev-body`
+set `minmax(0,1fr) 280px !important`, which outranked the `62.5rem` fallback near the top of
+`styles.css`; on a 360px handset the question stem was left about 110px and broke one or two
+words to a line while the palette, the least useful thing to read a question with, kept a
+third of the display.
+
+The fix is not a new design. Exam mode had already been given a phone treatment -- one
+column, a compact toolbar, and the palette as a drawer that slides in from the right over a
+scrim from a `▦` button -- so review now uses the same one:
+
+- the question gets the full width, with `word-break: normal` so lines break at words;
+- `▦` opens the palette as a right-hand drawer (`min(21rem, 90vw)`, `translateX(105%)` when
+  closed) over a scrim, with its own heading and close control;
+- the drawer closes on the scrim, on its close control, and when a question is chosen --
+  otherwise it would sit on top of the question it just navigated to;
+- the toolbar becomes two explicit rows (Back and the section tabs, then the three glyph
+  buttons), and long button words give way to glyphs while `aria-label` keeps the full name.
+
+Both forms carry the rules: the `@media (max-width: 56.25rem)` block and the
+`html[data-viewmode="phone"]` mirror, as the exam shell does. Guards:
+
+```bash
+python3 tools/mobile_layout_audit.py   # review resolves to one column at 412px and 360px,
+                                       # and to two columns at 1440px
+node tools/review_mobile_probe.js      # 32 checks: the drawer opens, closes, navigates,
+                                       # and keeps its close control across renders
+```
+
+The audit compares the media-query form against the pinned form for the toolbar, the palette
+grid and the stem wrapping, so the two cannot drift apart. It also gained an attribute-value
+reader: it previously understood `[hidden]` but not `[data-viewmode="phone"]`, so every pinned
+rule looked like it applied at every width. That flaw hid the same class of bug in reverse.
