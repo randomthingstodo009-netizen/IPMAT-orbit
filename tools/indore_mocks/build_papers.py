@@ -38,20 +38,22 @@ PAPERS = {
         "id": "indore-exam-05",
         "title": "IPMAT Indore Pattern — Exam Mock 03",
         "subtitle": (
-            "Built to the published shape: three reading passages of six, "
-            "twelve word items (six fillers, three phrasal verbs, three "
-            "idioms), a short-answer section running from Easy to Hard, and a "
-            "three-question floor arrangement inside it."
+            "Built to the 2026 shape: two reading passages of six and a "
+            "six-question conversation-analysis block, seven sentence "
+            "completions and six word items, a short-answer section opening "
+            "with a mean-and-median set, and a three-question floor "
+            "arrangement inside it."
         ),
     },
     2: {
         "id": "indore-exam-06",
         "title": "IPMAT Indore Pattern — Exam Mock 04",
         "subtitle": (
-            "Same published shape, fresh passages and numbers: 18 reading, 12 "
-            "word items, 5 error correction, 5 completion, 5 jumbles; 15 short "
-            "answers, one notch above the published difficulty; 30 MCQs ending in a "
-            "five-question caselet."
+            "Same 2026 shape, fresh passages, tables and numbers: 12 reading, "
+            "a six-question conversation set, 7 sentence completions, 6 word "
+            "items, 5 error correction, 4 completion, 5 jumbles; 15 short "
+            "answers one notch above the published difficulty; 30 MCQs ending "
+            "in a five-question caselet."
         ),
     },
     3: {
@@ -365,16 +367,21 @@ def _grade_text(items):
 
 
 def _varc_text(items):
-    """The vocabulary and verbal blocks after the passages, in paper order."""
+    """Every verbal block in the 2026 order, straight from the items."""
     from collections import Counter
-    order = ["Vocabulary in Context", "Phrasal Verbs", "Idioms",
-             "Error Correction", "Paragraph Completion", "Para Jumbles"]
+    order = [("Reading Comprehension", "reading questions in two passages of six"),
+             ("Conversation Analysis", "conversation-analysis questions on one transcript"),
+             ("Sentence Completion", "sentence completions"),
+             ("Phrasal Verbs", "phrasal verbs"),
+             ("Idioms", "idioms"),
+             ("Error Correction", "error-correction items"),
+             ("Para Jumbles", "typed paragraph jumbles"),
+             ("Paragraph Completion", "paragraph completions")]
     c = Counter(i["topic"] for i in items)
     labels = []
-    for topic in order:
+    for topic, verb in order:
         n = c.get(topic, 0)
         if n:
-            verb = "fillers" if topic == "Vocabulary in Context" else topic.lower()
             labels.append(f"{n} {verb}")
     return _join(labels) if labels else "vocabulary"
 
@@ -443,7 +450,7 @@ def build_record(paper: int, items):
                 f"The standalone set is the harder of the two parts and the "
                 f"caselet the easier, as in the real paper."),
             "varc": (
-                f"Three passages of six, then {_varc_text(varc)}."),
+                f"{_varc_text(varc)}."),
         },
     }
 

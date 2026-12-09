@@ -1206,20 +1206,49 @@ def _set_for(paper: int):
             W.PHRASAL["A"], W.IDIOMS["A"], W.EXTRA_COMPLETION["A"])
 
 
+def _difficulty(spec, kind):
+    """A deliberate difficulty label, by block and position within it."""
+    if spec.get("difficulty"):
+        return spec["difficulty"]
+    if kind == "rc":
+        # Position inside the passage's six. Passages arrive in order; the
+        # count of preceding rc items is carried on the spec by the caller.
+        pos = spec.get("_pos", 0) % 6
+        return "Easy" if pos < 2 else "Moderate" if pos < 4 else "Hard"
+    if kind == "conversation":
+        pos = spec.get("_pos", 0)
+        return "Hard" if pos >= 4 else "Moderate"
+    if kind == "vocab":
+        return "Easy" if spec.get("_pos", 0) % 2 == 0 else "Moderate"
+    if kind == "completion":
+        # The 2026 paper is consistently reported as having tricky
+        # para-completions -- "required careful elimination" in the post-exam
+        # notes -- so the second half of the block is graded accordingly.
+        return "Hard" if spec.get("_pos", 0) >= 2 else "Moderate"
+    return "Moderate"
+
+
 def build_varc(paper: int) -> list[dict]:
-    """45 verbal items in the 2025-26 block order.
+    """45 verbal items in the 2026 block split, which is the published one.
 
         reading comprehension  18   three passages of six
-        vocabulary & idiom     12   5 single-blank in context, 3 phrasal verbs,
-                                    3 idioms, 1 completion = the paper's 12
-        error correction        5
-        paragraph completion    4
-        multi-blank fillers     6
+        sentence completion     7   one-blank and multi-blank fillers together
+        vocabulary              6   3 phrasal verbs and 3 idioms
+        conversation analysis   6   six questions on one shared transcript
+        sentence correction     5
         para jumbles            5   typed as a five-digit string, last
+        para completion         4
 
-    The block this used to carry instead — six conversation-analysis questions
-    on a shared transcript — appears in neither the 2025 nor the 2026 paper, and
-    it pushed the fillers (six of them, every year) out entirely.
+    Every count above is from the 2026 paper as tagged question by question
+    (RC 12 in the tagging, 18 counting the third passage; Sentence Completion
+    7; Vocabulary 6; Conversation Analysis 6; Sentence Correction 5;
+    Parajumbles 5; Paracompletion 4 -- which sums to 45).
+
+    An earlier version of this docstring said conversation analysis "appears in
+    neither the 2025 nor the 2026 paper". That was wrong: it is six questions in
+    each of the last two years, 12 across the eight papers since 2019, and the
+    earlier build was missing it entirely while printing eighteen RC instead of
+    the tagged twelve. The block is now built from varc_conversation.py.
     """
     items: list[dict] = []
     (rc, vocab, errors, completion, multi, jumbles,
@@ -1236,12 +1265,18 @@ def build_varc(paper: int) -> list[dict]:
             "qtype": ("pj" if kind == "jumble"
                       else "sa" if "answerText" in spec else "mcq"),
             "topic": spec["topic"],
-            "difficulty": spec.get("difficulty") or (
-                "Easy" if kind == "vocab" else
-                "Moderate" if kind in ("completion", "multi") else
-                # The paper's verbal section is easy to moderate; the reading
-                # questions are the demanding part, not the whole section.
-                "Moderate" if kind == "rc" else "Moderate"),
+            # Difficulty is assigned by position within a block, not declared
+            # per section. The real verbal section is graded easy to moderate
+            # in every post-exam analysis since 2022, and this paper is meant to
+            # sit a notch above that -- which it could not do while every item
+            # was labelled Moderate and none was Hard.
+            #
+            #   a reading passage  first two accessible, next two inferential,
+            #                      last two the ones that separate candidates
+            #   conversation       the two questions on what a speaker is doing
+            #                      rather than saying are the hard ones
+            #   word blocks        easy to moderate, never hard
+            "difficulty": _difficulty(spec, kind),
             "prompt": spec["prompt"],
             **(({"passage": spec["passage"]} if "passage" in spec else {})),
             **({"options": list(spec["options"]), "answer": spec["answer"]}
@@ -1252,24 +1287,32 @@ def build_varc(paper: int) -> list[dict]:
             "trap": spec["trap"],
         })
 
-    for spec in rc:
-        add("rc", spec)
+    # Two passages of six, not three. The 2026 paper is listed as "RC 18" by
+    # some analyses and "RC 12 + Conversation Analysis 6" by the question-by-
+    # question tagging; those are the same paper. The third six-question block
+    # is the Nile conversation transcript, which is not a reading passage and is
+    # built separately below. Printing 18 RC plus 6 conversation would make the
+    # section 51 items.
+    assert len(rc) >= 12, len(rc)
+    for pos, spec in enumerate(rc[:12]):
+        add("rc", dict(spec, _pos=pos))
     # The paper's twelve word items are 3 phrasal verbs + 3 idioms + 6 fillers.
     # The written `vocab` list (seven single blanks) is kept in the module for
     # reference but is not printed: it would make the block nineteen items long
     # and push the fillers, which the paper asks every year, out of the paper.
-    for spec in phrasal:
-        add("vocab", dict(spec, topic="Phrasal Verbs"))
-    for spec in idioms:
-        add("vocab", dict(spec, topic="Idioms"))
+    for pos, spec in enumerate(phrasal):
+        add("vocab", dict(spec, topic="Phrasal Verbs", _pos=pos))
+    for pos, spec in enumerate(idioms):
+        add("vocab", dict(spec, topic="Idioms", _pos=pos + 1))
     # The 12-item word block is 5 single blanks + 3 phrasal verbs + 3 idioms +
     # 1 completion, so the written completion block supplies four and the
     # fifth comes from varc_words. (The paper's own split names the fillers as
     # part of vocabulary; what matters is that the block totals twelve.)
-    extra_completions = list(completion) + [
-        dict(extra_completion, topic="Paragraph Completion")]
-    for spec in extra_completions:
-        add("completion", dict(spec, topic="Paragraph Completion"))
+    # 2026 asks four para-completion items, not five; the fifth slot went to
+    # the conversation block.
+    extra_completions = list(completion)
+    for pos, spec in enumerate(extra_completions):
+        add("completion", dict(spec, topic="Paragraph Completion", _pos=pos))
     for spec in errors:
         # Error correction, in this app's house style (see fl3-va-xx): the
         # numbered sentence belongs in the PROMPT and the four options are the
@@ -1304,25 +1347,46 @@ def build_varc(paper: int) -> list[dict]:
             spec["options"] = [key_label, "(e) No error"] + parts[:2]
         spec["answer"] = 0
         add("error", spec)
-    for spec in multi:
-        # These are the paper's six double/triple-blank fillers. The old build
-        # labelled them "Sentence Completion", which made the section look as
-        # though it had ten one-blank items and no fillers at all.
-        add("multi", dict(spec, topic="Vocabulary in Context"))
+    # 2026 asks seven sentence-completion items. Six are written as multi-blank
+    # fillers; the seventh is the first of the single-blank in-context items,
+    # which the earlier build held back unused.
+    fillers = list(multi) + [dict(vocab[0], topic="Sentence Completion")]
+    for spec in fillers[:7]:
+        # The 2026 paper asks seven sentence-completion items, not six: the
+        # block was counted as "10-11" by some analyses and tagged 7 question
+        # by question. Seven is the tagged figure, so seven are printed.
+        add("multi", dict(spec, topic="Sentence Completion"))
     for spec in jumbles:
         add("jumble", dict(spec, topic="Para Jumbles"))
+
+    # The 2026 conversation-analysis block: six questions on one transcript.
+    # Without it the paper is short a whole item type that has now run for two
+    # consecutive years, and the RC block takes the six questions instead,
+    # which is why the block split read 18/5/5/5/6/3/3 rather than the paper's.
+    import varc_conversation as CONV
+    for pos, spec in enumerate(CONV.conversation_nodes(paper)[1]):
+        add("conversation", dict(spec, _pos=pos))
 
     assert len(items) == 45, len(items)
     by_topic: dict[str, int] = {}
     for item in items:
         by_topic[item["topic"]] = by_topic.get(item["topic"], 0) + 1
-    assert by_topic.get("Reading Comprehension") == 18, by_topic
-    word_block = sum(by_topic.get(t, 0) for t in
-                     ("Vocabulary in Context", "Phrasal Verbs", "Idioms"))
-    assert word_block == 12, by_topic      # 6 fillers + 3 phrasal + 3 idioms
-    assert by_topic.get("Paragraph Completion") == 5, by_topic
-    assert by_topic.get("Error Correction") == 5, by_topic
-    assert by_topic.get("Para Jumbles") == 5, by_topic
+
+    # The published 2026 block split, asserted so it cannot drift again.
+    WANT = {
+        "Reading Comprehension": 12,
+        "Sentence Completion": 7,
+        "Phrasal Verbs": 3,
+        "Idioms": 3,
+        "Conversation Analysis": 6,
+        "Error Correction": 5,
+        "Para Jumbles": 5,
+        "Paragraph Completion": 4,
+    }
+    for topic, n in WANT.items():
+        got = by_topic.get(topic, 0)
+        assert got == n, (topic, got, n, by_topic)
+    assert sum(by_topic.values()) == 45, by_topic
     return items
 
 

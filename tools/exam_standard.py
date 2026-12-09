@@ -72,7 +72,9 @@ REFERENCE = {
         "Algebra": (3, 5),
         "Geometry": (1, 2),
         "Number System": (1, 3),
-        "Modern Math": (2, 5),
+        # The 2026 paper opened the section with a three-question mean/median
+        # set, so modern math now runs 3 (the set) to 6.
+        "Modern Math": (3, 6),
     },
     # QA (MCQ): a five-question data caselet is a fixture, and coordinate
     # geometry ran to five questions in 2026.
@@ -93,16 +95,26 @@ REFERENCE = {
     # verbs, 3 idioms and 6 double-or-triple-blank fillers. The fillers are
     # labelled 'Vocabulary in Context' because that is what they test; the
     # point of the check is that all three blocks are present and add to 12.
+    # 2026 block split, from the question-by-question tagging of that paper:
+    # RC 12, Sentence Completion 7, Vocabulary 6 (3 phrasal + 3 idioms),
+    # Conversation Analysis 6, Sentence Correction 5, Parajumbles 5,
+    # Paracompletion 4. Sums to 45.
+    #
+    # The ranges here were previously centred on RC 18 and 12 word items, which
+    # is the 2025 shape. The 2026 paper moved six questions out of the reading
+    # block and into a conversation-analysis block, and it is the newer paper
+    # that a mock sat now should rehearse.
     "varc_blocks": {
-        "Reading Comprehension": (17, 19),
-        "Vocabulary in Context": (5, 7),
+        "Reading Comprehension": (12, 12),
+        "Sentence Completion": (6, 8),
         "Phrasal Verbs": (2, 4),
         "Idioms": (2, 4),
+        "Conversation Analysis": (5, 7),
         "Error Correction": (4, 6),
         "Para Jumbles": (4, 6),
-        "Paragraph Completion": (4, 6),
+        "Paragraph Completion": (3, 5),
     },
-    "varc_word_block_total": (11, 13),
+    "varc_word_block_total": (5, 7),
     # Share of each section that may be labelled hard. The real paper is
     # moderate overall with the MCQ section the hardest of the three; a section
     # that is almost entirely hard is not a rehearsal, it is a different paper.
@@ -134,7 +146,9 @@ VARC_TOPIC = (
     # paper's phrasal-verb and idiom blocks are counted as ordinary fillers.
     (r"phrasal", "Phrasal Verbs"),
     (r"idiom", "Idioms"),
-    (r"vocabular|word usage", "Vocabulary in Context"),
+    (r"conversation", "Conversation Analysis"),
+    (r"sentence completion|filler", "Sentence Completion"),
+    (r"vocabular|word usage|in context", "Vocabulary in Context"),
     (r"error|grammar", "Error Correction"),
     (r"para.?jumble", "Para Jumbles"),
     (r"paragraph completion|para.?completion", "Paragraph Completion"),

@@ -82,8 +82,18 @@ def check(bank):
         # five error-correction items. It is the defect when an item carries a
         # preamble nobody else uses, because that is the shape the scenario
         # pool produced -- a private story followed by an unrelated question.
+        # A shared data table under a single item is legitimate, the way a
+        # shared floor grid under three items is: the table is the stimulus and
+        # the question sits below it. What was wrong with the old scenario pool
+        # was that the paragraph described a scene the question then ignored.
+        # A table of match results is not ignored by "how many were drawn".
+        TABLE_OPENERS = ("four teams played", "the table below", "reading the table")
+
         first_counts = Counter(f for _, f in prefixed)
         for qid, first in prefixed:
+            low = first.lower()
+            if any(low.startswith(t) for t in TABLE_OPENERS):
+                continue
             if first_counts[first] == 1:
                 problems.append(f"{qid}: unique preamble before the question: "
                                 f"{first[:60]!r}")

@@ -126,11 +126,15 @@ def check(data):
         varc = [bank[q] for q in secs["varc"]["questionIds"]]
         vt = paper["blueprint"]["varc"]
         c = Counter(i["topic"] for i in varc)
-        if c.get("Reading Comprehension") != 18:
+        if c.get("Reading Comprehension") != 12:
             problems.append(f"{pid}: {c.get('Reading Comprehension')} RC items")
-        for label, n in (("fillers", 6), ("phrasal verbs", 3), ("idioms", 3),
-                         ("error correction", 5), ("paragraph completion", 5),
-                         ("para jumbles", 5)):
+        if c.get("Conversation Analysis") != 6:
+            problems.append(f"{pid}: {c.get('Conversation Analysis')} "
+                            f"conversation items")
+        for label, n in (("sentence completions", 7), ("phrasal verbs", 3),
+                         ("idioms", 3), ("error-correction items", 5),
+                         ("paragraph completions", 4),
+                         ("typed paragraph jumbles", 5)):
             if f"{n} {label}" not in vt:
                 problems.append(f"{pid}: VARC note omits '{n} {label}'")
 
@@ -144,8 +148,8 @@ def check(data):
                             f"split that the items do not follow")
         # Counts quoted in the subtitle are counts of a kind of item, not of a
         # whole section: "18 reading" means 18 RC items inside VARC's 45.
-        for phrase, want, topic in (("18 reading", 18, "Reading Comprehension"),
-                                    ("12 word items", 12, None),
+        for phrase, want, topic in (("12 reading", 12, "Reading Comprehension"),
+                                    ("six-question conversation", 6, None),
                                     ("15 short answers", 15, None)):
             if phrase not in sub:
                 continue
@@ -187,8 +191,8 @@ def check(data):
                     elif "short answers" in phrase:
                         got = len(secs["qa-sa"]["questionIds"])
                     else:
-                        got = sum(1 for i in varc if i["topic"] in {
-                            "Vocabulary in Context", "Phrasal Verbs", "Idioms"})
+                        got = sum(1 for i in varc
+                                  if i["topic"] == "Conversation Analysis")
                     if got != want:
                         problems.append(f"{pid}: a note says {phrase}, items say {got}")
 

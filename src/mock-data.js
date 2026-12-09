@@ -25364,45 +25364,45 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind1-mcq-24": {
-      "topic": "Coordinate Geometry",
+      "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "A straight line meets the x-axis at (10, 0) and the y-axis at (0, 24). Written as x/a + y/b = 1, what is the value of a + b?",
+      "difficulty": "Hard",
+      "prompt": "A quantity is increased by 5%, then decreased by 25%, then increased by 60%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
       "options": [
-        "34",
-        "240",
-        "14",
-        "36"
+        "26% higher",
+        "40% higher",
+        "28% higher",
+        "90% higher"
       ],
       "answer": 0,
-      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 10 and b = 24. Their sum is 34. Multiplying the intercepts, 240, is the area before the halving and is not what the question asks.",
-      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
-      "trap": "Answering 240, the product rather than the sum.",
+      "explanation": "Multiply the three multipliers: (1 + 5/100)(1 - 25/100)(1 + 60/100) = 63/50. A single multiplier of 63/50 is a change of 26%, that is 26% higher. Adding the three rates gives 40%, which is not the same thing, because each rate is taken on a different base.",
+      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
+      "trap": "Answering 40%, the sum of the stated rates.",
       "id": "ind1-mcq-24",
       "tags": [
-        "Coordinate Geometry"
+        "Percentages"
       ],
       "section": "QA"
     },
     "ind1-mcq-25": {
-      "topic": "Percentages",
+      "topic": "Games & Tournaments",
       "qtype": "mcq",
-      "difficulty": "Hard",
-      "prompt": "A quantity is increased by 10%, then decreased by 25%, then increased by 60%, each change taken on the value at that point. What single percentage change is equivalent to all three?",
+      "difficulty": "Easy",
+      "prompt": "Four teams played a single round robin, so each pair met once. A win is worth 3 points and a draw 1. The results give this table:\n\nTeam | Won | Drawn | Lost | Goals for | Goals against | Points\n--- | --- | --- | --- | --- | --- | ---\nAsha | 3 | 0 | 0 | 6 | 1 | 9\nBela | 2 | 0 | 1 | 4 | 3 | 6\nChetan | 0 | 0 | 3 | 1 | 4 | 0\nDivya | 1 | 0 | 2 | 3 | 6 | 3\n\nWhat is the total number of points won by the team that finished first?",
       "options": [
-        "95% higher",
-        "32% higher",
-        "45% higher",
-        "34% higher"
+        "6",
+        "9",
+        "12",
+        "8"
       ],
       "answer": 1,
-      "explanation": "Multiply the three multipliers: (1 + 10/100)(1 - 25/100)(1 + 60/100) = 33/25. A single multiplier of 33/25 is a change of 32%, that is 32% higher. Adding the three rates gives 45%, which is not the same thing, because each rate is taken on a different base.",
-      "shortcut": "Combine a chain of percentage changes by multiplying the multipliers, never by adding the rates.",
-      "trap": "Answering 45%, the sum of the stated rates.",
-      "id": "ind1-mcq-25",
+      "explanation": "The table already carries the points column: Asha finished first on 9 points, from 3 wins and 0 draws. Note what the column is not: it is not goals for, which is 6, and the difference between the two is the whole reason a league table is drawn up.",
+      "shortcut": "Points, not goals: the table's last column settles the ranking.",
+      "trap": "Reading goals for (6) as points.",
       "tags": [
-        "Percentages"
+        "Games & Tournaments"
       ],
+      "id": "ind1-mcq-25",
       "section": "QA"
     },
     "ind1-mcq-26": {
@@ -25453,7 +25453,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-28",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "Taking all four rows together, what is the cost per usable unit, rounded UP to the next rupee?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25475,7 +25475,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-29",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "Where is the largest total outlay, counting wasted stock at full price?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25564,56 +25564,36 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind1-sa-04": {
-      "topic": "Geometry — Triangles & Similarity",
-      "prompt": "A right-angled triangle has legs of 5 cm and 12 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
-      "answerText": "480",
-      "explanation": "The first area is 5 x 12/2 = 30 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 30 x 16 = 480. The same figure comes from the new legs, 20 and 48, whose half-product is 480.",
-      "shortcut": "Area scales as the square of the length ratio.",
-      "trap": "Multiplying the area by 4 rather than 16, giving 120.",
+      "topic": "Statistics",
       "difficulty": "Easy",
+      "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 11, 12, 14, 15, 15, 15, 18, 20. What was the mean attendance, in hundreds?",
+      "answerText": "15",
+      "explanation": "The total is 11 + 12 + 14 + 15 + 15 + 15 + 18 + 20 = 120, and there are 8 sessions, so the mean is 120/8 = 15. A common slip is to divide by seven, counting the distinct values rather than the sessions.",
+      "shortcut": "Mean = total over count; count the readings, not the distinct values.",
+      "trap": "Dividing by the number of distinct figures.",
+      "qtype": "sa",
       "tags": [
-        "Geometry — Triangles & Similarity",
-        "similarity",
-        "area scaling"
+        "Statistics"
       ],
       "id": "ind1-sa-04",
-      "qtype": "sa",
       "section": "QA"
     },
     "ind1-sa-05": {
-      "topic": "Arithmetic — Ratio, Proportion & Variation",
-      "prompt": "Two numbers are in the ratio 7 : 9. When 50 is added to each of them, the ratio becomes 9 : 11. What is the smaller of the two original numbers?",
-      "answerText": "175",
-      "explanation": "Write the originals as 7x and 9x. The same amount is added to both, so the ratio's parts rise by the same number on each side: from 7 : 9 to 9 : 11 is 2 parts added to each side. The stem gives that amount as 50, so one part is 50/2 = 25, and the originals are 7 x 25 = 175 and 9 x 25 = 225. Check: 175 + 50 = 225 and 225 + 50 = 275, which are in the ratio 9 : 11.",
-      "shortcut": "Equal additions to both sides move both parts by the same number — scale on that.",
-      "trap": "Adding 2 rather than 50, i.e. treating the ratio's parts as the numbers themselves.",
+      "topic": "Statistics",
       "difficulty": "Moderate",
+      "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 11, 12, 14, 15, 15, 15, 18, 20. What was the median attendance, in hundreds?",
+      "answerText": "15",
+      "explanation": "In order the figures are 11, 12, 14, 15, 15, 15, 18, 20. With 8 readings the median is the average of the 4th and 5th, which are 15 and 15, so the median is 15. The mean is 15, and the two differ because one high reading pulls the mean up.",
+      "shortcut": "Sort first; with an even count the median is the middle pair's average.",
+      "trap": "Quoting the mean, or the middle value of the unsorted list.",
+      "qtype": "sa",
       "tags": [
-        "Arithmetic — Ratio, Proportion & Variation",
-        "ratio"
+        "Statistics"
       ],
       "id": "ind1-sa-05",
-      "qtype": "sa",
       "section": "QA"
     },
     "ind1-sa-06": {
-      "topic": "Algebra — Logarithms",
-      "prompt": "If the logarithm to the base 2 of the quantity 2x, minus the logarithm to the base 2 of 6, equals 2, what is the value of x?",
-      "answerText": "12",
-      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(2x / 6) = 2. A logarithm is an exponent, so 2x / 6 = 2^2 = 4, giving 2x = 6 x 4 = 24 and x = 12. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 6 as a subtraction gives a different answer.",
-      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
-      "trap": "Unpacking the first logarithm on its own and then subtracting 6, which treats a difference of logs as a difference of arguments.",
-      "difficulty": "Moderate",
-      "tags": [
-        "Algebra — Logarithms",
-        "logarithms",
-        "product rule"
-      ],
-      "id": "ind1-sa-06",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind1-sa-07": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Amit, Bela, Chirag, Divya and Esha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Amit lives exactly two floors above Chirag. Amit lives immediately above Bela. Divya lives exactly two floors above Amit.\n\nWhich floor does Amit live on?",
       "answerText": "3",
@@ -25627,11 +25607,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-amit",
-      "id": "ind1-sa-07",
+      "id": "ind1-sa-06",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-08": {
+    "ind1-sa-07": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Amit, Bela, Chirag, Divya and Esha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Amit lives exactly two floors above Chirag. Amit lives immediately above Bela. Divya lives exactly two floors above Amit.\n\nHow many floors lie strictly between the floor Amit lives on and the floor Chirag lives on?",
       "answerText": "1",
@@ -25645,11 +25625,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-amit",
-      "id": "ind1-sa-08",
+      "id": "ind1-sa-07",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-09": {
+    "ind1-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Amit, Bela, Chirag, Divya and Esha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Amit lives exactly two floors above Chirag. Amit lives immediately above Bela. Divya lives exactly two floors above Amit.\n\nWhat is the sum of the floor numbers of Amit and Chirag?",
       "answerText": "4",
@@ -25663,11 +25643,44 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-amit",
+      "id": "ind1-sa-08",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind1-sa-09": {
+      "topic": "Geometry — Triangles & Similarity",
+      "prompt": "A right-angled triangle has legs of 5 cm and 12 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
+      "answerText": "480",
+      "explanation": "The first area is 5 x 12/2 = 30 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 30 x 16 = 480. The same figure comes from the new legs, 20 and 48, whose half-product is 480.",
+      "shortcut": "Area scales as the square of the length ratio.",
+      "trap": "Multiplying the area by 4 rather than 16, giving 120.",
+      "difficulty": "Easy",
+      "tags": [
+        "Geometry — Triangles & Similarity",
+        "similarity",
+        "area scaling"
+      ],
       "id": "ind1-sa-09",
       "qtype": "sa",
       "section": "QA"
     },
     "ind1-sa-10": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "prompt": "Two numbers are in the ratio 7 : 9. When 50 is added to each of them, the ratio becomes 9 : 11. What is the smaller of the two original numbers?",
+      "answerText": "175",
+      "explanation": "Write the originals as 7x and 9x. The same amount is added to both, so the ratio's parts rise by the same number on each side: from 7 : 9 to 9 : 11 is 2 parts added to each side. The stem gives that amount as 50, so one part is 50/2 = 25, and the originals are 7 x 25 = 175 and 9 x 25 = 225. Check: 175 + 50 = 225 and 225 + 50 = 275, which are in the ratio 9 : 11.",
+      "shortcut": "Equal additions to both sides move both parts by the same number — scale on that.",
+      "trap": "Adding 2 rather than 50, i.e. treating the ratio's parts as the numbers themselves.",
+      "difficulty": "Moderate",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation",
+        "ratio"
+      ],
+      "id": "ind1-sa-10",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind1-sa-11": {
       "topic": "Arithmetic — Speed, Time & Distance",
       "prompt": "A cyclist covers the first 60 km of a trip at 15 km/h and the next 60 km at 30 km/h. What is the average speed for the whole trip, in km/h?",
       "answerText": "20",
@@ -25679,11 +25692,28 @@ window.ORBIT_MOCK_DATA = {
         "Arithmetic — Speed, Time & Distance",
         "average speed"
       ],
-      "id": "ind1-sa-10",
+      "id": "ind1-sa-11",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-11": {
+    "ind1-sa-12": {
+      "topic": "Algebra — Logarithms",
+      "prompt": "If the logarithm to the base 2 of the quantity 2x, minus the logarithm to the base 2 of 6, equals 2, what is the value of x?",
+      "answerText": "12",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(2x / 6) = 2. A logarithm is an exponent, so 2x / 6 = 2^2 = 4, giving 2x = 6 x 4 = 24 and x = 12. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 6 as a subtraction gives a different answer.",
+      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
+      "trap": "Unpacking the first logarithm on its own and then subtracting 6, which treats a difference of logs as a difference of arguments.",
+      "difficulty": "Moderate",
+      "tags": [
+        "Algebra — Logarithms",
+        "logarithms",
+        "product rule"
+      ],
+      "id": "ind1-sa-12",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind1-sa-13": {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 5x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "23",
@@ -25695,39 +25725,6 @@ window.ORBIT_MOCK_DATA = {
         "Algebra — Quadratics & Polynomials",
         "roots",
         "sum and product"
-      ],
-      "id": "ind1-sa-11",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind1-sa-12": {
-      "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 36, and let B and C be 2x2 matrices such that BC = 5I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/10 + tr(A(BC)^2)/10^2 + tr(A(BC)^3)/10^3 + ...",
-      "answerText": "72",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 5I, every power (BC)^k is 5^k I, so tr(A(BC)^k) = 5^k x tr(A) = 5^k x 36. Each term therefore multiplies the one before by 5/10, and NOT by 1/10: the power of 5 grows with k while the printed divisor is fixed. That ratio is 1/2, so the series is geometric with first term 36 and ratio 1/2. Its sum is 36 / (1 - 1/2) = 36 x 2/1 = 72. Reading the printed denominator 10 as the ratio would give 36 / (1 - 1/10), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
-      "trap": "Using 1/10 as the ratio instead of 5/10 = 1/2, which overstates the sum badly.",
-      "qtype": "sa",
-      "difficulty": "Hard",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "id": "ind1-sa-12",
-      "section": "QA"
-    },
-    "ind1-sa-13": {
-      "topic": "Arithmetic — Percentages",
-      "prompt": "The price of an article is increased by 100%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
-      "answerText": "50",
-      "explanation": "Percentages do not add, so the reduction is not 100%. Write the two moves as multipliers: the increase makes the price 1 + 100/100 = 2, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 1/2, giving d/100 = 1/2 and d = 50%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
-      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
-      "trap": "Answering 100%, which assumes the two percentages cancel by adding to zero.",
-      "difficulty": "Hard",
-      "tags": [
-        "Arithmetic — Percentages",
-        "percentages",
-        "reverse",
-        "multipliers"
       ],
       "id": "ind1-sa-13",
       "qtype": "sa",
@@ -25752,18 +25749,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind1-sa-15": {
-      "topic": "Number System",
-      "prompt": "How many integers from 75 to 350, both included, are not multiples of 4?",
-      "answerText": "207",
-      "explanation": "The range holds 350 - 75 + 1 = 276 integers. Counting the multiples by listing them is avoidable: the multiples of 4 up to 350 number floor(350/4) = 87, and those below 75 number floor((75 - 1)/4) = 18. The difference, 69, is the count inside the range, so the integers that are not multiples of 4 number 276 - 69 = 207.",
-      "shortcut": "Count the multiples inside a range as floor(hi/4) - floor((lo-1)/4); never multiply an average density by the width.",
-      "trap": "Counting floor((350 - 75 + 1)/4) = 69 instead, which ignores where the range starts.",
+      "topic": "Arithmetic — Percentages",
+      "prompt": "The price of an article is increased by 100%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
+      "answerText": "50",
+      "explanation": "Percentages do not add, so the reduction is not 100%. Write the two moves as multipliers: the increase makes the price 1 + 100/100 = 2, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 1/2, giving d/100 = 1/2 and d = 50%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
+      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
+      "trap": "Answering 100%, which assumes the two percentages cancel by adding to zero.",
       "difficulty": "Hard",
       "tags": [
-        "Number System",
-        "counting",
-        "number system",
-        "dedup"
+        "Arithmetic — Percentages",
+        "percentages",
+        "reverse",
+        "multipliers"
       ],
       "id": "ind1-sa-15",
       "qtype": "sa",
@@ -25773,7 +25770,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-01",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author's primary purpose in the passage is to",
       "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
       "options": [
@@ -25795,7 +25792,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-02",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author describes the claim that the state has retreated as 'only half true' because",
       "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
       "options": [
@@ -25861,7 +25858,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-05",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The author's attitude towards the committee room can best be described as",
       "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
       "options": [
@@ -25883,7 +25880,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-06",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "All of the following are consequences the author attributes to the shift EXCEPT",
       "passage": "For most of the last century the reputation of a city was made by its public buildings. A town hall, a library, a station: these were paid for in public money, argued over in public minutes, and judged by the citizens who used them daily. The monument was accountable to the people who had to walk past it. That arrangement had obvious defects - it was slow, it rewarded whichever alderman could hold a committee's attention longest, and it left the twentieth century with a great many civic buildings nobody now wants to heat - but it kept the question of who a place is for inside politics, where the answer could be contested.\n\nThe arrangement that replaced it is faster, cheaper and much harder to argue with. A city's image is now made mainly by private investment, and the emblem is no longer the town hall but the tower: a building whose height advertises not a civic ambition but a return. The change is often described as a retreat of the state, which is only half true. In most cities that have remade themselves this way the state did not withdraw; it rearranged itself into a partner, offering land, tax relief and expedited permission in exchange for a skyline. What looks like the free market building a city is more often a negotiation in which only one side has to explain itself.\n\nI do not want to romanticise the committee room. Its accountability was narrow: it answered to property owners long before it answered to tenants, and the great civic buildings of the last century were frequently built over the objections of the people whose neighbourhoods they replaced. Nor is private building inherently worse; some of the best streets in any city were laid out by speculators who cared only about the rent. The objection is not to profit but to the disappearance of a forum. When the tower is the emblem, the question of what a city is for is answered in a negotiation between a developer and a planning office, and the answer arrives finished, as architecture, with no minutes attached.\n\nThe practical consequence is easy to miss. Cities that grew this way are full of public space that is technically private: plazas that are cleaned by the building they front, benches designed so that nobody can lie on them, and a right to be there that lasts as long as you are spending. None of this is conspiratorial. It is what happens when a city's shared surfaces are delivered as amenities attached to a private development rather than argued for as obligations owed by a public one. The result can look, in photographs, almost exactly like the civic square it replaced. What it lacks is the one thing photographs cannot record, which is a standing invitation to object.",
       "options": [
@@ -25905,7 +25902,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-07",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author's main argument is that",
       "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
       "options": [
@@ -25927,7 +25924,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-08",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The example of the 1910 clerk is used to show that",
       "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
       "options": [
@@ -25993,7 +25990,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-11",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The tone of the passage is best described as",
       "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
       "options": [
@@ -26015,7 +26012,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-varc-12",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The author would most likely agree that a policy which automates work and distributes the gains is",
       "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
       "options": [
@@ -26036,148 +26033,16 @@ window.ORBIT_MOCK_DATA = {
     "ind1-varc-13": {
       "id": "ind1-varc-13",
       "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "Which of the following best states what the passage is chiefly concerned with?",
-      "passage": "For most of the twentieth century, the study of animal behaviour was organised around a single question: is the animal conscious? The behaviourists answered by refusing to ask, on the grounds that consciousness cannot be observed and a science cannot be built on what cannot be observed. That refusal was productive for a while. It produced accounts of learning, of conditioning, of navigation, that have survived every later revision. But it also produced a habit of describing animals in the passive voice, as though the interesting thing about a bird finding its way home were the mechanism rather than the bird.\n\nThe habit is now under pressure from an unexpected direction. Ethologists studying play in young mammals kept recording behaviour that made no sense as practice for anything: puppies chasing a ball they cannot catch, ravens sliding down a roof and climbing back to slide again. The behaviourists' categories had no place to put it, because play is expensive — it burns energy, it makes noise, it attracts predators — and natural selection is not usually kind to expense without a return. The most economical explanation, awkwardly, is that the animals are enjoying themselves, and enjoyment is not a mechanism.\n\nI do not want to overstate the case. Nothing in the play literature shows that a raven has a concept of fun, and the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist. What the literature does show is narrower and more interesting: that a vocabulary built to exclude inner states had begun to produce descriptions that were less accurate than the vocabulary it replaced. A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function. It is also not well described as happy. What it is, is doing something for its own sake, and our language for that is thin because our science spent a century deciding it did not exist.\n\nThe practical consequence is a change in what counts as a datum. If play is expensive, then its frequency is a fact about the animal's condition, not a curiosity: an animal that stops playing is an animal under stress, and that observation now does real work in welfare assessment and in zoos. The behaviourists would have accepted the observation and denied themselves the inference. That is the cost of a method that buys its rigour by narrowing its subject, and it is worth naming precisely, because the same bargain is being struck today in laboratories studying pain in fish and in insects, where the observable facts are agreed and the argument is entirely about which descriptions are permitted.",
-      "options": [
-        "explaining why natural selection does not favour expensive behaviour in young animals.",
-        "arguing that the behaviourist school produced no lasting scientific results.",
-        "proving that ravens and puppies experience enjoyment in the same way human beings do.",
-        "showing how a method's refusal to describe inner states eventually produced worse descriptions than the ones it replaced."
-      ],
-      "answer": 3,
-      "explanation": "The passage's spine is the bargain described in the last paragraph: a method that buys rigour by narrowing its subject, until its descriptions become less accurate than the vocabulary it rejected. “Proving that ravens and puppies experience ...” is explicitly refused — 'nothing in the play literature shows that a raven has a concept of fun'. “Explaining why natural selection does not favour ...” is a premise the argument uses, not its subject. “Arguing that the behaviourist school produced no ...” is contradicted: the passage credits behaviourism with accounts of learning and navigation that 'have survived every later revision'.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The last paragraph usually names the thesis; here it does so explicitly with 'the cost of a method'.",
-      "trap": "A is the liveliest idea in the passage and the one the author spends a paragraph refusing.",
-      "section": "VARC"
-    },
-    "ind1-varc-14": {
-      "id": "ind1-varc-14",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The author describes the behaviourists' refusal to ask about consciousness as 'productive for a while' because",
-      "passage": "For most of the twentieth century, the study of animal behaviour was organised around a single question: is the animal conscious? The behaviourists answered by refusing to ask, on the grounds that consciousness cannot be observed and a science cannot be built on what cannot be observed. That refusal was productive for a while. It produced accounts of learning, of conditioning, of navigation, that have survived every later revision. But it also produced a habit of describing animals in the passive voice, as though the interesting thing about a bird finding its way home were the mechanism rather than the bird.\n\nThe habit is now under pressure from an unexpected direction. Ethologists studying play in young mammals kept recording behaviour that made no sense as practice for anything: puppies chasing a ball they cannot catch, ravens sliding down a roof and climbing back to slide again. The behaviourists' categories had no place to put it, because play is expensive — it burns energy, it makes noise, it attracts predators — and natural selection is not usually kind to expense without a return. The most economical explanation, awkwardly, is that the animals are enjoying themselves, and enjoyment is not a mechanism.\n\nI do not want to overstate the case. Nothing in the play literature shows that a raven has a concept of fun, and the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist. What the literature does show is narrower and more interesting: that a vocabulary built to exclude inner states had begun to produce descriptions that were less accurate than the vocabulary it replaced. A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function. It is also not well described as happy. What it is, is doing something for its own sake, and our language for that is thin because our science spent a century deciding it did not exist.\n\nThe practical consequence is a change in what counts as a datum. If play is expensive, then its frequency is a fact about the animal's condition, not a curiosity: an animal that stops playing is an animal under stress, and that observation now does real work in welfare assessment and in zoos. The behaviourists would have accepted the observation and denied themselves the inference. That is the cost of a method that buys its rigour by narrowing its subject, and it is worth naming precisely, because the same bargain is being struck today in laboratories studying pain in fish and in insects, where the observable facts are agreed and the argument is entirely about which descriptions are permitted.",
-      "options": [
-        "it generated findings that later work has not overturned.",
-        "it ended a long period in which animal behaviour had not been studied at all.",
-        "it forced researchers to abandon the passive voice in their writing.",
-        "it was the only way to keep animals out of laboratories."
-      ],
-      "answer": 0,
-      "explanation": "The next sentence gives the reason: accounts of learning, conditioning and navigation 'that have survived every later revision'. The author's objection is to what the method cost, not to what it achieved. “It generated findings that later work has not ...” is not claimed anywhere; “it ended a long period in which animal behaviour ...” is not claimed; “it forced researchers to abandon the passive voice ...” inverts the passage, which says the refusal produced the passive habit rather than ending it.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "'X for a while, but' means X is being credited before it is qualified — look for the credit right after.",
-      "trap": "D is tempting because the passive voice is criticised, but the passage says the method caused that habit.",
-      "section": "VARC"
-    },
-    "ind1-varc-15": {
-      "id": "ind1-varc-15",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The author's attitude to the play literature is best described as",
-      "passage": "For most of the twentieth century, the study of animal behaviour was organised around a single question: is the animal conscious? The behaviourists answered by refusing to ask, on the grounds that consciousness cannot be observed and a science cannot be built on what cannot be observed. That refusal was productive for a while. It produced accounts of learning, of conditioning, of navigation, that have survived every later revision. But it also produced a habit of describing animals in the passive voice, as though the interesting thing about a bird finding its way home were the mechanism rather than the bird.\n\nThe habit is now under pressure from an unexpected direction. Ethologists studying play in young mammals kept recording behaviour that made no sense as practice for anything: puppies chasing a ball they cannot catch, ravens sliding down a roof and climbing back to slide again. The behaviourists' categories had no place to put it, because play is expensive — it burns energy, it makes noise, it attracts predators — and natural selection is not usually kind to expense without a return. The most economical explanation, awkwardly, is that the animals are enjoying themselves, and enjoyment is not a mechanism.\n\nI do not want to overstate the case. Nothing in the play literature shows that a raven has a concept of fun, and the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist. What the literature does show is narrower and more interesting: that a vocabulary built to exclude inner states had begun to produce descriptions that were less accurate than the vocabulary it replaced. A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function. It is also not well described as happy. What it is, is doing something for its own sake, and our language for that is thin because our science spent a century deciding it did not exist.\n\nThe practical consequence is a change in what counts as a datum. If play is expensive, then its frequency is a fact about the animal's condition, not a curiosity: an animal that stops playing is an animal under stress, and that observation now does real work in welfare assessment and in zoos. The behaviourists would have accepted the observation and denied themselves the inference. That is the cost of a method that buys its rigour by narrowing its subject, and it is worth naming precisely, because the same bargain is being struck today in laboratories studying pain in fish and in insects, where the observable facts are agreed and the argument is entirely about which descriptions are permitted.",
-      "options": [
-        "enthusiastic endorsement of its methods and conclusions.",
-        "careful approval of its findings combined with resistance to the inference it invites.",
-        "dismissive, on the grounds that enjoyment cannot be measured.",
-        "neutral, since the passage reports the debate without taking a side."
-      ],
-      "answer": 1,
-      "explanation": "The author accepts the finding ('what the literature does show') and then refuses the natural next step: 'the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist'. That is approval plus a boundary, not endorsement or dismissal. “Neutral, since the passage reports the debate ...” is wrong because the author does take a side, several times.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "When an author both credits a field and refuses its conclusion, the attitude is qualified approval.",
-      "trap": "D sounds neutral because the author refuses to call the raven happy, but refusing an inference is itself a position.",
-      "section": "VARC"
-    },
-    "ind1-varc-16": {
-      "id": "ind1-varc-16",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The sentence 'A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function' functions in the passage to",
-      "passage": "For most of the twentieth century, the study of animal behaviour was organised around a single question: is the animal conscious? The behaviourists answered by refusing to ask, on the grounds that consciousness cannot be observed and a science cannot be built on what cannot be observed. That refusal was productive for a while. It produced accounts of learning, of conditioning, of navigation, that have survived every later revision. But it also produced a habit of describing animals in the passive voice, as though the interesting thing about a bird finding its way home were the mechanism rather than the bird.\n\nThe habit is now under pressure from an unexpected direction. Ethologists studying play in young mammals kept recording behaviour that made no sense as practice for anything: puppies chasing a ball they cannot catch, ravens sliding down a roof and climbing back to slide again. The behaviourists' categories had no place to put it, because play is expensive — it burns energy, it makes noise, it attracts predators — and natural selection is not usually kind to expense without a return. The most economical explanation, awkwardly, is that the animals are enjoying themselves, and enjoyment is not a mechanism.\n\nI do not want to overstate the case. Nothing in the play literature shows that a raven has a concept of fun, and the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist. What the literature does show is narrower and more interesting: that a vocabulary built to exclude inner states had begun to produce descriptions that were less accurate than the vocabulary it replaced. A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function. It is also not well described as happy. What it is, is doing something for its own sake, and our language for that is thin because our science spent a century deciding it did not exist.\n\nThe practical consequence is a change in what counts as a datum. If play is expensive, then its frequency is a fact about the animal's condition, not a curiosity: an animal that stops playing is an animal under stress, and that observation now does real work in welfare assessment and in zoos. The behaviourists would have accepted the observation and denied themselves the inference. That is the cost of a method that buys its rigour by narrowing its subject, and it is worth naming precisely, because the same bargain is being struck today in laboratories studying pain in fish and in insects, where the observable facts are agreed and the argument is entirely about which descriptions are permitted.",
-      "options": [
-        "introduce the argument of the final paragraph about welfare.",
-        "supply the empirical evidence that ravens play.",
-        "show that a technical description can be less accurate than the ordinary one it replaced.",
-        "concede that the behaviourists were right about inner states."
-      ],
-      "answer": 2,
-      "explanation": "The sentence sits between the two descriptions it is comparing, and the paragraph's claim is that the vocabulary built to exclude inner states 'produced descriptions that were less accurate than the vocabulary it replaced'. The sentence is that claim made concrete. “Supply the empirical evidence that ravens play” is wrong — the evidence is earlier and the sentence is evaluative; “concede that the behaviourists were right about ...” reverses the concession; “introduce the argument of the final paragraph about ...” overstates a link to a paragraph that turns on welfare assessment.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "A sentence that names a description and calls it 'not well described' is making a point about description.",
-      "trap": "A is plausible because the sentence mentions a raven, but the raven has already been described two sentences earlier.",
-      "section": "VARC"
-    },
-    "ind1-varc-17": {
-      "id": "ind1-varc-17",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "Which of the following would the author be most likely to agree with?",
-      "passage": "For most of the twentieth century, the study of animal behaviour was organised around a single question: is the animal conscious? The behaviourists answered by refusing to ask, on the grounds that consciousness cannot be observed and a science cannot be built on what cannot be observed. That refusal was productive for a while. It produced accounts of learning, of conditioning, of navigation, that have survived every later revision. But it also produced a habit of describing animals in the passive voice, as though the interesting thing about a bird finding its way home were the mechanism rather than the bird.\n\nThe habit is now under pressure from an unexpected direction. Ethologists studying play in young mammals kept recording behaviour that made no sense as practice for anything: puppies chasing a ball they cannot catch, ravens sliding down a roof and climbing back to slide again. The behaviourists' categories had no place to put it, because play is expensive — it burns energy, it makes noise, it attracts predators — and natural selection is not usually kind to expense without a return. The most economical explanation, awkwardly, is that the animals are enjoying themselves, and enjoyment is not a mechanism.\n\nI do not want to overstate the case. Nothing in the play literature shows that a raven has a concept of fun, and the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist. What the literature does show is narrower and more interesting: that a vocabulary built to exclude inner states had begun to produce descriptions that were less accurate than the vocabulary it replaced. A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function. It is also not well described as happy. What it is, is doing something for its own sake, and our language for that is thin because our science spent a century deciding it did not exist.\n\nThe practical consequence is a change in what counts as a datum. If play is expensive, then its frequency is a fact about the animal's condition, not a curiosity: an animal that stops playing is an animal under stress, and that observation now does real work in welfare assessment and in zoos. The behaviourists would have accepted the observation and denied themselves the inference. That is the cost of a method that buys its rigour by narrowing its subject, and it is worth naming precisely, because the same bargain is being struck today in laboratories studying pain in fish and in insects, where the observable facts are agreed and the argument is entirely about which descriptions are permitted.",
-      "options": [
-        "Any behaviour that cannot be measured is not a proper subject for science.",
-        "Animals that show no play behaviour are in good health.",
-        "The behaviourists were mistaken about learning and conditioning.",
-        "A method that excludes a category of evidence should be judged by the quality of the descriptions it produces."
-      ],
-      "answer": 3,
-      "explanation": "The whole passage applies that test: the behaviourist vocabulary is judged by whether its descriptions are accurate, and found wanting. “Any behaviour that cannot be measured is not a ...” is the position the passage is arguing against; “Animals that show no play behaviour are in good ...” inverts the final paragraph, which says an animal that stops playing is under stress; “The behaviourists were mistaken about learning and ...” is contradicted by 'have survived every later revision'.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "An 'agree with' question usually asks for the passage's own criterion applied one step out.",
-      "trap": "D looks like agreement because the author criticises the behaviourists, but the criticism is about scope, not findings.",
-      "section": "VARC"
-    },
-    "ind1-varc-18": {
-      "id": "ind1-varc-18",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The final paragraph's reference to 'pain in fish and in insects' serves to",
-      "passage": "For most of the twentieth century, the study of animal behaviour was organised around a single question: is the animal conscious? The behaviourists answered by refusing to ask, on the grounds that consciousness cannot be observed and a science cannot be built on what cannot be observed. That refusal was productive for a while. It produced accounts of learning, of conditioning, of navigation, that have survived every later revision. But it also produced a habit of describing animals in the passive voice, as though the interesting thing about a bird finding its way home were the mechanism rather than the bird.\n\nThe habit is now under pressure from an unexpected direction. Ethologists studying play in young mammals kept recording behaviour that made no sense as practice for anything: puppies chasing a ball they cannot catch, ravens sliding down a roof and climbing back to slide again. The behaviourists' categories had no place to put it, because play is expensive — it burns energy, it makes noise, it attracts predators — and natural selection is not usually kind to expense without a return. The most economical explanation, awkwardly, is that the animals are enjoying themselves, and enjoyment is not a mechanism.\n\nI do not want to overstate the case. Nothing in the play literature shows that a raven has a concept of fun, and the temptation to translate an animal's behaviour into the nearest human feeling is exactly the error the behaviourists were right to resist. What the literature does show is narrower and more interesting: that a vocabulary built to exclude inner states had begun to produce descriptions that were less accurate than the vocabulary it replaced. A raven that slides down a roof and climbs back to do it again is not well described as engaging in a locomotor pattern with no adaptive function. It is also not well described as happy. What it is, is doing something for its own sake, and our language for that is thin because our science spent a century deciding it did not exist.\n\nThe practical consequence is a change in what counts as a datum. If play is expensive, then its frequency is a fact about the animal's condition, not a curiosity: an animal that stops playing is an animal under stress, and that observation now does real work in welfare assessment and in zoos. The behaviourists would have accepted the observation and denied themselves the inference. That is the cost of a method that buys its rigour by narrowing its subject, and it is worth naming precisely, because the same bargain is being struck today in laboratories studying pain in fish and in insects, where the observable facts are agreed and the argument is entirely about which descriptions are permitted.",
-      "options": [
-        "show that the same methodological bargain is being struck in current research.",
-        "suggest that welfare rules for zoos are inconsistent.",
-        "admit that the play literature has been superseded.",
-        "argue that fish and insects are conscious."
-      ],
-      "answer": 0,
-      "explanation": "The sentence is explicit: 'the same bargain is being struck today'. The examples are there to show the pattern recurs where observable facts are agreed and only the permitted descriptions are in dispute. A goes further than the passage; “suggest that welfare rules for zoos are inconsistent” is a detail the passage does not raise; “admit that the play literature has been superseded” is not claimed.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "'The same ... today' introduces an analogy, and the analogy's job is the pattern, not the new case.",
-      "trap": "A is exactly the inference the passage declines to make, which is why the phrase 'the argument is entirely about which descriptions are permitted' is there.",
-      "section": "VARC"
-    },
-    "ind1-varc-19": {
-      "id": "ind1-varc-19",
-      "qtype": "mcq",
       "topic": "Phrasal Verbs",
       "difficulty": "Easy",
       "prompt": "The audit was meant to be routine, but the discrepancies it turned up were serious enough for the board to ___ the quarterly results until the figures could be restated.",
       "options": [
-        "hold back",
-        "hold over",
         "hold down",
-        "hold out"
+        "hold out",
+        "hold back",
+        "hold over"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "'Hold over' means to postpone something to a later date, which is what a board does with results that cannot yet be published. 'Hold back' is to withhold something from someone; 'hold down' is to keep a job or suppress a price; 'hold out' is to resist or to last.",
       "tags": [
         "Phrasal Verbs"
@@ -26186,19 +26051,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Hold back' is the near miss: the results exist and are being withheld, which is not what the sentence says — they are being delayed.",
       "section": "VARC"
     },
-    "ind1-varc-20": {
-      "id": "ind1-varc-20",
+    "ind1-varc-14": {
+      "id": "ind1-varc-14",
       "qtype": "mcq",
       "topic": "Phrasal Verbs",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "Two of the five partners opposed the merger outright, and the third, who had been expected to decide the vote, eventually ___ them.",
       "options": [
-        "came up against",
-        "came in for",
         "came round to",
-        "came down on"
+        "came down on",
+        "came up against",
+        "came in for"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "'Came round to' means to be persuaded into agreeing with a view one initially resisted, which fits a partner who decides the vote for the motion. 'Came down on' is to punish or to decide against; 'came up against' is to meet an obstacle; 'came in for' is to receive criticism.",
       "tags": [
         "Phrasal Verbs"
@@ -26207,19 +26072,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Came down on' sounds decisive, but it means to reprimand or rule against, which would have killed the merger rather than passed it.",
       "section": "VARC"
     },
-    "ind1-varc-21": {
-      "id": "ind1-varc-21",
+    "ind1-varc-15": {
+      "id": "ind1-varc-15",
       "qtype": "mcq",
       "topic": "Phrasal Verbs",
       "difficulty": "Easy",
       "prompt": "The committee's report was three years late and covered eight pages. Its own chair admitted that the delay had ___ whatever value the findings might once have had.",
       "options": [
-        "eaten out",
-        "eaten into",
         "eaten away at",
-        "eaten up"
+        "eaten up",
+        "eaten out",
+        "eaten into"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "'Eaten up' — here in the sense of consumed entirely — is what a delay does to value that no longer exists. 'Eaten into' is to erode something gradually that still remains, which the chair explicitly denies by saying 'might once have had'; 'eaten away at' makes the same point; 'eaten out' means to dine out or to corrode from within.",
       "tags": [
         "Phrasal Verbs"
@@ -26228,19 +26093,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Eaten into' is the natural phrase for erosion and is wrong only because the sentence denies that anything is left.",
       "section": "VARC"
     },
-    "ind1-varc-22": {
-      "id": "ind1-varc-22",
+    "ind1-varc-16": {
+      "id": "ind1-varc-16",
       "qtype": "mcq",
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The consultants spent four months producing a report that repeated what the staff had said in the first week. Getting it printed and bound, the finance officer noted drily, had ___",
       "options": [
-        "cost an arm and a leg",
-        "cost next to nothing",
         "paid its way",
-        "come cheap at the price"
+        "come cheap at the price",
+        "cost an arm and a leg",
+        "cost next to nothing"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "'Cost an arm and a leg' means to be extremely expensive, and the dryness of the officer's remark depends on the expense being disproportionate to a document that added nothing. 'Cost next to nothing' and 'come cheap at the price' say the opposite; 'paid its way' means it earned back its cost.",
       "tags": [
         "Idioms"
@@ -26249,19 +26114,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Come cheap at the price' contains the idea of cost and is the one option that reverses the officer's point.",
       "section": "VARC"
     },
-    "ind1-varc-23": {
-      "id": "ind1-varc-23",
+    "ind1-varc-17": {
+      "id": "ind1-varc-17",
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
       "prompt": "For eleven months the departmental meeting had been the place where nothing was decided. When the new secretary proposed to abolish it, she was, in effect, ___",
       "options": [
-        "flogging a dead horse",
-        "taking the bull by the horns",
         "preaching to the converted",
-        "cutting off her nose to spite her face"
+        "cutting off her nose to spite her face",
+        "flogging a dead horse",
+        "taking the bull by the horns"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "'Taking the bull by the horns' is confronting a difficult situation directly, which abolishing a useless meeting is. 'Preaching to the converted' is arguing to people who already agree; 'flogging a dead horse' is continuing something pointless, which describes the meeting rather than her proposal; 'cutting off her nose to spite her face' is self-harm out of resentment.",
       "tags": [
         "Idioms"
@@ -26270,19 +26135,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Flogging a dead horse' fits the meeting perfectly and describes the thing being abolished, not the act of abolishing it.",
       "section": "VARC"
     },
-    "ind1-varc-24": {
-      "id": "ind1-varc-24",
+    "ind1-varc-18": {
+      "id": "ind1-varc-18",
       "qtype": "mcq",
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The bank's statement said the branch closure was 'driven by changing customer behaviour'. Its own internal survey, released by mistake, showed the branch was profitable. Someone had ___",
       "options": [
-        "looked a gift horse in the mouth",
-        "made a mountain out of a molehill",
         "let the cat out of the bag",
-        "put the cart before the horse"
+        "put the cart before the horse",
+        "looked a gift horse in the mouth",
+        "made a mountain out of a molehill"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "'Letting the cat out of the bag' is revealing a secret accidentally, and 'released by mistake' is the accident. 'Put the cart before the horse' is reversing cause and effect; 'looking a gift horse in the mouth' is questioning the value of something given; 'making a mountain out of a molehill' is exaggerating a small problem.",
       "tags": [
         "Idioms"
@@ -26291,19 +26156,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Put the cart before the horse' fits a contradiction between two statements, but nothing here is out of order — something hidden simply came out.",
       "section": "VARC"
     },
-    "ind1-varc-25": {
-      "id": "ind1-varc-25",
+    "ind1-varc-19": {
+      "id": "ind1-varc-19",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
       "prompt": "Most cities that plant trees for shade do so on a schedule set by the planting season rather than by heat. ___. Yet the evidence from three summers of street-level measurement suggests that a tree planted in April and one planted in November reach the same canopy width within four years.",
       "options": [
-        "Municipal budgets for saplings have fallen in real terms.",
-        "Some species are unsuited to the soil in the older districts.",
         "Residents frequently object to street trees near their entrances.",
-        "The assumption is that early planting buys a full extra season of growth."
+        "The assumption is that early planting buys a full extra season of growth.",
+        "Municipal budgets for saplings have fallen in real terms.",
+        "Some species are unsuited to the soil in the older districts."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The sentence after the blank says the two planting dates make no difference to canopy width, and it begins 'Yet', which marks a contrast. So the blank must state the expectation that the sentence then overturns: early planting buys an advantage. None of the other options can be contradicted by a claim about canopy width.",
       "tags": [
         "Paragraph Completion"
@@ -26312,19 +26177,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "B and C are plausible things to say about tree planting, but only A is refuted by the next sentence.",
       "section": "VARC"
     },
-    "ind1-varc-26": {
-      "id": "ind1-varc-26",
+    "ind1-varc-20": {
+      "id": "ind1-varc-20",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
       "prompt": "Economists have long treated a firm's size as a proxy for its efficiency: larger firms survive, so size must measure fitness. ___. A firm can be large because it is efficient, or because it acquired its competitors, and the two produce identical balance sheets.",
       "options": [
-        "The proxy is weaker than it looks.",
-        "Accounting standards have changed considerably since the 1970s.",
         "Most large firms are in fact younger than their rivals.",
-        "That inference has always been regarded with suspicion."
+        "That inference has always been regarded with suspicion.",
+        "The proxy is weaker than it looks.",
+        "Accounting standards have changed considerably since the 1970s."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The sentence after the blank explains why the proxy fails: the same size can arise from two different causes. The blank must announce that the proxy is unreliable. “That inference has always been regarded with ...” is too strong - 'always regarded with suspicion' contradicts 'have long treated'. C and “Most large firms are in fact younger than their ...” do not connect to the explanation that follows.",
       "tags": [
         "Paragraph Completion"
@@ -26333,19 +26198,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "A sounds like a criticism of the same practice but its 'always' is contradicted by the paragraph's own first clause.",
       "section": "VARC"
     },
-    "ind1-varc-27": {
-      "id": "ind1-varc-27",
+    "ind1-varc-21": {
+      "id": "ind1-varc-21",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The museum's catalogue describes every object in it, but the descriptions were written by the donors. ___. A bowl labelled 'ritual vessel' and the same bowl labelled 'domestic ware' are physically indistinguishable, and the label alone decides which case it is displayed in.",
       "options": [
-        "The collection is unusually small for a museum of its age.",
-        "This makes the catalogue a record of belief as much as of fact.",
         "The museum should therefore return the objects.",
-        "Visitors rarely read the labels."
+        "Visitors rarely read the labels.",
+        "The collection is unusually small for a museum of its age.",
+        "This makes the catalogue a record of belief as much as of fact."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The sentence after the blank shows that two different labels attach to physically identical objects, and the label determines everything. So the blank must say that the catalogue records attribution rather than physical fact. “The museum should therefore return the objects” is a policy recommendation the paragraph does not support. C and “The collection is unusually small for a museum of ...” are unrelated.",
       "tags": [
         "Paragraph Completion"
@@ -26354,19 +26219,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "B follows from a moral reading of the passage, which is not what the passage is arguing.",
       "section": "VARC"
     },
-    "ind1-varc-28": {
-      "id": "ind1-varc-28",
+    "ind1-varc-22": {
+      "id": "ind1-varc-22",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "For a long time the standard advice to young writers was to write every day without exception. ___. Writers who completed a piece and then stopped for a fortnight were as productive over a year as those who wrote daily, and their drafts were rated more original by independent readers.",
       "options": [
-        "Many writers now publish without any editing at all.",
-        "That advice has proved difficult to follow for most of them.",
         "The advice rested on an assumption nobody had tested.",
-        "Writing every day is genuinely useful for beginners."
+        "Writing every day is genuinely useful for beginners.",
+        "Many writers now publish without any editing at all.",
+        "That advice has proved difficult to follow for most of them."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The sentence after the blank reports evidence that contradicts the advice, so the blank must point out that the advice was never grounded in evidence. “That advice has proved difficult to follow for most ...” explains difficulty rather than questioning the advice. “Writing every day is genuinely useful for beginners” endorses the advice and cannot be followed by contradicting evidence. “Many writers now publish without any editing at all” is unrelated.",
       "tags": [
         "Paragraph Completion"
@@ -26375,40 +26240,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "C sounds balanced and so feels safe, but the next sentence then contradicts it.",
       "section": "VARC"
     },
-    "ind1-varc-29": {
-      "id": "ind1-varc-29",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
-      "prompt": "The proposal was elegant, cheap and would have solved the problem in a week. It was rejected because the officer who had first suggested it had since been transferred, which tells you more about the department than about the proposal. The decision was ___ rather than reasoned.",
-      "options": [
-        "deliberate",
-        "unanimous",
-        "provisional",
-        "capricious"
-      ],
-      "answer": 3,
-      "explanation": "The sentence sets up a good proposal rejected for an irrelevant personal reason, and 'rather than reasoned' requires a word meaning decided by whim. 'Deliberate' is the direct opposite of what the contrast asks for; 'unanimous' describes how many agreed, not why; 'provisional' means temporary.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "'Rather than reasoned' tells you the blank is unreasoned.",
-      "trap": "'Deliberate' is the natural partner of 'decision' and is the reverse of the required meaning.",
-      "section": "VARC"
-    },
-    "ind1-varc-30": {
-      "id": "ind1-varc-30",
+    "ind1-varc-23": {
+      "id": "ind1-varc-23",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Neither of the two wardens have\n(b) signed the register\n(c) since the inspection,\n(d) according to the office.\n(e) No error.",
       "options": [
+        "(c)",
         "(a)",
         "(e) No error",
-        "(b)",
-        "(c)"
+        "(b)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "'Neither of' is singular and takes a singular verb, so 'has signed' is required. Part (a) carries the error. The plural noun after 'of' is what misleads: the head word governs the verb, not the noun inside the prepositional phrase. 'No error' does not apply, because (a) is faulty.",
       "tags": [
         "Error Correction"
@@ -26417,19 +26261,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The plural 'wardens' sits between the subject and its verb.",
       "section": "VARC"
     },
-    "ind1-varc-31": {
-      "id": "ind1-varc-31",
+    "ind1-varc-24": {
+      "id": "ind1-varc-24",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The committee completed\n(b) its review in March,\n(c) and the findings was published\n(d) the following week.\n(e) No error.",
       "options": [
+        "(a)",
         "(b)",
         "(c)",
-        "(e) No error",
-        "(a)"
+        "(e) No error"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "'Findings' is plural, so the verb must be 'were published'. Part (c) carries the error. Note that the singular 'its review' earlier in the sentence is correct, which is why a reader scanning for agreement can pass over the fault on a first reading.",
       "tags": [
         "Error Correction"
@@ -26438,19 +26282,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The first clause is correct, which makes the whole sentence feel correct.",
       "section": "VARC"
     },
-    "ind1-varc-32": {
-      "id": "ind1-varc-32",
+    "ind1-varc-25": {
+      "id": "ind1-varc-25",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Each of the applicants\n(b) was interviewed\n(c) by two panellists,\n(d) each of which take forty minutes.\n(e) No error.",
       "options": [
+        "(e) No error",
         "(a)",
         "(b)",
-        "(d)",
-        "(e) No error"
+        "(d)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "'Each of which' is singular, so the relative clause needs 'takes'. Part (d) carries the error. The rest of the sentence is sound: 'each of the applicants' is correctly followed by the singular 'was interviewed'.",
       "tags": [
         "Error Correction"
@@ -26459,19 +26303,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Panellists' is plural and sits just before the faulty clause.",
       "section": "VARC"
     },
-    "ind1-varc-33": {
-      "id": "ind1-varc-33",
+    "ind1-varc-26": {
+      "id": "ind1-varc-26",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The supervisor, together with the two technicians,\n(b) was asked to review the figures\n(c) before the audit,\n(d) which began on Monday.\n(e) No error.",
       "options": [
+        "(e) No error",
         "(a)",
         "(b)",
-        "(c)",
-        "(e) No error"
+        "(c)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "This sentence contains no error. 'Together with' is a parenthetical addition rather than a conjunction, so the subject remains the singular 'supervisor' and 'was asked' is correct. Parts (c) and (d) are a sound time expression and a sound relative clause. A candidate applying the 'X and Y take a plural verb' rule without noticing the commas will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
@@ -26480,19 +26324,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "(b) looks plural because two other people are named, but they are parenthetical.",
       "section": "VARC"
     },
-    "ind1-varc-34": {
-      "id": "ind1-varc-34",
+    "ind1-varc-27": {
+      "id": "ind1-varc-27",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The data collected over three seasons\n(b) suggests that the trend\n(c) has reversed since the new policy,\n(d) according to the authors.\n(e) No error.",
       "options": [
+        "(c)",
         "(e) No error",
         "(a)",
-        "(b)",
-        "(c)"
+        "(b)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "This sentence contains no error. 'Data' is plural in form but is standardly treated as a singular mass noun in this construction, so 'suggests' agrees with it; 'the trend has reversed' is correctly formed. A candidate trained to hunt for 'data are' will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
@@ -26501,134 +26345,155 @@ window.ORBIT_MOCK_DATA = {
       "trap": "(b) is exactly where a well-drilled candidate expects the fault to be.",
       "section": "VARC"
     },
-    "ind1-varc-35": {
-      "id": "ind1-varc-35",
+    "ind1-varc-28": {
+      "id": "ind1-varc-28",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The reviewer was ___ about the novel's plotting and ___ about its prose: she found the story mechanical but the sentences extraordinary.",
       "options": [
+        "generous ... grudging",
         "enthusiastic ... dismissive",
         "dismissive ... enthusiastic",
-        "uncertain ... uncertain",
-        "generous ... grudging"
+        "uncertain ... uncertain"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The colon explains both blanks at once: mechanical plotting, extraordinary sentences. So the first blank must be negative and the second positive, in that order. “Enthusiastic ... dismissive” reverses the order. “Uncertain ... uncertain” makes the reviewer uncertain in both, which contradicts the confident contrast in the explanation. “Generous ... grudging” has both blanks pointing the same way.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Check the order as well as the direction; a colon after two blanks maps them in sequence.",
       "trap": "A contains the right two words in the wrong order.",
       "section": "VARC"
     },
-    "ind1-varc-36": {
-      "id": "ind1-varc-36",
+    "ind1-varc-29": {
+      "id": "ind1-varc-29",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "Far from being ___, the reform was so ___ that three separate agencies claimed it had been written for them.",
       "options": [
+        "hasty ... considered",
         "unpopular ... popular",
         "controversial ... bland",
-        "contentious ... conciliatory",
-        "hasty ... considered"
+        "contentious ... conciliatory"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "'Far from being X' means the second half proves the opposite of X. Three agencies each thinking the reform was written for them indicates a conciliatory text, so the blank that it is set against is contentious. A's 'bland' does not follow from three agencies claiming authorship. “Hasty ... considered” turns on speed, which the sentence does not mention. D's pair is not the relation the sentence sets up.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "'Far from being X, it was Y' makes X and Y opposites.",
       "trap": "D looks like a clean opposition, but popularity is not what three agencies claiming authorship demonstrates.",
       "section": "VARC"
     },
-    "ind1-varc-37": {
-      "id": "ind1-varc-37",
+    "ind1-varc-30": {
+      "id": "ind1-varc-30",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The committee's findings were ___ but not ___: they were supported by every document available, though the documents themselves were few.",
       "options": [
+        "conclusive ... exhaustive",
         "exhaustive ... conclusive",
         "doubtful ... thorough",
-        "unanimous ... documented",
-        "conclusive ... exhaustive"
+        "unanimous ... documented"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The clause after the colon separates what the findings had from what they lacked: every available document (so decisive on the evidence) but few documents in total (so not complete). That makes the first blank conclusive and the second exhaustive, in that order. “Exhaustive ... conclusive” swaps them, and swapping makes the sentence incoherent with the explanation.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Map each blank onto a clause of the explanation, in order.",
       "trap": "B uses the same two words and reads almost plausibly.",
       "section": "VARC"
     },
-    "ind1-varc-38": {
-      "id": "ind1-varc-38",
+    "ind1-varc-31": {
+      "id": "ind1-varc-31",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "His account of the expedition is ___ rather than ___: it records what he saw without speculating about what it meant.",
       "options": [
+        "detailed ... vivid",
         "descriptive ... interpretive",
         "interpretive ... descriptive",
-        "reliable ... accurate",
-        "detailed ... vivid"
+        "reliable ... accurate"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "'Rather than' makes the blanks opposites, and the clause after the colon defines them: recording what was seen is description, and speculating about meaning is interpretation. So descriptive comes first. C and “detailed ... vivid” are not opposites, so neither can fill an 'X rather than Y' frame coherently.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "In an 'X rather than Y' frame, check that the two options really are opposites.",
       "trap": "C's two words both sound positive, and the sentence's tone is positive; the frame demands opposition, not praise.",
       "section": "VARC"
     },
-    "ind1-varc-39": {
-      "id": "ind1-varc-39",
+    "ind1-varc-32": {
+      "id": "ind1-varc-32",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The lecture was ___ in scope and ___ in delivery: it covered the whole field in forty minutes, and every sentence was clipped to the point of curtness.",
       "options": [
+        "modest ... terse",
         "narrow ... expansive",
         "vast ... terse",
-        "vast ... expansive",
-        "modest ... terse"
+        "vast ... expansive"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The colon maps the blanks onto the two clauses: covering the whole field in forty minutes is vast in scope, and clipped, curt sentences are terse in delivery. “Narrow ... expansive” has the directions reversed. “Vast ... expansive” makes both expansive, which contradicts the clipped delivery. D's 'modest' contradicts covering the whole field.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Two clauses after a colon map to the two blanks in order.",
       "trap": "C gets the scope right and then spoils it by agreeing with the blanks.",
       "section": "VARC"
     },
-    "ind1-varc-40": {
-      "id": "ind1-varc-40",
+    "ind1-varc-33": {
+      "id": "ind1-varc-33",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The new evidence was ___ rather than ___: it did not overturn the verdict, but it made the reasoning behind it look thinner than it had.",
       "options": [
+        "irrelevant ... damaging",
         "conclusive ... contested",
         "decisive ... suggestive",
-        "suggestive ... decisive",
-        "irrelevant ... damaging"
+        "suggestive ... decisive"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "'Rather than' demands opposites, and the clause after the colon rules out decisiveness ('did not overturn') while confirming a weakening effect. So the evidence is suggestive rather than decisive. “Decisive ... suggestive” reverses it. C's 'irrelevant' is contradicted by the second clause. “Conclusive ... contested” pairs two words that are not opposites.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "The clause after a colon decides which of the two opposite words comes first.",
       "trap": "A has both correct words and the wrong order.",
       "section": "VARC"
     },
-    "ind1-varc-41": {
-      "id": "ind1-varc-41",
+    "ind1-varc-34": {
+      "id": "ind1-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The committee's report was ___: it acknowledged the failures in detail and named the officials responsible.",
+      "options": [
+        "candid",
+        "perfunctory",
+        "truculent",
+        "evasive"
+      ],
+      "answer": 0,
+      "explanation": "The colon supplies the definition: acknowledging failures in detail and naming names is frankness, which is 'candid'. 'Evasive' is its opposite. 'Perfunctory' means done without care, and the second half describes care. 'Truculent' means aggressively defiant, which describes a manner of speaking rather than the completeness of a report.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "After a colon, the second half of the sentence defines the blank.",
+      "trap": "'Truculent' is a near-miss set member with 'candid' in that both describe a person's manner, not a document's content.",
+      "section": "VARC"
+    },
+    "ind1-varc-35": {
+      "id": "ind1-varc-35",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -26642,8 +26507,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 5 reads like an ending but contains 'it', so it needs a sentence before it that names the rooms.",
       "section": "VARC"
     },
-    "ind1-varc-42": {
-      "id": "ind1-varc-42",
+    "ind1-varc-36": {
+      "id": "ind1-varc-36",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -26657,8 +26522,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 5 reads like the main finding and seems to belong at the end, but 4 must follow it.",
       "section": "VARC"
     },
-    "ind1-varc-43": {
-      "id": "ind1-varc-43",
+    "ind1-varc-37": {
+      "id": "ind1-varc-37",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -26672,8 +26537,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 3 reads like an announcement and tempts you to put it before the description it depends on.",
       "section": "VARC"
     },
-    "ind1-varc-44": {
-      "id": "ind1-varc-44",
+    "ind1-varc-38": {
+      "id": "ind1-varc-38",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -26687,8 +26552,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 3 reads like a conclusion about the librarian and pulls toward the end.",
       "section": "VARC"
     },
-    "ind1-varc-45": {
-      "id": "ind1-varc-45",
+    "ind1-varc-39": {
+      "id": "ind1-varc-39",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -26700,6 +26565,138 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "The two census sentences carry the whole story; the historian's inference and its rebuttal have to follow them in that order.",
       "trap": "Reading order is tempting because sentence 4 explains the mechanism, but 'The argument' in 2 has no referent until 5 states it.",
+      "section": "VARC"
+    },
+    "ind1-varc-40": {
+      "id": "ind1-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Director's first objection to the Archivist's proposal is that",
+      "passage": "ARCHIVIST: We have been offered the Harrowby collection, and I think we should take it. Four hundred letters, complete, and the family is asking less than we spent on the renovation last year.\n\nDIRECTOR: I am not against the letters. I am against taking them this quarter. Two of the four rooms that could hold them are being re-roofed, and the third is promised to the school programme until March.\n\nARCHIVIST: Storage is a solvable problem. If we lose the collection we will not see it again; the family has had two approaches from a dealer already.\n\nDIRECTOR: Then let us be honest about what we are weighing. A dealer would split the letters by correspondent, which would destroy the thing that makes them worth having. That is an argument for buying them and an argument for caring how we store them. It is not an argument for buying them in the week our roof is off.\n\nARCHIVIST: You are assuming the dealer waits. I am assuming we ask the family to hold the collection for six weeks against a written undertaking.\n\nDIRECTOR: That I would sign today. What I will not do is sign for the acquisition and discover in March that we bought four hundred letters and a problem.",
+      "options": [
+        "the collection is overpriced relative to its scholarly value.",
+        "the museum cannot house the collection safely in the current quarter.",
+        "the family has already approached a commercial dealer.",
+        "the letters are not complete and would need to be supplemented."
+      ],
+      "answer": 1,
+      "explanation": "The Director opens by granting the value of the letters -- 'I am not against the letters' -- and locates the disagreement in timing: this quarter, with two rooms being re-roofed and the third committed until March. Price is never objected to; the dealer is mentioned by the Archivist, not the Director; and completeness is the Archivist's point ('Four hundred letters, complete').",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Separate what the speaker grants from what the speaker disputes.",
+      "trap": "Blaming the Director for a point the Archivist raised.",
+      "section": "VARC"
+    },
+    "ind1-varc-41": {
+      "id": "ind1-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "'It is not an argument for buying them in the week our roof is off.' The rhetorical function of this sentence is to",
+      "passage": "ARCHIVIST: We have been offered the Harrowby collection, and I think we should take it. Four hundred letters, complete, and the family is asking less than we spent on the renovation last year.\n\nDIRECTOR: I am not against the letters. I am against taking them this quarter. Two of the four rooms that could hold them are being re-roofed, and the third is promised to the school programme until March.\n\nARCHIVIST: Storage is a solvable problem. If we lose the collection we will not see it again; the family has had two approaches from a dealer already.\n\nDIRECTOR: Then let us be honest about what we are weighing. A dealer would split the letters by correspondent, which would destroy the thing that makes them worth having. That is an argument for buying them and an argument for caring how we store them. It is not an argument for buying them in the week our roof is off.\n\nARCHIVIST: You are assuming the dealer waits. I am assuming we ask the family to hold the collection for six weeks against a written undertaking.\n\nDIRECTOR: That I would sign today. What I will not do is sign for the acquisition and discover in March that we bought four hundred letters and a problem.",
+      "options": [
+        "withdraw the Director's earlier objection about storage.",
+        "reject the Archivist's claim that the collection is at risk.",
+        "concede the Archivist's strongest point while refusing the conclusion drawn from it.",
+        "suggest that the roof repairs should be postponed instead."
+      ],
+      "answer": 2,
+      "explanation": "The sentence separates two things the Archivist had run together: the letters matter (which the Director accepts) and that settles when to buy them (which the Director denies). Granting a premise and then refusing the inference is a concession, not a rejection; the Director never proposes postponing the roof, and the storage objection is what the sentence restates rather than abandons.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A sentence that grants X and denies 'therefore Y' is conceding X.",
+      "trap": "Reading any disagreement as a full rejection of the other speaker.",
+      "section": "VARC"
+    },
+    "ind1-varc-42": {
+      "id": "ind1-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "How does the Archivist respond to the Director's storage objection?",
+      "passage": "ARCHIVIST: We have been offered the Harrowby collection, and I think we should take it. Four hundred letters, complete, and the family is asking less than we spent on the renovation last year.\n\nDIRECTOR: I am not against the letters. I am against taking them this quarter. Two of the four rooms that could hold them are being re-roofed, and the third is promised to the school programme until March.\n\nARCHIVIST: Storage is a solvable problem. If we lose the collection we will not see it again; the family has had two approaches from a dealer already.\n\nDIRECTOR: Then let us be honest about what we are weighing. A dealer would split the letters by correspondent, which would destroy the thing that makes them worth having. That is an argument for buying them and an argument for caring how we store them. It is not an argument for buying them in the week our roof is off.\n\nARCHIVIST: You are assuming the dealer waits. I am assuming we ask the family to hold the collection for six weeks against a written undertaking.\n\nDIRECTOR: That I would sign today. What I will not do is sign for the acquisition and discover in March that we bought four hundred letters and a problem.",
+      "options": [
+        "By accepting the objection and proposing a smaller purchase.",
+        "By showing that the re-roofing can be completed earlier than planned.",
+        "By questioning whether the Director has authority over rooms.",
+        "By arguing that storage is a solvable problem and the opportunity is not recoverable."
+      ],
+      "answer": 3,
+      "explanation": "'Storage is a solvable problem' concedes the difficulty and denies that it is decisive, then supplies a reason for urgency -- two approaches from a dealer and no second chance. Nothing is said about a smaller purchase, about the roof timetable, or about the Director's authority.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Watch which objection a speaker answers and which one is set aside.",
+      "trap": "Assuming an answer to an objection means the objection was accepted.",
+      "section": "VARC"
+    },
+    "ind1-varc-43": {
+      "id": "ind1-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Director's remark about a dealer splitting the letters by correspondent is used to",
+      "passage": "ARCHIVIST: We have been offered the Harrowby collection, and I think we should take it. Four hundred letters, complete, and the family is asking less than we spent on the renovation last year.\n\nDIRECTOR: I am not against the letters. I am against taking them this quarter. Two of the four rooms that could hold them are being re-roofed, and the third is promised to the school programme until March.\n\nARCHIVIST: Storage is a solvable problem. If we lose the collection we will not see it again; the family has had two approaches from a dealer already.\n\nDIRECTOR: Then let us be honest about what we are weighing. A dealer would split the letters by correspondent, which would destroy the thing that makes them worth having. That is an argument for buying them and an argument for caring how we store them. It is not an argument for buying them in the week our roof is off.\n\nARCHIVIST: You are assuming the dealer waits. I am assuming we ask the family to hold the collection for six weeks against a written undertaking.\n\nDIRECTOR: That I would sign today. What I will not do is sign for the acquisition and discover in March that we bought four hundred letters and a problem.",
+      "options": [
+        "warn that the collection would be worth less if broken up.",
+        "show that the museum cannot afford to outbid a dealer.",
+        "argue that the family is behaving unreasonably.",
+        "concede that the Archivist's storage concerns are exaggerated."
+      ],
+      "answer": 0,
+      "explanation": "Splitting by correspondent 'would destroy the thing that makes them worth having' -- the point is the loss of value on dispersal. The Director then turns it deliberately: 'an argument for buying them and an argument for caring how we store them'. That is a use of the Archivist's own point, not a claim about affordability, the family's conduct, or the seriousness of storage.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Ask what the illustration is doing in the argument, not what it describes.",
+      "trap": "Taking 'a dealer would split them' as a complaint about money.",
+      "section": "VARC"
+    },
+    "ind1-varc-44": {
+      "id": "ind1-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The sentence 'You are assuming the dealer waits' is best described as",
+      "passage": "ARCHIVIST: We have been offered the Harrowby collection, and I think we should take it. Four hundred letters, complete, and the family is asking less than we spent on the renovation last year.\n\nDIRECTOR: I am not against the letters. I am against taking them this quarter. Two of the four rooms that could hold them are being re-roofed, and the third is promised to the school programme until March.\n\nARCHIVIST: Storage is a solvable problem. If we lose the collection we will not see it again; the family has had two approaches from a dealer already.\n\nDIRECTOR: Then let us be honest about what we are weighing. A dealer would split the letters by correspondent, which would destroy the thing that makes them worth having. That is an argument for buying them and an argument for caring how we store them. It is not an argument for buying them in the week our roof is off.\n\nARCHIVIST: You are assuming the dealer waits. I am assuming we ask the family to hold the collection for six weeks against a written undertaking.\n\nDIRECTOR: That I would sign today. What I will not do is sign for the acquisition and discover in March that we bought four hundred letters and a problem.",
+      "options": [
+        "a concession to the Director's position.",
+        "an accusation that the Director's reasoning rests on an unstated assumption.",
+        "a restatement of the Director's own point about the roof.",
+        "a proposal to withdraw the acquisition entirely."
+      ],
+      "answer": 1,
+      "explanation": "'You are assuming' names a premise the other speaker has not defended, and the second half supplies the Archivist's alternative -- a six-week hold against a written undertaking. It is not a concession, because nothing is granted; it is not a restatement, because it attacks the premise rather than accepting it; and it is not a withdrawal, since the Archivist is arguing for the purchase throughout.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "'You are assuming X' attacks a premise; it never grants one.",
+      "trap": "Mistaking a challenge to an assumption for agreement about it.",
+      "section": "VARC"
+    },
+    "ind1-varc-45": {
+      "id": "ind1-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "Which best captures the difference between the two speakers' final positions?",
+      "passage": "ARCHIVIST: We have been offered the Harrowby collection, and I think we should take it. Four hundred letters, complete, and the family is asking less than we spent on the renovation last year.\n\nDIRECTOR: I am not against the letters. I am against taking them this quarter. Two of the four rooms that could hold them are being re-roofed, and the third is promised to the school programme until March.\n\nARCHIVIST: Storage is a solvable problem. If we lose the collection we will not see it again; the family has had two approaches from a dealer already.\n\nDIRECTOR: Then let us be honest about what we are weighing. A dealer would split the letters by correspondent, which would destroy the thing that makes them worth having. That is an argument for buying them and an argument for caring how we store them. It is not an argument for buying them in the week our roof is off.\n\nARCHIVIST: You are assuming the dealer waits. I am assuming we ask the family to hold the collection for six weeks against a written undertaking.\n\nDIRECTOR: That I would sign today. What I will not do is sign for the acquisition and discover in March that we bought four hundred letters and a problem.",
+      "options": [
+        "Both want to delay, but for different reasons.",
+        "The Archivist wants the collection and the Director does not.",
+        "They agree on the collection and disagree on whether to commit before the storage is ready.",
+        "They disagree on the collection's value and agree on the storage problem."
+      ],
+      "answer": 2,
+      "explanation": "The Director offers to sign the hold 'today', which only makes sense if the Director wants the letters too. The remaining disagreement is the order of operations: commit now or secure storage first. The first option overstates the split, the third reverses who grants what, and the fourth has the Archivist arguing for delay, which is the opposite of the transcript.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Locate the exact point of friction; agreement elsewhere is still agreement.",
+      "trap": "Collapsing a disagreement about sequencing into a disagreement about goals.",
       "section": "VARC"
     },
     "ind19-mc-21": {
@@ -29242,45 +29239,45 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind2-mcq-24": {
-      "topic": "Coordinate Geometry",
+      "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "A straight line cuts the x-axis at (6, 0) and the y-axis at (0, 8). What is the area of the triangle the line forms with the two axes, in square units?",
+      "difficulty": "Moderate",
+      "prompt": "A sum of money is increased by 5%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
-        "14",
-        "24",
-        "48",
-        "12"
+        "4% higher",
+        "5% higher",
+        "10% higher",
+        "7% higher"
       ],
       "answer": 1,
-      "explanation": "The two intercepts are the legs of a right triangle at the origin, so the area is (1/2) x 6 x 8 = 24. The distance between the intercepts, 10, is the hypotenuse, not the area.",
-      "shortcut": "Intercepts on the axes give the legs directly: area = xy/2.",
-      "trap": "Answering 48, which forgets the half.",
+      "explanation": "Successive percentage changes multiply. The overall factor is 1.05 x 0.80 x 1.25 = 1.0500, which is 5% above 1. So the final amount is 5% higher than the original. Adding the percentages gives 10%, which is wrong because each change after the first applies to a base that has already moved.",
+      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
+      "trap": "Adding the percentages gives 10%, not 5%.",
       "id": "ind2-mcq-24",
       "tags": [
-        "Coordinate Geometry"
+        "Percentages"
       ],
       "section": "QA"
     },
     "ind2-mcq-25": {
-      "topic": "Percentages",
+      "topic": "Games & Tournaments",
       "qtype": "mcq",
-      "difficulty": "Moderate",
-      "prompt": "A sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
+      "difficulty": "Easy",
+      "prompt": "Four teams played a single round robin. A win is worth 2 points and a draw 1. The results give this table:\n\nTeam | Won | Drawn | Lost | Goals for | Goals against | Points\n--- | --- | --- | --- | --- | --- | ---\nFiza | 0 | 1 | 2 | 2 | 4 | 1\nGaurav | 2 | 0 | 1 | 5 | 4 | 4\nHina | 1 | 1 | 1 | 3 | 3 | 3\nImran | 2 | 0 | 1 | 4 | 3 | 4\n\nWhich team finished first?",
       "options": [
-        "12% higher",
-        "9% higher",
-        "10% higher",
-        "15% higher"
+        "Hina",
+        "Imran",
+        "Gaurav",
+        "Fiza"
       ],
       "answer": 2,
-      "explanation": "Successive percentage changes multiply. The overall factor is 1.10 x 0.80 x 1.25 = 1.1000, which is 10% above 1. So the final amount is 10% higher than the original. Adding the percentages gives 15%, which is wrong because each change after the first applies to a base that has already moved.",
-      "shortcut": "Multiply the factors; adding the percentages is only valid for a single change.",
-      "trap": "Adding the percentages gives 15%, not 10%.",
-      "id": "ind2-mcq-25",
+      "explanation": "Rank by the points column: Gaurav has 4, against Fiza 1, Hina 3, Imran 4. Goal difference only separates teams level on points, and no two teams here are level.",
+      "shortcut": "Points, not goals: the table's last column settles the ranking.",
+      "trap": "Ranking by goals for instead of points.",
       "tags": [
-        "Percentages"
+        "Games & Tournaments"
       ],
+      "id": "ind2-mcq-25",
       "section": "QA"
     },
     "ind2-mcq-26": {
@@ -29331,7 +29328,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-28",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "If the whole outlay is spread over the units that are usable, the cost per usable unit is what, rounded UP?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29353,7 +29350,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-29",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "Which row accounts for the biggest single outlay?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29442,56 +29439,36 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind2-sa-04": {
-      "topic": "Geometry — Triangles & Similarity",
-      "prompt": "A right-angled triangle has legs of 10 cm and 24 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
-      "answerText": "1920",
-      "explanation": "The first area is 10 x 24/2 = 120 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 120 x 16 = 1920. The same figure comes from the new legs, 40 and 96, whose half-product is 1920.",
-      "shortcut": "Area scales as the square of the length ratio.",
-      "trap": "Multiplying the area by 4 rather than 16, giving 480.",
+      "topic": "Statistics",
       "difficulty": "Easy",
+      "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 21, 22, 24, 25, 25, 25, 28, 30. What was the mean attendance, in hundreds?",
+      "answerText": "25",
+      "explanation": "The total is 21 + 22 + 24 + 25 + 25 + 25 + 28 + 30 = 200, and there are 8 sessions, so the mean is 200/8 = 25. A common slip is to divide by seven, counting the distinct values rather than the sessions.",
+      "shortcut": "Mean = total over count; count the readings, not the distinct values.",
+      "trap": "Dividing by the number of distinct figures.",
+      "qtype": "sa",
       "tags": [
-        "Geometry — Triangles & Similarity",
-        "similarity",
-        "area scaling"
+        "Statistics"
       ],
       "id": "ind2-sa-04",
-      "qtype": "sa",
       "section": "QA"
     },
     "ind2-sa-05": {
-      "topic": "Arithmetic — Ratio, Proportion & Variation",
-      "prompt": "Two numbers are in the ratio 9 : 11. When 160 is added to each of them, the ratio becomes 13 : 15. What is the smaller of the two original numbers?",
-      "answerText": "360",
-      "explanation": "Write the originals as 9x and 11x. The same amount is added to both, so the ratio's parts rise by the same number on each side: from 9 : 11 to 13 : 15 is 4 parts added to each side. The stem gives that amount as 160, so one part is 160/4 = 40, and the originals are 9 x 40 = 360 and 11 x 40 = 440. Check: 360 + 160 = 520 and 440 + 160 = 600, which are in the ratio 13 : 15.",
-      "shortcut": "Equal additions to both sides move both parts by the same number — scale on that.",
-      "trap": "Adding 4 rather than 160, i.e. treating the ratio's parts as the numbers themselves.",
+      "topic": "Statistics",
       "difficulty": "Moderate",
+      "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 21, 22, 24, 25, 25, 25, 28, 30. What was the median attendance, in hundreds?",
+      "answerText": "25",
+      "explanation": "In order the figures are 21, 22, 24, 25, 25, 25, 28, 30. With 8 readings the median is the average of the 4th and 5th, which are 25 and 25, so the median is 25. The mean is 25, and the two differ because one high reading pulls the mean up.",
+      "shortcut": "Sort first; with an even count the median is the middle pair's average.",
+      "trap": "Quoting the mean, or the middle value of the unsorted list.",
+      "qtype": "sa",
       "tags": [
-        "Arithmetic — Ratio, Proportion & Variation",
-        "ratio"
+        "Statistics"
       ],
       "id": "ind2-sa-05",
-      "qtype": "sa",
       "section": "QA"
     },
     "ind2-sa-06": {
-      "topic": "Algebra — Logarithms",
-      "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 3, equals 2, what is the value of x?",
-      "answerText": "3",
-      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 3) = 2. A logarithm is an exponent, so 4x / 3 = 2^2 = 4, giving 4x = 3 x 4 = 12 and x = 3. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 3 as a subtraction gives a different answer.",
-      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
-      "trap": "Unpacking the first logarithm on its own and then subtracting 3, which treats a difference of logs as a difference of arguments.",
-      "difficulty": "Moderate",
-      "tags": [
-        "Algebra — Logarithms",
-        "logarithms",
-        "product rule"
-      ],
-      "id": "ind2-sa-06",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind2-sa-07": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nWhich floor does Ravi live on?",
       "answerText": "1",
@@ -29505,11 +29482,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-ravi",
-      "id": "ind2-sa-07",
+      "id": "ind2-sa-06",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-08": {
+    "ind2-sa-07": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nHow many floors lie strictly between the floor Ravi lives on and the floor Sana lives on?",
       "answerText": "3",
@@ -29523,11 +29500,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-ravi",
-      "id": "ind2-sa-08",
+      "id": "ind2-sa-07",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-09": {
+    "ind2-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nWhat is the sum of the floor numbers of Ravi and Sana?",
       "answerText": "6",
@@ -29541,11 +29518,44 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-ravi",
+      "id": "ind2-sa-08",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind2-sa-09": {
+      "topic": "Geometry — Triangles & Similarity",
+      "prompt": "A right-angled triangle has legs of 10 cm and 24 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
+      "answerText": "1920",
+      "explanation": "The first area is 10 x 24/2 = 120 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 120 x 16 = 1920. The same figure comes from the new legs, 40 and 96, whose half-product is 1920.",
+      "shortcut": "Area scales as the square of the length ratio.",
+      "trap": "Multiplying the area by 4 rather than 16, giving 480.",
+      "difficulty": "Easy",
+      "tags": [
+        "Geometry — Triangles & Similarity",
+        "similarity",
+        "area scaling"
+      ],
       "id": "ind2-sa-09",
       "qtype": "sa",
       "section": "QA"
     },
     "ind2-sa-10": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "prompt": "Two numbers are in the ratio 9 : 11. When 160 is added to each of them, the ratio becomes 13 : 15. What is the smaller of the two original numbers?",
+      "answerText": "360",
+      "explanation": "Write the originals as 9x and 11x. The same amount is added to both, so the ratio's parts rise by the same number on each side: from 9 : 11 to 13 : 15 is 4 parts added to each side. The stem gives that amount as 160, so one part is 160/4 = 40, and the originals are 9 x 40 = 360 and 11 x 40 = 440. Check: 360 + 160 = 520 and 440 + 160 = 600, which are in the ratio 13 : 15.",
+      "shortcut": "Equal additions to both sides move both parts by the same number — scale on that.",
+      "trap": "Adding 4 rather than 160, i.e. treating the ratio's parts as the numbers themselves.",
+      "difficulty": "Moderate",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation",
+        "ratio"
+      ],
+      "id": "ind2-sa-10",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind2-sa-11": {
       "topic": "Arithmetic — Speed, Time & Distance",
       "prompt": "A cyclist covers the first 60 km of a trip at 20 km/h and the next 60 km at 30 km/h. What is the average speed for the whole trip, in km/h?",
       "answerText": "24",
@@ -29557,11 +29567,28 @@ window.ORBIT_MOCK_DATA = {
         "Arithmetic — Speed, Time & Distance",
         "average speed"
       ],
-      "id": "ind2-sa-10",
+      "id": "ind2-sa-11",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-11": {
+    "ind2-sa-12": {
+      "topic": "Algebra — Logarithms",
+      "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 3, equals 2, what is the value of x?",
+      "answerText": "3",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 3) = 2. A logarithm is an exponent, so 4x / 3 = 2^2 = 4, giving 4x = 3 x 4 = 12 and x = 3. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 3 as a subtraction gives a different answer.",
+      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
+      "trap": "Unpacking the first logarithm on its own and then subtracting 3, which treats a difference of logs as a difference of arguments.",
+      "difficulty": "Moderate",
+      "tags": [
+        "Algebra — Logarithms",
+        "logarithms",
+        "product rule"
+      ],
+      "id": "ind2-sa-12",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind2-sa-13": {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 8x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "62",
@@ -29573,39 +29600,6 @@ window.ORBIT_MOCK_DATA = {
         "Algebra — Quadratics & Polynomials",
         "roots",
         "sum and product"
-      ],
-      "id": "ind2-sa-11",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind2-sa-12": {
-      "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 24, and let B and C be 2x2 matrices such that BC = 3I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/9 + tr(A(BC)^2)/9^2 + tr(A(BC)^3)/9^3 + ...",
-      "answerText": "36",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 3I, every power (BC)^k is 3^k I, so tr(A(BC)^k) = 3^k x tr(A) = 3^k x 24. Each term therefore multiplies the one before by 3/9, and NOT by 1/9: the power of 3 grows with k while the printed divisor is fixed. That ratio is 1/3, so the series is geometric with first term 24 and ratio 1/3. Its sum is 24 / (1 - 1/3) = 24 x 3/2 = 36. Reading the printed denominator 9 as the ratio would give 24 / (1 - 1/9), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
-      "trap": "Using 1/9 as the ratio instead of 3/9 = 1/3, which overstates the sum badly.",
-      "qtype": "sa",
-      "difficulty": "Hard",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "id": "ind2-sa-12",
-      "section": "QA"
-    },
-    "ind2-sa-13": {
-      "topic": "Arithmetic — Percentages",
-      "prompt": "The price of an article is increased by 150%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
-      "answerText": "60",
-      "explanation": "Percentages do not add, so the reduction is not 150%. Write the two moves as multipliers: the increase makes the price 1 + 150/100 = 5/2, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 2/5, giving d/100 = 3/5 and d = 60%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
-      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
-      "trap": "Answering 150%, which assumes the two percentages cancel by adding to zero.",
-      "difficulty": "Hard",
-      "tags": [
-        "Arithmetic — Percentages",
-        "percentages",
-        "reverse",
-        "multipliers"
       ],
       "id": "ind2-sa-13",
       "qtype": "sa",
@@ -29630,18 +29624,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind2-sa-15": {
-      "topic": "Number System",
-      "prompt": "How many integers from 80 to 320, both included, are not multiples of 5?",
-      "answerText": "192",
-      "explanation": "The range holds 320 - 80 + 1 = 241 integers. Counting the multiples by listing them is avoidable: the multiples of 5 up to 320 number floor(320/5) = 64, and those below 80 number floor((80 - 1)/5) = 15. The difference, 49, is the count inside the range, so the integers that are not multiples of 5 number 241 - 49 = 192.",
-      "shortcut": "Count the multiples inside a range as floor(hi/5) - floor((lo-1)/5); never multiply an average density by the width.",
-      "trap": "Counting floor((320 - 80 + 1)/5) = 48 instead, which ignores where the range starts.",
+      "topic": "Arithmetic — Percentages",
+      "prompt": "The price of an article is increased by 150%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
+      "answerText": "60",
+      "explanation": "Percentages do not add, so the reduction is not 150%. Write the two moves as multipliers: the increase makes the price 1 + 150/100 = 5/2, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 2/5, giving d/100 = 3/5 and d = 60%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
+      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
+      "trap": "Answering 150%, which assumes the two percentages cancel by adding to zero.",
       "difficulty": "Hard",
       "tags": [
-        "Number System",
-        "counting",
-        "number system",
-        "dedup"
+        "Arithmetic — Percentages",
+        "percentages",
+        "reverse",
+        "multipliers"
       ],
       "id": "ind2-sa-15",
       "qtype": "sa",
@@ -29651,7 +29645,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-01",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author's central claim about the first municipal libraries is that they",
       "passage": "Every account of the origin of a public library system eventually has to explain the same oddity: the institutions were founded, in most cities, by people who did not themselves read much. The merchants and manufacturers who paid for the first municipal libraries were practical men, and their stated reasons were practical too - a sober and informed workforce, a town that would attract clerks, a collection that would keep young men out of the public house. None of that anticipates what the library actually became.\n\nThe usual way to handle the oddity is to call it hypocrisy, and there is something in that: the recorded speeches are heavy with the improvement of other people. But hypocrisy is a poor explanation of an institution that outlived its founders' intentions so thoroughly. A better one is that the founders were buying a public good they could not themselves consume and knew it. The library was intended, from the beginning, to be used by people who were not in the room when it was debated. That is an unusual thing for a nineteenth-century institution to be designed for, and it explains why the borrowing records of the first decades are full of exactly the readers the founders had in mind and did not know.\n\nI would not push this too far. The libraries were also instruments of control, and the same committees that bought the books vetted them; the first catalogues are as notable for what is absent as for what is there. The point is not that the founders were secretly generous but that an institution can be built for one purpose and turned to another by the people who use it, and that this is not a failure of the design. It is what a public institution is: a structure that outlasts the argument that produced it.\n\nWhich is why the current fashion for measuring such institutions by the intentions of their funders is a category error. A library's value is not established by asking what its founders wanted, any more than a road's value is established by asking who paid for it. The question that matters is what the people who arrive are able to do, and that question has to be answered by counting them and asking them, not by reading the minutes.",
       "options": [
@@ -29673,7 +29667,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-02",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author treats the charge of hypocrisy as",
       "passage": "Every account of the origin of a public library system eventually has to explain the same oddity: the institutions were founded, in most cities, by people who did not themselves read much. The merchants and manufacturers who paid for the first municipal libraries were practical men, and their stated reasons were practical too - a sober and informed workforce, a town that would attract clerks, a collection that would keep young men out of the public house. None of that anticipates what the library actually became.\n\nThe usual way to handle the oddity is to call it hypocrisy, and there is something in that: the recorded speeches are heavy with the improvement of other people. But hypocrisy is a poor explanation of an institution that outlived its founders' intentions so thoroughly. A better one is that the founders were buying a public good they could not themselves consume and knew it. The library was intended, from the beginning, to be used by people who were not in the room when it was debated. That is an unusual thing for a nineteenth-century institution to be designed for, and it explains why the borrowing records of the first decades are full of exactly the readers the founders had in mind and did not know.\n\nI would not push this too far. The libraries were also instruments of control, and the same committees that bought the books vetted them; the first catalogues are as notable for what is absent as for what is there. The point is not that the founders were secretly generous but that an institution can be built for one purpose and turned to another by the people who use it, and that this is not a failure of the design. It is what a public institution is: a structure that outlasts the argument that produced it.\n\nWhich is why the current fashion for measuring such institutions by the intentions of their funders is a category error. A library's value is not established by asking what its founders wanted, any more than a road's value is established by asking who paid for it. The question that matters is what the people who arrive are able to do, and that question has to be answered by counting them and asking them, not by reading the minutes.",
       "options": [
@@ -29739,7 +29733,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-05",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The author's attitude towards the founders is best described as",
       "passage": "Every account of the origin of a public library system eventually has to explain the same oddity: the institutions were founded, in most cities, by people who did not themselves read much. The merchants and manufacturers who paid for the first municipal libraries were practical men, and their stated reasons were practical too - a sober and informed workforce, a town that would attract clerks, a collection that would keep young men out of the public house. None of that anticipates what the library actually became.\n\nThe usual way to handle the oddity is to call it hypocrisy, and there is something in that: the recorded speeches are heavy with the improvement of other people. But hypocrisy is a poor explanation of an institution that outlived its founders' intentions so thoroughly. A better one is that the founders were buying a public good they could not themselves consume and knew it. The library was intended, from the beginning, to be used by people who were not in the room when it was debated. That is an unusual thing for a nineteenth-century institution to be designed for, and it explains why the borrowing records of the first decades are full of exactly the readers the founders had in mind and did not know.\n\nI would not push this too far. The libraries were also instruments of control, and the same committees that bought the books vetted them; the first catalogues are as notable for what is absent as for what is there. The point is not that the founders were secretly generous but that an institution can be built for one purpose and turned to another by the people who use it, and that this is not a failure of the design. It is what a public institution is: a structure that outlasts the argument that produced it.\n\nWhich is why the current fashion for measuring such institutions by the intentions of their funders is a category error. A library's value is not established by asking what its founders wanted, any more than a road's value is established by asking who paid for it. The question that matters is what the people who arrive are able to do, and that question has to be answered by counting them and asking them, not by reading the minutes.",
       "options": [
@@ -29761,7 +29755,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-06",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "All of the following are reasons the author gives for the libraries' early support EXCEPT",
       "passage": "Every account of the origin of a public library system eventually has to explain the same oddity: the institutions were founded, in most cities, by people who did not themselves read much. The merchants and manufacturers who paid for the first municipal libraries were practical men, and their stated reasons were practical too - a sober and informed workforce, a town that would attract clerks, a collection that would keep young men out of the public house. None of that anticipates what the library actually became.\n\nThe usual way to handle the oddity is to call it hypocrisy, and there is something in that: the recorded speeches are heavy with the improvement of other people. But hypocrisy is a poor explanation of an institution that outlived its founders' intentions so thoroughly. A better one is that the founders were buying a public good they could not themselves consume and knew it. The library was intended, from the beginning, to be used by people who were not in the room when it was debated. That is an unusual thing for a nineteenth-century institution to be designed for, and it explains why the borrowing records of the first decades are full of exactly the readers the founders had in mind and did not know.\n\nI would not push this too far. The libraries were also instruments of control, and the same committees that bought the books vetted them; the first catalogues are as notable for what is absent as for what is there. The point is not that the founders were secretly generous but that an institution can be built for one purpose and turned to another by the people who use it, and that this is not a failure of the design. It is what a public institution is: a structure that outlasts the argument that produced it.\n\nWhich is why the current fashion for measuring such institutions by the intentions of their funders is a category error. A library's value is not established by asking what its founders wanted, any more than a road's value is established by asking who paid for it. The question that matters is what the people who arrive are able to do, and that question has to be answered by counting them and asking them, not by reading the minutes.",
       "options": [
@@ -29783,7 +29777,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-07",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author's main point is that the studies of expert prediction",
       "passage": "The case against expert prediction is by now itself a kind of prediction, and it has the same weakness as the thing it attacks: it is more confident than the evidence allows. The famous studies showing that experts do no better than chance on long-range questions are real and the effect is large. What they do not show is that expertise is worthless, and the inference from one to the other is the step almost everybody takes.\n\nConsider what the studies actually measure. A forecaster is asked for a point estimate on a question with a long horizon and a discrete outcome, and is scored on whether the outcome occurred. Expertise is being asked to express itself in a format that discards most of what it consists of. A good doctor is not good because she can name the diagnosis before the test comes back; she is good because she knows which test to order and what the result would rule out. Strip the test away and ask her to guess, and you have measured something real but it is not her expertise.\n\nThere is a second and less discussed problem. The scoring rule rewards confidence and punishes hedging, because a hedged prediction is easy to score as wrong. So the studies select for the forecasters who are willing to commit, and willingness to commit is negatively correlated with the calibration that expertise is supposed to supply. The result is a measurement of overconfidence that is then reported as a measurement of expertise, and the two are not the same quantity.\n\nNone of this rescues the confident expert, and it should not. The studies are right that a great deal of long-range forecasting is worthless, and the people who make it should be treated with suspicion. But suspicion is a disposition, not a finding, and a literature that has been read as proof that nobody knows anything has in fact shown something narrower and more useful: that a particular way of asking experts for answers produces answers worth very little.",
       "options": [
@@ -29805,7 +29799,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-08",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The example of the doctor is used to show that",
       "passage": "The case against expert prediction is by now itself a kind of prediction, and it has the same weakness as the thing it attacks: it is more confident than the evidence allows. The famous studies showing that experts do no better than chance on long-range questions are real and the effect is large. What they do not show is that expertise is worthless, and the inference from one to the other is the step almost everybody takes.\n\nConsider what the studies actually measure. A forecaster is asked for a point estimate on a question with a long horizon and a discrete outcome, and is scored on whether the outcome occurred. Expertise is being asked to express itself in a format that discards most of what it consists of. A good doctor is not good because she can name the diagnosis before the test comes back; she is good because she knows which test to order and what the result would rule out. Strip the test away and ask her to guess, and you have measured something real but it is not her expertise.\n\nThere is a second and less discussed problem. The scoring rule rewards confidence and punishes hedging, because a hedged prediction is easy to score as wrong. So the studies select for the forecasters who are willing to commit, and willingness to commit is negatively correlated with the calibration that expertise is supposed to supply. The result is a measurement of overconfidence that is then reported as a measurement of expertise, and the two are not the same quantity.\n\nNone of this rescues the confident expert, and it should not. The studies are right that a great deal of long-range forecasting is worthless, and the people who make it should be treated with suspicion. But suspicion is a disposition, not a finding, and a literature that has been read as proof that nobody knows anything has in fact shown something narrower and more useful: that a particular way of asking experts for answers produces answers worth very little.",
       "options": [
@@ -29871,7 +29865,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-11",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The author concedes that 'a great deal of long-range forecasting is worthless' in order to",
       "passage": "The case against expert prediction is by now itself a kind of prediction, and it has the same weakness as the thing it attacks: it is more confident than the evidence allows. The famous studies showing that experts do no better than chance on long-range questions are real and the effect is large. What they do not show is that expertise is worthless, and the inference from one to the other is the step almost everybody takes.\n\nConsider what the studies actually measure. A forecaster is asked for a point estimate on a question with a long horizon and a discrete outcome, and is scored on whether the outcome occurred. Expertise is being asked to express itself in a format that discards most of what it consists of. A good doctor is not good because she can name the diagnosis before the test comes back; she is good because she knows which test to order and what the result would rule out. Strip the test away and ask her to guess, and you have measured something real but it is not her expertise.\n\nThere is a second and less discussed problem. The scoring rule rewards confidence and punishes hedging, because a hedged prediction is easy to score as wrong. So the studies select for the forecasters who are willing to commit, and willingness to commit is negatively correlated with the calibration that expertise is supposed to supply. The result is a measurement of overconfidence that is then reported as a measurement of expertise, and the two are not the same quantity.\n\nNone of this rescues the confident expert, and it should not. The studies are right that a great deal of long-range forecasting is worthless, and the people who make it should be treated with suspicion. But suspicion is a disposition, not a finding, and a literature that has been read as proof that nobody knows anything has in fact shown something narrower and more useful: that a particular way of asking experts for answers produces answers worth very little.",
       "options": [
@@ -29893,7 +29887,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-varc-12",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "Which of the following best captures the author's conclusion?",
       "passage": "The case against expert prediction is by now itself a kind of prediction, and it has the same weakness as the thing it attacks: it is more confident than the evidence allows. The famous studies showing that experts do no better than chance on long-range questions are real and the effect is large. What they do not show is that expertise is worthless, and the inference from one to the other is the step almost everybody takes.\n\nConsider what the studies actually measure. A forecaster is asked for a point estimate on a question with a long horizon and a discrete outcome, and is scored on whether the outcome occurred. Expertise is being asked to express itself in a format that discards most of what it consists of. A good doctor is not good because she can name the diagnosis before the test comes back; she is good because she knows which test to order and what the result would rule out. Strip the test away and ask her to guess, and you have measured something real but it is not her expertise.\n\nThere is a second and less discussed problem. The scoring rule rewards confidence and punishes hedging, because a hedged prediction is easy to score as wrong. So the studies select for the forecasters who are willing to commit, and willingness to commit is negatively correlated with the calibration that expertise is supposed to supply. The result is a measurement of overconfidence that is then reported as a measurement of expertise, and the two are not the same quantity.\n\nNone of this rescues the confident expert, and it should not. The studies are right that a great deal of long-range forecasting is worthless, and the people who make it should be treated with suspicion. But suspicion is a disposition, not a finding, and a literature that has been read as proof that nobody knows anything has in fact shown something narrower and more useful: that a particular way of asking experts for answers produces answers worth very little.",
       "options": [
@@ -29914,148 +29908,16 @@ window.ORBIT_MOCK_DATA = {
     "ind2-varc-13": {
       "id": "ind2-varc-13",
       "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The author's main purpose is to",
-      "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
-      "options": [
-        "reject the standard comparison between comment sections and letters pages, then argue that scale changes argument in a way that correction alone does not answer.",
-        "recommend smaller internet forums as the remedy for abusive argument, on the grounds that a room full of people who know one another corrects itself without needing a moderator to do it.",
-        "defend anonymous speech against proposals for persistent identity, because a reputation score attached to a real name silences the people least able to risk one.",
-        "establish that online abuse is no worse than the abuse that preceded it, and stop there, since the letters page shows that the problem is older than the technology being blamed for it."
-      ],
-      "answer": 0,
-      "explanation": "The passage moves in two steps, and the second paragraph says so explicitly: the visibility correction 'is worth making, and it is also insufficient'. “Reject the standard comparison between comment ...” names both steps. A stops at the first step; “recommend smaller internet forums as the remedy for ...” is a remedy the author explicitly declines ('I do not think the remedy is a smaller internet'); “defend anonymous speech against proposals for ...” names one strand of the closing objection rather than the purpose.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "A 'that is worth making, and it is also insufficient' sentence is the author telling you the structure.",
-      "trap": "C is the most quotable position in the passage and is the one the author disowns.",
-      "section": "VARC"
-    },
-    "ind2-varc-14": {
-      "id": "ind2-varc-14",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The comparison with the letters page is described as 'rigged' because",
-      "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
-      "options": [
-        "letters pages were written by professional journalists.",
-        "the letters were selected and edited while the comments were not.",
-        "letters pages refused to print any abusive letters at all.",
-        "comment sections contain more readers than letters pages ever did."
-      ],
-      "answer": 1,
-      "explanation": "The passage gives the mechanism in the next two sentences: twelve chosen from four hundred, printable without a lawyer, against the unedited four hundred. “The letters were selected and edited while the ...” is that contrast. “Letters pages were written by professional ...” is not claimed; “letters pages refused to print any abusive letters ...” is stronger than the passage, which says only that the selection was printable; D confuses the number of readers with the basis of the comparison.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "'Rigged' means the two things are not like for like — look for the asymmetry the next sentence spells out.",
-      "trap": "D is true and irrelevant: scale is the passage's subject, but not the reason the comparison is unfair.",
-      "section": "VARC"
-    },
-    "ind2-varc-15": {
-      "id": "ind2-varc-15",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "According to the passage, what fails when the audience grows too large?",
-      "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
-      "options": [
-        "the willingness of experts to correct false claims",
-        "the accuracy of the claims people make",
-        "a norm that depends on being seen by people who will see you again",
-        "the ability of platforms to moderate content"
-      ],
-      "answer": 2,
-      "explanation": "The second paragraph ends on exactly this: 'a norm that depends on being seen by people who will see you again does not survive the loss of that condition'. “A norm that depends on being seen by people who ...” is nearly a quotation. “The willingness of experts to correct false claims” is a symptom the author explains rather than the thing that fails; “the accuracy of the claims people make” is explicitly denied ('the mechanism is not that people are worse'); “the ability of platforms to moderate content” is not discussed.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "For an 'according to the passage' question, look for the sentence that states a mechanism.",
-      "trap": "A is the observable symptom, and the question asks what fails, not what is seen.",
-      "section": "VARC"
-    },
-    "ind2-varc-16": {
-      "id": "ind2-varc-16",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The author's attitude towards persistent identity and transparent moderation is",
-      "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
-      "options": [
-        "indifference, since neither addresses the problem of scale.",
-        "unqualified support, since both restore accountability.",
-        "opposition, since both punish anonymous speakers.",
-        "interest in them as remedies, with a reservation that they make some speakers afraid."
-      ],
-      "answer": 3,
-      "explanation": "The third paragraph proposes them as 'attempts to restore the condition'; the fourth opens with 'the objection to all of them is the same, and it is serious'. That is interest plus a stated reservation. “Unqualified support, since both restore ...” ignores the fourth paragraph; B converts a reservation into opposition; “indifference, since neither addresses the problem ...” is contradicted by the third paragraph's argument that they do address scale.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "A paragraph that proposes and a paragraph that objects means qualified support, not endorsement.",
-      "trap": "A is easy to reach from the third paragraph alone, which is why the fourth paragraph exists.",
-      "section": "VARC"
-    },
-    "ind2-varc-17": {
-      "id": "ind2-varc-17",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The distinction drawn at the end of the passage is between",
-      "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
-      "options": [
-        "accountability to the people in the room and accountability to the platform.",
-        "small forums and large ones, where the first can police itself and the second can only be policed from outside.",
-        "the powerless and the powerful, since only one of the two can afford to be held to a reputation score.",
-        "anonymous and signed speech, and the different kinds of courage each of them asks of the person doing the speaking."
-      ],
-      "answer": 0,
-      "explanation": "The last sentence draws precisely that line and says 'only one of those is a public good'. A and “the powerless and the powerful ...” are the terms of the objection rather than the distinction that resolves it; “small forums and large ones ...” is the remedy the author has already declined.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The final clause of an argument passage usually names the distinction the whole piece was built to reach.",
-      "trap": "A names the tension the passage raises; the passage resolves it by distinguishing two kinds of accountability instead.",
-      "section": "VARC"
-    },
-    "ind2-varc-18": {
-      "id": "ind2-varc-18",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "Which claim would the author of the passage be most likely to dispute?",
-      "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
-      "options": [
-        "Anonymous publishing has sometimes protected people without power.",
-        "Making speakers accountable always produces better public argument.",
-        "The comment section shows us behaviour that was always present and previously hidden.",
-        "A norm is easier to sustain among people who expect to meet again."
-      ],
-      "answer": 1,
-      "explanation": "'Always' is the tell: the passage argues that accountability to a platform is not a public good, so it cannot hold that accountability always improves argument. A, B and “Anonymous publishing has sometimes protected people ...” are all claims the passage makes or endorses in its own words.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "In a 'most likely to dispute' question, find the option whose absolute word the passage has already qualified.",
-      "trap": "A sounds like the passage's own correction of the doom-mongers, which is exactly why it cannot be the disputed claim.",
-      "section": "VARC"
-    },
-    "ind2-varc-19": {
-      "id": "ind2-varc-19",
-      "qtype": "mcq",
       "topic": "Phrasal Verbs",
       "difficulty": "Easy",
       "prompt": "The manuscript had been catalogued as an eighteenth-century copy for a century. It was a reader who queried the watermark, and the library ___ the probability that the volume was in fact the original.",
       "options": [
-        "took to",
-        "came down to",
         "woke up to",
-        "put down to"
+        "put down to",
+        "took to",
+        "came down to"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "'Woke up to' is to become aware of something one had not noticed, which is what a queried watermark produces. 'Put down to' is to attribute a cause; 'took to' is to begin to like or to adopt a habit; 'came down to' is to be reducible to. Only the first can take a probability as its object.",
       "tags": [
         "Phrasal Verbs"
@@ -30064,19 +29926,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Came down to' contains 'to' and sounds analytical, but it calls for a sum or a cause, not an unnoticed possibility.",
       "section": "VARC"
     },
-    "ind2-varc-20": {
-      "id": "ind2-varc-20",
+    "ind2-varc-14": {
+      "id": "ind2-varc-14",
       "qtype": "mcq",
       "topic": "Phrasal Verbs",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "For two years the two charities had competed for the same donors. This year, short of funds, they decided to ___ a joint appeal.",
       "options": [
-        "get up to",
-        "get by on",
         "get round to",
-        "get together with"
+        "get together with",
+        "get up to",
+        "get by on"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "'Get together with' means to join forces with, which is what two charities do when they pool an appeal. 'Get round to' is to finally do a postponed task; 'get up to' is to do something mischievous; 'get by on' is to manage with limited resources.",
       "tags": [
         "Phrasal Verbs"
@@ -30085,19 +29947,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Get round to' is common and looks plausible next to 'decided to', but it takes a task, not a partner.",
       "section": "VARC"
     },
-    "ind2-varc-21": {
-      "id": "ind2-varc-21",
+    "ind2-varc-15": {
+      "id": "ind2-varc-15",
       "qtype": "mcq",
       "topic": "Phrasal Verbs",
       "difficulty": "Easy",
       "prompt": "The new evidence did not overturn the earlier finding so much as ___ it: the same facts now supported a narrower claim.",
       "options": [
-        "back up",
-        "back onto",
         "back out of",
-        "back down"
+        "back down",
+        "back up",
+        "back onto"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "'Back up' is to support, which is what evidence does to a claim it has narrowed rather than refuted. 'Back out of' is to withdraw from an agreement; 'back down' is to retreat from a position; 'back onto' describes a building that adjoins something.",
       "tags": [
         "Phrasal Verbs"
@@ -30106,19 +29968,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Back down' reads naturally after 'did not overturn' but means the opposite of support.",
       "section": "VARC"
     },
-    "ind2-varc-22": {
-      "id": "ind2-varc-22",
+    "ind2-varc-16": {
+      "id": "ind2-varc-16",
       "qtype": "mcq",
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The new head of department inherited four unfunded commitments and a staff that had not been consulted for two years. Nobody envied her; she had been handed ___",
       "options": [
-        "the lion's share",
-        "a poisoned chalice",
         "a blank cheque",
-        "a fair deal"
+        "a fair deal",
+        "the lion's share",
+        "a poisoned chalice"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "'A poisoned chalice' is a responsibility that is offered as an honour and turns out to be damaging, which is exactly the contrast between the appointment and the four unfunded commitments. 'A blank cheque' is unlimited authority or money; 'the lion's share' is the largest part; 'a fair deal' is even treatment.",
       "tags": [
         "Idioms"
@@ -30127,19 +29989,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'A blank cheque' suggests freedom, which is the opposite of inheriting commitments.",
       "section": "VARC"
     },
-    "ind2-varc-23": {
-      "id": "ind2-varc-23",
+    "ind2-varc-17": {
+      "id": "ind2-varc-17",
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
       "prompt": "The two historians had been arguing in print for a decade. Reading the new introduction, one realised that they had been ___ : both assumed the same disputed date.",
       "options": [
-        "in the same boat",
-        "on the same page",
         "at cross purposes",
-        "at daggers drawn"
+        "at daggers drawn",
+        "in the same boat",
+        "on the same page"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "'At cross purposes' is misunderstanding each other while believing you are discussing the same thing, which is what a shared false assumption produces. 'At daggers drawn' is open hostility, which they had, but it does not explain the realisation; 'on the same page' and 'in the same boat' would mean agreement.",
       "tags": [
         "Idioms"
@@ -30148,19 +30010,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'At daggers drawn' describes the decade of argument accurately and explains nothing about the introduction.",
       "section": "VARC"
     },
-    "ind2-varc-24": {
-      "id": "ind2-varc-24",
+    "ind2-varc-18": {
+      "id": "ind2-varc-18",
       "qtype": "mcq",
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The council approved the plan in June, withdrew it in July, reinstated it in September and suspended it again in November. By December nobody could say the policy had any direction at all: it was, as one resident put it, ___",
       "options": [
-        "a case of sour grapes",
-        "a bolt from the blue",
         "neither here nor there",
-        "all at sea"
+        "all at sea",
+        "a case of sour grapes",
+        "a bolt from the blue"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "'All at sea' is bewildered and without direction, which is what four reversals produce and what the resident says explicitly. 'Neither here nor there' means irrelevant; 'sour grapes' is pretending to despise what one cannot have; 'a bolt from the blue' is a complete surprise.",
       "tags": [
         "Idioms"
@@ -30169,19 +30031,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Neither here nor there' contains a similar sense of vagueness but means unimportant, not directionless.",
       "section": "VARC"
     },
-    "ind2-varc-25": {
-      "id": "ind2-varc-25",
+    "ind2-varc-19": {
+      "id": "ind2-varc-19",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
       "prompt": "Most school systems decide what to teach by committee, and committees converge on what can be agreed. ___. The topics that survive the process are usually the ones nobody objects to, and those are rarely the ones that change a student's mind.",
       "options": [
-        "The result is a curriculum of the inoffensive.",
-        "Teachers are therefore paid less than they should be.",
         "Textbooks have become more expensive in real terms.",
-        "Parents are usually excluded from the process."
+        "Parents are usually excluded from the process.",
+        "The result is a curriculum of the inoffensive.",
+        "Teachers are therefore paid less than they should be."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The sentence after the blank explains that surviving topics are the ones nobody objects to, which is the mechanism behind a claim about the result. The blank must state that result. B, C and “Parents are usually excluded from the process” are unrelated to the explanation that follows.",
       "tags": [
         "Paragraph Completion"
@@ -30190,19 +30052,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "D concerns the committee and reads like a continuation of the first sentence, but the second sentence explains something else.",
       "section": "VARC"
     },
-    "ind2-varc-26": {
-      "id": "ind2-varc-26",
+    "ind2-varc-20": {
+      "id": "ind2-varc-20",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
       "prompt": "Economists once assumed that a firm's costs fell steadily as it grew. ___. Beyond a certain size the layers of management needed to coordinate the work cost more than the scale saves, and the curve turns upward.",
       "options": [
-        "Small firms are more innovative than large ones.",
-        "That assumption is now known to be backwards for large firms.",
         "Competition has reduced margins across the sector.",
-        "Accounting standards were revised in the 1990s."
+        "Accounting standards were revised in the 1990s.",
+        "Small firms are more innovative than large ones.",
+        "That assumption is now known to be backwards for large firms."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The sentence after the blank describes the curve turning upward beyond a certain size, which contradicts steady decline. The blank must mark that contrast. B, C and “Small firms are more innovative than large ones” do not connect to a claim about the shape of the cost curve.",
       "tags": [
         "Paragraph Completion"
@@ -30211,19 +30073,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "D is a familiar claim about firm size and feels adjacent, but it is about innovation, not cost.",
       "section": "VARC"
     },
-    "ind2-varc-27": {
-      "id": "ind2-varc-27",
+    "ind2-varc-21": {
+      "id": "ind2-varc-21",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "A museum's labels are written by the people who know the objects best, which is not the same as the people who know the visitors. ___. A case note that answers a curator's question can leave a family of four standing in silence, and the fix is usually a sentence rather than a wall.",
       "options": [
-        "Visitors rarely read any label in full.",
-        "Object labels have become shorter since the 1970s.",
         "The gap shows up most clearly in the case notes.",
-        "Museums should therefore employ fewer curators."
+        "Museums should therefore employ fewer curators.",
+        "Visitors rarely read any label in full.",
+        "Object labels have become shorter since the 1970s."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The sentence after the blank gives a concrete instance of curators' and visitors' questions diverging, so the blank must announce that this divergence is visible in the labels. “Museums should therefore employ fewer curators” is a staffing recommendation the paragraph does not support. C and “Object labels have become shorter since the 1970s” are not what the follow-on illustrates.",
       "tags": [
         "Paragraph Completion"
@@ -30232,19 +30094,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "C sounds like visitor research and so feels consistent, but the follow-on shows visitors unable to use a label rather than unwilling to read one.",
       "section": "VARC"
     },
-    "ind2-varc-28": {
-      "id": "ind2-varc-28",
+    "ind2-varc-22": {
+      "id": "ind2-varc-22",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The advice to 'write what you know' has survived because it is easy to say and hard to disprove. ___. A novelist who has never left her county can write a convincing voyage if she has read enough, and a novelist who has sailed one may still write it badly.",
       "options": [
-        "Most novels are in fact autobiographical.",
-        "Publishers prefer writers with unusual biographies.",
         "It is nevertheless the most useful rule for beginners.",
-        "As a rule about evidence it turns out to be almost empty."
+        "As a rule about evidence it turns out to be almost empty.",
+        "Most novels are in fact autobiographical.",
+        "Publishers prefer writers with unusual biographies."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The follow-on gives two cases in which experience and convincing writing come apart, which shows the rule does not predict anything. The blank must therefore say the rule is uninformative. “It is nevertheless the most useful rule for ...” endorses the rule, which the evidence then contradicts. C and “Publishers prefer writers with unusual biographies” are not claimed.",
       "tags": [
         "Paragraph Completion"
@@ -30253,40 +30115,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "A sounds balanced and generous, but the two examples that follow refute it.",
       "section": "VARC"
     },
-    "ind2-varc-29": {
-      "id": "ind2-varc-29",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
-      "prompt": "He had read the file twice, interviewed everyone named in it and still could not say what had happened. His report was admirable for being ___ : it set out what was known, what was inferred and what was simply unknown.",
-      "options": [
-        "scrupulous",
-        "tentative",
-        "exhaustive",
-        "evasive"
-      ],
-      "answer": 0,
-      "explanation": "The colon explains the praise — the report distinguishes evidence from inference from ignorance, which is scrupulousness. 'Tentative' would mean hesitant, and the report is decisive about what it does not know; 'exhaustive' describes coverage, not care; 'evasive' is the opposite of the praise.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "The colon after the blank defines it: care in separating evidence from inference.",
-      "trap": "'Exhaustive' fits 'read the file twice and interviewed everyone' but the colon points to care, not completeness.",
-      "section": "VARC"
-    },
-    "ind2-varc-30": {
-      "id": "ind2-varc-30",
+    "ind2-varc-23": {
+      "id": "ind2-varc-23",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) A list of the candidates\n(b) were published on the noticeboard\n(c) on Monday morning, and the shortlist\n(d) was issued the same day.\n(e) No error.",
       "options": [
+        "(b)",
         "(c)",
         "(a)",
-        "(e) No error",
-        "(b)"
+        "(e) No error"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "'A list' is the subject and it is singular; 'of the candidates' is a prepositional phrase modifying it. The verb must be 'was published', so part (a) is the error. The singular 'w' in (d) is correct; only the first clause is wrong.",
       "tags": [
         "Error Correction"
@@ -30295,19 +30136,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The plural 'candidates' sits immediately before the verb.",
       "section": "VARC"
     },
-    "ind2-varc-31": {
-      "id": "ind2-varc-31",
+    "ind2-varc-24": {
+      "id": "ind2-varc-24",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Either the supervisor or the technicians\n(b) are responsible for the records\n(c) at the end of each shift,\n(d) according to the new protocol.\n(e) No error.",
       "options": [
+        "(a)",
         "(b)",
         "(c)",
-        "(e) No error",
-        "(a)"
+        "(e) No error"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "This sentence contains no error. With 'either ... or', the verb agrees with the nearer subject, which is the plural 'technicians', so 'are responsible' is correct. A candidate who instinctively agrees with the first, singular subject will mark (b) and be wrong. The remaining parts are sound.",
       "tags": [
         "Error Correction"
@@ -30316,19 +30157,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Agreeing with the first subject feels tidier and is the common error.",
       "section": "VARC"
     },
-    "ind2-varc-32": {
-      "id": "ind2-varc-32",
+    "ind2-varc-25": {
+      "id": "ind2-varc-25",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Written in haste at the end of a long session,\n(b) the letter contained several errors\n(c) that were obvious to the editor,\n(d) who returned it within the hour.\n(e) No error.",
       "options": [
+        "(e) No error",
         "(a)",
         "(b)",
-        "(c)",
-        "(e) No error"
+        "(c)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "This sentence contains no error. The opening participial phrase describes whoever wrote in haste, and the subject of the main clause is 'the letter', which was indeed written - the modifier is attached correctly. 'That were obvious' agrees with the plural 'errors'. A reader who has been taught to hunt for dangling modifiers will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
@@ -30337,19 +30178,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "(b) looks like a dangling modifier and is the first thing a trained eye suspects.",
       "section": "VARC"
     },
-    "ind2-varc-33": {
-      "id": "ind2-varc-33",
+    "ind2-varc-26": {
+      "id": "ind2-varc-26",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) A number of objections\n(b) was raised at the consultation\n(c) by local residents,\n(d) and two were upheld.\n(e) No error.",
       "options": [
+        "(c)",
         "(b)",
         "(e) No error",
-        "(a)",
-        "(c)"
+        "(a)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "'A number of' takes a plural verb, because the subject is the objections rather than the number. So 'were raised' is required and part (b) is the error. Contrast 'the number of objections was small', where the subject is the number itself and the singular is right.",
       "tags": [
         "Error Correction"
@@ -30358,19 +30199,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The two constructions differ only in the article, and both occur in this paper.",
       "section": "VARC"
     },
-    "ind2-varc-34": {
-      "id": "ind2-varc-34",
+    "ind2-varc-27": {
+      "id": "ind2-varc-27",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Neither of the two proposals\n(b) address the concerns\n(c) raised by the residents,\n(d) though both were reconsidered.\n(e) No error.",
       "options": [
+        "(a)",
         "(c)",
         "(b)",
-        "(e) No error",
-        "(a)"
+        "(e) No error"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "'Neither of' is singular and takes a singular verb, so 'addresses' is required. Part (b) carries the error. The plural noun after 'of' is again what misleads: agreement follows the head word, not the object of the preposition. (d)'s plural 'both' is correct because it refers to the two proposals, not to 'neither'.",
       "tags": [
         "Error Correction"
@@ -30379,134 +30220,155 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The plural 'proposals' sits between the subject and the verb.",
       "section": "VARC"
     },
-    "ind2-varc-35": {
-      "id": "ind2-varc-35",
+    "ind2-varc-28": {
+      "id": "ind2-varc-28",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The new edition is ___ rather than ___: it corrects the errors of the first printing without adding a single new chapter.",
       "options": [
+        "enlarged ... revised",
         "abridged ... corrected",
         "expanded ... corrected",
-        "revised ... enlarged",
-        "enlarged ... revised"
+        "revised ... enlarged"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The clause after the colon separates what the edition did - correcting errors - from what it did not do, which was grow. So the first blank is revised and the second enlarged. “Expanded ... corrected” reverses the order. “Enlarged ... revised” is the same pair the wrong way round. D's 'abridged' means shortened, which is not the same as unchanged in length.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Map each blank to a clause of the explanation, in order.",
       "trap": "A and C contain the right two words and the wrong order.",
       "section": "VARC"
     },
-    "ind2-varc-36": {
-      "id": "ind2-varc-36",
+    "ind2-varc-29": {
+      "id": "ind2-varc-29",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "Far from being ___, the reforms were so ___ that the opposition claimed credit for them.",
       "options": [
+        "modest ... conciliatory",
         "popular ... radical",
         "hasty ... deliberate",
-        "radical ... modest",
-        "modest ... conciliatory"
+        "radical ... modest"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "'Far from being X' means the second half proves the opposite of X. Opposition claiming credit indicates a conciliatory package, so the blank it is set against is modest. “Radical ... modest” pairs radical with modest but then calls the reforms modest in the second blank too, collapsing the contrast. C and “hasty ... deliberate” do not produce the relation the sentence needs.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "'Far from being X, it was Y' makes X and Y opposites.",
       "trap": "A looks like a clean opposition but puts the same direction in both blanks.",
       "section": "VARC"
     },
-    "ind2-varc-37": {
-      "id": "ind2-varc-37",
+    "ind2-varc-30": {
+      "id": "ind2-varc-30",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The survey's sample was ___ but not ___: it was drawn from every district, though only eleven households responded in each.",
       "options": [
+        "careful ... accurate",
         "representative ... large",
         "large ... representative",
-        "random ... anonymous",
-        "careful ... accurate"
+        "random ... anonymous"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The clause after the colon gives coverage of every district, which is what makes a sample representative, and eleven households per district, which is what makes it small. So the first blank is representative and the second large. “Large ... representative” swaps them. C and “careful ... accurate” do not follow from the explanation.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Each half of the explanation maps to one blank, in order.",
       "trap": "B uses the same two words with the order reversed and reads almost as well.",
       "section": "VARC"
     },
-    "ind2-varc-38": {
-      "id": "ind2-varc-38",
+    "ind2-varc-31": {
+      "id": "ind2-varc-31",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "Her memoir is ___ rather than ___: it records what happened without ever telling you what to feel about it.",
       "options": [
+        "vivid ... accurate",
         "candid ... guarded",
         "reported ... interpreted",
-        "interpreted ... reported",
-        "vivid ... accurate"
+        "interpreted ... reported"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "'Rather than' demands opposites, and the colon defines them: recording what happened is report, and telling the reader what to feel is interpretation. So reported comes first. “Vivid ... accurate” is not a pair of opposites, so it cannot fill the frame. “Candid ... guarded” is a pair of opposites but neither matches the definition given.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "In an 'X rather than Y' frame, both options must be opposites and must match the definition.",
       "trap": "D is a genuine opposition and tempts because memoirs are often judged on candour, but the colon defines something else.",
       "section": "VARC"
     },
-    "ind2-varc-39": {
-      "id": "ind2-varc-39",
+    "ind2-varc-32": {
+      "id": "ind2-varc-32",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The bridge's design was ___ in ambition and ___ in execution: it proposed to span a kilometre and was finished four years late and over budget.",
       "options": [
+        "vast ... flawless",
         "narrow ... flawed",
         "modest ... flawless",
-        "vast ... flawed",
-        "vast ... flawless"
+        "vast ... flawed"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The colon maps the blanks onto the two clauses: spanning a kilometre is vast in ambition, and finishing late and over budget is flawed in execution. “Modest ... flawless” reverses the first blank. “Vast ... flawless” gets the ambition right and then contradicts the delay. D's 'narrow' contradicts the kilometre span.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Two clauses after a colon map to the two blanks in order.",
       "trap": "C matches the first half well, which makes the second half easy to skim.",
       "section": "VARC"
     },
-    "ind2-varc-40": {
-      "id": "ind2-varc-40",
+    "ind2-varc-33": {
+      "id": "ind2-varc-33",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The objection was ___ rather than ___: it did not deny the finding, but it showed that the method could not have produced it.",
       "options": [
+        "methodological ... substantive",
         "substantive ... methodological",
         "hostile ... technical",
-        "minor ... serious",
-        "methodological ... substantive"
+        "minor ... serious"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "'Rather than' demands opposites, and the clause after the colon rules out a denial of the finding while asserting a problem with the method. That makes the objection methodological rather than substantive. “Substantive ... methodological” reverses it. C and “minor ... serious” are not opposites of the kind the sentence defines.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "The clause after the colon tells you which of the pair belongs first.",
       "trap": "C contains 'technical', which is close to methodological, but 'hostile' does not match the definition.",
       "section": "VARC"
     },
-    "ind2-varc-41": {
-      "id": "ind2-varc-41",
+    "ind2-varc-34": {
+      "id": "ind2-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The witness's account was ___ : it changed in three small ways between the two hearings.",
+      "options": [
+        "capacious",
+        "provisional",
+        "vehement",
+        "germane"
+      ],
+      "answer": 1,
+      "explanation": "The colon supplies the definition - an account that changes is provisional, held subject to revision. 'Capacious' means roomy and applies to space or mind. 'Vehement' describes force of expression. 'Germane' means relevant, which the sentence does not question.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "After a colon, the second clause defines the blank.",
+      "trap": "All four are formal-sounding adjectives; only one names mutability.",
+      "section": "VARC"
+    },
+    "ind2-varc-35": {
+      "id": "ind2-varc-35",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -30520,8 +30382,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 2 reads like an opening because it names the bridge, but 'When it was built' must come first.",
       "section": "VARC"
     },
-    "ind2-varc-42": {
-      "id": "ind2-varc-42",
+    "ind2-varc-36": {
+      "id": "ind2-varc-36",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -30535,8 +30397,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 2 reads like the end of the story, but 4 depends on it having happened.",
       "section": "VARC"
     },
-    "ind2-varc-43": {
-      "id": "ind2-varc-43",
+    "ind2-varc-37": {
+      "id": "ind2-varc-37",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -30550,8 +30412,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 5 sounds like a conclusion and tempts you to place it near the end.",
       "section": "VARC"
     },
-    "ind2-varc-44": {
-      "id": "ind2-varc-44",
+    "ind2-varc-38": {
+      "id": "ind2-varc-38",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -30565,8 +30427,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The apparent ease invites a search for a trick; here the text is genuinely sequential.",
       "section": "VARC"
     },
-    "ind2-varc-45": {
-      "id": "ind2-varc-45",
+    "ind2-varc-39": {
+      "id": "ind2-varc-39",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -30578,6 +30440,138 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "'Those' and 'them' both point back at the same noun, which fixes three gaps at once.",
       "trap": "Sentence 5 looks like a conclusion, but 4 comments on it and must follow.",
+      "section": "VARC"
+    },
+    "ind2-varc-40": {
+      "id": "ind2-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Flood Officer's position is best summarised as",
+      "passage": "ECOLOGIST: The weir should come out. It has not powered anything since the mill closed, it blocks the run for every migratory fish in the system, and the sediment behind it is the reason the lower reach has been scouring for twenty years.\n\nFLOOD OFFICER: I accept the fish. I do not accept that removing it is neutral for the town. That weir holds back a head of water, and the head is what keeps the level steady through August.\n\nECOLOGIST: Steady for the three properties that draw from it, and low for everyone else. The modelling we commissioned in the spring has the river running higher in a dry year once the sediment moves.\n\nFLOOD OFFICER: Modelling is not a guarantee, and the residents who are unhappy in September will not be reading a model. What they will remember is that we took away the thing that held the water.\n\nECOLOGIST: Then let us give them something better than a memory. If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered and the river is connected.\n\nFLOOD OFFICER: Put the licence variation in writing before the removal and you have my support. Put the removal first and I will oppose it, not because I doubt your fish but because I have watched this council promise compensation before.",
+      "options": [
+        "opposed to any change until the modelling is repeated.",
+        "opposed to the removal on ecological grounds.",
+        "persuaded on the ecology but not on the effect on the town.",
+        "in favour of removal if the weir is replaced by a fish pass."
+      ],
+      "answer": 2,
+      "explanation": "'I accept the fish' settles the ecology in the Ecologist's favour; 'I do not accept that removing it is neutral for the town' states the remaining objection. There is no ecological objection, no mention of a fish pass, and the modelling is described as insufficient rather than in need of repetition.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Separate the ground a speaker concedes from the ground still in dispute.",
+      "trap": "Reading a conditional objection as outright opposition.",
+      "section": "VARC"
+    },
+    "ind2-varc-41": {
+      "id": "ind2-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "'Modelling is not a guarantee' functions in the exchange to",
+      "passage": "ECOLOGIST: The weir should come out. It has not powered anything since the mill closed, it blocks the run for every migratory fish in the system, and the sediment behind it is the reason the lower reach has been scouring for twenty years.\n\nFLOOD OFFICER: I accept the fish. I do not accept that removing it is neutral for the town. That weir holds back a head of water, and the head is what keeps the level steady through August.\n\nECOLOGIST: Steady for the three properties that draw from it, and low for everyone else. The modelling we commissioned in the spring has the river running higher in a dry year once the sediment moves.\n\nFLOOD OFFICER: Modelling is not a guarantee, and the residents who are unhappy in September will not be reading a model. What they will remember is that we took away the thing that held the water.\n\nECOLOGIST: Then let us give them something better than a memory. If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered and the river is connected.\n\nFLOOD OFFICER: Put the licence variation in writing before the removal and you have my support. Put the removal first and I will oppose it, not because I doubt your fish but because I have watched this council promise compensation before.",
+      "options": [
+        "demand that the Ecologist commission further work.",
+        "concede that the river will run higher in a dry year.",
+        "dispute the accuracy of the Ecologist's spring study.",
+        "deny that prediction can settle what residents will experience."
+      ],
+      "answer": 3,
+      "explanation": "The Officer does not attack the study's numbers; the objection is that a prediction is not the same as an outcome and will not answer the people affected. No further work is demanded, and nothing is conceded about dry-year levels -- that claim is left standing but treated as insufficient.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Distinguish doubting a claim from doubting that a claim is enough.",
+      "trap": "Hearing scepticism about evidence where the doubt is about sufficiency.",
+      "section": "VARC"
+    },
+    "ind2-varc-42": {
+      "id": "ind2-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "What does the Ecologist offer that changes the shape of the disagreement?",
+      "passage": "ECOLOGIST: The weir should come out. It has not powered anything since the mill closed, it blocks the run for every migratory fish in the system, and the sediment behind it is the reason the lower reach has been scouring for twenty years.\n\nFLOOD OFFICER: I accept the fish. I do not accept that removing it is neutral for the town. That weir holds back a head of water, and the head is what keeps the level steady through August.\n\nECOLOGIST: Steady for the three properties that draw from it, and low for everyone else. The modelling we commissioned in the spring has the river running higher in a dry year once the sediment moves.\n\nFLOOD OFFICER: Modelling is not a guarantee, and the residents who are unhappy in September will not be reading a model. What they will remember is that we took away the thing that held the water.\n\nECOLOGIST: Then let us give them something better than a memory. If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered and the river is connected.\n\nFLOOD OFFICER: Put the licence variation in writing before the removal and you have my support. Put the removal first and I will oppose it, not because I doubt your fish but because I have watched this council promise compensation before.",
+      "options": [
+        "A commitment that the three properties will be protected by varying the licences.",
+        "A promise that the sediment will be dredged before removal.",
+        "A reduction in the scope of the project.",
+        "An agreement to postpone removal until the autumn."
+      ],
+      "answer": 0,
+      "explanation": "The offer is explicit: 'If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered'. Dredging, a smaller scheme and an autumn timetable are all absent; the move is to answer the Officer's objection on its own terms.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Look for the sentence that names a condition the other speaker cares about.",
+      "trap": "Assuming a compromise must reduce the project rather than protect its objectors.",
+      "section": "VARC"
+    },
+    "ind2-varc-43": {
+      "id": "ind2-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Flood Officer's closing condition reveals that the real obstacle is",
+      "passage": "ECOLOGIST: The weir should come out. It has not powered anything since the mill closed, it blocks the run for every migratory fish in the system, and the sediment behind it is the reason the lower reach has been scouring for twenty years.\n\nFLOOD OFFICER: I accept the fish. I do not accept that removing it is neutral for the town. That weir holds back a head of water, and the head is what keeps the level steady through August.\n\nECOLOGIST: Steady for the three properties that draw from it, and low for everyone else. The modelling we commissioned in the spring has the river running higher in a dry year once the sediment moves.\n\nFLOOD OFFICER: Modelling is not a guarantee, and the residents who are unhappy in September will not be reading a model. What they will remember is that we took away the thing that held the water.\n\nECOLOGIST: Then let us give them something better than a memory. If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered and the river is connected.\n\nFLOOD OFFICER: Put the licence variation in writing before the removal and you have my support. Put the removal first and I will oppose it, not because I doubt your fish but because I have watched this council promise compensation before.",
+      "options": [
+        "the cost of varying the licences.",
+        "a lack of trust that a promise of compensation will be kept.",
+        "the council's legal inability to vary licences.",
+        "a disagreement about fish migration."
+      ],
+      "answer": 1,
+      "explanation": "'I have watched this council promise compensation before' names the obstacle: past conduct, not present fact. The ecology is settled, cost is never mentioned, and legal authority is implied to exist because the Officer asks for the variation in writing.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "When a speaker asks for something in writing, suspect a history.",
+      "trap": "Reading a demand for procedure as a dispute about substance.",
+      "section": "VARC"
+    },
+    "ind2-varc-44": {
+      "id": "ind2-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Ecologist's reference to 'the three properties that draw from it, and low for everyone else' is intended to",
+      "passage": "ECOLOGIST: The weir should come out. It has not powered anything since the mill closed, it blocks the run for every migratory fish in the system, and the sediment behind it is the reason the lower reach has been scouring for twenty years.\n\nFLOOD OFFICER: I accept the fish. I do not accept that removing it is neutral for the town. That weir holds back a head of water, and the head is what keeps the level steady through August.\n\nECOLOGIST: Steady for the three properties that draw from it, and low for everyone else. The modelling we commissioned in the spring has the river running higher in a dry year once the sediment moves.\n\nFLOOD OFFICER: Modelling is not a guarantee, and the residents who are unhappy in September will not be reading a model. What they will remember is that we took away the thing that held the water.\n\nECOLOGIST: Then let us give them something better than a memory. If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered and the river is connected.\n\nFLOOD OFFICER: Put the licence variation in writing before the removal and you have my support. Put the removal first and I will oppose it, not because I doubt your fish but because I have watched this council promise compensation before.",
+      "options": [
+        "concede that the Flood Officer's concern is well founded.",
+        "deny that the weir keeps the level steady at all.",
+        "argue that the benefit of the weir is concentrated and the cost is spread.",
+        "propose that the three properties should find another supply."
+      ],
+      "answer": 2,
+      "explanation": "The line redraws the distribution: a steady level for three abstractors, a low river for the rest. The Ecologist does not deny that the weir holds water -- the argument depends on it -- and offers no suggestion that the properties be cut off; the offer to vary licences shows the concern being answered rather than conceded.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Ask whose interests a comparison is designed to separate.",
+      "trap": "Taking a redistribution argument as a denial of the underlying fact.",
+      "section": "VARC"
+    },
+    "ind2-varc-45": {
+      "id": "ind2-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "Both speakers would agree that",
+      "passage": "ECOLOGIST: The weir should come out. It has not powered anything since the mill closed, it blocks the run for every migratory fish in the system, and the sediment behind it is the reason the lower reach has been scouring for twenty years.\n\nFLOOD OFFICER: I accept the fish. I do not accept that removing it is neutral for the town. That weir holds back a head of water, and the head is what keeps the level steady through August.\n\nECOLOGIST: Steady for the three properties that draw from it, and low for everyone else. The modelling we commissioned in the spring has the river running higher in a dry year once the sediment moves.\n\nFLOOD OFFICER: Modelling is not a guarantee, and the residents who are unhappy in September will not be reading a model. What they will remember is that we took away the thing that held the water.\n\nECOLOGIST: Then let us give them something better than a memory. If the weir comes out and the abstraction licences are varied in the same order, the three properties are covered and the river is connected.\n\nFLOOD OFFICER: Put the licence variation in writing before the removal and you have my support. Put the removal first and I will oppose it, not because I doubt your fish but because I have watched this council promise compensation before.",
+      "options": [
+        "the three properties should be compensated.",
+        "the spring modelling is reliable.",
+        "the weir has no remaining economic function.",
+        "the fish run is being blocked by the weir."
+      ],
+      "answer": 3,
+      "explanation": "'I accept the fish' is the Officer giving the Ecologist the blockage, and the Ecologist asserts it. The weir's economic uselessness is the Ecologist's claim only; compensation is the Ecologist's offer and the Officer's condition, not an agreed conclusion; and the modelling is exactly what the Officer declines to rely on.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "For a 'both agree' question, find the ground one speaker has explicitly granted.",
+      "trap": "Counting a proposal one side makes as a point both sides accept.",
       "section": "VARC"
     },
     "ind20-mc-11": {
@@ -42848,45 +42842,45 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind3-mcq-24": {
-      "topic": "Coordinate Geometry",
+      "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "A straight line meets the x-axis at (8, 0) and the y-axis at (0, 15). Written as x/a + y/b = 1, what is the value of a + b?",
+      "difficulty": "Moderate",
+      "prompt": "Rs 5000 is increased by 10%, then decreased by 40%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "7",
-        "25",
-        "23",
-        "120"
+        "5000",
+        "5450",
+        "4950",
+        "6000"
       ],
       "answer": 2,
-      "explanation": "In the intercept form x/a + y/b = 1 the denominators are the intercepts themselves, so a = 8 and b = 15. Their sum is 23. Multiplying the intercepts, 120, is the area before the halving and is not what the question asks.",
-      "shortcut": "In x/a + y/b = 1, a and b are the intercepts.",
-      "trap": "Answering 120, the product rather than the sum.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 10/100) x (1 - 40/100) x (1 + 50/100) = 5000 x 99/100 = 4950. Adding the rates first gives 6000, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.1, 0.6 and 1.5, then multiply by the principal once.",
+      "trap": "Answering 6000, from adding the rates.",
       "id": "ind3-mcq-24",
       "tags": [
-        "Coordinate Geometry"
+        "Percentages"
       ],
       "section": "QA"
     },
     "ind3-mcq-25": {
-      "topic": "Percentages",
+      "topic": "Games & Tournaments",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "Rs 4000 is increased by 5%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
+      "prompt": "Four teams played a single round robin, so each pair met once. A win is worth 3 points and a draw 1. The results give this table:\n\nTeam | Won | Drawn | Lost | Goals for | Goals against | Points\n--- | --- | --- | --- | --- | --- | ---\nJaya | 1 | 1 | 1 | 2 | 3 | 3\nKiran | 2 | 1 | 0 | 5 | 1 | 6\nLata | 1 | 1 | 1 | 2 | 3 | 3\nMohan | 0 | 1 | 2 | 0 | 2 | 0\n\nHow many of the 6 matches were drawn?",
       "options": [
-        "5400",
-        "4000",
-        "5440",
-        "5040"
+        "3",
+        "4",
+        "1",
+        "2"
       ],
       "answer": 3,
-      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 4000 x (1 + 5/100) x (1 - 20/100) x (1 + 50/100) = 4000 x 63/50 = 5040. Adding the rates first gives 5400, which ignores that each step is taken on a different base.",
-      "shortcut": "Chain the multipliers 1.05, 0.8 and 1.5, then multiply by the principal once.",
-      "trap": "Answering 5400, from adding the rates.",
-      "id": "ind3-mcq-25",
+      "explanation": "A draw is a match in which both sides scored the same, so read the results off the draws column rather than the points: Jaya 0-0 Mohan, Kiran 1-1 Lata -- 2 of the 6 matches. Summing the drawn column gives 4, which counts each draw once for each team.",
+      "shortcut": "Points, not goals: the table's last column settles the ranking.",
+      "trap": "Answering 4, from adding the Drawn column down.",
       "tags": [
-        "Percentages"
+        "Games & Tournaments"
       ],
+      "id": "ind3-mcq-25",
       "section": "QA"
     },
     "ind3-mcq-26": {
@@ -42937,7 +42931,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-28",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The total cost of all four rows, divided by the total usable units, gives a cost per usable unit. Rounded UP to the next rupee, what is it?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -42959,7 +42953,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-29",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "Which row costs the most in total, counting both used and wasted units?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -43048,56 +43042,36 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind3-sa-04": {
-      "topic": "Geometry — Triangles & Similarity",
-      "prompt": "A right-angled triangle has legs of 9 cm and 12 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
-      "answerText": "864",
-      "explanation": "The first area is 9 x 12/2 = 54 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 54 x 16 = 864. The same figure comes from the new legs, 36 and 48, whose half-product is 864.",
-      "shortcut": "Area scales as the square of the length ratio.",
-      "trap": "Multiplying the area by 4 rather than 16, giving 216.",
+      "topic": "Statistics",
       "difficulty": "Easy",
+      "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 31, 32, 34, 35, 35, 35, 38, 40. What was the mean attendance, in hundreds?",
+      "answerText": "35",
+      "explanation": "The total is 31 + 32 + 34 + 35 + 35 + 35 + 38 + 40 = 280, and there are 8 sessions, so the mean is 280/8 = 35. A common slip is to divide by seven, counting the distinct values rather than the sessions.",
+      "shortcut": "Mean = total over count; count the readings, not the distinct values.",
+      "trap": "Dividing by the number of distinct figures.",
+      "qtype": "sa",
       "tags": [
-        "Geometry — Triangles & Similarity",
-        "similarity",
-        "area scaling"
+        "Statistics"
       ],
       "id": "ind3-sa-04",
-      "qtype": "sa",
       "section": "QA"
     },
     "ind3-sa-05": {
-      "topic": "Arithmetic — Ratio, Proportion & Variation",
-      "prompt": "Two numbers are in the ratio 5 : 7. When 60 is added to each of them, the ratio becomes 8 : 10. What is the smaller of the two original numbers?",
-      "answerText": "100",
-      "explanation": "Write the originals as 5x and 7x. The same amount is added to both, so the ratio's parts rise by the same number on each side: from 5 : 7 to 8 : 10 is 3 parts added to each side. The stem gives that amount as 60, so one part is 60/3 = 20, and the originals are 5 x 20 = 100 and 7 x 20 = 140. Check: 100 + 60 = 160 and 140 + 60 = 200, which are in the ratio 8 : 10.",
-      "shortcut": "Equal additions to both sides move both parts by the same number — scale on that.",
-      "trap": "Adding 3 rather than 60, i.e. treating the ratio's parts as the numbers themselves.",
+      "topic": "Statistics",
       "difficulty": "Moderate",
+      "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 31, 32, 34, 35, 35, 35, 38, 40. What was the median attendance, in hundreds?",
+      "answerText": "35",
+      "explanation": "In order the figures are 31, 32, 34, 35, 35, 35, 38, 40. With 8 readings the median is the average of the 4th and 5th, which are 35 and 35, so the median is 35. The mean is 35, and the two differ because one high reading pulls the mean up.",
+      "shortcut": "Sort first; with an even count the median is the middle pair's average.",
+      "trap": "Quoting the mean, or the middle value of the unsorted list.",
+      "qtype": "sa",
       "tags": [
-        "Arithmetic — Ratio, Proportion & Variation",
-        "ratio"
+        "Statistics"
       ],
       "id": "ind3-sa-05",
-      "qtype": "sa",
       "section": "QA"
     },
     "ind3-sa-06": {
-      "topic": "Algebra — Logarithms",
-      "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 7, equals 2, what is the value of x?",
-      "answerText": "7",
-      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 7) = 2. A logarithm is an exponent, so 4x / 7 = 2^2 = 4, giving 4x = 7 x 4 = 28 and x = 7. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 7 as a subtraction gives a different answer.",
-      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
-      "trap": "Unpacking the first logarithm on its own and then subtracting 7, which treats a difference of logs as a difference of arguments.",
-      "difficulty": "Moderate",
-      "tags": [
-        "Algebra — Logarithms",
-        "logarithms",
-        "product rule"
-      ],
-      "id": "ind3-sa-06",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind3-sa-07": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Jaya, Karan, Lata, Manav and Nisha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Jaya lives above Manav. Jaya does not live on the top floor. Lata lives exactly two floors above Karan. Karan lives above Jaya.\n\nWhich floor does Jaya live on?",
       "answerText": "2",
@@ -43111,11 +43085,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-jaya",
-      "id": "ind3-sa-07",
+      "id": "ind3-sa-06",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-08": {
+    "ind3-sa-07": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Jaya, Karan, Lata, Manav and Nisha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Jaya lives above Manav. Jaya does not live on the top floor. Lata lives exactly two floors above Karan. Karan lives above Jaya.\n\nHow many floors lie strictly between the floor Jaya lives on and the floor Lata lives on?",
       "answerText": "2",
@@ -43129,11 +43103,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-jaya",
-      "id": "ind3-sa-08",
+      "id": "ind3-sa-07",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-09": {
+    "ind3-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Jaya, Karan, Lata, Manav and Nisha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Jaya lives above Manav. Jaya does not live on the top floor. Lata lives exactly two floors above Karan. Karan lives above Jaya.\n\nWhat is the sum of the floor numbers of Jaya and Lata?",
       "answerText": "7",
@@ -43147,11 +43121,44 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-jaya",
+      "id": "ind3-sa-08",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind3-sa-09": {
+      "topic": "Geometry — Triangles & Similarity",
+      "prompt": "A right-angled triangle has legs of 9 cm and 12 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
+      "answerText": "864",
+      "explanation": "The first area is 9 x 12/2 = 54 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 54 x 16 = 864. The same figure comes from the new legs, 36 and 48, whose half-product is 864.",
+      "shortcut": "Area scales as the square of the length ratio.",
+      "trap": "Multiplying the area by 4 rather than 16, giving 216.",
+      "difficulty": "Easy",
+      "tags": [
+        "Geometry — Triangles & Similarity",
+        "similarity",
+        "area scaling"
+      ],
       "id": "ind3-sa-09",
       "qtype": "sa",
       "section": "QA"
     },
     "ind3-sa-10": {
+      "topic": "Arithmetic — Ratio, Proportion & Variation",
+      "prompt": "Two numbers are in the ratio 5 : 7. When 60 is added to each of them, the ratio becomes 8 : 10. What is the smaller of the two original numbers?",
+      "answerText": "100",
+      "explanation": "Write the originals as 5x and 7x. The same amount is added to both, so the ratio's parts rise by the same number on each side: from 5 : 7 to 8 : 10 is 3 parts added to each side. The stem gives that amount as 60, so one part is 60/3 = 20, and the originals are 5 x 20 = 100 and 7 x 20 = 140. Check: 100 + 60 = 160 and 140 + 60 = 200, which are in the ratio 8 : 10.",
+      "shortcut": "Equal additions to both sides move both parts by the same number — scale on that.",
+      "trap": "Adding 3 rather than 60, i.e. treating the ratio's parts as the numbers themselves.",
+      "difficulty": "Moderate",
+      "tags": [
+        "Arithmetic — Ratio, Proportion & Variation",
+        "ratio"
+      ],
+      "id": "ind3-sa-10",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind3-sa-11": {
       "topic": "Arithmetic — Speed, Time & Distance",
       "prompt": "A cyclist covers the first 60 km of a trip at 25 km/h and the next 60 km at 100 km/h. What is the average speed for the whole trip, in km/h?",
       "answerText": "40",
@@ -43163,11 +43170,28 @@ window.ORBIT_MOCK_DATA = {
         "Arithmetic — Speed, Time & Distance",
         "average speed"
       ],
-      "id": "ind3-sa-10",
+      "id": "ind3-sa-11",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-11": {
+    "ind3-sa-12": {
+      "topic": "Algebra — Logarithms",
+      "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 7, equals 2, what is the value of x?",
+      "answerText": "7",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 7) = 2. A logarithm is an exponent, so 4x / 7 = 2^2 = 4, giving 4x = 7 x 4 = 28 and x = 7. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 7 as a subtraction gives a different answer.",
+      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
+      "trap": "Unpacking the first logarithm on its own and then subtracting 7, which treats a difference of logs as a difference of arguments.",
+      "difficulty": "Moderate",
+      "tags": [
+        "Algebra — Logarithms",
+        "logarithms",
+        "product rule"
+      ],
+      "id": "ind3-sa-12",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind3-sa-13": {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 12x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "142",
@@ -43179,39 +43203,6 @@ window.ORBIT_MOCK_DATA = {
         "Algebra — Quadratics & Polynomials",
         "roots",
         "sum and product"
-      ],
-      "id": "ind3-sa-11",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind3-sa-12": {
-      "topic": "Matrices & Determinants",
-      "prompt": "Let A be a 2x2 matrix with trace 12, and let B and C be 2x2 matrices such that BC = 6I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/18 + tr(A(BC)^2)/18^2 + tr(A(BC)^3)/18^3 + ...",
-      "answerText": "18",
-      "explanation": "Evaluate the product before worrying about the series. Since BC = 6I, every power (BC)^k is 6^k I, so tr(A(BC)^k) = 6^k x tr(A) = 6^k x 12. Each term therefore multiplies the one before by 6/18, and NOT by 1/18: the power of 6 grows with k while the printed divisor is fixed. That ratio is 1/3, so the series is geometric with first term 12 and ratio 1/3. Its sum is 12 / (1 - 1/3) = 12 x 3/2 = 18. Reading the printed denominator 18 as the ratio would give 12 / (1 - 1/18), which is a different and wrong answer; expanding the matrices would take an hour and is not needed.",
-      "shortcut": "BC being a scalar multiple of I turns every power into a scalar; the ratio is m divided by the printed divisor.",
-      "trap": "Using 1/18 as the ratio instead of 6/18 = 1/3, which overstates the sum badly.",
-      "qtype": "sa",
-      "difficulty": "Hard",
-      "tags": [
-        "Matrices & Determinants"
-      ],
-      "id": "ind3-sa-12",
-      "section": "QA"
-    },
-    "ind3-sa-13": {
-      "topic": "Arithmetic — Percentages",
-      "prompt": "The price of an article is increased by 300%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
-      "answerText": "75",
-      "explanation": "Percentages do not add, so the reduction is not 300%. Write the two moves as multipliers: the increase makes the price 1 + 300/100 = 4, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 1/4, giving d/100 = 3/4 and d = 75%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
-      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
-      "trap": "Answering 300%, which assumes the two percentages cancel by adding to zero.",
-      "difficulty": "Hard",
-      "tags": [
-        "Arithmetic — Percentages",
-        "percentages",
-        "reverse",
-        "multipliers"
       ],
       "id": "ind3-sa-13",
       "qtype": "sa",
@@ -43236,18 +43227,18 @@ window.ORBIT_MOCK_DATA = {
       "section": "QA"
     },
     "ind3-sa-15": {
-      "topic": "Number System",
-      "prompt": "How many integers from 60 to 360, both included, are not multiples of 9?",
-      "answerText": "267",
-      "explanation": "The range holds 360 - 60 + 1 = 301 integers. Counting the multiples by listing them is avoidable: the multiples of 9 up to 360 number floor(360/9) = 40, and those below 60 number floor((60 - 1)/9) = 6. The difference, 34, is the count inside the range, so the integers that are not multiples of 9 number 301 - 34 = 267.",
-      "shortcut": "Count the multiples inside a range as floor(hi/9) - floor((lo-1)/9); never multiply an average density by the width.",
-      "trap": "Counting floor((360 - 60 + 1)/9) = 33 instead, which ignores where the range starts.",
+      "topic": "Arithmetic — Percentages",
+      "prompt": "The price of an article is increased by 300%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
+      "answerText": "75",
+      "explanation": "Percentages do not add, so the reduction is not 300%. Write the two moves as multipliers: the increase makes the price 1 + 300/100 = 4, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 1/4, giving d/100 = 3/4 and d = 75%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
+      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
+      "trap": "Answering 300%, which assumes the two percentages cancel by adding to zero.",
       "difficulty": "Hard",
       "tags": [
-        "Number System",
-        "counting",
-        "number system",
-        "dedup"
+        "Arithmetic — Percentages",
+        "percentages",
+        "reverse",
+        "multipliers"
       ],
       "id": "ind3-sa-15",
       "qtype": "sa",
@@ -43257,7 +43248,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-01",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author's claim about early coastal maps is that they",
       "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
       "options": [
@@ -43279,7 +43270,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-02",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "According to the passage, the discrepancy between path distance and map distance",
       "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
       "options": [
@@ -43345,7 +43336,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-05",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The final paragraph's advice can best be summarised as",
       "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
       "options": [
@@ -43367,7 +43358,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-06",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "Which of the following would the author most likely accept?",
       "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
       "options": [
@@ -43389,7 +43380,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-07",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The author's main point about legal translation is that",
       "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
       "options": [
@@ -43411,7 +43402,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-08",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "The three options open to a translator are described as",
       "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
       "options": [
@@ -43477,7 +43468,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-11",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The phrase 'a quiet way of rewriting the source' suggests that the translator who uses a near-neighbour term",
       "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
       "options": [
@@ -43499,7 +43490,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-varc-12",
       "qtype": "mcq",
       "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "The author's final demand of a translator is that the translator",
       "passage": "Nobody who has tried to translate a legal document believes that translation is a matter of substituting words. The interesting question is what a translator does when the target language has no institution corresponding to the source's term, and the honest answer is that the translator stops translating and starts explaining.\n\nConsider a word for a kind of landholding that carries obligations no other legal system recognises. There is no equivalent because there is no equivalent institution. The translator has three options and they are all lossy in different directions. A near-neighbour term imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source. A literal calque produces a word nobody can act on. A descriptive gloss is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing.\n\nWhat translators actually do is choose per document rather than per word, and the choice is governed by what the translation is for. A statute destined for a court needs a term the court can operate, and will accept the imported assumptions as the price of usability. A scholarly edition needs the assumptions visible, and will accept a gloss. The same word in the same source text will therefore come out differently in the two, and this is not inconsistency. It is the only way either translation can be correct.\n\nThe corollary is uncomfortable for anyone who wants a single authoritative version. There is no version that is correct for all purposes, because correctness here is relative to a use. What can be demanded is that the translator say which use was served, so that the reader knows what has been traded away. A translation that hides its own choices is worse than one that makes the wrong choice openly.",
       "options": [
@@ -43520,148 +43511,16 @@ window.ORBIT_MOCK_DATA = {
     "ind3-varc-13": {
       "id": "ind3-varc-13",
       "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The passage's central argument is that",
-      "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
-      "options": [
-        "household water meters should be abolished because water is not like electricity.",
-        "charging for water by volume misapplies an electricity analogy, and is precise only where the problem is peak demand rather than supply.",
-        "domestic water use is too small a share of total demand to be worth pricing.",
-        "utilities should be required to return metering revenue to households."
-      ],
-      "answer": 1,
-      "explanation": "The argument is a qualified one: the analogy fails because water is returned rather than consumed, so the meter measures throughput; and metering is a precise instrument only against peak demand. “Charging for water by volume misapplies an ...” states both halves. “Household water meters should be abolished because ...” is the absolutist version the author declines, conceding in the third paragraph that 'meters are useless' is not the claim. “Domestic water use is too small a share of total ...” is not argued. “Utilities should be required to return metering ...” is a design recommendation in the last paragraph, not the central argument.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The concessive third paragraph tells you the thesis is qualified — choose the option that keeps the qualification.",
-      "trap": "A is what the first two paragraphs seem to build toward, and the third paragraph exists to prevent it.",
-      "section": "VARC"
-    },
-    "ind3-varc-14": {
-      "id": "ind3-varc-14",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The statement that 'what the meter measures is throughput, not consumption' matters to the argument because",
-      "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
-      "options": [
-        "it explains why water is cheaper than electricity.",
-        "it shows that metered households use more water than unmetered ones.",
-        "it establishes that the quantity being priced is not the quantity that is scarce.",
-        "it proves that water treatment is unnecessary."
-      ],
-      "answer": 2,
-      "explanation": "The paragraph's point is that most of the water returns and is found by the next user, so the meter prices a flow rather than a disappearance. That is what makes the analogy to electricity fail: the thing being priced is not the thing being lost. A and “it explains why water is cheaper than electricity” are not claimed; “it proves that water treatment is unnecessary” is not claimed and is absurd given the passage's reference to treatment plants.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Ask what the distinction is doing in the argument, not what it says about water.",
-      "trap": "A sounds like a natural consequence of metering and is not in the passage at all.",
-      "section": "VARC"
-    },
-    "ind3-varc-15": {
-      "id": "ind3-varc-15",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The author describes the 'shorter showers' advice as having 'a political function' in order to",
-      "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
-      "options": [
-        "show that households use more water than industry, and so are the obvious place for a regulator to begin asking for savings.",
-        "recommend shorter showers as a complement to metering, since the infrastructure cannot be rebuilt quickly enough to help.",
-        "suggest that the advice is effective but badly communicated, and that a clearer message would raise the take-up among households.",
-        "point out that it shifts responsibility onto individuals and away from the infrastructure that is actually failing."
-      ],
-      "answer": 3,
-      "explanation": "The sentence continues 'it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for'. “Point out that it shifts responsibility onto ...” is that claim in the passage's own terms. “Recommend shorter showers as a complement to ...” inverts it — the advice is criticised, not recommended; B concedes effectiveness the passage denies; “show that households use more water than industry ...” is not in the passage.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "'Political function' is a hint that the author is describing an effect on blame rather than on water.",
-      "trap": "B is a reasonable-sounding defence of the advice, and the passage is not making it.",
-      "section": "VARC"
-    },
-    "ind3-varc-16": {
-      "id": "ind3-varc-16",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "Which situation would the author regard as an appropriate use of a volume-based tariff?",
-      "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
-      "options": [
-        "A city where pressure collapses at the end of the line every evening at seven.",
-        "A city that needs to raise revenue for a new treatment plant.",
-        "A city whose reservoir has fallen to a third of capacity because of low rainfall.",
-        "A city where a third of the water in the mains is lost to leaks."
-      ],
-      "answer": 0,
-      "explanation": "The third paragraph licenses the tariff precisely for peak demand: 'the hour when everyone draws at once and the pressure falls at the end of the line', targeted 'at an hour, not a volume'. “A city where pressure collapses at the end of the ...” is that case. A and “A city where a third of the water in the mains is ...” are the storage and distribution failures the passage says the tariff does not address; “A city that needs to raise revenue for a new ...” is revenue, which the passage treats as the motive that produces the bad design.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The passage names the condition under which its own objection does not apply — apply that test to each option.",
-      "trap": "B is the most obviously wasteful situation in the list, and the passage says a tariff does nothing about a leaking pipe.",
-      "section": "VARC"
-    },
-    "ind3-varc-17": {
-      "id": "ind3-varc-17",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The author's tone in the final paragraph is best described as",
-      "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
-      "options": [
-        "technical and neutral, reporting the findings of studies.",
-        "critical of a known better design being passed over for financial reasons.",
-        "enthusiastic about the revenue that tariffs can raise.",
-        "resigned to the impossibility of fair water pricing."
-      ],
-      "answer": 1,
-      "explanation": "The paragraph recommends the allowance-plus-steep-charge design, calls it 'dull because it works', and ends by naming why utilities prefer the alternative — that it raises less money. That is a criticism of a choice, not resignation. “Resigned to the impossibility of fair water pricing” is contradicted by the recommendation; “technical and neutral ...” ignores evaluative language ('dull because it works'); “enthusiastic about the revenue that tariffs can ...” reverses the last clause.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Tone questions turn on evaluative adjectives: 'dull because it works' is praise with a complaint attached.",
-      "trap": "A sounds like the passage's pessimism about politics, but the author ends by recommending a specific design.",
-      "section": "VARC"
-    },
-    "ind3-varc-18": {
-      "id": "ind3-varc-18",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Moderate",
-      "prompt": "The claim that water demand is 'not very responsive to price' supports which conclusion in the passage?",
-      "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
-      "options": [
-        "That metering should be replaced by a flat charge, which would at least treat every household in the same way.",
-        "That tariffs should be set low enough to be fair, since a price that hurts is a price that the poorest households cannot avoid.",
-        "That a tariff designed to change behaviour must be painful, and so falls hardest on those least able to change.",
-        "That households do not understand their bills, which is why price signals fail to change how much water they use."
-      ],
-      "answer": 2,
-      "explanation": "The sentence continues directly: tariffs 'tend to be set high enough to hurt before they change anything', and the burden falls on households 'with the least room to change it'. “That a tariff designed to change behaviour must be ...” is that chain. “That tariffs should be set low enough to be fair ...” contradicts the mechanism the passage describes; “That households do not understand their bills ...” is not claimed; “That metering should be replaced by a flat charge ...” is not proposed.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "When an option is followed by 'which is why', the conclusion is in the next clause.",
-      "trap": "A sounds like the fairer alternative, and the passage's actual fix is an allowance, not a lower tariff.",
-      "section": "VARC"
-    },
-    "ind3-varc-19": {
-      "id": "ind3-varc-19",
-      "qtype": "mcq",
       "topic": "Phrasal Verbs",
       "difficulty": "Easy",
       "prompt": "The ministry had promised the road for 2019. Five years later, with the survey still unfinished, officials were reduced to ___ the deadline for a fourth time.",
       "options": [
-        "putting out",
-        "putting up",
         "putting by",
-        "putting off"
+        "putting off",
+        "putting out",
+        "putting up"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "'Putting off' is postponing, which is what a fourth deadline shift is. 'Putting out' is to extinguish or to inconvenience; 'putting up' is to accommodate or to erect; 'putting by' is to save money.",
       "tags": [
         "Phrasal Verbs"
@@ -43670,19 +43529,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Putting up' collocates with 'with' and would require the officials to be tolerating the delay rather than causing it.",
       "section": "VARC"
     },
-    "ind3-varc-20": {
-      "id": "ind3-varc-20",
+    "ind3-varc-14": {
+      "id": "ind3-varc-14",
       "qtype": "mcq",
       "topic": "Phrasal Verbs",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The reviewer praised the book's scholarship and then, in a single clause, ___ its central argument without offering any evidence against it.",
       "options": [
-        "brushed aside",
-        "brushed up",
         "brushed off on",
-        "brushed with"
+        "brushed with",
+        "brushed aside",
+        "brushed up"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "'Brushed aside' is to dismiss without engaging, which the rest of the sentence spells out. 'Brushed up' means to revise one's knowledge; 'brushed with' means to have a brief encounter; 'brushed off on' is not idiomatic.",
       "tags": [
         "Phrasal Verbs"
@@ -43691,19 +43550,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Brushed off' alone can also mean dismissed, but it needs no 'on' and is not one of the options offered.",
       "section": "VARC"
     },
-    "ind3-varc-21": {
-      "id": "ind3-varc-21",
+    "ind3-varc-15": {
+      "id": "ind3-varc-15",
       "qtype": "mcq",
       "topic": "Phrasal Verbs",
       "difficulty": "Easy",
       "prompt": "Nobody expected the small grant to ___ the whole laboratory, but it was enough to keep the free clinic open for a year.",
       "options": [
-        "sum up",
-        "shore up",
         "set up",
-        "stir up"
+        "stir up",
+        "sum up",
+        "shore up"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "'Shore up' is to support something that is weak or failing, which is exactly the contrast the sentence draws between funding the whole laboratory and merely keeping the clinic open. 'Set up' is to establish; 'stir up' is to provoke; 'sum up' is to summarise.",
       "tags": [
         "Phrasal Verbs"
@@ -43712,19 +43571,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Set up' is the tempting one for a laboratory, but the clinic is already running, so nothing is being established.",
       "section": "VARC"
     },
-    "ind3-varc-22": {
-      "id": "ind3-varc-22",
+    "ind3-varc-16": {
+      "id": "ind3-varc-16",
       "qtype": "mcq",
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The firm had lost money in each of the last six quarters. Its annual report nonetheless described the year as one of consolidation, which the trade press took to be ___ for a loss.",
       "options": [
-        "a mixed blessing",
-        "a sore point",
         "a euphemism",
-        "an understatement"
+        "an understatement",
+        "a mixed blessing",
+        "a sore point"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The trade press reads 'consolidation' as a mild word standing in for an unpleasant one, which is a euphemism. An understatement would understate a quantity rather than rename a loss; 'a mixed blessing' is something with good and bad effects; 'a sore point' is a sensitive subject.",
       "tags": [
         "Idioms"
@@ -43733,19 +43592,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'An understatement' is close, but the report is not making the loss sound smaller — it is not mentioning it.",
       "section": "VARC"
     },
-    "ind3-varc-23": {
-      "id": "ind3-varc-23",
+    "ind3-varc-17": {
+      "id": "ind3-varc-17",
       "qtype": "mcq",
       "topic": "Idioms",
       "difficulty": "Easy",
       "prompt": "The panel had three months and forty applications. Reading them in the order they arrived, it had approved the first six before noticing that they were all from one department. The chair called a halt, warning against ___",
       "options": [
-        "sitting on the fence",
-        "throwing in the towel",
         "resting on one's laurels",
-        "jumping to conclusions"
+        "jumping to conclusions",
+        "sitting on the fence",
+        "throwing in the towel"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "'Jumping to conclusions' is deciding before the evidence is in, which is what approving the first six without reading the rest would be. 'Sitting on the fence' is refusing to decide; 'throwing in the towel' is giving up; 'resting on one's laurels' is relying on past success.",
       "tags": [
         "Idioms"
@@ -43754,19 +43613,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Sitting on the fence' is also about decisions but names the opposite failure.",
       "section": "VARC"
     },
-    "ind3-varc-24": {
-      "id": "ind3-varc-24",
+    "ind3-varc-18": {
+      "id": "ind3-varc-18",
       "qtype": "mcq",
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "The committee spent two hours on the colour of the signage and four minutes on the budget, which had already overspent by a fifth. A member who had said nothing all morning finally observed that they were ___",
       "options": [
-        "putting the cart before the horse",
-        "beating about the bush",
         "barking up the wrong tree",
-        "making a rod for their own back"
+        "making a rod for their own back",
+        "putting the cart before the horse",
+        "beating about the bush"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "'Putting the cart before the horse' is attending to what should come second before what should come first, which is the signage-before-budget order exactly. 'Barking up the wrong tree' is pursuing a mistaken line of inquiry; 'making a rod for their own back' is creating future trouble for oneself; 'beating about the bush' is avoiding the point.",
       "tags": [
         "Idioms"
@@ -43775,19 +43634,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "'Barking up the wrong tree' fits a wasted two hours but says nothing about the sequence the member is objecting to.",
       "section": "VARC"
     },
-    "ind3-varc-25": {
-      "id": "ind3-varc-25",
+    "ind3-varc-19": {
+      "id": "ind3-varc-19",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
       "prompt": "A town that builds a bypass expects the traffic to disappear from its centre, and it usually does at first. ___. Within a few years the freed capacity fills with journeys that were previously made elsewhere or not made at all, and the centre returns to roughly its former volume.",
       "options": [
-        "That expectation is generally borne out.",
-        "The relief is temporary.",
         "Bypasses are expensive to maintain.",
-        "Residents usually oppose the scheme."
+        "Residents usually oppose the scheme.",
+        "That expectation is generally borne out.",
+        "The relief is temporary."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The follow-on describes the traffic returning within a few years, which makes the relief temporary. “That expectation is generally borne out” contradicts it. “Bypasses are expensive to maintain” introduces maintenance costs, which the follow-on does not discuss. “Residents usually oppose the scheme” concerns opposition, which is a different question.",
       "tags": [
         "Paragraph Completion"
@@ -43796,19 +43655,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "A reads as a fair summary of 'it usually does at first', but the next sentence overturns it.",
       "section": "VARC"
     },
-    "ind3-varc-26": {
-      "id": "ind3-varc-26",
+    "ind3-varc-20": {
+      "id": "ind3-varc-20",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
       "difficulty": "Moderate",
       "prompt": "Reading aloud to a child is recommended so often that the recommendation has stopped being examined. ___. The studies that do exist find an effect, but it is smaller than the advice implies, and it disappears when the parents are the kind who would have read to the child anyway.",
       "options": [
-        "Children prefer screens to books.",
-        "It remains the single best use of a parent's time.",
         "The evidence behind it is thinner than its reputation suggests.",
-        "Most parents do not read to their children at all."
+        "Most parents do not read to their children at all.",
+        "Children prefer screens to books.",
+        "It remains the single best use of a parent's time."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The follow-on reports a small effect that vanishes once a confounding factor is removed, which shows the evidence is weak relative to the advice's confidence. “It remains the single best use of a parent's time” contradicts it. C and “Children prefer screens to books” are not supported by anything in the paragraph.",
       "tags": [
         "Paragraph Completion"
@@ -43817,19 +43676,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "A echoes the familiar advice and so feels continuous with the first sentence, but the third sentence refutes it.",
       "section": "VARC"
     },
-    "ind3-varc-27": {
-      "id": "ind3-varc-27",
+    "ind3-varc-21": {
+      "id": "ind3-varc-21",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "Every organisation has two structures: the one on the chart and the one that decides things. ___. A decision that the chart says belongs to a committee will often have been settled in a corridor conversation the week before, and the meeting ratifies rather than resolves.",
       "options": [
-        "The chart is usually out of date.",
-        "Neither structure can be changed.",
         "Committees rarely meet often enough.",
-        "The second is the more important of the two."
+        "The second is the more important of the two.",
+        "The chart is usually out of date.",
+        "Neither structure can be changed."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The follow-on shows the corridor conversation doing the deciding while the committee ratifies, which establishes the informal structure as the one that matters. “The chart is usually out of date” is a different claim about currency. “Neither structure can be changed” is too strong and unsupported. “Committees rarely meet often enough” concerns frequency, which the follow-on does not address.",
       "tags": [
         "Paragraph Completion"
@@ -43838,19 +43697,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "B is a common observation about org charts and reads plausibly, but the follow-on is about who decides, not how current the chart is.",
       "section": "VARC"
     },
-    "ind3-varc-28": {
-      "id": "ind3-varc-28",
+    "ind3-varc-22": {
+      "id": "ind3-varc-22",
       "qtype": "mcq",
       "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
+      "difficulty": "Hard",
       "prompt": "Peer review is often defended as a filter, which it is not. A filter removes bad work; review removes some bad work and some good work, in proportions nobody has measured. ___. Treating it as a guarantee rather than a check is what turns a useful institution into a misleading one.",
       "options": [
-        "It is better described as a tax on everyone who submits.",
-        "Most reviewers are unpaid.",
         "It should therefore be abolished.",
-        "Editors sometimes override reviewers."
+        "Editors sometimes override reviewers.",
+        "It is better described as a tax on everyone who submits.",
+        "Most reviewers are unpaid."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The blank follows a sentence establishing that review removes good work as well as bad, indiscriminately, so a tax on everyone who submits extends the metaphor accurately. “Most reviewers are unpaid” is true of the system but unconnected to the argument. “It should therefore be abolished” overstates the conclusion - the last sentence still calls it useful. “Editors sometimes override reviewers” concerns editorial practice, not the filter comparison.",
       "tags": [
         "Paragraph Completion"
@@ -43859,40 +43718,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "C follows from criticism and tempts, but the final sentence calls the institution useful.",
       "section": "VARC"
     },
-    "ind3-varc-29": {
-      "id": "ind3-varc-29",
-      "qtype": "mcq",
-      "topic": "Paragraph Completion",
-      "difficulty": "Moderate",
-      "prompt": "The town's flood defence had been designed for a once-in-fifty-years event. It failed in the third year running, and the inquiry found the design sound. The failure was not the engineer's but the statistician's: the estimate of the risk had been ___",
-      "options": [
-        "too expensive",
-        "too sanguine",
-        "too conservative",
-        "too technical"
-      ],
-      "answer": 1,
-      "explanation": "The design was sound but the risk was underestimated, so the estimate was too optimistic — too sanguine. 'Too conservative' would mean the estimate overstated the risk, which would have made the defence stronger, not weaker.",
-      "tags": [
-        "Paragraph Completion"
-      ],
-      "shortcut": "A defence that fails sooner than designed was designed against too small a risk.",
-      "trap": "'Too conservative' sounds like a criticism of an estimate and means the opposite of what the inquiry found.",
-      "section": "VARC"
-    },
-    "ind3-varc-30": {
-      "id": "ind3-varc-30",
+    "ind3-varc-23": {
+      "id": "ind3-varc-23",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The number of applications received this year\n(b) have already exceeded the total\n(c) for the previous three years combined,\n(d) according to the registrar.\n(e) No error.",
       "options": [
+        "(e) No error",
         "(a)",
         "(c)",
-        "(b)",
-        "(e) No error"
+        "(b)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "'The number of' takes a singular verb, because the subject is the number, not the applications. So 'has already exceeded' is required and part (b) is the error. Contrast 'a number of applications have exceeded', where the subject is the applications and the plural is right.",
       "tags": [
         "Error Correction"
@@ -43901,19 +43739,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The two constructions differ only in the definite article, and both occur here.",
       "section": "VARC"
     },
-    "ind3-varc-31": {
-      "id": "ind3-varc-31",
+    "ind3-varc-24": {
+      "id": "ind3-varc-24",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Neither the warden nor the resident tutors\n(b) was willing to accept\n(c) responsibility for the missing files,\n(d) which had not been seen since June.\n(e) No error.",
       "options": [
+        "(b)",
         "(e) No error",
         "(a)",
-        "(c)",
-        "(b)"
+        "(c)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. That subject is the plural 'resident tutors', so 'were willing' is required and part (b) carries the error. The relative clause in (d) is correctly plural, since 'files' is plural.",
       "tags": [
         "Error Correction"
@@ -43922,19 +43760,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Agreeing with the first, singular subject is the natural reading.",
       "section": "VARC"
     },
-    "ind3-varc-32": {
-      "id": "ind3-varc-32",
+    "ind3-varc-25": {
+      "id": "ind3-varc-25",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) Returning to the question of cost,\n(b) the committee's decision was announced\n(c) to the whole school\n(d) at the end of term.\n(e) No error.",
       "options": [
+        "(c)",
         "(e) No error",
         "(a)",
-        "(b)",
-        "(c)"
+        "(b)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "This sentence contains no error. 'Returning to the question of cost' is an absolute construction - a fixed participial phrase that stands outside the main clause and needs no doer in the sentence, rather like 'speaking of which'. The main clause is complete and grammatical. A candidate applying the dangling-modifier test mechanically will mark (b) and be wrong.",
       "tags": [
         "Error Correction"
@@ -43943,19 +43781,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "(b) is the exact shape of a dangling modifier, and here it is not one.",
       "section": "VARC"
     },
-    "ind3-varc-33": {
-      "id": "ind3-varc-33",
+    "ind3-varc-26": {
+      "id": "ind3-varc-26",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The two sets of figures\n(b) do not agree,\n(c) and the auditors have asked\n(d) for the underlying records.\n(e) No error.",
       "options": [
+        "(b)",
         "(c)",
         "(e) No error",
-        "(a)",
-        "(b)"
+        "(a)"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "This sentence contains no error. 'The two sets' is a plural subject and 'do not agree' is correctly plural; the phrase 'of figures' does not change the head noun. The compound sentence in (c) and (d) is sound. The temptation is to read 'sets of figures' as a singular measure and expect 'does not agree', which is the error this item is built to catch.",
       "tags": [
         "Error Correction"
@@ -43964,19 +43802,19 @@ window.ORBIT_MOCK_DATA = {
       "trap": "A singular verb feels natural because the sentence is about agreement.",
       "section": "VARC"
     },
-    "ind3-varc-34": {
-      "id": "ind3-varc-34",
+    "ind3-varc-27": {
+      "id": "ind3-varc-27",
       "qtype": "mcq",
       "topic": "Error Correction",
       "difficulty": "Moderate",
       "prompt": "Choose the part of the sentence that contains the error. If there is no error, choose 'No error'.\n\n(a) The head of the department, together with the three lecturers,\n(b) have agreed to supervise\n(c) the new intake,\n(d) subject to the timetable.\n(e) No error.",
       "options": [
+        "(e) No error",
         "(a)",
         "(c)",
-        "(b)",
-        "(e) No error"
+        "(b)"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "'Together with' is a parenthetical addition, not a conjunction, so the subject remains the singular 'head' and the verb must be 'has agreed'. Part (b) carries the error. Contrast 'the head and the three lecturers have agreed', where the subject is genuinely compound.",
       "tags": [
         "Error Correction"
@@ -43985,134 +43823,155 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Three more people are named immediately before the verb.",
       "section": "VARC"
     },
-    "ind3-varc-35": {
-      "id": "ind3-varc-35",
+    "ind3-varc-28": {
+      "id": "ind3-varc-28",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The two accounts were ___ rather than ___: each described the same events from a position the other could not occupy.",
       "options": [
+        "complementary ... contradictory",
         "contradictory ... complementary",
         "hostile ... neutral",
-        "detailed ... vague",
-        "complementary ... contradictory"
+        "detailed ... vague"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "'Rather than' demands opposites, and the colon explains that each account occupied a position the other could not, which is what makes accounts complementary rather than contradictory. “Contradictory ... complementary” reverses them. “Hostile ... neutral” is a pair of opposites that the colon does not describe. “Detailed ... vague” is neither a clear opposition nor supported.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Map each blank to the clause after the colon, in order.",
       "trap": "B uses the same two words in the reverse order and reads almost as naturally.",
       "section": "VARC"
     },
-    "ind3-varc-36": {
-      "id": "ind3-varc-36",
+    "ind3-varc-29": {
+      "id": "ind3-varc-29",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The scheme was ___ in principle and ___ in practice: everyone agreed it should exist, and nobody could say who would run it.",
       "options": [
+        "vague ... precise",
         "sound ... unworkable",
         "unworkable ... sound",
-        "popular ... expensive",
-        "vague ... precise"
+        "popular ... expensive"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The colon maps the blanks onto the two clauses: agreement that it should exist is soundness in principle, and the absence of anybody to run it is unworkability in practice. “Unworkable ... sound” reverses them. C and “vague ... precise” do not match the two clauses.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Two clauses after a colon map to the two blanks in order.",
       "trap": "B is the same pair reversed and is the commonest error on this item type.",
       "section": "VARC"
     },
-    "ind3-varc-37": {
-      "id": "ind3-varc-37",
+    "ind3-varc-30": {
+      "id": "ind3-varc-30",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "Far from being ___, the review was so ___ that the author wrote to thank the reviewer.",
       "options": [
+        "brief ... detailed",
         "accurate ... careless",
         "hostile ... generous",
-        "generous ... hostile",
-        "brief ... detailed"
+        "generous ... hostile"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "'Far from being X' means the second half shows the opposite of X, and an author thanking a reviewer indicates a generous review. So the blank it is set against is hostile. “Generous ... hostile” puts the same relation backwards. C and “accurate ... careless” are oppositions that do not produce gratitude.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "'Far from being X, it was Y' makes X and Y opposites.",
       "trap": "B contains both correct words in the wrong order.",
       "section": "VARC"
     },
-    "ind3-varc-38": {
-      "id": "ind3-varc-38",
+    "ind3-varc-31": {
+      "id": "ind3-varc-31",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The archive is ___ but not ___: it holds every document the office produced, and almost none of it has been catalogued.",
       "options": [
+        "accessible ... complete",
         "large ... useful",
         "organised ... indexed",
-        "complete ... accessible",
-        "accessible ... complete"
+        "complete ... accessible"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The colon gives the two facts: everything is held, and almost nothing is catalogued. Holding everything is completeness, and the absence of a catalogue is inaccessibility. “Accessible ... complete” reverses them. C and “organised ... indexed” do not correspond to the two clauses.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "Each half of the explanation maps to one blank, in order.",
       "trap": "B is the same pair reversed, and outside the sentence it is the more common pairing.",
       "section": "VARC"
     },
-    "ind3-varc-39": {
-      "id": "ind3-varc-39",
+    "ind3-varc-32": {
+      "id": "ind3-varc-32",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "Her conclusion was ___ but not ___: the evidence supported it only for the years she had studied, and she said so.",
       "options": [
+        "defensible ... universal",
         "universal ... defensible",
         "novel ... interesting",
-        "certain ... probable",
-        "defensible ... universal"
+        "certain ... probable"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The colon says the evidence supports the conclusion only for a limited period, which makes it defensible within that limit and not universal. “Universal ... defensible” reverses them. “Novel ... interesting” is not supported by the explanation. “Certain ... probable” is a different pair and does not match 'only for the years she had studied'.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "A stated limit in the explanation defines what the conclusion is not.",
       "trap": "D is a real opposition and tempts, but nothing in the explanation concerns certainty.",
       "section": "VARC"
     },
-    "ind3-varc-40": {
-      "id": "ind3-varc-40",
+    "ind3-varc-33": {
+      "id": "ind3-varc-33",
       "qtype": "mcq",
-      "topic": "Vocabulary in Context",
+      "topic": "Sentence Completion",
       "difficulty": "Moderate",
       "prompt": "The objection was ___ rather than ___: it did not dispute the finding, and it showed the finding did not apply here.",
       "options": [
+        "technical ... trivial",
         "relevance-based ... evidentiary",
         "evidentiary ... relevance-based",
-        "polite ... formal",
-        "technical ... trivial"
+        "polite ... formal"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "'Rather than' demands opposites. The colon says the finding was not disputed but was shown not to apply, which attacks relevance rather than the evidence. So relevance-based comes first. “Evidentiary ... relevance-based” reverses them. C and “technical ... trivial” do not fit the definition given.",
       "tags": [
-        "Vocabulary in Context"
+        "Sentence Completion"
       ],
       "shortcut": "The clause after the colon tells you which side of the pair belongs first.",
       "trap": "B is the same pair reversed, and 'evidentiary' is close to the word 'evidence' that appears in the sentence.",
       "section": "VARC"
     },
-    "ind3-varc-41": {
-      "id": "ind3-varc-41",
+    "ind3-varc-34": {
+      "id": "ind3-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The editor's note was ___ : it corrected the date without acknowledging that the article had been wrong.",
+      "options": [
+        "cordial",
+        "disinterested",
+        "perfunctory",
+        "exhaustive"
+      ],
+      "answer": 2,
+      "explanation": "The colon explains the note: a date fixed and nothing acknowledged. That is perfunctory, done as a routine formality. 'Disinterested' means impartial, which is a virtue the sentence is not describing. 'Exhaustive' is the opposite of what is described, and 'cordial' concerns warmth.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The clause after the colon defines the blank; match it literally.",
+      "trap": "'Disinterested' is often confused with 'uninterested', and neither fits.",
+      "section": "VARC"
+    },
+    "ind3-varc-35": {
+      "id": "ind3-varc-35",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -44126,8 +43985,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 5 reads like a topic sentence, but the referent of 'the word' in 2 needs 3 first.",
       "section": "VARC"
     },
-    "ind3-varc-42": {
-      "id": "ind3-varc-42",
+    "ind3-varc-36": {
+      "id": "ind3-varc-36",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -44141,8 +44000,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 2 sounds like it could be a summary placed early, but its 'The result' needs the survey.",
       "section": "VARC"
     },
-    "ind3-varc-43": {
-      "id": "ind3-varc-43",
+    "ind3-varc-37": {
+      "id": "ind3-varc-37",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -44156,8 +44015,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Sentence 5 looks like a closing caveat, but 1 explicitly answers the resistance it describes.",
       "section": "VARC"
     },
-    "ind3-varc-44": {
-      "id": "ind3-varc-44",
+    "ind3-varc-38": {
+      "id": "ind3-varc-38",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -44171,8 +44030,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "The final sentence's 'unanimous' looks inconsistent, but it is the point of the paragraph.",
       "section": "VARC"
     },
-    "ind3-varc-45": {
-      "id": "ind3-varc-45",
+    "ind3-varc-39": {
+      "id": "ind3-varc-39",
       "qtype": "pj",
       "topic": "Para Jumbles",
       "difficulty": "Moderate",
@@ -44184,6 +44043,138 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "A paragraph that criticises two options in turn ends by declining to choose.",
       "trap": "Sentence 3's 'different problem' invites placing it before 2, but the problem is different from the one 2 and 5 describe.",
+      "section": "VARC"
+    },
+    "ind3-varc-40": {
+      "id": "ind3-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Reviewer's objection to publishing the reply in the same issue is that",
+      "passage": "EDITOR: I want the replication study published, and I want it published with the original paper's authors given a right of reply in the same issue.\n\nREVIEWER: The reply is the part I would cut. It gives the original authors a second hearing on the same evidence, and readers will take the exchange as a draw when the numbers say it is not one.\n\nEDITOR: Readers will take it as a draw if we present it as a fight. If we present it as a record -- here is the original result, here is the attempt to reproduce it, here is what the original authors say about the attempt -- they can see for themselves which claim the evidence supports.\n\nREVIEWER: That assumes readers read the record in order. Most will read the abstract of the reply and stop.\n\nEDITOR: Then the reply gets a word limit and no abstract of its own. It becomes an appendix to the replication, not a paper alongside it.\n\nREVIEWER: An appendix changes my objection but does not remove it. I would still rather publish the replication alone and invite the response in the next issue, where it cannot be read as part of the finding.",
+      "options": [
+        "the reply would repeat material already in the original paper.",
+        "the replication study is too weak to support publication.",
+        "the original authors were not given enough time to write it.",
+        "its presence would make an unequal evidential position look like a balanced dispute."
+      ],
+      "answer": 3,
+      "explanation": "'readers will take the exchange as a draw when the numbers say it is not one' is the objection: juxtaposition implies parity. Timing, repetition and the replication's quality are all unmentioned; the Reviewer's worry is about how the pairing will be read.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Ask what a layout or pairing implies, not only what it contains.",
+      "trap": "Assuming an objection to placement is an objection to content.",
+      "section": "VARC"
+    },
+    "ind3-varc-41": {
+      "id": "ind3-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Editor's response to that objection is to",
+      "passage": "EDITOR: I want the replication study published, and I want it published with the original paper's authors given a right of reply in the same issue.\n\nREVIEWER: The reply is the part I would cut. It gives the original authors a second hearing on the same evidence, and readers will take the exchange as a draw when the numbers say it is not one.\n\nEDITOR: Readers will take it as a draw if we present it as a fight. If we present it as a record -- here is the original result, here is the attempt to reproduce it, here is what the original authors say about the attempt -- they can see for themselves which claim the evidence supports.\n\nREVIEWER: That assumes readers read the record in order. Most will read the abstract of the reply and stop.\n\nEDITOR: Then the reply gets a word limit and no abstract of its own. It becomes an appendix to the replication, not a paper alongside it.\n\nREVIEWER: An appendix changes my objection but does not remove it. I would still rather publish the replication alone and invite the response in the next issue, where it cannot be read as part of the finding.",
+      "options": [
+        "propose a presentation that makes the evidential relation explicit.",
+        "agree that the reply should be cut.",
+        "argue that the original authors deserve a hearing regardless.",
+        "deny that readers draw conclusions from presentation."
+      ],
+      "answer": 0,
+      "explanation": "The Editor reframes the sequence as a record -- original result, replication attempt, response to the attempt -- so the relation between the claims is visible. The Editor never denies that presentation matters; that is precisely the ground of the reply. Nor is the reply cut or defended on grounds of fairness alone.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A reframing is a response: check what the new framing makes visible.",
+      "trap": "Missing that the Editor concedes presentation matters and argues about how.",
+      "section": "VARC"
+    },
+    "ind3-varc-42": {
+      "id": "ind3-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "'Most will read the abstract of the reply and stop' is used to",
+      "passage": "EDITOR: I want the replication study published, and I want it published with the original paper's authors given a right of reply in the same issue.\n\nREVIEWER: The reply is the part I would cut. It gives the original authors a second hearing on the same evidence, and readers will take the exchange as a draw when the numbers say it is not one.\n\nEDITOR: Readers will take it as a draw if we present it as a fight. If we present it as a record -- here is the original result, here is the attempt to reproduce it, here is what the original authors say about the attempt -- they can see for themselves which claim the evidence supports.\n\nREVIEWER: That assumes readers read the record in order. Most will read the abstract of the reply and stop.\n\nEDITOR: Then the reply gets a word limit and no abstract of its own. It becomes an appendix to the replication, not a paper alongside it.\n\nREVIEWER: An appendix changes my objection but does not remove it. I would still rather publish the replication alone and invite the response in the next issue, where it cannot be read as part of the finding.",
+      "options": [
+        "concede that the reply is worth publishing.",
+        "question whether readers will follow the Editor's proposed order.",
+        "claim that abstracts are generally unreliable.",
+        "propose that the reply should have no abstract."
+      ],
+      "answer": 1,
+      "explanation": "It attacks the premise of the Editor's record -- that readers read in order. The proposal to drop the abstract is the Editor's, made in the next turn; the Reviewer is predicting how readers will behave, not recommending the format. No concession about publishing the reply is made here.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Track who makes a proposal; attribution is often the trap.",
+      "trap": "Crediting the second speaker with the first speaker's compromise.",
+      "section": "VARC"
+    },
+    "ind3-varc-43": {
+      "id": "ind3-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Editor's offer of 'a word limit and no abstract of its own' is best described as",
+      "passage": "EDITOR: I want the replication study published, and I want it published with the original paper's authors given a right of reply in the same issue.\n\nREVIEWER: The reply is the part I would cut. It gives the original authors a second hearing on the same evidence, and readers will take the exchange as a draw when the numbers say it is not one.\n\nEDITOR: Readers will take it as a draw if we present it as a fight. If we present it as a record -- here is the original result, here is the attempt to reproduce it, here is what the original authors say about the attempt -- they can see for themselves which claim the evidence supports.\n\nREVIEWER: That assumes readers read the record in order. Most will read the abstract of the reply and stop.\n\nEDITOR: Then the reply gets a word limit and no abstract of its own. It becomes an appendix to the replication, not a paper alongside it.\n\nREVIEWER: An appendix changes my objection but does not remove it. I would still rather publish the replication alone and invite the response in the next issue, where it cannot be read as part of the finding.",
+      "options": [
+        "a change of subject away from the Reviewer's objection.",
+        "a withdrawal of the right of reply.",
+        "a concession on form that preserves the substance of the reply.",
+        "an acceptance of the Reviewer's position in full."
+      ],
+      "answer": 2,
+      "explanation": "The reply still appears, still in the same issue, but as an appendix without an abstract -- form is conceded, substance kept. It is not a withdrawal because the reply survives, not a full acceptance because the Reviewer wanted it moved to another issue, and not a change of subject because it answers the abstract objection directly.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Separate what a concession gives up from what it keeps.",
+      "trap": "Treating a partial concession as total agreement.",
+      "section": "VARC"
+    },
+    "ind3-varc-44": {
+      "id": "ind3-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The Reviewer's final position is that",
+      "passage": "EDITOR: I want the replication study published, and I want it published with the original paper's authors given a right of reply in the same issue.\n\nREVIEWER: The reply is the part I would cut. It gives the original authors a second hearing on the same evidence, and readers will take the exchange as a draw when the numbers say it is not one.\n\nEDITOR: Readers will take it as a draw if we present it as a fight. If we present it as a record -- here is the original result, here is the attempt to reproduce it, here is what the original authors say about the attempt -- they can see for themselves which claim the evidence supports.\n\nREVIEWER: That assumes readers read the record in order. Most will read the abstract of the reply and stop.\n\nEDITOR: Then the reply gets a word limit and no abstract of its own. It becomes an appendix to the replication, not a paper alongside it.\n\nREVIEWER: An appendix changes my objection but does not remove it. I would still rather publish the replication alone and invite the response in the next issue, where it cannot be read as part of the finding.",
+      "options": [
+        "the replication should be withdrawn.",
+        "the appendix format is unacceptable in principle.",
+        "the reply should never be published.",
+        "the objection is answered but a preference for sequencing remains."
+      ],
+      "answer": 3,
+      "explanation": "'An appendix changes my objection but does not remove it' concedes the force of the compromise and then restates the residual preference -- a later issue, where the reply cannot be read as part of the finding. Publication is not refused, the replication is not questioned, and the appendix is not called unacceptable in principle.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "'Changes but does not remove' signals a narrowed, surviving objection.",
+      "trap": "Hearing a retained preference as a rejected compromise.",
+      "section": "VARC"
+    },
+    "ind3-varc-45": {
+      "id": "ind3-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "Which pair of statements would both speakers accept?",
+      "passage": "EDITOR: I want the replication study published, and I want it published with the original paper's authors given a right of reply in the same issue.\n\nREVIEWER: The reply is the part I would cut. It gives the original authors a second hearing on the same evidence, and readers will take the exchange as a draw when the numbers say it is not one.\n\nEDITOR: Readers will take it as a draw if we present it as a fight. If we present it as a record -- here is the original result, here is the attempt to reproduce it, here is what the original authors say about the attempt -- they can see for themselves which claim the evidence supports.\n\nREVIEWER: That assumes readers read the record in order. Most will read the abstract of the reply and stop.\n\nEDITOR: Then the reply gets a word limit and no abstract of its own. It becomes an appendix to the replication, not a paper alongside it.\n\nREVIEWER: An appendix changes my objection but does not remove it. I would still rather publish the replication alone and invite the response in the next issue, where it cannot be read as part of the finding.",
+      "options": [
+        "The replication should be published. Presentation affects how findings are read.",
+        "The reply should appear in a later issue. Abstracts mislead readers.",
+        "The original authors deserve a right of reply. Readers weigh evidence carefully.",
+        "The replication is conclusive. The reply is unnecessary."
+      ],
+      "answer": 0,
+      "explanation": "The Editor opens by wanting the replication published and the Reviewer never disputes it. That presentation shapes interpretation is the Reviewer's objection and, by the second turn, the Editor's working assumption. The second option attributes the Reviewer's preference to both; the third relies on a faith in readers that the Reviewer explicitly lacks; the fourth overstates a study described only as an attempt to reproduce.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "For a 'both accept' item, prefer the claim one side asserted and the other conceded.",
+      "trap": "Letting a preference held by one speaker stand in for agreement.",
       "section": "VARC"
     },
     "int1-mcq-01": {
@@ -81671,7 +81662,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 03",
-      "subtitle": "Built to the published shape: three reading passages of six, twelve word items (six fillers, three phrasal verbs, three idioms), a short-answer section running from Easy to Hard, and a three-question floor arrangement inside it.",
+      "subtitle": "Built to the 2026 shape: two reading passages of six and a six-question conversation-analysis block, seven sentence completions and six word items, a short-answer section opening with a mean-and-median set, and a three-question floor arrangement inside it.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -81812,9 +81803,9 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, number system 2, geometry 1, matrices 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 7 Easy, 3 Moderate and 5 Hard.",
-        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, coordinate geometry 3, percentages 3, logarithms 2, probability 2, number system 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
-        "varc": "Three passages of six, then 6 fillers, 3 phrasal verbs, 3 idioms, 5 error correction, 5 paragraph completion and 5 para jumbles."
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, statistics 2, number system 1, geometry 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 8 Easy, 4 Moderate and 3 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, percentages 3, logarithms 2, probability 2, number system 2, coordinate geometry 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1, geometry 1 and games & tournaments 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },
     {
@@ -81823,7 +81814,7 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "indore",
       "exam": "IPMAT Indore pattern",
       "title": "IPMAT Indore Pattern — Exam Mock 04",
-      "subtitle": "Same published shape, fresh passages and numbers: 18 reading, 12 word items, 5 error correction, 5 completion, 5 jumbles; 15 short answers, one notch above the published difficulty; 30 MCQs ending in a five-question caselet.",
+      "subtitle": "Same 2026 shape, fresh passages, tables and numbers: 12 reading, a six-question conversation set, 7 sentence completions, 6 word items, 5 error correction, 4 completion, 5 jumbles; 15 short answers one notch above the published difficulty; 30 MCQs ending in a five-question caselet.",
       "durationMin": 120,
       "questionCount": 90,
       "sections": [
@@ -81964,9 +81955,9 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, number system 2, geometry 1, matrices 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 7 Easy, 3 Moderate and 5 Hard.",
-        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, coordinate geometry 3, percentages 3, logarithms 2, probability 2, number system 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
-        "varc": "Three passages of six, then 6 fillers, 3 phrasal verbs, 3 idioms, 5 error correction, 5 paragraph completion and 5 para jumbles."
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, statistics 2, number system 1, geometry 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 8 Easy, 4 Moderate and 3 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, percentages 3, logarithms 2, probability 2, number system 2, coordinate geometry 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1, geometry 1 and games & tournaments 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },
     {
@@ -82116,9 +82107,9 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, number system 2, geometry 1, matrices 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 7 Easy, 3 Moderate and 5 Hard.",
-        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, coordinate geometry 3, percentages 3, logarithms 2, probability 2, number system 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
-        "varc": "Three passages of six, then 6 fillers, 3 phrasal verbs, 3 idioms, 5 error correction, 5 paragraph completion and 5 para jumbles."
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, algebra 3, logical reasoning 3, statistics 2, number system 1, geometry 1 and permutations 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 8 Easy, 4 Moderate and 3 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (sequences 3, permutations 3, percentages 3, logarithms 2, probability 2, number system 2, coordinate geometry 2, arithmetic 2, functions 1, inequalities 1, set theory 1, statistics 1, geometry 1 and games & tournaments 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },
     {

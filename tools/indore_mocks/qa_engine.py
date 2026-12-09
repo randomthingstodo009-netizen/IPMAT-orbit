@@ -476,32 +476,43 @@ def build_sa(paper: int):
         assert item["answerText"].isdigit(), item
         return item
 
+    # The 2026 short-answer section opened with a three-question set on mean
+    # and median sharing one data set, and the three questions were separate
+    # items, not a caselet. They replace three of the seven standalone slots.
+    import qa_games as G
+    stats = G.statsset(paper)
+    for spec in stats:
+        spec["qtype"] = "sa"
+        spec["tags"] = [spec["topic"]]
+        spec["section"] = "qa-sa"
+
     items = [
         S.sa_percentage(base + 1),          # arithmetic
         S.sa_linear(base + 1),              # algebra
         dev(2, 13 * paper + 5),             # number theory: a cycle length
-        S.sa_geometry(base + 1),            # geometry
-        S.sa_ratio(base + 2),               # arithmetic
-        S.sa_log(base + 1),                 # algebra
+        stats[0],                           # statistics: the mean
+        stats[1],                           # statistics: the median
     ]
     arrangement = S.sa_arrangement(paper - 1)
     items += arrangement
     items += [
+        S.sa_geometry(base + 1),            # geometry
+        S.sa_ratio(base + 2),               # arithmetic
         S.sa_speed(base + 3),               # arithmetic
+        S.sa_log(base + 1),                 # algebra
         S.sa_quadratic(base + 2),           # algebra
-        dev(5, 17 * paper + 3),             # a conditioned probability
-        S.sa_perc_reverse(paper),           # arithmetic, but a rate to solve for
         S.sa_seat_apart(2 * paper + 1),     # counting: gaps, not a complement
-        S.sa_buried_constraint(2 * paper + 1),  # counting, condition to read
+        S.sa_perc_reverse(paper),           # arithmetic, but a rate to solve for
     ]
-    # 6 + 3 (the shared arrangement) + 6 = 15: arithmetic 4, algebra 4,
-    # geometry 1, number system 2, miscellaneous 4. The section keeps the
-    # paper's shape -- arithmetic still carries it -- but the centre of gravity
-    # moves off school arithmetic: one percentage item is a rate to solve for
-    # rather than two multiplications, one number-system item is a count with a
-    # condition to read, and the two counting slots are gapped insertions and
-    # complement counts rather than block subtractions. Four items carry Hard,
-    # which is the notch above the real paper.
+    # 5 + 3 (the shared arrangement) + 7 = 15, matching the 2026 composition:
+    # arithmetic 4, algebra 2, statistics 3, a three-question floor set,
+    # geometry 1, number system 1, counting 1. The three statistics items are
+    # the set the 2026 paper opened its short-answer section with -- mean,
+    # median, and a reading corrected after the fact -- which this mock did not
+    # have at all. Arithmetic still carries the section, and the centre of
+    # gravity still sits off school arithmetic: one percentage item is a rate to
+    # solve for rather than two multiplications, and the counting slot is a
+    # gapped insertion rather than a block subtraction.
     assert len(items) == 15, len(items)
     topics = Counter(item["topic"].split(" — ")[0] for item in items)
     assert topics["Arithmetic"] >= 4, topics
@@ -956,8 +967,12 @@ MCQ_PLAN = [
     # arithmetic 4
     ("rounding", 2), ("si", 1), ("mixture", 1),
     # mixed fill to 25, keeping algebra inside the published band
-    ("log_value", 1), ("ap_sum", 1), ("pnc", 1), ("coord", 1),
+    ("log_value", 1), ("ap_sum", 1), ("pnc", 1),
     ("rounding", 1),
+    # 2026 asked one games-and-tournaments item, a type the set had none of.
+    # It takes the third coordinate-geometry slot: 2026 asked one geometry
+    # item in the MCQ section, and three was generous.
+    ("games", 1),
 ]
 assert sum(n for _, n in MCQ_PLAN) == 25, sum(n for _, n in MCQ_PLAN)
 
@@ -974,6 +989,20 @@ _SEEN_PROMPTS: set[str] = set()
 def _norm_prompt(text):
     """A prompt key that ignores whitespace and letter case only."""
     return " ".join(str(text).split()).lower()
+
+
+def _games_item(seed, nudge, form=0):
+    """Adapter: qa_games builds its table from the paper, not from a seed."""
+    import qa_games as G
+    item = G.games_item(_CURRENT_PAPER[0])
+    item["qtype"] = "mcq"
+    item["tags"] = [item["topic"]]
+    return item
+
+
+# Set by build_mcq_standalone before it dispatches, so the adapter above can
+# reach the paper number without changing every generator's signature.
+_CURRENT_PAPER = [1]
 
 
 def build_mcq_standalone(paper: int, count: int = 25):
@@ -998,7 +1027,9 @@ def build_mcq_standalone(paper: int, count: int = 25):
         "functional": mcq_functional, "rounding": mcq_rounding_chain,
         "chord": mcq_chord_intercepts, "frequency": mcq_frequency_mean,
         "inequality": mcq_inequality_repeat_root, "urn": mcq_probability_urn,
+        "games": _games_item,
     }
+    _CURRENT_PAPER[0] = paper
     for i, name in enumerate(plan):
         fn = fn_by_name[name]
         seed = paper * 11 + i * 3
@@ -1125,6 +1156,11 @@ def build_di(paper: int):
     # Q4: a cost comparison -- which row costs most.
     # Q5: a rounding rule -- how many whole batches the usable total covers.
     q3_key = -(-total_cost // total_usable)      # roof division: one rounding rule
+    # In 2026 the caselet was reported as long rather than easy: a read-off, a
+    # subtraction and a ratio of totals in five questions, all under one
+    # rounding rule. The two that need the ratio and the roof division are
+    # graded accordingly; the three pure read-offs stay Easy.
+
     q1, p1 = opt_set(used, [n for n in names if n != used][:3], 0)
     # Q2 asks for the usable quantity of one row. It previously asked for a
     # shortfall while keying the usable-minus-wasted figure, so the explanation
@@ -1190,6 +1226,12 @@ def build_di(paper: int):
          f"quantity bought would give a different answer, and the question asks "
          f"for absolute units."),
     ]
+    # Difficulty within the caselet, earned rather than declared. The three
+    # read-offs are Easy -- that is what a read-off is -- and the two that need
+    # two totals and a stated rounding rule are Moderate. The 2026 caselet was
+    # reported as long, not as easy, and grading all five Easy was a claim about
+    # the paper rather than about these five questions.
+    DI_LEVEL = ["Easy", "Easy", "Moderate", "Moderate", "Easy"]
     out = []
     for i, (prompt, opts, ans, expl) in enumerate(spec):
         out.append({
@@ -1197,7 +1239,7 @@ def build_di(paper: int):
             "section": "QA (MCQ)",
             "qtype": "mcq",
             "topic": "Data Interpretation",
-            "difficulty": "Easy",
+            "difficulty": DI_LEVEL[i],
             "prompt": prompt,
             "passage": passage,
             "options": opts,
