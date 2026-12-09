@@ -6438,7 +6438,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: For an odd count of evenly spaced values the average is the middle value, so the middle crate holds 63 items and the others step by 7.\nStep-by-Step Solution: The five loads are 49, 56, 63, 70 and 77, so the heaviest is 77. The average of 49 and 77 is also 63, which checks the list.\nShortcut: Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.\nExam Trap: 63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6507,7 +6507,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The first six and the last six together cover eleven readings with one reading counted twice, so the overlap is the difference of the two part-totals and the whole.\nStep-by-Step Solution: The first six total 294 and the last six total 312, so their sum is 606. The eleven readings total 550, and the reading counted in both groups is 606 − 550 = 56.\nShortcut: Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.\nExam Trap: Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6644,7 +6644,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The total of the five innings is the average times the count; removing one innings changes the count as well as the total.\nStep-by-Step Solution: The five innings total 5 × 27 = 135 runs, and the four that remain total 4 × 25 = 100. The struck innings scored 35.\nShortcut: Work with totals, not with averages: multiply each average by its count before subtracting.\nExam Trap: Answering 27 repeats the original average and ignores that removing an innings changes both the total and the count.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -6932,7 +6932,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Multiplying every value in a set by the same factor multiplies the total by that factor, and the count does not change, so the average scales the same way.\nStep-by-Step Solution: The total was 8 × 14 = 112. Every mark triples, so the new total is 336 over the same eight students, an average of 42.\nShortcut: A linear change to every value moves the average by the same change, so there is no need to re-add anything.\nExam Trap: 17 adds 3 instead of multiplying by 3. 39 reduces the new average by 3, which is the change a subtraction would make.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Averages, Mixtures & Alligations"
       ],
@@ -8237,7 +8237,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "The average normal infant born in the United States weighs between twelve and fourteen pounds at three months. Therefore, if a three-month-old child weighs only ten pounds, its weight gain has been below the national average.\n\nWhich of the following most precisely identifies the flaw in the reasoning above?",
       "options": [
         "Average weight at three months differs from country to country.",
@@ -8250,15 +8250,14 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "Distractors here usually come from stopping one step early: Rule: an average of a level is not an average of a change. The premise gives the mean weight at three months; the conclusion is about the gain since birth, which is weight at three"
+      ]
     },
     "cr-01-03": {
       "id": "cr-01-03",
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "Red blood cells harbouring the malaria parasite are eliminated from the body after about 120 days, and the parasite cannot move into a new generation of red cells. It follows that a fever appearing more than 120 days after a person has moved to a malaria-free region cannot be caused by the malarial parasite.\n\nWhich of the following, if true, most seriously weakens the conclusion?",
       "options": [
         "In some cases the parasite takes up residence in cells of the spleen, which are eliminated far less frequently than red blood cells.",
@@ -8271,30 +8270,27 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "Distractors here usually come from stopping one step early: Rule: an argument built on a 120-day clock fails if the parasite has a refuge the clock does not govern. The conclusion needs the parasite to be gone with the red cells; A gives it"
+      ]
     },
     "cr-01-04": {
       "id": "cr-01-04",
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "Fact 1: television advertising is becoming less effective, in that the proportion of televised brand names viewers can later recall is slowly falling. Fact 2: viewers recall commercials shown first or last in a consecutive cluster far better than they recall commercials shown in the middle.\n\nFact 2 would contribute to an explanation of Fact 1 if which of the following were also true?",
       "options": [
-        "The total time allotted to the average cluster is decreasing.",
         "The average number of clusters of consecutive commercials per hour of television is increasing.",
         "The average number of commercials in a cluster is increasing.",
+        "The total time allotted to the average cluster is decreasing.",
         "The average number of hours a day that people spend watching television is decreasing."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Rule: for a mechanism to explain a trend, the quantity the mechanism acts on must itself be moving the same way. Fact 2 says the middle of a cluster is where recall dies. If clusters are getting longer, the middle takes a larger share of all commercials, so the overall recall rate falls without anyone remembering less per commercial. B is that mechanism. C shrinks clusters and would raise recall; D cuts exposure, not recall per commercial; A adds clusters, and every cluster has its own remembered first and last, so recall per commercial does not fall.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that restates one of the facts adds nothing and is the decoy.",
-      "shortcut": "Ask what is missing between the two facts; the answer supplies that link and nothing more."
+      ]
     },
     "cr-01-05": {
       "id": "cr-01-05",
@@ -8381,22 +8377,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "During the Second World War about 375,000 American civilians died and about 408,000 members of the armed forces died overseas. On the basis of those figures it is concluded that serving overseas was not much more dangerous than staying at home as a civilian.\n\nWhich of the following would reveal most clearly the absurdity of the conclusion drawn above?",
       "options": [
         "Expressing the difference between the two totals as a percentage of all the deaths.",
         "Counting deaths among service members who served within the United States in addition to those who served overseas.",
-        "Separating deaths from accidents during service from deaths from combat injuries.",
-        "Comparing deaths per thousand members of each group rather than the totals."
+        "Comparing deaths per thousand members of each group rather than the totals.",
+        "Separating deaths from accidents during service from deaths from combat injuries."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Rule: a comparison of counts across populations of very different size is not a comparison of risk. Millions served and about 400,000 died; the civilian population was far larger for a similar count. C puts both figures over their own denominators, which is the only form in which the two risks can be compared. B changes one numerator without a denominator, A rescales a difference that is meaningless until rates exist, and D refines causes without addressing size.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that is true but leaves the conclusion standing is the decoy.",
-      "shortcut": "Name the assumption the reasoning needs, then pick the option that shows it need not hold."
+      ]
     },
     "cr-01-10": {
       "id": "cr-01-10",
@@ -8603,7 +8597,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "Top graduates find it harder to demonstrate superiority to employers than top graduates did twenty years ago, when an honours degree was distinction enough. Twenty years ago no more than ten per cent of a class graduated with honours; now, because of grade inflation, more than fifty per cent do. Therefore, to restore confidence in the degrees they award, colleges must control grade inflation.\n\nWhich of the following is an assumption that, if true, would support the conclusion?",
       "options": [
         "Awarding too many honours degrees causes colleges to inflate grades.",
@@ -8616,9 +8610,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that restates the evidence adds nothing and is the decoy.",
-      "shortcut": "Find the gap between evidence and conclusion; the answer closes it."
+      ]
     },
     "cr-02-01": {
       "id": "cr-02-01",
@@ -8965,7 +8957,7 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "Firms that adopted profit-related pay, under which wages rise and fall with the firm's profits, showed productivity per worker thirteen per cent higher than competitors on traditional contracts. It is argued that profit-related pay raises productivity.\n\nWhich of the following, if true, most seriously weakens that argument?",
       "options": [
         "Some firms abandoned profit-related pay after a year.",
@@ -8978,8 +8970,7 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "Distractors here usually come from stopping one step early: Rule: a cross-firm comparison supports a cause only if the firms differ in that cause and little else that raises output. D shows the adopters also rebuilt their plants, so capital"
+      ]
     },
     "cr-02-19": {
       "id": "cr-02-19",
@@ -9066,22 +9057,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "A firm reports that the average salary of its employees rose by six per cent last year. The union replies that most employees received a rise of two per cent or less.\n\nWhich of the following best explains how both statements can be accurate?",
       "options": [
         "A small number of very senior employees received large increases, which raised the mean far more than the typical employee's rise.",
-        "The union counted only employees who are members of the union, while the firm counts every person on its payroll.",
-        "The firm made an arithmetic error when it computed the average and has since corrected the figure.",
-        "The firm hired many new employees during the year at higher starting salaries than existing staff."
+        "The union counted only employees who are members.",
+        "The firm made an arithmetic error.",
+        "The firm hired many new employees during the year."
       ],
       "answer": 0,
       "explanation": "Rule: a mean is pulled by the tail, and 'average' in the firm's statement need not be the median the union describes. A reconciles the two figures without either side being wrong. C is an accusation the arithmetic does not support; B changes the population slightly but not the shape of the distribution; D would affect the mean through the composition of the workforce, not through the size of anyone's rise.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that disputes one of the statements instead of reconciling them is the decoy.",
-      "shortcut": "Both statements are given as true, so there is no contradiction to find -- the answer is the fact that makes them compatible."
+      ]
     },
     "cr-03-04": {
       "id": "cr-03-04",
@@ -9148,22 +9137,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
-      "prompt": "A pharmaceutical trial of a new painkiller enrolled 900 patients. Twenty per cent of those given the drug withdrew because of side effects, compared with five per cent of those given a placebo. At the end of the trial, pain scores among the patients who remained were slightly better on the drug.\n\nWhich of the following is the most serious problem in concluding that the drug relieves pain?",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
+      "prompt": "A twelve-week trial of a new painkiller enrolled 900 patients with chronic back pain. Twenty per cent of those given the drug withdrew because of side effects, compared with five per cent of those given a placebo. At the end of the trial, pain scores among the patients who remained were slightly better on the drug.\n\nWhich of the following is the most serious problem in concluding that the drug relieves pain?",
       "options": [
         "The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.",
-        "Some patients in the placebo group also improved during the trial, which suggests the placebo was partly effective.",
-        "The trial did not last long enough to establish whether the improvement persists after the drug is stopped.",
-        "Pain scores are subjective, and patients may have reported improvements because they expected them."
+        "Some patients in the placebo group also improved.",
+        "The trial did not last long enough.",
+        "Pain scores are subjective."
       ],
       "answer": 0,
       "explanation": "Rule: differential dropout breaks randomisation, because the groups compared at the end are no longer the groups that were assigned. A is exactly that attrition bias, and it removes the comparison the conclusion needs. D would apply equally to both arms; C is about duration rather than the groups; B is expected in any trial and is the reason a comparison arm exists.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that is true but leaves the conclusion standing is the decoy.",
-      "shortcut": "Name the assumption the reasoning needs, then pick the option that shows it need not hold."
+      ]
     },
     "cr-03-08": {
       "id": "cr-03-08",
@@ -9210,22 +9197,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "A government reports that the proportion of households owning their home rose from 64 per cent to 68 per cent over a decade, and claims credit for its housing policy.\n\nWhich of the following, if true, most weakens the claim?",
       "options": [
-        "The number of households in the country fell slightly over the decade, as the population aged and adult children increasingly stayed in the family home.",
-        "The government spent more on housing than the previous administration did, funding a programme of grants to first-time buyers.",
-        "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share.",
-        "House prices rose faster than average incomes over the decade, particularly in the largest cities."
+        "The number of households in the country fell over the decade as the population aged.",
+        "The government spent more on housing than the previous administration.",
+        "House prices rose faster than incomes over the decade.",
+        "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Rule: a change in what counts as a unit changes the ratio without anything happening in the world. D alters the denominator by splitting households, which raises the share even if no one buys a home. A also moves the denominator but in the opposite direction, and does not by itself produce the rise; C makes ownership harder and so would need explaining, not dismissing; B describes spending, which is the claim rather than a test of it.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that is merely true, without touching the conclusion, is the decoy.",
-      "shortcut": "Name the assumption the conclusion needs, then pick the option that breaks it."
+      ]
     },
     "cr-03-11": {
       "id": "cr-03-11",
@@ -9512,22 +9497,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "A country raises the minimum wage by 12 per cent. A year later, employment in the low-wage sectors it covers is unchanged, and average hourly earnings in those sectors have risen by 11 per cent.\n\nWhich of the following is best supported by those figures?",
       "options": [
+        "Raising the minimum wage never reduces employment.",
         "Either employers absorbed the increase, passed it on in prices, or made offsetting savings elsewhere, since the same number of people are working fewer total hours at higher hourly pay is not the pattern shown.",
-        "Raising the minimum wage never reduces employment in any sector, and this episode confirms that general rule for all low-wage labour markets.",
-        "Workers in the covered sectors now earn more per hour than workers in the sectors the minimum wage does not reach, which narrows the gap between the two groups over the course of the year.",
-        "The policy had no economic effect at all, since employment in the covered sectors did not change and average hourly earnings moved only as far as the wage floor itself required them to."
+        "Workers in those sectors now earn more per hour than workers elsewhere.",
+        "The policy had no economic effect."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Rule: an unchanged headcount with higher hourly pay leaves the cost somewhere, and the conclusion must name the possibilities rather than none of them. B does that, while noting the hours pattern the figures do not show. A turns one episode into a general law; D mistakes an unchanged count for an unchanged economy, when wage costs clearly rose; C requires a comparison with other sectors the passage never makes.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that draws a causal conclusion from a comparison of totals is the decoy.",
-      "shortcut": "Stay inside the figures given: the answer is what they permit, not what they suggest."
+      ]
     },
     "cr-04-06": {
       "id": "cr-04-06",
@@ -10334,22 +10317,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "A retailer's online sales grew by 30 per cent while its store sales fell by 5 per cent, and its total profit fell. Its chief executive said the online business was growing faster than expected.\n\nWhich of the following, if true, best explains why growth was accompanied by lower profit?",
       "options": [
         "Online orders are small and are delivered individually, so the delivery and packaging cost per rupee of sales is far higher than in stores, and the migrating customers took their high-margin store purchases with them.",
-        "Online prices are set to match store prices exactly, so the channel attracts customers who would have paid the same amount at a store counter.",
-        "The retailer opened several new stores during the year, extending its reach into two regions it had not previously served.",
-        "Online customers return fewer items than store customers do, which the operations team reads as a sign that its sizing guidance has improved."
+        "Online prices are the same as store prices.",
+        "The retailer opened new stores.",
+        "Online customers return fewer items."
       ],
       "answer": 0,
       "explanation": "Rule: revenue growth and profit can diverge when the new channel's unit economics are worse and when it takes volume from a better channel. A supplies both, so the growth is a mix shift rather than an addition. D would raise profit; C is contradicted by falling store sales; B removes the pricing difference but not the cost difference that matters.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that disputes one of the statements instead of reconciling them is the decoy.",
-      "shortcut": "Both statements are given as true, so there is no contradiction to find -- the answer is the fact that makes them compatible."
+      ]
     },
     "cr-06-07": {
       "id": "cr-06-07",
@@ -11456,22 +11437,20 @@ window.ORBIT_MOCK_DATA = {
       "section": "VARC",
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore standard · Critical Reasoning",
       "prompt": "Two studies examine the same question. The first surveyed 500 people once and found an association; the second followed 20,000 people for ten years and found a smaller association. A newspaper reports the first study's figure.\n\nWhich of the following is the best criticism of the newspaper's choice?",
       "options": [
+        "Surveys are always unreliable.",
         "The larger, longer study is better able to separate the effect from confounding and chance, so reporting only the first study's larger figure gives the impression of a stronger finding than the evidence supports.",
-        "Surveys of this kind are always unreliable, and no newspaper should report their findings at all.",
-        "The first study was published earlier in the year, and the newspaper prefers to report findings as soon as they appear.",
-        "The second study's authors are better known in the field, and their institution has a longer record of funding in the area."
+        "The first study was published earlier.",
+        "The second study's authors are better known."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Rule: the choice of evidence should follow the design, and larger cohorts with longer follow-up handle confounding and chance better while also tending to shrink inflated effects. B gives that reasoning. C is a publication fact; A is too strong; D is an authority appeal rather than a methodological point.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
-      ],
-      "trap": "An option that is true but leaves the conclusion standing is the decoy.",
-      "shortcut": "Name the assumption the reasoning needs, then pick the option that shows it need not hold."
+      ]
     },
     "cr-09-03": {
       "id": "cr-09-03",
@@ -44281,7 +44260,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Compounding for three years multiplies the principal by (1 + r)³, so the principal is the amount divided by that factor.\nStep-by-Step Solution: (1.1)³ = 1.331, so the principal is 1,331 ÷ 1.331 = 1,000. Checking forward, ₹1,000 becomes ₹1,100, ₹1,210 and then ₹1,331.\nShortcut: At 10%, three years of compounding is a factor of exactly 1.331, so the division can be done in one step.\nExam Trap: ₹1,100 subtracts three years of simple interest instead of un-compounding. ₹1,031 divides by 1.29, which is not the three-year factor.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44414,7 +44393,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Two consecutive balances differ by exactly one year of interest, so their ratio gives (1 + r) directly.\nStep-by-Step Solution: 7,986 ÷ 6,600 = 1.210, so 1 + r = 1.21 and r = 21%.\nShortcut: Take the ratio of the two balances rather than trying to un-compound both from an unknown principal.\nExam Trap: 18% comes from taking the rupee increase as a percentage of the later balance instead of the earlier one.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44499,7 +44478,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Compounding inside the year raises the effective rate above the nominal one: each half year earns half the nominal rate.\nStep-by-Step Solution: Each half year earns 3%, so a rupee becomes 1.03² = 1.0609 in a year. That is an effective rate of 6.09%.\nShortcut: Halve the nominal rate, compound it for the number of periods in a year, and subtract 1.\nExam Trap: 6.12% is what quarterly compounding would give, and 6.00% ignores the compounding altogether; 3.00% is one half-year's rate.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44536,7 +44515,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Compound interest grows the balance by a fixed factor each year, so the amount after n years is P(1 + r)ⁿ.\nStep-by-Step Solution: The amount reached is 30,000 + 4,347 = 34,347, and 34,347 ÷ 30,000 = 1.1449 = 1.07², so n = 2 years.\nShortcut: Add the interest back to the principal first, then look for a power of 1.07 — the ratio is a clean square here.\nExam Trap: 4 years multiplies the 7% by four instead of compounding it. 3 years arrives at ₹6,753 of interest, well above the figure given.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44589,7 +44568,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Each instalment clears part of the principal at a different point in time, so each carries a different amount of interest; the three together must equal the loan.\nStep-by-Step Solution: The instalments sit at the ends of years 1, 2 and 3 and carry 2, 1 and 0 years of interest respectively. So x(1.24) + x(1.12) + x = 1,092, which is 3.36x = 1,092 and x = 325.\nShortcut: Weight the instalments by the interest each still carries, and note the last one carries none.\nExam Trap: ₹364 divides ₹1,092 by three and ignores the interest entirely. ₹400 applies the full 12% to all three instalments.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44793,7 +44772,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Simple interest adds the same amount each year, so the growth is spread evenly over the term.\nStep-by-Step Solution: The gain is one-sixth of the sum, spread over three years, which is 1/18 per year = 5.56%.\nShortcut: Divide the total proportionate gain by the number of years; simple interest does not compound.\nExam Trap: 16.67% is the whole gain and ignores the three years. 6% rounds the eighteenth awkwardly upward.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44835,7 +44814,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Under simple interest each year adds the same amount, so the difference between two consecutive balances is one year's interest.\nStep-by-Step Solution: One year's interest is ₹100 on a principal of ₹1,600, which is 6.25% a year. Checking, ₹1,600 at 6.25% gives ₹1,700 after one more year, as the ledger shows.\nShortcut: Take the difference of the two balances, not the ratio: simple interest adds a fixed rupee amount each year.\nExam Trap: 12.5% doubles the answer by treating the ₹100 as interest over two years.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44856,7 +44835,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Quarterly compounding divides the annual rate by four and counts the quarters in the term.\nStep-by-Step Solution: 12% a year is 3% a quarter, and nine months is three quarters. So the interest is 8,000 × (1.03³ − 1) = 8,000 × 0.092727 = 741.82.\nShortcut: Quarter it and count quarters: 3% for 3 periods, not 12% for 0.75 of a period.\nExam Trap: ₹720 applies 12% to nine-twelfths of a year, which is simple interest. ₹960 charges the full year.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -44935,7 +44914,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The two schemes pay the same first-year interest and differ only on the interest the earlier years have already earned.\nStep-by-Step Solution: Simple interest is 5,000 × 0.05 × 3 = ₹750. Compound is 5,000 × (1.05³ − 1) = ₹788.13. The excess is ₹38.13.\nShortcut: Compute the two totals once and subtract; for three years there is no short cut worth the risk of a sign error.\nExam Trap: ₹25 is the first-year-only gain and forgets that the second year's gain also earns in the third.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -45126,7 +45105,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Under simple interest the growth is proportional to the time, so the years scale with the number of times the original sum is added.\nStep-by-Step Solution: Tripling means adding twice the original in twelve years, so one original takes six years. Quintupling means adding four originals, which takes 4 × 6 = 24 years.\nShortcut: Count the number of originals added, not the final multiple: the first multiple is already there at time zero.\nExam Trap: 30 years multiplies 12 by 5 as if the corpus had to grow by five times rather than to five times.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Interest (SI & CI)"
       ],
@@ -54811,7 +54790,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The gap between the two candidates is the sum of the shortfall and the surplus, and that gap also equals the percentage difference applied to the maximum.\nStep-by-Step Solution: The marks between them are 16 + 32 = 48, which is 44% − 32% = 12% of the total. So the maximum is 48 ÷ 0.12 = 400.\nShortcut: Add the shortfall and the surplus to get the marks between the two candidates, then divide by the percentage gap.\nExam Trap: 300 divides by 16% by mistake, treating the shortfall alone as the percentage gap. 480 divides 48 by 10%, losing the 2%.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -54896,7 +54875,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Percentage error is measured against the correct value, so the denominator is 4x, not x.\nStep-by-Step Solution: Start from a cost of x. The correct figure is 4x and the filed one is x/4. The shortfall is 4x − x/4 = 15x/4, which as a share of 4x is (15/4)/4 = 15/16 = 93.75%.\nShortcut: Put the error over the correct value: (4 − 1/4)/4 is one fraction, then scale by 100.\nExam Trap: 75% measures the error against the original x rather than against the correct 4x, which is the mistake the item is built to catch.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -54986,7 +54965,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Students failing at least one section are counted by inclusion-exclusion, and everyone else passed both.\nStep-by-Step Solution: Failing at least one is 35 + 45 − 15 = 65%, so 35% passed both. The 15% is subtracted because the students who failed both were counted in each of the two failure groups.\nShortcut: Add the two failure rates and subtract the overlap once, then take the remainder from 100.\nExam Trap: 20% is the share failing exactly one section. 65% adds the failures without removing the double count.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55007,7 +54986,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Work backwards through the two steps: the profit fixes the selling price, and the discount then fixes the marked price.\nStep-by-Step Solution: The selling price must be 2,720 × 1.25 = ₹3,400. Since 3,400 is 85% of the marked price, that price is 3,400/0.85 = ₹4,000.\nShortcut: Divide by (1 − discount) at the end, never multiply by (1 + discount): the discount is taken off the marked price, so the marked price is the larger quantity.\nExam Trap: ₹3,400 is the selling price and has not been marked up for the discount. ₹3,450 applies the discount and the profit to the cost in one step.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55044,7 +55023,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The same money buys more when the price falls, and the extra quantity is the difference of two quotients with the same numerator.\nStep-by-Step Solution: At ₹40 a kilo, ₹600 buys 15 kg; at 25% less, ₹30 a kilo, it buys 20 kg, which is 5 kg more. Algebraically 600/(0.75p) − 600/p = 5 gives 800/p − 600/p = 200/p = 5.\nShortcut: Write the two quantities as fractions of the budget and subtract; the fixed ₹600 cancels through the whole equation.\nExam Trap: ₹30 is the new price, not the original. ₹50 leaves only 12 kg at the budget, which the sale price does not turn into 17 kg.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55081,7 +55060,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Each year's percentage applies to the value carried into that year, not to the original cost, so the three factors multiply.\nStep-by-Step Solution: 0.90 × 0.85 × 0.80 = 0.612, so the book value is ₹5,00,000 × 0.612 = ₹306,000.\nShortcut: Multiply the three retention factors and apply once at the end; hand-chaining the three years invites an error on the base.\nExam Trap: ₹2,75,000 subtracts 45% from the cost, which treats the write-downs as additive and ignores that each applies to a smaller base.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55171,7 +55150,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The administration share is a percentage of what remains after the first two heads, so the shares must be carried through in order.\nStep-by-Step Solution: R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the whole budget is ₹1,000,000.\nShortcut: The last share is 15% of the total, so divide the reserve figure by 0.15.\nExam Trap: ₹15,00,000 treats ₹1,50,000 as 10% of the budget instead of 15%, which drops the administration step out of the chain.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55192,7 +55171,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: Alligation sets the two deviations from the target against each other, inversely: the ingredient nearer the target is needed in larger quantity.\nStep-by-Step Solution: The 60% alloy is 5 parts below the target and the 80% alloy 15 parts above, so they are taken in the inverse ratio 15 : 5 = 3 : 1.\nShortcut: Cross the deviations over: the amount of the weaker alloy is set by how far the stronger one is from the target.\nExam Trap: 1 : 3 puts the deviations in the same order instead of crossing them, and gives a mix that is 75% silver.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55487,7 +55466,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: A weighted aggregate is each score multiplied by its own weight, then added; a plain average ignores the weights.\nStep-by-Step Solution: 0.72 × 40 + 0.80 × 60 gives 76.8 on a 100-point scale, so the aggregate is 76.8%.\nShortcut: Weights in percent can be used directly if the scores are also in percent: the division by 100 cancels.\nExam Trap: 76% is the plain average of 72 and 80, which ignores that the second section counts half again as much as the first.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55508,7 +55487,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The apple share is a percentage of what is left after the mangoes, not of the whole orchard, so the shares have to be carried through in order.\nStep-by-Step Solution: After mangoes, 1 − 0.1667 = 0.8333 of the orchard remains. Apples take 0.25 of that, or 0.2083, leaving 0.6250 for the oranges. So 1,500 is 62.50% of the total and the orchard holds 2,400 trees.\nShortcut: 16.67% is one sixth, so five sixths remain; three quarters of the remainder are oranges, which is five eighths of the total.\nExam Trap: 2,000 comes from taking 25% of the whole orchard for apples instead of 25% of the remainder, which leaves a different orange share.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55545,7 +55524,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: A percentage change in a product is the product of the three multipliers minus one; the changes do not simply add.\nStep-by-Step Solution: The multipliers are 1.10, 0.90 and 1.20, whose product is 1.1880. That is an increase of 18.80%, or 18.8% to one decimal.\nShortcut: Multiply the three multipliers and read the excess over 1 as a percentage; never add the three percentages.\nExam Trap: +20% adds 10, −10 and +20 and loses the cancellation that the rising and falling breadth perform on the length; −1% is what length and breadth give before the height is applied.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -55598,7 +55577,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The two graduate rates apply to different-sized groups, so they must be weighted by those group sizes before being added.\nStep-by-Step Solution: Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women 0.60 × 0.75 = 0.45, giving 69% in all.\nShortcut: Multiply each rate by its group share first; the two percentages cannot be averaged as they stand.\nExam Trap: 67.5% is the plain average of 60% and 75% and ignores that the women are the larger group.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Percentages"
       ],
@@ -58198,7 +58177,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: Cheating at both ends compounds: he receives more than he pays for and delivers less than he charges for, so the two multipliers act one after the other rather than adding.\nStep-by-Step Solution: Take a cost of 1,000 g. He pays for 1,000 g and receives 1,100 g, so 1,100 g costs him ₹1,000. Selling in 900 g lots at ₹1,000 a lot brings in (1,100/900) × ₹1,000 = ₹1,222.22, a profit of ₹222.22 on ₹1,000. As a factor, 1/0.9 = 11.11% of cost, the same answer by the other route.\nShortcut: Only the selling-side shortfall has to be applied, because the buying-side gain is already inside the cost. Divide by 0.9; do not multiply by 1.1.\nExam Trap: 21% adds 10% and 10% and is the standard wrong answer: the two 10%s act on different quantities, so they compound. 20% applies the shortfall to the sale price instead of the cost.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Profit & Loss"
       ],
@@ -59364,7 +59343,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Net movement: -20 east-west and +21 north-south. The distance is the hypotenuse, sqrt(-20^2 + 21^2) = sqrt(841) = 29 km, in the north-west direction.",
       "shortcut": "Draw the walk on squared paper and join the start to the end.",
       "section": "lr",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "trap": "Track the two axes separately; turning is a change of heading, not a change of position."
     },
     "roh-lr-ranking-2": {
@@ -59692,7 +59671,7 @@ window.ORBIT_MOCK_DATA = {
     "roh1-lr-11": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "prompt": "Road X has more accidents per year than any other road in the county, and the council has voted to spend its entire safety budget on Road X.\n\nWhich of the following, if true, most undermines the council's decision?",
       "options": [
         "Road X is the longest road in the county and carries six times the traffic of any other.",
@@ -59729,7 +59708,7 @@ window.ORBIT_MOCK_DATA = {
         "Critical Reasoning",
         "Verbal Ability"
       ],
-      "trap": "Distractors here usually come from stopping one step early: Rule: a mean is pulled by the tail, and 'average' in the firm's statement need not be the median the union describes. A reconciles the two figures without either side being wrong. ",
+      "trap": "An option that disputes one of the statements instead of reconciling them is the decoy.",
       "shortcut": "Name the two statistics the two sides are quoting. A mean and a median can both be reported honestly and still tell opposite stories.",
       "sourceId": "cr-03-03",
       "id": "roh1-lr-12",
@@ -59784,15 +59763,15 @@ window.ORBIT_MOCK_DATA = {
     "roh1-lr-15": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "A market research firm asked readers of a gardening magazine to rate four brands of secateurs. Brand K won with 61 per cent of the votes, and the magazine announced it as the readers' choice.\n\nWhich of the following is the most serious limitation of the announcement?",
       "options": [
-        "The poll was conducted online and the magazine printed its own summary of the results alongside a feature on the four brands.",
         "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs.",
+        "The poll was conducted online and the magazine printed its own summary of the results alongside a feature on the four brands.",
         "The magazine accepts advertising from garden-tool makers and gave the four brands equal space in the issue in which the poll appeared.",
         "Four brands is a small number to compare when the market for secateurs contains several dozen makers, most of them imported."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Rule: a self-selected sample drawn from a special population cannot support a claim about buyers in general, and the magazine's wording overreaches on both counts. D names both defects. A describes the medium, which is not itself a bias; B is a complaint about the design the stimulus describes, not about the inference; C raises a conflict of interest without showing that the votes were misread.",
       "tags": [
         "Critical Reasoning",
@@ -59821,7 +59800,7 @@ window.ORBIT_MOCK_DATA = {
         "Critical Reasoning",
         "Verbal Ability"
       ],
-      "trap": "Distractors here usually come from stopping one step early: Rule: differential dropout breaks randomisation, because the groups compared at the end are no longer the groups that were assigned. A is exactly that attrition bias, and it remove",
+      "trap": "An option that is true but leaves the conclusion standing is the decoy.",
       "shortcut": "Check whether the groups compared at the end are the groups that were assigned at the start. Any difference in who dropped out breaks the comparison.",
       "sourceId": "cr-03-07",
       "id": "roh1-lr-16",
@@ -64295,7 +64274,7 @@ window.ORBIT_MOCK_DATA = {
     "roh2-lr-17": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Medium",
+      "difficulty": "Easy",
       "prompt": "A commentator writes: 'Nobody has proved that the new working practice is harmful. Therefore employers may safely adopt it.'\n\nThe commentator's reasoning is flawed because",
       "options": [
         "Some practices are more harmful than others, and the ones employers are most likely to adopt are the ones that save the most labour.",
@@ -67791,7 +67770,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-lr-14": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "prompt": "A retailer's sales of own-brand goods rose from 30 per cent of its total to 45 per cent in a year in which total sales fell. The retailer says customers are trading down because of the economy. Which of the following, if true, most weakens that explanation?",
       "options": [
         "The retailer closed twelve of its largest stores during the year.",
@@ -67841,11 +67820,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A survey finds that 70 per cent of the graduates of a university's law programme are working in law within six months of graduating. The university advertises this as evidence that the programme is an effective route into the profession.\n\nWhich of the following, if true, would most weaken the advertisement's claim?",
       "options": [
         "Some graduates work in law part-time, so the seventy per cent includes people whose connection with the profession is a few hours a week.",
-        "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.",
         "Law salaries vary between cities, and a graduate in a small firm in a low-wage city may be earning less than a graduate elsewhere.",
+        "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.",
         "The university's law programme is the largest in the country, so it produces more graduates than the market for law jobs can absorb."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Rule: a response rate that is correlated with the outcome makes the reported share an upper bound, not an estimate. C shows the missing graduates are disproportionately the ones whose answer would lower the figure. A would if anything lower the reported number rather than inflate it; D is scale; B concerns pay rather than employment.",
       "tags": [
         "Critical Reasoning",
@@ -67900,7 +67879,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-19": {
       "topic": "Series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "What term comes next in the number series given below? Each term is formed from the one before it by the same rule.\n\n22, 27, 34, 43, 54, ___",
       "options": [
@@ -67918,7 +67897,7 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-lr-20": {
       "topic": "Series",
-      "difficulty": "Easy",
+      "difficulty": "Hard",
       "qtype": "mcq",
       "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n6, 3, 9, 12, 21, ___",
       "options": [
@@ -67941,11 +67920,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The series below follows a single consistent pattern. Identify it and choose the following term.\n\n16, 31, 61, 121, 241, ___",
       "options": [
         "480",
-        "483",
         "481",
+        "483",
         "482"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Check the ratio first: 31 is not 2 x 16, but it is 2 x 16 - 1. Every term follows t(n) = 2 t(n-1) - 1, so 241 x 2 - 1 = 481. Adding 1 instead of subtracting it lands on a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
@@ -70248,7 +70227,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: The term shared by both ratios, B, must take the same value in each, so each ratio is scaled until its B matches the other's.\nStep-by-Step Solution: Multiply A : B by 4 to get 8 : 12, and B : C by 3 to get 12 : 15. The shared 12 cancels the mismatch, leaving A : B : C = 8 : 12 : 15.\nShortcut: Scale each ratio so the repeated middle term matches, then read the three numbers off in order.\nExam Trap: 6 : 9 : 10 comes from cross-multiplying the outer terms instead of matching B. 8 : 10 : 15 scales one ratio and leaves the other alone.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70317,7 +70296,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Proportion means the cross products are equal: (6 + x)(38 + x) = (14 + x)(18 + x).\nStep-by-Step Solution: Expanding, 228 + 44x + x² = 252 + 32x + x². The x² terms cancel, which is why this is a linear equation, and 12x = 24 gives x = 2. Checking, 8 : 16 = 1 : 2 and 20 : 40 = 1 : 2.\nShortcut: Cross-multiply and watch the squared terms cancel; never solve this one as a quadratic.\nExam Trap: Trying to solve a quadratic here produces two roots, one of them negative, and picking that one gives an addition the protocol does not allow.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70391,7 +70370,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: Write the tanks as 3k and 5k litres, subtract the same 9 from each, and solve the resulting proportion.\nStep-by-Step Solution: (3k − 9)/(5k − 9) = 12/23 gives 69k − 207 = 60k − 108, so k = 11. The smaller tank held 3k = 33 litres, and after the drawdown 24.0 : 46.0 = 24 : 46 = 12 : 23, as required.\nShortcut: Cross-multiply once and collect k; the constant terms decide the answer, so keep the signs of the subtraction straight.\nExam Trap: Adding 9 instead of subtracting 9 gives a tank that grew during a drawdown, and a k that fails the 12 : 23 check.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70465,7 +70444,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: The third proportional to a and b is b²/a; the mean proportional between a and b is √(ab).\nStep-by-Step Solution: The third proportional is 18²/12 = 27 and the mean proportional is √(8 × 18) = √144 = 12, so the difference is 15. Both are exact, which is the check that the two proportions were read the right way round.\nShortcut: Square the middle term and divide by the first for the third proportional; multiply the two terms and take the root for the mean.\nExam Trap: Swapping the two definitions — dividing 12² by 18 — gives 8 and reverses the subtraction.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70486,7 +70465,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Each share is a fraction of the total, and each raise applies to that manager's own share.\nStep-by-Step Solution: The shares are ₹4,000, ₹6,000 and ₹10,000. The revised salaries are ₹4,600, ₹6,600 and ₹12,000, so the top two add to 8300 = ₹17,300.\nShortcut: Apply each percentage to the share it belongs to, then add; averaging the three rates gives a wrong figure precisely because the shares differ.\nExam Trap: ₹16,000 raises the whole bill by 10%. ₹17,000 is the second and third shares before any raise.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70523,7 +70502,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: If every pair is in the same ratio, any weighted sum of the first terms bears the same ratio to the matching weighted sum of the second terms.\nStep-by-Step Solution: Put b = 2a, d = 2c and f = 2e. Then 3b + 5d + 7f = 2(3a + 5c + 7e), so the ratio is 1 : 2 whatever the weights are. Taking a = c = e = 1 gives 15 : 30, which is the same ratio.\nShortcut: Factor the common ratio out of the whole expression before doing any arithmetic.\nExam Trap: 3 : 5 comes from reading the weights off as the answer; the weights cancel, which is the point of the question.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70791,7 +70770,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: The same quantity is added to both sides of a ratio, so the equation is (3k + 6)/(4k + 6) = 9/11.\nStep-by-Step Solution: Cross-multiplying, 33k + 66 = 36k + 54, so k = 4 and the larger warehouse held 4k = 16 pallets. Checking after the transfer, 18 : 22 = 18 : 22 = 9 : 11, as the stem requires.\nShortcut: Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.\nExam Trap: Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70908,7 +70887,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: The mean proportional between a and b is √(ab); the surds here are chosen so the product is rational.\nStep-by-Step Solution: (12 − √32) is 12 − 4√2. Multiplying, (3 + √2)(12 − 4√2) = 36 − 12√2 + 12√2 − 4(2) = 36 − 8 = 28, so the mean proportional is √28 = 2√7. The cross terms cancel exactly, which is why the answer has no surd of its own beyond √28.\nShortcut: Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.\nExam Trap: √20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70929,7 +70908,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: The same number is added to both shelves, so both sides of the ratio move and the ratio is only correct after the addition.\nStep-by-Step Solution: (5k + 8)/(7k + 8) = 3/4 gives 20k + 32 = 21k + 24, so k = 8 and the shelves held 40 and 56 books. After the donation they hold 48 and 64, which is 112 in all.\nShortcut: Solve for k, then add the 8 to each shelf before totalling — the question asks for the total now, not before.\nExam Trap: 96 is the total before the donation. The question's 'now' is what makes the difference, and 8 books per shelf is 16 in all.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -70966,7 +70945,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 6, B = 4 and C = 3, so the ratio is 6 : 4 : 3, 13 parts for ₹390. A − C is 3 parts, which is ₹90.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -71125,7 +71104,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 4, B = 3 and C = 2, so the ratio is 4 : 3 : 2, 9 parts for ₹540. A − C is 2 parts, which is ₹120.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -71146,7 +71125,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Both tanks receive the same quantity, so the equation is (k + 7)/(2k + 7) = 3/5.\nStep-by-Step Solution: Cross-multiplying, 5k + 35 = 6k + 21, so k = 14 and the tanks held 14 and 28 thousand litres. Checking after the top-up, 21 : 35 = 21 : 35 = 3 : 5, as required.\nShortcut: The gap between the tanks is unchanged by topping up both, so 1 part of the original ratio equals 7 thousand litres here.\nExam Trap: 14 is the smaller tank. 35 is the larger tank's content after the top-up, not before it, which is what the depot asked for.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Ratio, Proportion & Variation"
       ],
@@ -72316,11 +72295,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "A can do a job in 10 days, B in 12 days and C in 15 days. All three start together, but after 4 days C leaves. How long does the job take in all?",
       "options": [
         "16 days",
-        "4 days",
+        "10 days",
         "6 days",
-        "10 days"
+        "4 days"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "In 4 days the three together finish 1 of the job, leaving 0. A and B then manage 1/10 + 1/12 = 11/60 a day, so the rest takes 0 more days. Total 4 + 0 = 4 days.",
       "section": "QA",
       "difficulty": "exam-plus",
@@ -72722,7 +72701,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The midpoint of a segment is the average of the endpoints' coordinates.\nStep-by-Step Solution: The midpoint is ((2+8)/2, (3+11)/2) = (5, 7), and 5 + 7 = 12, exactly the constant in x + y = 12, so the centre is on the line.\nShortcut: Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.\nExam Trap: Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Coordinate Geometry"
       ],
@@ -73457,7 +73436,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The angles of a triangle sum to 180°, so each share is 180 divided by the sum of the ratio terms.\nStep-by-Step Solution: One share is 180/(2 + 3 + 4) = 20°, and the largest angle is 4 × 20 = 80°. The three angles are 40°, 60° and 80°.\nShortcut: Divide 180 by the total of the ratio terms once, then multiply by the term you want.\nExam Trap: 100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
@@ -74150,7 +74129,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: 7² + 24² = 25², so the plot is right-angled at the corner between the 7 m and 24 m sides, and the area is half their product.\nStep-by-Step Solution: (1/2)(7)(24) = 84 m². Heron's formula with s = 28 gives √(28 × 21 × 4 × 3) = √7056 = 84, the same number by a longer route.\nShortcut: Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.\nExam Trap: 168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
@@ -74171,7 +74150,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The circumference fixes the radius through C = 2πr; only then does the area πr² follow.\nStep-by-Step Solution: 2πr = 44 gives r = 44 ÷ (2 × 22/7) = 7 m, and the area is (22/7)(49) = 154 m².\nShortcut: With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.\nExam Trap: 308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r².",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
@@ -74255,7 +74234,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Key Concept: The interior angles of any convex n-gon add to (n − 2) × 180°.\nStep-by-Step Solution: For n = 6 that is (6 − 2) × 180 = 720°. Each angle is 720/6 = 120°, and six of them give the same 720°.\nShortcut: Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.\nExam Trap: 540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Geometry"
       ],
@@ -76581,7 +76560,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Speed and time are inversely related over a fixed distance, so a speed of 6/7 of usual multiplies the time by 7/6.\nStep-by-Step Solution: The time rises by 1/6 of itself, and that extra is the 12 minutes, so the usual time is 12 × 6 = 72 minutes.\nShortcut: Turn the speed fraction upside down to get the time fraction, then divide the delay by the fractional excess.\nExam Trap: 60 minutes comes from dividing the delay by 1/5; 84 minutes adds rather than divides the fraction.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -76634,7 +76613,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: Same direction means the passing is at the difference of the two speeds, and the distance covered is the train's own length.\nStep-by-Step Solution: The relative speed is 125/10 = 12.5 m/s = 45 km/h. Adding the runner's 5 km/h gives 50 km/h for the train.\nShortcut: Convert m/s to km/h by multiplying by 3.6 before adding the runner's speed, and do not forget the direction.\nExam Trap: 45 km/h is the relative speed and leaves the train alone in the answer, which the driver's log would understate.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -76655,7 +76634,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: The still-water speed is the average of the upstream and downstream speeds, because each is the sum or difference with the current.\nStep-by-Step Solution: Upstream 40/8 = 5 km/h and downstream 36/6 = 6 km/h, so the still-water speed is (5 + 6)/2 = 5.5 km/h.\nShortcut: Average the two recorded speeds for the boat, and halve their difference for the current.\nExam Trap: 11 km/h adds the two speeds and calls it the boat's own. 5 km/h is the upstream leg alone.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -76724,7 +76703,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: With and against the current are the swimmer's speed plus and minus the current, so the current is half their difference.\nStep-by-Step Solution: Downstream 1 km in 1/6 hour is 6 km/h and upstream 1 km in 1/3 hour is 3 km/h, so the current is (6 − 3)/2 = 1.5 km/h.\nShortcut: Convert the minutes to hours before dividing; 10 minutes is a sixth of an hour, not a tenth of the speed.\nExam Trap: 3 km/h is the whole difference, and 4.5 km/h is the swimmer's still-water speed rather than the current's.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -76814,7 +76793,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Each crossing covers the train's length plus the tunnel's, so the difference of the two crossings is the difference of the two tunnels.\nStep-by-Step Solution: The extra 200 m of tunnel takes an extra 20 s, so the speed is 10 m/s. In 60 s the train covers 600 m, of which 500 is tunnel, leaving 100 m of train.\nShortcut: Subtract the two tunnels to get the speed, then strip the tunnel off either crossing to get the train.\nExam Trap: 200 m is the extra tunnel distance, not the train. 300 m comes from forgetting the train's length in one of the two crossings.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -77173,7 +77152,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: The two statements equate 3 men to 5 women, which converts the mixed crew into one unit so the work can be totalled.\nStep-by-Step Solution: Work in women-days. Three men are worth 5 women, so one man is 5/3 of a woman. The wall is 5 × 43 = 215 women-days. The crew is 5 men + 6 women = 25/3 + 6 = 43/3 women, so the wall takes 215 ÷ (43/3) = 15 days.\nShortcut: Convert everybody into one unit first, then divide the total work by the crew's combined rate.\nExam Trap: 20 days adds 5 men and 6 women as 11 interchangeable people, which is the error that equating men with women is meant to fix.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77548,7 +77527,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: Work is measured in man-days: doubling the job doubles the man-days needed, and the crew size then divides it.\nStep-by-Step Solution: The original job is 15 × 20 = 300 man-days, so the doubled job is 600. With 25 men that is 600/25 = 24 days.\nShortcut: Do both adjustments in one multiplication: (original men × original days × 2) ÷ new men.\nExam Trap: 12 days halves instead of doubling the work, which is the single most common slip in this family.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77622,7 +77601,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: The job is a fixed number of man-days; the men who join later work at the same individual rate on what is left.\nStep-by-Step Solution: The line is 8 × 12 = 96 man-days. In 6 days the crew lays 48, leaving 48 for 12 men, which is 4 days.\nShortcut: Convert to man-days first, then divide the remainder by the new crew size.\nExam Trap: 6 days divides the remainder by the original 8 and ignores the new men.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77659,7 +77638,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Split the fill into two phases: both pipes working, then one alone, and track the fraction of the tank filled.\nStep-by-Step Solution: In 3 minutes the two fill 3(1/10 + 1/15) = 3/6 = 1/2 of the tank. The faster pipe alone needs 5 more minutes for the other half, so 8 minutes in all.\nShortcut: Keep the work in fractions of the tank and add the two phases; the minutes are the answer, not the working unit.\nExam Trap: 6 minutes is the time had both pipes run throughout, which is faster than the tank actually fills.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77680,7 +77659,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Alternate working means each pair of days uses both rates once, so the pair's combined rate gives the time per two days.\nStep-by-Step Solution: In two days they finish 1/18 + 1/24 = 7/72 of the job, so a pair of days covers 7/72 and 72/7 pairs are needed: 20.57 days, which the contract records as 21 days.\nShortcut: Add the two rates and double the reciprocal for alternating days.\nExam Trap: 20 days averages the two solo times, which ignores that each works only every other day.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77717,7 +77696,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Wages are shared in proportion to work done, and work done is proportional to each painter's rate over the same days.\nStep-by-Step Solution: The rates are 1/8, 1/10 and 1/12, whose sum is 37/120. The middle rate is 1/10, so its share is (12/37) × ₹7,400 = ₹2,400.\nShortcut: Take the reciprocals of the days before dividing the money; sharing in proportion to the days themselves inverts the answer.\nExam Trap: ₹2,000 shares in proportion to 10 days alone, which gives the slowest painter the smallest share instead of the work he actually does.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77770,7 +77749,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Key Concept: The three openings act together, so their rates add with the waste pipe's rate entered negatively.\nStep-by-Step Solution: 1/10 + 1/15 = 1/6, and the net rate is 1/12, so the waste pipe removes 1/12 of the cistern a minute and empties it in 12 minutes. At 2 gallons a minute that is 24 gallons.\nShortcut: Subtract the observed net rate from the filling rate to isolate the leak, then multiply by the leak's emptying time.\nExam Trap: 12 gallons uses the fill time rather than the emptying time, which is half the capacity.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77807,7 +77786,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Equating 5 men to 9 women converts the mixed crew into a single unit, after which the total work divides cleanly.\nStep-by-Step Solution: In women-days the wall is 9 × 19 = 171. One man is 9/5 of a woman, so the crew is 27/5 + 6 = 57/5 women and needs 171 ÷ (57/5) = 15 days.\nShortcut: Convert to one unit before adding the crew, and keep the conversion as a fraction rather than a decimal.\nExam Trap: 19 days ignores that the crew differs from either of the two stated, and counting 9 people ignores that men and women are not interchangeable.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -77865,7 +77844,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: The two records fix the ratio of a child's rate to a woman's, which then converts the mixed crew to one unit.\nStep-by-Step Solution: The order is 70 woman-days, and since 10 children equal 5 women, one child is half a woman. The crew is worth 5 + 10 × 0.5 = 10 women, so the order takes 7 days.\nShortcut: Get the child-to-woman ratio from the two records, then convert the crew before dividing the total work.\nExam Trap: 10 days counts the 15 people as interchangeable, which overstates the crew by half.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -81538,11 +81517,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Study the following information and answer the question.\nE sits at the left end. A does not sit at either end. D sits immediately next to E. B sits at the right end. C sits two places away from B.\n\nWho sits at position 2 from the left?",
       "options": [
         "C",
-        "D",
+        "B",
         "A",
-        "B"
+        "D"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Only one seating order satisfies every clue: E - D - C - A - B.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "section": "lr",
@@ -81609,12 +81588,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Study the following information and answer the question.\nA sits at the left end. B sits immediately next to A. C does not sit at either end. D sits at the right end. E sits two places away from D.\n\nWho sits at the extreme right?",
       "options": [
-        "A",
+        "D",
         "B",
         "C",
-        "D"
+        "A"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Only one seating order satisfies every clue: A - B - E - C - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "section": "lr",
@@ -81681,12 +81660,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Study the following information and answer the question.\nA sits at the left end. C sits immediately next to E. B sits at the right end. E sits immediately next to A. D sits two places away from E.\n\nWho sits immediately to the right of E?",
       "options": [
-        "B",
-        "A",
         "C",
+        "A",
+        "B",
         "D"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Only one seating order satisfies every clue: A - E - C - D - B.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "section": "lr",
@@ -81700,11 +81679,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Study the following information and answer the question.\nB sits at the left end. D does not sit at either end. E sits immediately next to F. C sits two places away from F. F sits at the right end. A sits immediately next to B.\n\nWho sits at position 4 from the left?",
       "options": [
         "A",
-        "C",
+        "D",
         "B",
-        "D"
+        "C"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Only one seating order satisfies every clue: B - A - D - C - E - F.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "section": "lr",
@@ -81826,11 +81805,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Study the following information and answer the question.\nE sits at the left end. B sits two places away from D. D sits immediately next to E. C sits at the right end. A does not sit at either end.\n\nWho sits at the extreme right?",
       "options": [
         "A",
-        "C",
         "B",
+        "C",
         "D"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Only one seating order satisfies every clue: E - D - A - B - C.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "section": "lr",
@@ -82176,7 +82155,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "In the given pair, the first is the instrument for the second.\nA pen is the tool with which one writes, as a knife is the tool with which one cuts. A book is read but is not the instrument; a song is sung, not an instrument of singing; a car is driven and is close, but the driver is not using the car to drive the car.\nState the relationship in one short sentence before reading the options.",
       "shortcut": "Say the relationship out loud in one sentence, then test each option against that sentence.",
       "section": "lr",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "trap": "Name the relationship in a sentence before looking at the choices; a pair sharing the topic but not the relation is the decoy."
     },
     "roh-lr-analogy-5": {
@@ -82374,7 +82353,7 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "The letters move by 1 forward, then 2 back, then 1 forward again: G becomes H, R becomes P, and A becomes B, which fixes the direction as well as the size.\nEncoding LIGHT letter by letter gives MGHFU. Reading the rule from one letter only -- as a plain forward shift -- produces one of the other options.",
       "shortcut": "Test the shift on the first and last letters of the example before encoding the whole word.",
       "section": "lr",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "trap": "Work out the shift on one letter position at a time; applying the whole-word rule backwards is the common error."
     },
     "roh-lr-coding-8": {
@@ -83108,7 +83087,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Key Concept: Each pair gives the sum of two rates; adding all three pair-rates counts each mason twice, so half of that total is the rate of all three together.\nStep-by-Step Solution: The pair rates are 1/12, 1/15 and 1/20, summing to 1/5. Halving gives the three together at 1/10. Then A alone is 1/10 − 1/15 = 1/30, so A takes 30 days.\nShortcut: Add the three pair rates, halve, and subtract the pair that excludes the mason you want.\nExam Trap: 60 days subtracts in the wrong order and takes the reciprocal of the negative. 20 days is A and C's pair read as A alone.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -83192,7 +83171,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Key Concept: Downstream speed is boat plus current and upstream is boat minus current, so the current is half their difference.\nStep-by-Step Solution: Downstream 36/3 = 12 km/h and upstream 24/4 = 6 km/h, so the current is (12 − 6)/2 = 3 km/h.\nShortcut: Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.\nExam Trap: 6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed.",
       "section": "QA",
-      "difficulty": "Hard",
+      "difficulty": "IIM Indore focus · Advanced",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
       ],
@@ -86107,7 +86086,7 @@ window.ORBIT_MOCK_DATA = {
             "roh-lr-ranking-4",
             "roh3-lr-39",
             "roh-lr-cubes-6",
-            "roh1-lr-40",
+            "roh-lr-cubes-5",
             "roh-lr-blood-8",
             "roh2-lr-32",
             "roh1-lr-34",
@@ -86127,6 +86106,11 @@ window.ORBIT_MOCK_DATA = {
             "roh-lr-series-6",
             "roh1-lr-21",
             "roh3-lr-18",
+            "roh2-lr-14",
+            "roh3-lr-12",
+            "roh1-lr-12",
+            "roh2-lr-13",
+            "roh1-lr-11",
             "roh-lr-arrangement-30",
             "roh-lr-arrangement-35",
             "roh-lr-arrangement-39",
@@ -86138,12 +86122,7 @@ window.ORBIT_MOCK_DATA = {
             "roh-lr-arrangement-7",
             "roh-lr-arrangement-3",
             "roh-lr-arrangement-43",
-            "roh-lr-arrangement-36",
-            "cr-06-06",
-            "cr-03-10",
-            "roh3-lr-12",
-            "cr-09-02",
-            "cr-03-03"
+            "roh-lr-arrangement-36"
           ]
         },
         {
@@ -86306,7 +86285,12 @@ window.ORBIT_MOCK_DATA = {
             "roh2-lr-20",
             "roh-lr-series-8",
             "roh2-lr-21",
-            "roh2-lr-18",
+            "roh3-lr-19",
+            "roh1-lr-16",
+            "roh3-lr-14",
+            "roh1-lr-15",
+            "roh3-lr-16",
+            "roh3-lr-11",
             "roh-lr-arrangement-32",
             "roh-lr-arrangement-37",
             "roh-lr-arrangement-42",
@@ -86318,12 +86302,7 @@ window.ORBIT_MOCK_DATA = {
             "roh-lr-arrangement-6",
             "roh-lr-arrangement-2",
             "roh-lr-arrangement-41",
-            "roh-lr-arrangement-33",
-            "roh2-lr-14",
-            "cr-04-05",
-            "cr-01-04",
-            "roh3-lr-13",
-            "roh2-lr-12"
+            "roh-lr-arrangement-33"
           ]
         },
         {
@@ -86399,7 +86378,7 @@ window.ORBIT_MOCK_DATA = {
       "sourceIds": [
         "rohtak"
       ],
-      "difficulty": "Exam standard · measured above the 2025/26 Rohtak papers (hard share QA 42.5% / LR 32.5% / VARC 12.5%; the real papers run 22% / 26% / 12%)",
+      "difficulty": "Exam standard · measured above the 2025/26 Rohtak papers (hard share QA 45.0% / LR 32.5% / VARC 12.5%; the real papers run 22% / 26% / 12%)",
       "blueprint": {
         "qa": "40 MCQs, arithmetic-led (percentages, profit & loss, SI-CI, ratio, time & work, TSD, mixtures, mensuration) with a short algebra, geometry and number-system tail. No DI: on Rohtak that sits in LR.",
         "lr": "40 MCQs: arrangements and critical reasoning carry the section, then series, analogy, syllogisms, coding, blood relations, directions, clocks and calendars, ranking, cubes and symbol substitution.",
@@ -86450,7 +86429,7 @@ window.ORBIT_MOCK_DATA = {
             "sec-qa-m6-q11",
             "sec-qa-m6-q13",
             "sec-qa-m2-q04",
-            "sec-qa-m6-q26",
+            "sec-qa-m1-q04",
             "sec-qa-m2-q18",
             "sec-qa-m1-q25",
             "int2-mcq-10"
@@ -86466,18 +86445,18 @@ window.ORBIT_MOCK_DATA = {
           "questionIds": [
             "roh-lr-ranking-8",
             "roh1-lr-39",
-            "roh-lr-cubes-5",
+            "roh-lr-cubes-3",
             "roh-lr-cubes-7",
             "roh-lr-blood-2",
             "roh1-lr-32",
             "roh3-lr-34",
             "roh-lr-direction-5",
-            "roh-lr-coding-7",
+            "roh3-lr-22",
             "roh1-lr-30",
             "roh-lr-syllogism-6",
             "roh2-lr-27",
             "roh1-lr-27",
-            "roh-lr-analogy-4",
+            "roh-lr-direction-7",
             "roh-lr-analogy-7",
             "roh1-lr-23",
             "roh-lr-clock-8",
@@ -86486,7 +86465,12 @@ window.ORBIT_MOCK_DATA = {
             "roh2-lr-22",
             "roh-lr-series-7",
             "roh3-lr-21",
-            "roh1-lr-18",
+            "roh3-lr-20",
+            "roh2-lr-11",
+            "roh3-lr-13",
+            "roh2-lr-12",
+            "roh2-lr-17",
+            "roh2-lr-16",
             "roh-lr-arrangement-34",
             "roh-lr-arrangement-38",
             "roh-lr-arrangement-44",
@@ -86498,12 +86482,7 @@ window.ORBIT_MOCK_DATA = {
             "roh-lr-arrangement-4",
             "roh-lr-arrangement-1",
             "roh-lr-arrangement-40",
-            "roh-lr-arrangement-31",
-            "cr-03-07",
-            "roh2-lr-11",
-            "cr-01-09",
-            "cr-01-20",
-            "roh2-lr-13"
+            "roh-lr-arrangement-31"
           ]
         },
         {

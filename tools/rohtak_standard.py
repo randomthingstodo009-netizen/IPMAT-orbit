@@ -565,7 +565,20 @@ def audit(data=None):
             cap = REFERENCE["max_hard_share"].get(sec.get("key"))
             if not ids or cap is None:
                 continue
-            hard = sum(1 for i in ids if is_hard(bank[i].get("difficulty")))
+            # Grade from the measurement, not from `bank[i]["difficulty"]`.
+            #
+            # `difficulty` is one field that several surfaces write. The Rohtak
+            # rebuild used to stamp its own Easy/Medium/Hard into the bank copy
+            # of every item it dealt, and twelve of those items are critical-
+            # reasoning shelf questions whose label belongs to that shelf
+            # ("IIM Indore standard · Critical Reasoning"), which another gate
+            # asserts. Reading the field here therefore made the Rohtak
+            # calibration reach outside the Rohtak papers and break the shelf.
+            # The label the rebuild writes is `hardness_label(item, key)`, which
+            # is a pure function of the item, so the gate can compute the same
+            # value without anyone owning the field.
+            hard = sum(1 for i in ids
+                       if is_hard(hardness_label(bank[i], sec.get("key"))))
             share = hard / len(ids)
             lo, hi = REFERENCE["hard_share"].get(sec.get("key"), (0.0, cap))
             if share > cap:

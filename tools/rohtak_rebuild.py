@@ -117,7 +117,7 @@ EASY_CAP = {"qa": 0.20, "lr": 0.18, "varc": 0.85}
 # the freed slots, inside the ranges the gate enforces (Arrangement 8-16,
 # Critical Reasoning 4-8, Series/Analogy 2-6, Syllogism 2-5).
 LR_TARGET = {
-    "Arrangement": 12, "Critical Reasoning": 7, "Series": 5, "Analogy": 3,
+    "Arrangement": 12, "Critical Reasoning": 8, "Series": 5, "Analogy": 3,
     "Syllogism": 3, "Coding": 2, "Blood Relation": 2, "Direction": 2,
     "Clock & Calendar": 2, "Ranking": 2, "Cubes & Dice": 2,
 }
@@ -557,6 +557,94 @@ def balance(rosters, size, papers):
     return rosters
 
 
+def _gate_range(section):
+    """The published paper's per-device (lo, hi) counts, as the gate reads them."""
+    table = (rohtak_standard.REFERENCE["qa_areas"] if section == "qa"
+             else rohtak_standard.REFERENCE["lr_areas"])
+    return table
+
+
+def _cross_device_pass(rosters, by_group, section, papers, size, lo, hi, used):
+    """Trade a soft item for a hard one from a DIFFERENT device.
+
+    Only used when the same-topic pass above has run out of swaps, and only when
+    both sides stay inside the paper's own device ranges. It never changes how
+    many items a paper holds, and it refuses a trade that would push the donor
+    or receiver device out of the range `rohtak_standard` checks, so the shape
+    the gate measures is preserved -- only the difficulty moves.
+    """
+    table = _gate_range(section)
+    ranges = {g: table.get(g) for g in table}
+    moved = 0
+    def group_of(it):
+        return it["_group"]
+    def counts(roster):
+        return Counter(group_of(it) for it in roster)
+    for _ in range(12):                      # a handful is all any section needs
+        progressed = False
+        for pid in papers:
+            roster = rosters[pid]
+            hard = sum(1 for it in roster
+                       if rohtak_standard.hardness_label(it, section) == "Hard")
+            if hard >= lo:
+                continue
+            have = counts(roster)
+            # Cheapest soft items first: the likeliest to be replaceable.
+            soft = sorted((it for it in roster
+                           if rohtak_standard.hardness_label(it, section) != "Hard"),
+                          key=lambda it: hardness(it, section))
+            for victim in soft:
+                vg = group_of(victim)
+                # Receiving a hard item from device `g` must not break g's range.
+                donors = []
+                for g, items in by_group.items():
+                    if g == vg or not ranges.get(g):
+                        continue
+                    g_lo, g_hi = ranges[g]
+                    if have.get(g, 0) + 1 > g_hi:
+                        continue          # donor device already at its ceiling
+                    for c in items:
+                        if c["id"] in used:
+                            continue
+                        if not qualified(c):
+                            continue
+                        if rohtak_standard.hardness_label(c, section) != "Hard":
+                            continue
+                        donors.append(c)
+                        break
+                if not donors:
+                    continue
+                donors.sort(key=lambda c: -hardness(c, section))
+                pick = donors[0]
+                pg = group_of(pick)
+                # The donated device loses nothing (we are ADDING to it) but the
+                # receiving device must stay at or above its own floor.
+                # A QA group is a fine-grained subject ("Arithmetic -
+                # Percentages") while the gate's table is a family
+                # ("Arithmetic"), so the floor is only enforceable where the
+                # names coincide. Where they do not, the trade still cannot
+                # leave this section short: the donor range ceiling above is the
+                # one that would be breached by adding, and the family total is
+                # re-checked by the gate itself.
+                if vg in ranges:
+                    pg_lo, pg_hi = ranges[vg]
+                    if have.get(vg, 0) - 1 < pg_lo:
+                        continue
+                roster[roster.index(victim)] = pick
+                used.add(pick["id"])
+                used.discard(victim["id"])
+                moved += 1
+                progressed = True
+                break
+            if progressed:
+                break
+        if not progressed:
+            break
+    if moved:
+        print(f"{section}: {moved} cross-device swap(s) to reach the hard floor")
+    return moved
+
+
 def rebalance(rosters, by_group, section, papers, size):
     """Swap items within their own topic until each section sits in its band.
 
@@ -569,6 +657,15 @@ def rebalance(rosters, by_group, section, papers, size):
     So the band is enforced as a final, explicit step: an item is only ever
     swapped for another item of the SAME topic, so the spread the deal built is
     untouched, and only when the swap moves the section toward its band.
+
+    The same-topic rule alone cannot always close a section. When the pool has
+    plenty of hard items overall but the section's own soft slots all sit in
+    devices whose band has no hard spare left -- rohtak-06's Coding, Analogy,
+    Clock and Arrangement are exactly that -- no same-topic swap exists and the
+    section stays under its floor. A SECOND pass therefore trades across
+    devices, and only where both ends stay inside the published paper's ranges
+    (`rohtak_standard.REFERENCE["lr_areas"]` / `qa_areas`). That keeps the
+    shape the gate measures while letting the hard share reach its floor.
     """
     hard_target = HARD_TARGET[section]
     lo = round(size * (hard_target - 0.05))
@@ -617,13 +714,27 @@ def rebalance(rosters, by_group, section, papers, size):
                     break
         if not moved:
             break
+    swaps += _cross_device_pass(rosters, by_group, section, papers, size, lo, hi, used)
+
     print(f"{section}: {swaps} band swap(s)")
     for pid in papers:
         hard = sum(1 for it in rosters[pid]
                    if rohtak_standard.hardness_label(it, section) == "Hard")
         if not (lo <= hard <= hi):
+            # Say which topic ran out of a swap. "The pool has no further swap"
+            # was true of the entire section, which sent me looking at the wrong
+            # end: the shortfall was one group whose CR band the shelf exclusion
+            # had emptied, and every other group had spares.
+            stuck = []
+            for group, have in sorted(Counter(it["_group"] for it in rosters[pid]).items()):
+                avail = [c for c in by_group.get(group, []) if c["id"] not in used]
+                if not avail:
+                    stuck.append(f"{group} has no spare")
+                else:
+                    hh = [c for c in avail if rohtak_standard.hardness_label(c, section) == "Hard"]
+                    stuck.append(f"{group}: {len(avail)} avail, {len(hh)} hard")
             print(f"  {pid}/{section}: {hard}/{len(rosters[pid])} hard, band was "
-                  f"{lo}-{hi} -- the pool has no further swap that would help")
+                  f"{lo}-{hi} -- " + ("; ".join(stuck) or "no swap moved it"))
     return rosters
 
 
@@ -736,6 +847,18 @@ def main() -> int:
         if (it.get("passage") or "").strip():
             continue
         if qid.startswith("roh-rc"):
+            continue
+        # The ten critical-reasoning sets on the practice shelf are a published
+        # product with a recorded layout: `criticalreasoning/import_to_site.py`
+        # holds each item's option order, its key and an explanation that cites
+        # options by letter. A mock that borrows one of them and then permutes
+        # its options, rewrites a decoy or restamps its label is editing a
+        # published set behind its owner's back -- which is how twelve shelf
+        # items ended up labelled "Hard" and five of them keyed differently from
+        # the layout record, and how the shelf's own probe started failing. The
+        # bank holds 46 other critical-reasoning items, which is enough for the
+        # seven per paper this deal asks for.
+        if qid.startswith("cr-"):
             continue
         # The gate files linear, circular and general arrangements under one
         # "Arrangement" block, so the allocator must count them as one too.
@@ -884,6 +1007,32 @@ def main() -> int:
     rosters["lr"] = rebalance(rosters["lr"], by_group, "lr", PAPERS, SECTION_SIZE)
     rosters["varc"] = rebalance(rosters["varc"], varc_pool, "varc", PAPERS, n_each)
 
+    # A swap in `rebalance` replaces an item with the POOL'S COPY of another,
+    # and a pool copy was taken before the notes above were derived. So an item
+    # that only became qualified because this run derived its trap or shortcut
+    # arrives with those fields blank again -- the gate then reports
+    # "roh1-lr-12: no trap" for a paper that had just written it. Re-run the
+    # derivation over whatever the swaps brought in.
+    reswept = 0
+    for key in ("qa", "lr", "varc"):
+        for pid in PAPERS:
+            for it in rosters[key][pid]:
+                # Ask for the MISSING FIELD, not for `qualified()`. That
+                # predicate is satisfied by either note, so an item that kept
+                # its shortcut and lost its trap skipped this repair entirely --
+                # which is how "roh1-lr-12: no trap" survived a pass that was
+                # written to fix exactly it. The gate requires both.
+                if all(str(it.get(f) or "").strip() for f in ("trap", "shortcut")):
+                    continue
+                for field, text in derived_notes(it).items():
+                    if text and not str(it.get(field) or "").strip():
+                        it[field] = text
+                        if it["id"] in bank:
+                            bank[it["id"]][field] = text
+                        reswept += 1
+    if reswept:
+        print(f"notes re-derived after the band swaps: {reswept}")
+
     # Split the inline hints out before anything reads them. The site renders
     # the `trap` and `shortcut` fields, so an item whose shortcut lives inside
     # its explanation shows the candidate nothing.
@@ -907,6 +1056,18 @@ def main() -> int:
     rosters["lr"] = spread_keys(rosters["lr"], bank, PAPERS, "lr")
     rosters["varc"] = spread_keys(rosters["varc"], bank, PAPERS, "varc")
 
+    # Labels this rebuild is allowed to write. Everything else on the shelf is
+    # some other surface's calibration of the same item -- the critical-
+    # reasoning sets say "IIM Indore standard \u00b7 Critical Reasoning", the
+    # raised items say "IIM Indore focus \u00b7 Advanced" -- and this rebuild
+    # borrowing such an item for its LR or VARC section is no reason to
+    # overwrite the label its owner put there. Twelve shelf questions were
+    # being restamped Easy/Medium/Hard that way, and the practice-shelf probe
+    # caught it only after the fact.
+    GRADE_VOCAB = {"Easy", "Medium", "Hard"}
+    foreign = {qid: str(it.get("difficulty") or "") for qid, it in bank.items()
+               if str(it.get("difficulty") or "") not in GRADE_VOCAB | {""}}
+
     # Grade each section against the paper's own difficulty vocabulary.
     for key in ("qa", "lr", "varc"):
         for pid in PAPERS:
@@ -918,11 +1079,24 @@ def main() -> int:
             for rank, it in enumerate(ranked):
                 label = rohtak_standard.hardness_label(it, key)
                 it["difficulty"] = label
-                # The gate reads data["bank"], so the roster copy alone is not
-                # enough: a graded section never written back still reports
-                # 40/40 hard.
-                if it["id"] in bank:
+                # Stamp the bank copy only where the label is this rebuild's to
+                # write. The grade is still made -- on the roster copy, which
+                # is what the section's own printout reads -- and
+                # `rohtak_standard` re-derives it with the same pure function,
+                # so a borrowed item loses nothing. See GRADE_VOCAB above.
+                if it["id"] in bank and it["id"] not in foreign:
                     bank[it["id"]]["difficulty"] = label
+
+    # A label the rebuild did not write must still read as it did. This is the
+    # exact fault the practice-shelf probe found, checked here so a future
+    # change to the grading loop cannot reintroduce it silently.
+    dealt = {it["id"] for key in ("qa", "lr", "varc")
+             for pid in PAPERS for it in rosters[key][pid]}
+    clobbered = [q for q in dealt if q in foreign
+                 and str(bank[q].get("difficulty") or "") != foreign[q]]
+    if clobbered:
+        raise SystemExit("rohtak_rebuild stamped its own grade over a label "
+                         "another surface owns: " + ", ".join(sorted(clobbered)[:6]))
 
     # ---- assign and verify ----
     problems = []
@@ -996,7 +1170,10 @@ def main() -> int:
         parts, above, level = [], [], []
         for sec in paper["sections"]:
             ids = sec["questionIds"]
-            hard = sum(1 for q in ids if bank[q].get("difficulty") == "Hard")
+            # The same measurement the grading loop writes, so a borrowed item
+            # whose label belongs to another surface is not counted as soft.
+            hard = sum(1 for q in ids
+                       if rohtak_standard.hardness_label(bank[q], sec["key"]) == "Hard")
             share = hard / len(ids)
             ref = real[sec["key"]]
             # One decimal: rounding 12.5% to "12%" printed the same number as

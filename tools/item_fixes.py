@@ -1784,37 +1784,6 @@ FIXES_LATE.update({
     },
 })
 
-# ================================================================== #
-# Six critical-reasoning items whose keyed option was the full explanation
-# while the three distractors were one-line throwaways. Measured against the
-# others the key ran 1.5x to 1.9x longer, so a candidate could score by
-# picking the longest option without reading the argument. The key text is
-# untouched -- it is the correct answer and was written first; the three
-# decoys are rewritten to comparable weight so length carries no signal.
-# ================================================================== #
-FIXES_LATE.update({
-    "cr-06-06": {"options": ["Online orders are small and are delivered individually, so the delivery and packaging cost per rupee of sales is far higher than in stores, and the migrating customers took their high-margin store purchases with them.", "Online prices are set to match store prices exactly, so the channel attracts customers who would have paid the same amount at a store counter.", "The retailer opened several new stores during the year, extending its reach into two regions it had not previously served.", "Online customers return fewer items than store customers do, which the operations team reads as a sign that its sizing guidance has improved."]},
-    "cr-03-10": {"options": ["The number of households in the country fell slightly over the decade, as the population aged and adult children increasingly stayed in the family home.", "The government spent more on housing than the previous administration did, funding a programme of grants to first-time buyers.", "House prices rose faster than average incomes over the decade, particularly in the largest cities.", "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share."]},
-    "cr-09-02": {"options": ["The larger, longer study is better able to separate the effect from confounding and chance, so reporting only the first study's larger figure gives the impression of a stronger finding than the evidence supports.", "Surveys of this kind are always unreliable, and no newspaper should report their findings at all.", "The first study was published earlier in the year, and the newspaper prefers to report findings as soon as they appear.", "The second study's authors are better known in the field, and their institution has a longer record of funding in the area."]},
-    "cr-03-03": {"options": ["A small number of very senior employees received large increases, which raised the mean far more than the typical employee's rise.", "The union counted only employees who are members of the union, while the firm counts every person on its payroll.", "The firm made an arithmetic error when it computed the average and has since corrected the figure.", "The firm hired many new employees during the year at higher starting salaries than existing staff."]},
-    # The key here is a long disjunctive sentence, so its decoys have to be
-    # substantial too -- at 1.9x the longest of them, length still gave the
-    # answer away. The decoys are now full sentences of comparable weight.
-    "cr-04-05": {"options": [
-        "Either employers absorbed the increase, passed it on in prices, or made "
-        "offsetting savings elsewhere, since the same number of people are "
-        "working fewer total hours at higher hourly pay is not the pattern shown.",
-        "Raising the minimum wage never reduces employment in any sector, and "
-        "this episode confirms that general rule for all low-wage labour markets.",
-        "Workers in the covered sectors now earn more per hour than workers in "
-        "the sectors the minimum wage does not reach, which narrows the gap "
-        "between the two groups over the course of the year.",
-        "The policy had no economic effect at all, since employment in the "
-        "covered sectors did not change and average hourly earnings moved only "
-        "as far as the wage floor itself required them to."]},
-    "cr-03-07": {"options": ["The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.", "Some patients in the placebo group also improved during the trial, which suggests the placebo was partly effective.", "The trial did not last long enough to establish whether the improvement persists after the drug is stopped.", "Pain scores are subjective, and patients may have reported improvements because they expected them."]},
-})
-
 # A shallow dict merge is not enough: the same id can appear in both dicts, one
 # carrying the balanced options and the other a rewritten shortcut, and a plain
 # update would throw the first away. Merge per id, field by field.
