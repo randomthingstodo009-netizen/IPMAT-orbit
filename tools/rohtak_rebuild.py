@@ -707,7 +707,10 @@ def main() -> int:
             hard = sum(1 for q in ids if bank[q].get("difficulty") == "Hard")
             share = hard / len(ids)
             ref = real[sec["key"]]
-            parts.append(f"{sec['short']} {share:.0%}")
+            # One decimal: rounding 12.5% to "12%" printed the same number as
+            # the real paper's 12% in the one sentence that exists to say which
+            # of the two is higher.
+            parts.append(f"{sec['short']} {share:.1%}")
             (above if share > ref else level).append(sec["short"])
         # Say what is true of THIS paper. Claiming "above the paper" on a
         # section that came out at the paper's own rate is the same species of
