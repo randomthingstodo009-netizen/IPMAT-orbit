@@ -86,10 +86,35 @@ ARITHMETIC_KEY_WORDS = (
     "arithmetic",
 )
 
+# Algebra. Which topics belong here is not obvious: "Sets" is counting, which is
+# combinatorial, and sits with Permutation & Combination rather than with
+# quadratics. Matrices, determinants and trigonometry are examined algebra but
+# are taught as separate chapters, so they are kept apart too. The line drawn
+# here is "the algebra IPMAT actually asks", and every arithmetic-family label is
+# accounted for by one section or the other -- `verify()` fails on an orphan.
+ALGEBRA_KEY_WORDS = (
+    "logarithm", "sequences and series", "progression", "quadratic",
+    "polynomial", "functions", "inequalit", "modulus", "binomial",
+    "linear equations", "indices", "factorisation", "rational functions",
+    "algebra",
+)
+
+# Keys that LOOK like they belong to a section but do not. "Logical Sequence"
+# is a verbal ordering question, not a series; matching on the bare word
+# "sequence" filed five Rohtak verbal questions under Algebra.
+NOT_ALGEBRA = {"logical sequence", "series completion"}
+
 
 def is_arithmetic_key(key):
     """Is this normalised topic key an arithmetic topic?"""
     return any(word in str(key) for word in ARITHMETIC_KEY_WORDS)
+
+
+def is_algebra_key(key):
+    """Is this normalised topic key an algebra topic?"""
+    if str(key) in NOT_ALGEBRA:
+        return False
+    return any(word in str(key) for word in ALGEBRA_KEY_WORDS)
 
 
 def topic_key(label):
@@ -132,6 +157,36 @@ KEY_FOLDS = {
     "hcf and lcm": "hcf lcm",
     "clocks and calendar": "clocks and calendar",
     "clock and calendar": "clocks and calendar",
+    # Algebra. The bank spells these several ways in the 2026 paper and the
+    # Rohtak papers in particular.
+    "progression and series": "sequences and series",
+    "progressions": "sequences and series",
+    "progression": "sequences and series",
+    "sequences series": "sequences and series",
+    "sequences and series": "sequences and series",
+    "progressions infinite gp": "sequences and series",
+    "quadratic equations": "quadratic equations",
+    "quadratic equation": "quadratic equations",
+    "polynomials": "polynomials",
+    "polynomial": "polynomials",
+    "functions": "functions",
+    "functions and graphs": "functions",
+    "function": "functions",
+    "logarithms": "logarithms",
+    "logarithm": "logarithms",
+    "inequalities": "inequalities",
+    "inequalities and modulus": "inequalities",
+    "inequality": "inequalities",
+    "modulus": "modulus",
+    "binomial theorem": "binomial theorem",
+    "binomial": "binomial theorem",
+    "linear equations": "linear equations",
+    "linear equation": "linear equations",
+    "indices": "indices",
+    "factorisation": "factorisation",
+    "rational functions": "rational functions",
+    "rational function": "rational functions",
+    "algebra": "algebra",
 }
 
 # One topic -> the normalised keys that belong to it. A topic can own several
@@ -188,6 +243,86 @@ ARITHMETIC_TOPICS = OrderedDict([
         "keys": ["clocks and calendar"],
     }),
 ])
+
+# Algebra, topic by topic. Same shape as ARITHMETIC_TOPICS: the bank's label
+# family per topic, folded onto normalised keys.
+ALGEBRA_TOPICS = OrderedDict([
+    ("Logarithms", {
+        "blurb": "Laws of logs, change of base, and log equations that have to "
+                 "be converted before they can be solved.",
+        "keys": ["logarithms"],
+    }),
+    ("Sequences & Series", {
+        "blurb": "APs and GPs, the terms they share, and sums to n or to "
+                 "infinity.",
+        "keys": ["sequences and series"],
+    }),
+    ("Quadratic Equations", {
+        "blurb": "Roots, the discriminant, and the sum and product of roots.",
+        "keys": ["quadratic equations"],
+    }),
+    ("Polynomials", {
+        "blurb": "Remainder and factor theorems, and the behaviour of higher "
+                 "degree expressions.",
+        "keys": ["polynomials"],
+    }),
+    ("Functions & Graphs", {
+        "blurb": "Domain and range, composition, and reading a function off its "
+                 "graph.",
+        "keys": ["functions", "rational functions"],
+    }),
+    ("Inequalities & Modulus", {
+        "blurb": "Solving inequalities, and modulus as distance on the number "
+                 "line.",
+        "keys": ["inequalities", "modulus"],
+    }),
+    ("Binomial Theorem", {
+        "blurb": "General term, a particular coefficient, and the middle term.",
+        "keys": ["binomial theorem"],
+    }),
+    ("Linear Equations", {
+        "blurb": "Systems in two or three unknowns, and the conditions for a "
+                 "unique, none or infinite solution set.",
+        "keys": ["linear equations"],
+    }),
+    ("Indices & Surds", {
+        "blurb": "Powers, roots, and simplifying surds.",
+        "keys": ["indices"],
+    }),
+    ("Factorisation", {
+        "blurb": "Splitting an expression, and the identities that do it.",
+        "keys": ["factorisation"],
+    }),
+    # The bank uses the bare label "Algebra" for a question it could not file
+    # more finely. It is a real previous-year question, so it gets a set rather
+    # than being dropped -- the one thing this shelf must not do.
+    ("General Algebra", {
+        "blurb": "Algebra questions the paper filed without a finer topic.",
+        "keys": ["algebra"],
+    }),
+])
+
+# The sections a student browses. Each is a separate shelf with its own
+# institutes, so Arithmetic and Algebra never share a card.
+SECTIONS = OrderedDict([
+    ("arithmetic", {"label": "Arithmetic", "topics": ARITHMETIC_TOPICS,
+                    "is_key": is_arithmetic_key}),
+    ("algebra", {"label": "Algebra", "topics": ALGEBRA_TOPICS,
+                 "is_key": is_algebra_key}),
+])
+
+
+def section_of_key(key):
+    """Which section a normalised topic key belongs to, or None."""
+    for name, spec in SECTIONS.items():
+        if spec["is_key"](key):
+            return name
+    return None
+
+
+def topics_for(section):
+    return SECTIONS[section]["topics"]
+
 
 # Questions that genuinely need TWO topics, so they appear in both sets.
 #
@@ -371,8 +506,8 @@ def institute_of(paper):
     return "other"
 
 
-def build_sets(data, institute=None):
-    """Sets for each topic, per institute.
+def build_sets(data, institute=None, section="arithmetic"):
+    """Sets for each topic in a section, per institute.
 
     Indore and Rohtak are kept apart on purpose: they are different exams with
     different marking and difficulty, and pooling them would let a student think
@@ -381,7 +516,7 @@ def build_sets(data, institute=None):
     """
     by_topic = collect(data)
     sets = []
-    for topic, spec in ARITHMETIC_TOPICS.items():
+    for topic, spec in topics_for(section).items():
         rows = []
         for key in spec["keys"]:
             rows.extend(by_topic.get(key, []))
@@ -425,6 +560,7 @@ def build_sets(data, institute=None):
                 sets.append({
                     "topic": topic,
                     "spec": spec,
+                    "section": section,
                     "institute": inst,
                     "part": index,
                     "parts": len(parts),
@@ -443,6 +579,8 @@ def make_item(set_spec):
     ids = set_spec["ids"]
     n = len(ids)
     inst = set_spec["institute"]
+    section = set_spec.get("section", "arithmetic")
+    section_slug = section[:3]
     part, parts = set_spec["part"], set_spec["parts"]
     papers = OrderedDict()
     for paper, qid in set_spec["sources"]:
@@ -460,14 +598,15 @@ def make_item(set_spec):
         title += f" — Set {part}"
     title += f" — {n} previous-year question{'s' if n != 1 else ''}"
     return {
-        "id": ("topic-mock-" + inst + "-" +
+        "id": ("topic-mock-" + section_slug + "-" + inst + "-" +
                re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-") +
                (f"-set-{part}" if parts > 1 else "")),
         "kind": "topicmock",
         "title": title,
         "subject": "QA",
         "category": "QA",
-        "subcategory": "Arithmetic",
+        "subcategory": SECTIONS[section]["label"],
+        "section": section,
         "subtopicGroup": topic,
         "topicMock": {"institute": inst, "part": part, "parts": parts,
                       "topic": topic},
@@ -508,12 +647,20 @@ def make_item(set_spec):
 
 
 def build_shelves(data):
-    """The stored shelves, one per institute: {institute: [set, ...]}."""
+    """{section: {institute: [set, ...]}} -- one shelf per section per institute.
+
+    Arithmetic and Algebra are separate shelves rather than one long list, so a
+    student browsing Algebra never scrolls past Percentages to reach Logarithms.
+    """
     shelves = OrderedDict()
-    for inst in INSTITUTE_LABEL:
-        items = [make_item(s) for s in build_sets(data, inst)]
-        if items:
-            shelves[inst] = items
+    for section in SECTIONS:
+        per_inst = OrderedDict()
+        for inst in INSTITUTE_LABEL:
+            items = [make_item(s) for s in build_sets(data, inst, section)]
+            if items:
+                per_inst[inst] = items
+        if per_inst:
+            shelves[section] = per_inst
     return shelves
 
 
@@ -537,20 +684,21 @@ def apply(data):
     shelves = build_shelves(data)
     data["topicMocks"] = {
         "shelves": shelves,
+        "sections": [{"id": k, "label": v["label"]} for k, v in SECTIONS.items()],
         "note": (
-            "Every genuine previous-year question this bank holds on one "
-            "arithmetic topic, with the paper and year printed against each "
-            "question. Indore and Rohtak are kept apart because they are "
-            "different exams; a topic with more than 30 questions is split into "
-            "numbered sets. No JIPMAT, IIM Bangalore or IIM Kozhikode "
-            "previous-year papers are held here, so none are claimed."
+            "Every genuine previous-year question this bank holds on one topic, "
+            "with the paper and year printed against each question. Indore and "
+            "Rohtak are kept apart because they are different exams; a topic "
+            "with more than 30 questions is split into numbered sets. A question "
+            "that genuinely needs two topics appears in both. No JIPMAT, IIM "
+            "Bangalore or IIM Kozhikode previous-year papers are held here, so "
+            "none are claimed."
         ),
     }
     groups = qa_entry(data)["groups"]
-    before = len(groups)
     groups[:] = [g for g in groups
                  if not str(g.get("group") or "").startswith("Topic Mocks")]
-    return sum(len(v) for v in shelves.values())
+    return sum(len(v) for per in shelves.values() for v in per.values())
 
 
 # --------------------------------------------------------------------------- #
@@ -558,12 +706,22 @@ def apply(data):
 # --------------------------------------------------------------------------- #
 
 def all_sets(data):
-    """Every set on every institute shelf, flattened."""
+    """Every set on every shelf, flattened to (institute, set)."""
     out = []
-    for inst, items in ((data.get("topicMocks") or {}).get("shelves") or {}).items():
-        for set_obj in items:
-            out.append((inst, set_obj))
+    shelves = (data.get("topicMocks") or {}).get("shelves") or {}
+    for section, per_inst in shelves.items():
+        for inst, items in per_inst.items():
+            for set_obj in items:
+                out.append((inst, set_obj))
     return out
+
+
+def all_shelves(data):
+    """(section, institute, [set]) for every shelf that exists."""
+    shelves = (data.get("topicMocks") or {}).get("shelves") or {}
+    for section, per_inst in shelves.items():
+        for inst, items in per_inst.items():
+            yield section, inst, items
 
 
 def verify(data):
@@ -681,22 +839,24 @@ def verify(data):
     claimed = set()
     for spec in ARITHMETIC_TOPICS.values():
         claimed.update(spec["keys"])
+    claimed = set()
+    for spec in SECTIONS.values():
+        for tspec in spec["topics"].values():
+            claimed.update(tspec["keys"])
     for key, rows in by_topic.items():
-        # Scoped to ARITHMETIC, on purpose. This phase builds the arithmetic
-        # shelves only; geometry, algebra, DI and the verbal topics have their
-        # own previous-year questions and no set yet, and flagging them would
-        # make this check cry wolf on every build until those phases land.
-        # Within arithmetic, an unclaimed key means real questions are missing
-        # from the shelf -- the check that caught the compound-interest and
-        # speed-distance spellings.
+        # Within a section that HAS a shelf, an unclaimed key means real
+        # questions are missing -- the check that caught the compound-interest
+        # and speed-distance spellings. Sections with no shelf yet (geometry,
+        # number system, modern maths, DI, verbal) are simply not this
+        # feature's business, and flagging them would cry wolf on every build.
         if not key or key in claimed or key in UNCLASSIFIED_LABELS:
             continue
-        if not is_arithmetic_key(key):
+        if section_of_key(key) is None:
             continue
         problems.append(
-            f"arithmetic topic key {key!r} has {len(rows)} previous-year "
-            f"question(s) and belongs to no topic mock -- add it to "
-            f"ARITHMETIC_TOPICS or to KEY_FOLDS")
+            f"{section_of_key(key)} topic key {key!r} has {len(rows)} "
+            f"previous-year question(s) and belongs to no topic mock -- add it "
+            f"to that section's topic list or to KEY_FOLDS")
 
     # 5b. Cross-listed questions are on both shelves, and the listing is real.
     on_shelf = {}
@@ -722,7 +882,8 @@ def verify(data):
                     f"on that shelf -- so a student revising it would miss it")
 
     # 6. Every question the shelves COULD hold, and should, is on them.
-    for topic, spec in ARITHMETIC_TOPICS.items():
+    for topic, spec in [(t, sp) for name in SECTIONS
+                        for t, sp in SECTIONS[name]["topics"].items()]:
         want_ids = {qid for key in spec["keys"]
                     for _, _, _, qid in by_topic.get(key, [])}
         if not want_ids:
@@ -757,52 +918,55 @@ def verify(data):
 
 
 def report(data):
-    """Print what the shelves cover, per institute, so a change is visible."""
+    """Print what every shelf covers, per section and institute."""
     by_topic = collect(data)
-    sets = build_sets(data)
-    total = sum(len(x["ids"]) for x in sets)
+    total_all = 0
     print("previous-year papers: "
           + ", ".join(paper_label(p) for p in data["papers"] if is_previous_year(p)))
-    for inst in list(INSTITUTE_LABEL):
-        mine = [x for x in sets if x["institute"] == inst]
-        if not mine:
+    for section, spec in SECTIONS.items():
+        sets = build_sets(data, None, section)
+        if not sets:
+            print(f"\n{spec['label']}: no previous-year questions in this bank")
             continue
-        subtotal = sum(len(x["ids"]) for x in mine)
-        print(f"\n{INSTITUTE_LABEL[inst]} — {subtotal} previous-year "
-              f"arithmetic questions in {len(mine)} set(s)")
-        print(f"  {'topic':34s} {'set':>5s} {'qs':>4s}   papers")
-        for x in mine:
-            papers = OrderedDict()
-            for paper, qid in x["sources"]:
-                k = provenance_text(paper)
-                papers[k] = papers.get(k, 0) + 1
-            spread = ", ".join(f"{k} {v}" for k, v in papers.items())
-            label = x["topic"] + (f" (set {x['part']}/{x['parts']})"
-                                  if x["parts"] > 1 else "")
-            print(f"  {label:34s} {x['part']}/{x['parts']:<3d} {len(x['ids']):>4d}   {spread}")
-    print(f"\n  {'TOTAL':34s} {'':4s} {total:>4d}")
+        total = sum(len(x["ids"]) for x in sets)
+        total_all += total
+        print(f"\n== {spec['label']} == {total} previous-year questions "
+              f"in {len(sets)} set(s)")
+        for inst in list(INSTITUTE_LABEL):
+            mine = [x for x in sets if x["institute"] == inst]
+            if not mine:
+                continue
+            print(f"  {INSTITUTE_LABEL[inst]} — {sum(len(x['ids']) for x in mine)} "
+                  f"questions in {len(mine)} set(s)")
+            for x in mine:
+                papers = OrderedDict()
+                for paper, qid in x["sources"]:
+                    k = provenance_text(paper)
+                    papers[k] = papers.get(k, 0) + 1
+                label = x["topic"] + (f" (set {x['part']}/{x['parts']})"
+                                      if x["parts"] > 1 else "")
+                print(f"    {label:34s} {len(x['ids']):>3d}   "
+                      + ", ".join(f"{k} {v}" for k, v in papers.items()))
+    print(f"\n  {'TOTAL':34s} {total_all:>3d}")
 
     unclass = {k: len(r) for k, r in by_topic.items() if k in UNCLASSIFIED_LABELS}
     if unclass:
-        print(f"\n  not placed in any topic (bare 'Arithmetic' label, cannot be "
-              f"placed without guessing): {sum(unclass.values())} questions")
-    claimed = {k for spec in ARITHMETIC_TOPICS.values() for k in spec["keys"]}
-    # Scoped to arithmetic: the other keys are algebra, geometry, DI and the
-    # verbal topics, which have their own previous-year questions and are not
-    # this feature's business.
-    unplaced = {k for k in by_topic
-                if is_arithmetic_key(k) and k not in claimed
-                and k not in UNCLASSIFIED_LABELS}
-    print(f"  arithmetic topics with previous-year questions but no set: "
-          f"{len(unplaced)}")
-    other = len([k for k in by_topic if k and not is_arithmetic_key(k)])
-    print(f"  non-arithmetic topics held back for a later pass: {other}")
-    have = {x["topic"] for x in sets}
-    empty = [t for t in ARITHMETIC_TOPICS if t not in have]
-    if empty:
-        print("  topics these papers have no question for, so no set is "
-              "offered: " + ", ".join(empty))
-    return total
+        print(f"\n  not placed in any topic (bare 'Arithmetic' label): "
+              f"{sum(unclass.values())} questions")
+    for section, spec in SECTIONS.items():
+        claimed = {k for tspec in spec["topics"].values() for k in tspec["keys"]}
+        unplaced = {k for k in by_topic
+                    if spec["is_key"](k) and k not in claimed
+                    and k not in UNCLASSIFIED_LABELS}
+        print(f"  {spec['label']}: topics with questions but no set: {len(unplaced)}")
+        have = {x["topic"] for x in build_sets(data, None, section)}
+        empty = [t for t in spec["topics"] if t not in have]
+        if empty:
+            print(f"  {spec['label']}: topics these papers never asked, so no "
+                  f"set is offered: {', '.join(empty)}")
+    other = len({k for k in by_topic if k and section_of_key(k) is None})
+    print(f"  topics in other sections, held back for a later pass: {other}")
+    return total_all
 
 
 def main() -> int:
@@ -820,12 +984,13 @@ def main() -> int:
             return 1
         sets = all_sets(data)
         n = sum(s["questionCount"] for _, s in sets)
-        shelves = (data.get("topicMocks") or {}).get("shelves") or {}
-        split = ", ".join(f"{INSTITUTE_LABEL.get(k, k)} {len(v)}"
-                          for k, v in shelves.items())
-        print(f"topic mocks clean: {len(sets)} sets ({split}), {n} previous-year "
-              f"questions, every one traceable to a paper and filed under the "
-              f"right institute")
+        bits = []
+        for section, inst, items in all_shelves(data):
+            bits.append(f"{SECTIONS[section]['label']}/{INSTITUTE_LABEL.get(inst, inst)} "
+                        f"{len(items)}")
+        print(f"topic mocks clean: {len(sets)} sets ({', '.join(bits)}), {n} "
+              f"previous-year questions, every one traceable to a paper, filed "
+              f"under the right institute and in the right section")
         return 0
 
     n = apply(data)
