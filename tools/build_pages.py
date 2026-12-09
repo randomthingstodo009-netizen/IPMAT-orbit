@@ -225,6 +225,21 @@ def page_mock_tests(mocks, by_section, by_type):
         f'<td>{esc(", ".join(s["label"] for s in p["sections"]))}</td></tr>'
         for p in mocks['papers']
     )
+    # Topic-wise previous-year sets. These live under Mock -> Previous Year ->
+    # Topic Wise, not on the practice shelf, so they are counted here rather than
+    # in the practice totals.
+    shelves = (mocks.get('topicMocks') or {}).get('shelves') or {}
+    def topic_summary():
+        bits = []
+        for key, label in (('indore', 'IIM Indore'), ('rohtak', 'IIM Rohtak')):
+            sets = shelves.get(key) or []
+            if not sets:
+                continue
+            qs = sum(x.get('questionCount', 0) for x in sets)
+            bits.append(f'{label} ({qs} questions in {len(sets)} sets)')
+        return ('Right now that is ' + ', and '.join(bits) + '.') if bits else ''
+    topic_totals = topic_summary()
+
     sample = render_question(mocks, 'ind-mcq-01', 'Sample from an IPMAT Indore pattern mock')
     body = f"""
 <h1>Free IPMAT mock tests with timers, marking and solutions</h1>
@@ -236,8 +251,10 @@ def page_mock_tests(mocks, by_section, by_type):
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <h2>IPMAT previous year papers, 2019 to 2026</h2>
-<p>The actual papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year Papers</strong> and kept apart from the pattern mocks. Each runs as a full-length mock with its own sections, timings and marking, and the review screen shows the real key with a worked solution. IIM Indore has published every year from 2019 to 2026; IIM Rohtak published 2019 and 2020 and has published nothing since.</p>
+<p>The actual papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year &rarr; Full Length Papers</strong> and kept apart from the pattern mocks. Each runs as a full-length mock with its own sections, timings and marking, and the review screen shows the real key with a worked solution. IIM Indore has published every year from 2019 to 2026; IIM Rohtak published 2019 and 2020 and has published nothing since.</p>
 <table><thead><tr><th>Year</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead><tbody>{previous_rows}</tbody></table>
+<h2>Previous year questions by topic</h2>
+<p>The same real questions are also pooled by topic under <strong>Mock &rarr; Previous Year &rarr; Topic Wise</strong>: every previous-year question on one topic in one set, with the paper and year printed above each question, so you can see exactly which exam asked it. Indore and Rohtak are kept apart, because they are different exams. A topic with more than thirty questions is split into numbered sets. {topic_totals}</p>
 <p class="note">The previous year papers are the real papers. The other full mocks on this page are curated pattern practice written to each institute&rsquo;s published blueprint, not official papers. The Indore pattern mocks are held to the standard of the real papers, measured section by section &mdash; anything that could not meet it has been withdrawn rather than left on the shelf. Always confirm the latest notification before exam day.</p>
 <h2>What a paper actually contains</h2>
 <p>From 2021 on, an IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers (including a three-question arrangement set), then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (three passages of six, twelve word items, five error-correction, five completion, five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing, and it is graded Easy to Moderate, because in the real paper it is the easiest of the three sections.</p>

@@ -305,8 +305,31 @@ def collect(data):
 # (provenance_text is defined above, beside exam_short.)
 
 
-def build_sets(data):
-    """One set per arithmetic topic, or None when the topic has no PY questions."""
+# One topic test is one sitting. Past 30 questions a single test stops being a
+# topic test and becomes an endurance test, so a topic with more than 30
+# previous-year questions is split into numbered parts -- Set 1, Set 2 -- with
+# each part printed honestly on its own card.
+SET_SIZE = 30
+
+
+def institute_of(paper):
+    """'indore' or 'rohtak'. The two are never pooled in one set."""
+    name = exam_short(paper).lower()
+    if "rohtak" in name:
+        return "rohtak"
+    if "indore" in name:
+        return "indore"
+    return "other"
+
+
+def build_sets(data, institute=None):
+    """Sets for each topic, per institute.
+
+    Indore and Rohtak are kept apart on purpose: they are different exams with
+    different marking and difficulty, and pooling them would let a student think
+    a Rohtak question is an Indore one. A topic is therefore split by institute
+    first, then chunked into parts of at most SET_SIZE.
+    """
     by_topic = collect(data)
     sets = []
     for topic, spec in ARITHMETIC_TOPICS.items():
@@ -315,7 +338,7 @@ def build_sets(data):
             rows.extend(by_topic.get(key, []))
         if not rows:
             continue
-        # A question can carry one label only, but overlapping label lists
+        # A question can carry one label only, but overlapping key lists
         # (Percentages & P&L belongs to two topics) mean the same id can be
         # claimed twice. Keep the first claim so no question is asked twice.
         seen, unique = set(), []
@@ -325,34 +348,66 @@ def build_sets(data):
             seen.add(qid)
             unique.append((year, paper, order, qid))
         unique.sort(key=lambda r: (r[0], r[2]))
-        sets.append({
-            "topic": topic,
-            "spec": spec,
-            "ids": [qid for _, _, _, qid in unique],
-            "sources": [(paper, qid) for _, paper, _, qid in unique],
-        })
+
+        groups = OrderedDict()
+        for row in unique:
+            groups.setdefault(institute_of(row[1]), []).append(row)
+        for inst, chunk_rows in groups.items():
+            if institute and inst != institute:
+                continue
+            # Chronological, then split. Re-splitting on every build keeps the
+            # parts stable: the same questions always land in Set 1.
+            parts = [chunk_rows[i:i + SET_SIZE] for i in range(0, len(chunk_rows), SET_SIZE)]
+            for index, part in enumerate(parts, start=1):
+                sets.append({
+                    "topic": topic,
+                    "spec": spec,
+                    "institute": inst,
+                    "part": index,
+                    "parts": len(parts),
+                    "ids": [qid for _, _, _, qid in part],
+                    "sources": [(paper, qid) for _, paper, _, qid in part],
+                })
     return sets
 
 
-def make_item(set_spec, per_question_note=True):
-    """The practice-shelf set object, in the shape the shelf already renders."""
+INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak", "other": "Other IIMs"}
+
+
+def make_item(set_spec):
+    """The set object, in the shape the practice shelf already renders."""
     topic = set_spec["topic"]
     ids = set_spec["ids"]
     n = len(ids)
+    inst = set_spec["institute"]
+    part, parts = set_spec["part"], set_spec["parts"]
     papers = OrderedDict()
     for paper, qid in set_spec["sources"]:
         papers.setdefault(provenance_text(paper), 0)
         papers[provenance_text(paper)] += 1
     tally = " · ".join(f"{k} ({v})" for k, v in papers.items())
     papers_line = ", ".join(papers.keys())
+    # "Percentages — 7 previous-year questions". The institute is NOT in the
+    # title: the shelf is already one institute, and its badge and header say so.
+    # Printing it a third time made every heading read "Percentages — IIM Indore
+    # — 3 previous-year questions". A split topic carries its part instead, so
+    # two parts of the same topic are never mistaken for each other.
+    title = topic
+    if parts > 1:
+        title += f" — Set {part}"
+    title += f" — {n} previous-year question{'s' if n != 1 else ''}"
     return {
-        "id": "topic-mock-arith-" + re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-"),
-        "kind": "practice",
-        "title": f"{topic} — {n} previous-year question{'s' if n != 1 else ''}",
+        "id": ("topic-mock-" + inst + "-" +
+               re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-") +
+               (f"-set-{part}" if parts > 1 else "")),
+        "kind": "topicmock",
+        "title": title,
         "subject": "QA",
         "category": "QA",
         "subcategory": "Arithmetic",
         "subtopicGroup": topic,
+        "topicMock": {"institute": inst, "part": part, "parts": parts,
+                      "topic": topic},
         "durationMin": max(10, round(n * 1.5)),
         "questionCount": n,
         "correct": 4,
@@ -382,22 +437,14 @@ def make_item(set_spec, per_question_note=True):
     }
 
 
-def build_group(data):
-    sets = build_sets(data)
-    if not sets:
-        return None
-    items = [make_item(s) for s in sets]
-    total = sum(i["questionCount"] for i in items)
-    covered = ", ".join(f"{name} {years}" for name, years, _ in COVERAGE)
-    missing = ", ".join(NOT_COVERED)
-    return {
-        "group": GROUP_NAME,
-        "blurb": (f"{total} real previous-year questions across "
-                  f"{len(items)} arithmetic topics. Sources in this bank: "
-                  f"{covered}. No {missing} previous-year papers are held here, "
-                  f"so none are claimed."),
-        "items": items,
-    }
+def build_shelves(data):
+    """The stored shelves, one per institute: {institute: [set, ...]}."""
+    shelves = OrderedDict()
+    for inst in INSTITUTE_LABEL:
+        items = [make_item(s) for s in build_sets(data, inst)]
+        if items:
+            shelves[inst] = items
+    return shelves
 
 
 def qa_entry(data):
@@ -410,33 +457,47 @@ def qa_entry(data):
 
 
 def apply(data):
-    group = build_group(data)
-    if not group:
-        return 0
+    """Write the shelves into the data, and remove the old practice-shelf group.
+
+    These sets now live under Mock -> Previous Year -> Topic Wise, which is
+    where the user looked for them. Leaving a second copy on the practice shelf
+    would mean the same question could be started from two places and scored
+    into two attempt records.
+    """
+    shelves = build_shelves(data)
+    data["topicMocks"] = {
+        "shelves": shelves,
+        "note": (
+            "Every genuine previous-year question this bank holds on one "
+            "arithmetic topic, with the paper and year printed against each "
+            "question. Indore and Rohtak are kept apart because they are "
+            "different exams; a topic with more than 30 questions is split into "
+            "numbered sets. No JIPMAT, IIM Bangalore or IIM Kozhikode "
+            "previous-year papers are held here, so none are claimed."
+        ),
+    }
     groups = qa_entry(data)["groups"]
-    # Match by PREFIX, not by exact name. Renaming the group once left the old
-    # group in place next to the new one, so QA showed two Topic Mocks tiles.
-    # Any group whose name starts with "Topic Mocks" is this feature's, and only
-    # the first is kept.
-    stale = [i for i, g in enumerate(groups)
-             if str(g.get("group") or "").startswith("Topic Mocks")]
-    if stale:
-        groups[stale[0]] = group
-        for i in reversed(stale[1:]):
-            groups.pop(i)
-    else:
-        # First, so it is the first thing a student sees on the QA shelf: this
-        # is the most directly useful set of questions the site holds.
-        groups.insert(0, group)
-    return len(group["items"])
+    before = len(groups)
+    groups[:] = [g for g in groups
+                 if not str(g.get("group") or "").startswith("Topic Mocks")]
+    return sum(len(v) for v in shelves.values())
 
 
 # --------------------------------------------------------------------------- #
 # Verification
 # --------------------------------------------------------------------------- #
 
+def all_sets(data):
+    """Every set on every institute shelf, flattened."""
+    out = []
+    for inst, items in ((data.get("topicMocks") or {}).get("shelves") or {}).items():
+        for set_obj in items:
+            out.append((inst, set_obj))
+    return out
+
+
 def verify(data):
-    """Every claim the shelf makes, re-derived from the data."""
+    """Every claim the shelves make, re-derived from the data."""
     problems = []
     bank = data["bank"]
 
@@ -444,52 +505,87 @@ def verify(data):
     if not py_papers:
         problems.append("no previous-year papers found")
 
-    # 1. The shelf exists and its sets are well formed.
-    group = None
-    for entry in data["practice"]:
-        for g in entry.get("groups") or []:
-            if g.get("group") == GROUP_NAME:
-                group = g
-    if not group:
-        problems.append("the topic-mock group is missing from the QA shelf")
+    shelves = (data.get("topicMocks") or {}).get("shelves") or {}
+    if not shelves:
+        problems.append("no topic-mock shelves in the data")
         return problems
 
-    # 2. Every referenced question exists, is a previous-year question, and
-    #    appears in exactly one topic set.
-    owner = {}
-    for set_obj in group["items"]:
-        for sec in set_obj["sections"]:
-            ids = sec["questionIds"]
-            if len(ids) != set_obj["questionCount"]:
+    # 1. The old practice-shelf group must be gone. Two copies of the same set
+    #    meant the same question could be started from two places and recorded
+    #    twice; this feature has exactly one home now.
+    for entry in data["practice"]:
+        for g in entry.get("groups") or []:
+            if str(g.get("group") or "").startswith("Topic Mocks"):
                 problems.append(
-                    f"{set_obj['id']}: card says {set_obj['questionCount']} "
-                    f"questions, list holds {len(ids)}")
-            if len(set(ids)) != len(ids):
-                problems.append(f"{set_obj['id']}: a question is listed twice")
-            for qid in ids:
-                if qid not in bank:
-                    problems.append(f"{set_obj['id']}: {qid} is not in the bank")
-                    continue
-                if qid in owner:
-                    problems.append(
-                        f"{qid} is in both {owner[qid]!r} and {set_obj['id']!r}")
-                owner[qid] = set_obj["id"]
+                    f"the practice shelf {entry.get('stream')!r} still carries a "
+                    f"{g.get('group')!r} group -- topic mocks live under Mock -> "
+                    f"Previous Year -> Topic Wise only")
 
-    # 3. Provenance: every question in the shelf is traceable to a real
-    #    previous-year paper, and the note names that paper.
+    # 2. Every referenced question exists and appears in exactly one set.
+    owner = {}
+    for inst, set_obj in all_sets(data):
+        tm = set_obj.get("topicMock") or {}
+        if not tm:
+            problems.append(f"{set_obj['id']}: no topicMock block")
+            continue
+        if tm.get("institute") != inst:
+            problems.append(
+                f"{set_obj['id']}: filed under {inst!r} but labelled "
+                f"{tm.get('institute')!r} -- Indore and Rohtak must not mix")
+        ids = [qid for sec in set_obj["sections"] for qid in sec["questionIds"]]
+        if len(ids) != set_obj["questionCount"]:
+            problems.append(
+                f"{set_obj['id']}: card says {set_obj['questionCount']} "
+                f"questions, list holds {len(ids)}")
+        if len(set(ids)) != len(ids):
+            problems.append(f"{set_obj['id']}: a question is listed twice")
+        for qid in ids:
+            if qid not in bank:
+                problems.append(f"{set_obj['id']}: {qid} is not in the bank")
+                continue
+            if qid in owner:
+                problems.append(
+                    f"{qid} is in both {owner[qid]!r} and {set_obj['id']!r}")
+            owner[qid] = set_obj["id"]
+
+    # 3. No set is longer than one sitting, and the split is complete.
+    per_topic = {}
+    for inst, set_obj in all_sets(data):
+        tm = set_obj.get("topicMock") or {}
+        ids = [qid for sec in set_obj["sections"] for qid in sec["questionIds"]]
+        if len(ids) > SET_SIZE:
+            problems.append(
+                f"{set_obj['id']}: {len(ids)} questions in one set -- over the "
+                f"{SET_SIZE} ceiling, so it needed a second set")
+        key = (inst, tm.get("topic"))
+        per_topic.setdefault(key, []).append(tm.get("part"))
+    for key, parts in per_topic.items():
+        if sorted(parts) != list(range(1, len(parts) + 1)):
+            problems.append(
+                f"{key[1]} ({key[0]}): parts are {sorted(parts)}, expected "
+                f"1..{len(parts)} -- a gap means a set was dropped")
+
+    # 4. Provenance: every question is traceable to a previous-year paper, and
+    #    every question in a set came from THAT set's institute.
     where = {}
     for paper in py_papers:
         for sec in paper.get("sections") or []:
             for qid in sec.get("questionIds") or []:
                 where[qid] = paper
-    for set_obj in group["items"]:
+    for inst, set_obj in all_sets(data):
+        tm = set_obj.get("topicMock") or {}
         for sec in set_obj["sections"]:
             for qid in sec["questionIds"]:
                 if qid not in where:
                     problems.append(
                         f"{set_obj['id']}/{qid}: not from a previous-year paper "
                         f"-- a pattern mock cannot appear on this shelf")
-        # The note must not name a paper we do not hold.
+                    continue
+                actual = institute_of(where[qid])
+                if actual != tm.get("institute"):
+                    problems.append(
+                        f"{set_obj['id']}/{qid}: came from a {actual} paper but "
+                        f"is filed under {tm.get('institute')}")
         note = str(set_obj.get("note") or "")
         for missing in NOT_COVERED:
             if missing in note:
@@ -497,20 +593,19 @@ def verify(data):
                     f"{set_obj['id']}: the note names {missing}, which this bank "
                     f"holds no previous-year paper for")
 
-    # 4. No arithmetic label is silently lost: every label in a topic's list,
-    #    and every unclassified one, is accounted for.
+    # 5. No arithmetic label is silently lost.
     by_topic = collect(data)
     claimed = set()
     for spec in ARITHMETIC_TOPICS.values():
         claimed.update(spec["keys"])
     for key, rows in by_topic.items():
         # Scoped to ARITHMETIC, on purpose. This phase builds the arithmetic
-        # shelf only; geometry, algebra, DI and the verbal topics have their own
-        # previous-year questions and no set yet, and flagging them would make
-        # this check cry wolf on every build until those phases land. Within
-        # arithmetic, however, an unclaimed key means real questions are
-        # missing from the shelf -- that is the check which caught the
-        # compound-interest and speed-distance spellings.
+        # shelves only; geometry, algebra, DI and the verbal topics have their
+        # own previous-year questions and no set yet, and flagging them would
+        # make this check cry wolf on every build until those phases land.
+        # Within arithmetic, an unclaimed key means real questions are missing
+        # from the shelf -- the check that caught the compound-interest and
+        # speed-distance spellings.
         if not key or key in claimed or key in UNCLASSIFIED_LABELS:
             continue
         if not is_arithmetic_key(key):
@@ -520,10 +615,8 @@ def verify(data):
             f"question(s) and belongs to no topic mock -- add it to "
             f"ARITHMETIC_TOPICS or to KEY_FOLDS")
 
-    # 5. Every question the shelf COULD hold, and should, is on it.
+    # 6. Every question the shelves COULD hold, and should, is on them.
     for topic, spec in ARITHMETIC_TOPICS.items():
-        # Overlapping key lists can count one question twice; the real target
-        # is the number of distinct ids.
         want_ids = {qid for key in spec["keys"]
                     for _, _, _, qid in by_topic.get(key, [])}
         if not want_ids:
@@ -532,18 +625,19 @@ def verify(data):
             # inventing a question to fill the gap is the one thing this shelf
             # must never do.
             continue
-        got = None
-        for set_obj in group["items"]:
-            if set_obj["subtopicGroup"] == topic:
-                got = set_obj["sections"][0]["questionIds"]
-        if got is None:
+        got = set()
+        for inst, set_obj in all_sets(data):
+            if (set_obj.get("topicMock") or {}).get("topic") == topic:
+                got.update(qid for sec in set_obj["sections"]
+                           for qid in sec["questionIds"])
+        if not got:
             problems.append(f"{topic}: has {len(want_ids)} previous-year "
-                            f"questions but no set on the shelf")
-        elif set(got) != want_ids:
-            missing = want_ids - set(got)
-            extra = set(got) - want_ids
+                            f"questions but no set on any shelf")
+        elif got != want_ids:
+            missing = want_ids - got
+            extra = got - want_ids
             problems.append(
-                f"{topic}: set holds {len(got)} questions, the papers hold "
+                f"{topic}: shelves hold {len(got)} questions, the papers hold "
                 f"{len(want_ids)}"
                 + (f"; missing {sorted(missing)[:3]}" if missing else "")
                 + (f"; unexpected {sorted(extra)[:3]}" if extra else ""))
@@ -551,29 +645,39 @@ def verify(data):
 
 
 def report(data):
-    """Print what the shelf covers, so the gap is visible when it changes."""
+    """Print what the shelves cover, per institute, so a change is visible."""
     by_topic = collect(data)
     sets = build_sets(data)
-    total = sum(len(s["ids"]) for s in sets)
-    print(f"previous-year papers: "
-          f"{', '.join(paper_label(p) for p in data['papers'] if is_previous_year(p))}")
-    print(f"\n{'topic':34s} {'PY questions':>13s}  papers")
-    for s in sets:
-        papers = OrderedDict()
-        for paper, qid in s["sources"]:
-            papers[provenance_text(paper)] = papers.get(provenance_text(paper), 0) + 1
-        spread = ", ".join(f"{k} {v}" for k, v in papers.items())
-        print(f"  {s['topic']:32s} {len(s['ids']):>13d}  {spread}")
-    print(f"\n  {'TOTAL':32s} {total:>13d}")
-    unclass = {l: len(r) for l, r in by_topic.items() if l in UNCLASSIFIED_LABELS}
+    total = sum(len(x["ids"]) for x in sets)
+    print("previous-year papers: "
+          + ", ".join(paper_label(p) for p in data["papers"] if is_previous_year(p)))
+    for inst in list(INSTITUTE_LABEL):
+        mine = [x for x in sets if x["institute"] == inst]
+        if not mine:
+            continue
+        subtotal = sum(len(x["ids"]) for x in mine)
+        print(f"\n{INSTITUTE_LABEL[inst]} — {subtotal} previous-year "
+              f"arithmetic questions in {len(mine)} set(s)")
+        print(f"  {'topic':34s} {'set':>5s} {'qs':>4s}   papers")
+        for x in mine:
+            papers = OrderedDict()
+            for paper, qid in x["sources"]:
+                k = provenance_text(paper)
+                papers[k] = papers.get(k, 0) + 1
+            spread = ", ".join(f"{k} {v}" for k, v in papers.items())
+            label = x["topic"] + (f" (set {x['part']}/{x['parts']})"
+                                  if x["parts"] > 1 else "")
+            print(f"  {label:34s} {x['part']}/{x['parts']:<3d} {len(x['ids']):>4d}   {spread}")
+    print(f"\n  {'TOTAL':34s} {'':4s} {total:>4d}")
+
+    unclass = {k: len(r) for k, r in by_topic.items() if k in UNCLASSIFIED_LABELS}
     if unclass:
         print(f"\n  not placed in any topic (bare 'Arithmetic' label, cannot be "
               f"placed without guessing): {sum(unclass.values())} questions")
     claimed = {k for spec in ARITHMETIC_TOPICS.values() for k in spec["keys"]}
-    # Scoped to arithmetic: the other 78 keys are algebra, geometry, DI and the
+    # Scoped to arithmetic: the other keys are algebra, geometry, DI and the
     # verbal topics, which have their own previous-year questions and are not
-    # this feature's business. Reporting them here read as "78 arithmetic
-    # questions unaccounted for", which was simply wrong.
+    # this feature's business.
     unplaced = {k for k in by_topic
                 if is_arithmetic_key(k) and k not in claimed
                 and k not in UNCLASSIFIED_LABELS}
@@ -602,11 +706,14 @@ def main() -> int:
         if problems:
             print(f"\n{len(problems)} problems")
             return 1
-        group = [g for e in data["practice"] for g in (e.get("groups") or [])
-                 if g.get("group") == GROUP_NAME][0]
-        n = sum(i["questionCount"] for i in group["items"])
-        print(f"topic mocks clean: {len(group['items'])} topics, {n} previous-year "
-              f"questions, every one traceable to a paper")
+        sets = all_sets(data)
+        n = sum(s["questionCount"] for _, s in sets)
+        shelves = (data.get("topicMocks") or {}).get("shelves") or {}
+        split = ", ".join(f"{INSTITUTE_LABEL.get(k, k)} {len(v)}"
+                          for k, v in shelves.items())
+        print(f"topic mocks clean: {len(sets)} sets ({split}), {n} previous-year "
+              f"questions, every one traceable to a paper and filed under the "
+              f"right institute")
         return 0
 
     n = apply(data)
@@ -618,7 +725,7 @@ def main() -> int:
         print(f"\nrefusing to write: {len(problems)} problems")
         return 1
     flush(data)
-    print(f"\nwrote {n} topic set(s) into the QA practice shelf")
+    print(f"\nwrote {n} topic set(s) into the previous-year topic shelves")
     return 0
 
 

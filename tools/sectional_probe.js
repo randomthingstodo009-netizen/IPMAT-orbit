@@ -62,13 +62,12 @@ setTimeout(()=>{
   const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
   const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   QA areas:', areas);
-  // Seven areas. The DI shelf is NOT one of them: data interpretation is an
-  // LRDI topic, so those papers are filed under LRDI where a student looks for
-  // them. Topic Mocks is the seventh: previous-year arithmetic questions pooled
-  // by topic, which sits alongside the areas rather than inside one. The count
-  // is asserted exactly, so a new area has to be added here deliberately.
-  ok('QA shows its five topic areas, Topic Mocks and Sectional Mocks', tiles.length===7, areas);
-  ok('Topic Mocks is one of the QA areas', areas.includes('Topic Mocks'), areas);
+  // Six areas. The DI shelf is NOT one of them: data interpretation is an LRDI
+  // topic, so those papers are filed under LRDI where a student looks for them.
+  // Topic Mocks is also not one: the previous-year topic sets moved to
+  // Mock -> Previous Year -> Topic Wise, where they are asked for.
+  ok('QA shows its five topic areas plus Sectional Mocks', tiles.length===6, areas);
+  ok('Topic Mocks is not on the practice shelf', !areas.includes('Topic Mocks'), areas);
   ok('areas are the named ones',
      ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>areas.includes(a)), areas);
   ok('QA carries no DI shelf', !areas.some(a=>/Data Interpretation/i.test(a)), areas);
@@ -192,12 +191,16 @@ setTimeout(()=>{
 
   // ---- Mock Sectional ----
   $('#content-dialog').close();
+  // The card's three rows replaced the single option, so the sectional summary
+  // is the shelf's own header rather than a #mock-description line.
   $('#tab-section').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
-  console.log('   mock desc:', t('#mock-description'), '| note:', t('#mock-note'));
-  ok('sectional desc lists the three sections', /QA · VARC · LRDI/.test(t('#mock-description')), t('#mock-description'));
+  const sectionSummary = t('#mock-dialog-title') + ' ' + t('#mock-dialog-eyebrow');
+  console.log('   sectional header:', sectionSummary, '| note:', t('#mock-note'));
+  ok('sectional shelf opens', /Sectional/i.test(sectionSummary), sectionSummary);
   // \bRC\b, not /RC/: "VARC" contains those two letters.
-  ok('RC is not offered as a section', !/\bRC\b/.test(t('#mock-description')), t('#mock-description'));
-  $('#mock-option').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  ok('RC is not offered as a section', !/\bRC\b/.test(sectionSummary), sectionSummary);
+  // The Sectional row already opened the shelf above; clicking #mock-option now
+  // would jump to Full Length and lose it.
   const mockBody=$('#mock-dialog-body');
   const tabs=[...mockBody.querySelectorAll('.mx-stream-tab')].map(b=>b.textContent.trim());
   console.log('   section tabs:', tabs);
