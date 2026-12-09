@@ -123,8 +123,13 @@ async function run() {
 
   /* The order promise: area names and topic names must match the Practice shelf
      exactly, or a student following the two side by side is misled. */
+  // These two areas are collections, not topics: Sectional Mocks is whole-section
+  // papers, and Topic Mocks is previous-year questions pooled by topic. Neither
+  // is an area the formula sheet has a chapter for, and both sit alongside the
+  // five real topic areas rather than replacing one.
+  const NOT_A_TOPIC_AREA = ['Sectional Mocks', 'Topic Mocks'];
   const practiceAreas = (qaPractice.groups || []).map(g => g.group)
-    .filter(g => g !== 'Sectional Mocks');
+    .filter(g => !NOT_A_TOPIC_AREA.includes(g));
   check('the areas match the practice shelf, in order',
     JSON.stringify(DATA.areas.map(a => a.name)) === JSON.stringify(practiceAreas),
     { sheet: DATA.areas.map(a => a.name), practice: practiceAreas });
