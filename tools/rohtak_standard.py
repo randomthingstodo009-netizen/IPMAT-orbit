@@ -222,6 +222,18 @@ def words(text):
 # The manufactured families: `cr_notes` in build_rohtak and the fallback in
 # rohtak_rebuild. Both are written by the builder, not by the item's author, so
 # they are recognisable and can be refused.
+# The exact prefix the rebuild used to paste onto bare items. Matching the
+# PREFIX rather than the whole string matters: every copy ended with a different
+# explanation, so an equality test found no duplicates and the family survived a
+# gate that was written to refuse it.
+MANUFACTURED_NOTE = re.compile(
+    r"^Distractors here usually come from stopping one step early", re.I)
+
+
+def is_manufactured(note):
+    return bool(MANUFACTURED_NOTE.match(" ".join(str(note or "").split())))
+
+
 GENERIC_NOTE = re.compile(
     r"^(distractors restate the given information|distractors here usually|"
     r"decide what the argument needs before reading|options that are true but "

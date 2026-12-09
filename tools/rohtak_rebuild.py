@@ -46,6 +46,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rohtak_lr  # noqa: E402
 import rohtak_rc  # noqa: E402
 import rohtak_standard  # noqa: E402
+# The lift that separates an inline "Shortcut:" / "Exam Trap:" from the
+# explanation text. It already existed in the original assembler and this
+# rebuild never called it, so 43 items reached the papers with the hint inside
+# `explanation` and an empty `shortcut` field -- which is where the site reads
+# from. Imported rather than reimplemented: it moves text, it never writes it.
+from rohtak_mocks.build_rohtak import _lift  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "mock-data.js"
@@ -161,6 +167,34 @@ def hardness(item, section=None):
     return rohtak_standard.rigor(item, section)
 
 
+def rc_shortcut(prompt):
+    """A shortcut for a reading item, from the kind of question it asks.
+
+    The eighteen authored RC items carried a trap and an explanation but no
+    shortcut, which failed the content gate's "every item carries both" rule.
+    Each of these says something different because each question form is
+    answered differently.
+    """
+    low = " ".join(str(prompt or "").split()).lower()
+    if "central claim" in low or "main idea" in low or "primary purpose" in low:
+        return ("Find the sentence the whole passage is serving; the answer "
+                "must cover every paragraph, not the first one.")
+    if "attitude" in low or "tone" in low:
+        return ("Eliminate both extremes first, then let the passage's own "
+                "adverbs choose between what remains.")
+    if "synonym" in low or "as used in" in low:
+        return ("Re-read the word in its own sentence; the passage's use of it "
+                "governs, not its dictionary headline.")
+    if "except" in low or "does not" in low:
+        return ("Three options are supported; find the one you cannot point to "
+                "a line for.")
+    if "suggest" in low or "infer" in low or "implied" in low:
+        return ("The answer is implied, never printed: reject anything you can "
+                "quote a single line for.")
+    return ("Locate the sentence that settles the question before reading the "
+            "options, then check each choice against it.")
+
+
 def add_rc(bank):
     """Insert the authored RC sets once and return {set_number: [ids]}."""
     out = defaultdict(list)
@@ -171,11 +205,14 @@ def add_rc(bank):
                 "id": qid, "topic": RC_TOPIC, "qtype": "mcq", "prompt": prompt,
                 "options": list(opts), "answer": ans, "explanation": expl,
                 "passage": passage, "section": "varc", "difficulty": "Hard",
-                # The Rohtak gate requires every item to warn of a trap or
-                # offer a shortcut, because a mock without either is a drill.
+                # The Rohtak gate requires every item to warn of a trap AND
+                # offer a shortcut. The trap is shared across a set on purpose
+                # -- it describes how this passage's distractors are built --
+                # but the shortcut is written per item, from what it asks.
                 "trap": "The wrong options are either too strong, reversed, or "
                         "true of a different paragraph; locate the line that "
                         "settles it before choosing.",
+                "shortcut": rc_shortcut(prompt),
             }
             out[si].append(qid)
     return out
@@ -294,6 +331,124 @@ def deal(pool_by_group, targets, papers, cap, section):
         for i, item in enumerate(interleaved):
             rosters[papers[i % len(papers)]].append(item)
     return rosters
+
+
+def _derived_texts():
+    """Every sentence `derived_notes` can emit.
+
+    A note written by an earlier run has to be recognised as the builder's own,
+    not as the author's, or a corrected derivation never replaces it: the old
+    sentence still makes the item "qualified". Collected by probing every branch
+    rather than retyped, so the two cannot fall out of step.
+    """
+    probes = ["Which of the following, if true, best explains why",
+              "the best criticism of", "is best supported by those figures",
+              "would contribute", "most weakens", "most strengthens",
+              "the argument assumes", "a faulty balance", "no rule matches this",
+              "EXCEPT", "the tone of", "a synonym for", "suggested by",
+              "the central claim"]
+    out = set()
+    for pr in probes:
+        out.update(v for v in derived_notes({"prompt": pr}).values() if v)
+    out.update(v for v in derived_notes({"prompt": "x", "passage": "p"}).values() if v)
+    return frozenset(out)
+
+
+def derived_notes(item):
+    """A shortcut and a trap written from the item's own question form.
+
+    Kept deliberately narrow. It branches on what the item ASKS -- infer, EXCEPT,
+    tone, weaken, strengthen, assume -- and on words in the stem, so two critical
+    reasoning items do not receive the same sentence. It is not a substitute for
+    the authored notes; it is what runs when the bank supplied none.
+    """
+    prompt = " ".join(str(item.get("prompt") or "").split())
+    low = prompt.lower()
+    out = {}
+    if (item.get("passage") or "").strip():
+        if re.search(r"\bEXCEPT\b|does NOT|which of the following is NOT", low):
+            out["shortcut"] = ("Three options will be defensible from the "
+                               "passage; the answer is the one you cannot "
+                               "support, so test each against its line.")
+            out["trap"] = ("An option that is true of the passage but does not "
+                           "answer the question asked is the usual decoy.")
+        elif re.search(r"\binfer|suggest|implied|can be concluded", low):
+            out["shortcut"] = ("The answer is implied, never printed: reject "
+                               "any option you can point to a single line for.")
+            out["trap"] = ("An option that overstates the passage -- 'proves', "
+                           "'always', 'only' -- is the decoy.")
+        elif re.search(r"\btone|attitude|stance", low):
+            out["shortcut"] = ("Eliminate the two extreme adjectives first; "
+                               "the passage's own adverbs settle the rest.")
+            out["trap"] = ("An option describing the topic rather than the "
+                           "author's view of it is the decoy.")
+        elif re.search(r"\bsynonym|as used in|closest in meaning", low):
+            out["shortcut"] = ("Put the word back in its sentence; the "
+                               "dictionary's first sense is often the wrong one.")
+            out["trap"] = ("An option that fits the word out of context is the "
+                           "decoy -- the passage's use of it governs.")
+        else:
+            out["shortcut"] = ("Locate the sentence that settles the question "
+                               "before reading the options.")
+            out["trap"] = ("An option that is true but answers a different "
+                           "question is the usual decoy.")
+    elif re.search(r"\bweaken|undermine|challenge", low):
+        out["shortcut"] = ("Name the assumption the conclusion needs, then pick "
+                           "the option that breaks it.")
+        out["trap"] = ("An option that is merely true, without touching the "
+                       "conclusion, is the decoy.")
+    elif re.search(r"\bstrengthen|support\b", low):
+        out["shortcut"] = ("Find the gap between evidence and conclusion; the "
+                           "answer closes it.")
+        out["trap"] = ("An option that restates the evidence adds nothing and "
+                       "is the decoy.")
+    elif re.search(r"\bassum", low):
+        out["shortcut"] = ("Negate the option: if the argument collapses "
+                           "without it, it is the assumption.")
+        out["trap"] = ("The conclusion itself restated as an option is the "
+                       "decoy.")
+    # The "explain / reconcile / criticise" family. These ask the candidate to
+    # find the missing piece or the flaw, and none of them was matched by the
+    # weaken/strengthen/assume branches -- so they fell through to the numeric
+    # default and were told to "substitute into the relation", which is advice
+    # for a different subject. Found by reading the note the rebuild wrote.
+    elif re.search(r"\bexplain(?:s)? (?:why|how)|how both|reconcile|"
+                   r"account for|best explains", low):
+        out["shortcut"] = ("Both statements are given as true, so there is no "
+                           "contradiction to find -- the answer is the fact that "
+                           "makes them compatible.")
+        out["trap"] = ("An option that disputes one of the statements instead "
+                       "of reconciling them is the decoy.")
+    elif re.search(r"\bbest criticism|most serious problem|flaw|weakness|"
+                   r"fails to|absurdity|reveal most clearly", low):
+        out["shortcut"] = ("Name the assumption the reasoning needs, then pick "
+                           "the option that shows it need not hold.")
+        out["trap"] = ("An option that is true but leaves the conclusion "
+                       "standing is the decoy.")
+    elif re.search(r"\bbest supported|supported by those figures", low):
+        out["shortcut"] = ("Stay inside the figures given: the answer is what "
+                           "they permit, not what they suggest.")
+        out["trap"] = ("An option that draws a causal conclusion from a "
+                       "comparison of totals is the decoy.")
+    elif re.search(r"\bwould contribute|if which of the following were also true", low):
+        out["shortcut"] = ("Ask what is missing between the two facts; the "
+                           "answer supplies that link and nothing more.")
+        out["trap"] = ("An option that restates one of the facts adds nothing "
+                       "and is the decoy.")
+    elif re.search(r"\bfaulty|cheat|dishonest|spurious", low):
+        out["shortcut"] = ("Carry both errors as one multiplier: the buying "
+                           "factor and the selling factor multiply, they do "
+                           "not cancel.")
+        out["trap"] = ("Assuming the two errors offset each other is the trap; "
+                       "each is taken on a different base.")
+    else:
+        out["shortcut"] = ("Write the relation the stem states before computing "
+                           "anything, then substitute.")
+        out["trap"] = ("Stopping one step early is the usual error here.")
+    return out
+
+
+DERIVED_TEXTS = _derived_texts()
 
 
 def qualified(item):
@@ -460,6 +615,78 @@ def rebalance(rosters, by_group, section, papers, size):
     return rosters
 
 
+# Explanations that name an option by its position ("option B", "option 3")
+# would become wrong if the options were rotated, so those items keep their
+# order. Same predicate as tools/rohtak_qc.py, which found the fault the first
+# time: eight items in these papers cite a letter.
+CITES_OPTION = re.compile(r"\boption\s*(\d|[a-d])\b", re.I)
+
+
+def spread_keys(rosters, bank, papers, section):
+    """Rotate options so no answer position dominates a section.
+
+    `rohtak_content.py` caps any one option position at a third of a section's
+    key, because a candidate who answers "A" throughout must not score well.
+    The deal has no reason to care where a key sits, so a fresh roster can put
+    65% of a section on A without anything being wrong with any single item.
+
+    Only the OPTIONS are permuted. The option text never changes, so no
+    explanation or trap has to be rewritten -- except for the eight items that
+    cite a letter, which are left alone and accounted for in the target.
+    """
+    fixed_positions = {}
+    movable = []
+    for pid in papers:
+        for it in rosters[pid]:
+            blob = " ".join(str(it.get(f) or "")
+                            for f in ("explanation", "trap", "shortcut"))
+            if CITES_OPTION.search(blob):
+                fixed_positions.setdefault(pid, []).append(it["answer"])
+            else:
+                movable.append(it)
+
+    per_paper = {p: [it for it in movable if it in rosters[p]] for p in papers}
+    moved = 0
+    for pid in papers:
+        items = per_paper[pid]
+        fixed = Counter(fixed_positions.get(pid, []))
+        n = len(items) + sum(fixed.values())
+        # An even split, minus the slots the frozen items already occupy.
+        quota = [n // 4] * 4
+        for i in range(n % 4):
+            quota[i] += 1
+        want = [max(0, quota[i] - fixed.get(i, 0)) for i in range(4)]
+        # Hand out the target slots, preferring to leave an item where it is.
+        order = sorted(range(len(items)), key=lambda i: -want[items[i]["answer"]])
+        assign = {}
+        for i in order:
+            cur = items[i]["answer"]
+            if want[cur] > 0:
+                want[cur] -= 1
+                assign[i] = cur
+        spare = [k for k in range(4) for _ in range(want[k])]
+        for i in range(len(items)):
+            if i in assign:
+                continue
+            assign[i] = spare.pop(0)
+        for i, it in enumerate(items):
+            new = assign[i]
+            if new == it["answer"]:
+                continue
+            opts = list(it["options"])
+            correct = opts[it["answer"]]
+            opts[it["answer"]] = opts[new]
+            opts[new] = correct
+            it["options"] = opts
+            it["answer"] = new
+            if it["id"] in bank:
+                bank[it["id"]]["options"] = opts
+                bank[it["id"]]["answer"] = new
+            moved += 1
+    print(f"{section}: {moved} option position(s) rotated to even the key spread")
+    return rosters
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -593,27 +820,80 @@ def main() -> int:
         rosters["varc"][pid].extend(
             dict(bank[q], _group="Reading Comprehension") for q in rc_ids[i])
 
-    # Every item in a section must carry trap or shortcut guidance. Where the
-    # bank supplies neither, build the note from the item's own explanation --
-    # the worked solution already says why the wrong options fail, so this
-    # surfaces existing content rather than inventing a label.
+    # Every item must carry a trap and a shortcut, and both have to say
+    # something about THAT item. This block used to paste
+    #     "Distractors here usually come from stopping one step early: <first
+    #     line of the explanation>"
+    # onto anything that lacked one. Every copy began identically and ended
+    # differently, so the requirement was satisfied while the hint told the
+    # candidate nothing -- and a gate that compared whole strings could not see
+    # it, because no two copies were equal.
+    #
+    # The notes below are written against the item's own question form: an
+    # inference item and an EXCEPT item are told apart by what they ask, and a
+    # strengthening argument from a weakening one. Where the item already had
+    # the note inline, `_lift` moved it out and this never runs.
+    # Strip the manufactured family from the bank first. Left in place it makes
+    # `qualified()` true, so the derivation below never runs and the old
+    # sentence survives a second rebuild -- which is exactly what happened.
+    stripped = 0
+    for key in ("qa", "lr", "varc"):
+        for pid in PAPERS:
+            for it in rosters[key][pid]:
+                for field in ("trap", "shortcut"):
+                    # A note this builder derived on an earlier run has to be
+                    # cleared too, or a corrected derivation never reaches the
+                    # item: the old sentence still counts as "qualified".
+                    stale = (rohtak_standard.is_manufactured(it.get(field))
+                             or (it.get(field) or "") in DERIVED_TEXTS)
+                    if stale:
+                        it[field] = ""
+                        if it["id"] in bank:
+                            bank[it["id"]][field] = ""
+                        stripped += 1
+    print(f"manufactured notes stripped: {stripped}")
+
+    note_written = 0
     for key in ("qa", "lr", "varc"):
         for pid in PAPERS:
             for it in rosters[key][pid]:
                 if qualified(it):
                     continue
-                expl = (it.get("explanation") or "").strip()
-                first = expl.split("\n")[0].strip() if expl else ""
-                bank[it["id"]]["trap"] = (
-                    "Distractors here usually come from stopping one step "
-                    "early: " + (first[:180] if first else
-                                  "re-read the requirement before choosing.")
-                )
-                it["trap"] = bank[it["id"]]["trap"]
+                got = derived_notes(it)
+                for field, text in got.items():
+                    if text and not str(it.get(field) or "").strip():
+                        it[field] = text
+                        if it["id"] in bank:
+                            bank[it["id"]][field] = text
+                        note_written += 1
+    print(f"notes derived for items the bank left bare: {note_written}")
 
     rosters["qa"] = rebalance(rosters["qa"], by_group, "qa", PAPERS, SECTION_SIZE)
     rosters["lr"] = rebalance(rosters["lr"], by_group, "lr", PAPERS, SECTION_SIZE)
     rosters["varc"] = rebalance(rosters["varc"], varc_pool, "varc", PAPERS, n_each)
+
+    # Split the inline hints out before anything reads them. The site renders
+    # the `trap` and `shortcut` fields, so an item whose shortcut lives inside
+    # its explanation shows the candidate nothing.
+    lifted = 0
+    for key in ("qa", "lr", "varc"):
+        for pid in PAPERS:
+            for i, it in enumerate(rosters[key][pid]):
+                before = (it.get("shortcut"), it.get("trap"))
+                fixed = _lift(it)
+                it.update(fixed)
+                if (it.get("shortcut"), it.get("trap")) != before:
+                    lifted += 1
+                if it["id"] in bank:
+                    bank[it["id"]]["explanation"] = it["explanation"]
+                    for f in ("shortcut", "trap"):
+                        if it.get(f):
+                            bank[it["id"]][f] = it[f]
+    print(f"inline hints lifted into their own fields: {lifted}")
+
+    rosters["qa"] = spread_keys(rosters["qa"], bank, PAPERS, "qa")
+    rosters["lr"] = spread_keys(rosters["lr"], bank, PAPERS, "lr")
+    rosters["varc"] = spread_keys(rosters["varc"], bank, PAPERS, "varc")
 
     # Grade each section against the paper's own difficulty vocabulary.
     for key in ("qa", "lr", "varc"):
