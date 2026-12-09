@@ -2148,8 +2148,13 @@ window.initOrbitMocks = function (deps) {
     // On a phone the full button words do not fit, so each keeps a short label
     // that is hidden on wide screens and shown on narrow ones. Both halves are
     // in the DOM; CSS decides which is visible, so there is no reflow at load.
-    fsRevBtn.replaceChildren(h('span', 'mx-w', '⛶ Fullscreen'),
-                             h('span', 'mx-n', '⛶'));
+    // A fullscreen glyph from the sprite, not a Unicode box: the drawing font
+    // on a real handset does not carry U+26F6 and renders a tofu rectangle.
+    const fsWide = h('span', 'mx-w');
+    fsWide.append(icon('fullscreen'), document.createTextNode(' Fullscreen'));
+    const fsNarrow = h('span', 'mx-n');
+    fsNarrow.append(icon('fullscreen'));
+    fsRevBtn.replaceChildren(fsWide, fsNarrow);
     fsRevBtn.setAttribute('aria-label', 'Fullscreen');
     const exitBtn = btn('✕ Exit Review', 'mx-rev-top-btn danger', () => close());
     exitBtn.replaceChildren(h('span', 'mx-w', '✕ Exit Review'),
@@ -2160,10 +2165,11 @@ window.initOrbitMocks = function (deps) {
     // beside the question leaves about 110px for the stem and the stem then
     // breaks one word to a line.
     const paletteBtn = { sync() {} };
-    const palBtn = btn('▦', 'mx-rev-top-btn mx-rev-pal-trigger', () => {
+    const palBtn = btn('', 'mx-rev-top-btn mx-rev-pal-trigger', () => {
       revShell.classList.toggle('pal-open');
       paletteBtn.sync();
     });
+    palBtn.append(icon('palette'));
     palBtn.setAttribute('aria-label', 'Question palette');
     palBtn.setAttribute('aria-expanded', 'false');
     revTop.append(backBtn, secTabs, fsRevBtn, palBtn, exitBtn);
@@ -2296,9 +2302,13 @@ window.initOrbitMocks = function (deps) {
       }
 
       // View Solution Button & Box
-      const solBtn = btn(showSolution ? '💡 Hide Solution' : '💡 View Solution', 'mx-rev-sol-btn', () => {
+      // 💡 is another glyph the handset drawing fonts often lack, so the bulb
+      // comes from the sprite and the label carries the meaning.
+      const solBtn = btn('', 'mx-rev-sol-btn', () => {
         showSolution = !showSolution; renderView();
       });
+      solBtn.append(icon('bulb'),
+                    document.createTextNode(showSolution ? ' Hide Solution' : ' View Solution'));
       revScroll.append(solBtn);
 
       if (showSolution) {
@@ -2348,13 +2358,17 @@ window.initOrbitMocks = function (deps) {
       // renderView clears the palette and draws it again, so the drawer's own
       // header has to be drawn here too -- a one-off prepend would vanish on
       // the first navigation, which is exactly when a phone user needs it.
+      // The drawer's heading. The close control sits in the same row as
+      // "Question palette", so a phone carries one heading and not two names
+      // for the same thing.
       const sheetHead = h('div', 'mx-rev-sheet-head');
-      const sheetClose = btn('✕', 'mx-rev-top-btn danger', () => {
+      const sheetClose = btn('', 'mx-rev-top-btn danger', () => {
         revShell.classList.remove('pal-open');
         paletteBtn.sync();
       });
+      sheetClose.append(icon('close'));
       sheetClose.setAttribute('aria-label', 'Close palette');
-      sheetHead.append(h('strong', '', 'Question palette'), sheetClose);
+      sheetHead.append(h('h4', 'mx-rev-pal-title', 'Question palette'), sheetClose);
       revSide.append(sheetHead);
 
       // No candidate name block here either: the review shows the paper and
@@ -2362,7 +2376,9 @@ window.initOrbitMocks = function (deps) {
 
       // Sections Badge
       const secLabel = h('div', 'mx-rev-sec-ind');
-      secLabel.innerHTML = `<h4>SECTIONS</h4><span class="mx-sec-badge">${paper.sections[revSi].short || paper.sections[revSi].label}</span>`;
+      // The badge labels nothing on a laptop, where the section tabs are
+      // spelled out; on a handset the tabs are short, so it earns its place.
+      secLabel.innerHTML = `<span class="mx-sec-badge">${paper.sections[revSi].short || paper.sections[revSi].label}</span>`;
       revSide.append(secLabel);
 
       // Legend
@@ -2370,8 +2386,7 @@ window.initOrbitMocks = function (deps) {
       leg.innerHTML = `<span class="leg-item"><span class="leg-dot ok">✓</span> Correct</span> <span class="leg-item"><span class="leg-dot bad">✕</span> Wrong</span> <span class="leg-item"><span class="leg-dot skp">-</span> Skipped</span>`;
       revSide.append(leg);
 
-      // Question Palette
-      revSide.append(h('h4', 'mx-rev-pal-title', 'QUESTION PALETTE'));
+      // Question Palette, under the heading drawn above.
       const palGrid = h('div', 'mx-rev-palette');
       items.forEach((it, qIndex) => {
         const itAns = result.answers[it.id] !== undefined || (result.typed[it.id] !== undefined && result.typed[it.id] !== '');

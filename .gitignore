@@ -51,3 +51,6 @@ google_drive/
 !.env.example
 *.key
 secrets.json
+
+# Screenshots written by tools/mobile_screens.py
+tmp/screens/

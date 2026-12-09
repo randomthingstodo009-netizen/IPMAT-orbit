@@ -127,8 +127,25 @@ setTimeout(() => {
   const backdrop = document.querySelector('.mx-rev-backdrop');
   check('the palette is still rendered', !!side);
   check('there is a scrim behind it', !!backdrop);
+  // The heading and the close control share one row: a phone must not carry
+  // two headings for the same palette ("Question palette" and then
+  // "QUESTION PALETTE" again).
   check('the drawer carries its own heading',
-    !!side.querySelector('.mx-rev-sheet-head strong'));
+    !!side.querySelector('.mx-rev-sheet-head .mx-rev-pal-title'));
+  check('the drawer has one heading, not two',
+    side.querySelectorAll('.mx-rev-pal-title').length === 1,
+    side.querySelectorAll('.mx-rev-pal-title').length + ' headings');
+
+  // Nothing may be clipped inside the drawer: a palette circle hanging off the
+  // right edge is how this screen failed the first time.
+  check('the palette grid fits inside the sidebar',
+    (() => { const g = side.querySelector('.mx-rev-palette');
+             return g && g.scrollWidth <= g.clientWidth + 1; })(),
+    (() => { const g = side.querySelector('.mx-rev-palette');
+             return g ? g.scrollWidth + ' > ' + g.clientWidth : 'no grid'; })());
+  check('the toolbar glyphs are drawn, not typed as characters',
+    document.querySelectorAll('.mx-rev-top-btn svg.icon use').length >= 3,
+    'the toolbar still relies on a Unicode glyph the handset font may not carry');
   const sheetClose = side.querySelector('.mx-rev-sheet-head button');
   check('the drawer has a close control', !!sheetClose);
   check('the close control is labelled', sheetClose && sheetClose.getAttribute('aria-label'));

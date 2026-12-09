@@ -521,9 +521,29 @@ Both forms carry the rules: the `@media (max-width: 56.25rem)` block and the
 ```bash
 python3 tools/mobile_layout_audit.py   # review resolves to one column at 412px and 360px,
                                        # and to two columns at 1440px
-node tools/review_mobile_probe.js      # 32 checks: the drawer opens, closes, navigates,
+node tools/review_mobile_probe.js      # 35 checks: the drawer opens, closes, navigates,
                                        # and keeps its close control across renders
+CHROMIUM_PATH=/path/to/chrome python3 tools/mobile_screens.py
+                                       # 24 checks in a real browser, with screenshots
 ```
+
+`mobile_screens.py` exists because the cascade audit and jsdom between them
+cannot see what a font does to a glyph, or what a flex parent does to a child's
+height. Running it against the first version of this fix turned up three things
+neither guard could: `⛶`, `▦` and `💡` rendered as empty boxes because the
+handset drawing fonts do not carry them (they are sprite icons now); the question
+body sized to its content and left half the screen blank, so the pager floated
+in mid-air (the body takes the rest of the shell now); and the page was 388px
+wide on a 360px screen, which dragged every `position: fixed` element 28px past
+the right edge — the review palette drawer included.
+
+That last one was not the review screen's fault. On a 360px handset the site
+header carried 403px of buttons and gaps, so the menu button hung off the edge
+and widened the document. The layout switch is hidden below `42.5rem`: on a phone
+it switches a phone to a phone, because `autoViewMode()` already picks the phone
+layout at any width at or below 900px, and the one-time "How are you studying?"
+panel still offers both. Since a page wider than the screen moves every fixed
+element, the browser check asserts that first.
 
 The audit compares the media-query form against the pinned form for the toolbar, the palette
 grid and the stem wrapping, so the two cannot drift apart. It also gained an attribute-value
