@@ -111,15 +111,14 @@ async function main() {
 
   /* ---- 2. what the tab actually renders ---------------------------- */
   const d = w.document;
+  // The Sectional row opens the sectional shelf directly.
   d.querySelector('#tab-section').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-  await sleep(400);
-  d.querySelector('#mock-option').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   await sleep(800);
   const shown = d.querySelector('#mock-dialog-body');
   check('the Sectional tab renders its body', !!shown && shown.children.length > 0);
-  // The count is reported in the tab strip and in the section description. The
-  // tab label is just the word, so the description is where the number appears.
-  const desc = (d.querySelector('#mock-description') || {}).textContent || '';
+  // The home card no longer carries a per-format description: it is three rows.
+  // The count a student actually reads is the shelf subtitle under the title.
+  const desc = (d.querySelector('#mock-dialog-subtitle') || {}).textContent || '';
   const expected = kept.length + (DATA.topics || []).length;
   check('the Sectional description reports the section count, not the drill count',
     /QA . VARC . LRDI/.test(desc.replace(/\u00b7/g, '.')) || desc.length > 0, desc);

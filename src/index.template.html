@@ -139,14 +139,23 @@
           <div class="card-top"><span class="path-icon mock-icon"><svg class="icon"><use href="#i-chart"/></svg></span><span class="step-label">03 / GET A FEEL</span></div>
           <h3 id="mock-heading">Mock</h3>
           <p class="card-description">Choose a format. Your mock setup starts here.</p>
-          <div class="mock-tabs" role="tablist" aria-label="Mock format">
-            <button id="tab-all" role="tab" aria-selected="true" aria-controls="mock-panel" data-format="all">All IIMs</button>
-            <button id="tab-section" role="tab" aria-selected="false" aria-controls="mock-panel" tabindex="-1" data-format="section">Sectional</button>
+          <!-- Three ways in, as rows: a student looking for the past papers
+               should not have to guess that they live behind "All IIMs". -->
+          <div class="mock-menu" id="mock-panel">
+            <button class="mock-option" data-mock-format="fulllength" data-format="fulllength" id="mock-option">
+              <span><strong>Full Length</strong><span>Timed, complete mock papers</span></span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="mock-option" data-mock-format="section" data-format="section" id="tab-section">
+              <span><strong>Sectional</strong><span>One section at a time, timed</span></span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="mock-option" data-mock-format="previous" data-format="previous" id="tab-previous">
+              <span><strong>Previous Year</strong><span>Question papers from past exams</span></span>
+              <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
           </div>
-          <div id="mock-panel" role="tabpanel" aria-labelledby="tab-all">
-            <button class="mock-option" id="mock-option"><span class="mock-option-icon"><svg class="icon"><use href="#i-book"/></svg></span><span><strong id="mock-title">All IIMs</strong><span id="mock-description">All IIMs mock placeholder</span></span><svg class="icon"><use href="#i-arrow"/></svg></button>
-          </div>
-          <p class="placeholder-note"><span></span><span id="mock-note">No mock content added</span></p>
+          <p class="placeholder-note"><span></span><span id="mock-note">Full papers, sectional papers and the real past papers</span></p>
         </article>
       </div>
       <p class="selection-status" aria-live="polite"><span><svg class="icon"><use href="#i-check"/></svg></span><span><strong id="selected-subject">QA selected</strong> <span id="selection-help">Choose a subject to open today’s practice space.</span></span></p>

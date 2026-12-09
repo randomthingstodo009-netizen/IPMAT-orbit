@@ -158,9 +158,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ---- 5. the same papers must also be reachable from the Sectional tab ----
   // This is the regression the user reported: the six papers existed on the
   // Practice shelf but the Sectional tab only knew about the SA block.
+  // The Sectional row opens the sectional shelf directly.
   click($('#tab-section'));
-  await wait(60);
-  click($('#mock-option'));
   await wait(200);
   const catBody = $('#mock-dialog-body');
   const streams = $$('.mx-stream-tab').map((t) => t.textContent.split(' ')[0]);

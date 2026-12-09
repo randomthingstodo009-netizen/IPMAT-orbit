@@ -99,7 +99,11 @@ const overlayButton = (re) => {
 
   // ---- homepage -------------------------------------------------------- //
   check('hero renders', /A big goal/i.test(text(document.querySelector('#hero-heading'))));
-  check('mock card shows real counts', /\d+ (exam-plus|curated)/i.test(text(document.querySelector('#mock-description'))), text(document.querySelector('#mock-description')));
+  // The Mock card is three rows, not one option with a description. Assert the
+  // rows a student needs, and that the card still says what it holds.
+  const cardRows = [...document.querySelectorAll('.mock-menu .mock-option strong')].map(n => text(n));
+  check('mock card offers Full Length, Sectional and Previous Year',
+    ['Full Length', 'Sectional', 'Previous Year'].every(n => cardRows.includes(n)), cardRows.join(' | '));
   check('no "no mock content" placeholder', !/No mock content added/.test(text(document.querySelector('#mock-note'))));
 
   // planner round-trip
@@ -367,11 +371,11 @@ const overlayButton = (re) => {
   // ---- topic drills (home card -> Topic-wise tab) ----------------------- //
   document.querySelector('#mock-dialog').close();
   await wait(20);
-  click(document.querySelector('#tab-section'));
-  await wait(20);
-  check('sectional tab is labelled Sectional', /Sectional/.test(text(document.querySelector('#tab-section'))),
+  // The Sectional row opens the sectional shelf directly; there is no longer a
+  // tab to select first.
+  check('the Mock card offers a Sectional row', /Sectional/.test(text(document.querySelector('#tab-section'))),
     text(document.querySelector('#tab-section')));
-  click(document.querySelector('#mock-option'));
+  click(document.querySelector('#tab-section'));
   await wait(60);
   check('sectional catalogue opens', /sectional/i.test(text(document.querySelector('#mock-dialog-title')) + text(document.querySelector('#mock-dialog-eyebrow'))),
     text(document.querySelector('#mock-dialog-eyebrow')));

@@ -212,6 +212,10 @@ window.initOrbitMocks = function (deps) {
       kind: 'practice',
       exam: 'Topic practice',
       title: set.title,
+      // Topic mocks are previous-year questions, and a student is entitled to
+      // know which paper each one came from WHILE solving it, not only from the
+      // card. Carried through to the question screen as a small badge.
+      sourceByQuestion: set.sourceByQuestion || null,
       subtitle: set.subtitle || '',
       difficulty: 'Practice',
       durationMin: dur,
@@ -479,15 +483,196 @@ window.initOrbitMocks = function (deps) {
     return sa + mcq;
   }
 
+  // The three ways a student practises under exam conditions. This is a menu of
+  // three rows, in the site's established row-list format, rather than a wall of
+  // tabs: a tab bar asks a student to know which of eight exam tabs holds the
+  // thing they want, and Previous Year is the one they cannot find.
+  const MOCK_ROWS = [
+    { key: 'fulllength', title: 'Full Length',
+      note: 'Timed, complete mock papers' },
+    { key: 'section', title: 'Sectional',
+      note: 'One section at a time, timed' },
+    { key: 'previous', title: 'Previous Year',
+      note: 'Question papers from past exams' },
+  ];
+
+  // Previous Year is two shelves, not one. A real paper is a full sitting; a
+  // topic-wise set is the same real questions grouped by topic. They answer
+  // different revision questions, so they are named separately.
+  const PREVIOUS_ROWS = [
+    { key: 'prev-full', title: 'Full Length Papers',
+      note: 'Every past paper, sat whole' },
+    { key: 'prev-topic', title: 'Topic Wise',
+      note: 'Past questions grouped by topic' },
+  ];
+
+  function mockLanding() {
+    setHeader('MOCK', 'Mock',
+      'Test yourself under real exam conditions.');
+    dialog.classList.remove('exam-mode', 'is-wide');
+    body.replaceChildren();
+    const list = h('div', 'mx-menu');
+    MOCK_ROWS.forEach(row => {
+      const b = h('button', 'mx-menu-row');
+      b.type = 'button';
+      const copy = h('span', 'mx-menu-copy');
+      copy.append(h('strong', '', row.title));
+      copy.append(h('span', '', row.note));
+      b.append(copy);
+      b.append(h('svg', 'icon mx-menu-arrow', ''));
+      b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
+      b.addEventListener('click', () => renderCatalogue(row.key));
+      list.append(b);
+    });
+    body.append(list);
+    open();
+  }
+
+  function previousLanding() {
+    setHeader('MOCK / PREVIOUS YEAR', 'Previous Year',
+      'The real papers, each with its own sections, timings and marking.');
+    dialog.classList.remove('exam-mode', 'is-wide');
+    body.replaceChildren();
+    const back = btn('‹ Mock', 'mx-link', () => mockLanding());
+    body.append(back);
+    const list = h('div', 'mx-menu');
+    PREVIOUS_ROWS.forEach(row => {
+      const b = h('button', 'mx-menu-row');
+      b.type = 'button';
+      const copy = h('span', 'mx-menu-copy');
+      copy.append(h('strong', '', row.title));
+      copy.append(h('span', '', row.note));
+      b.append(copy);
+      b.append(h('svg', 'icon mx-menu-arrow', ''));
+      b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
+      const counts = row.key === 'prev-full'
+        ? DATA.papers.filter(p => isPreviousYear(p)).length
+        : Object.values(topicMockShelves()).reduce((n, v) => n + v.length, 0);
+      b.append(h('span', 'mx-menu-count', counts + (counts === 1 ? ' set' : ' sets')));
+      b.addEventListener('click', () => row.key === 'prev-full'
+        ? renderCatalogue('prev-full') : renderPreviousTopicWise());
+      list.append(b);
+    });
+    body.append(list);
+    open();
+  }
+
+  // The stored topic-mock shelves: institute -> [set].
+  function topicMockShelves() {
+    return (DATA.topicMocks && DATA.topicMocks.shelves) || {};
+  }
+
+  // Topic Wise: pick an institute, then a topic. Indore and Rohtak are separate
+  // on purpose -- they are different exams, and pooling them would let a
+  // student mistake one for the other.
+  const INSTITUTE_ORDER = ['indore', 'rohtak'];
+  const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak' };
+
+  function renderPreviousTopicWise(institute) {
+    stopTick();
+    destroyCalculator();
+    const shelves = topicMockShelves();
+    const available = INSTITUTE_ORDER.filter(k => (shelves[k] || []).length);
+    const chosen = available.includes(institute) ? institute
+      : (institute && shelves[institute] ? institute : null);
+
+    if (!chosen) {
+      setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE', 'Topic Wise',
+        'Past questions grouped by topic, with the paper and year on every question.');
+      body.replaceChildren();
+      body.append(btn('‹ Previous Year', 'mx-link', () => previousLanding()));
+      const list = h('div', 'mx-menu');
+      available.forEach(key => {
+        const sets = shelves[key] || [];
+        const qs = sets.reduce((n, x) => n + x.questionCount, 0);
+        const b = h('button', 'mx-menu-row');
+        b.type = 'button';
+        const copy = h('span', 'mx-menu-copy');
+        copy.append(h('strong', '', INSTITUTE_NAME[key] || key));
+        copy.append(h('span', '', sets.length + ' topic sets · ' + qs +
+          ' previous-year questions'));
+        b.append(copy, h('span', 'mx-menu-count', sets.length + ' sets'));
+        b.append(h('svg', 'icon mx-menu-arrow', ''));
+        b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
+        b.addEventListener('click', () => renderPreviousTopicWise(key));
+        list.append(b);
+      });
+      body.append(list);
+      body.append(h('p', 'mx-disclaimer', (DATA.topicMocks || {}).note || ''));
+      open();
+      return;
+    }
+
+    const sets = shelves[chosen] || [];
+    const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
+    setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE', INSTITUTE_NAME[chosen],
+      totalQs + ' real previous-year questions in ' + sets.length +
+      ' topic sets. The paper and year are printed on every question.');
+    body.replaceChildren();
+    const backRow = h('div', 'mx-row');
+    backRow.append(btn('‹ Previous Year', 'mx-link', () => previousLanding()));
+    if (available.length > 1) {
+      backRow.append(btn('‹ All institutes', 'mx-link', () => renderPreviousTopicWise(null)));
+    }
+    body.append(backRow);
+
+    const grid = h('div', 'mx-grid');
+    sets.forEach(set => {
+      const paper = practiceAsPaper(set);
+      if (!paper) return;
+      const card = h('article', 'mx-card');
+      const top = h('div', 'mx-card-top');
+      top.append(h('span', 'mx-badge', INSTITUTE_NAME[chosen] + ' · previous year'));
+      const best = bestFor(paper.id);
+      if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
+      card.append(top);
+      card.append(h('h3', '', set.title));
+      card.append(h('p', 'mx-difficulty', set.difficulty || 'Previous year · as asked'));
+      const meta = h('div', 'mx-meta');
+      meta.append(h('span', '', set.questionCount + ' questions'));
+      meta.append(h('span', '', set.durationMin + ' min'));
+      meta.append(h('span', '', '+' + fmtScore(set.correct || 4) + ' · no negative'));
+      card.append(meta);
+      // The papers each set draws on, named once on the card. `note` is not
+      // printed here: it tallies the same papers again, and two lists of the
+      // same thing on one card is noise.
+      if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
+      const actions = h('div', 'mx-row');
+      const openSession = loadSession();
+      const savedNow = openSession && openSession.paperId === paper.id && !openSession.finished;
+      actions.append(btn(savedNow ? 'Resume attempt' : 'Start paper', 'solid-button',
+        () => savedNow ? resumeSession(openSession) : renderInstructions(paper)));
+      const last = getAttempts().find(a => a.paperId === paper.id);
+      if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
+      card.append(actions);
+      grid.append(card);
+    });
+    body.append(grid);
+    open();
+  }
+
   function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
     stopTick();
     destroyCalculator();
     dialog.classList.remove('exam-mode');
-    const curCat = (format === 'topic' || format === 'section') ? 'section' : (format || 'all');
+    // The landing screens. Any other category falls through to the shelves.
+    if (!format) { mockLanding(); return; }
+    // "Full Length" opens the pattern-mock library: the real papers are one
+    // click deeper, under Previous Year -> Full Length, so they are not listed
+    // twice.
+    const curCat = (format === 'topic' || format === 'section') ? 'section'
+      : format === 'fulllength' ? 'all'
+      : format === 'prev-topic' ? 'prev-topic'
+      : format;
     if (curCat === 'practice') {
       renderPracticeCatalogue(streamFilter, subFilter);
       return;
     }
+    if (curCat === 'prev-topic') { renderPreviousTopicWise(null); return; }
+    // "Previous Year" is a choice between full papers and topic-wise sets, so it
+    // opens that choice rather than dropping the student straight into one half.
+    if (curCat === 'previous') { previousLanding(); return; }
+
     // Which exam section the sectional library is showing. Declared here because
     // the category tabs read it to preserve the student's stream.
     const curStream = STREAM_META[streamFilter] ? streamFilter : 'QA';
@@ -499,7 +684,9 @@ window.initOrbitMocks = function (deps) {
     const curBlock = streamSections.some(b => b.key === blockFilter)
       ? blockFilter
       : (streamSections[0] ? streamSections[0].key : null);
-    setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL' : curCat === 'previous' ? 'PREVIOUS YEAR' : 'ALL IIMS'),
+    setHeader('MOCK / ' + (curCat === 'section' ? 'SECTIONAL'
+        : curCat === 'prev-full' ? 'PREVIOUS YEAR / FULL LENGTH'
+        : 'ALL IIMS'),
       curCat === 'section' ? 'Sectional papers'
         : curCat === 'previous' ? 'IPMAT previous year papers'
         : 'Full-length mock library',
@@ -507,6 +694,16 @@ window.initOrbitMocks = function (deps) {
         : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: IIM Indore 2019 to 2026, and IIM Rohtak 2019 and 2020, every year either institute has published. Nothing on this shelf is a pattern mock.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
+
+    // Every shelf under Mock sits one level below the three-row menu, so each
+    // one offers the way back. Without it the student is stranded on whichever
+    // tab they landed on.
+    const upRow = h('div', 'mx-row mx-up-row');
+    upRow.append(btn('‹ Mock', 'mx-link', () => mockLanding()));
+    if (curCat === 'prev-full') {
+      upRow.append(btn('‹ Previous Year', 'mx-link', () => previousLanding()));
+    }
+    body.append(upRow);
 
     // Category Tabs: All Mocks, exam groups, then the sectional library
     const catBar = h('div', 'mx-cat-tabs');
@@ -718,8 +915,11 @@ window.initOrbitMocks = function (deps) {
     } else {
       // Full length mocks catalogue
       let items = mockPapers;
-      if (curCat === 'previous') items = DATA.papers.filter(p => isPreviousYear(p))
-        .sort((a, b) => a.title.localeCompare(b.title));
+      // The real papers, newest first, so the most recent exam is the first
+      // thing on the shelf. Previous Year -> Full Length Papers is the only
+      // place they are listed: they are not repeated in the pattern library.
+      if (curCat === 'prev-full') items = DATA.papers.filter(p => isPreviousYear(p))
+        .sort((a, b) => b.title.localeCompare(a.title));
       else if (curCat === 'indore') items = mockPapers.filter(p => p.patternKey === 'indore');
       else if (curCat === 'rohtak') items = mockPapers.filter(p => p.patternKey === 'rohtak');
       else if (curCat === 'jipmat') items = mockPapers.filter(p => p.patternKey === 'jipmat');
@@ -867,6 +1067,9 @@ window.initOrbitMocks = function (deps) {
     card.append(top);
     card.append(h('h4', 'mx-pc-title', set.title));
     if (set.subtitle) card.append(h('p', 'mx-sub', set.subtitle));
+    // Topic mocks draw on specific papers; name them on the card so the set can
+    // be judged before it is opened. Other practice sets have no `sources`.
+    if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
     const row = h('div', 'mx-row');
     row.append(btn('Start paper', 'solid-button', () => onStart(set)));
     card.append(row);
@@ -1485,6 +1688,13 @@ window.initOrbitMocks = function (deps) {
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
+    // The paper this question was actually asked in. Only topic mocks carry it,
+    // so every other practice paper and every mock is unchanged.
+    // `paper` is the argument (a practice paper is rebuilt by value on resume),
+    // and `item.id` is the bank id -- `q.id` is not guaranteed to be on it.
+    const source = paper && paper.sourceByQuestion
+      ? paper.sourceByQuestion[item.id] : null;
+    if (source) qbox.append(h('p', 'question-source', source));
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a
@@ -2252,6 +2462,11 @@ window.initOrbitMocks = function (deps) {
       }
 
       const qBox = h('div', 'mx-rev-qbox');
+      // Same provenance line as the exam screen, so a student reviewing a topic
+      // mock can still see which paper each question came from.
+      const revSource = paper && paper.sourceByQuestion
+        ? paper.sourceByQuestion[item.id] : null;
+      if (revSource) qBox.append(h('p', 'question-source', revSource));
       qBox.append(h('p', 'mx-rev-prompt', item.q.prompt));
       revScroll.append(qBox);
 
@@ -2419,7 +2634,9 @@ window.initOrbitMocks = function (deps) {
   }
 
   return {
-    openCatalogue: (format = 'all') => { reviewFilter = 'all'; renderCatalogue(format); },
+    // The Mock card and the section tabs both land here. Passing nothing
+    // opens the three-row menu: Full Length / Sectional / Previous Year.
+    openCatalogue: (format) => { reviewFilter = 'all'; renderCatalogue(format || null); },
     openSectionalCatalogue: (stream) => { reviewFilter = 'all'; renderCatalogue('section', stream); },
     openPractice: (stream) => { reviewFilter = 'all'; renderPracticeCatalogue(stream || 'QA', null); },
     resumeIfAny: () => { const s = loadSession(); if (s && !s.finished) resumeSession(s); }

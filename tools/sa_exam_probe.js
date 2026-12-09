@@ -88,8 +88,8 @@ setTimeout(() => {
     ok('no candidate-name block in the runner', $$('.mx-candidate-card').length === 0);
 
     // ---- 3. open the Sectional tab and start a paper ---------------------
+    // The Sectional row opens the sectional shelf on its own click.
     click($('#tab-section'));
-    click($('#mock-option'));
     const mbody = $('#mock-dialog-body');
     const cards = [...mbody.querySelectorAll('.mx-card')].filter(c => /SA Sectional/i.test(c.textContent));
     ok('sectional tab lists six papers', cards.length === 6, String(cards.length));

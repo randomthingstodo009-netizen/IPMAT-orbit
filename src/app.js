@@ -200,49 +200,17 @@
   setInterval(updateCountdown, 60000);
 
   // Mock tabs, including keyboard navigation.
-  let mockFormat = 'all';
-  const tabs = $$('.mock-tabs [role=tab]');
-  function selectMock(format, focus = false) {
-    mockFormat = format;
-    tabs.forEach(tab => {
-      const active = tab.dataset.format === format;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      if (active && focus) tab.focus();
+  // The Mock card is three rows, not a tab bar. Each row opens its own shelf:
+  // Full Length is the pattern library, Sectional the one-section papers, and
+  // Previous Year splits again into full papers and topic-wise sets.
+  function bindMockRows() {
+    $$('[data-mock-format]').forEach(row => {
+      row.addEventListener('click', () => {
+        if (window.__orbitMocks) window.__orbitMocks.openCatalogue(row.dataset.mockFormat);
+      });
     });
-    const sectional = format === 'section';
-    const title = sectional ? 'Sectional' : 'All IIMs';
-    $('#mock-title').textContent = title;
-    const data = window.ORBIT_MOCK_DATA || { papers: [], topics: [] };
-    // The Sectional tab holds the SA block plus the MCQ sectionals on the
-    // practice shelf, so its count has to be the sum, not DATA.topics.length.
-    const sectionalCount = sectional
-      ? (data.topics || []).length + (data.practice || []).reduce((n, entry) =>
-          n + (entry.groups || []).reduce((m, g) =>
-            m + (g.items || []).filter(it => it.kind === 'sectional'
-              && ['mcq', 'mixed'].includes((it.sections || []).map(sec => sec.qtype).join(','))
-              && (it.questionCount || 0) >= 25).length, 0), 0)
-      : 0;
-    const count = sectional ? sectionalCount : (data.papers || []).length;
-    $('#mock-description').textContent = sectional
-      ? 'QA · VARC · LRDI — one section at a time'
-      : count ? `${count} exam-plus full-length mocks` : title + ' mock placeholder';
-    $('#mock-panel').setAttribute('aria-labelledby', 'tab-' + format);
-    $('#mock-note').textContent = sectional
-      ? 'Pick a section, then a block · SA and MCQ papers'
-      : count ? 'Curated exam-plus · timers · marking · solutions' : 'No mock content added';
   }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectMock(tab.dataset.format));
-    tab.addEventListener('keydown', event => {
-      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
-        event.preventDefault();
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + 1) % tabs.length;
-        selectMock(tabs[next].dataset.format, true);
-      }
-    });
-  });
-  $('#mock-option').addEventListener('click', () => window.__orbitMocks && window.__orbitMocks.openCatalogue(mockFormat));
+  bindMockRows();
 
   function selectSubject(subject) {
     $('#selected-subject').textContent = subject + ' selected';
@@ -504,6 +472,10 @@
     top.append(element('span', 'practice-set-meta', set.questionCount + 'q · ' + set.durationMin + 'm'));
     card.append(top, element('strong', 'practice-set-title', set.title || group.title));
     if (set.group && set.kind === 'sectional') card.append(element('span', 'practice-set-sub', set.group));
+    // For a topic mock, name the papers it draws on directly on the card, so a
+    // student can see the set is Indore 2019-2026 and Rohtak 2019/2020 before
+    // opening it.
+    if (set.sources) card.append(element('span', 'practice-set-sources', set.sources));
     card.addEventListener('click', () => onOpen(group, set));
     return card;
   }
@@ -563,6 +535,13 @@
       const q = questions[index];
       counter.textContent = label + ' · Question ' + (index + 1) + ' of ' + questions.length;
       card.replaceChildren();
+      // Previous-year questions carry the paper they were asked in. It sits
+      // above the question so it reads as provenance, not as question text,
+      // and it is a plain badge -- no motion, because this is a solving screen.
+      if (q.source) {
+        const src = element('p', 'question-source', q.source);
+        card.append(src);
+      }
       if (q.passage) card.append(element('p', '', q.passage));
       card.append(element('h3', '', q.question));
       const feedback = element('div', 'answer-feedback');
@@ -866,5 +845,4 @@
     }
   }
   window.__orbitMocks = window.initOrbitMocks({ storage, openDialog, element, icon, toast, $, $$ });
-  selectMock('all');
 })();

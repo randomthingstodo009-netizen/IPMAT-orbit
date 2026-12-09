@@ -309,6 +309,18 @@ jobs:
       - name: Motion layer stays out of the exam, and degrades safely
         run: node tools/motion_probe.js
 
+      # Topic Mocks make a factual claim on every card and every question: "this
+      # is a real previous-year question, asked in this paper". The generator is
+      # re-run in --check mode so the committed shelf cannot drift from the
+      # papers, and the probe boots the built page to confirm each set's stated
+      # count matches what it opens, that no question is asked twice, and that
+      # the paper named above a question is the paper it actually came from.
+      - name: Topic mocks still match the papers they claim
+        run: python3 tools/topic_mocks.py --check
+
+      - name: Topic mocks read correctly in the built page
+        run: node tools/topic_mocks_probe.js
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts

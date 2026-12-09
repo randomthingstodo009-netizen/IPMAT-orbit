@@ -104,9 +104,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     d.documentElement.getAttribute('data-viewmode'));
 
   // ---- 2. start an SA paper -------------------------------------------
+  // The Sectional row opens the sectional shelf on its own click.
   click($('#tab-section'));
-  await wait(30);
-  click($('#mock-option'));
   await wait(80);
   const body = $('#mock-dialog-body');
   const card = [...body.querySelectorAll('.mx-card')].find((c) => /SA Sectional 01/i.test(c.textContent));
