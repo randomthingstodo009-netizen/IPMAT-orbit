@@ -107,9 +107,10 @@ const totalQs = sections.reduce((n, x) => n + flat(x.id)
   .reduce((m, s) => m + s.questionCount, 0), 0);
 check(totalSets > 0, 'there is at least one set', String(totalSets));
 check(totalQs >= 180, 'the shelves hold the previous-year supply for both sections', String(totalQs));
-check(flat('algebra').reduce((n, s) => n + s.questionCount, 0) >= 100,
-  'Algebra carries over 100 previous-year questions',
-  String(flat('algebra').reduce((n, s) => n + s.questionCount, 0)));
+for (const want of ['Arithmetic', 'Algebra', 'Geometry', 'Number System & Counting',
+                    'Verbal Ability', 'Logical Reasoning', 'Data Interpretation']) {
+  check(sections.some(x => x.label === want), 'there is a ' + want + ' section');
+}
 
 console.log('\n2. Indore and Rohtak are never mixed');
 for (const sec of sections.map(x => x.id)) {
@@ -190,20 +191,16 @@ const undeclared = crossRepeats.filter(([, , qid]) => !declared.has(qid));
 check(undeclared.length === 0, 'every repeated question is declared as cross-listed',
   String(undeclared.length));
 
-// Every previous-year question the bank labels as belonging to a section must
-// be on that section's shelves. This is the check that stops a topic silently
-// losing questions when a paper is added with a new spelling.
-const pyIds = [...questionPaper.keys()];
-// Word boundaries matter here. Without them "mensuRATIOn" and "OpeRATIOns"
-// matched the word "ratio" and were reported as arithmetic topics that had lost
-// their questions.
-const secOf = (topic) => {
-  const t = String(topic || '').toLowerCase();
-  if (/\b(logarithm|sequences|series|progression|quadratic|polynomial|functions?|inequalit|modulus|binomial|linear equations?|indices|factorisation|rational functions?|algebra)\b/.test(t)
-      && !/\blogical sequence\b/.test(t)) return 'algebra';
-  if (/\b(percentage|percentages|profit|ratio|proportion|average|averages|interest|mixture|mixtures|time|speed|clocks?|hcf|lcm|arithmetic)\b/.test(t)) return 'arithmetic';
-  return null;
-};
+// Every previous-year question must be reachable from a shelf. After this pass
+// the sections between them claim every previous-year label the bank holds, so
+// the assertion is the strongest form: no genuine past question is orphaned.
+//
+// An earlier version of this check re-implemented the topic matcher with a
+// regex, and it was wrong twice: the bare word "ratio" matched "mensuRATIOn"
+// and "OpeRATIOns", and the two tournament questions carry a label this bank
+// uses once and matched nothing. A probe that re-derives a matcher the data
+// already encodes will drift from it, so this one reads the shelves and asks
+// only "is it there".
 const onShelf = new Set();
 for (const sec of Object.keys(shelves)) {
   for (const sets of Object.values(shelves[sec])) {
@@ -212,15 +209,94 @@ for (const sec of Object.keys(shelves)) {
     }
   }
 }
-const missing = [];
-for (const qid of pyIds) {
-  const q = DATA.bank[qid];
-  const sec = secOf(q && q.topic);
-  if (sec && !onShelf.has(qid)) missing.push(qid + ' (' + q.topic + ')');
+const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid));
+check(orphaned.length === 0,
+  'every previous-year question the bank holds is on a shelf',
+  orphaned.slice(0, 6).map(qid => qid + ' (' + (DATA.bank[qid] || {}).topic + ')').join('; ')
+  + (orphaned.length > 6 ? ' +' + (orphaned.length - 6) : ''));
+
+// Nothing that is not a previous-year question may appear on the shelves.
+const invented = [...onShelf].filter(qid => !questionPaper.has(qid));
+check(invented.length === 0,
+  'nothing but previous-year questions is on the shelves',
+  invented.slice(0, 6).join('; '));
+
+// Every section the data advertises must actually have sets, or the shelf
+// offers a door onto nothing.
+const emptySections = sections.map(x => x.id).filter(id => !flat(id).length);
+check(emptySections.length === 0, 'every advertised section has sets',
+  emptySections.join(', '));
+
+// Each section holds only its own topics: the Algebra shelf must not carry a
+// percentage set, the verbal shelf must not carry a geometry one, and so on.
+const topicOwner = new Map();
+for (const sets of Object.values(shelves)) {
+  for (const list of Object.values(sets)) {
+    for (const set of list) topicOwner.set(set.subtopicGroup, set.section);
+  }
 }
-check(missing.length === 0,
-  'every previous-year question in a shelved section is on a shelf',
-  missing.slice(0, 6).join('; ') + (missing.length > 6 ? ' +' + (missing.length - 6) : ''));
+const misfiled = [];
+for (const sec of Object.keys(shelves)) {
+  for (const sets of Object.values(shelves[sec])) {
+    for (const set of sets) {
+      if (topicOwner.get(set.subtopicGroup) !== sec) {
+        misfiled.push(set.subtopicGroup + ' is on ' + sec);
+      }
+    }
+  }
+}
+check(misfiled.length === 0, 'a topic belongs to exactly one section',
+  misfiled.slice(0, 4).join('; '));
+
+// A passage-based question without its passage is unanswerable, and shipping
+// one would be worse than shipping nothing.
+const noPassage = [];
+for (const sets of Object.values(shelves)) {
+  for (const list of Object.values(sets)) {
+    for (const set of list) {
+      for (const x of set.sections) {
+        for (const qid of x.questionIds) {
+          const q = DATA.bank[qid] || {};
+          const t = String(q.topic || '').toLowerCase();
+          if (/reading comprehension|conversation|data interpretation/.test(t) && !q.passage) {
+            noPassage.push(qid + ' (' + q.topic + ')');
+          }
+        }
+      }
+    }
+  }
+}
+check(noPassage.length === 0,
+  'every passage-based question carries its passage',
+  noPassage.slice(0, 5).join('; '));
+
+// A set is marked the way the paper marked its questions: a multiple-choice set
+// keeps the paper's penalty, and a set of typed answers carries none.
+const marking = [];
+for (const sec of Object.keys(shelves)) {
+  for (const sets of Object.values(shelves[sec])) {
+    for (const set of sets) {
+      const ids = set.sections.reduce((a, x) => a.concat(x.questionIds), []);
+      // Typed answers carry no penalty. That includes a para-jumble, which is
+      // answered by typing the sentence order -- Indore's jumbles are typed even
+      // though the section around them is multiple choice. The runner already
+      // treats 'sa' and 'pj' alike, so this check has to as well.
+      const anyMcq = ids.some(qid => (DATA.bank[qid] || {}).qtype === 'mcq');
+      const want = anyMcq ? 1 : 0;
+      if ((set.negative || 0) !== want) {
+        marking.push(set.title + ': negative ' + set.negative + ', expected ' + want);
+      }
+      // The all-MCQ sections must always carry the penalty, so a regression
+      // that flips them to "no negative" is caught even though those sets would
+      // still pass the rule above.
+      if ((sec === 'varc' || sec === 'lrdi') && anyMcq && (set.negative || 0) !== 1) {
+        marking.push(set.title + ': an MCQ set in ' + sec + ' must carry the penalty');
+      }
+    }
+  }
+}
+check(marking.length === 0, 'each set is marked the way its paper marked it',
+  marking.slice(0, 4).join('; '));
 
 console.log('\n5. No invented coverage');
 const allText = JSON.stringify(shelves) + JSON.stringify((DATA.topicMocks || {}).note || '');
@@ -249,37 +325,59 @@ check(labels.some(t => /Topic Wise/.test(t)), 'one is Topic Wise', labels.join('
 const topicRow = rows.find(r => /Topic Wise/.test(r.textContent));
 if (topicRow) topicRow.click();
 
-// Step 1 of Topic Wise: the sections. Arithmetic and Algebra are separate.
+// Step 1 of Topic Wise: the sections. Every section the data advertises has a
+// row, so no shelf exists that a student cannot reach.
 const sectionRows = [...body.querySelectorAll('.mx-menu-row')];
-check(sectionRows.some(r => /Arithmetic/.test(r.textContent)),
-  'Topic Wise offers Arithmetic', sectionRows.map(r => r.textContent).join(' | '));
-check(sectionRows.some(r => /Algebra/.test(r.textContent)),
-  'Topic Wise offers Algebra');
-const algebraRow = sectionRows.find(r => /Algebra/.test(r.textContent));
-if (algebraRow) algebraRow.click();
+for (const x of sections) {
+  check(sectionRows.some(r => r.textContent.includes(x.label)),
+    'Topic Wise offers ' + x.label,
+    sectionRows.map(r => r.textContent).join(' | '));
+}
+const lastSection = [...sectionRows].pop();
+check(!!lastSection, 'the section list is not empty');
+if (lastSection) lastSection.click();
 
 // Step 2: the institute.
 const instRows = [...body.querySelectorAll('.mx-menu-row')];
-check(instRows.length >= 2, 'Topic Wise lists the institutes separately', String(instRows.length));
-check(instRows.some(r => /IIM Indore/.test(r.textContent)), 'IIM Indore has its own row');
-check(instRows.some(r => /IIM Rohtak/.test(r.textContent)), 'IIM Rohtak has its own row');
+// How many institute rows there are depends on the section: the last one has no
+// Rohtak shelf, because those two papers never asked a data-interpretation
+// question. What must hold for every section is that each institute holding
+// sets gets its own row and there are never more rows than institutes.
+const secId = lastSection && lastSection.dataset.section;
+const instCount = Object.keys(shelves[secId] || {}).length;
+check(instRows.length === instCount,
+  'Topic Wise lists the institutes separately', instRows.length + ' rows for ' + instCount + ' institutes');
+for (const [inst, label] of [['indore', 'IIM Indore'], ['rohtak', 'IIM Rohtak']]) {
+  const has = !!((shelves[secId] || {})[inst] || []).length;
+  check(has === instRows.some(r => r.textContent.includes(label)),
+    label + (has ? ' has its own row' : ' is correctly absent from this section'));
+}
 
 const indore = instRows.find(r => /IIM Indore/.test(r.textContent));
 if (indore) indore.click();
 const cards = [...body.querySelectorAll('.mx-card')];
 check(cards.length > 0, 'the Indore shelf renders cards', String(cards.length));
 const titles = cards.map(c => (c.querySelector('h3') || {}).textContent || '');
-// We chose Algebra in step 1, so this shelf must be Algebra's topics and must
-// not carry an Arithmetic one.
-check(titles.some(t => /^Logarithms/.test(t)), 'Logarithms is on the Algebra shelf', titles[0]);
-check(titles.some(t => /^Sequences & Series/.test(t)), 'Sequences & Series is too');
-check(!titles.some(t => /^Percentages/.test(t)),
-  'the Arithmetic topics are NOT on the Algebra shelf', titles.join(' | '));
+// The section we picked decides which topics are on the shelf; whatever it was,
+// no card may name the other institute and no title may repeat the institute a
+// third time.
 check(!cards.some(c => /IIM Rohtak 20/.test(c.textContent)),
   'no Rohtak paper is named on an Indore card');
-// The title must not repeat the institute a third time.
 check(!titles.some(t => /IIM Indore/.test(t)),
   'the institute is not repeated in every set title', titles[0]);
+// A set that carries MCQs must print the penalty on its card, and one that is
+// all typed answers must say so. This is the label that used to be hardcoded.
+const mislabelled = cards.filter(c => {
+  const txt = c.textContent;
+  const set = flat(lastSection.dataset.section || '')
+    .find(x => txt.includes(x.title));
+  if (!set) return false;
+  const anyMcq = set.sections.some(x => x.questionIds
+    .some(qid => (DATA.bank[qid] || {}).qtype === 'mcq'));
+  return anyMcq ? !/−/.test(txt) : !/no negative/i.test(txt);
+});
+check(mislabelled.length === 0, 'a card prints the marking its set is scored on',
+  mislabelled.map(c => c.textContent.slice(0, 60)).join(' | '));
 
 // Open the first set and sit down in it.
 cards[0].querySelector('.solid-button').click();
@@ -300,6 +398,73 @@ const opts = [...document.querySelectorAll('.mx-option')];
 const pad = document.querySelector('.mx-keypad, .mx-sa-input, input[mode="numeric"], .mx-numpad');
 check(opts.length >= 2 || !!pad, 'the question is answerable',
   opts.length + ' options, pad: ' + !!pad);
+
+// ---- 7. A passage-based set opens with its passage ---------------------- //
+// Reading Comprehension is the first shelf here whose questions cannot be
+// answered without something above them. A set of RC questions with no passage
+// is unanswerable, and a caselet labelled "Reading Comprehension" is a lie about
+// what the student is looking at, so both are checked on the rendered screen.
+const reopen = document.querySelector('[data-mock-format="previous"]');
+if (reopen) reopen.click();
+const pvRow = [...body.querySelectorAll('.mx-menu-row')].find(r => /Topic Wise/.test(r.textContent));
+if (pvRow) pvRow.click();
+const varcRow = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => (r.dataset.section || '') === 'varc' || /Verbal Ability/.test(r.textContent));
+if (varcRow) varcRow.click();
+const varcInd = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => (r.dataset.institute || '') === 'indore' || /IIM Indore/.test(r.textContent));
+if (varcInd) varcInd.click();
+const varcCards = [...body.querySelectorAll('.mx-card')];
+check(varcCards.length > 0, 'the Verbal Ability shelf renders cards', String(varcCards.length));
+const rcCard = varcCards.find(c => /^Reading Comprehension/.test((c.querySelector('h3') || {}).textContent || ''));
+check(!!rcCard, 'Reading Comprehension has a card on the verbal shelf',
+  varcCards.map(c => (c.querySelector('h3') || {}).textContent).join(' | '));
+if (rcCard) {
+  rcCard.querySelector('.solid-button').click();
+  const b2 = [...document.querySelectorAll('button')].find(b => /Begin test/i.test(b.textContent || ''));
+  const ag2 = document.querySelector('#mx-agree');
+  if (ag2) { ag2.checked = true; ag2.dispatchEvent(new window.Event('change')); }
+  if (b2) b2.click();
+  const passage = document.querySelector('.mx-passage');
+  check(!!passage, 'a reading-comprehension question opens with its passage');
+  const paras = [...document.querySelectorAll('.mx-passage-para-text')];
+  check(paras.length > 0 && paras[0].textContent.trim().length > 80,
+    'the passage has its text', paras.length + ' paragraphs');
+  const badge = passage && passage.querySelector('.mx-passage-badge');
+  check(badge && /Reading Comprehension/i.test(badge.textContent || ''),
+    'the passage is labelled a reading passage', badge && badge.textContent);
+  // And the question still says which paper it came from.
+  const src = document.querySelector('.mx-question-box .question-source');
+  check(src && /IPMAT Indore (19|20)\d{2}/.test(src.textContent || ''),
+    'an RC question still carries its paper and year', src && src.textContent);
+}
+
+// A caselet, on the data shelf, must be labelled a shared caselet rather than a
+// reading passage. Both render through the same component, so the label is the
+// only thing distinguishing them.
+const reopen2 = document.querySelector('[data-mock-format="previous"]');
+if (reopen2) reopen2.click();
+const pv2 = [...body.querySelectorAll('.mx-menu-row')].find(r => /Topic Wise/.test(r.textContent));
+if (pv2) pv2.click();
+const dataRow = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => (r.dataset.section || '') === 'data' || /Data Interpretation/.test(r.textContent));
+if (dataRow) dataRow.click();
+const dataInd = [...body.querySelectorAll('.mx-menu-row')]
+  .find(r => (r.dataset.institute || '') === 'indore' || /IIM Indore/.test(r.textContent));
+if (dataInd) dataInd.click();
+const dataCards = [...body.querySelectorAll('.mx-card')];
+check(dataCards.length > 0, 'the Data Interpretation shelf renders cards', String(dataCards.length));
+if (dataCards.length) {
+  dataCards[0].querySelector('.solid-button').click();
+  const b3 = [...document.querySelectorAll('button')].find(b => /Begin test/i.test(b.textContent || ''));
+  const ag3 = document.querySelector('#mx-agree');
+  if (ag3) { ag3.checked = true; ag3.dispatchEvent(new window.Event('change')); }
+  if (b3) b3.click();
+  const dBadge = document.querySelector('.mx-passage-badge');
+  check(dBadge && /Data Interpretation/i.test(dBadge.textContent || ''),
+    'a caselet is labelled Data Interpretation, not Reading Comprehension',
+    dBadge && dBadge.textContent);
+}
 
 check(pageErrors.length === 0, 'the page threw no errors', pageErrors[0]);
 

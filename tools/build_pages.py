@@ -229,15 +229,20 @@ def page_mock_tests(mocks, by_section, by_type):
     # Topic Wise, not on the practice shelf, so they are counted here rather than
     # in the practice totals.
     shelves = (mocks.get('topicMocks') or {}).get('shelves') or {}
+    # One entry per section, with the two institutes added together: seven
+    # sections times two institutes is a paragraph nobody reads, and the
+    # institute split is already on the shelf where a student picks one.
+    section_labels = {x.get('id'): x.get('label')
+                      for x in ((mocks.get('topicMocks') or {}).get('sections') or [])}
     def topic_summary():
         bits = []
         for sec_name, sec in shelves.items():
-            for key, label in (('indore', 'IIM Indore'), ('rohtak', 'IIM Rohtak')):
-                sets = sec.get(key) or []
-                if not sets:
-                    continue
-                qs = sum(x.get('questionCount', 0) for x in sets)
-                bits.append(f'{sec_name.title()} / {label} ({qs} questions in {len(sets)} sets)')
+            sets = [x for inst in ('indore', 'rohtak') for x in (sec.get(inst) or [])]
+            if not sets:
+                continue
+            qs = sum(x.get('questionCount', 0) for x in sets)
+            bits.append(f"{section_labels.get(sec_name) or sec_name.title()} "
+                        f"({qs} questions in {len(sets)} sets)")
         return ('Right now that is ' + ', '.join(bits) + '.') if bits else ''
     topic_totals = topic_summary()
 

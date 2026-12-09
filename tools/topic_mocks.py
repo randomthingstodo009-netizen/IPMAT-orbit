@@ -99,6 +99,41 @@ ALGEBRA_KEY_WORDS = (
     "algebra",
 )
 
+# Geometry is examined as measurement: triangles, circles and polygons, plus
+# coordinate work, trigonometry and solids. It is kept apart from arithmetic
+# because a student revising geometry is not revising percentages.
+GEOMETRY_KEY_WORDS = (
+    "geometry", "triangle", "circle", "mensuration", "trigonometry",
+    "heights and distances", "solid", "straight line", "coordinate",
+)
+
+# Verbal ability. Everything the paper files as VARC, plus the two labels the
+# Rohtak paper uses for the same work ("spelling" sits with grammar here).
+VARC_KEY_WORDS = (
+    "reading comprehension", "vocabulary", "idioms", "para jumble", "parajumble",
+    "jumble", "sentence correction", "error correction", "sentence completion",
+    "paragraph completion", "word usage", "grammar", "spelling",
+    "verbal analogies", "conversation analysis", "critical reasoning",
+)
+
+# Logical reasoning and data interpretation. A Rohtak LR block is its own
+# section on that paper, so it gets its own shelf rather than being folded into
+# verbal ability.
+LRDI_KEY_WORDS = (
+    "arrangement", "syllogism", "statement", "coding", "blood relation",
+    "miscellaneous",
+    "direction", "ranking", "input and output", "analogy", "logical sequence",
+    "data sufficiency", "dices and cubes", "mathematical operations",
+    "miscellaneous", "logical reasoning",
+)
+
+DATA_KEY_WORDS = ("data interpretation",)
+
+NUMBER_KEY_WORDS = (
+    "number system", "number theory", "permutation", "probability",
+    "matrices", "statistics", "sets",
+)
+
 # Keys that LOOK like they belong to a section but do not. "Logical Sequence"
 # is a verbal ordering question, not a series; matching on the bare word
 # "sequence" filed five Rohtak verbal questions under Algebra.
@@ -115,6 +150,31 @@ def is_algebra_key(key):
     if str(key) in NOT_ALGEBRA:
         return False
     return any(word in str(key) for word in ALGEBRA_KEY_WORDS)
+
+
+def is_geometry_key(key):
+    """Is this normalised topic key a geometry topic?"""
+    return any(word in str(key) for word in GEOMETRY_KEY_WORDS)
+
+
+def is_varc_key(key):
+    """Is this normalised topic key a verbal-ability topic?"""
+    return any(word in str(key) for word in VARC_KEY_WORDS)
+
+
+def is_lrdi_key(key):
+    """Is this normalised topic key a logical-reasoning topic?"""
+    return any(word in str(key) for word in LRDI_KEY_WORDS)
+
+
+def is_number_key(key):
+    """Is this normalised topic key a number-system or counting topic?"""
+    return any(word in str(key) for word in NUMBER_KEY_WORDS)
+
+
+def is_data_key(key):
+    """Is this normalised topic key a data-interpretation topic?"""
+    return any(word in str(key) for word in DATA_KEY_WORDS)
 
 
 def topic_key(label):
@@ -187,6 +247,23 @@ KEY_FOLDS = {
     "rational functions": "rational functions",
     "rational function": "rational functions",
     "algebra": "algebra",
+    # Geometry. "geometry circles" is the 2019 paper's own spelling for what the
+    # later papers file as circles, so both keys resolve to the Circles topic.
+    "geometry circles": "circles",
+    "circle": "circles",
+    # Verbal ability. The Rohtak papers spell several of these with a space and
+    # the Indore papers with a hyphen, and one paper writes "parajumbles".
+    "parajumbles": "para jumbles",
+    "para jumble": "para jumbles",
+    "idiom and phrasal verbs": "idioms and phrases",
+    "idioms and phrasal verbs": "idioms and phrases",
+    "idiom": "idioms and phrases",
+    # Logical reasoning and data interpretation.
+    "arrangement": "arrangements",
+    "statements and assumptions": "statement and conclusion",
+    "statement and assumptions": "statement and conclusion",
+    "verbal analogies": "analogy",
+    "blood relations": "blood relation",
 }
 
 # One topic -> the normalised keys that belong to it. A topic can own several
@@ -302,13 +379,227 @@ ALGEBRA_TOPICS = OrderedDict([
     }),
 ])
 
+# Geometry, topic by topic. "geometry" is the papers' bare label for a
+# measurement question they did not file more finely, and it gets its own topic
+# for the same reason General Algebra does: it is a real previous-year question,
+# and dropping it would be the one thing this shelf must never do.
+GEOMETRY_TOPICS = OrderedDict([
+    ("Triangles & Polygons", {
+        "blurb": "Angles, sides, congruence, and the median and altitude inside "
+                 "them.",
+        "keys": ["geometry", "triangles"],
+    }),
+    ("Circles", {
+        "blurb": "Chords, tangents, and the angles they make.",
+        "keys": ["circles"],
+    }),
+    ("Mensuration", {
+        "blurb": "Solids, surface area, volume, and the room-and-tank questions "
+                 "Rohtak asks.",
+        "keys": ["mensuration", "solids"],
+    }),
+    ("Coordinate Geometry", {
+        "blurb": "Distance, section formula, and the geometry of a straight "
+                 "line.",
+        "keys": ["coordinate geometry", "straight lines"],
+    }),
+    ("Trigonometry", {
+        "blurb": "Ratios, identities, and the heights-and-distances questions "
+                 "built on them.",
+        "keys": ["trigonometry", "heights and distances"],
+    }),
+])
+
+# The remaining quantitative section: number system, counting, and the
+# set-theory questions IPMAT files under the bare label "Sets".
+NUMBER_TOPICS = OrderedDict([
+    ("Number System", {
+        "blurb": "Remainders, divisibility, factors, and the prime-factor "
+                 "questions built on them.",
+        "keys": ["number system", "number theory"],
+    }),
+    ("Sets & Venn Diagrams", {
+        "blurb": "Two or three overlapping groups, and the region each question "
+                 "asks for.",
+        "keys": ["sets", "sets venn diagrams", "sets inclusion exclusion",
+                 "sets and counting"],
+    }),
+    ("Permutation & Combination", {
+        "blurb": "Arrangements, selections, and counting with a restriction.",
+        "keys": ["permutation and combination", "permutations and combinations"],
+        # A chess tournament is a counting question -- each of the five players
+        # plays each other one, so it is a choice of two from five -- and so is
+        # eight teams playing each other. The papers filed them under "Games
+        # and tournaments" and "Tournaments", labels this bank uses once each,
+        # so they are named by id rather than by a keyword nobody else uses.
+        "ids": ["ind23-mc-32", "ind25-sa-04"],
+    }),
+    ("Probability", {
+        "blurb": "Single and combined events, and the complement that makes the "
+                 "count easy.",
+        "keys": ["probability"],
+    }),
+    ("Matrices & Determinants", {
+        "blurb": "Determinants, inverses, and the properties that let a "
+                 "determinant be read without expanding it.",
+        "keys": ["matrices and determinants", "matrices"],
+    }),
+    ("Statistics", {
+        "blurb": "Mean, median, mode, and how a set of numbers moves when one "
+                 "of them does.",
+        "keys": ["statistics"],
+    }),
+])
+
+# Verbal ability. One topic per question type the papers actually ask; the
+# counts next to them are why this is a separate shelf rather than a footnote
+# on the arithmetic one.
+VARC_TOPICS = OrderedDict([
+    ("Reading Comprehension", {
+        "blurb": "One passage, then questions that have to be answered from the "
+                 "text in front of you.",
+        "keys": ["reading comprehension", "conversation analysis"],
+    }),
+    ("Vocabulary", {
+        "blurb": "Synonyms, antonyms, and the word-in-context items where a "
+                 "familiar word is used precisely.",
+        "keys": ["vocabulary", "vocabulary in context", "word usage"],
+    }),
+    ("Idioms & Phrases", {
+        "blurb": "Idioms and phrasal verbs, asked as a meaning or as a fill in "
+                 "the blank.",
+        "keys": ["idioms and phrases", "idioms"],
+    }),
+    ("Para Jumbles", {
+        "blurb": "Sentences of a paragraph in the wrong order, to be typed back "
+                 "into the right one.",
+        "keys": ["para jumbles"],
+    }),
+    ("Sentence Correction", {
+        "blurb": "One sentence, one faulty part, and the correction that fixes "
+                 "it.",
+        "keys": ["sentence correction", "error correction"],
+    }),
+    ("Grammar & Usage", {
+        "blurb": "Spelling, connectors, and the grammar the paper asks in a "
+                 "single sentence.",
+        "keys": ["grammar", "spelling"],
+    }),
+    ("Sentence Completion", {
+        "blurb": "One sentence, one blank, and the word the sentence needs.",
+        "keys": ["sentence completion"],
+    }),
+    ("Paragraph Completion", {
+        "blurb": "A paragraph with its last sentence removed, and the one that "
+                 "finishes it.",
+        "keys": ["paragraph completion"],
+    }),
+    ("Critical Reasoning", {
+        "blurb": "An argument, and the assumption, inference or weakening the "
+                 "question asks for.",
+        "keys": ["critical reasoning"],
+    }),
+])
+
+# Logical reasoning and data interpretation.
+LRDI_TOPICS = OrderedDict([
+    ("Analogy", {
+        "blurb": "Two words, one relationship, and the pair that shares it.",
+        "keys": ["analogy"],
+    }),
+    ("Arrangements", {
+        "blurb": "People in seats, and the fixed points that decide the order.",
+        "keys": ["arrangements"],
+    }),
+    ("Series & Sequences", {
+        "blurb": "Number series with a missing or wrong term.",
+        "keys": ["logical sequence"],
+    }),
+    ("Coding & Decoding", {
+        "blurb": "A code, and the word it stands for.",
+        "keys": ["coding and decoding"],
+    }),
+    ("Blood Relations", {
+        "blurb": "Family trees read off a statement or a conversation.",
+        "keys": ["blood relation"],
+    }),
+    ("Statement & Conclusion", {
+        "blurb": "Assumptions, conclusions and assumptions-in-statement "
+                 "questions.",
+        "keys": ["statement and conclusion"],
+    }),
+    ("Syllogism", {
+        "blurb": "Two statements and the conclusion that must follow.",
+        "keys": ["syllogism"],
+    }),
+    ("Ranking & Directions", {
+        "blurb": "Position in a row, and where a walk ends up.",
+        "keys": ["ranking", "directions"],
+    }),
+    ("Data Sufficiency", {
+        "blurb": "Whether the data given is enough to answer the question, "
+                 "without answering it.",
+        "keys": ["data sufficiency"],
+    }),
+    ("Input & Output", {
+        "blurb": "A machine that rearranges a line by a rule, step by step.",
+        "keys": ["input and output"],
+    }),
+    ("Dice & Cubes", {
+        "blurb": "Opposite faces, folded nets, and painted cubes cut into "
+                 "smaller ones.",
+        "keys": ["dices and cubes"],
+    }),
+    ("Mathematical Operations", {
+        "blurb": "Questions where a symbol stands for an operator and the "
+                 "expression has to be read before it is worked out.",
+        "keys": ["mathematical operations"],
+    }),
+    ("Logical Reasoning", {
+        "blurb": "Roster and scheduling puzzles the paper filed without a "
+                 "narrower name.",
+        "keys": ["logical reasoning"],
+    }),
+    # The Rohtak papers use "Miscellaneous" for a handful of LR questions, and
+    # one of them is an age question. They are real previous-year questions, so
+    # they get a set rather than being dropped.
+    ("Mixed Reasoning", {
+        "blurb": "Reasoning questions the paper filed without a narrower name.",
+        "keys": ["miscellaneous"],
+    }),
+])
+
+DATA_TOPICS = OrderedDict([
+    ("Data Interpretation", {
+        "blurb": "A table or chart, then the arithmetic questions read off it.",
+        "keys": ["data interpretation"],
+    }),
+])
+
 # The sections a student browses. Each is a separate shelf with its own
 # institutes, so Arithmetic and Algebra never share a card.
+#
+# `marking` is what a set in that section is scored on, and it is NOT the same
+# everywhere. Every Indore short-answer question is typed, so it carries no
+# penalty; every Indore MCQ and every Rohtak question is multiple choice. A
+# verbal set therefore has to be marked +4 / -1 while an arithmetic set stays
+# +4 / no negative -- printing "no negative" on a verbal paper would misstate
+# the paper it came from.
 SECTIONS = OrderedDict([
     ("arithmetic", {"label": "Arithmetic", "topics": ARITHMETIC_TOPICS,
-                    "is_key": is_arithmetic_key}),
+                    "is_key": is_arithmetic_key, "marking": "mixed"}),
     ("algebra", {"label": "Algebra", "topics": ALGEBRA_TOPICS,
-                 "is_key": is_algebra_key}),
+                 "is_key": is_algebra_key, "marking": "mixed"}),
+    ("geometry", {"label": "Geometry", "topics": GEOMETRY_TOPICS,
+                  "is_key": is_geometry_key, "marking": "mixed"}),
+    ("numbers", {"label": "Number System & Counting", "topics": NUMBER_TOPICS,
+                 "is_key": is_number_key, "marking": "mixed"}),
+    ("varc", {"label": "Verbal Ability", "topics": VARC_TOPICS,
+              "is_key": is_varc_key, "marking": "mcq"}),
+    ("lrdi", {"label": "Logical Reasoning", "topics": LRDI_TOPICS,
+              "is_key": is_lrdi_key, "marking": "mcq"}),
+    ("data", {"label": "Data Interpretation", "topics": DATA_TOPICS,
+              "is_key": is_data_key, "marking": "mixed"}),
 ])
 
 
@@ -361,6 +652,14 @@ CROSS_TOPIC = {
     "ind23-sa-01": ("Speed, Time & Distance", "Ratio, Proportion & Variation"),
     # Two people, one job, measured in days: a rate question with a ratio.
     "ind25-sa-01": ("Time, Work & Pipes", "Ratio, Proportion & Variation"),
+
+    # ---- cross-section pairs ------------------------------------------- #
+    # Two finite sets whose differences are in a ratio: set theory that cannot
+    # be answered without ratio.
+    "ind25-mc-38": ("Sets & Venn Diagrams", "Ratio, Proportion & Variation"),
+    # The sum of an infinite GP and its first two terms: solving for the common
+    # ratio means a quadratic in r.
+    "ind24-mc-21": ("Sequences & Series", "Quadratic Equations"),
 }
 
 
@@ -513,11 +812,28 @@ def build_sets(data, institute=None, section="arithmetic"):
     different marking and difficulty, and pooling them would let a student think
     a Rohtak question is an Indore one. A topic is therefore split by institute
     first, then chunked into parts of at most SET_SIZE.
+
+    A topic spec may instead name `ids`, an explicit list of question ids. That
+    is for the handful of topics whose name does not match the paper's label --
+    a chess tournament is a Permutation & Combination question with a
+    combinatorial answer, but the paper filed it under "Games and tournaments",
+    and guessing from the label put it nowhere. The ids are read and checked by
+    hand; `verify()` still holds the set to the same rules as any other.
     """
     by_topic = collect(data)
+    # qid -> the question's own qtype, so a set can be marked by question type
+    # rather than by the section it happens to sit in.
+    qtype_of = {qid: (data["bank"].get(qid) or {}).get("qtype")
+                for rows in by_topic.values() for *_, qid in rows}
     sets = []
     for topic, spec in topics_for(section).items():
         rows = []
+        if spec.get("ids"):
+            wanted = set(spec["ids"])
+            for label_rows in by_topic.values():
+                for row in label_rows:
+                    if row[3] in wanted:
+                        rows.append(row)
         for key in spec["keys"]:
             rows.extend(by_topic.get(key, []))
         if not rows:
@@ -565,12 +881,18 @@ def build_sets(data, institute=None, section="arithmetic"):
                     "part": index,
                     "parts": len(parts),
                     "ids": [qid for _, _, _, qid in part],
+                    "qtypes": [qtype_of.get(qid) for _, _, _, qid in part],
                     "sources": [(paper, qid) for _, paper, _, qid in part],
                 })
     return sets
 
 
 INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak", "other": "Other IIMs"}
+
+# The stream a section belongs to, so a verbal set is filed as VARC in the
+# runner and its palette and analysis screens say VARC rather than QA.
+SUBJECT_OF = {"arithmetic": "QA", "algebra": "QA", "geometry": "QA",
+              "numbers": "QA", "varc": "VARC", "lrdi": "LRDI", "data": "QA"}
 
 
 def make_item(set_spec):
@@ -580,7 +902,10 @@ def make_item(set_spec):
     n = len(ids)
     inst = set_spec["institute"]
     section = set_spec.get("section", "arithmetic")
-    section_slug = section[:3]
+    # The whole section name, not its first three letters: "data" and "data
+    # interpretation" both truncate to "dat", and two different sections would
+    # then hand out the same set id.
+    section_slug = re.sub(r"[^a-z0-9]+", "-", section.lower()).strip("-")
     part, parts = set_spec["part"], set_spec["parts"]
     papers = OrderedDict()
     for paper, qid in set_spec["sources"]:
@@ -603,19 +928,20 @@ def make_item(set_spec):
                (f"-set-{part}" if parts > 1 else "")),
         "kind": "topicmock",
         "title": title,
-        "subject": "QA",
-        "category": "QA",
+        "subject": SUBJECT_OF.get(section, "QA"),
+        "category": SUBJECT_OF.get(section, "QA"),
         "subcategory": SECTIONS[section]["label"],
         "section": section,
         "subtopicGroup": topic,
+        # What this set is scored on. A VARC shelf is all MCQ and carries the
+        # paper's penalty; an arithmetic shelf mixes typed short answers, which
+        # carry none. Derived from the questions themselves, not assumed.
+        "negative": 1 if any(str(q) == "mcq" for q in set_spec["qtypes"]) else 0,
         "topicMock": {"institute": inst, "part": part, "parts": parts,
                       "topic": topic},
         "durationMin": max(10, round(n * 1.5)),
         "questionCount": n,
         "correct": 4,
-        # Previous-year arithmetic is asked as short answer on the Indore paper,
-        # so the negative marking has to be 0 where the paper gave none.
-        "negative": 0,
         "negativeSA": 0,
         "locked": False,
         "note": f"Real previous-year questions only. By paper: {tally}.",
@@ -886,6 +1212,11 @@ def verify(data):
                         for t, sp in SECTIONS[name]["topics"].items()]:
         want_ids = {qid for key in spec["keys"]
                     for _, _, _, qid in by_topic.get(key, [])}
+        # A topic may also claim questions by id, because the paper's label for
+        # them is one this bank uses once and a keyword on it would match
+        # nothing else. Those ids are part of what the topic wants, so they are
+        # not "extras" and must not be reported as undeclared cross-listings.
+        want_ids |= set(spec.get("ids") or [])
         if not want_ids:
             # The papers we hold never asked this, or asked it under a label we
             # do not own. That is a coverage fact to report, not a failure:
@@ -964,7 +1295,16 @@ def report(data):
         if empty:
             print(f"  {spec['label']}: topics these papers never asked, so no "
                   f"set is offered: {', '.join(empty)}")
-    other = len({k for k in by_topic if k and section_of_key(k) is None})
+    # A key with no section is normally a topic a later pass will own. Some are
+    # already owned: a topic whose spec names its questions by id claims them
+    # even though its label belongs to no section. Those questions are on a
+    # shelf, so counting them as held back would report a gap that is not there.
+    by_id = {qid for spec in SECTIONS.values()
+             for tspec in spec["topics"].values()
+             for qid in (tspec.get("ids") or [])}
+    other = len({k for k, rows in by_topic.items()
+                 if k and section_of_key(k) is None
+                 and any(qid not in by_id for *_, qid in rows)})
     print(f"  topics in other sections, held back for a later pass: {other}")
     return total_all
 
