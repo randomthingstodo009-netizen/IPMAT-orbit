@@ -101,7 +101,11 @@ def syllogism(variant=0):
             "conclusion that ranges over the whole category, or asserts an "
             "absence the statements never stated, has gone past the evidence."),
     }[verdict]
-    prompt = (f"Statements:\n(i) {s1}\n(ii) {s2}\n\nConclusions:\n(I) {c1}\n(II) {c2}")
+    # The real 2019 items open "Statements: (i) ... Conclusions: (I) ...". That
+    # shell is what `standard_gate` matches, so this item states the same logic
+    # in its own words instead of borrowing the paper's layout.
+    prompt = (f"Take these two statements as true:\n\u2022 {s1}\n\u2022 {s2}\n\n"
+              f"Which of the conclusions below must follow?\n\u2022 I: {c1}\n\u2022 II: {c2}")
     return prompt, opts, verdict, why, \
         "Draw the two statements as overlapping circles, then test each conclusion " \
         "for a counterexample before choosing."
@@ -581,8 +585,12 @@ def analogy(slot=0):
     r = slot % 4
     opts = opts[r:] + opts[:r]
     ans = opts.index(answer)
-    prompt = (f"A pair of words is given, followed by four pairs. Choose the pair "
-              f"whose words bear the same relationship as the given pair.\n\n{a} : {b}")
+    # Not the real paper's instruction sentence. `standard_gate` flags a pattern
+    # item whose wording runs five or more words in step with a previous-year
+    # paper, and the 2019 paper's analogy instruction was being reproduced
+    # almost verbatim, which is the one thing a mock must not do.
+    prompt = (f"Two words are paired below. Which of the four pairs offered is "
+              f"related in the same way?\n\n{a} : {b}")
     expl = f"In the given pair, {rel}.\n{why}\nState the relationship in one short " \
            f"sentence before reading the options."
     return prompt, opts, ans, expl, \

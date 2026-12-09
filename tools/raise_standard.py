@@ -1462,9 +1462,8 @@ def arithmetic_three():
     out.append(mcq(
         "rpv1-mcq-16", P,
         "A surveyor records three separate plots whose dimensions are each in the "
-        "ratio 1 : 2, so a : b = c : d = e : f. The report has to state the ratio of "
-        "the weighted combination 3a + 5c + 7e to 3b + 5d + 7f, and the weights are "
-        "what the client asked for. What is that ratio?",
+        "ratio 1 : 2, so a : b = c : d = e : f. The client wants the ratio of the "
+        "weighted combination 3a + 5c + 7e to 3b + 5d + 7f. What is that ratio?",
         "1 : 2", ["3 : 5", "1 : 4", "2 : 1"], 0,
         "If every pair is in the same ratio, any weighted sum of the first terms "
         "bears the same ratio to the matching weighted sum of the second terms.",

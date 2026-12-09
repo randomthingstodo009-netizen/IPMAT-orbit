@@ -253,6 +253,18 @@ def author_lr(bank):
             # shared boilerplate trap through a rebuild.
             if qid in bank and bank[qid].get("topic") != topic:
                 raise SystemExit(f"{qid}: id is taken by {bank[qid].get('topic')!r}")
+            # Keep any answer position an earlier run settled on. `spread_keys`
+            # rotates these items to even out the key, and a rebuild that reset
+            # them to the generator's order would undo that -- two scripts
+            # fighting over the same field is how a gate starts failing
+            # intermittently.
+            prev = bank.get(qid) or {}
+            prev_opts = [str(o) for o in (prev.get("options") or [])]
+            fresh = [str(o) for o in opts]
+            if (sorted(prev_opts) == sorted(fresh) and prev_opts
+                    and 0 <= prev.get("answer", -1) < 4):
+                ans = prev_opts.index(fresh[ans])
+                opts = prev_opts
             bank[qid] = {
                 "id": qid, "topic": topic, "qtype": "mcq", "prompt": prompt,
                 "options": [str(o) for o in opts], "answer": ans,
