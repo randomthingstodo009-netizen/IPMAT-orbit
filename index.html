@@ -513,6 +513,14 @@ body.formulas-open { overflow: hidden; }
    the question. Sage/lime on paper, matching the rest of the shelf. */
 .question-source{display:inline-flex;align-items:center;gap:0.3125rem;font-size:0.5625rem;font-weight:700;letter-spacing:0.06rem;text-transform:uppercase;color:#5f7350;background:#eef2e2;border:0.0625rem solid #e0e7d5;border-radius:62.4375rem;padding:0.1875rem 0.5rem;margin-bottom:0.5rem;font-variant-numeric:tabular-nums}
 .question-source .icon{width:0.625rem;height:0.625rem;opacity:.65}
+/* A question that also belongs to a second topic. Sits beside the paper badge
+   so it reads as one line of provenance, and uses the coral accent already in
+   the palette rather than a new colour. */
+.question-source-row{display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;margin-bottom:0.5rem}
+.question-source-row .question-source{margin-bottom:0}
+.question-also{font-size:0.5625rem;font-weight:600;letter-spacing:0.02rem;color:#a4693f;
+background:#fbf0e9;border:0.0625rem solid #f0dccd;border-radius:62.4375rem;
+padding:0.1875rem 0.5rem;white-space:nowrap}
 .practice-set-sources{font-size:0.5625rem;color:#98a28a;line-height:1.5}
 .mx-pc-sources{font-size:0.5625rem;line-height:1.5;color:#8e9a80;margin-top:0.25rem}
 
@@ -627,12 +635,26 @@ body.formulas-open { overflow: hidden; }
 .mx-sa-wrap{display:flex;flex-direction:column;gap:.75rem;max-width:22rem}
 .mx-sa-wrap .mx-sa-input{max-width:100%;font-size:1.5rem;font-weight:700;letter-spacing:.08em;text-align:center;background:#fff;border-color:#cbd5e1}
 .mx-sa-wrap .mx-sa-input:focus{outline:.125rem solid #6366f1;outline-offset:.0625rem;background:#fff}
+/* The number pad, laid out as the exam lays it out:
+     [   Clear All (2 cols)  ] [ ⌫ ]
+     [ 7 ] [ 8 ] [ 9 ]
+     [ 4 ] [ 5 ] [ 6 ]
+     [ 1 ] [ 2 ] [ 3 ]
+     [        0 (3 cols)        ]
+   The keys used to carry `aspect-ratio`, which made a two-column Clear All
+   twice as tall as the digit beside it and pushed the digits off the bottom of
+   a phone screen. A fixed key height and explicit column spans keep every row
+   the same height and the whole pad inside one screen. */
 .mx-numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.mx-numpad-key{aspect-ratio:1.6;border:1px solid #cbd5e1;background:#fff;border-radius:.5rem;font-size:1.0625rem;font-weight:700;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s}
+.mx-numpad-key{height:3.125rem;border:1px solid #cbd5e1;background:#fff;border-radius:.5rem;font-size:1.125rem;font-weight:700;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s;display:grid;place-items:center;padding:0}
+.mx-numpad-key:active{background:#eef2fb;border-color:#94a3b8}
+.mx-numpad-clear{grid-column:span 2;font-size:.9375rem;font-weight:600}
+.mx-numpad-zero{grid-column:span 3}
 .mx-numpad-key:hover{background:#eef2ff;border-color:#6366f1}
 .mx-numpad-key:active{background:#e0e7ff}
 .mx-numpad-key.mx-numpad-fn{color:#64748b;font-size:.9375rem;background:#f8fafc}
-@media (max-width:40rem){.mx-numpad-key{aspect-ratio:1.4;font-size:1rem}}
+.mx-numpad-fn.mx-numpad-clear{font-size:.9375rem}
+@media (max-width:40rem){.mx-numpad-key{height:2.875rem;font-size:1rem}}
 .mx-actions{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem}
 .mx-candidate{display:flex;flex-direction:column;gap:.25rem;font-size:.8125rem;padding-bottom:.75rem;border-bottom:.0625rem solid var(--line)}
 .mx-candidate span{font-size:.6875rem;color:#8a987a}
@@ -3478,9 +3500,12 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-submit{
     grid-template-columns: repeat(3, 1fr) !important;
   }
   .mx-numpad-key {
-    aspect-ratio: 1.9 !important;
-    font-size: 1.3rem !important;
-    min-height: 3rem;
+    /* No aspect-ratio here. On a spanned key it made the box size itself from
+       its content instead of filling its two or three columns, so Clear All and
+       0 came out as small squares while the digits stayed wide. A fixed height
+       is what keeps the rows even, and the columns do the rest. */
+    height: 2.875rem !important;
+    font-size: 1.15rem !important;
     touch-action: manipulation;
   }
   .mx-numpad-key.mx-numpad-fn { font-size: 1.05rem !important; }
@@ -100276,7 +100301,7 @@ window.ORBIT_CONFIG = {
         {
           "id": "topic-mock-indore-percentages",
           "kind": "topicmock",
-          "title": "Percentages — 3 previous-year questions",
+          "title": "Percentages — 6 previous-year questions",
           "subject": "QA",
           "category": "QA",
           "subcategory": "Arithmetic",
@@ -100288,18 +100313,32 @@ window.ORBIT_CONFIG = {
             "topic": "Percentages"
           },
           "durationMin": 10,
-          "questionCount": 3,
+          "questionCount": 6,
           "correct": 4,
           "negative": 0,
           "negativeSA": 0,
           "locked": false,
-          "note": "Real previous-year questions only. By paper: IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2026 (1).",
+          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (2) · IPMAT Indore 2026 (1).",
           "difficulty": "Previous year · as asked",
-          "sources": "IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
+          "sources": "IPMAT Indore 2019, IPMAT Indore 2021, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
           "sourceByQuestion": {
+            "ind19-sa-07": "IPMAT Indore 2019",
+            "ind21-sa-06": "IPMAT Indore 2021",
             "ind23-sa-12": "IPMAT Indore 2023",
+            "ind24-sa-14": "IPMAT Indore 2024",
             "ind24-mc-29": "IPMAT Indore 2024",
             "ind26-sa-13": "IPMAT Indore 2026"
+          },
+          "crossTopic": {
+            "ind19-sa-07": [
+              "Profit, Loss & Discount"
+            ],
+            "ind21-sa-06": [
+              "Averages"
+            ],
+            "ind24-sa-14": [
+              "Profit, Loss & Discount"
+            ]
           },
           "sections": [
             {
@@ -100307,9 +100346,12 @@ window.ORBIT_CONFIG = {
               "short": "QA",
               "label": "Percentages",
               "qtype": "mixed",
-              "count": 3,
+              "count": 6,
               "questionIds": [
+                "ind19-sa-07",
+                "ind21-sa-06",
                 "ind23-sa-12",
+                "ind24-sa-14",
                 "ind24-mc-29",
                 "ind26-sa-13"
               ]
@@ -100345,6 +100387,14 @@ window.ORBIT_CONFIG = {
             "ind24-sa-14": "IPMAT Indore 2024",
             "ind26-sa-14": "IPMAT Indore 2026"
           },
+          "crossTopic": {
+            "ind19-sa-07": [
+              "Percentages"
+            ],
+            "ind24-sa-14": [
+              "Percentages"
+            ]
+          },
           "sections": [
             {
               "key": "main",
@@ -100364,7 +100414,7 @@ window.ORBIT_CONFIG = {
         {
           "id": "topic-mock-indore-ratio-proportion-variation",
           "kind": "topicmock",
-          "title": "Ratio, Proportion & Variation — 12 previous-year questions",
+          "title": "Ratio, Proportion & Variation — 16 previous-year questions",
           "subject": "QA",
           "category": "QA",
           "subcategory": "Arithmetic",
@@ -100375,28 +100425,55 @@ window.ORBIT_CONFIG = {
             "parts": 1,
             "topic": "Ratio, Proportion & Variation"
           },
-          "durationMin": 18,
-          "questionCount": 12,
+          "durationMin": 24,
+          "questionCount": 16,
           "correct": 4,
           "negative": 0,
           "negativeSA": 0,
           "locked": false,
-          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (2) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (2) · IPMAT Indore 2026 (1).",
+          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
           "difficulty": "Previous year · as asked",
-          "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
+          "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
           "sourceByQuestion": {
             "ind19-sa-06": "IPMAT Indore 2019",
+            "ind19-mc-52": "IPMAT Indore 2019",
             "ind19-mc-53": "IPMAT Indore 2019",
             "ind20-sa-06": "IPMAT Indore 2020",
             "ind20-mc-19": "IPMAT Indore 2020",
             "ind20-mc-24": "IPMAT Indore 2020",
+            "ind22-sa-03": "IPMAT Indore 2022",
             "ind22-mc-30": "IPMAT Indore 2022",
             "ind22-mc-34": "IPMAT Indore 2022",
+            "ind23-sa-01": "IPMAT Indore 2023",
             "ind23-sa-09": "IPMAT Indore 2023",
             "ind23-mc-28": "IPMAT Indore 2023",
             "ind24-sa-02": "IPMAT Indore 2024",
             "ind24-mc-40": "IPMAT Indore 2024",
+            "ind25-sa-01": "IPMAT Indore 2025",
             "ind26-sa-11": "IPMAT Indore 2026"
+          },
+          "crossTopic": {
+            "ind19-mc-52": [
+              "Speed, Time & Distance"
+            ],
+            "ind19-mc-53": [
+              "Mixtures & Alligation"
+            ],
+            "ind20-mc-19": [
+              "Mixtures & Alligation"
+            ],
+            "ind22-sa-03": [
+              "Speed, Time & Distance"
+            ],
+            "ind22-mc-30": [
+              "Mixtures & Alligation"
+            ],
+            "ind23-sa-01": [
+              "Speed, Time & Distance"
+            ],
+            "ind25-sa-01": [
+              "Time, Work & Pipes"
+            ]
           },
           "sections": [
             {
@@ -100404,19 +100481,23 @@ window.ORBIT_CONFIG = {
               "short": "QA",
               "label": "Ratio, Proportion & Variation",
               "qtype": "mixed",
-              "count": 12,
+              "count": 16,
               "questionIds": [
                 "ind19-sa-06",
+                "ind19-mc-52",
                 "ind19-mc-53",
                 "ind20-sa-06",
                 "ind20-mc-19",
                 "ind20-mc-24",
+                "ind22-sa-03",
                 "ind22-mc-30",
                 "ind22-mc-34",
+                "ind23-sa-01",
                 "ind23-sa-09",
                 "ind23-mc-28",
                 "ind24-sa-02",
                 "ind24-mc-40",
+                "ind25-sa-01",
                 "ind26-sa-11"
               ]
             }
@@ -100450,6 +100531,11 @@ window.ORBIT_CONFIG = {
             "ind21-sa-06": "IPMAT Indore 2021",
             "ind22-sa-15": "IPMAT Indore 2022",
             "ind22-mc-23": "IPMAT Indore 2022"
+          },
+          "crossTopic": {
+            "ind21-sa-06": [
+              "Percentages"
+            ]
           },
           "sections": [
             {
@@ -100499,6 +100585,7 @@ window.ORBIT_CONFIG = {
             "ind25-mc-28": "IPMAT Indore 2025",
             "ind26-sa-05": "IPMAT Indore 2026"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100554,6 +100641,17 @@ window.ORBIT_CONFIG = {
             "ind26-sa-15": "IPMAT Indore 2026",
             "ind26-mc-23": "IPMAT Indore 2026"
           },
+          "crossTopic": {
+            "ind19-mc-52": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind22-sa-03": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind23-sa-01": [
+              "Ratio, Proportion & Variation"
+            ]
+          },
           "sections": [
             {
               "key": "main",
@@ -100607,6 +100705,11 @@ window.ORBIT_CONFIG = {
             "ind25-sa-01": "IPMAT Indore 2025",
             "ind26-mc-26": "IPMAT Indore 2026"
           },
+          "crossTopic": {
+            "ind25-sa-01": [
+              "Ratio, Proportion & Variation"
+            ]
+          },
           "sections": [
             {
               "key": "main",
@@ -100620,6 +100723,60 @@ window.ORBIT_CONFIG = {
                 "ind23-sa-11",
                 "ind25-sa-01",
                 "ind26-mc-26"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "topic-mock-indore-mixtures-alligation",
+          "kind": "topicmock",
+          "title": "Mixtures & Alligation — 3 previous-year questions",
+          "subject": "QA",
+          "category": "QA",
+          "subcategory": "Arithmetic",
+          "subtopicGroup": "Mixtures & Alligation",
+          "topicMock": {
+            "institute": "indore",
+            "part": 1,
+            "parts": 1,
+            "topic": "Mixtures & Alligation"
+          },
+          "durationMin": 10,
+          "questionCount": 3,
+          "correct": 4,
+          "negative": 0,
+          "negativeSA": 0,
+          "locked": false,
+          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2020 (1) · IPMAT Indore 2022 (1).",
+          "difficulty": "Previous year · as asked",
+          "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022",
+          "sourceByQuestion": {
+            "ind19-mc-53": "IPMAT Indore 2019",
+            "ind20-mc-19": "IPMAT Indore 2020",
+            "ind22-mc-30": "IPMAT Indore 2022"
+          },
+          "crossTopic": {
+            "ind19-mc-53": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind20-mc-19": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind22-mc-30": [
+              "Ratio, Proportion & Variation"
+            ]
+          },
+          "sections": [
+            {
+              "key": "main",
+              "short": "QA",
+              "label": "Mixtures & Alligation",
+              "qtype": "mixed",
+              "count": 3,
+              "questionIds": [
+                "ind19-mc-53",
+                "ind20-mc-19",
+                "ind22-mc-30"
               ]
             }
           ]
@@ -100655,6 +100812,7 @@ window.ORBIT_CONFIG = {
             "roh19-qa-22": "IPMAT Rohtak 2019",
             "roh20-qa-05": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100698,6 +100856,7 @@ window.ORBIT_CONFIG = {
             "roh19-qa-05": "IPMAT Rohtak 2019",
             "roh19-qa-06": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100741,6 +100900,7 @@ window.ORBIT_CONFIG = {
             "roh19-qa-19": "IPMAT Rohtak 2019",
             "roh19-qa-26": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100787,6 +100947,7 @@ window.ORBIT_CONFIG = {
             "roh20-qa-18": "IPMAT Rohtak 2020",
             "roh20-qa-19": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100832,6 +100993,7 @@ window.ORBIT_CONFIG = {
             "roh20-qa-01": "IPMAT Rohtak 2020",
             "roh20-qa-02": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100876,6 +101038,7 @@ window.ORBIT_CONFIG = {
             "roh20-qa-06": "IPMAT Rohtak 2020",
             "roh20-qa-07": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100919,6 +101082,7 @@ window.ORBIT_CONFIG = {
             "roh19-qa-17": "IPMAT Rohtak 2019",
             "roh19-qa-27": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100959,6 +101123,7 @@ window.ORBIT_CONFIG = {
           "sourceByQuestion": {
             "roh19-qa-01": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -100998,6 +101163,7 @@ window.ORBIT_CONFIG = {
           "sourceByQuestion": {
             "roh19-qa-31": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -101038,6 +101204,7 @@ window.ORBIT_CONFIG = {
             "roh19-lr-11": "IPMAT Rohtak 2019",
             "roh19-lr-25": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -130029,6 +130196,7 @@ window.initOrbitMocks = function (deps) {
       // know which paper each one came from WHILE solving it, not only from the
       // card. Carried through to the question screen as a small badge.
       sourceByQuestion: set.sourceByQuestion || null,
+      crossTopic: set.crossTopic || null,
       subtitle: set.subtitle || '',
       difficulty: 'Practice',
       durationMin: dur,
@@ -130450,6 +130618,12 @@ window.initOrbitMocks = function (deps) {
       // printed here: it tallies the same papers again, and two lists of the
       // same thing on one card is noise.
       if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
+      const shared = Object.keys(set.crossTopic || {}).length;
+      if (shared) {
+        card.append(h('p', 'mx-pc-sources',
+          shared + (shared === 1 ? ' question is' : ' questions are') +
+          ' also in another topic, and appear in both sets.'));
+      }
       const actions = h('div', 'mx-row');
       const openSession = loadSession();
       const savedNow = openSession && openSession.paperId === paper.id && !openSession.finished;
@@ -131507,7 +131681,17 @@ window.initOrbitMocks = function (deps) {
     // and `item.id` is the bank id -- `q.id` is not guaranteed to be on it.
     const source = paper && paper.sourceByQuestion
       ? paper.sourceByQuestion[item.id] : null;
-    if (source) qbox.append(h('p', 'question-source', source));
+    const alsoIn = paper && paper.crossTopic ? paper.crossTopic[item.id] : null;
+    if (source || alsoIn) {
+      const meta = h('div', 'question-source-row');
+      if (source) meta.append(h('span', 'question-source', source));
+      // A question that genuinely needs two topics is asked in both sets. Saying
+      // so stops it reading as a duplicate when the student meets it again.
+      if (alsoIn && alsoIn.length) {
+        meta.append(h('span', 'question-also', 'also in ' + alsoIn.join(', ')));
+      }
+      qbox.append(meta);
+    }
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a

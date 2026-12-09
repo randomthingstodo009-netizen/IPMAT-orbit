@@ -189,6 +189,55 @@ ARITHMETIC_TOPICS = OrderedDict([
     }),
 ])
 
+# Questions that genuinely need TWO topics, so they appear in both sets.
+#
+# Indore asks few *pure* arithmetic questions: 46 of the 670 across 2019-2026
+# are labelled arithmetic at all, because the paper prefers a question that
+# makes you combine ideas. A question about an alloy mixed in a ratio is a
+# mixture question AND a ratio question, and a student revising either should
+# meet it.
+#
+# This is an explicit list, not a keyword search. A word search over the bank
+# put a paragraph-completion question into Time & Work because the passage
+# contained the word "work", and filed a pure algebra question under Time &
+# Work because its quadratic factorised as (x+5)(x+4). Every entry below was
+# read and assigned by hand. `verify()` checks each id exists, is a
+# previous-year Indore question, and that its primary topic is one of the two.
+#
+# The pairing is symmetric: listing a question under A means it also appears
+# under B, so the two sets always agree.
+CROSS_TOPIC = {
+    # A alloy/mixture that can only be solved by alligation or ratio-chaining.
+    "ind19-mc-53": ("Ratio, Proportion & Variation", "Mixtures & Alligation"),
+    "ind20-mc-19": ("Ratio, Proportion & Variation", "Mixtures & Alligation"),
+    # Concentration actually changing as a drink is consumed.
+    "ind22-mc-30": ("Ratio, Proportion & Variation", "Mixtures & Alligation"),
+    # Average marks across registered courses -- an average question that needs
+    # percentages and a weighted mean.
+    "ind21-sa-06": ("Averages", "Percentages"),
+    # A 25% price cut with a 20% volume rise: profit/loss solved as percentages.
+    "ind19-sa-07": ("Profit, Loss & Discount", "Percentages"),
+    # Price raised then reduced by the same x%.
+    "ind24-sa-14": ("Profit, Loss & Discount", "Percentages"),
+    # Speed changing in proportion: ratio + relative speed.
+    "ind22-sa-03": ("Speed, Time & Distance", "Ratio, Proportion & Variation"),
+    "ind19-mc-52": ("Speed, Time & Distance", "Ratio, Proportion & Variation"),
+    # Gear speeds as ratios of one another.
+    "ind23-sa-01": ("Speed, Time & Distance", "Ratio, Proportion & Variation"),
+    # Two people, one job, measured in days: a rate question with a ratio.
+    "ind25-sa-01": ("Time, Work & Pipes", "Ratio, Proportion & Variation"),
+}
+
+
+def cross_lists():
+    """{topic: [qid]} derived from CROSS_TOPIC, both directions of each pair."""
+    out = {}
+    for qid, topics in CROSS_TOPIC.items():
+        for topic in topics:
+            out.setdefault(topic, []).append(qid)
+    return out
+
+
 # Arithmetic-family keys that deliberately belong to no topic. `arithmetic` is
 # the bare, unclassified label: a question filed only as "Arithmetic" cannot be
 # placed in a topic without guessing, and guessing is how a "Percentages" set
@@ -347,6 +396,20 @@ def build_sets(data, institute=None):
                 continue
             seen.add(qid)
             unique.append((year, paper, order, qid))
+        # Questions that belong to a second topic join this one too. They keep
+        # their own paper and year, so the provenance line is unchanged.
+        extra = cross_lists().get(topic, [])
+        if extra:
+            have = {qid for _, _, _, qid in unique}
+            for qid in extra:
+                if qid in have:
+                    continue
+                found = [r for label_rows in by_topic.values()
+                         for r in label_rows if r[3] == qid]
+                if not found:
+                    continue
+                unique.append(found[0])
+                have.add(qid)
         unique.sort(key=lambda r: (r[0], r[2]))
 
         groups = OrderedDict()
@@ -426,6 +489,13 @@ def make_item(set_spec):
         # sees which paper they are being asked a real question from.
         "sourceByQuestion": {qid: provenance_text(paper)
                              for paper, qid in set_spec["sources"]},
+        # Which questions in this set also belong to another topic, and which
+        # topic that is. Named on the card so a student who meets the same
+        # question in two sets understands it is deliberate.
+        "crossTopic": {
+            qid: [t for t in CROSS_TOPIC[qid] if t != topic]
+            for qid in ids if qid in CROSS_TOPIC
+        },
         "sections": [{
             "key": "main",
             "short": "QA",
@@ -521,8 +591,10 @@ def verify(data):
                     f"{g.get('group')!r} group -- topic mocks live under Mock -> "
                     f"Previous Year -> Topic Wise only")
 
-    # 2. Every referenced question exists and appears in exactly one set.
+    # 2. Every referenced question exists and appears in exactly one set
+    #    (or in both of the two sets a cross-listing names).
     owner = {}
+    owner_topic = {}
     for inst, set_obj in all_sets(data):
         tm = set_obj.get("topicMock") or {}
         if not tm:
@@ -539,14 +611,25 @@ def verify(data):
                 f"questions, list holds {len(ids)}")
         if len(set(ids)) != len(ids):
             problems.append(f"{set_obj['id']}: a question is listed twice")
+        topic_name = tm.get("topic")
         for qid in ids:
             if qid not in bank:
                 problems.append(f"{set_obj['id']}: {qid} is not in the bank")
                 continue
             if qid in owner:
-                problems.append(
-                    f"{qid} is in both {owner[qid]!r} and {set_obj['id']!r}")
-            owner[qid] = set_obj["id"]
+                # A question may sit in two sets only if it was deliberately
+                # cross-listed, and only under the two topics that were declared
+                # for it. Anything else is a duplicate that would be marked into
+                # two attempt records.
+                allowed = set(CROSS_TOPIC.get(qid, ()))
+                if not (allowed and topic_name in allowed
+                        and owner_topic.get(qid) in allowed):
+                    problems.append(
+                        f"{qid} is in both {owner[qid]!r} and "
+                        f"{set_obj['id']!r}")
+            owner.setdefault(qid, set_obj["id"])
+            owner_topic.setdefault(qid, topic_name)
+
 
     # 3. No set is longer than one sitting, and the split is complete.
     per_topic = {}
@@ -615,6 +698,29 @@ def verify(data):
             f"question(s) and belongs to no topic mock -- add it to "
             f"ARITHMETIC_TOPICS or to KEY_FOLDS")
 
+    # 5b. Cross-listed questions are on both shelves, and the listing is real.
+    on_shelf = {}
+    for inst, set_obj in all_sets(data):
+        tm = set_obj.get("topicMock") or {}
+        for sec in set_obj["sections"]:
+            for qid in sec["questionIds"]:
+                on_shelf.setdefault(qid, set()).add((tm.get("institute"), tm.get("topic")))
+    for qid, topics in CROSS_TOPIC.items():
+        where = on_shelf.get(qid, set())
+        if not where:
+            problems.append(f"cross-topic {qid} is not on any shelf")
+            continue
+        # The question's own paper decides its institute; it must appear under
+        # both declared topics for that one institute.
+        insts = {i for i, _ in where}
+        if len(insts) != 1:
+            problems.append(f"cross-topic {qid} spans institutes {sorted(insts)}")
+        for topic in topics:
+            if (next(iter(insts)), topic) not in where:
+                problems.append(
+                    f"cross-topic {qid} is declared for {topic!r} but is not "
+                    f"on that shelf -- so a student revising it would miss it")
+
     # 6. Every question the shelves COULD hold, and should, is on them.
     for topic, spec in ARITHMETIC_TOPICS.items():
         want_ids = {qid for key in spec["keys"]
@@ -633,14 +739,20 @@ def verify(data):
         if not got:
             problems.append(f"{topic}: has {len(want_ids)} previous-year "
                             f"questions but no set on any shelf")
-        elif got != want_ids:
-            missing = want_ids - got
-            extra = got - want_ids
+            continue
+        missing = want_ids - got
+        # A question from another topic is allowed here only when it was
+        # deliberately cross-listed into this one.
+        declared = set(cross_lists().get(topic, []))
+        extra = got - want_ids - declared
+        if missing:
             problems.append(
-                f"{topic}: shelves hold {len(got)} questions, the papers hold "
-                f"{len(want_ids)}"
-                + (f"; missing {sorted(missing)[:3]}" if missing else "")
-                + (f"; unexpected {sorted(extra)[:3]}" if extra else ""))
+                f"{topic}: {len(missing)} previous-year question(s) missing "
+                f"from the shelves: {sorted(missing)[:4]}")
+        if extra:
+            problems.append(
+                f"{topic}: holds {len(extra)} question(s) from another topic "
+                f"that were not declared in CROSS_TOPIC: {sorted(extra)[:4]}")
     return problems
 
 
