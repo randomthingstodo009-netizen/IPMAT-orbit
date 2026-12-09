@@ -5829,3 +5829,327 @@ html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-prompt {
 /* The label the switch writes is two words; give it room to sit on one line
    beside the brand and the two buttons at tablet widths. */
 .site-header .layout-toggle { white-space: nowrap; }
+
+/* ==========================================================================
+   Motion layer
+   --------------------------------------------------------------------------
+   Every rule below is one of two kinds:
+
+     * opt-in, keyed off a data attribute the markup asks for, so nothing here
+       can reach an element that did not request it; or
+     * a static default, so that with JavaScript off -- or motion reduced, or a
+       coarse pointer -- the page is exactly the page that shipped before.
+
+   The green-and-white palette, the layout and the type are all untouched. What
+   is added is arrival, depth and response: sections settle into place, the
+   three study cards tilt under the cursor, the dark "stuck?" panel carries a
+   spotlight, and the primary call to action leans very slightly toward the
+   hand moving across it.
+
+   The exam runner is deliberately absent. It is built at run time inside a
+   <dialog>, carries none of these attributes, and the selectors that matter
+   are written with :not(dialog *) semantics by never matching inside one.
+   ========================================================================== */
+
+/* --- Static defaults ------------------------------------------------------
+   Written BEFORE the animated rules so that a browser with motion switched
+   off resolves to the plain page without needing to understand the rest. */
+[data-reveal] { opacity: 1; translate: none; scale: none; }
+html.has-motion [data-reveal] { opacity: 0; will-change: opacity, translate, scale; }
+html.has-motion [data-reveal].is-revealed { opacity: 1; }
+
+/* A revealed element should stop being promoted: keeping will-change on every
+   card for the life of the page is exactly the kind of thing that makes an
+   expensive compositor on a cheap phone. */
+html.has-motion [data-reveal].is-revealed { will-change: auto; }
+
+/* --- Arrival --------------------------------------------------------------
+   The direction is a per-section decision, so a reader scrolling down meets a
+   page that assembles rather than a page that pulses in one direction five
+   times. `--reveal-delay` is written by the script for staggered groups.
+
+   This deliberately animates the independent `translate` and `scale`
+   properties rather than `transform`. The first version used `transform`, and
+   it silently disabled the card tilt: `html.has-motion [data-reveal].is-revealed
+   { transform: none }` scores (0,3,1) and outranks the tilt rule's (0,3,0), so
+   every revealed card resolved to `transform: none` while the tilt variables
+   were being written correctly -- the script looked broken, and the cause was
+   the cascade. Separate properties cannot collide: `translate`/`scale`/`rotate`
+   are applied before `transform`, so a card can arrive from below AND tilt
+   under the cursor, and each rule stays easy to read. */
+html.has-motion [data-reveal="up"],
+html.has-motion [data-reveal="left"],
+html.has-motion [data-reveal="right"],
+html.has-motion [data-reveal="scale"] {
+  transition: opacity .72s cubic-bezier(.22, .61, .24, 1) var(--reveal-delay, 0ms),
+              translate .72s cubic-bezier(.22, .61, .24, 1) var(--reveal-delay, 0ms),
+              scale .72s cubic-bezier(.22, .61, .24, 1) var(--reveal-delay, 0ms);
+}
+html.has-motion [data-reveal="up"] { translate: 0 1.75rem; }
+html.has-motion [data-reveal="left"] { translate: -2rem 0; }
+html.has-motion [data-reveal="right"] { translate: 2rem 0; }
+html.has-motion [data-reveal="scale"] { scale: .965; }
+html.has-motion [data-reveal].is-revealed {
+  translate: none;
+  scale: none;
+}
+
+/* The hero arrives immediately rather than on scroll: it is above the fold, so
+   waiting for an intersection would mean watching a blank page. */
+html.has-motion .hero-copy[data-reveal].is-revealed { transition-delay: 60ms; }
+html.has-motion .hero-figure[data-reveal].is-revealed { transition-delay: 180ms; }
+
+/* --- Parallax -------------------------------------------------------------
+   The script writes --parallax-y; the transform is composed here so the layer
+   keeps whatever transform its own rule needs. Only transform is animated, so
+   this stays on the compositor. */
+[data-parallax] { transform: translate3d(0, var(--parallax-y, 0px), 0); }
+html.no-pointer-fx [data-parallax] { transform: none; }
+
+/* --- 3D tilt on the study cards -------------------------------------------
+   perspective on the container so the three cards share one vanishing point
+   instead of each tilting in its own private space. */
+html.has-motion .study-grid { perspective: 1400px; perspective-origin: 50% 40%; }
+
+.study-card[data-tilt] {
+  transform-style: preserve-3d;
+  transition: box-shadow .28s ease, border-color .28s ease, transform .28s ease;
+}
+.study-card[data-tilt].is-tilting {
+  transition: box-shadow .28s ease, border-color .28s ease,
+              transform .12s cubic-bezier(.2, .7, .3, 1);
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translate3d(0, -0.25rem, 0);
+  border-color: #d5ddca;
+  box-shadow: 0 1.25rem 2.25rem #3046271f, 0 0.25rem 0.5rem #30462712;
+}
+/* The sheen: a soft highlight that tracks the pointer inside the card. Born
+   from the tilt variables so it costs no extra listener and stays in step with
+   the rotation. */
+.study-card[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(
+    42% 42% at var(--tilt-glow-x, 50%) var(--tilt-glow-y, 50%),
+    #ffffff9c, #ffffff00 72%);
+}
+.study-card[data-tilt].is-tilting::after { opacity: 1; }
+
+/* The card's own content lifts a touch on the Z axis so it reads as a layer
+   above the surface rather than printed on it. */
+.study-card[data-tilt] > * { transform: translateZ(0); }
+.study-card[data-tilt].is-tilting .card-top,
+.study-card[data-tilt].is-tilting h3 {
+  transform: translateZ(18px);
+  transition: transform .18s cubic-bezier(.2, .7, .3, 1);
+}
+
+/* --- Spotlight ------------------------------------------------------------
+   A single pseudo-element painted from two variables. The dark ask panel is
+   the only surface that asks for it: a spotlight on a white card is invisible,
+   on the deep green it is the difference between flat and lit. */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity .45s ease;
+  background: radial-gradient(
+    22rem 22rem at var(--spot-x, 50%) var(--spot-y, 50%),
+    #a8d29c2e, #a8d29c00 70%);
+}
+[data-spotlight].has-spot::before { opacity: 1; }
+/* Keep the panel's children above the light. */
+[data-spotlight] > * { position: relative; z-index: 1; }
+
+/* --- Magnetic primary buttons --------------------------------------------
+   The lean is a few pixels. More than that reads as a broken button. */
+[data-magnetic] {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: background .2s, box-shadow .2s, transform .3s cubic-bezier(.22, .61, .24, 1);
+}
+[data-magnetic].is-magnetised {
+  transition: background .2s, box-shadow .2s, transform .1s cubic-bezier(.2, .7, .3, 1);
+}
+/* The existing hover lift must not fight the magnetic offset, so it is
+   composed into the same transform rather than declared separately. */
+html.has-motion .primary-button[data-magnetic]:hover {
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 0.125rem), 0);
+}
+
+/* --- Floating decorative objects -----------------------------------------
+   The orbit art beside Daily Practice and the ring behind the ask panel drift
+   on their own. Periods are deliberately unequal (11s, 17s, 23s) so the two
+   never visibly sync, which is what makes a loop look like a loop.
+   Only properties that do not trigger layout are animated. */
+@keyframes orbit-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(0.35rem, -0.5rem, 0) rotate(1.4deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes disc-hover {
+  0%   { transform: rotate(-9deg) translate3d(0, 0, 0); }
+  50%  { transform: rotate(-6.5deg) translate3d(0, -0.5rem, 0); }
+  100% { transform: rotate(-9deg) translate3d(0, 0, 0); }
+}
+@keyframes ring-breathe {
+  0%   { opacity: .5; transform: scale(1); }
+  50%  { opacity: .78; transform: scale(1.035); }
+  100% { opacity: .5; transform: scale(1); }
+}
+
+html.has-motion .orbit-lines { animation: orbit-drift 17s ease-in-out infinite; }
+html.has-motion .daily-disc { animation: disc-hover 11s ease-in-out infinite; }
+html.has-motion .ask-orbits { animation: ring-breathe 23s ease-in-out infinite; transform-origin: 62% 50%; }
+
+/* The decorative bits respond to a pointed-at card too, which is what makes
+   the hero illustration feel like part of the page rather than a picture of
+   one. */
+html.has-motion .hero-figure img { transition: transform .55s cubic-bezier(.22, .61, .24, 1); }
+html.has-motion .hero-figure:hover img { transform: translate3d(0, -0.4rem, 0) scale(1.012); }
+
+/* --- Animated gradients ---------------------------------------------------
+   Only on the two panels whose background is already a gradient family. The
+   sweep is one background-position animation; nothing repaints the layout. */
+html.has-motion .daily {
+  background-image: linear-gradient(115deg, #e8ecdb 0%, #eef2e2 34%, #e2e9d3 62%, #e8ecdb 100%);
+  background-size: 280% 280%;
+  animation: daily-sheen 26s ease-in-out infinite;
+}
+@keyframes daily-sheen {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+html.has-motion .ask-section {
+  background-image: linear-gradient(120deg, #33604c 0%, #386a54 45%, #2f5a47 72%, #33604c 100%);
+  background-size: 240% 240%;
+  animation: ask-sheen 30s ease-in-out infinite;
+}
+@keyframes ask-sheen {
+  0%   { background-position: 0% 40%; }
+  50%  { background-position: 100% 60%; }
+  100% { background-position: 0% 40%; }
+}
+
+/* --- Animated underline and border ---------------------------------------
+   The nav already draws a coral bar under the active link. It now travels in
+   from the centre when a section scrolls into view, and the hero's lime
+   marker draws itself once on arrival. */
+.main-nav a:after {
+  transition: width .3s cubic-bezier(.22, .61, .24, 1), opacity .3s ease;
+}
+.main-nav a.in-view:after { width: 1.25rem; }
+
+html.has-motion .underline:after {
+  transform: rotate(-.6deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform .9s cubic-bezier(.22, .61, .24, 1) .25s;
+}
+html.has-motion .hero-copy.is-revealed .underline:after { transform: rotate(-.6deg) scaleX(1); }
+
+/* A hairline that draws along the top of the planner card as it arrives. */
+html.has-motion .planner { position: relative; overflow: hidden; }
+html.has-motion .planner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b9c9a4 45%, #d8a98d 60%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(.22, .61, .24, 1) .2s;
+}
+html.has-motion .planner.is-revealed::after { transform: scaleX(1); }
+
+/* --- Subject rows and small interactive surfaces -------------------------
+   The arrow nudges, the row takes a faint wash. Already partly present; this
+   adds the easing so the two agree. */
+.subject-row .icon { transition: transform .25s cubic-bezier(.22, .61, .24, 1), color .25s; }
+.subject-row:hover .icon { transform: translateX(0.1875rem); color: #4c735d; }
+
+/* --- Reduced motion, coarse pointer, and no-JS ---------------------------
+   This is the last word on the subject: with any of these true the page is
+   exactly the page that shipped, with no arrival, no drift and no tilt. */
+html.has-static-motion [data-reveal],
+html.no-pointer-fx [data-reveal] {
+  opacity: 1 !important;
+  translate: none !important;
+  scale: none !important;
+  transition: none !important;
+}
+html.has-static-motion .orbit-lines,
+html.has-static-motion .daily-disc,
+html.has-static-motion .ask-orbits,
+html.has-static-motion .daily,
+html.has-static-motion .ask-section {
+  animation: none !important;
+}
+html.has-static-motion .underline:after,
+html.has-static-motion .planner::after { transform: rotate(-.6deg) scaleX(1); }
+html.has-static-motion .planner::after { transform: scaleX(1); }
+html.no-pointer-fx .study-card[data-tilt],
+html.no-pointer-fx .study-card[data-tilt].is-tilting { transform: none; }
+html.no-pointer-fx .study-card[data-tilt]::after { display: none; }
+html.no-pointer-fx [data-magnetic] { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+  .orbit-lines, .daily-disc, .ask-orbits, .daily, .ask-section { animation: none !important; }
+  .study-card[data-tilt], .study-card[data-tilt].is-tilting { transform: none !important; }
+  .study-card[data-tilt]::after { display: none !important; }
+  [data-magnetic], [data-magnetic].is-magnetised { transform: none !important; }
+  [data-spotlight]::before { display: none !important; }
+}
+
+/* --- Never inside the exam runner ---------------------------------------
+   The runner is created inside #content-dialog. Even if a future change added
+   one of the attributes to something in there, this keeps a timed paper still:
+   a moving card behind a question clock is a bug, not a flourish. */
+.mx-exam [data-reveal],
+dialog[open] .mx-exam [data-reveal],
+.mx-exam [data-tilt],
+.mx-exam [data-parallax],
+.mx-exam [data-spotlight]::before,
+.exam-mode [data-reveal],
+.exam-mode [data-tilt] {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* --- Small screens -------------------------------------------------------
+   Two effects are dropped rather than shrunk. The tilt needs a pointer that
+   hovers, so it is already off on touch; the parallax travel is halved
+   because 90px of drift on a 600px-tall viewport is a lot of motion. */
+@media (max-width: 42.5rem) {
+  [data-parallax] { transform: translate3d(0, calc(var(--parallax-y, 0px) * 0.45), 0); }
+  html.has-motion .hero-figure img { transition: none; }
+  .study-card[data-tilt] { transform-style: flat; }
+}
+
+/* A cheap-phone guard: on a device that reports few cores, skip the two
+   continuous background animations. The page keeps its arrival and its
+   interactions; it loses only the ambient sheen, which nobody notices is
+   missing. */
+html.low-power .daily,
+html.low-power .ask-section,
+html.low-power .orbit-lines,
+html.low-power .daily-disc,
+html.low-power .ask-orbits {
+  animation: none !important;
+}

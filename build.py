@@ -286,6 +286,10 @@ def build():
         '/*__KATEX__*/': 'assets/vendor/katex-0.16.11.min.js',
         '/*__QRCODE__*/': 'assets/vendor/qrcode-2.0.4.js',
         '/*__THANKS__*/': 'src/thanks.js',
+        # Motion for the marketing surface. Last, so it observes a page the app
+        # has already finished building, and opt-in by data attribute so it can
+        # never reach the exam runner.
+        '/*__EXPERIENCE__*/': 'src/experience.js',
     }
     for marker, path in scripts.items():
         if marker not in html:

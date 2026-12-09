@@ -75,20 +75,20 @@
       <button class="guest-banner-cta" id="guest-banner-cta" type="button">Create a free account<svg class="icon"><use href="#i-arrow"/></svg></button>
     </div>
     <section class="hero shell" id="home" aria-labelledby="hero-heading">
-      <div class="hero-copy">
+      <div class="hero-copy" data-reveal="left">
         <p class="eyebrow"><span class="coral-dot"></span>YOUR IPMAT, IN ORBIT</p>
         <h1 id="hero-heading">A big goal.<br><span class="green-word"><span class="underline">A clearer</span></span> next<br class="desktop-break"> step.</h1>
         <p class="hero-description">A focused space for the work ahead. Find your rhythm, choose a path, and come back to what matters.</p>
-        <a class="primary-button" href="#study-paths">Find your next step <span class="button-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+        <a class="primary-button" href="#study-paths" data-magnetic="7">Find your next step <span class="button-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
         <p class="hero-note"><svg class="icon"><use href="#i-spark"/></svg>One step at a time. You’re in the right place.</p>
       </div>
-      <figure class="hero-figure">
+      <figure class="hero-figure" data-reveal="right">
         <img src="__ILLUSTRATION__" width="535" height="420" alt="A student studying at a laptop, with encouraging notes: show up for yourself, and small steps count, too." fetchpriority="high">
         <figcaption><span></span>A little progress, every day.</figcaption>
       </figure>
     </section>
 
-    <section class="planner shell" id="planner" aria-labelledby="planner-heading">
+    <section class="planner shell" id="planner" aria-labelledby="planner-heading" data-reveal="up">
       <div class="planner-intro">
         <p class="eyebrow"><svg class="icon"><use href="#i-calendar"/></svg>YOUR STARTING POINT</p>
         <h2 id="planner-heading">Planner</h2>
@@ -108,12 +108,12 @@
     </section>
 
     <section class="study-section shell" id="study-paths" aria-labelledby="study-heading">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal="up">
         <div><p class="eyebrow"><span class="coral-dot"></span>PICK UP WHERE YOU ARE</p><h2 id="study-heading">Your study paths</h2></div>
         <p>Different days call for different kinds of focus.<br>Choose what feels right for today.</p>
       </div>
-      <div class="study-grid">
-        <article class="study-card learn-card" id="learn" aria-labelledby="learn-heading">
+      <div class="study-grid" data-stagger>
+        <article class="study-card learn-card" id="learn" aria-labelledby="learn-heading" data-reveal="up" data-tilt="6">
           <div class="card-top"><span class="path-icon learn-icon"><svg class="icon"><use href="#i-book"/></svg></span><span class="step-label">01 / BUILD</span></div>
           <h3 id="learn-heading">Learn</h3>
           <p class="card-description">Make room for the concepts to click.</p>
@@ -124,7 +124,7 @@
           </div>
           <p class="placeholder-note"><span></span><span id="learn-note">Learning content placeholder</span></p>
         </article>
-        <article class="study-card practice-card" id="practice" aria-labelledby="practice-heading">
+        <article class="study-card practice-card" id="practice" aria-labelledby="practice-heading" data-reveal="up" data-tilt="6">
           <div class="card-top"><span class="path-icon practice-icon"><svg class="icon"><use href="#i-target"/></svg></span><span class="step-label">02 / APPLY</span></div>
           <h3 id="practice-heading">Practice</h3>
           <p class="card-description">Build a steady practice habit, your way.</p>
@@ -135,7 +135,7 @@
           </div>
           <p class="placeholder-note"><span></span><span id="practice-note">Practice content placeholder</span></p>
         </article>
-        <article class="study-card mock-card" id="mock" aria-labelledby="mock-heading">
+        <article class="study-card mock-card" id="mock" aria-labelledby="mock-heading" data-reveal="up" data-tilt="6">
           <div class="card-top"><span class="path-icon mock-icon"><svg class="icon"><use href="#i-chart"/></svg></span><span class="step-label">03 / GET A FEEL</span></div>
           <h3 id="mock-heading">Mock</h3>
           <p class="card-description">Choose a format. Your mock setup starts here.</p>
@@ -153,11 +153,11 @@
     </section>
 
     <section class="daily shell" id="daily-practice" aria-labelledby="daily-heading">
-      <div class="daily-art" aria-hidden="true">
+      <div class="daily-art" aria-hidden="true" data-parallax="0.16">
         <svg viewBox="0 0 280 240" class="orbit-lines"><ellipse cx="140" cy="120" rx="128" ry="62" transform="rotate(-24 140 120)"/><ellipse cx="140" cy="120" rx="127" ry="61" transform="rotate(31 140 120)"/><text x="30" y="58">01</text><text x="225" y="192">02</text></svg>
         <div class="daily-disc"><svg class="icon"><use href="#i-spark"/></svg></div>
       </div>
-      <div class="daily-copy">
+      <div class="daily-copy" data-reveal="up">
         <p class="eyebrow"><svg class="icon"><use href="#i-clock"/></svg>A SMALL DAILY RITUAL</p>
         <h2 id="daily-heading">Daily Practice</h2>
         <p class="daily-description">A little vocabulary every day: twenty words and fifteen idioms, each with its spoken form and its own quiz.</p>
@@ -167,16 +167,16 @@
         </div>
         <p class="placeholder-note"><span></span><span id="daily-note">Daily practice content placeholder</span></p>
       </div>
-      <div class="daily-quote"><span></span><p>Consistency<br>over intensity.</p></div>
+      <div class="daily-quote" data-reveal="right"><span></span><p>Consistency<br>over intensity.</p></div>
     </section>
 
-    <section class="ask-section shell" id="ask-doubt" aria-labelledby="ask-heading">
-      <svg class="ask-orbits" viewBox="0 0 500 320" aria-hidden="true"><ellipse cx="255" cy="165" rx="85" ry="170"/><ellipse cx="255" cy="165" rx="120" ry="170"/><ellipse cx="255" cy="165" rx="160" ry="170"/><ellipse cx="255" cy="165" rx="205" ry="170"/><circle cx="230" cy="127" r="3"/></svg>
-      <div class="ask-copy"><p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>QUESTIONS ARE PART OF THE PROCESS</p><h2 id="ask-heading">A little stuck?<br>Let’s work through it.</h2><p>Make room for a question. Take your next step with a little more clarity.</p><a class="ask-whatsapp" href="https://chat.whatsapp.com/EmZn3T9BuzRIXITo3sumCw" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-whatsapp"/></svg><span>Join the WhatsApp group</span><svg class="icon"><use href="#i-arrow"/></svg></a></div>
-      <form class="doubt-form" id="doubt-form" data-tutor-form><label for="doubt-input">Your question</label><div class="doubt-input-wrap"><input id="doubt-input" name="question" placeholder="What would you like to ask?" required maxlength="3000" autocomplete="off"><button type="submit" aria-label="Continue with your doubt"><svg class="icon"><use href="#i-arrow"/></svg></button></div><p><svg class="icon"><use href="#i-spark"/></svg>One question at a time.</p></form>
+    <section class="ask-section shell" id="ask-doubt" aria-labelledby="ask-heading" data-spotlight>
+      <svg class="ask-orbits" viewBox="0 0 500 320" aria-hidden="true" data-parallax="0.09"><ellipse cx="255" cy="165" rx="85" ry="170"/><ellipse cx="255" cy="165" rx="120" ry="170"/><ellipse cx="255" cy="165" rx="160" ry="170"/><ellipse cx="255" cy="165" rx="205" ry="170"/><circle cx="230" cy="127" r="3"/></svg>
+      <div class="ask-copy" data-reveal="left"><p class="eyebrow"><svg class="icon"><use href="#i-chat"/></svg>QUESTIONS ARE PART OF THE PROCESS</p><h2 id="ask-heading">A little stuck?<br>Let’s work through it.</h2><p>Make room for a question. Take your next step with a little more clarity.</p><a class="ask-whatsapp" href="https://chat.whatsapp.com/EmZn3T9BuzRIXITo3sumCw" target="_blank" rel="noopener noreferrer" data-magnetic="5"><svg class="icon"><use href="#i-whatsapp"/></svg><span>Join the WhatsApp group</span><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <form class="doubt-form" id="doubt-form" data-tutor-form data-reveal="right"><label for="doubt-input">Your question</label><div class="doubt-input-wrap"><input id="doubt-input" name="question" placeholder="What would you like to ask?" required maxlength="3000" autocomplete="off"><button type="submit" aria-label="Continue with your doubt"><svg class="icon"><use href="#i-arrow"/></svg></button></div><p><svg class="icon"><use href="#i-spark"/></svg>One question at a time.</p></form>
     </section>
   </main>
-  <footer class="site-footer shell">
+  <footer class="site-footer shell" data-reveal="up">
     <a href="#home" class="footer-brand">orbit<span>.</span></a>
     <p>A little progress, every day.</p>
     <div class="footer-legal">
@@ -482,5 +482,6 @@
   <script>/*__ACCOUNTS__*/</script>
   <script>/*__TUTOR__*/</script>
   <script>/*__THANKS__*/</script>
+  <script>/*__EXPERIENCE__*/</script>
 </body>
 </html>
