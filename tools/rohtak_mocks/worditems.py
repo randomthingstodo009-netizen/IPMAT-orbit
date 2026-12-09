@@ -61,6 +61,16 @@ def lexicon():
     return words, idioms
 
 
+def _content(text):
+    """Content words of a gloss, for deciding whether two options share a field."""
+    stop = {"the", "and", "for", "with", "that", "which", "from", "into", "have",
+            "has", "being", "make", "makes", "made", "someone", "something",
+            "thing", "person", "particular", "especially", "state", "action",
+            "act", "quality", "condition", "manner", "cause", "give", "very"}
+    return {w for w in re.findall(r"[a-z]+", text.lower())
+            if len(w) > 3 and w not in stop}
+
+
 def _too_close(a, b):
     """Do two definitions say the same thing?"""
     wa = {w for w in re.findall(r"[a-z]+", a.lower()) if len(w) > 3}
@@ -120,55 +130,127 @@ def _syn_prompt(entry, paper, k):
     return frame.format(term=entry["term"])
 
 
+def _head(syn):
+    """"to bring about" -> "bring"; a synonym's head word is its semantic anchor."""
+    stop = {"to", "a", "an", "the", "of", "with", "or", "as", "if", "in", "on",
+            "someone", "something", "make", "cause"}
+    toks = [w for w in re.findall(r"[a-z]+", syn.lower()) if w not in stop]
+    return toks[0] if toks else None
+
+
+def _domain_pool(words, entry):
+    """Words that belong to the same conceptual area as this one.
+
+    Three routes were measured against the 683-word lexicon:
+      * a word whose synonym list literally overlaps the key's -- only 12 groups
+        of four exist, and for many keys none at all (Yoke has zero), so this
+        cannot fill an item;
+      * a morphological family (kind / kindness) -- zero families of three;
+      * a gloss that shares content words -- too permissive ("the state of being
+        in someone's power" cites "state" and attracts unrelated glosses).
+    What works is the head word of each synonym: "bring about" and "give rise to"
+    both head on bring, "responsibility" and "obligation" on obligation. Two words
+    whose synonym heads intersect are in the same area, and an option drawn from
+    that area is plausible without being right.
+    """
+    key_heads = {_head(x) for x in entry["synonyms"]} - {None}
+    key_syns = {x.lower() for x in entry["synonyms"]}
+    scored = []
+    for cand in words:
+        if cand["term"].lower() == entry["term"].lower():
+            continue
+        cand_syns = {x.lower() for x in cand["synonyms"]}
+        if key_syns & cand_syns:
+            continue
+        cand_heads = {_head(x) for x in cand["synonyms"]} - {None}
+        overlap = key_heads & cand_heads
+        shared_gloss = _content(_clean(cand["meaning"])) & _content(
+            _clean(entry["meaning"]))
+        # Head overlap ranks first, shared gloss vocabulary second. Measured
+        # against the lexicon: only 66 of 683 words have three head-overlap
+        # neighbours, so requiring that alone would refuse most items. The gloss
+        # field is the fallback, and the two are scored so neighbours of the same
+        # meaning always come before neighbours of the same wording.
+        if overlap or shared_gloss:
+            scored.append((2 * len(overlap) + len(shared_gloss),
+                           cand["term"], cand))
+    scored.sort(key=lambda r: (-r[0], r[1]))
+    return [c for _, _, c in scored]
+
+
 def vocab_mcq(paper, k, used_keys):
-    """A one-word synonym question: 'Choose the word closest in meaning to X.'"""
+    """A synonym question whose wrong options are near-synonyms of the key."""
     words, _ = lexicon()
     entry = _pick_key(words, used_keys, paper, k)
     if not entry:
         return None
     meaning = _clean(entry["meaning"])
-    # distractors: other words' glosses that do not overlap the key's meaning
+    pool = _domain_pool(words, entry)
+
     distractors = []
-    start = (paper * 13 + k * 7) % len(words)
-    for step in range(len(words)):
-        cand = words[(start + step) % len(words)]
-        if cand["term"].lower() == entry["term"].lower():
+    glosses = []
+    # Walk the near-synonym pool from a rotating offset so two papers do not
+    # print the same three wrong options for the same word.
+    if pool:
+        off = (paper * 7 + k * 3) % len(pool)
+        pool = pool[off:] + pool[:off]
+    key_term = entry["term"].lower()
+    key_syns = {x.lower() for x in entry["synonyms"]}
+    for cand in pool:
+        cand_term = cand["term"].lower()
+        if cand_term == key_term:
+            continue
+        # A candidate gloss is unusable if the candidate word is a synonym of the
+        # key in either direction. "Yoke" against a gloss of "servitude" looks
+        # like a near-synonym of a different word, but servitude's own synonym
+        # list contains "yoke", so that option would be defensibly correct on the
+        # word's figurative sense and the item would have two right answers.
+        cand_syns = {x.lower() for x in cand["synonyms"]}
+        if key_term in cand_syns or cand_term in key_syns:
+            continue
+        if cand_term in {g[0] for g in glosses}:
             continue
         gloss = _clean(cand["meaning"])
         if _too_close(gloss, meaning):
             continue
         if any(_too_close(gloss, d) for d in distractors):
             continue
-        if any(s.lower() in gloss.lower().split() for s in entry["synonyms"][:3]):
-            continue
         distractors.append(gloss)
+        glosses.append((cand_term, gloss))
         if len(distractors) == 3:
             break
     if len(distractors) < 3:
+        # Refuse the item rather than pad the options with unrelated words. An
+        # item whose three wrong options come from outside the key's field can be
+        # answered without knowing the word, which is the defect this rewrite
+        # exists to remove.
         return None
 
-    # Rotate so the key is not always in the same slot, then read the key back
-    # out of the finished list rather than assuming where the rotation put it.
-    # Assuming is how the first version shipped items whose marked option was
-    # a definition of a different word.
     base = [meaning] + distractors
     shift = (paper * 5 + k * 3) % 4
     options = base[shift:] + base[:shift]
     key = options.index(meaning)
 
+    pairs = "; ".join(f"{t} means {g}" for t, g in glosses[:3])
     return {
         "topic": "Vocabulary",
-        "difficulty": "Easy",
+        "difficulty": "Medium",
         "qtype": "mcq",
         "prompt": _syn_prompt(entry, paper, k),
         "options": options,
         "answer": key,
         "explanation": (
-            f"\u201c{entry['term']}\u201d means {entry['meaning'].strip().rstrip('.')}. "
-            f"The other three options gloss different words entirely."
+            f"\u201c{entry['term']}\u201d means "
+            f"{entry['meaning'].strip().rstrip('.')}. The three wrong options are "
+            f"definitions of the other options, each drawn from the same "
+            f"semantic field as the key: {pairs}. Sharing a field is what makes "
+            f"them plausible; none of them is this word's sense."
         ),
-        "shortcut": "Cover the options and supply your own synonym first, then match.",
-        "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+        "shortcut": ("Supply your own synonym before reading the options. If two "
+                     "options fit it, the split is usually transitive versus "
+                     "intransitive, or literal versus figurative."),
+        "trap": ("The distractors are near-synonyms. A word that merely belongs "
+                 "to the same family -- not the same sense -- is the trap."),
     }
 
 

@@ -16,7 +16,9 @@ paper's options look like, and it is what makes the item worth answering.
 from __future__ import annotations
 
 import calendar
+import itertools
 import math
+import re
 
 # --------------------------------------------------------------------------- #
 # Number and letter series
@@ -76,15 +78,24 @@ def series_item(paper, k):
             t = t * 2 + 3
         nxt = t
         wrong = [nxt - 3, terms[-1] * 2, nxt + 3]
-        why = (f"Each term is twice the one before plus 3: "
-               f"{terms[-1]} x 2 + 3 = {nxt}.")
+        why = (f"Test additive and multiplicative rules before anything else. "
+               f"The gaps {terms[1]-terms[0]}, {terms[2]-terms[1]}, "
+               f"{terms[3]-terms[2]} are not constant, so the rule is not simple "
+               f"addition. Each term is twice the one before plus 3: "
+               f"{terms[-2]} x 2 + 3 = {terms[-1]}, and "
+               f"{terms[-1]} x 2 + 3 = {nxt}. Subtracting 3 instead of adding it "
+               f"gives one of the wrong options, which is the trap here.")
 
     elif kind == "sqr":
         c = (paper * 5 + k * 3) % 29
         terms = [n * n + c for n in range(2, 7)]
         nxt = 7 * 7 + c
         wrong = [nxt - 2 * 7, nxt + 1, terms[-1] + (terms[-1] - terms[-2])]
-        why = f"The terms are n squared plus {c}, and the next n is 7."
+        why = (f"Write each term against its position: "
+               + ", ".join(f"{n}^2+{c}={t}" for n, t in zip(range(2, 7), terms))
+               + f". The next position is 7, so the next term is 49 + {c} = {nxt}. "
+               f"Taking the next gap to be the last gap, rather than the gap "
+               f"between squares, gives a distractor.")
 
     elif kind == "fib":
         x, y = 1 + (paper + k) % 6, 2 + (paper * 2 + k) % 7
@@ -93,7 +104,10 @@ def series_item(paper, k):
             terms.append(terms[-1] + terms[-2])
         nxt = terms[-1] + terms[-2]
         wrong = [terms[-1] + 1, nxt - 1, terms[-1] * 2]
-        why = "Each term is the sum of the two before it."
+        why = ("The differences are not constant and the ratios are not "
+               "constant, so the rule links three consecutive terms. Each term "
+               f"is the sum of the two before it: {terms[-2]} + {terms[-1]} = "
+               f"{nxt}. Multiplying the last term by 2 is the near-miss.")
 
     elif kind == "dbl":
         c = 1 + (paper * 3 + k * 2) % 25
@@ -103,14 +117,21 @@ def series_item(paper, k):
             t = t * 2 - 1
         nxt = t
         wrong = [nxt + 1, terms[-1] * 2, nxt - 2]
-        why = "Each term is twice the previous one, minus 1."
+        why = (f"Check the ratio first: {terms[1]} is not 2 x {terms[0]}, but it "
+               f"is 2 x {terms[0]} - 1. Every term follows t(n) = 2 t(n-1) - 1, "
+               f"so {terms[-1]} x 2 - 1 = {nxt}. Adding 1 instead of subtracting "
+               f"it lands on a distractor.")
 
     elif kind == "cube":
         c = (paper * 2 + k) % 12
         terms = [n ** 3 + c for n in range(1, 6)]
         nxt = 6 ** 3 + c
         wrong = [5 ** 3 + c + 1, nxt - 1, terms[-1] + (terms[-1] - terms[-2])]
-        why = f"The terms are n cubed plus {c}, and the next n is 6."
+        why = (f"Compare each term with the cube nearest to it: "
+               + ", ".join(f"{n}^3+{c}={t}" for n, t in zip(range(1, 6), terms))
+               + f". The rule is n cubed plus {c}, so the next term is 6 cubed "
+               f"plus {c} = {nxt}. Adding 5 cubed rather than 6 cubed to {c} is "
+               f"the near-miss, and it is the option most candidates pick.")
 
     elif kind == "alt":
         start = 4 + (paper * 7 + k * 3) % 40
@@ -120,7 +141,13 @@ def series_item(paper, k):
             t += a if i % 2 == 0 else -b
         nxt = t
         wrong = [nxt - 1, nxt + a, terms[-1] - b]
-        why = f"It alternates +{a} and -{b}."
+        why = (f"Write the signed gaps out: "
+               + ", ".join(f"{terms[i+1]-terms[i]:+d}"
+                           for i in range(len(terms)-1))
+               + f". They alternate {a:+d}, -{b:+d}, so the next gap is "
+               f"{a:+d} and the next term is {terms[-1]} {a:+d} = {nxt}. "
+               f"Continuing the last gap instead of alternating gives a "
+               f"distractor.")
 
     else:  # prime
         primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
@@ -128,7 +155,11 @@ def series_item(paper, k):
         terms = primes[off:off + 5]
         nxt = primes[off + 5]
         wrong = [nxt + 1, nxt + 2, terms[-1] + (terms[-1] - terms[-2])]
-        why = "These are consecutive primes."
+        why = (f"Check divisibility by 2, 3, 5, 7 in turn: every term is prime, "
+               f"and they are the consecutive primes from {terms[0]}, so the next "
+               f"one is {nxt}. The option just after {nxt} divides by 3, and "
+               f"picking the next odd number instead of the next prime is the "
+               f"trap.")
 
     # distinct options only: some rules make two of the near-misses coincide
     seen, wrong = {nxt}, []
@@ -404,11 +435,18 @@ def calendar_item(paper, k):
 
 
 def clock_item(paper, k):
+    """Alternate two clock devices, as the paper does.
+
+    Odd k asks for the angle at a given time (one substitution). Even k asks for
+    the time at which the hands first form a given angle after a given hour --
+    that one cannot be answered without setting up 5.5m = |30h - target| and
+    solving for m, which is the harder of the two forms and the one the real
+    paper uses more often.
+    """
+    if k % 2 == 0:
+        return _clock_time_for_angle(paper, k)
     hour = 1 + (paper + k) % 12
     minute = [0, 15, 20, 25, 30, 35, 40, 45][(paper * 3 + k * 2) % 8]
-    angle = abs(30 * hour - 5.5 * minute)
-    if angle > 180:
-        angle = 360 - angle
     exact = abs(30 * hour + 0.5 * minute - 6 * minute)
     if exact > 180:
         exact = 360 - exact
@@ -438,6 +476,71 @@ def clock_item(paper, k):
                         f"{6*minute:g} degrees, so the angle is {val:g} degrees."),
         "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
         "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+    }
+
+
+def _clock_time_for_angle(paper, k):
+    """Time between h and h+1 at which the hands are coincident, opposite or square.
+
+    The answer is exact in elevenths of a minute, which is why the paper prints
+    these as "16 4/11 minutes past 3" rather than as a clock reading: 5.5
+    degrees a minute means every such equation lands on a denominator of 11.
+    Options are therefore written as fractions, and a candidate who solves with
+    6 degrees a minute instead of 5.5 lands on a distractor.
+    """
+    hour = 1 + (paper + k) % 12
+    kind = ["coincident", "opposite", "at right angles"][(paper + k) % 3]
+    # m = k/11 minutes past the hour, where k is an integer
+    if kind == "coincident":
+        kk = 60 * hour
+    elif kind == "opposite":
+        kk = 60 * hour + 360
+    else:
+        kk = 60 * hour - 180 if hour >= 4 else 60 * hour + 180
+    if not (0 < kk < 660):
+        return None
+
+    def phrase(kk_val):
+        whole, rem = divmod(kk_val, 11)
+        if rem == 0:
+            return f"{whole} minutes past {hour}"
+        # reduce the fraction for readability
+        from math import gcd
+        g = gcd(rem, 11)
+        return f"{whole} {rem // g}/{11 // g} minutes past {hour}"
+
+    correct = phrase(kk)
+    candidates = []
+    for delta in (-60, 60, -120, 120, 55, -55, 30, -30):
+        alt = kk + delta
+        if 0 < alt < 660:
+            t = phrase(alt)
+            if t != correct and t not in candidates:
+                candidates.append(t)
+        if len(candidates) == 3:
+            break
+    if len(candidates) < 3:
+        return None
+    opts_s = [correct] + candidates
+    r = (paper + k) % 4
+    opts = opts_s[r:] + opts_s[:r]
+    return {
+        "topic": "Clock & Calendar",
+        "difficulty": "Hard",
+        "qtype": "mcq",
+        "prompt": (f"At what time between {hour} o'clock and {hour + 1} o'clock "
+                   f"are the hour and minute hands {kind}?"),
+        "options": opts,
+        "answer": opts.index(correct),
+        "explanation": (f"The minute hand gains 5.5 degrees a minute on the hour "
+                        f"hand. At {hour}:00 the gap is {30 * hour} degrees, so "
+                        f"the required gap gives minutes = {kk}/11 = "
+                        f"{kk / 11:.4f}, that is {correct}."),
+        "shortcut": ("Memorise the elevenths: the hands are coincident between h "
+                     "and h+1 at 60h/11 minutes past h."),
+        "trap": ("Dividing the gap by 6 instead of 5.5 gives a fraction with "
+                 "denominator 12/11 off; check by asking how far the hour hand "
+                 "has moved in those minutes."),
     }
 
 
@@ -576,63 +679,188 @@ def ranking_item(paper, k):
     }
 
 
+def _syl_term(word):
+    w = word.lower().strip()
+    return w[:-1] if w.endswith("s") and len(w) > 3 else w
+
+
+def _syl_parse(sentence):
+    """Read one of the four categorical forms into (quantifier, subject, predicate)."""
+    t = sentence.strip().rstrip(".")
+    m = re.match(r"Some\s+(\w+)\s+(?:are|is)\s+not\s+(\w+)$", t)
+    if m:
+        return ("SomeNot", _syl_term(m.group(1)), _syl_term(m.group(2)))
+    m = re.match(r"(All|No|Some)\s+(\w+)\s+(?:are|is)\s+(\w+)$", t)
+    if m:
+        return (m.group(1), _syl_term(m.group(2)), _syl_term(m.group(3)))
+    m = re.match(r"(\w+)\s+is\s+a\s+(\w+)$", t)
+    if m:
+        return ("All", _syl_term(m.group(1)), _syl_term(m.group(2)))
+    raise ValueError(f"cannot parse: {sentence!r}")
+
+
+def _syl_holds(form, world):
+    q, a, b = form
+    if q == "All":
+        return all((a in e) <= (b in e) for e in world)
+    if q == "No":
+        return not any(a in e and b in e for e in world)
+    if q == "Some":
+        return any(a in e and b in e for e in world)
+    if q == "SomeNot":
+        return any(a in e and b not in e for e in world)
+    raise ValueError(q)
+
+
+def _syllogism_verdict(s1, s2, c1, c2):
+    """0 = only I follows, 1 = only II, 2 = either, 3 = neither.
+
+    Decided by enumerating every finite model over four objects: a conclusion
+    follows only if it holds in EVERY model that satisfies both statements.
+    """
+    premises = [_syl_parse(s1), _syl_parse(s2)]
+    conclusions = [_syl_parse(c1), _syl_parse(c2)]
+    terms = sorted({t for f in premises + conclusions for t in (f[1], f[2])})
+    # Existential import, as the exam intends it: the subject class of a
+    # universal premise is assumed to have at least one member. Without this,
+    # "All pens are books" is vacuously true of an empty class of pens and no
+    # "Some" conclusion can ever follow, which is not how the paper reads these.
+    # Import is NOT extended to classes that appear only as a predicate, since
+    # "No flowers are stones" says nothing about whether stones exist.
+    live = {f[1] for f in premises if f[0] == "All"}
+    sat = False
+    first, second, either = True, True, True
+    # Every object gets its OWN subset of the terms: enumerating a single bit
+    # vector and copying it to all objects makes every world degenerate (all
+    # objects identical), which silently makes every "Some" conclusion look
+    # forced. Three objects are enough for this fragment of logic.
+    for combo in itertools.product(range(1 << len(terms)), repeat=3):
+        world = [{terms[i] for i in range(len(terms)) if (code >> i) & 1}
+                 for code in combo]
+        if any(not any(t in e for e in world) for t in live):
+            continue
+        if not all(_syl_holds(f, world) for f in premises):
+            continue
+        sat = True
+        h1 = _syl_holds(conclusions[0], world)
+        h2 = _syl_holds(conclusions[1], world)
+        if not h1:
+            first = False
+        if not h2:
+            second = False
+        if not (h1 or h2):
+            either = False
+    if not sat:
+        raise ValueError(f"premises are unsatisfiable: {s1} / {s2}")
+    # "Either I or II follows" is a claim of its own: it means the pair is
+    # complementary -- one of the two must hold -- while neither holds by itself.
+    # It is NOT a fallback for "I could not decide".
+    if first and second:
+        raise ValueError(f"both conclusions follow, which leaves no correct "
+                         f"option among I / II / either / neither: {s1} / {s2}")
+    if first:
+        return 0
+    if second:
+        return 1
+    if either:
+        return 2
+    return 3
+
+
 def syllogism_item(paper, k):
+    """Two statements, two conclusions, four standard verdicts.
+
+    The real paper prints this device as:
+        Statements: (i) ... (ii) ...
+        Conclusions: (I) ... (II) ...
+        (a) only I follows  (b) only II follows
+        (c) either follows  (d) neither follows
+    The earlier version asked "which conclusion follows?" with four free-standing
+    sentences as options, which removes the second conclusion entirely and drops
+    the item to a single inference step. Both conclusions are printed now, and
+    the answer is a verdict, so each item needs two separate checks.
+    """
+    # (stmt1, stmt2, concl1, concl2). The verdict is NOT written by hand: it is
+    # derived by exhaustive model checking in `_syllogism_verdict`, because eight
+    # of the thirteen hand-written verdicts were wrong. Single-word class terms
+    # throughout, so a conclusion can be parsed unambiguously.
     rows = [
-        ("All pens are books. Some books are red.",
-         "Some books are pens.", "Some pens are red.",
-         "No pens are red.", "All red things are pens."),
-        ("All roses are flowers. No flowers are stones.",
-         "No roses are stones.", "Some roses are stones.", "All stones are roses.",
-         "Some flowers are not roses."),
-        ("Some doctors are women. All women are graduates.",
-         "Some doctors are graduates.", "All doctors are graduates.",
-         "No doctors are graduates.", "All graduates are doctors."),
-        ("All engineers are graduates. Some graduates are managers.",
-         "Some graduates are engineers.", "All managers are graduates.",
-         "Some engineers are managers.", "No engineers are managers."),
-        ("No clerks are managers. All managers are graduates.",
-         "No clerks are graduates.", "Some graduates are clerks.",
-         "All graduates are managers.", "Some graduates are not clerks."),
-        ("All rivers are waters. Some waters are polluted.",
-         "Some rivers are polluted.", "All waters are rivers.",
-         "No rivers are polluted.", "All rivers are waters."),
-        ("All painters are artists. All artists are dreamers.",
-         "All painters are dreamers.", "Some dreamers are painters.",
-         "All dreamers are painters.", "No artists are painters."),
-        ("Some pens are blue. All blue things are cheap.",
-         "Some pens are cheap.", "All pens are cheap.",
-         "No pens are cheap.", "All cheap things are pens."),
-        ("No birds are reptiles. Some reptiles are lizards.",
-         "Some lizards are not birds.", "No lizards are birds.",
-         "All lizards are reptiles.", "Some birds are lizards."),
-        ("All metals are conductors. Copper is a metal.",
-         "Copper is a conductor.", "All conductors are metals.",
-         "No conductors are copper.", "Some copper is not a conductor."),
-        ("All singers are musicians. Some musicians are teachers.",
-         "Some musicians are singers.", "All teachers are musicians.",
-         "Some singers are teachers.", "No singers are teachers."),
-        ("No student is lazy. All lazy people are dreamers.",
-         "No student is a dreamer.", "Some dreamers are students.",
-         "All dreamers are lazy.", "Some dreamers are not students."),
-        ("All clocks are machines. Some machines are old.",
-         "Some clocks are old.", "All machines are clocks.",
-         "No clocks are old.", "All old things are clocks."),
+        ("All pens are books.", "Some books are red.",
+         "Some books are pens.", "Some pens are red."),
+        ("All roses are flowers.", "No flowers are stones.",
+         "No roses are stones.", "Some roses are stones."),
+        ("Some doctors are women.", "All women are graduates.",
+         "Some doctors are graduates.", "All doctors are graduates."),
+        ("All engineers are graduates.", "Some graduates are managers.",
+         "Some graduates are engineers.", "Some engineers are managers."),
+        ("No clerks are managers.", "All managers are graduates.",
+         "No clerks are graduates.", "Some graduates are not clerks."),
+        ("All rivers are waters.", "Some waters are polluted.",
+         "Some rivers are polluted.", "Some waters are rivers."),
+        ("All painters are artists.", "All artists are dreamers.",
+         "All painters are dreamers.", "All dreamers are painters."),
+        ("Some pens are blue.", "All blue are cheap.",
+         "Some pens are cheap.", "All pens are cheap."),
+        ("No birds are reptiles.", "Some reptiles are lizards.",
+         "Some lizards are not birds.", "No lizards are birds."),
+        ("All metals are conductors.", "Copper is a metal.",
+         "Copper is a conductor.", "All conductors are metals."),
+        ("All singers are musicians.", "Some musicians are teachers.",
+         "Some musicians are singers.", "Some singers are teachers."),
+        ("No students are lazy.", "All students are readers.",
+         "No lazy are readers.", "Some readers are not lazy."),
+        ("All clocks are machines.", "Some machines are old.",
+         "Some clocks are old.", "All machines are clocks."),
+        # The four rows below are the ones that actually exercise the "either"
+        # and "neither" options. The first thirteen all resolve to I or II, so
+        # the paper would have offered two dead verdicts.
+        ("Some actors are singers.", "All singers are performers.",
+         "All actors are singers.", "Some actors are not singers."),
+        ("Some houses are offices.", "All offices are buildings.",
+         "All houses are offices.", "Some houses are not offices."),
+        ("All teachers are graduates.", "Some graduates are poets.",
+         "Some teachers are poets.", "No poets are teachers."),
+        ("All poets are writers.", "Some critics are writers.",
+         "Some critics are poets.", "No critics are poets."),
+        ("No drivers are pilots.", "All pilots are travellers.",
+         "Some travellers are drivers.", "All travellers are pilots."),
     ]
-    stem, key, w1, w2, w3 = rows[k % len(rows)]
-    opts_s = [key, w1, w2, w3]
+    s1, s2, c1, c2 = rows[k % len(rows)]
+    verdict = _syllogism_verdict(s1, s2, c1, c2)
+    opts = [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows.",
+    ]
     r = (paper * 2 + k) % 4
-    opts = opts_s[r:] + opts_s[:r]
+    opts = opts[r:] + opts[:r]
+    truth = {
+        0: f"Conclusion I follows and conclusion II does not.",
+        1: f"Conclusion II follows and conclusion I does not.",
+        2: "Either conclusion follows.",
+        3: "Neither conclusion follows: both reach past what the statements give.",
+    }[verdict]
     return {
         "topic": "Syllogism",
         "difficulty": "Medium",
         "qtype": "mcq",
-        "prompt": f"Statements: {stem} Which conclusion follows?",
+        "prompt": (f"Statements:\n(i) {s1}\n(ii) {s2}\n\n"
+                   f"Conclusions:\n(I) {c1}\n(II) {c2}\n\n"
+                   f"Which of the conclusions follows from the statements?"),
         "options": opts,
-        "answer": opts.index(key),
-        "explanation": (f"Only \u201c{key}\u201d is forced by the statements. The "
-                        f"others reverse a relation or turn a 'some' into an 'all'."),
-        "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-        "trap": "A 'some' statement never licenses an 'all' conclusion.",
+        "answer": opts.index([o for o in opts if o.startswith(
+            ["Only conclusion I", "Only conclusion II", "Either", "Neither"][verdict])
+            ][0]),
+        "explanation": (f"{truth} Test each conclusion separately by drawing the "
+                        f"smallest diagram that satisfies both statements; a "
+                        f"conclusion is valid only if it holds in every such "
+                        f"diagram."),
+        "shortcut": "Draw the smallest diagram that satisfies the statements, then "
+                    "test each conclusion in it.",
+        "trap": "A 'some' statement never licenses an 'all' conclusion, and a "
+                "conclusion about ALL of a class cannot come from a premise about "
+                "SOME of it.",
     }
 
 

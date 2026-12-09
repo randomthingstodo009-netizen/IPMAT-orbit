@@ -101,15 +101,53 @@ for p in range(1,4):
         real=cal.day_name[cal.weekday(yr,mon,day)]
         check(key(it)==real, f"calendar p{p}k{k}: key {key(it)} but really {real}")
 
-        # --- clock ---
+        # --- clock: two devices, checked two different ways ---
         it=L.clock_item(p,k)
         if it:
             m=re.search(r'At (\d+):(\d\d)', it['prompt'])
-            h,mi=int(m.group(1)),int(m.group(2))
-            ang=abs(30*h+0.5*mi-6*mi)
-            ang=min(ang,360-ang)
-            got=float(key(it).replace('\u00b0',''))
-            check(abs(got-ang)<1e-6, f"clock p{p}k{k}: {h}:{mi:02d} key {got} real {ang}")
+            if m:
+                # device 1: the angle at a stated time
+                h,mi=int(m.group(1)),int(m.group(2))
+                ang=abs(30*h+0.5*mi-6*mi)
+                ang=min(ang,360-ang)
+                got=float(key(it).replace('\u00b0',''))
+                check(abs(got-ang)<1e-6,
+                      f"clock p{p}k{k}: {h}:{mi:02d} key {got} real {ang}")
+            else:
+                # device 2: the time at which the hands form a stated angle.
+                # Checked by substituting the keyed time back into the angle
+                # formula in exact fractions, not by re-deriving 60h/11 by the
+                # same arithmetic the generator used.
+                m=re.search(r"between (\d+) o'clock.*?hands (coincident|"
+                            r"opposite|at right angles)", it['prompt'], re.S)
+                h=int(m.group(1))
+                want={'coincident':Fraction(0),'opposite':Fraction(180),
+                      'at right angles':Fraction(90)}[m.group(2)]
+                kk=re.match(r"(\d+)(?:\s+(\d+)/(\d+))?\s+minutes",
+                            key(it))
+                whole=int(kk.group(1))
+                frac=(Fraction(int(kk.group(2)),int(kk.group(3)))
+                      if kk.group(2) else Fraction(0))
+                mins=Fraction(whole)+frac
+                check(0<=mins<60, f"clock p{p}k{k}: {key(it)} outside the hour")
+                ang=abs(Fraction(30)*h+Fraction(1,2)*mins-6*mins)
+                ang=min(ang,360-ang)
+                check(ang==want,
+                      f"clock p{p}k{k}: {h} o'clock, key {float(mins):.4f} min "
+                      f"gives {float(ang):.4f} deg, wanted {float(want)}")
+                # and it must be the first such moment in the hour
+                for opt in it['options']:
+                    if opt==key(it):
+                        continue
+                    o=re.match(r"(\d+)(?:\s+(\d+)/(\d+))?\s+minutes", opt)
+                    if not o:
+                        continue
+                    ov=int(o.group(1))+(Fraction(int(o.group(2)),int(o.group(3)))
+                                         if o.group(2) else Fraction(0))
+                    oa=abs(Fraction(30)*h+Fraction(1,2)*ov-6*ov)
+                    oa=min(oa,360-oa)
+                    check(oa!=want,
+                          f"clock p{p}k{k}: distractor {opt} is also correct")
 
         # --- ranking ---
         it=L.ranking_item(p,k)

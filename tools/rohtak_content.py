@@ -159,12 +159,145 @@ def check_no_duplicate_prompts(data):
     return problems
 
 
+
+def check_explanation_states_key(data):
+    """The explanation must actually reach the keyed value.
+
+    Found by hand: a work item keyed "14" whose own working ran
+    "108 / 8 = 27/2" (= 13.5), and a budget item keyed 15,00,000 while its own
+    working reached 10,00,000 and then called 15,00,000 "the trap". A wrong key
+    is invisible to every shape gate, so it is checked here.
+    """
+    trap_words = ("trap", "wrong", "distractor", "near-miss", "near miss",
+                  "not the answer", "instead")
+    problems = []
+    for pid in PAPERS:
+        _, by_section = paper_items(data, pid)
+        for it in by_section.get("qa", []):
+            opts = it.get("options") or []
+            if not opts:
+                continue
+            keyed = opts[it.get("answer", 0)]
+            exp = it.get("explanation") or ""
+            figures = [n for n in re.findall(r"[\d,]+(?:\.\d+)?", keyed)
+                       if len(n.replace(",", "").replace(".", "")) >= 2]
+            if not figures:
+                continue
+            bare = {f.replace(",", "") for f in figures}
+            # A trailing-zero decimal is the same value ("20.00%" == "20%"),
+            # but trailing zeros in a whole number are significant: stripping
+            # them turns 15,00,000 into "15", which then matches half the
+            # explanation. Only decimal figures may be trimmed.
+            bare |= {f.replace(",", "").rstrip("0").rstrip(".")
+                     for f in figures if "." in f}
+
+            def mentions(segment):
+                flat = segment.replace(",", "")
+                return any(b and b in flat for b in bare)
+
+            sentences = [x for x in re.split(r"(?<=[.!?])\s+", exp) if x.strip()]
+            hits = [x for x in sentences if mentions(x)]
+            if not hits:
+                problems.append(
+                    f"{pid} {it.get('id')}: keyed {keyed!r} but the working "
+                    f"never reaches it -- {exp[:70]!r}")
+                continue
+            if all(any(w in x.lower() for w in trap_words) for x in hits):
+                problems.append(
+                    f"{pid} {it.get('id')}: keyed {keyed!r} but every sentence "
+                    f"that mentions it marks it as the trap -- {hits[0][:70]!r}")
+    return problems
+
+
+def check_near_synonym_distractors(data):
+    """A vocabulary distractor must not be a defensible answer.
+
+    If an option is the gloss of a word that appears in the key's own synonym
+    list, the item has two correct answers. This caught "Yoke" offered against
+    a gloss of servitude, when servitude's synonyms include yoke.
+    """
+    problems = []
+    try:
+        from tools.rohtak_mocks import worditems as W
+    except Exception:                                    # pragma: no cover
+        return problems
+    words, _ = W.lexicon()
+    by_term = {w["term"].lower(): w for w in words}
+    by_gloss = {}
+    for w in words:
+        by_gloss.setdefault(W._clean(w["meaning"]), []).append(w["term"].lower())
+    for pid in PAPERS:
+        _, by_section = paper_items(data, pid)
+        for it in by_section.get("varc", []):
+            if it.get("topic") != "Vocabulary":
+                continue
+            m = re.search(r"[\u201c\"]([^\u201d\"]+)[\u201d\"]",
+                          it.get("prompt") or "")
+            if not m:
+                continue
+            entry = by_term.get(m.group(1).lower())
+            if not entry:
+                continue
+            syns = {x.lower() for x in entry["synonyms"]}
+            opts = it.get("options") or []
+            keyed = opts[it.get("answer", 0)]
+            for opt in opts:
+                if opt == keyed:
+                    continue
+                owners = set(by_gloss.get(opt, []))
+                clash = owners & syns
+                if clash:
+                    problems.append(
+                        f"{pid} {it.get('id')}: '{entry['term']}' offers the "
+                        f"gloss of {sorted(clash)}, one of its own synonyms")
+    return problems
+
+
+def check_answer_not_self_evident(data):
+    """The keyed option must not be quoted in the stem.
+
+    Found by hand: a percentage item whose stem said "today's figure is 92% of
+    next year's" and whose keyed option was "Today's figure is 92% of next
+    year's". It could be answered without reading the question.
+    """
+    problems = []
+    for pid in PAPERS:
+        _, by_section = paper_items(data, pid)
+        for key in ("qa", "varc"):
+            for it in by_section.get(key, []):
+                opts = it.get("options") or []
+                if not opts:
+                    continue
+                keyed = opts[it.get("answer", 0)]
+                # Only sentence-like options can give themselves away. A price
+                # or a percentage appearing in the stem is the given data, not
+                # the answer: "12,000 at 10% for 2 years" and a keyed ₹120 are
+                # three steps apart, and a check that fires on the figure would
+                # condemn every arithmetic item in the paper.
+                if len(keyed.split()) < 4:
+                    continue
+                if len(keyed.split()) > 14:
+                    continue
+                prompt = norm(it.get("prompt"))
+                if not prompt:
+                    continue
+                # the option's own wording must appear in the stem for this to fire
+                if norm(keyed) and norm(keyed) in prompt:
+                    problems.append(
+                        f"{pid} {it.get('id')}: the keyed option is quoted in "
+                        f"the stem -- {keyed[:60]!r}")
+    return problems
+
+
 CHECKS = (
     ("answer-key spread", check_keys),
     ("self-answering items", check_self_answering),
     ("arithmetic in the verbal section", check_verbal_has_no_arithmetic),
     ("reading passage band", check_passage_length),
     ("duplicate questions", check_no_duplicate_prompts),
+    ("explanation states the key", check_explanation_states_key),
+    ("vocabulary distractors", check_near_synonym_distractors),
+    ("answer not self-evident", check_answer_not_self_evident),
 )
 
 

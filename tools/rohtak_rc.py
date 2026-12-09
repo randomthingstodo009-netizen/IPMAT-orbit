@@ -68,7 +68,6 @@ SETS = [
         "different set of expectations -- of reach, of balance, of "
         "demonstrable utility to a defined public -- and those expectations "
         "shape the product as surely as an advertiser's did. No funding "
-        "shape the product as surely as an advertiser's did. No funding "
         "arrangement is neutral, and the honest argument is between the "
         "shapes they produce, not between funding and independence. Asking "
         "who should pay is therefore the wrong question; asking what the "
@@ -141,17 +140,14 @@ SETS = [
              "funding itself."),
 
             ("Reading Comprehension",
-             "It can be inferred that the shape of journalism an advertiser "
-             "funded was",
-             ["narrow in appeal and expensive to produce",
-              "cheap to produce and refreshed often",
-              "independent of any expectation on the part of the funder",
-              "identical to the shape a subscriber funds"],
-             1,
-             "Paragraph four lists the advertiser-funded shape: \"cheap to "
-             "produce, broad in appeal, and refreshed often enough to justify "
-             "daily purchase.\" Option one is the subscription shape, which the "
-             "same sentence contrasts."),
+             "As used in paragraph four, which is the best synonym for "
+             "'scepticism'?",
+             ["doubt", "hostility", "indifference", "confusion"],
+             0,
+             "The author says the premise \"deserves more scepticism than it "
+             "receives\" and then argues the premise is wrong, so the word means "
+             "doubt rather than hostility: the author is not against public "
+             "funding, only unconvinced by the argument for it."),
 
             ("Reading Comprehension",
              "Which of the following does the passage suggest about the "
@@ -216,20 +212,14 @@ SETS = [
         "expensively, that the frame was wrong.",
         [
             ("Reading Comprehension",
-             "The passage is chiefly concerned with",
-             ["comparing antibiotic resistance with the depletion of other "
-              "natural resources",
-              "arguing that the standard commons framing leads to an "
-              "inadequate policy",
-              "explaining why hospitals overprescribe last-line antibiotics",
-              "recommending a percentage target for reducing prescriptions"],
-             1,
-             "The final paragraph states the thesis: \"a problem framed as a "
-             "commons invites a solution framed as restraint, and restraint is "
-             "the one intervention that cannot work.\" The comparison with a "
-             "fishery is used to expose the gap, not as the subject. Option "
-             "four is the proxy the passage explicitly criticises."),
-
+             "As used in paragraph two, which is the best antonym for "
+             "'susceptible'?",
+             ["resistant", "vulnerable", "exposed", "responsive"],
+             0,
+             "The passage says a resistant bacterium \"does not become "
+             "susceptible when the antibiotic is withdrawn\", so susceptible is "
+             "the opposite of resistant. The other three are near-synonyms of "
+             "susceptible and would not answer an antonym question."),
             ("Reading Comprehension",
              "The difference the author draws between a fishery and a "
              "resistant bacterium is that",
@@ -354,46 +344,51 @@ SETS = [
         "is rarely written down or intended.",
         [
             ("Reading Comprehension",
-             "The central argument of the passage is that",
-             ["a standard tends to become the level of quality actually "
-              "supplied, and tightening it does not change that",
-              "regulators should abandon standards in favour of market "
-              "mechanisms",
-              "visible defects matter more than invisible ones to buyers",
-              "standards are generally set too low to be of much use in most "
-              "of the industries that rely on them"],
-             0,
-             "Paragraph one states the mechanism -- the standard \"becomes the "
-             "definition of adequate\" -- and paragraph four says tightening "
-             "\"raises the floor and leaves the mechanism untouched\". Option "
-             "three overstates: the passage redesigns the standard rather than "
-             "abolishing it. Option four reverses paragraph three."),
+             "Based on the passage, all of the following are true EXCEPT",
+             ["a standard makes it unnecessary for buyers to investigate "
+              "sellers individually",
+              "tightening a standard leaves the floor-as-target mechanism "
+              "unchanged",
+              "buyers reward a product that exceeds the standard when they are "
+              "told by how much",
+              "a tighter standard makes the industry improve beyond the new "
+              "number"],
+             3,
+             "The fourth paragraph says a tighter standard \"raises the floor and "
+             "leaves the mechanism untouched\", so the industry reorganises "
+             "around the new number rather than improving past it. The other "
+             "three restate paragraphs two, four and five."),
 
             ("Reading Comprehension",
-             "The author says a standard \"supplies information the market "
-             "would otherwise have to generate\" in order to explain",
-             ["why writing a standard is such an expensive and slow process",
-              "why buyers prefer regulated products regardless of quality",
-              "how meeting a standard substitutes for judging quality",
-              "why sellers resist the introduction of new standards"],
-             2,
-             "The paragraph continues: the buyer \"can ask whether the product "
-             "meets the standard\" and \"both sides have stopped looking above "
-             "the line\". The information function is what makes a standard a "
-             "substitute for judgement, which is the point being explained."),
+             "The passage's argument depends most heavily on which assumption?",
+             ["that buyers cannot easily assess a product's quality without a "
+              "standard to compare it against",
+              "that regulators are better informed than the industries they "
+              "regulate",
+              "that visible defects are more damaging than invisible ones",
+              "that industries compete mainly on price rather than quality"],
+             0,
+             "The whole mechanism runs through the buyer's inability to check "
+             "quality: the standard settles what the buyer would otherwise have "
+             "to investigate. Option two is the opposite of the passage's "
+             "position, which locates the problem in the buyer rather than the "
+             "regulator."),
 
             ("Reading Comprehension",
-             "According to the passage, the standard functions as a target "
-             "rather than a floor most strongly when",
-             ["the regulated quality is difficult for a buyer to observe",
-              "the standard is set by an industry body rather than a regulator",
-              "buyers are willing to pay more than the standard requires",
-              "the defect being regulated is visible to the buyer"],
+             "Which of the following, if true, would most weaken the author's "
+             "argument?",
+             ["industries routinely compete above a disclosed minimum when "
+              "buyers can see the margin",
+              "regulators consult industry bodies before setting a standard",
+              "some standards are written in language that buyers find hard to "
+              "read",
+              "the cost of compliance with a tighter standard is passed on to "
+              "buyers"],
              0,
-             "Paragraph three: \"Where a defect is invisible ... the standard "
-             "becomes the only thing the buyer can check, and so it becomes the "
-             "only thing the seller is asked to deliver.\" Option four is its "
-             "explicit opposite; option three defeats the mechanism."),
+             "The argument says a standard becomes a target because buyers stop "
+             "looking above the line. If buyers can see the margin and reward "
+             "it, the mechanism fails -- which is precisely the reform the last "
+             "paragraph proposes. The other options do not touch that link."),
 
             ("Reading Comprehension",
              "The word \"frontier\" in the fourth paragraph is used to mean",

@@ -58418,9 +58418,9 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "The final paragraph states it plainly: \"No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence.\" The first two options are the positions the passage sets out to reject; the third is a detail from paragraph one.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
-      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-1-rc-A1-1",
       "section": "VARC"
     },
@@ -58436,9 +58436,9 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "The paragraph explains the arrangement: \"A reader bought a newspaper for the news and received the advertisements without paying for them.\" The bundle is the accident. Option three is contradicted directly -- the passage says the parties' interests \"were never required to align.\"",
       "shortcut": "Locate the line that settles the question before weighing the options.",
-      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-1-rc-A1-2",
       "section": "VARC"
     },
@@ -58454,9 +58454,9 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "\"Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\" That is the shared assumption. Option two is wrong because paragraph four says subscriptions fund a different shape; option four describes only the first response.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
-      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-1-rc-A1-3",
       "section": "VARC"
     },
@@ -58472,27 +58472,27 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "The author calls it \"the most common defence\" and says it \"misses the point\", which is a verdict on the argument. But the passage goes on to describe what public money does -- \"substitutes a different set of expectations\" -- rather than calling for it to end, so the author is sceptical without being hostile to public funding itself.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
-      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-1-rc-A1-4",
       "section": "VARC"
     },
     "roh-1-rc-A1-5": {
       "topic": "Reading Comprehension",
-      "prompt": "It can be inferred that the shape of journalism an advertiser funded was",
+      "prompt": "As used in paragraph four, which is the best synonym for 'scepticism'?",
       "options": [
-        "narrow in appeal and expensive to produce",
-        "identical to the shape a subscriber funds",
-        "independent of any expectation on the part of the funder",
-        "cheap to produce and refreshed often"
+        "confusion",
+        "hostility",
+        "indifference",
+        "doubt"
       ],
       "answer": 3,
-      "explanation": "Paragraph four lists the advertiser-funded shape: \"cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase.\" Option one is the subscription shape, which the same sentence contrasts.",
+      "explanation": "The author says the premise \"deserves more scepticism than it receives\" and then argues the premise is wrong, so the word means doubt rather than hostility: the author is not against public funding, only unconvinced by the argument for it.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
-      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-1-rc-A1-5",
       "section": "VARC"
     },
@@ -58508,27 +58508,27 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "The passage says the arrangement \"worked because the interests of the three parties were never required to align, only to coexist\" (III), and that the bundle -- the physical form -- is what joined them (I). Nothing in the passage credits editors or proprietors with aligning them, so II is unsupported.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
-      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
+      "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-1-rc-A1-6",
       "section": "VARC"
     },
     "roh-2-rc-A2-1": {
       "topic": "Reading Comprehension",
-      "prompt": "The passage is chiefly concerned with",
+      "prompt": "As used in paragraph two, which is the best antonym for 'susceptible'?",
       "options": [
-        "comparing antibiotic resistance with the depletion of other natural resources",
-        "recommending a percentage target for reducing prescriptions",
-        "explaining why hospitals overprescribe last-line antibiotics",
-        "arguing that the standard commons framing leads to an inadequate policy"
+        "responsive",
+        "vulnerable",
+        "exposed",
+        "resistant"
       ],
       "answer": 3,
-      "explanation": "The final paragraph states the thesis: \"a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work.\" The comparison with a fishery is used to expose the gap, not as the subject. Option four is the proxy the passage explicitly criticises.",
+      "explanation": "The passage says a resistant bacterium \"does not become susceptible when the antibiotic is withdrawn\", so susceptible is the opposite of resistant. The other three are near-synonyms of susceptible and would not answer an antonym question.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails. The cost of the wrong frame is not an argument lost but a decade spent proving, expensively, that the frame was wrong.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-2-rc-A2-1",
       "section": "VARC"
     },
@@ -58546,7 +58546,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails. The cost of the wrong frame is not an argument lost but a decade spent proving, expensively, that the frame was wrong.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-2-rc-A2-2",
       "section": "VARC"
     },
@@ -58564,7 +58564,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails. The cost of the wrong frame is not an argument lost but a decade spent proving, expensively, that the frame was wrong.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-2-rc-A2-3",
       "section": "VARC"
     },
@@ -58582,7 +58582,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails. The cost of the wrong frame is not an argument lost but a decade spent proving, expensively, that the frame was wrong.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-2-rc-A2-4",
       "section": "VARC"
     },
@@ -58600,7 +58600,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails. The cost of the wrong frame is not an argument lost but a decade spent proving, expensively, that the frame was wrong.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-2-rc-A2-5",
       "section": "VARC"
     },
@@ -58618,61 +58618,61 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Antibiotic resistance is usually described as a tragedy of the commons, and the description is accurate but incomplete. In a classical commons, each user takes a little from a shared stock and bears only a fraction of the cost of depletion, so the stock is overused. Resistance fits this shape: every prescriber who overprescribes gains the whole benefit of treating one patient and contributes one small increment to a global loss of efficacy. The prescription is correspondingly familiar -- ration, price, or regulate the access.\n\nBut the analogy omits the feature that makes resistance so hard to reverse. A depleted fishery recovers when fishing stops. A resistant bacterium does not become susceptible when the antibiotic is withdrawn; it becomes, if anything, more competitive against the susceptible strains it has outgrown. Resistance is not a stock that refills. It is a stock that, once spent, is spent, and the organisms holding it are the ones best placed to keep it.\n\nThis changes what the policy should aim at. If resistance were reversible, the goal would be to reduce consumption until the commons recovered, and a target expressed as a percentage reduction in prescriptions would be a reasonable proxy for success. If it is not reversible, the goal must be to slow the accumulation of something that will not be given back, and the relevant question becomes not how much is prescribed in aggregate but where the last unreserved drug is being spent. A hospital that uses a last-line antibiotic freely may consume less total antibiotic than a farming sector that uses a common one heavily, and still do far more damage.\n\nNone of this makes conservation pointless; it makes conservation insufficient. Two further measures follow from the irreversibility premise and are usually treated as afterthoughts. The first is investment in genuinely new classes, which alone can restore options that have been exhausted. The second is the separation of prescribing decisions from the incentives that reward volume, because a decision-maker who bears none of the long-run cost will discount it to nothing.\n\nThe uncomfortable conclusion is that a problem framed as a commons invites a solution framed as restraint, and restraint is the one intervention that cannot work on a stock that does not refill. Framing is not decoration; it selects the policy, and a wrong frame selects a policy that is well executed and still fails. The cost of the wrong frame is not an argument lost but a decade spent proving, expensively, that the frame was wrong.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-2-rc-A2-6",
       "section": "VARC"
     },
     "roh-3-rc-A3-1": {
       "topic": "Reading Comprehension",
-      "prompt": "The central argument of the passage is that",
+      "prompt": "Based on the passage, all of the following are true EXCEPT",
       "options": [
-        "standards are generally set too low to be of much use in most of the industries that rely on them",
-        "regulators should abandon standards in favour of market mechanisms",
-        "visible defects matter more than invisible ones to buyers",
-        "a standard tends to become the level of quality actually supplied, and tightening it does not change that"
+        "a standard makes it unnecessary for buyers to investigate sellers individually",
+        "tightening a standard leaves the floor-as-target mechanism unchanged",
+        "buyers reward a product that exceeds the standard when they are told by how much",
+        "a tighter standard makes the industry improve beyond the new number"
       ],
       "answer": 3,
-      "explanation": "Paragraph one states the mechanism -- the standard \"becomes the definition of adequate\" -- and paragraph four says tightening \"raises the floor and leaves the mechanism untouched\". Option three overstates: the passage redesigns the standard rather than abolishing it. Option four reverses paragraph three.",
+      "explanation": "The fourth paragraph says a tighter standard \"raises the floor and leaves the mechanism untouched\", so the industry reorganises around the new number rather than improving past it. The other three restate paragraphs two, four and five.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-3-rc-A3-1",
       "section": "VARC"
     },
     "roh-3-rc-A3-2": {
       "topic": "Reading Comprehension",
-      "prompt": "The author says a standard \"supplies information the market would otherwise have to generate\" in order to explain",
+      "prompt": "The passage's argument depends most heavily on which assumption?",
       "options": [
-        "why writing a standard is such an expensive and slow process",
-        "why buyers prefer regulated products regardless of quality",
-        "why sellers resist the introduction of new standards",
-        "how meeting a standard substitutes for judging quality"
+        "that industries compete mainly on price rather than quality",
+        "that regulators are better informed than the industries they regulate",
+        "that visible defects are more damaging than invisible ones",
+        "that buyers cannot easily assess a product's quality without a standard to compare it against"
       ],
       "answer": 3,
-      "explanation": "The paragraph continues: the buyer \"can ask whether the product meets the standard\" and \"both sides have stopped looking above the line\". The information function is what makes a standard a substitute for judgement, which is the point being explained.",
+      "explanation": "The whole mechanism runs through the buyer's inability to check quality: the standard settles what the buyer would otherwise have to investigate. Option two is the opposite of the passage's position, which locates the problem in the buyer rather than the regulator.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-3-rc-A3-2",
       "section": "VARC"
     },
     "roh-3-rc-A3-3": {
       "topic": "Reading Comprehension",
-      "prompt": "According to the passage, the standard functions as a target rather than a floor most strongly when",
+      "prompt": "Which of the following, if true, would most weaken the author's argument?",
       "options": [
-        "the defect being regulated is visible to the buyer",
-        "the standard is set by an industry body rather than a regulator",
-        "buyers are willing to pay more than the standard requires",
-        "the regulated quality is difficult for a buyer to observe"
+        "the cost of compliance with a tighter standard is passed on to buyers",
+        "regulators consult industry bodies before setting a standard",
+        "some standards are written in language that buyers find hard to read",
+        "industries routinely compete above a disclosed minimum when buyers can see the margin"
       ],
       "answer": 3,
-      "explanation": "Paragraph three: \"Where a defect is invisible ... the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver.\" Option four is its explicit opposite; option three defeats the mechanism.",
+      "explanation": "The argument says a standard becomes a target because buyers stop looking above the line. If buyers can see the margin and reward it, the mechanism fails -- which is precisely the reform the last paragraph proposes. The other options do not touch that link.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-3-rc-A3-3",
       "section": "VARC"
     },
@@ -58690,7 +58690,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-3-rc-A3-4",
       "section": "VARC"
     },
@@ -58708,7 +58708,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-3-rc-A3-5",
       "section": "VARC"
     },
@@ -58726,7 +58726,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
-      "difficulty": "Moderate",
+      "difficulty": "Medium",
       "id": "roh-3-rc-A3-6",
       "section": "VARC"
     },
@@ -59973,17 +59973,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: All pens are books. Some books are red. Which conclusion follows?",
+      "prompt": "Statements:\n(i) All pens are books.\n(ii) Some books are red.\n\nConclusions:\n(I) Some books are pens.\n(II) Some pens are red.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "No pens are red.",
-        "All red things are pens.",
-        "Some books are pens.",
-        "Some pens are red."
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows.",
+        "Only conclusion I follows.",
+        "Only conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “Some books are pens.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh1-lr-27",
       "section": "LR"
     },
@@ -59991,17 +59991,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: All roses are flowers. No flowers are stones. Which conclusion follows?",
+      "prompt": "Statements:\n(i) All roses are flowers.\n(ii) No flowers are stones.\n\nConclusions:\n(I) No roses are stones.\n(II) Some roses are stones.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "Some flowers are not roses.",
-        "Some roses are stones.",
-        "No roses are stones.",
-        "All stones are roses."
+        "Neither conclusion I nor conclusion II follows.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows.",
+        "Either conclusion I or conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “No roses are stones.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh1-lr-28",
       "section": "LR"
     },
@@ -60009,17 +60009,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: Some doctors are women. All women are graduates. Which conclusion follows?",
+      "prompt": "Statements:\n(i) Some doctors are women.\n(ii) All women are graduates.\n\nConclusions:\n(I) Some doctors are graduates.\n(II) All doctors are graduates.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "No doctors are graduates.",
-        "All doctors are graduates.",
-        "Some doctors are graduates.",
-        "All graduates are doctors."
+        "Either conclusion I or conclusion II follows.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows.",
+        "Neither conclusion I nor conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “Some doctors are graduates.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh1-lr-29",
       "section": "LR"
     },
@@ -60133,19 +60133,19 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-36": {
       "topic": "Clock & Calendar",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "qtype": "mcq",
-      "prompt": "At 2:25 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "prompt": "At what time between 2 o'clock and 3 o'clock are the hour and minute hands opposite?",
       "options": [
-        "72.5°",
-        "82.5°",
-        "102.5°",
-        "77.5°"
+        "38 2/11 minutes past 2",
+        "49 1/11 minutes past 2",
+        "32 8/11 minutes past 2",
+        "43 7/11 minutes past 2"
       ],
       "answer": 3,
-      "explanation": "At 2:25 the hour hand sits at 72.5 degrees and the minute hand at 150 degrees, so the angle is 77.5 degrees.",
-      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "explanation": "The minute hand gains 5.5 degrees a minute on the hour hand. At 2:00 the gap is 60 degrees, so the required gap gives minutes = 480/11 = 43.6364, that is 43 7/11 minutes past 2.",
+      "shortcut": "Memorise the elevenths: the hands are coincident between h and h+1 at 60h/11 minutes past h.",
+      "trap": "Dividing the gap by 6 instead of 5.5 gives a fraction with denominator 12/11 off; check by asking how far the hour hand has moved in those minutes.",
       "id": "roh1-lr-36",
       "section": "LR"
     },
@@ -60169,19 +60169,19 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-38": {
       "topic": "Clock & Calendar",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "qtype": "mcq",
-      "prompt": "At 4:45 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "prompt": "At what time between 4 o'clock and 5 o'clock are the hour and minute hands coincident?",
       "options": [
-        "52.5°",
-        "132.5°",
-        "122.5°",
-        "127.5°"
+        "10 10/11 minutes past 4",
+        "27 3/11 minutes past 4",
+        "16 4/11 minutes past 4",
+        "21 9/11 minutes past 4"
       ],
       "answer": 3,
-      "explanation": "At 4:45 the hour hand sits at 142.5 degrees and the minute hand at 270 degrees, so the angle is 127.5 degrees.",
-      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "explanation": "The minute hand gains 5.5 degrees a minute on the hour hand. At 4:00 the gap is 120 degrees, so the required gap gives minutes = 240/11 = 21.8182, that is 21 9/11 minutes past 4.",
+      "shortcut": "Memorise the elevenths: the hands are coincident between h and h+1 at 60h/11 minutes past h.",
+      "trap": "Dividing the gap by 6 instead of 5.5 gives a fraction with denominator 12/11 off; check by asking how far the hour hand has moved in those minutes.",
       "id": "roh1-lr-38",
       "section": "LR"
     },
@@ -64424,17 +64424,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: All engineers are graduates. Some graduates are managers. Which conclusion follows?",
+      "prompt": "Statements:\n(i) All engineers are graduates.\n(ii) Some graduates are managers.\n\nConclusions:\n(I) Some graduates are engineers.\n(II) Some engineers are managers.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "No engineers are managers.",
-        "All managers are graduates.",
-        "Some graduates are engineers.",
-        "Some engineers are managers."
+        "Neither conclusion I nor conclusion II follows.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows.",
+        "Either conclusion I or conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “Some graduates are engineers.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh2-lr-27",
       "section": "LR"
     },
@@ -64442,17 +64442,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: No clerks are managers. All managers are graduates. Which conclusion follows?",
+      "prompt": "Statements:\n(i) No clerks are managers.\n(ii) All managers are graduates.\n\nConclusions:\n(I) No clerks are graduates.\n(II) Some graduates are not clerks.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "All graduates are managers.",
-        "Some graduates are clerks.",
-        "No clerks are graduates.",
-        "Some graduates are not clerks."
+        "Only conclusion I follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Only conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “No clerks are graduates.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion II follows and conclusion I does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh2-lr-28",
       "section": "LR"
     },
@@ -64460,17 +64460,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: All rivers are waters. Some waters are polluted. Which conclusion follows?",
+      "prompt": "Statements:\n(i) All rivers are waters.\n(ii) Some waters are polluted.\n\nConclusions:\n(I) Some rivers are polluted.\n(II) Some waters are rivers.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "All waters are rivers.",
-        "No rivers are polluted.",
-        "Some rivers are polluted.",
-        "All rivers are waters."
+        "Neither conclusion I nor conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows."
       ],
       "answer": 2,
-      "explanation": "Only “Some rivers are polluted.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion II follows and conclusion I does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh2-lr-29",
       "section": "LR"
     },
@@ -64584,19 +64584,19 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-lr-36": {
       "topic": "Clock & Calendar",
-      "difficulty": "Medium",
+      "difficulty": "Hard",
       "qtype": "mcq",
-      "prompt": "At 3:40 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "prompt": "At what time between 3 o'clock and 4 o'clock are the hour and minute hands at right angles?",
       "options": [
-        "135°",
-        "50°",
-        "125°",
-        "130°"
+        "38 2/11 minutes past 3",
+        "21 9/11 minutes past 3",
+        "27 3/11 minutes past 3",
+        "32 8/11 minutes past 3"
       ],
       "answer": 3,
-      "explanation": "At 3:40 the hour hand sits at 110 degrees and the minute hand at 240 degrees, so the angle is 130 degrees.",
-      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "explanation": "The minute hand gains 5.5 degrees a minute on the hour hand. At 3:00 the gap is 90 degrees, so the required gap gives minutes = 360/11 = 32.7273, that is 32 8/11 minutes past 3.",
+      "shortcut": "Memorise the elevenths: the hands are coincident between h and h+1 at 60h/11 minutes past h.",
+      "trap": "Dividing the gap by 6 instead of 5.5 gives a fraction with denominator 12/11 off; check by asking how far the hour hand has moved in those minutes.",
       "id": "roh2-lr-36",
       "section": "LR"
     },
@@ -64622,15 +64622,15 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Clock & Calendar",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "At 5:20 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "prompt": "At 6:30 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
       "options": [
-        "140°",
-        "35°",
-        "45°",
-        "40°"
+        "10°",
+        "20°",
+        "165°",
+        "15°"
       ],
       "answer": 3,
-      "explanation": "At 5:20 the hour hand sits at 160 degrees and the minute hand at 120 degrees, so the angle is 40 degrees.",
+      "explanation": "At 6:30 the hour hand sits at 195 degrees and the minute hand at 180 degrees, so the angle is 15 degrees.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
       "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
       "id": "roh2-lr-38",
@@ -64723,8 +64723,8 @@ window.ORBIT_MOCK_DATA = {
         "₹12,00,000",
         "₹20,00,000"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The administration share is a percentage of what remains after the first two heads, so the shares must be carried through in order.\nStep-by-Step Solution: R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the whole budget is ₹1,000,000.\nShortcut: The last share is 15% of the total, so divide the reserve figure by 0.15.\nExam Trap: ₹10,00,000 divides by 15% counted as 15% of the budget after two deductions, which double-counts the chain.",
+      "answer": 1,
+      "explanation": "R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. If 15% is ₹1,50,000, the whole budget is ₹10,00,000. ₹15,00,000 is the trap: it treats ₹1,50,000 as 10%.",
       "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
@@ -67984,17 +67984,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: All painters are artists. All artists are dreamers. Which conclusion follows?",
+      "prompt": "Statements:\n(i) All painters are artists.\n(ii) All artists are dreamers.\n\nConclusions:\n(I) All painters are dreamers.\n(II) All dreamers are painters.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "All dreamers are painters.",
-        "Some dreamers are painters.",
-        "All painters are dreamers.",
-        "No artists are painters."
+        "Either conclusion I or conclusion II follows.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows.",
+        "Neither conclusion I nor conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “All painters are dreamers.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh3-lr-27",
       "section": "LR"
     },
@@ -68002,17 +68002,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: Some pens are blue. All blue things are cheap. Which conclusion follows?",
+      "prompt": "Statements:\n(i) Some pens are blue.\n(ii) All blue are cheap.\n\nConclusions:\n(I) Some pens are cheap.\n(II) All pens are cheap.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "All pens are cheap.",
-        "No pens are cheap.",
-        "Some pens are cheap.",
-        "All cheap things are pens."
+        "Neither conclusion I nor conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Only conclusion II follows.",
+        "Only conclusion I follows."
       ],
       "answer": 2,
-      "explanation": "Only “Some pens are cheap.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh3-lr-28",
       "section": "LR"
     },
@@ -68020,17 +68020,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Syllogism",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Statements: No birds are reptiles. Some reptiles are lizards. Which conclusion follows?",
+      "prompt": "Statements:\n(i) No birds are reptiles.\n(ii) Some reptiles are lizards.\n\nConclusions:\n(I) Some lizards are not birds.\n(II) No lizards are birds.\n\nWhich of the conclusions follows from the statements?",
       "options": [
-        "All lizards are reptiles.",
-        "Some birds are lizards.",
-        "Some lizards are not birds.",
-        "No lizards are birds."
+        "Either conclusion I or conclusion II follows.",
+        "Neither conclusion I nor conclusion II follows.",
+        "Only conclusion I follows.",
+        "Only conclusion II follows."
       ],
       "answer": 2,
-      "explanation": "Only “Some lizards are not birds.” is forced by the statements. The others reverse a relation or turn a 'some' into an 'all'.",
-      "shortcut": "Draw the smallest possible diagram that satisfies the statements, then test each conclusion in it.",
-      "trap": "A 'some' statement never licenses an 'all' conclusion.",
+      "explanation": "Conclusion I follows and conclusion II does not. Test each conclusion separately by drawing the smallest diagram that satisfies both statements; a conclusion is valid only if it holds in every such diagram.",
+      "shortcut": "Draw the smallest diagram that satisfies the statements, then test each conclusion in it.",
+      "trap": "A 'some' statement never licenses an 'all' conclusion, and a conclusion about ALL of a class cannot come from a premise about SOME of it.",
       "id": "roh3-lr-29",
       "section": "LR"
     },
@@ -68146,24 +68146,6 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Clock & Calendar",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "At 4:15 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
-      "options": [
-        "142.5°",
-        "42.5°",
-        "32.5°",
-        "37.5°"
-      ],
-      "answer": 3,
-      "explanation": "At 4:15 the hour hand sits at 127.5 degrees and the minute hand at 90 degrees, so the angle is 37.5 degrees.",
-      "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
-      "id": "roh3-lr-36",
-      "section": "LR"
-    },
-    "roh3-lr-37": {
-      "topic": "Clock & Calendar",
-      "difficulty": "Medium",
-      "qtype": "mcq",
       "prompt": "At 5:25 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
       "options": [
         "167.5°",
@@ -68175,6 +68157,24 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "At 5:25 the hour hand sits at 162.5 degrees and the minute hand at 150 degrees, so the angle is 12.5 degrees.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
       "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "id": "roh3-lr-36",
+      "section": "LR"
+    },
+    "roh3-lr-37": {
+      "topic": "Clock & Calendar",
+      "difficulty": "Hard",
+      "qtype": "mcq",
+      "prompt": "At what time between 6 o'clock and 7 o'clock are the hour and minute hands at right angles?",
+      "options": [
+        "10 10/11 minutes past 6",
+        "21 9/11 minutes past 6",
+        "5 5/11 minutes past 6",
+        "16 4/11 minutes past 6"
+      ],
+      "answer": 3,
+      "explanation": "The minute hand gains 5.5 degrees a minute on the hour hand. At 6:00 the gap is 180 degrees, so the required gap gives minutes = 180/11 = 16.3636, that is 16 4/11 minutes past 6.",
+      "shortcut": "Memorise the elevenths: the hands are coincident between h and h+1 at 60h/11 minutes past h.",
+      "trap": "Dividing the gap by 6 instead of 5.5 gives a fraction with denominator 12/11 off; check by asking how far the hour hand has moved in those minutes.",
       "id": "roh3-lr-37",
       "section": "LR"
     },
@@ -68182,15 +68182,15 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Clock & Calendar",
       "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "At 6:35 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
+      "prompt": "At 7:45 on an ordinary twelve-hour clock, what is the smaller of the two angles formed between the hour hand and the minute hand?",
       "options": [
-        "7.5°",
-        "17.5°",
-        "167.5°",
-        "12.5°"
+        "42.5°",
+        "142.5°",
+        "32.5°",
+        "37.5°"
       ],
       "answer": 3,
-      "explanation": "At 6:35 the hour hand sits at 197.5 degrees and the minute hand at 210 degrees, so the angle is 12.5 degrees.",
+      "explanation": "At 7:45 the hour hand sits at 232.5 degrees and the minute hand at 270 degrees, so the angle is 37.5 degrees.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
       "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
       "id": "roh3-lr-38",
@@ -68257,15 +68257,15 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-02": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The population of a town is now 92% of what it will be next year. If next year's figure is expected to be 15% higher than today, by what percent must today's figure be the reference? Choose the statement that is exactly true.",
+      "prompt": "A town's population grows by 15% each year. If today's figure is 92% of next year's, what is today's population, given that next year's figure will be 1,38,000?",
       "options": [
-        "Today's figure is 80% of next year's",
-        "Today's figure is 85% of next year's",
-        "Today's figure is 77% of next year's",
-        "Today's figure is 92% of next year's"
+        "1,26,960",
+        "1,20,000",
+        "1,18,680",
+        "1,32,480"
       ],
       "answer": 0,
-      "explanation": "Read the sentence literally: today = 92% of next year. No calculation is needed at all, and 15% is a distractor describing the growth in the other direction.",
+      "explanation": "Today's figure is 92% of next year's, so it is 0.92 x 1,38,000 = 1,26,960. The 15% growth rate is not needed: the question states the ratio directly, and the option 1,20,000 comes from dividing 1,38,000 by 1.15 instead of taking 92%.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68546,12 +68546,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "12 workers finish a wall in 15 days. After 6 days, 4 workers leave. How many more days will the remaining workers need?",
       "options": [
         "9 days",
-        "14",
+        "13.5 days",
         "12 days",
         "15 days"
       ],
       "answer": 1,
-      "explanation": "Total work = 12 × 15 = 180 worker-days. In 6 days they do 72, leaving 108. With 8 workers that takes 108/8 = 27/2 days.",
+      "explanation": "Total work = 12 x 15 = 180 worker-days. In 6 days they complete 72, leaving 108. The 8 workers who remain need 108 / 8 = 13.5 days. The answer is a half day, so an option of 14 days is wrong by half a day.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -69675,11 +69675,11 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option that makes the sentence correct.\n\nNo sooner ______ the results arrived than the office filled with reporters.",
       "options": [
         "have",
-        "having",
+        "had",
         "has",
-        "had"
+        "having"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "'No sooner ... than' takes the past perfect and inverts, giving 'No sooner had the results arrived'. The clause that follows is in the past simple.",
       "trap": "The present tense of the second clause is not repeated in the first; the first action is completed before the second begins.",
       "shortcut": "'No sooner had ... than' — the pair is fixed, and both halves are past.",
@@ -69712,12 +69712,12 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Grammar & Usage",
       "prompt": "Identify the error, if any, in the sentence below.\n\n'The data collected over three years suggest that the trend is real.'",
       "options": [
+        "'the trend' should be 'a trend'",
         "'data' should take a singular verb, 'suggests'",
-        "No error",
         "'collected' should be 'collecting'",
-        "'the trend' should be 'a trend'"
+        "No error"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "In formal written English 'data' is the plural of 'datum' and takes a plural verb, so 'suggest' is correct. The sentence contains no fault.",
       "trap": "Many candidates mark option 2 because 'data' feels like a mass noun; the paper follows the formal convention.",
       "shortcut": "If a sentence has no obvious fault, check whether the apparent fault is a genuine rule or a habit of speech.",
@@ -72627,13 +72627,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "12 workers finish a wall in 15 days. After 6 days, 4 workers leave. How many more days will the remaining workers need?",
       "options": [
-        "14",
+        "13.5 days",
         "9 days",
         "12 days",
         "15 days"
       ],
       "answer": 0,
-      "explanation": "Total work = 12 × 15 = 180 worker-days. In 6 days they do 72, leaving 108. With 8 workers that takes 108/8 = 27/2 days.",
+      "explanation": "Total work = 12 x 15 = 180 worker-days. In 6 days they complete 72, leaving 108. The 8 workers who remain need 108 / 8 = 13.5 days. The answer is a half day, so an option of 14 days is wrong by half a day.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -80678,6 +80678,367 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Key Concept: 'Prodigal' means recklessly wasteful with money or resources.\nStep-by-Step Solution: The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.\nShortcut: Three options cluster around excess; the outlier is the answer.\nExam Trap: 'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
+    },
+    "rohtak-04-logic-circular-1": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "In the seating arrangement described, who sits directly opposite A (the ring runs A -> B -> C -> D -> E -> F clockwise)?",
+      "options": [
+        "D",
+        "B",
+        "C",
+        "E"
+      ],
+      "answer": 0,
+      "explanation": "Opposite on a six-seat table is three places away, and three clockwise from A is D.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Count three seats in either direction.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-1",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-circular-2": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately clockwise from C?",
+      "options": [
+        "D",
+        "A",
+        "B",
+        "E"
+      ],
+      "answer": 0,
+      "explanation": "One seat clockwise from the named person.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-2",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-ranking-1": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "What is D's rank?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Work down from the fixed ranks at the top and bottom.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Fill the fixed ranks first, then place the chain.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-1",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-2": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "Who ranks immediately above A?",
+      "options": [
+        "F",
+        "B",
+        "A",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "The person one rank higher than A.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Find A first, then step one rank up.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-2",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-3": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "How many candidates rank between A and E?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Count the ranks strictly between A and E.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Subtract the two ranks and drop one.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-3",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-4": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "Which pair has consecutive ranks?",
+      "options": [
+        "B and F",
+        "A and B",
+        "A and C",
+        "A and E"
+      ],
+      "answer": 0,
+      "explanation": "B and F hold ranks 1 and 2.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Write the full ranking, then read adjacent pairs.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-4",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-5": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "If C and F interchange ranks, whose rank becomes 2?",
+      "options": [
+        "C",
+        "B",
+        "F",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "Swap the two ranks, then read the second position.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Only two positions change; the rest of the list is untouched.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-5",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-committee-1": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "Which of the following is a valid committee?",
+      "options": [
+        "PRSV",
+        "PQRS",
+        "PQRV",
+        "PQSV"
+      ],
+      "answer": 0,
+      "explanation": "PRSV selects P without Q, keeps R with S, and selects exactly one of V and Q.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Each wrong option breaks exactly one rule; find the broken rule rather than re-checking every clause.",
+      "shortcut": "Test the options that share most members with a valid one first.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-committee-1",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-04-logic-committee-2": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "If R is selected, which other candidate must also be selected?",
+      "options": [
+        "S",
+        "P",
+        "Q",
+        "T"
+      ],
+      "answer": 0,
+      "explanation": "R and S must be selected together, so R forces S.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "R without S is the single most common slip; the rule is a pair, not a preference.",
+      "shortcut": "Look for the clause that names two people together.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-committee-2",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-04-logic-committee-3": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "If T is selected, which candidate must be selected?",
+      "options": [
+        "U",
+        "P",
+        "Q",
+        "R"
+      ],
+      "answer": 0,
+      "explanation": "T can be selected only if U is selected, so T forces U.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "'Only if' points from T to U and not the reverse; U can be selected without T.",
+      "shortcut": "Read 'only if' as an arrow: T implies U, never U implies T.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-committee-3",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-06-logic-circular2-1": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "In the seating arrangement described, who sits directly opposite A (the ring runs A -> C -> D -> E -> F -> B clockwise)?",
+      "options": [
+        "E",
+        "C",
+        "D",
+        "F"
+      ],
+      "answer": 0,
+      "explanation": "Opposite on a six-seat table is three places away, and three clockwise from A is E.",
+      "trap": "Only one option keeps the cyclic order the clues fix.",
+      "shortcut": "Count three seats in either direction.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-circular2-1",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
+    },
+    "rohtak-06-logic-circular2-2": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately clockwise from A?",
+      "options": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "answer": 0,
+      "explanation": "One seat clockwise from the named person.",
+      "trap": "Only one option keeps the cyclic order the clues fix.",
+      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-circular2-2",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
+    },
+    "rohtak-06-logic-committee2-1": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "Which of the following committees satisfies every condition?",
+      "options": [
+        "QRSU",
+        "PQRS",
+        "PQRU",
+        "PQSU"
+      ],
+      "answer": 0,
+      "explanation": "QRSU takes Q without P, keeps R with S, and takes U without needing T.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "An option that looks balanced can still break one pairing rule; check each clause once.",
+      "shortcut": "Verify the exclusivity clause first: it rules out options fastest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-committee2-1",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-06-logic-committee2-2": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "If V is selected, which candidate cannot be selected?",
+      "options": [
+        "Q",
+        "P",
+        "S",
+        "T"
+      ],
+      "answer": 0,
+      "explanation": "Exactly one of V and Q is selected, so choosing V excludes Q.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "The exclusion runs both ways; V does not merely fail to require Q.",
+      "shortcut": "Read 'exactly one of' as excluding both and excluding neither.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-committee2-2",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-06-logic-sched-1": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which task is scheduled on Thursday?",
+      "options": [
+        "N",
+        "J",
+        "K",
+        "L"
+      ],
+      "answer": 0,
+      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-1",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-2": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which task is scheduled immediately before L?",
+      "options": [
+        "L",
+        "J",
+        "K",
+        "N"
+      ],
+      "answer": 0,
+      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-2",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-3": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which task is scheduled on Friday?",
+      "options": [
+        "M",
+        "J",
+        "K",
+        "L"
+      ],
+      "answer": 0,
+      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-3",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-4": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "How many tasks are scheduled between J and M?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-4",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-5": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "If J and N interchange days, on which day is K scheduled?",
+      "options": [
+        "Tuesday",
+        "Monday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "answer": 0,
+      "explanation": "Swapping J and N gives N K L J M, so K falls on Tuesday.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "The swap moves two tasks, not one; recompute the week before reading K's day.",
+      "shortcut": "Write the new week out in full rather than shifting one task in place.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-5",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
     }
   },
   "papers": [
@@ -83584,16 +83945,16 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh1-lr-01",
-            "roh1-lr-02",
-            "roh1-lr-03",
-            "roh1-lr-04",
-            "roh1-lr-05",
-            "roh1-lr-06",
-            "roh1-lr-07",
-            "roh1-lr-08",
-            "roh1-lr-09",
-            "roh1-lr-10",
+            "rohtak-04-logic-circular-1",
+            "rohtak-04-logic-circular-2",
+            "rohtak-04-logic-ranking-1",
+            "rohtak-04-logic-ranking-2",
+            "rohtak-04-logic-ranking-3",
+            "rohtak-04-logic-ranking-4",
+            "rohtak-04-logic-ranking-5",
+            "rohtak-04-logic-committee-1",
+            "rohtak-04-logic-committee-2",
+            "rohtak-04-logic-committee-3",
             "roh1-lr-11",
             "roh1-lr-12",
             "roh1-lr-13",
@@ -83944,15 +84305,15 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "roh3-lr-01",
-            "roh3-lr-02",
-            "roh3-lr-03",
-            "roh3-lr-04",
-            "roh3-lr-05",
-            "roh3-lr-06",
-            "roh3-lr-07",
-            "roh3-lr-08",
-            "roh3-lr-09",
+            "rohtak-06-logic-circular2-1",
+            "rohtak-06-logic-circular2-2",
+            "rohtak-06-logic-committee2-1",
+            "rohtak-06-logic-committee2-2",
+            "rohtak-06-logic-sched-1",
+            "rohtak-06-logic-sched-2",
+            "rohtak-06-logic-sched-3",
+            "rohtak-06-logic-sched-4",
+            "rohtak-06-logic-sched-5",
             "roh3-lr-10",
             "roh3-lr-11",
             "roh3-lr-12",

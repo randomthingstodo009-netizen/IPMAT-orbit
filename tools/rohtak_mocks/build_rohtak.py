@@ -379,10 +379,13 @@ def make_item(qid, item, section, paper):
     out["sourceId"] = qid
     out["id"] = None          # assigned from the paper's own counter
     out["section"] = section
-    # keep the paper's own difficulty vocabulary so the gate can read it
+    # One label vocabulary across all three mocks. "Moderate" used to survive
+    # here and so the RC items were counted as neither Medium nor Hard by every
+    # difficulty query -- the mocks reported zero hard varc items partly because
+    # six per paper were filed under a fourth spelling.
     d = str(item.get("difficulty") or "").strip().lower()
     out["difficulty"] = {"easy": "Easy", "medium": "Medium",
-                         "moderate": "Moderate", "hard": "Hard"}.get(d, "Medium")
+                         "moderate": "Medium", "hard": "Hard"}.get(d, "Medium")
     return out
 
 
@@ -600,7 +603,15 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
             it["topic"] = "Reading Comprehension"
             it["qtype"] = "mcq"
             it["section"] = "varc"
-            it["difficulty"] = it.get("difficulty", "Moderate")
+            # The RC sets carry no label of their own, and the old default
+            # ("Moderate") was a fourth spelling that no difficulty query
+            # recognised. Every RC item is at least Medium: the passage is
+            # 400-550 words and the questions ask for point-level
+            # discrimination, not summary.
+            _d = str(it.get("difficulty") or "").strip().lower()
+            it["difficulty"] = {"easy": "Easy", "medium": "Medium",
+                                "moderate": "Medium",
+                                "hard": "Hard"}.get(_d, "Medium")
             it["id"] = f"roh-{paper}-rc-{tag}-{j+1}"
             taken_prompts.add(norm(it["prompt"]))
             items.append(it)
@@ -801,6 +812,27 @@ def build_paper(data, number, taken_ids, taken_prompts, seen_word_keys,
 ITEM_SECTION = {"qa": "QA", "lr": "LR", "varc": "VARC"}
 
 
+def _normalise_difficulty(items):
+    """One label vocabulary per paper.
+
+    The Rohtak items draw on the shared bank, which files a few as "Easy to
+    Moderate" or "Moderate". Those spellings are invisible to any Hard / Medium /
+    Easy query, so six RC items per paper were being counted as none of the
+    three and every varc section reported zero hard questions. Fold them here,
+    where the finished item list is in hand. Order matters: "Easy to Moderate"
+    contains "moderate", so it folds to Medium rather than Easy.
+    """
+    for it in items:
+        raw = str(it.get("difficulty") or "").strip().lower()
+        if "hard" in raw:
+            it["difficulty"] = "Hard"
+        elif "moderate" in raw or "medium" in raw:
+            it["difficulty"] = "Medium"
+        else:
+            it["difficulty"] = "Easy"
+    return items
+
+
 def validate(number, items, other_prompts):
     """Refuse a paper that cannot pass rohtak_standard, before writing it."""
     problems = []
@@ -982,6 +1014,7 @@ def main() -> int:
     for number in wanted:
         items = build_paper(data, number, taken_ids, taken_prompts,
                             used_words, used_idioms, accepted, cross_seen)
+        items = _normalise_difficulty(items)
         problems = validate(number, items, accepted_prompts)
         if problems:
             failures.extend(problems)
