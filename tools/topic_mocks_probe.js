@@ -107,9 +107,92 @@ const totalQs = sections.reduce((n, x) => n + flat(x.id)
   .reduce((m, s) => m + s.questionCount, 0), 0);
 check(totalSets > 0, 'there is at least one set', String(totalSets));
 check(totalQs >= 180, 'the shelves hold the previous-year supply for both sections', String(totalQs));
-for (const want of ['Arithmetic', 'Algebra', 'Geometry', 'Number System & Counting',
-                    'Verbal Ability', 'Logical Reasoning', 'Data Interpretation']) {
+for (const want of ['Arithmetic', 'Algebra', 'Geometry', 'Number System',
+                    'Modern Maths', 'Verbal Ability', 'Logical Reasoning',
+                    'Data Interpretation']) {
   check(sections.some(x => x.label === want), 'there is a ' + want + ' section');
+}
+
+// The sections are listed in the order the exam sets them: quantitative first,
+// verbal next, data last -- and inside Quantitative Ability in the order the
+// chapters build, so a student reading the list top to bottom reads a course.
+const ORDER = ['arithmetic', 'algebra', 'geometry', 'numbers', 'modern',
+               'varc', 'lrdi', 'data'];
+check(JSON.stringify(sections.map(x => x.id)) === JSON.stringify(ORDER),
+  'the sections are in the order the exam sets them',
+  sections.map(x => x.id).join(', '));
+
+// Topics are ordered too, and the order is the one a student revises in. This
+// is checked against the stored set list rather than the source, so it is the
+// order a student actually sees on the shelf.
+// An institute only asked some of a section's topics, so the shelf is the
+// teaching order with the gaps removed. The invariant is therefore a subsequence
+// check, per institute: what a student sees must be the teaching order filtered
+// to what that paper asked, never reordered.
+function isSubsequence(seen, order) {
+  let i = 0;
+  for (const t of seen) {
+    while (i < order.length && order[i] !== t) i += 1;
+    if (i === order.length) return false;
+    i += 1;
+  }
+  return true;
+}
+for (const [secId, order] of Object.entries({
+  arithmetic: ['Percentages', 'Ratio, Proportion & Variation', 'Averages',
+               'Profit, Loss & Discount', 'Simple & Compound Interest',
+               'Speed, Time & Distance', 'Time, Work & Pipes',
+               'Mixtures & Alligation', 'HCF, LCM & Number Properties',
+               'Clocks & Calendar'],
+  algebra: ['Linear Equations', 'Indices & Surds', 'Factorisation', 'Polynomials',
+            'Quadratic Equations', 'Inequalities & Modulus', 'Functions & Graphs',
+            'Sequences & Series', 'Logarithms', 'Binomial Theorem',
+            'General Algebra'],
+  geometry: ['Triangles & Polygons', 'Circles', 'Mensuration',
+             'Coordinate Geometry', 'Trigonometry'],
+  varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
+         'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
+         'Vocabulary', 'Idioms & Phrases', 'Critical Reasoning'],
+  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Blood Relations',
+         'Ranking & Directions', 'Arrangements', 'Statement & Conclusion',
+         'Syllogism', 'Data Sufficiency', 'Input & Output',
+         'Mathematical Operations', 'Dice & Cubes', 'Logical Reasoning',
+         'Mixed Reasoning'],
+})) {
+  for (const [inst, sets] of Object.entries(shelves[secId] || {})) {
+    const seen = [];
+    for (const set of sets) if (!seen.includes(set.subtopicGroup)) seen.push(set.subtopicGroup);
+    check(isSubsequence(seen, order),
+      secId + '/' + inst + ': topics follow the teaching order',
+      seen.slice(0, 6).join(' > '));
+    // And every topic on the shelf is in the order list, so a new topic cannot
+    // sit outside it by accident.
+    const unknown = seen.filter(t => !order.includes(t));
+    check(unknown.length === 0,
+      secId + '/' + inst + ': every topic is in the teaching order', unknown.join(', '));
+  }
+}
+
+// A grouped shelf must group every one of its topics. A topic missing from the
+// map lands in the catch-all and is silently filed away from its neighbours.
+const SHELF_GROUPS = {
+  varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
+         'Vocabulary', 'Idioms & Phrases', 'Sentence Correction',
+         'Grammar & Usage', 'Sentence Completion', 'Critical Reasoning'],
+  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Blood Relations',
+         'Ranking & Directions', 'Arrangements', 'Statement & Conclusion',
+         'Syllogism', 'Data Sufficiency', 'Input & Output',
+         'Mathematical Operations', 'Dice & Cubes', 'Logical Reasoning',
+         'Mixed Reasoning'],
+};
+for (const [secId, topics] of Object.entries(SHELF_GROUPS)) {
+  const onShelf = new Set();
+  for (const sets of Object.values(shelves[secId] || {})) {
+    for (const set of sets) onShelf.add(set.subtopicGroup);
+  }
+  const ungrouped = [...onShelf].filter(t => !topics.includes(t));
+  check(ungrouped.length === 0, secId + ': every topic on the shelf has a group',
+    ungrouped.join(', '));
 }
 
 console.log('\n2. Indore and Rohtak are never mixed');

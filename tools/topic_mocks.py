@@ -129,9 +129,10 @@ LRDI_KEY_WORDS = (
 
 DATA_KEY_WORDS = ("data interpretation",)
 
-NUMBER_KEY_WORDS = (
-    "number system", "number theory", "permutation", "probability",
-    "matrices", "statistics", "sets",
+NUMBER_KEY_WORDS = ("number system", "number theory", "sets")
+
+MODERN_KEY_WORDS = (
+    "permutation", "probability", "matrices", "statistics",
 )
 
 # Keys that LOOK like they belong to a section but do not. "Logical Sequence"
@@ -168,8 +169,13 @@ def is_lrdi_key(key):
 
 
 def is_number_key(key):
-    """Is this normalised topic key a number-system or counting topic?"""
+    """Is this normalised topic key a number-system or set-theory topic?"""
     return any(word in str(key) for word in NUMBER_KEY_WORDS)
+
+
+def is_modern_key(key):
+    """Is this normalised topic key a modern-maths topic?"""
+    return any(word in str(key) for word in MODERN_KEY_WORDS)
 
 
 def is_data_key(key):
@@ -424,14 +430,21 @@ NUMBER_TOPICS = OrderedDict([
         "keys": ["sets", "sets venn diagrams", "sets inclusion exclusion",
                  "sets and counting"],
     }),
+])
+
+# Modern maths. IPMAT files probability, counting, matrices and statistics under
+# this one heading, and the site's own practice shelf already uses it, so the
+# previous-year shelves use it too rather than inventing a division the exam
+# does not make.
+MODERN_TOPICS = OrderedDict([
     ("Permutation & Combination", {
         "blurb": "Arrangements, selections, and counting with a restriction.",
         "keys": ["permutation and combination", "permutations and combinations"],
         # A chess tournament is a counting question -- each of the five players
         # plays each other one, so it is a choice of two from five -- and so is
-        # eight teams playing each other. The papers filed them under "Games
-        # and tournaments" and "Tournaments", labels this bank uses once each,
-        # so they are named by id rather than by a keyword nobody else uses.
+        # eight teams playing each other. The papers filed them under "Games and
+        # tournaments" and "Tournaments", labels this bank uses once each, so
+        # they are named by id rather than by a keyword nobody else uses.
         "ids": ["ind23-mc-32", "ind25-sa-04"],
     }),
     ("Probability", {
@@ -586,20 +599,35 @@ DATA_TOPICS = OrderedDict([
 # +4 / no negative -- printing "no negative" on a verbal paper would misstate
 # the paper it came from.
 SECTIONS = OrderedDict([
+    # Quantitative Ability, in the order the practice shelf and the sectional
+    # library already use: the arithmetic core first, then the chapters that
+    # build on it, then the two that a student meets last.
     ("arithmetic", {"label": "Arithmetic", "topics": ARITHMETIC_TOPICS,
-                    "is_key": is_arithmetic_key, "marking": "mixed"}),
+                    "is_key": is_arithmetic_key, "marking": "mixed",
+                    "group": "Quantitative Ability"}),
     ("algebra", {"label": "Algebra", "topics": ALGEBRA_TOPICS,
-                 "is_key": is_algebra_key, "marking": "mixed"}),
+                 "is_key": is_algebra_key, "marking": "mixed",
+                 "group": "Quantitative Ability"}),
     ("geometry", {"label": "Geometry", "topics": GEOMETRY_TOPICS,
-                  "is_key": is_geometry_key, "marking": "mixed"}),
-    ("numbers", {"label": "Number System & Counting", "topics": NUMBER_TOPICS,
-                 "is_key": is_number_key, "marking": "mixed"}),
+                  "is_key": is_geometry_key, "marking": "mixed",
+                  "group": "Quantitative Ability"}),
+    ("numbers", {"label": "Number System", "topics": NUMBER_TOPICS,
+                 "is_key": is_number_key, "marking": "mixed",
+                 "group": "Quantitative Ability"}),
+    ("modern", {"label": "Modern Maths", "topics": MODERN_TOPICS,
+                "is_key": is_modern_key, "marking": "mixed",
+                "group": "Quantitative Ability"}),
+    # Then the two verbal sections, then data. This is how the papers set the
+    # three areas, and how the rest of the site lists them.
     ("varc", {"label": "Verbal Ability", "topics": VARC_TOPICS,
-              "is_key": is_varc_key, "marking": "mcq"}),
+              "is_key": is_varc_key, "marking": "mcq",
+              "group": "Verbal Ability & Reading Comprehension"}),
     ("lrdi", {"label": "Logical Reasoning", "topics": LRDI_TOPICS,
-              "is_key": is_lrdi_key, "marking": "mcq"}),
+              "is_key": is_lrdi_key, "marking": "mcq",
+              "group": "Logical Reasoning"}),
     ("data", {"label": "Data Interpretation", "topics": DATA_TOPICS,
-              "is_key": is_data_key, "marking": "mixed"}),
+              "is_key": is_data_key, "marking": "mixed",
+              "group": "Data Interpretation"}),
 ])
 
 
@@ -613,6 +641,58 @@ def section_of_key(key):
 
 def topics_for(section):
     return SECTIONS[section]["topics"]
+
+
+# The order topics are shown in, which is not always the order they are
+# declared. Declaration order is accidental -- it follows whenever a topic was
+# added -- and it produced a shelf that opened on Logarithms and reached Linear
+# Equations eighth. A student revises in the order the chapters build on each
+# other, so anything not named here keeps its declared position at the end.
+TOPIC_ORDER = {
+    "arithmetic": [
+        "Percentages", "Ratio, Proportion & Variation", "Averages",
+        "Profit, Loss & Discount", "Simple & Compound Interest",
+        "Speed, Time & Distance", "Time, Work & Pipes",
+        "Mixtures & Alligation", "HCF, LCM & Number Properties",
+        "Clocks & Calendar",
+    ],
+    "algebra": [
+        "Linear Equations", "Indices & Surds", "Factorisation", "Polynomials",
+        "Quadratic Equations", "Inequalities & Modulus", "Functions & Graphs",
+        "Sequences & Series", "Logarithms", "Binomial Theorem",
+        "General Algebra",
+    ],
+    "geometry": [
+        "Triangles & Polygons", "Circles", "Mensuration",
+        "Coordinate Geometry", "Trigonometry",
+    ],
+    "varc": [
+        "Reading Comprehension", "Paragraph Completion",
+        "Para Jumbles", "Sentence Correction", "Grammar & Usage",
+        "Sentence Completion", "Vocabulary", "Idioms & Phrases",
+        "Critical Reasoning",
+    ],
+    "lrdi": [
+        "Series & Sequences", "Analogy", "Coding & Decoding",
+        "Blood Relations", "Ranking & Directions", "Arrangements",
+        "Statement & Conclusion", "Syllogism", "Data Sufficiency",
+        "Input & Output", "Mathematical Operations", "Dice & Cubes",
+        "Logical Reasoning", "Mixed Reasoning",
+    ],
+}
+
+
+def ordered_topics(section):
+    """The section's topics as {topic: spec}, in the order a student meets them.
+
+    A topic the order does not name keeps its declared position and follows the
+    named ones, so adding a topic never silently drops it from the shelf.
+    """
+    topics = topics_for(section)
+    order = TOPIC_ORDER.get(section) or []
+    named = [t for t in order if t in topics]
+    rest = [t for t in topics if t not in named]
+    return OrderedDict((t, topics[t]) for t in named + rest)
 
 
 # Questions that genuinely need TWO topics, so they appear in both sets.
@@ -826,7 +906,7 @@ def build_sets(data, institute=None, section="arithmetic"):
     qtype_of = {qid: (data["bank"].get(qid) or {}).get("qtype")
                 for rows in by_topic.values() for *_, qid in rows}
     sets = []
-    for topic, spec in topics_for(section).items():
+    for topic, spec in ordered_topics(section).items():
         rows = []
         if spec.get("ids"):
             wanted = set(spec["ids"])
@@ -1010,7 +1090,8 @@ def apply(data):
     shelves = build_shelves(data)
     data["topicMocks"] = {
         "shelves": shelves,
-        "sections": [{"id": k, "label": v["label"]} for k, v in SECTIONS.items()],
+        "sections": [{"id": k, "label": v["label"], "group": v.get("group", "")}
+                     for k, v in SECTIONS.items()],
         "note": (
             "Every genuine previous-year question this bank holds on one topic, "
             "with the paper and year printed against each question. Indore and "

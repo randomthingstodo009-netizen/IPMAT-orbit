@@ -569,6 +569,40 @@ window.initOrbitMocks = function (deps) {
   const INSTITUTE_ORDER = ['indore', 'rohtak'];
   const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak' };
 
+  // A shelf this large reads better in groups. The keys are the topic names the
+  // generator writes, and every topic on a grouped shelf appears here -- a probe
+  // fails the build if one is missing, so a new topic cannot land in the catch-all
+  // without somebody noticing.
+  const SHELF_GROUPS = {
+    varc: {
+      'Reading Comprehension': 'Comprehension',
+      'Paragraph Completion': 'Comprehension',
+      'Para Jumbles': 'Comprehension',
+      'Vocabulary': 'Words',
+      'Idioms & Phrases': 'Words',
+      'Sentence Correction': 'Grammar',
+      'Grammar & Usage': 'Grammar',
+      'Sentence Completion': 'Grammar',
+      'Critical Reasoning': 'Reasoning',
+    },
+    lrdi: {
+      'Series & Sequences': 'Series & patterns',
+      'Analogy': 'Series & patterns',
+      'Coding & Decoding': 'Series & patterns',
+      'Ranking & Directions': 'Series & patterns',
+      'Blood Relations': 'Situations',
+      'Arrangements': 'Situations',
+      'Statement & Conclusion': 'Arguments',
+      'Syllogism': 'Arguments',
+      'Data Sufficiency': 'Arguments',
+      'Input & Output': 'Puzzles',
+      'Mathematical Operations': 'Puzzles',
+      'Dice & Cubes': 'Puzzles',
+      'Logical Reasoning': 'Puzzles',
+      'Mixed Reasoning': 'Puzzles',
+    },
+  };
+
   // Topic Wise browses in three steps: section, institute, then the topic sets.
   // Arithmetic and Algebra are separate sections, so a student looking for
   // Logarithms never scrolls past Percentages to reach it.
@@ -605,18 +639,41 @@ window.initOrbitMocks = function (deps) {
     };
 
     // Step 1: which section.
+    //
+    // Eight sections in one flat list is a wall on a phone, and the list is not
+    // flat in the student's head either: five of them are Quantitative Ability.
+    // They are therefore listed under the three areas the exam sets, and inside
+    // each area in the order the chapters build. A section with no sets is not
+    // listed at all, so no row ever opens an empty shelf.
     if (!section) {
       setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE', 'Topic Wise',
         'Past questions grouped by topic, with the paper and year on every question.');
-      menu(sections
+      const back = btn('‹ Previous Year', 'mx-link', () => previousLanding());
+      const list = h('div', 'mx-menu');
+      let lastGroup = null;
+      sections
         .filter(sec => totalFor(sec.id) > 0)
-        .map(sec => ({
-          title: sec.label,
-          note: totalFor(sec.id) + ' previous-year questions',
-          count: SECTIONS_COUNT(all, sec.id) + ' sets',
-          section: sec.id,
-          open: () => renderPreviousTopicWise(null, sec.id),
-        })), btn('‹ Previous Year', 'mx-link', () => previousLanding()));
+        .forEach(sec => {
+          const group = sec.group || '';
+          if (group && group !== lastGroup) {
+            list.append(h('p', 'mx-topic-group', group));
+            lastGroup = group;
+          } else if (!group) {
+            lastGroup = null;
+          }
+          const b = h('button', 'mx-menu-row');
+          b.type = 'button';
+          const copy = h('span', 'mx-menu-copy');
+          copy.append(h('strong', '', sec.label));
+          copy.append(h('span', '', totalFor(sec.id) + ' previous-year questions'));
+          b.append(copy, h('span', 'mx-menu-count', SECTIONS_COUNT(all, sec.id) + ' sets'));
+          b.append(h('svg', 'icon mx-menu-arrow', ''));
+          b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
+          b.setAttribute('data-section', sec.id);
+          b.addEventListener('click', () => renderPreviousTopicWise(null, sec.id));
+          list.append(b);
+        });
+      body.replaceChildren(back, list);
       body.append(h('p', 'mx-disclaimer', (DATA.topicMocks || {}).note || ''));
       open();
       return;
@@ -662,10 +719,26 @@ window.initOrbitMocks = function (deps) {
     }
     body.append(backRow);
 
+    // How the cards are laid out. A shelf of four topics is one grid; a shelf of
+    // nine is not, because a student scrolling it cannot tell where one kind of
+    // work ends and the next begins. Past that size the cards are grouped by the
+    // kind of work they ask for, and the groups follow the order a student
+    // practises them rather than the order the sets happen to be stored in.
+    const groups = SHELF_GROUPS[section] || null;
     const grid = h('div', 'mx-grid');
+    let currentGroup = null;
     sets.forEach(set => {
       const paper = practiceAsPaper(set);
       if (!paper) return;
+      if (groups) {
+        const name = groups[set.subtopicGroup] || 'More practice';
+        if (name !== currentGroup) {
+          currentGroup = name;
+          const head = h('div', 'mx-shelf-group');
+          head.append(h('p', 'mx-topic-group', name));
+          grid.append(head);
+        }
+      }
       const card = h('article', 'mx-card');
       const top = h('div', 'mx-card-top');
       top.append(h('span', 'mx-badge', INSTITUTE_NAME[institute] + ' · previous year'));
