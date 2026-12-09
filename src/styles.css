@@ -578,6 +578,10 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-link{background:none;border:0;color:var(--green);font-size:.75rem;font-weight:600;padding:.25rem 0;text-decoration:underline;text-underline-offset:.1875rem}
 .mx-resume-banner{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;background:#eef4dd;border:.0625rem solid #dbe7bf;border-radius:.75rem;padding:.875rem 1rem;margin-top:1rem;font-size:.8125rem}
 .mx-disclaimer{font-size:.6875rem;line-height:1.7;color:#93a086;margin-top:1.25rem}
+/* What the previous-year shelf actually holds, printed above the cards so the
+   short Rohtak list is explained rather than looking like an omission. */
+.mx-prev-coverage{font-size:.75rem;line-height:1.65;color:#5c6b52;background:#f4f7f0;border:1px solid #dde6d3;border-left:3px solid #6b8f4e;border-radius:.5rem;padding:.7rem .85rem;margin:1rem 0 0}
+.mx-prev-coverage strong{color:#2f4a24}
 .mx-source-details{margin-top:.75rem;font-size:.75rem;color:#7d8970}
 .mx-source-details summary{cursor:pointer;font-weight:600;color:#53705a}
 .mx-sources{display:flex;flex-direction:column;gap:.375rem;margin-top:.625rem}
