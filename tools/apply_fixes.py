@@ -13,6 +13,27 @@ sys.path.insert(0, "tools")
 
 from item_fixes import FIXES  # noqa: E402
 
+
+def _duplicate_keys() -> list:
+    """Ids defined more than once in item_fixes.py.
+
+    A dict literal keeps the last value silently, so a correction that set only
+    `options` and `answer` was invisible to any reader grepping the file, and a
+    later entry setting only `answer` quietly undid a balanced option list. That
+    cost an afternoon, so the file is scanned before anything is written.
+    """
+    import ast
+    src = open("tools/item_fixes.py", encoding="utf-8").read()
+    seen, dups = set(), []
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Dict) and len(node.keys) > 20:
+            for k in node.keys:
+                if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                    if k.value in seen:
+                        dups.append(k.value)
+                    seen.add(k.value)
+    return sorted(set(dups))
+
 DATA_PATH = "src/mock-data.js"
 
 
@@ -42,6 +63,12 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
+    dups = _duplicate_keys()
+    if dups:
+        print(f"item_fixes.py defines {len(dups)} id(s) twice: {dups[:6]}")
+        print("refusing to run: the later entry would silently win")
+        sys.exit(1)
+
     src, payload = load()
     bank = payload["bank"]
     changed, missing, problems = [], [], []
@@ -59,6 +86,13 @@ def main():
             q["prompt"] = patch["prompt"]
         if "explanation" in patch:
             q["explanation"] = patch["explanation"]
+        # trap and shortcut were not handled at all, so every FIXES entry that
+        # carried only those two keys applied as a silent no-op and the item
+        # kept whatever it had.
+        if "trap" in patch:
+            q["trap"] = patch["trap"]
+        if "shortcut" in patch:
+            q["shortcut"] = patch["shortcut"]
         if "answerText" in patch:
             q["answerText"] = patch["answerText"]
         if "options" in patch:

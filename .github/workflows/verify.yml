@@ -65,6 +65,42 @@ jobs:
           print("standard gate: 0 flagged")
           PY
 
+      # level_gate holds the 31 practice sets to their area's bar; this holds
+      # every question in the bank to its own subject's bar. The ceiling is the
+      # number that remain after the pass described in tools/raise_standard.py:
+      # 109 number-system items the paper itself asks bare (the real papers
+      # print them as five-to-fifteen-word drills, so their own median of 19.5
+      # words is the yardstick, not a prose standard), 72 compact but
+      # situational arithmetic items, and a handful of others. A later edit that
+      # adds a thin question raises this number and fails here.
+      - name: Every bank question meets its own subject's paper standard
+        run: python3 tools/bank_standard.py --assert-max 195
+
+      # The mocks are the one place a candidate rehearses the real paper, so
+      # their shape is checked against the published one rather than against
+      # our own opinion: three passages of six, twelve word items, a
+      # short-answer section graded Easy to Moderate, a three-question
+      # arrangement set. This failed on every mock before the pass that added
+      # tools/exam_standard.py.
+      - name: The mocks match the published paper
+        run: python3 tools/exam_standard.py
+
+      # exam_standard covers the three Indore mocks and rohtak_standard the
+      # three Rohtak ones. The remaining seven - JIPMAT, IIM-B UG, IIM-K BMS and
+      # DBE - were held to nothing, and passed every gate because no gate looked
+      # at them. This one does, and it is what found the jipmat-02 caselets
+      # living in the prompt instead of `passage`, an under-determined puzzle,
+      # and nineteen RC questions carrying their own passage.
+      - name: The other seven mocks match their own paper
+        run: python3 tools/paper_standard.py
+
+      # Shape gates count things; they cannot see that three quarters of the
+      # answer key sits on option A, that an analogy offers its own stem as the
+      # answer, or that a "correct this sentence" item has nothing to correct.
+      # Every one of those shipped while all thirteen other gates were green.
+      - name: The Rohtak mocks have no content faults
+        run: python3 tools/rohtak_content.py
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.

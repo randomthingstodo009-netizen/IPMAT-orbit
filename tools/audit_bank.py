@@ -828,7 +828,14 @@ def audit(data: dict):
             errors.append(("KEY", qid, f"solved {val} but keyed {stored} | {q['prompt'][:110]}"))
 
     # ---- answer position balance per paper ---------------------------- #
+    # A generated mock chooses where its key sits, so a lopsided key pattern is
+    # the paper's own doing and a candidate can game it. A transcribed
+    # previous-year paper cannot be reordered: its explanations refer to the
+    # printed options by letter ("option (a)"), so the position IS the paper.
+    # Balance is therefore judged on the mocks only.
     for paper in data["papers"]:
+        if "py-" in paper["id"]:
+            continue
         ids = [i for s in paper.get("sections", []) for i in s.get("questionIds", [])]
         pos = Counter(bank[i]["answer"] for i in ids if bank[i].get("qtype") == "mcq" and i in bank)
         n = sum(pos.values())

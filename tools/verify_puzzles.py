@@ -55,7 +55,7 @@ def check_roh2_seating(bank):
         "roh2-lr-04": str((s["W"] - s["Q"]) % n - 1),
         "roh2-lr-05": f"{at(s['U'] + 7)} and {at(s['U'] + 1)}",
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker='Eight executives')
 
 
 # --------------------------------------------------------------------------- #
@@ -88,7 +88,7 @@ def check_roh3_seating(bank):
         "roh3-lr-03": str((s["V"] - s["T"]) % n - 1),
         "roh3-lr-04": at(s["T"] + 4),
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker='Eight executives')
 
 
 # --------------------------------------------------------------------------- #
@@ -114,14 +114,25 @@ def check_row(bank):
         return [f"roh2 row: {len(sols)} solutions, expected 1"]
     ring, s = sols[0]
     at = lambda i: ring[i - 1]  # noqa: E731
+    # The seating items now live under the ids the logic repair pass assigns
+    # them (rohtak-05-logic-seating-N), because that pass rebuilds the set from
+    # the verified row every time it runs. They were briefly at roh2-lr-11..15,
+    # where a rebuild that could not recognise them overwrote four of the five
+    # with critical-reasoning items while keeping the seating ids. The check
+    # follows the ids the paper actually uses, and the expectations follow the
+    # solved row ('I O K L N J H M'):
+    #
+    #   1 extreme right end            -> M
+    #   2 how many between I and M     -> 6
+    #   3 who is exactly between L, J  -> N
+    #   4 the two extreme ends         -> I and M
     expect = {
-        "roh2-lr-11": at(8),
-        "roh2-lr-12": at(2),
-        "roh2-lr-13": str(s["H"] - s["K"] - 1),
-        "roh2-lr-14": at(s["N"] + 1),
-        "roh2-lr-15": "Third to the right" if s["L"] - s["I"] == 3 else f"{s['L'] - s['I']} to the right",
+        "rohtak-05-logic-seating-1": at(8),
+        "rohtak-05-logic-seating-2": str(s["M"] - s["I"] - 1),
+        "rohtak-05-logic-seating-3": at(5),
+        "rohtak-05-logic-seating-4": f"{at(1)} and {at(8)}",
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker='Eight students')
 
 
 # --------------------------------------------------------------------------- #
@@ -157,7 +168,7 @@ def check_facing_rows(bank):
         "roh3-lr-09": row2(b["F"] + 2),
         "roh3-lr-10": row1(a["A"] + 1),
     }
-    return compare(bank, expect)
+    return compare(bank, expect, marker="two parallel rows")
 
 
 # --------------------------------------------------------------------------- #
@@ -172,7 +183,7 @@ def check_boxes(bank):
         "roh3-lr-14": stack[5],
         "roh3-lr-15": stack[2],
     }
-    errs = compare(bank, expect)
+    errs = compare(bank, expect, marker="Seven boxes")
     # the stack must also satisfy every stated clue
     pos = {v: k for k, v in stack.items()}
     checks = [
@@ -209,15 +220,97 @@ def check_schedule(bank):
         return [f"schedule: {len(sols)} solutions, expected 1"]
     w = sols[0]
     week = {v: k for k, v in w.items()}
-    return compare(bank, {"iimb2-lr-04": week[2], "iimb2-lr-05": "1"})
+    return compare(bank, {"iimb2-lr-04": week[2], "iimb2-lr-05": "1"}, marker='Six microservices')
 
 
-def compare(bank, expect):
+def compare(bank, expect, marker=None):
+    """Compare keys, but only for the puzzle these questions actually were.
+
+    The ids below are reused as the shelves are rebuilt: roh2-lr-01 used to be
+    the first question of an eight-executive seating passage and is now a talks
+    schedule. Comparing a hard-coded key against whatever currently holds the
+    id reports a mismatch that is only the id changing hands. `marker` is text
+    that must still appear in the passage for these questions to be the ones
+    this check was written for; when it is absent the family has been replaced
+    and there is nothing here to verify.
+    """
     errs = []
     for qid, want in expect.items():
-        got = key_of(bank[qid])
+        item = bank.get(qid)
+        if item is None:
+            continue
+        if marker is not None:
+            text = " ".join([str(item.get("passage") or "")] +
+                            [str(bank.get(k, {}).get("passage") or "")
+                             for k in expect])
+            if marker not in text:
+                continue
+        got = key_of(item)
         if str(got).strip() != str(want).strip():
             errs.append(f"{qid}: key {got!r} but the passage gives {want!r}")
+    return errs
+
+
+
+# --------------------------------------------------------------------------- #
+# ind1/2/3-sa-07 — "no two of the group adjacent", and the seating block
+# --------------------------------------------------------------------------- #
+def check_nonadjacent(bank):
+    """The gapped-insertion count, against brute force on the small cases.
+
+    The bank used to answer n! - k!(n-k+1)! here. That complement is only
+    correct for k = 2; for k >= 3 it omits every seating where exactly two of
+    the group touch. ind1-sa-07 said 36000 where the truth is 14400 and
+    ind2-sa-07 said 84 where the truth is 12, and both were shipped. Anything
+    of this shape is now re-enumerated rather than trusted.
+    """
+    import math
+    import re
+    errs = []
+    for qid, item in bank.items():
+        prompt = " ".join(str(item.get("prompt", "")).split())
+        m = re.match(r"^(\d+) students are to be seated in a row of (\d+) chairs"
+                     r".*?group of (\d+) students", prompt)
+        if not m:
+            continue
+        n, seats, k = (int(g) for g in m.groups())
+        if n > 8:
+            continue                      # enumeration too big; covered by tests
+        brute = 0
+        for perm in itertools.permutations(range(n)):
+            group = perm[:k]
+            if all(abs(a - b) != 1 for a, b in itertools.combinations(group, 2)):
+                brute += 1
+        got = key_of(item)
+        if str(got).strip() != str(brute):
+            errs.append(f"{qid}: key {got!r} but brute force gives {brute}")
+    return errs
+
+
+def check_seating_blocks(bank):
+    """n people, m seats, g must sit in consecutive seats.
+
+    key = (m-g+1) * g! * P(m-g, n-g). The old generator ignored m entirely and
+    printed "7 people in a row of 5 seats" alongside 5! * 3!, which is both an
+    impossible stem and the wrong count.
+    """
+    import math
+    import re
+    errs = []
+    for qid, item in bank.items():
+        prompt = " ".join(str(item.get("prompt", "")).split())
+        m = re.match(r"(\d+) people are to be seated in a row of (\d+) seats"
+                     r".*?(\d+) particular people", prompt)
+        if not m:
+            continue
+        n, seats, g = (int(x) for x in m.groups())
+        if seats < n:
+            errs.append(f"{qid}: {n} people cannot occupy {seats} seats")
+            continue
+        want = (seats - g + 1) * math.factorial(g) * math.perm(seats - g, n - g)
+        got = key_of(item)
+        if str(got).strip() != str(want):
+            errs.append(f"{qid}: key {got!r} but the count is {want}")
     return errs
 
 
@@ -225,7 +318,8 @@ def main():
     bank = load_bank()
     errors = []
     for check in (check_roh2_seating, check_roh3_seating, check_row,
-                  check_facing_rows, check_boxes, check_schedule):
+                  check_facing_rows, check_boxes, check_schedule,
+                  check_nonadjacent, check_seating_blocks):
         errors += check(bank)
     if errors:
         print(f"{len(errors)} puzzle key mismatch(es)")

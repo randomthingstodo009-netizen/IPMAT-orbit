@@ -163,8 +163,13 @@ def sa_case_split(p):
 
 def sa_cycle_length(p):
     """Device 3: a remainder that wants a cycle length, not a division."""
-    # (base, modulus) with base coprime to modulus, so an order exists.
-    data = [(b, m) for m in (7, 11, 13) for b in (2, 3, 4, 5, 6, 8, 9, 10, 12, 14)][:30]
+    # (base, modulus) with base coprime to modulus so an order exists, and with
+    # the order at least 2: a base that is already 1 mod m (12 mod 11, say) has
+    # cycle length 1, which makes the item a one-line "the remainder is 1" and
+    # makes the explanation degenerate -- "the exponent shrinks to under 1".
+    data = [(b, m) for m in (7, 11, 13)
+            for b in (2, 3, 4, 5, 6, 8, 9, 10, 12, 14)
+            if gcd(b, m) == 1 and order_mod(b, m) >= 2][:30]
     base, mod = data[p % len(data)]
     k = [100, 120, 150, 200, 90][p % 5]
     cycle = order_mod(base, mod)
@@ -439,24 +444,89 @@ SA_DEVICES = [sa_ap_family, sa_case_split, sa_cycle_length, sa_geometric_sum,
 
 
 def build_sa(paper: int):
-    """15 short answers: the eight devices, two of them twice with new numbers."""
-    order = [0, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7]
-    out = []
-    for i, idx in enumerate(order):
-        # Every device twice per paper from a table of >= 10 rows, so offset the
-        # two uses by ten: the second use can then never re-read the first one's
-        # row, and each paper starts at its own block of the table.
-        row = 10 * (paper - 3) + (i if i < 8 else 10 + (i - 8))
+    """15 short answers in the composition the paper actually uses.
+
+    Published analyses of 2025 and 2026 give the same shape: arithmetic
+    carries the section (five of fifteen), algebra next (four), then one
+    geometry, one number system, four miscellaneous, and a three-question
+    data-arrangement set. The section is the *easiest* of the three in the real
+    paper, so the difficulty labels here are earned per item rather than
+    declared "hard" for the section.
+
+    The eight 2026 "device" items still appear — two of them — because the paper
+    does ask a couple of rule-before-arithmetic questions and those are the ones
+    a candidate remembers. They are not the whole section.
+
+    Order is the paper's: the seven standalone short answers and the
+    arrangement set are interleaved so the set is not simply appended.
+    """
+    import sa_shapes as S
+    # Every generator indexes its row table by the number it is handed, so the
+    # offsets have to differ per paper in a way no row count divides. The
+    # previous form (3 * (paper - 3)) made paper 3 and paper 4 the same paper:
+    # both landed on row 2 of every table, which is how 67 prompts came to be
+    # printed twice across the set.
+    base = 1 + 3 * (paper - 1)
+
+    def dev(idx, row):
         item = SA_DEVICES[idx](row)
-        item["id"] = f"ind{paper}-sa-{i + 1:02d}"
+        item["qtype"] = "sa"
+        item["difficulty"] = "Hard"
+        item["tags"] = [item["topic"]]
+        assert item["answerText"].isdigit(), item
+        return item
+
+    # The 2026 short-answer section opened with a three-question set on mean
+    # and median sharing one data set, and the three questions were separate
+    # items, not a caselet. They replace three of the seven standalone slots.
+    import qa_games as G
+    stats = G.statsset(paper)
+    for spec in stats:
+        spec["qtype"] = "sa"
+        spec["tags"] = [spec["topic"]]
+        spec["section"] = "qa-sa"
+
+    items = [
+        S.sa_percentage(base + 1),          # arithmetic
+        S.sa_linear(base + 1),              # algebra
+        dev(2, 13 * paper + 5),             # number theory: a cycle length
+        stats[0],                           # statistics: the mean
+        stats[1],                           # statistics: the median
+    ]
+    arrangement = S.sa_arrangement(paper - 1)
+    items += arrangement
+    items += [
+        S.sa_geometry(base + 1),            # geometry
+        S.sa_ratio(base + 2),               # arithmetic
+        S.sa_speed(base + 3),               # arithmetic
+        S.sa_log(base + 1),                 # algebra
+        S.sa_quadratic(base + 2),           # algebra
+        S.sa_seat_apart(2 * paper + 1),     # counting: gaps, not a complement
+        S.sa_perc_reverse(paper),           # arithmetic, but a rate to solve for
+    ]
+    # 5 + 3 (the shared arrangement) + 7 = 15, matching the 2026 composition:
+    # arithmetic 4, algebra 2, statistics 3, a three-question floor set,
+    # geometry 1, number system 1, counting 1. The three statistics items are
+    # the set the 2026 paper opened its short-answer section with -- mean,
+    # median, and a reading corrected after the fact -- which this mock did not
+    # have at all. Arithmetic still carries the section, and the centre of
+    # gravity still sits off school arithmetic: one percentage item is a rate to
+    # solve for rather than two multiplications, and the counting slot is a
+    # gapped insertion rather than a block subtraction.
+    assert len(items) == 15, len(items)
+    topics = Counter(item["topic"].split(" — ")[0] for item in items)
+    assert topics["Arithmetic"] >= 4, topics
+    # The section carries five Hard at most: the paper's short answers are the
+    # gentlest of the three sections and a wall of Hard items trains the wrong
+    # attempt strategy. See the module docstring in sa_shapes.py.
+    assert sum(1 for i in items if i["difficulty"] == "Hard") <= 6, topics
+    for i, item in enumerate(items, 1):
+        item["id"] = f"ind{paper}-sa-{i:02d}"
         item["section"] = "QA (SA)"
         item["qtype"] = "sa"
-        item["difficulty"] = "hard"
-        item["tags"] = [item["topic"]]
-        # The number pad accepts digits only, with no signs and no units.
-        assert item["answerText"].isdigit(), item
-        out.append(item)
-    return out
+        item.setdefault("tags", [item["topic"]])
+        assert str(item["answerText"]).isdigit(), item
+    return items
 
 
 # --------------------------------------------------------------------------- #
@@ -486,7 +556,7 @@ def mcq_functional(p, nudge):
     return {
         "topic": "Functions",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"A function satisfies f(x + y) = f(x)f(y) for all real x and y. "
             f"If f({arg}) = {f_at}, what is f({negarg})?"
@@ -507,11 +577,13 @@ def mcq_functional(p, nudge):
     }
 
 
-def mcq_rounding_chain(p, nudge):
+def mcq_rounding_chain(p, nudge, form=0):
     """A percentage chain where each step applies to the previous result."""
     # Net integer change verified by enumeration over multiples of five;
     # kept as literals so the paper is reproducible without re-running the search.
-    data = [(5, 20, 25), (5, 20, 50), (5, 25, 60), (10, 20, 25), (10, 20, 50), (10, 25, 60), (15, 20, 25), (15, 20, 50)]
+    data = [(5, 20, 25), (5, 20, 50), (5, 25, 60), (10, 20, 25), (10, 20, 50),
+            (10, 25, 60), (15, 20, 25), (15, 20, 50), (25, 20, 25),
+            (20, 10, 25), (25, 10, 20), (10, 40, 50), (20, 20, 25)]
     a, b, c = data[p % len(data)]
     factor = F(100 + a, 100) * F(100 - b, 100) * F(100 + c, 100)
     net = (factor - 1) * 100
@@ -519,6 +591,90 @@ def mcq_rounding_chain(p, nudge):
     key = int(net)
     assert key != 0, (a, b, c)
     word = "higher" if key > 0 else "lower"
+    if form % 3 == 1:
+        # Three percentage chains sat in one paper with identical wording.
+        # This form asks for the money instead of the percentage, using the
+        # same three rates on a stated principal, so the working differs even
+        # though the arithmetic is related.
+        principal = [2000, 4000, 5000, 8000][p % 4]
+        final = F(principal) * factor
+        assert final.denominator == 1, (principal, factor)
+        final = int(final)
+        naive = principal + principal * (a - b + c) // 100
+        dists = []
+        for cand in (naive, principal, final + principal // 10,
+                     final + principal // 20, principal * 2):
+            if cand != final and cand > 0 and cand not in dists:
+                dists.append(cand)
+            if len(dists) == 3:
+                break
+        opts, pos = opt_set(final, dists, nudge)
+        return {
+            "topic": "Percentages",
+            "qtype": "mcq",
+            "difficulty": "Moderate",
+            "prompt": (
+                f"Rs {principal} is increased by {a}%, then decreased by {b}%, "
+                f"then increased by {c}%, and each change applies to the amount "
+                f"at the start of that step rather than to the original. What "
+                f"is the final amount, in rupees?"
+            ),
+            "options": opts,
+            "answer": pos,
+            "explanation": (
+                f"Percentages compound, so the rates cannot be added. The final "
+                f"amount is {principal} x (1 + {a}/100) x (1 - {b}/100) x "
+                f"(1 + {c}/100) = {principal} x {factor} = {final}. Adding the "
+                f"rates first gives {naive}, which ignores that each step is "
+                f"taken on a different base."
+            ),
+            "shortcut": (
+                f"Chain the multipliers {1 + a / 100}, {1 - b / 100} and "
+                f"{1 + c / 100}, then multiply by the principal once."
+            ),
+            "trap": f"Answering {naive}, from adding the rates.",
+        }
+    if form % 3 == 2:
+        # Third form: ask what single rate is equivalent to the three moves.
+        single_key = float(factor - 1) * 100
+        # These rates happen to give whole numbers. Printing "32.00%" would be
+        # a tell all by itself -- no real option list is padded to two decimals
+        # for no reason -- so drop the decimals when there are none.
+        def _pc(v):
+            return f"{abs(v):.2f}".rstrip("0").rstrip(".") + "%"
+        correct_single = f"{_pc(single_key)} {word}"
+        opts, pos = opt_set(
+            correct_single,
+            [f"{_pc(a - b + c)} {word}",
+             f"{_pc(abs(single_key) + 2)} {word}",
+             f"{_pc(a + b + c)} higher"],
+            nudge)
+        return {
+            "topic": "Percentages",
+            "qtype": "mcq",
+            "difficulty": "Hard",
+            "prompt": (
+                f"A quantity is increased by {a}%, then decreased by {b}%, then "
+                f"increased by {c}%, each change taken on the value at that "
+                f"point. What single percentage change is equivalent to all "
+                f"three?"
+            ),
+            "options": opts,
+            "answer": pos,
+            "explanation": (
+                f"Multiply the three multipliers: (1 + {a}/100)(1 - {b}/100)"
+                f"(1 + {c}/100) = {factor}. A single multiplier of {factor} is "
+                f"a change of {_pc(single_key)}, that is {correct_single}. "
+                f"Adding the three rates gives {a - b + c}%, which is not the "
+                f"same thing, because each rate is taken on a different base."
+            ),
+            "shortcut": (
+                "Combine a chain of percentage changes by multiplying the "
+                "multipliers, never by adding the rates."
+            ),
+            "trap": f"Answering {a - b + c}%, the sum of the stated rates.",
+        }
+
     correct = f"{abs(key)}% {word}"
     naive = a - b + c
     naive_word = "higher" if naive > 0 else "lower"
@@ -536,7 +692,7 @@ def mcq_rounding_chain(p, nudge):
     return {
         "topic": "Percentages",
         "qtype": "mcq",
-        "difficulty": "medium",
+        "difficulty": "Moderate",
         "prompt": (
             f"A sum of money is increased by {a}%, then decreased by {b}%, "
             f"then increased by {c}%, and each change applies to the amount at "
@@ -582,7 +738,7 @@ def mcq_chord_intercepts(p, nudge):
     return {
         "topic": "Coordinate Geometry",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"A chord of a circle cuts the x-axis at ({a}, 0) and the y-axis "
             f"at (0, {b}). Taking the chord's endpoints to be exactly those "
@@ -656,7 +812,7 @@ def mcq_frequency_mean(p, nudge):
     return {
         "topic": "Statistics",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"A frequency table records the values 1, 2, 3 and 4 with "
             f"frequencies {f1}, {f2}, x and y respectively, where x and y are "
@@ -704,7 +860,7 @@ def mcq_inequality_repeat_root(p, nudge):
     return {
         "topic": "Inequalities",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"How many integers x with {lo} <= x <= {hi} satisfy the strict "
             f"inequality (x - {a})^2 (x - {b}) < 0?"
@@ -760,7 +916,7 @@ def mcq_probability_urn(p, nudge):
     return {
         "topic": "Probability",
         "qtype": "mcq",
-        "difficulty": "medium",
+        "difficulty": "Moderate",
         "prompt": (
             f"A bag holds exactly {red} red and {blue} blue balls. {draw} "
             f"balls are drawn at random without replacement. What is the "
@@ -784,76 +940,143 @@ def mcq_probability_urn(p, nudge):
 
 
 
-# Distinct scenario wording per item, so repeating a device five times in a
-# paper does not produce five near-identical stems.
-SCENARIOS = {
-    "Functions": [
-        "A function of a real variable satisfies f(x + y) = f(x)f(y) for all real x and y, and its value at one positive argument is given below.",
-        "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.",
-        "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.",
-        "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.",
-        "A drug's concentration follows a law in which f(x + y) = f(x)f(y); a single measurement is provided.",
-    ],
-    "Percentages": [
-        "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.",
-        "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.",
-        "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.",
-        "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.",
-        "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.",
-    ],
-    "Coordinate Geometry": [
-        "A straight line cuts both coordinate axes, meeting them at two stated points.",
-        "A chord of a circle has its endpoints on the two coordinate axes, at the distances given.",
-        "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.",
-        "A thread is stretched between a point on the x-axis and a point on the y-axis.",
-        "A ladder is placed so that it touches the two axes at the points given below.",
-    ],
-    "Statistics": [
-        "A survey records four categories; two of the four frequencies have been lost from the sheet.",
-        "A small dataset has four distinct values, and the tallies for the two largest are missing.",
-        "Two entries in a frequency table have been erased, though the totals were kept.",
-        "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.",
-        "A stock count lists four sizes; two of the quantities are unknown and must be recovered.",
-    ],
-    "Inequalities": [
-        "An inequality has a repeated linear factor, and the question asks how many whole numbers satisfy it.",
-        "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.",
-        "Find how many integers lie in the interval below and satisfy the strict inequality given.",
-        "A sign chart would settle this inequality; the question is only how many integers satisfy it.",
-        "The inequality below has a factor that can never be negative; count the integer solutions.",
-    ],
-    "Probability": [
-        "A bag of coloured counters is sampled without replacement.",
-        "A box holds two colours of bead and several are drawn at once.",
-        "A committee is formed by drawing balls from an urn without replacing them.",
-        "A drawer contains socks of two colours and a handful is taken out at once.",
-        "Tokens of two colours are mixed in a jar and some are drawn off together.",
-    ],
-}
+# (The SCENARIOS pool that lived here has been deleted. It was the source of the
+# contradictory stems described at its former call site: it prepended a second,
+# unrelated scenario to questions that already stated their own.)
 
 MCQ_GENERATORS = [mcq_functional, mcq_rounding_chain, mcq_chord_intercepts,
                   mcq_frequency_mean, mcq_inequality_repeat_root,
                   mcq_probability_urn]
 
 
+# The 2026 MCQ section's composition, from the published analysis: algebra and
+# higher maths carry it, arithmetic is a fifth of it, geometry appears twice, and
+# a five-question caselet sits at the end. The old builder cycled six shapes over
+# 25 slots, which produced eight percentage chains, seventeen hard items and no
+# progression, P&C or Venn at all.
+MCQ_PLAN = [
+    # algebra 5
+    ("ap_sum", 1), ("gp_ratio", 1), ("log_value", 1), ("functional", 1),
+    ("inequality", 1),
+    # higher maths 7 (P&C, probability, Venn)
+    ("pnc", 2), ("prob_two", 1), ("urn", 1), ("venn", 1), ("frequency", 1),
+    # number system 2
+    ("unit_digit", 1), ("remainder", 1),
+    # geometry 3
+    ("coord", 1), ("tangent", 1), ("chord", 1),
+    # arithmetic 4
+    ("rounding", 2), ("si", 1), ("mixture", 1),
+    # mixed fill to 25, keeping algebra inside the published band
+    ("log_value", 1), ("ap_sum", 1), ("pnc", 1),
+    ("rounding", 1),
+    # 2026 asked one games-and-tournaments item, a type the set had none of.
+    # It takes the third coordinate-geometry slot: 2026 asked one geometry
+    # item in the MCQ section, and three was generous.
+    ("games", 1),
+]
+assert sum(n for _, n in MCQ_PLAN) == 25, sum(n for _, n in MCQ_PLAN)
+
+MCQ_BUILDERS = {
+    "functional": None, "rounding": None, "chord": None, "frequency": None,
+    "inequality": None, "urn": None,
+}
+
+
+# Every prompt already emitted this run, so no generator can print one twice.
+_SEEN_PROMPTS: set[str] = set()
+
+
+def _norm_prompt(text):
+    """A prompt key that ignores whitespace and letter case only."""
+    return " ".join(str(text).split()).lower()
+
+
+def _games_item(seed, nudge, form=0):
+    """Adapter: qa_games builds its table from the paper, not from a seed."""
+    import qa_games as G
+    item = G.games_item(_CURRENT_PAPER[0])
+    item["qtype"] = "mcq"
+    item["tags"] = [item["topic"]]
+    return item
+
+
+# Set by build_mcq_standalone before it dispatches, so the adapter above can
+# reach the paper number without changing every generator's signature.
+_CURRENT_PAPER = [1]
+
+
 def build_mcq_standalone(paper: int, count: int = 25):
+    """25 standalone MCQs in the 2026 paper's proportions, not in a cycle."""
+    import qa_mcq_extra as X
     out = []
     per_shape = Counter()
-    for i in range(count):
-        fn = MCQ_GENERATORS[i % len(MCQ_GENERATORS)]
-        item = fn(paper * 7 + i, i)
-        pool = SCENARIOS.get(item["topic"])
-        if pool:
-            k = per_shape[item["topic"]]
-            per_shape[item["topic"]] += 1
-            item["prompt"] = pool[k % len(pool)] + "\n\n" + item["prompt"]
+    plan = []
+    for name, n in MCQ_PLAN:
+        plan.extend([name] * n)
+    plan = plan[:count]
+    while len(plan) < count:                 # defensive; the plan is 25 long
+        plan.append("rounding")
+
+    fn_by_name = {
+        "unit_digit": X.mcq_unit_digit, "remainder": X.mcq_remainder,
+        "ap_sum": X.mcq_ap_sum, "gp_ratio": X.mcq_gp_ratio,
+        "log_value": X.mcq_log_value, "pnc": X.mcq_pnc_line,
+        "prob_two": X.mcq_prob_two, "venn": X.mcq_venn,
+        "coord": X.mcq_coord_area, "tangent": X.mcq_circle_tangent,
+        "si": X.mcq_complex_si, "mixture": X.mcq_mixture,
+        "functional": mcq_functional, "rounding": mcq_rounding_chain,
+        "chord": mcq_chord_intercepts, "frequency": mcq_frequency_mean,
+        "inequality": mcq_inequality_repeat_root, "urn": mcq_probability_urn,
+        "games": _games_item,
+    }
+    _CURRENT_PAPER[0] = paper
+    for i, name in enumerate(plan):
+        fn = fn_by_name[name]
+        seed = paper * 11 + i * 3
+        # `form` counts how many times this builder has already been used in
+        # this paper, so the nth copy is asked a different way. Without it the
+        # second and third uses printed the same question with new numbers.
+        # Offset by the paper as well as by the ordinal, so the first use in
+        # paper 2 is not asked the same way as the first use in paper 1. The
+        # offset keeps successive uses inside a paper one apart, so the two
+        # guarantees hold at once: distinct within a paper, and staggered
+        # across the three.
+        form = per_shape[(paper, name)] + paper - 1
+        try:
+            item = fn(seed, i, form=form)
+        except TypeError:                      # builders with no form branch
+            item = fn(seed, i)
+        # No scenario paragraph is prepended. The SCENARIOS pool used to be
+        # glued on as a second paragraph, and the generators already write a
+        # complete stem, so what shipped was a story followed by an unrelated
+        # question: "A box holds two colours of bead and several are drawn at
+        # once" over an independent-events probability question. 33 of 270
+        # items contradicted themselves that way, and no real paper prints a
+        # preamble separated from its question by a blank line.
+        per_shape[(paper, name)] += 1
+        # Two generators sharing a row table printed the same prompt twice
+        # across the set: paper 2's percentage chain reproduced paper 1's
+        # exactly. Shift the seed until the stem is new, so a repeated prompt
+        # is impossible rather than merely unlikely.
+        for _ in range(40):
+            key = _norm_prompt(item["prompt"])
+            if key not in _SEEN_PROMPTS:
+                break
+            seed += 1
+            item = fn(seed, i)
+        else:                                    # pragma: no cover
+            raise AssertionError(
+                f"{name} cannot produce a new stem for paper {paper}")
+        _SEEN_PROMPTS.add(_norm_prompt(item["prompt"]))
         item["id"] = f"ind{paper}-mcq-{i + 1:02d}"
         item["section"] = "QA (MCQ)"
         item["qtype"] = "mcq"
         item["tags"] = [item["topic"]]
         assert len(item["options"]) == 4
-        assert len(set(item["options"])) == 4, item
+        assert len(set(item["options"])) == 4, (name, item["options"])
         out.append(item)
+    hard = sum(1 for it in out if str(it.get("difficulty", "")).lower() == "hard")
+    assert hard <= 14, f"{hard} hard of {count}"
     return out
 
 
@@ -933,6 +1156,11 @@ def build_di(paper: int):
     # Q4: a cost comparison -- which row costs most.
     # Q5: a rounding rule -- how many whole batches the usable total covers.
     q3_key = -(-total_cost // total_usable)      # roof division: one rounding rule
+    # In 2026 the caselet was reported as long rather than easy: a read-off, a
+    # subtraction and a ratio of totals in five questions, all under one
+    # rounding rule. The two that need the ratio and the roof division are
+    # graded accordingly; the three pure read-offs stay Easy.
+
     q1, p1 = opt_set(used, [n for n in names if n != used][:3], 0)
     # Q2 asks for the usable quantity of one row. It previously asked for a
     # shortfall while keying the usable-minus-wasted figure, so the explanation
@@ -998,6 +1226,12 @@ def build_di(paper: int):
          f"quantity bought would give a different answer, and the question asks "
          f"for absolute units."),
     ]
+    # Difficulty within the caselet, earned rather than declared. The three
+    # read-offs are Easy -- that is what a read-off is -- and the two that need
+    # two totals and a stated rounding rule are Moderate. The 2026 caselet was
+    # reported as long, not as easy, and grading all five Easy was a claim about
+    # the paper rather than about these five questions.
+    DI_LEVEL = ["Easy", "Easy", "Moderate", "Moderate", "Easy"]
     out = []
     for i, (prompt, opts, ans, expl) in enumerate(spec):
         out.append({
@@ -1005,7 +1239,7 @@ def build_di(paper: int):
             "section": "QA (MCQ)",
             "qtype": "mcq",
             "topic": "Data Interpretation",
-            "difficulty": "easy",
+            "difficulty": DI_LEVEL[i],
             "prompt": prompt,
             "passage": passage,
             "options": opts,

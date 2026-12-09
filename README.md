@@ -22,7 +22,7 @@ The preview server answers `/` and `/index.html` and 404s everything else.
 
 The Mock card opens a local mock library with:
 
-- **6 full-length exam-plus mocks** built from a **530-question curated bank**
+- **13 full-length exam-plus mocks** (1,170 questions) drawn from a **4,341-question curated bank**
   - IPMAT Indore — 90 questions, 120 minutes, 360 marks
   - IPMAT Rohtak — 120 questions, 120 minutes, 480 marks
   - JIPMAT — 100 questions, 150 minutes, 400 marks
@@ -39,7 +39,7 @@ The Mock card opens a local mock library with:
     queued for tomorrow, so the course is scheduled rather than endless
   - Works offline: the spoken cue is inlined, and if the browser has no speech synthesis the
     card falls back to it instead of going silent
-- **Practice shelf — 80 sets, 1,893 questions** (QA 63, VARC 10, LRDI 7), laid out as a two-step chart
+- **Practice shelf — 104 sets, 2,313 questions** (QA 67, VARC 30, LRDI 7), laid out as a two-step chart
   - Step 1: one tile per area (Arithmetic, Algebra, Geometry, Number System, Modern Maths;
     VARC and LRDI use their own areas), each showing its topic / paper / question counts
   - Step 2: the area's topics as chips — `All (17) · Percentages (2) · Profit & Loss (2) …` —
@@ -53,10 +53,14 @@ The Mock card opens a local mock library with:
   marking, answered on an on-screen number pad exactly as in the real Indore SA block. Every
   paper draws 3 questions from each of number system, algebra, geometry, arithmetic and modern
   maths. Sections without papers still state where their drills live and link into Practice
-- **Newest addition:** IPMAT Indore Mixed Mock 04 — 90 newly authored mixed-difficulty items
+- **Newest addition:** IPMAT Indore Mixed Mocks 05-07 (90 items each) and IPMAT Rohtak
+  Mocks 04-06 (120 items each), every item held to its own paper's area table by
+  `tools/exam_standard.py` and `tools/rohtak_standard.py`
 - Fixed paper blueprints; no random easy-template sampling
-- Section-locked timers for Indore, Rohtak, IIMB UG and IIMK BMS
-- Shared timers and free section switching for JIPMAT and DBE
+- Section-locked timers for Indore, IIMB UG and IIMK BMS
+- Shared timers and free section switching for JIPMAT, DBE and **Rohtak** — the
+  Rohtak paper sets no sectional time limit, and 2026 candidates reported moving
+  between sections freely within one 120-minute window
 - MCQ + numeric short-answer input for Indore
 - Save & Next, Mark for Review, Clear Response, question palette
 - Resume unfinished attempts, auto-submit on timeout
@@ -81,7 +85,7 @@ Each mock is dedicated to its specific institution and format without conflating
 ### Pattern notes
 
 - **Indore:** QA-MCQ 30 / QA-SA 15 / VARC 45, 40 minutes each. +4 correct, −1 wrong MCQ, 0 wrong SA. The practice order follows the requested QA-MCQ → QA-SA → VARC sequence; the official notification says the table does not indicate final section order, so follow exam-day instructions.
-- **Rohtak:** QA 40 / LR 40 / VARC 40, 40 minutes each. +4/−1. Optional IPL legal reasoning is not included.
+- **Rohtak:** QA 40 / LR 40 / VARC 40 in that order, **one 120-minute window** with no sectional lock. +4/−1/0, multiple choice throughout. Optional IPL legal reasoning is not included.
 - **JIPMAT:** QA 33 / DILR 33 / VARC 34, shared 150-minute timer. +4/−1.
 - **IIMB UG:** QADI 30 / LR 15 / VARC 15 with 60/45/30-minute sections. Practice scoring uses +1 correct and −1/3 wrong, reflecting the published one-third negative marking; the 2027 FAQ confirms negative marking but does not restate per-question marks.
 - **IIMK BMS:** VA 50 / QA 50, 60 minutes each. +3/−1.
@@ -444,6 +448,64 @@ silently diverge from the keyed answer.
 Run `tools/apply_fixes.py --dry-run` first; it validates every MCQ (four
 distinct options, key in range) and refuses to write while problems remain.
 
+## The Rohtak mocks, and how they are held to the paper
+
+The three Rohtak papers are built, not written. The script that builds them is
+`tools/rohtak_rebuild.py`; `tools/rohtak_mocks/build_rohtak.py` is the original
+assembler, now only a home for its item generators, and refuses to write.
+
+```bash
+python3 tools/apply_fixes.py            # curated item repairs (idempotent)
+python3 tools/rohtak_rebuild.py         # deal the three papers, then grade them
+python3 tools/rohtak_standard.py        # the gate: exit 1 on any drift
+python3 build.py
+```
+
+**The defect this section exists for.** The papers carried the line "Exam
+standard · calibrated to the 2025/26 Rohtak papers" while nothing in the build
+looked at difficulty. Items were dealt by paper offset and then *labelled*
+afterwards, so rohtak-06's QA came out 40/40 "Medium" and the label still said
+calibrated. Three separate things were wrong, and all three are now checked:
+
+* **Selection ignored difficulty.** `deal()` now takes each section's band as
+  a target and draws that share from each topic's own hard/middle/easy slices,
+  so the mix is decided before the deal rather than described after it.
+* **The gate only had a ceiling.** `max_hard_share` meant a section with zero
+  hard items passed cleanly. `rohtak_standard.py` now enforces a *band* per
+  section plus a floor on the median item, both measured with the same
+  `rigor()` function the builder deals with — so the builder and the gate
+  cannot drift apart. `rigor()` counts rate/change/comparison terms, distinct
+  quantities and separate conditions, and for VARC the kind of question asked
+  (whole-passage inference counts; a paragraph-anchored lookup counts less). It
+  deliberately does **not** count the length of the worked solution: that
+  measured the author, not the question.
+* **The "every item has a trap" rule was near-vacuous.** The builder manufactured
+  a note for any item that lacked one, and one note served twenty devices. The
+  gate now rejects a note shared by three or more items when it belongs to that
+  manufactured family, and the generated LR devices write their trap from their
+  own stem and key (`tools/rohtak_lr.trap_for`).
+
+**What "a notch tougher than the real paper" means here**, measured on that
+function against the real 2019 and 2020 papers in the same bank:
+
+| Section | Real papers (hard) | Mocks (hard) | Real median | Mock median |
+|---|---|---|---|---|
+| QA | 10–22% | 42–48% | 7.5–8 | 9 |
+| LR | 20–26% | 32% | 6 | 7 |
+| VARC | 0–12% | 8–15% | 0 | 0 |
+
+Two papers claim more than the other on a section, and their `difficulty` line
+says so: the sentence is derived from the measurement at build time and names
+the sections that beat it, instead of asserting the whole paper is above the
+paper. A section that measures level with the real paper says "level with".
+
+**What was removed.** Topic concentration inside QA (72% of a section on one
+compound label while the whole section held four labels), the duplicate stems
+that shipped because the dedupe keyed on the options rather than the passage,
+a `₹-20 more` option, a population priced in rupees, an unreachable two-stage
+rate stem, and a shortcut on `roh3-qa-14` that described a different question.
+`tools/rohtak_standard.py` now checks each of those directly.
+
 ## Short-answer sectionals
 
 The six `IPMAT Indore — SA Sectional` papers reproduce the 15-question short-answer block that
@@ -490,3 +552,58 @@ The audit exists because jsdom cannot evaluate media queries and no browser is a
 CI, so it computes the cascade itself. It was written after a specificity bug: a later
 `.mock-dialog.exam-mode .mx-exam` rule pinned a 280px sidebar column over the small-screen
 media query, which squeezed the question into ~130px on a 412px phone.
+
+### The review screen on a phone
+
+Review mode had the same bug, one screen further on. `.mock-dialog.review-mode .mx-rev-body`
+set `minmax(0,1fr) 280px !important`, which outranked the `62.5rem` fallback near the top of
+`styles.css`; on a 360px handset the question stem was left about 110px and broke one or two
+words to a line while the palette, the least useful thing to read a question with, kept a
+third of the display.
+
+The fix is not a new design. Exam mode had already been given a phone treatment -- one
+column, a compact toolbar, and the palette as a drawer that slides in from the right over a
+scrim from a `▦` button -- so review now uses the same one:
+
+- the question gets the full width, with `word-break: normal` so lines break at words;
+- `▦` opens the palette as a right-hand drawer (`min(21rem, 90vw)`, `translateX(105%)` when
+  closed) over a scrim, with its own heading and close control;
+- the drawer closes on the scrim, on its close control, and when a question is chosen --
+  otherwise it would sit on top of the question it just navigated to;
+- the toolbar becomes two explicit rows (Back and the section tabs, then the three glyph
+  buttons), and long button words give way to glyphs while `aria-label` keeps the full name.
+
+Both forms carry the rules: the `@media (max-width: 56.25rem)` block and the
+`html[data-viewmode="phone"]` mirror, as the exam shell does. Guards:
+
+```bash
+python3 tools/mobile_layout_audit.py   # review resolves to one column at 412px and 360px,
+                                       # and to two columns at 1440px
+node tools/review_mobile_probe.js      # 35 checks: the drawer opens, closes, navigates,
+                                       # and keeps its close control across renders
+CHROMIUM_PATH=/path/to/chrome python3 tools/mobile_screens.py
+                                       # 24 checks in a real browser, with screenshots
+```
+
+`mobile_screens.py` exists because the cascade audit and jsdom between them
+cannot see what a font does to a glyph, or what a flex parent does to a child's
+height. Running it against the first version of this fix turned up three things
+neither guard could: `⛶`, `▦` and `💡` rendered as empty boxes because the
+handset drawing fonts do not carry them (they are sprite icons now); the question
+body sized to its content and left half the screen blank, so the pager floated
+in mid-air (the body takes the rest of the shell now); and the page was 388px
+wide on a 360px screen, which dragged every `position: fixed` element 28px past
+the right edge — the review palette drawer included.
+
+That last one was not the review screen's fault. On a 360px handset the site
+header carried 403px of buttons and gaps, so the menu button hung off the edge
+and widened the document. The layout switch is hidden below `42.5rem`: on a phone
+it switches a phone to a phone, because `autoViewMode()` already picks the phone
+layout at any width at or below 900px, and the one-time "How are you studying?"
+panel still offers both. Since a page wider than the screen moves every fixed
+element, the browser check asserts that first.
+
+The audit compares the media-query form against the pinned form for the toolbar, the palette
+grid and the stem wrapping, so the two cannot drift apart. It also gained an attribute-value
+reader: it previously understood `[hidden]` but not `[data-viewmode="phone"]`, so every pinned
+rule looked like it applied at every width. That flaw hid the same class of bug in reverse.

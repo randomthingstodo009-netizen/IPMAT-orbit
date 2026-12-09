@@ -27,8 +27,41 @@ from fractions import Fraction
 DIFFICULTY = "IIM Indore focus \u00b7 Advanced"
 
 
+_NUM = r"\d+(?:\.\d+)?"
+
+# A term written after a "+" must not arrive already carrying its sign. Building
+# "z + {x3 - z3}" with x3 - z3 = -2 printed "z + -2", and "{m1}x + {c}" with a
+# negative intercept printed "y = 3x + -1". Neither is how a paper prints an
+# expression, and both read as a typo to a candidate. Folding the sign into the
+# operator is a pure printing fix: the value is unchanged.
+_SIGNS = [
+    (re.compile(rf"\+\s*-\s*({_NUM})"), r"- \1"),
+    (re.compile(rf"-\s*-\s*({_NUM})"), r"+ \1"),
+    # x^2 - (7)x is the same polynomial as x^2 - 7x; the bracket only survived
+    # because the coefficient came from a computed value. Only a bracket in
+    # coefficient position is folded - a bracketed argument such as cos(2) is
+    # not a coefficient and must keep its bracket.
+    (re.compile(rf"\+\s*\(\s*-\s*({_NUM})\s*\)(?=[a-z])"), r"- \1"),
+    (re.compile(rf"\(\s*-\s*({_NUM})\s*\)(?=[a-z])"), r"- \1"),
+    (re.compile(rf"\(\s*({_NUM})\s*\)(?=[a-z])"), r"\1"),
+]
+
+
 def _clean(s) -> str:
-    return re.sub(r"\s+", " ", str(s)).strip()
+    """Normalise spacing and fold stray signs, one line at a time.
+
+    Explanations are four labelled lines (Key Concept / Step-by-Step / Shortcut
+    / Exam Trap) and the review screen relies on those breaks. Collapsing all
+    whitespace would quietly turn every explanation in the bank into one
+    paragraph, so each line is cleaned separately and the breaks are kept.
+    """
+    lines = []
+    for line in str(s).splitlines() or [""]:
+        out = re.sub(r"\s+", " ", line).strip()
+        for pattern, repl in _SIGNS:
+            out = pattern.sub(repl, out)
+        lines.append(out)
+    return "\n".join(lines).strip()
 
 
 def pick(answer, *candidates):

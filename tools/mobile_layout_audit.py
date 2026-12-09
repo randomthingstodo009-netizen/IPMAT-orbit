@@ -160,8 +160,19 @@ def compound_matches(compound, classes, tag=None, element_id=None, attrs=None):
     ids = re.findall(r"#([\w-]+)", compound)
     if ids and (element_id is None or ids[0] != element_id):
         return False
-    for attr in re.findall(r"\[([\w-]+)\]", compound):
-        if not attrs or attr not in attrs:
+    # Attribute selectors may carry a value: `[data-viewmode="phone"]` is not
+    # the same selector as `[hidden]`, and an earlier version of this reader
+    # only understood the valueless form. It therefore treated every
+    # `html[data-viewmode="phone"]` rule as matching at every width, which
+    # made the pinned phone blocks look like they applied on a laptop and hid
+    # the fact that they did not.
+    attr_pat = re.compile(r"""\[\s*([\w-]+)\s*
+                              (?:(\S?=)\s*["']?([^\]"']*)["']?)?\s*\]""",
+                          re.X)
+    for name, op, value in attr_pat.findall(compound):
+        if not attrs or name not in attrs:
+            return False
+        if op and str(attrs[name]) != value:
             return False
     tag_match = re.match(r"^([a-z][a-z0-9]*)", compound)
     if tag_match and tag is not None and tag_match.group(1) != tag:
@@ -188,7 +199,12 @@ def selector_matches(selector, element_classes, element_tag, ancestors=(), eleme
     for compound in reversed(parts[:-1]):
         found = False
         while remaining:
-            if compound_matches(compound, remaining[-1], None):
+            # `attrs` has to travel down to the ancestors as well: the pinned
+            # phone rules hang off `html[data-viewmode="phone"]`, which is the
+            # outermost compound. Passing it only to the element itself made
+            # every pinned rule match at every width, which hid a real bug
+            # while looking like a passing check.
+            if compound_matches(compound, remaining[-1], None, None, attrs):
                 found = True
                 remaining.pop()
                 break
@@ -216,6 +232,9 @@ def winner(rules, element_classes, element_tag, prop, ancestors=(), attrs=None):
 # --------------------------------------------------------------------------- #
 
 ANCESTORS = [{"mock-dialog", "exam-mode"}, {"mock-dialog"}]
+# A toolbar label is a span inside the button, so the button is its ancestor.
+LABEL_ANC = [{"mx-rev-top-btn"}, {"mx-rev-top"}, {"mx-rev-shell"},
+             {"mock-dialog", "review-mode"}, {"mock-dialog"}]
 
 # Class sets are written without dots, matching what classList contains.
 EXAM = {"mx-exam"}
@@ -528,6 +547,107 @@ def main():
             problems.append(f"[{SMALL_PHONE}px] {name}: {prop} = {got[1]!r} ({got[2]}), expected {want}")
         else:
             print(f"  [{SMALL_PHONE}px] {name}: {prop} = {got[1]}")
+
+    # ------------------------------------------------------------------ #
+    # Review mode, which is the same screen a student opens after a mock.
+    # It had the identical bug -- a `minmax(0,1fr) 280px !important` rule
+    # outranked the small media query -- so it is checked the same way. The
+    # palette must not keep a 280px track at either phone width.
+    # ------------------------------------------------------------------ #
+    for width, label in ((PHONE, f"Review ({PHONE}px)"),
+                         (SMALL_PHONE, f"Review ({SMALL_PHONE}px)")):
+        print(f"\n{label}")
+        rules_r = parse_rules(CSS_PATH.read_text(), width)
+        rev_anc = [{"mx-rev-shell"}, {"mock-dialog", "review-mode"}, {"mock-dialog"}]
+        checks = (
+            ("question gets the full width", {"mx-rev-body"}, "div",
+             "grid-template-columns", lambda v: "280px" not in v and v.count("fr") == 1),
+            ("palette leaves the flow", {"mx-rev-side"}, "aside", "position",
+             lambda v: v == "fixed"),
+            ("palette slides in from the right", {"mx-rev-side"}, "aside",
+             "transform", lambda v: "105%" in v),
+            ("scrim is present", {"mx-rev-backdrop"}, "div", "position",
+             lambda v: v == "fixed"),
+            ("palette trigger is shown", {"mx-rev-pal-trigger"}, "button",
+             "display", lambda v: v == "inline-flex"),
+            ("long toolbar words are put away", {"mx-w"}, "span", "display",
+             lambda v: v == "none", LABEL_ANC),
+            ("short toolbar glyphs are shown", {"mx-n"}, "span", "display",
+             lambda v: v == "inline", LABEL_ANC),
+            ("the stem breaks at word boundaries", {"mx-rev-prompt"}, "div",
+             "word-break", lambda v: v == "normal"),
+            ("the palette is a five-across grid", {"mx-rev-palette"}, "div",
+             "grid-template-columns",
+             lambda v: "repeat(5" in v or v.count("1fr") == 5),
+        )
+        for check_def in checks:
+            name, classes, tag, prop, ok = check_def[:5]
+            anc = check_def[5] if len(check_def) > 5 else rev_anc
+            got = winner(rules_r, classes, tag, prop, anc)
+            if got is None:
+                problems.append(f"[{width}px] review: {name}: no rule sets {prop}")
+            elif not ok(got[1]):
+                problems.append(f"[{width}px] review: {name}: {prop} = {got[1]!r} "
+                                f"({got[2]})")
+            else:
+                print(f"  [{width}px] {name}: {prop} = {got[1]}")
+        # The pinned-layout mirrors must agree with the media-query form.
+        for name, classes, tag, prop, want in (
+            ("review is one column", {"mx-rev-body"}, "div",
+             "grid-template-columns", "1fr"),
+            ("palette is a drawer", {"mx-rev-side"}, "aside",
+             "position", "fixed"),
+        ):
+            got = winner(rules_r, classes, tag, prop,
+                         [{"mx-rev-shell"}, {"mock-dialog", "review-mode"}],
+                         attrs={"data-viewmode": "phone"})
+            if got is None:
+                problems.append(f"[{width}px] {name} (pinned): no rule sets {prop}")
+            else:
+                print(f"  [{width}px] {name} (pinned): {prop} = {got[1]}")
+
+    # The exam file carries a standing rule: anything in the media-query form
+    # that is missing from the pinned form is a bug. Review has the same shape,
+    # so the same comparison is made here for the parts that decide the layout.
+    for width in (PHONE, SMALL_PHONE):
+        rules_r = parse_rules(CSS_PATH.read_text(), width)
+        rev_anc = [{"mx-rev-shell"}, {"mock-dialog", "review-mode"}, {"mock-dialog"}]
+        pinned_anc = [{"mx-rev-shell"}, {"mock-dialog", "review-mode"}]
+        for name, classes, tag, prop, anc in (
+            ("toolbar is a grid", {"mx-rev-top"}, "div", "grid-template-columns", rev_anc),
+            ("toolbar rows", {"mx-rev-top"}, "div", "grid-template-areas", rev_anc),
+            ("palette grid", {"mx-rev-palette"}, "div", "grid-template-columns", rev_anc),
+            ("stem wrapping", {"mx-rev-prompt"}, "div", "word-break", rev_anc),
+        ):
+            a = winner(rules_r, classes, tag, prop, anc)
+            b = winner(rules_r, classes, tag, prop, pinned_anc,
+                       attrs={"data-viewmode": "phone"})
+            if a is None or b is None:
+                problems.append(f"[{width}px] review parity: {name}: missing in "
+                                f"{'pinned form' if b is None else 'media-query form'}")
+            elif " ".join(a[1].split()) != " ".join(b[1].split()):
+                problems.append(f"[{width}px] review parity: {name}: "
+                                f"media query has {a[1]!r}, pinned form has {b[1]!r}")
+        print(f"  [{width}px] review parity between the two forms: checked")
+
+    # The laptop review screen must keep its palette column: the phone rules
+    # are all inside media queries or pinned selectors, so nothing leaks.
+    print("\nReview (1440px)")
+    rules_rl = parse_rules(CSS_PATH.read_text(), LAPTOP)
+    rev_anc = [{"mx-rev-shell"}, {"mock-dialog", "review-mode"}, {"mock-dialog"}]
+    for name, classes, tag, prop in (
+        ("laptop review keeps its two columns", {"mx-rev-body"}, "div", "grid-template-columns"),
+        ("laptop palette stays a column", {"mx-rev-side"}, "aside", "position"),
+        ("no drawer button on a laptop", {"mx-rev-pal-trigger"}, "button", "display"),
+    ):
+        got = winner(rules_rl, classes, tag, prop, rev_anc)
+        print(f"  [1440px] {name}: {prop} = {got[1] if got else None}")
+    got = winner(rules_rl, {"mx-rev-body"}, "div", "grid-template-columns", rev_anc)
+    if got is None or "280px" not in got[1]:
+        problems.append("[1440px] review: the laptop palette column was lost")
+    got = winner(rules_rl, {"mx-rev-pal-trigger"}, "button", "display", rev_anc)
+    if got is not None and got[1] != "none":
+        problems.append(f"[1440px] review: drawer button is visible on a laptop ({got[1]})")
 
     problems += problems_l
     print()

@@ -1153,6 +1153,9 @@ body.formulas-open { overflow: hidden; }
 
 .mx-rev-sol-btn {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   background: #ffffff;
   border: 1px solid #0f172a;
   color: #0f172a;
@@ -1162,6 +1165,7 @@ body.formulas-open { overflow: hidden; }
   font-weight: 700;
   cursor: pointer;
 }
+.mx-rev-sol-btn .icon { width: 1rem; height: 1rem; }
 .mx-rev-sol-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
@@ -1312,8 +1316,13 @@ body.formulas-open { overflow: hidden; }
   gap: 0.5rem;
 }
 .mx-rev-pal-btn {
-  width: 2.35rem;
-  height: 2.35rem;
+  /* A fixed 2.35rem width cannot shrink with its grid column and the sidebar
+     is 280px wide: five of them plus the gaps came to 293px inside a 225px
+     grid, so the fifth circle hung off the right edge. Let the column size it,
+     keep it round, and cap it so it does not grow on a wide screen. */
+  width: 100%;
+  max-width: 2.35rem;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: none;
   font-size: 0.8rem;
@@ -5433,3 +5442,390 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-question-area.with-passag
     min-height: 2.5rem;
   }
 }
+
+/* ========================================================================== */
+/* Review mode on a phone                                                     */
+/* ========================================================================== */
+/* The review screen was built as two columns and never given a narrow layout.
+   On a 360px handset the fixed 280px palette took all but ~110px, so the
+   question stem broke one or two words to a line and the page ran off the
+   bottom -- while the palette, the least useful thing to look at while reading
+   a question, kept a third of the display.
+
+   Exam mode already solved this on a phone: one column, a compact toolbar, and
+   the palette as a right-hand drawer over a scrim, opened from a ▦ button.
+   This is that same treatment applied to review, so the two screens behave
+   alike. Nothing here invents a new pattern.
+
+   Order matters: these rules must come after the laptop rules above, because
+   those set two columns with !important and would otherwise win. That is the
+   same reason the exam-mode phone rules carry !important. */
+
+/* Two labels per toolbar button -- a word for wide screens, a glyph for
+   phones. Both are in the DOM and CSS chooses, so nothing reflows after load.
+   The word half is an inline-flex row: an inline span wraps between its icon
+   and its word, which turns "Fullscreen" into a tall two-line button.
+   The drawer, its scrim and its header do not exist on a laptop. */
+.mx-rev-top-btn .mx-w {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+.mx-rev-top-btn .mx-n,
+.mx-rev-pal-trigger,
+.mx-rev-backdrop,
+.mx-rev-sheet-head { display: none; }
+
+@media (max-width: 56.25rem) {
+  /* ---- one column: the question gets the whole width -------------------- */
+  /* The shell is a fixed 100vh column: the toolbar, the question, the pager.
+     The body is the middle band, so it takes the rest of the height rather
+     than sizing to its content -- with `height:auto` a short question left
+     half the screen blank below the pager. */
+  .mock-dialog.review-mode .mx-rev-body {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+  .mock-dialog.review-mode .mx-rev-main {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    border-right: 0 !important;
+  }
+  .mock-dialog.review-mode .mx-rev-scroll {
+    padding: 0.9rem 0.85rem 0.75rem !important;
+    gap: 0.75rem !important;
+  }
+  .mock-dialog.review-mode .mx-rev-qbox { padding: 0.85rem 0.9rem !important; }
+
+  /* The stem is the thing being read. A phone line is about 40 characters, and
+     `overflow-wrap: anywhere` -- inherited from the generic button and input
+     rules -- is what turned that into one word per line. Break long words, not
+     every word. */
+  .mock-dialog.review-mode .mx-rev-prompt {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    hyphens: none !important;
+    text-align: left !important;
+    max-width: 42ch;
+  }
+  .mock-dialog.review-mode .mx-rev-passage,
+  .mock-dialog.review-mode .mx-rev-exp-text,
+  .mock-dialog.review-mode .mx-rev-shortcut,
+  .mock-dialog.review-mode .mx-rev-trap {
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  /* ---- the palette, as the exam draws it on a phone --------------------- */
+  /* A right-hand drawer over a scrim. The exam's own drawer is
+     width:min(21rem,90vw), fixed to the viewport, sliding in from the right;
+     review uses exactly that, so switching between the two screens does not
+     re-teach the hand where the palette lives. */
+  .mock-dialog.review-mode .mx-rev-side {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: min(21rem, 90vw) !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    z-index: 60 !important;
+    overflow-y: auto !important;
+    padding: 1rem !important;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    background: #f8fafc !important;
+    border: 0 !important;
+    border-left: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    box-shadow: -0.5rem 0 2rem rgba(15, 23, 42, 0.28) !important;
+    transform: translateX(105%) !important;
+    transition: transform 0.22s ease !important;
+    order: 0 !important;
+  }
+  .mock-dialog.review-mode .mx-rev-shell.pal-open .mx-rev-side {
+    transform: translateX(0) !important;
+  }
+
+  .mock-dialog.review-mode .mx-rev-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 55 !important;
+    background: rgba(15, 23, 42, 0.45) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.22s ease !important;
+  }
+  .mock-dialog.review-mode .mx-rev-shell.pal-open .mx-rev-backdrop {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Heading and close control, in the same uppercase voice as the exam's
+     drawer heading. */
+  .mx-rev-sheet-head {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: #64748b;
+  }
+  .mx-rev-sheet-head strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mx-rev-sheet-head .mx-rev-top-btn {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    color: #b91c1c !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  /* The exam's phone palette is a 5-across grid of 2.6rem squares. */
+  .mock-dialog.review-mode .mx-rev-palette {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.45rem !important;
+  }
+  .mock-dialog.review-mode .mx-rev-pal-btn {
+    min-height: 2.6rem;
+    width: auto !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* ---- toolbar ---------------------------------------------------------- */
+  .mx-rev-pal-trigger { display: inline-flex !important; }
+  .mx-rev-top-btn .mx-w { display: none; }
+  .mx-rev-top-btn .mx-n { display: inline; }
+
+  /* Two rows, explicitly placed: Back and the section tabs on the first, the
+     three glyph buttons right-aligned on the second. Auto-placement put them
+     wherever the first row ran out, which moves with the section count. */
+  .mock-dialog.review-mode .mx-rev-top {
+    display: grid !important;
+    grid-template-columns: auto 1fr repeat(3, auto) !important;
+    grid-template-areas:
+      "back tabs tabs tabs tabs"
+      ".    .    full pal  exit" !important;
+    gap: 0.35rem 0.4rem !important;
+    padding: 0.5rem 0.6rem !important;
+    align-items: center !important;
+  }
+  .mock-dialog.review-mode .mx-rev-top > .mx-rev-top-btn:first-child { grid-area: back; }
+  .mock-dialog.review-mode .mx-rev-sec-tabs { grid-area: tabs; }
+  .mock-dialog.review-mode .mx-rev-fs { grid-area: full; }
+  .mock-dialog.review-mode .mx-rev-pal-trigger { grid-area: pal; }
+  .mock-dialog.review-mode .mx-rev-top-btn.danger { grid-area: exit; }
+
+  .mock-dialog.review-mode .mx-rev-top-btn {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0 0.55rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mock-dialog.review-mode .mx-rev-sec-tabs {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .mock-dialog.review-mode .mx-rev-sec-tab {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.72rem;
+    min-height: 2.5rem;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---- the rest of the question, at a phone's width -------------------- */
+  .mock-dialog.review-mode .mx-rev-option {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    padding: 0.7rem !important;
+  }
+  .mock-dialog.review-mode .mx-rev-opt-text {
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+  .mock-dialog.review-mode .mx-rev-banner {
+    font-size: 0.85rem !important;
+    line-height: 1.7 !important;
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
+  }
+  .mock-dialog.review-mode .mx-rev-nav {
+    padding: 0.6rem 0.7rem calc(0.6rem + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 0.5rem !important;
+  }
+  .mock-dialog.review-mode .mx-rev-nav button { flex: 1 1 0; min-height: 2.6rem; }
+}
+
+/* The shortest handsets: the section tabs have to give up a little more before
+   "QA" plus four glyph buttons overflows a 360px bar. */
+@media (max-width: 26rem) {
+  .mock-dialog.review-mode .mx-rev-sec-tab { padding: 0.4rem 0.42rem; font-size: 0.68rem; }
+  .mock-dialog.review-mode .mx-rev-prompt { font-size: 0.97rem !important; }
+  .mock-dialog.review-mode .mx-rev-side { width: min(19rem, 92vw) !important; }
+}
+
+/* When the phone layout is pinned on a wider window, the same rules have to
+   apply there too, so the block is mirrored on the pinned selector. */
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-body {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-main {
+  border-right: 0 !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-side {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  width: min(21rem, 90vw) !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  z-index: 60 !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  border-left: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  box-shadow: -0.5rem 0 2rem rgba(15, 23, 42, 0.28) !important;
+  transform: translateX(105%) !important;
+  transition: transform 0.22s ease !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-shell.pal-open .mx-rev-side {
+  transform: translateX(0) !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-backdrop {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 55 !important;
+  background: rgba(15, 23, 42, 0.45) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-shell.pal-open .mx-rev-backdrop {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-top {
+  display: grid !important;
+  grid-template-columns: auto 1fr repeat(3, auto) !important;
+  grid-template-areas:
+    "back tabs tabs tabs tabs"
+    ".    .    full pal  exit" !important;
+  gap: 0.35rem 0.4rem !important;
+  padding: 0.5rem 0.6rem !important;
+  align-items: center !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-top > .mx-rev-top-btn:first-child { grid-area: back; }
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-sec-tabs { grid-area: tabs; }
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-fs { grid-area: full; }
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-pal-trigger { grid-area: pal; }
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-top-btn.danger { grid-area: exit; }
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-top-btn {
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0 0.55rem !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-sec-tabs {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-sec-tab {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.72rem;
+  min-height: 2.5rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-palette {
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 0.45rem !important;
+}
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-pal-btn {
+  min-height: 2.6rem;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.5rem !important;
+  font-size: 0.85rem !important;
+}
+html[data-viewmode="phone"] .mx-rev-pal-trigger { display: inline-flex !important; }
+html[data-viewmode="phone"] .mx-rev-top-btn .mx-w { display: none; }
+html[data-viewmode="phone"] .mx-rev-top-btn .mx-n { display: inline; }
+html[data-viewmode="phone"] .mx-rev-sheet-head { display: flex !important; }
+html[data-viewmode="phone"] .mock-dialog.review-mode .mx-rev-prompt {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+
+/* ========================================================================== */
+/* The header on a narrow phone                                               */
+/* ========================================================================== */
+/* At 360px the header carried more than the width: the brand (88px), the
+   account chip (42), "Ask Doubt" (92), the layout switch (83) and the menu
+   button (32), plus four 12px gaps and the outer padding, came to 403px in a
+   360px bar. The last button was simply pushed off the edge, and because an
+   overflowing box widens the document, every `position: fixed` element on the
+   page then anchored to a 388px-wide document instead of the 360px screen --
+   which is what left the review palette drawer hanging 28px past the edge.
+
+   The layout switch is the one that goes. It had never been usable on a
+   handset, and on a phone it switches a phone to a phone: `autoViewMode()`
+   already returns 'phone' at any width at or below 900px. The one-time
+   "How are you studying?" panel still offers both layouts, and the stored
+   choice still wins, so nothing is lost. */
+@media (max-width: 42.5rem) {
+  .site-header .layout-toggle { display: none !important; }
+}
+
+/* The label the switch writes is two words; give it room to sit on one line
+   beside the brand and the two buttons at tablet widths. */
+.site-header .layout-toggle { white-space: nowrap; }

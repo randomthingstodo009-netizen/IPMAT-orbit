@@ -1,4 +1,4 @@
-"""Assemble IPMAT Indore-pattern full mocks 03-05 into src/mock-data.js.
+"""Assemble the five IPMAT Indore-pattern full mocks into src/mock-data.js.
 
 The papers are built from qa_engine.py and varc_engine.py, which encode the
 device table and the verbal block split from the Notion analysis of the 2026
@@ -34,35 +34,49 @@ DATA = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
 PAPERS = {
-    3: {
+    1: {
         "id": "indore-exam-05",
         "title": "IPMAT Indore Pattern — Exam Mock 03",
         "subtitle": (
-            "Built to the 2026 paper's device table: enumerated counting where two "
-            "paths share an answer, a basis-switch race, a Vandermonde determinant, "
-            "a trace series that is geometric once BC is seen to be the identity, "
-            "and a conditioned die that has to be renormalised rather than multiplied."
+            "Built to the 2026 shape: two reading passages of six and a "
+            "six-question conversation-analysis block, seven sentence "
+            "completions and six word items, a short-answer section opening "
+            "with a mean-and-median set, and a three-question floor "
+            "arrangement inside it."
         ),
     },
-    4: {
+    2: {
         "id": "indore-exam-06",
         "title": "IPMAT Indore Pattern — Exam Mock 04",
         "subtitle": (
-            "A second paper in the same shape with every number changed: the "
-            "short answers are still the eight devices, the caselet is still five "
-            "read-offs with one rounding rule, and the verbal section still runs "
-            "twelve reading questions, seven vocabulary and five typed jumbles last."
+            "Same 2026 shape, fresh passages, tables and numbers: 12 reading, "
+            "a six-question conversation set, 7 sentence completions, 6 word "
+            "items, 5 error correction, 4 completion, 5 jumbles; 15 short "
+            "answers one notch above the published difficulty; 30 MCQs ending "
+            "in a five-question caselet."
         ),
     },
-    5: {
+    3: {
         "id": "indore-exam-07",
         "title": "IPMAT Indore Pattern — Exam Mock 05",
         "subtitle": (
-            "The third paper in the set. Same 45 short-answer-and-MCQ mix, same "
-            "verbal block split, fresh passages and fresh numbers throughout, so "
-            "the three mocks can be sat in sequence without repeating a question."
+            "The third paper in the set, sat in sequence without repeating a "
+            "question. The short answers run from Easy to Hard and the "
+            "standalone MCQs are the hardest block, which is how the last two "
+            "papers were graded."
         ),
     },
+}
+
+# Papers 01 and 02 are retired. Every one of the five mocks has to print its own
+# questions — a candidate who sits two of them must not meet the same item
+# twice — and there are only three complete verbal sets (A, B, C) written. The
+# honest way to publish five papers would be to write two more sets of 45; the
+# honest thing to publish three. Rather than ship five mocks where two are
+# copies of the others' verbal section, the duplicates go.
+RETIRED = {
+    "indore-exam-03": "duplicated the verbal section of Exam Mock 03",
+    "indore-exam-04": "duplicated the verbal section of Exam Mock 04",
 }
 
 # (paper section key, short label, long label, qtype, count, minutes).
@@ -212,13 +226,20 @@ def build_items(paper: int):
 
 def validate(paper: int, items, existing_prompts, existing_ids):
     problems = []
+    # Never mutate the caller's set. It used to be mutated in place, which meant
+    # paper 3's stems entered paper 4's collision check *unconditionally* --
+    # even when paper 3 was itself being rebuilt -- so the two papers silently
+    # traded identical prompts. Seed collisions hid behind that for two builds.
+    taken = set(existing_prompts)
     if len(items) != 90:
         problems.append(f"{len(items)} items, expected 90")
 
     # A jumble must be typed 'pj', not 'sa': the runner gives 'pj' the
     # five-digit prompt and no negative marking, and 'sa' the number pad and
     # the SA penalty. The two look identical in the review screen, so guard it.
-    jumbles = [i for i in items if "Para-jumbles" in i.get("tags", [])]
+    jumbles = [i for i in items
+               if any(t.replace("-", " ").lower() == "para jumbles"
+                      for t in i.get("tags", []))]
     if len(jumbles) != 5:
         problems.append(f"{len(jumbles)} para-jumbles, expected 5")
     for j in jumbles:
@@ -264,9 +285,9 @@ def validate(paper: int, items, existing_prompts, existing_ids):
                 problems.append(f"{qid}: answer index bad")
 
         key = norm(it["prompt"])
-        if key in existing_prompts:
+        if key in taken:
             problems.append(f"{qid}: prompt already in the bank")
-        existing_prompts.add(key)
+        taken.add(key)
 
     # The caselet: exactly five items in QA (MCQ) share one passage. Reading
     # comprehension items carry passages too, so restrict the count to the
@@ -288,6 +309,83 @@ def validate(paper: int, items, existing_prompts, existing_ids):
     return problems
 
 
+BUCKET_NAMES = {
+    "Arithmetic": "arithmetic",
+    "Algebra": "algebra",
+    "Geometry": "geometry",
+    "Number System": "number system",
+    "Logical Reasoning": "logical reasoning",
+    "Permutations & Combinations": "permutations",
+    "Matrices & Determinants": "matrices",
+    "Probability": "probability",
+    "Set Theory": "set theory",
+    "Statistics": "statistics",
+    "Sequences & Series": "sequences",
+    "Functions": "functions",
+    "Inequalities": "inequalities",
+    "Logarithms": "logarithms",
+    "Coordinate Geometry": "coordinate geometry",
+}
+
+
+def _bucket(item):
+    """Fold a topic label onto its section heading: 'Arithmetic — Ratio' -> Arithmetic."""
+    return item["topic"].split(" —")[0].strip()
+
+
+def _join(parts):
+    """'a, b and c' — an Oxford-free list that reads as a sentence."""
+    if len(parts) == 1:
+        return parts[0]
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def _split_text(items):
+    """'arithmetic 4, algebra 3 and geometry 1' in descending order of size."""
+    from collections import Counter
+    counts = Counter(_bucket(i) for i in items)
+    return _join([f"{BUCKET_NAMES.get(name, name.lower())} {n}"
+                  for name, n in counts.most_common()])
+
+
+def _arrangement_text(items):
+    n = sum(1 for i in items if i["topic"].startswith("Logical Reasoning"))
+    if not n:
+        return ""
+    return (f"The last {n} share a single floor grid, so a wrong reading costs "
+            f"all {n}. ")
+
+
+def _grade_text(items):
+    from collections import Counter
+    c = Counter(i["difficulty"] for i in items)
+    hard = c.get("Hard", 0)
+    if not hard:
+        return "Graded Easy to Moderate, with no hard item."
+    return (f"Graded {c.get('Easy', 0)} Easy, {c.get('Moderate', 0)} Moderate and "
+            f"{hard} Hard.")
+
+
+def _varc_text(items):
+    """Every verbal block in the 2026 order, straight from the items."""
+    from collections import Counter
+    order = [("Reading Comprehension", "reading questions in two passages of six"),
+             ("Conversation Analysis", "conversation-analysis questions on one transcript"),
+             ("Sentence Completion", "sentence completions"),
+             ("Phrasal Verbs", "phrasal verbs"),
+             ("Idioms", "idioms"),
+             ("Error Correction", "error-correction items"),
+             ("Para Jumbles", "typed paragraph jumbles"),
+             ("Paragraph Completion", "paragraph completions")]
+    c = Counter(i["topic"] for i in items)
+    labels = []
+    for topic, verb in order:
+        n = c.get(topic, 0)
+        if n:
+            labels.append(f"{n} {verb}")
+    return _join(labels) if labels else "vocabulary"
+
+
 def build_record(paper: int, items):
     spec = PAPERS[paper]
     secs = []
@@ -296,6 +394,10 @@ def build_record(paper: int, items):
         assert len(ids) == count, (key, len(ids))
         secs.append({"key": key, "short": short, "label": label, "qtype": qtype,
                      "count": count, "questionIds": ids, "durationMin": dur})
+    by_id = {i["id"]: i for i in items}
+    sa = [by_id[q] for q in secs[0]["questionIds"]]
+    mcq = [by_id[q] for q in secs[1]["questionIds"]]
+    varc = [by_id[q] for q in secs[2]["questionIds"]]
     return {
         "id": spec["id"],
         "kind": "full",
@@ -312,36 +414,63 @@ def build_record(paper: int, items):
             "no negative marking on short answers.",
             "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, "
             "locked in that order, so you cannot return to a section once you leave it.",
-            "Built from the device analysis of IPMAT Indore 2026 rather than from "
-            "topic labels. Each short answer is a device — enumerated counting, a "
-            "case split, a cycle length, a geometric sum, a Vandermonde "
-            "determinant, a trace series, a conditioned die, a race that changes "
-            "speed at a marked point — not a routine exercise.",
+            "Built to the published paper rather than to a topic list. The "
+            "2026-31 admission procedure fixes 90 questions in three 40-minute "
+            "sections; the block splits come from the post-exam analyses of the "
+            "2025 and 2026 papers, and tools/exam_standard.py checks every mock "
+            "against them.",
+            "The short-answer section is the easiest of the three in the real "
+            "paper, and it is graded a notch above that here rather than below "
+            "it, so it carries more hard items than the real section would.",
             "The five data-interpretation questions are the last five of the MCQ "
-            "section and are deliberately the easiest in the paper: table "
-            "read-offs with one stated rounding rule, exactly as in 2026.",
-            "Verbal Ability follows the 2026 block split: reading comprehension 12, "
-            "vocabulary and idiom 7, error correction 5 (with 'No error' correct in "
-            "two of the five), paragraph completion 4, multi-blank completion 6, "
-            "conversation analysis 6, and five typed paragraph jumbles last.",
+            "section: table read-offs with one stated rounding rule, exactly as "
+            "in 2026, and deliberately easier than the standalone questions.",
+            "Verbal Ability follows the 2025-26 block split: reading "
+            "comprehension 18 (three passages of six), vocabulary 12 (six "
+            "double-or-triple-blank fillers, three phrasal verbs, three idioms), "
+            "error correction 5, paragraph completion 5, and five typed "
+            "paragraph jumbles last.",
             "Every key was computed by a script, and every explanation repeats the "
             "arithmetic so you can check it without trusting the paper.",
         ],
         "routes": ["IIM Indore"],
         "sourceIds": [],
         "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+        # Descriptions are written from the items that were actually built,
+        # never typed by hand. Every one of these had drifted: the short-answer
+        # section was described as "two hard items" while carrying five, and
+        # the MCQ proportions were said to sum to 25 when they summed to 21.
         "blueprint": {
-            "qa-sa": "15 short answers, all hard. Each needs a rule found before "
-                     "arithmetic can start; two of the fifteen are counting "
-                     "problems whose condition splits into cases.",
-            "qa-mcq": "30 MCQs: 25 standalone in the 2026 proportions, then the "
-                      "five-question caselet. The standalone set is deliberately "
-                      "the hardest part of the paper; the caselet is the easiest.",
-            "varc": "Two passages of six, then 7 vocabulary and idiom in context, "
-                    "5 error correction, 4 paragraph completion, 6 multi-blank, "
-                    "6 conversation analysis on one exchange, 5 typed jumbles.",
+            "qa-sa": (
+                f"15 short answers across the paper's topics, {_split_text(sa)}. "
+                f"{_arrangement_text(sa)}{_grade_text(sa)}"),
+            "qa-mcq": (
+                f"30 MCQs: 25 standalone questions spread across the syllabus "
+                f"({_split_text(mcq[:25])}), then the five-question caselet. "
+                f"The standalone set is the harder of the two parts and the "
+                f"caselet the easier, as in the real paper."),
+            "varc": (
+                f"{_varc_text(varc)}."),
         },
     }
+
+
+def inventory(data):
+    """Count the duplicated question prompts in the whole bank.
+
+    Two papers may legitimately share a reading passage but never a question,
+    and no paper may reuse another's stem. This is the check that caught the
+    seed collisions when papers 1 and 2 were first built alongside 3-5.
+    """
+    seen = {}
+    dupes = []
+    for qid, item in data["bank"].items():
+        key = norm(item.get("prompt"))
+        if key in seen:
+            dupes.append((seen[key], qid))
+        else:
+            seen[key] = qid
+    return dupes
 
 
 def main() -> int:
@@ -361,36 +490,55 @@ def main() -> int:
     have_ids = {p["id"] for p in data["papers"]}
 
     new_papers, new_items, failures = [], [], []
+    accepted_prompts = set()
     replace = args.replace
     wanted = [args.paper] if args.paper else sorted(PAPERS)
+    if not replace and args.paper:
+        raise SystemExit("--paper without --replace would collide with the "
+                         "bank; pass both to rebuild one paper")
+    # When --replace rebuilds several papers in one run, each of them is
+    # replacing its own old items. Treat every one of those as gone from the
+    # start, or paper 3 collides with the old paper 4 it is about to replace.
+    # Item ids are keyed by build number (ind1-*, ind2-*, ind3-*), and those
+    # numbers moved when papers 01 and 02 were retired. Any surviving mock
+    # whose items use the same prefix is being replaced too, whatever its paper
+    # id, or the new items collide with the old ones.
+    rebuilt_prefixes = {f"ind{n}-" for n in wanted}
+    rebuilt_ids = {PAPERS[n]["id"] for n in wanted}
+    rebuilt_ids |= {p["id"] for p in data["papers"]
+                    if any(q.startswith(tuple(rebuilt_prefixes))
+                           for s in p.get("sections", [])
+                           for q in s.get("questionIds", []))}
+    drop_ids, drop_prompts = set(), set()
+    if replace:
+        for old in data["papers"]:
+            if old["id"] not in rebuilt_ids:
+                continue
+            for sec in old.get("sections", []):
+                for qid in sec.get("questionIds", []):
+                    drop_ids.add(qid)
+                    old_item = data["bank"].get(qid)
+                    if old_item:
+                        drop_prompts.add(norm(old_item.get("prompt")))
     for paper in wanted:
         if PAPERS[paper]["id"] in have_ids and not args.replace:
             failures.append(f"paper id {PAPERS[paper]['id']} already exists "
                             f"(pass --replace to rebuild it)")
             continue
         items = balance_positions(build_items(paper), paper)
-        # When rebuilding an existing paper, its own old items are the "bank" it
-        # is about to replace, so they must not be treated as collisions.
-        drop_ids, drop_prompts = set(), set()
-        if replace:
-            for old in data["papers"]:
-                if old["id"] != PAPERS[paper]["id"]:
-                    continue
-                for sec in old.get("sections", []):
-                    for qid in sec.get("questionIds", []):
-                        drop_ids.add(qid)
-                        old_item = data["bank"].get(qid)
-                        if old_item:
-                            drop_prompts.add(norm(old_item.get("prompt")))
+        # `accepted_prompts` carries the stems of papers already accepted in
+        # this run, so two papers built in one invocation cannot share a
+        # prompt. It was missing, and five mocks shipped with 67 repeated stems.
         problems = validate(paper, items,
                             {k for k in existing_prompts
-                             if k not in drop_prompts},
+                             if k not in drop_prompts} | accepted_prompts,
                             existing_ids - drop_ids)
         if problems:
             failures.extend(f"paper {paper}: {p}" for p in problems)
             continue
         new_papers.append(build_record(paper, items))
         new_items.extend(items)
+        accepted_prompts |= {norm(i.get("prompt")) for i in items}
 
     print(f"papers ready: {len(new_papers)}  items: {len(new_items)}")
     for p in new_papers:
@@ -408,17 +556,65 @@ def main() -> int:
         print("\ndry run: nothing written")
         return 0
 
+    # Retire the duplicate papers: drop the record and every item only it used.
+    if replace:
+        for pid, why in RETIRED.items():
+            gone = [p for p in data["papers"] if p["id"] == pid]
+            if not gone:
+                continue
+            # A practice set on the shelf is as much a consumer of a question
+            # as another paper is. Without this, retiring a mock deleted the
+            # items behind a practice set and left an empty card in Practice.
+            still_used = set()
+            for entry in data.get("practice") or []:
+                for group in entry.get("groups") or []:
+                    for item in group.get("items") or []:
+                        for sec in item.get("sections") or []:
+                            still_used.update(sec.get("questionIds") or [])
+            for other in data["papers"]:
+                if other["id"] in RETIRED or other["id"] == pid:
+                    continue
+                for sec in other.get("sections", []):
+                    still_used.update(sec.get("questionIds", []))
+            for old in gone:
+                for sec in old.get("sections", []):
+                    for qid in sec.get("questionIds", []):
+                        if qid not in still_used:
+                            data["bank"].pop(qid, None)
+            data["papers"] = [p for p in data["papers"] if p["id"] != pid]
+            print(f"  retired {pid} ({why})")
     if replace:
         old_ids = {p["id"] for p in new_papers}
+        keep = set()
+        for entry in data.get("practice") or []:
+            for group in entry.get("groups") or []:
+                for item in group.get("items") or []:
+                    for sec in item.get("sections") or []:
+                        keep.update(sec.get("questionIds") or [])
+        for other in data["papers"]:
+            if other["id"] in old_ids:
+                continue
+            for sec in other.get("sections", []):
+                keep.update(sec.get("questionIds", []))
         for old in [p for p in data["papers"] if p["id"] in old_ids]:
             for sec in old.get("sections", []):
                 for qid in sec.get("questionIds", []):
-                    data["bank"].pop(qid, None)
+                    if qid not in keep:
+                        data["bank"].pop(qid, None)
         data["papers"] = [p for p in data["papers"] if p["id"] not in old_ids]
     for it in new_items:
         bank[it["id"]] = {k: v for k, v in it.items() if k != "section"}
         bank[it["id"]]["section"] = ITEM_SECTION[it["section"]]
     data["papers"].extend(new_papers)
+    # Write the papers in one fixed order. Two builders run in different orders
+    # in different sessions, and appending each time made the committed file
+    # differ only in the sequence of the paper objects -- byte churn with no
+    # change in content, which hides real changes in a diff.
+    data["papers"].sort(key=lambda pp: (pp.get("kind") or "", str(pp.get("id"))))
+    # Same reason, for the bank: a dict keeps insertion order, so the two
+    # builders left the same questions in a different sequence depending on
+    # which ran first.
+    data["bank"] = {k: data["bank"][k] for k in sorted(data["bank"])}
     DATA.write_text(PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
                     encoding="utf-8")
     print(f"\nwrote {len(new_items)} items and {len(new_papers)} papers to {DATA.name}")

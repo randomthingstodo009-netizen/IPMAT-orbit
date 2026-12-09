@@ -367,12 +367,28 @@ window.initOrbitMocks = function (deps) {
       if (document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen().catch(() => {});
       }
-      if (btnEl) btnEl.innerText = '⤓ Windowed';
+      if (btnEl) setFullscreenLabel(btnEl, '⤓ Windowed', '⤓');
     } else {
       if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
-      if (btnEl) btnEl.innerText = '⛶ Fullscreen';
+      if (btnEl) setFullscreenLabel(btnEl, '⛶ Fullscreen', '⛶');
+    }
+  }
+
+  // A button may carry two labels, a word for wide screens and a glyph for
+  // phones (span.mx-w / span.mx-n), and CSS alone decides which shows. Writing
+  // innerText would throw those spans away and leave the long word on a 360px
+  // toolbar, so update whichever shape the button happens to have.
+  function setFullscreenLabel(btnEl, wide, narrow) {
+    const wideSpan = btnEl.querySelector('.mx-w');
+    const narrowSpan = btnEl.querySelector('.mx-n');
+    if (wideSpan || narrowSpan) {
+      if (wideSpan) wideSpan.textContent = wide;
+      if (narrowSpan) narrowSpan.textContent = narrow;
+      btnEl.setAttribute('aria-label', wide);
+    } else {
+      btnEl.innerText = wide;
     }
   }
 
@@ -2120,6 +2136,7 @@ window.initOrbitMocks = function (deps) {
 
     // Top Dark Bar
     const backBtn = btn('< Back', 'mx-rev-top-btn', () => renderResult(result, paper));
+    backBtn.setAttribute('aria-label', 'Back to the result summary');
     const secTabs = h('div', 'mx-rev-sec-tabs');
     paper.sections.forEach((s, si) => {
       const b = btn(s.short || s.label, 'mx-rev-sec-tab' + (si === revSi ? ' active' : ''), () => {
@@ -2127,14 +2144,55 @@ window.initOrbitMocks = function (deps) {
       });
       secTabs.append(b);
     });
-    const fsRevBtn = btn('⛶ Fullscreen', 'mx-rev-top-btn', () => toggleFullscreen(fsRevBtn));
+    const fsRevBtn = btn('⛶ Fullscreen', 'mx-rev-top-btn mx-rev-fs', () => toggleFullscreen(fsRevBtn));
+    // On a phone the full button words do not fit, so each keeps a short label
+    // that is hidden on wide screens and shown on narrow ones. Both halves are
+    // in the DOM; CSS decides which is visible, so there is no reflow at load.
+    // A fullscreen glyph from the sprite, not a Unicode box: the drawing font
+    // on a real handset does not carry U+26F6 and renders a tofu rectangle.
+    const fsWide = h('span', 'mx-w');
+    fsWide.append(icon('fullscreen'), document.createTextNode(' Fullscreen'));
+    const fsNarrow = h('span', 'mx-n');
+    fsNarrow.append(icon('fullscreen'));
+    fsRevBtn.replaceChildren(fsWide, fsNarrow);
+    fsRevBtn.setAttribute('aria-label', 'Fullscreen');
     const exitBtn = btn('✕ Exit Review', 'mx-rev-top-btn danger', () => close());
-    revTop.append(backBtn, secTabs, fsRevBtn, exitBtn);
+    exitBtn.replaceChildren(h('span', 'mx-w', '✕ Exit Review'),
+                            h('span', 'mx-n', '✕'));
+    exitBtn.setAttribute('aria-label', 'Exit review');
+    // On a phone the palette leaves the column for a drawer opened from this
+    // button, the same drawer the exam screen uses, because a 280px column
+    // beside the question leaves about 110px for the stem and the stem then
+    // breaks one word to a line.
+    const paletteBtn = { sync() {} };
+    const palBtn = btn('', 'mx-rev-top-btn mx-rev-pal-trigger', () => {
+      revShell.classList.toggle('pal-open');
+      paletteBtn.sync();
+    });
+    palBtn.append(icon('palette'));
+    palBtn.setAttribute('aria-label', 'Question palette');
+    palBtn.setAttribute('aria-expanded', 'false');
+    revTop.append(backBtn, secTabs, fsRevBtn, palBtn, exitBtn);
     revShell.append(revTop);
 
     const revBody = h('div', 'mx-rev-body');
     revBody.append(revMain, revSide);
     revShell.append(revBody);
+
+    // Tapping the scrim closes the drawer, as it does in the exam. The scrim
+    // does not exist on a laptop, where the palette is a column.
+    const backdrop = h('div', 'mx-rev-backdrop');
+    backdrop.addEventListener('click', () => {
+      revShell.classList.remove('pal-open');
+      paletteBtn.sync();
+    });
+    revShell.append(backdrop);
+
+    paletteBtn.sync = () => {
+      const open = revShell.classList.contains('pal-open');
+      palBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
     body.append(revShell);
 
     function getSectionItems(si) {
@@ -2244,9 +2302,13 @@ window.initOrbitMocks = function (deps) {
       }
 
       // View Solution Button & Box
-      const solBtn = btn(showSolution ? '💡 Hide Solution' : '💡 View Solution', 'mx-rev-sol-btn', () => {
+      // 💡 is another glyph the handset drawing fonts often lack, so the bulb
+      // comes from the sprite and the label carries the meaning.
+      const solBtn = btn('', 'mx-rev-sol-btn', () => {
         showSolution = !showSolution; renderView();
       });
+      solBtn.append(icon('bulb'),
+                    document.createTextNode(showSolution ? ' Hide Solution' : ' View Solution'));
       revScroll.append(solBtn);
 
       if (showSolution) {
@@ -2293,13 +2355,30 @@ window.initOrbitMocks = function (deps) {
 
       // Render Sidebar
       revSide.replaceChildren();
+      // renderView clears the palette and draws it again, so the drawer's own
+      // header has to be drawn here too -- a one-off prepend would vanish on
+      // the first navigation, which is exactly when a phone user needs it.
+      // The drawer's heading. The close control sits in the same row as
+      // "Question palette", so a phone carries one heading and not two names
+      // for the same thing.
+      const sheetHead = h('div', 'mx-rev-sheet-head');
+      const sheetClose = btn('', 'mx-rev-top-btn danger', () => {
+        revShell.classList.remove('pal-open');
+        paletteBtn.sync();
+      });
+      sheetClose.append(icon('close'));
+      sheetClose.setAttribute('aria-label', 'Close palette');
+      sheetHead.append(h('h4', 'mx-rev-pal-title', 'Question palette'), sheetClose);
+      revSide.append(sheetHead);
 
       // No candidate name block here either: the review shows the paper and
       // the palette, never a fabricated student identity.
 
       // Sections Badge
       const secLabel = h('div', 'mx-rev-sec-ind');
-      secLabel.innerHTML = `<h4>SECTIONS</h4><span class="mx-sec-badge">${paper.sections[revSi].short || paper.sections[revSi].label}</span>`;
+      // The badge labels nothing on a laptop, where the section tabs are
+      // spelled out; on a handset the tabs are short, so it earns its place.
+      secLabel.innerHTML = `<span class="mx-sec-badge">${paper.sections[revSi].short || paper.sections[revSi].label}</span>`;
       revSide.append(secLabel);
 
       // Legend
@@ -2307,8 +2386,7 @@ window.initOrbitMocks = function (deps) {
       leg.innerHTML = `<span class="leg-item"><span class="leg-dot ok">✓</span> Correct</span> <span class="leg-item"><span class="leg-dot bad">✕</span> Wrong</span> <span class="leg-item"><span class="leg-dot skp">-</span> Skipped</span>`;
       revSide.append(leg);
 
-      // Question Palette
-      revSide.append(h('h4', 'mx-rev-pal-title', 'QUESTION PALETTE'));
+      // Question Palette, under the heading drawn above.
       const palGrid = h('div', 'mx-rev-palette');
       items.forEach((it, qIndex) => {
         const itAns = result.answers[it.id] !== undefined || (result.typed[it.id] !== undefined && result.typed[it.id] !== '');
@@ -2322,8 +2400,16 @@ window.initOrbitMocks = function (deps) {
         const gIdx = calculateGlobalIndex(revSi, qIndex);
 
         const circleBtn = btn(String(gIdx), 'mx-rev-pal-btn ' + stateCls + (isCurrent ? ' current' : ''), () => {
-          revQi = qIndex; showSolution = false; renderView();
+          revQi = qIndex; showSolution = false;
+          // On a phone the drawer sits over the question, so choosing one has
+          // to put the drawer away or the question stays covered.
+          revShell.classList.remove('pal-open');
+          paletteBtn.sync();
+          renderView();
         });
+        circleBtn.setAttribute('aria-label',
+          `Question ${gIdx}, ${itOk ? 'correct' : itAns ? 'wrong' : 'skipped'}`);
+        if (isCurrent) circleBtn.setAttribute('aria-current', 'true');
         palGrid.append(circleBtn);
       });
       revSide.append(palGrid);

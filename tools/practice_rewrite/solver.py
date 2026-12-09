@@ -656,6 +656,39 @@ def _(m):
     return sum_other ** 2 - 2 * prod_other
 
 
+@rule(r"sum of the cubes of the (?:two )?(?:levels|roots)")
+def _root_cubes(m):
+    """alpha^3 + beta^3 for a quadratic, from Vieta only.
+
+    Ten algebra items ask for the sum of the CUBES of the roots while the other
+    390 ask for something the solver already had a rule for. Nothing recomputed
+    those ten, so the audit reported them "unsolved" and the CI assertion
+    (algebraUnsolved == 0) failed -- the items were right, the solver simply had
+    no opinion about them. Derived here from the identity
+        a^3 + b^3 = (a + b)^3 - 3ab(a + b)
+    with the sum and product read off x^2 - sx + p = 0, so the check stays
+    independent of the stored explanation.
+    """
+    text = m.string
+    # The rewrite prints superscripts (`x\u00b2 - 13x + 36 = 0`); older stems use
+    # `x^2`. Accept either rather than quietly declining the item.
+    # Both signs are read, including the constant's: two of the ten items have
+    # a negative product (x² − 5x − 24 = 0), which a "+ constant only" pattern
+    # declined as unparseable.
+    q = re.search(r"x(?:\^2|\u00b2)\s*([-\u2212+])\s*(\d+)x\s*([-\u2212+])\s*(\d+)\s*=\s*0", text)
+    if not q:
+        raise Unknown(text)
+    s_sign, sx, p_sign, px = q.groups()
+    # The printed coefficient is sign * value, so x² − 13x + 36 = 0 has
+    # coefficient −13 and its roots SUM to −(−13) = +13. Getting this backwards
+    # made every key come out negated, which is exactly the disagreement this
+    # solver exists to catch -- in the solver, for once.
+    coef = -int(sx) if s_sign in ("-", "\u2212") else int(sx)
+    total = -coef
+    product = -int(px) if p_sign in ("-", "\u2212") else int(px)
+    return Fraction(total ** 3) - 3 * product * total
+
+
 @rule(r"If both roots of x\^2 - (\d+)x \+ (\d+) = 0 are increased by (\d+), the new constant term is")
 def _(m):
     s_, p_, t_ = map(int, m.groups())
@@ -714,10 +747,18 @@ def _(m):
     return k ** 3 - 3 * k
 
 
-@rule(r"A quadratic has roots (\d+) and (\d+)\. What is the value of x\^2 - \(\d+\)x \+ \d+ at x = 1\?")
+@rule(r"A quadratic has roots (\d+) and (\d+)\. What is the value of "
+      r"x\^2 - (?:\(\d+\)|\d+)x \+ \d+ at x = 1\?")
 def _(m):
     p, q = map(int, m.groups())
     return (1 - p) * (1 - q)
+
+
+@rule(r"roots (\d+) and (\d+), so its equation is x\^2 - (?:\(\d+\)|\d+)x "
+      r"\+ \d+\. An accountant wants the margin at a volume of (\d+) unit")
+def _(m):
+    p, q, x = map(int, m.groups())
+    return (x - p) * (x - q)
 
 
 @rule(r"If a\^2 = (\d+) \+ a, then a\^3 equals")

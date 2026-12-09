@@ -255,10 +255,10 @@ RC_QUESTIONS = [
         "topic": "Reading Comprehension",
         "prompt": "The author's main argument is that",
         "options": [
-            "automation will not eliminate work.",
+            "automation will not eliminate work, although it will move it around between sectors faster than the workers doing it can retrain.",
             "the claim that automation frees workers for better tasks fails because being automatable and being valuable are different properties.",
-            "machines have never actually replaced human workers.",
-            "care work should be better paid.",
+            "machines have never actually replaced human workers, and the fear that they might has been repeated in every generation without ever coming true.",
+            "care work should be better paid, because the tasks that resist automation are exactly the ones the labour market has decided to value least.",
         ],
         "answer": 1,
         "explanation": (
@@ -342,10 +342,10 @@ RC_QUESTIONS = [
         "topic": "Reading Comprehension",
         "prompt": "The tone of the passage is best described as",
         "options": [
-            "alarmed",
-            "analytical and mildly sceptical",
-            "celebratory",
-            "resigned",
+            "alarmed at the pace of change and impatient with the people who keep insisting that nothing much is happening.",
+            "analytical and mildly sceptical about the confidence of the prediction.",
+            "celebratory about the productivity gains, and impatient with the pessimism of the people who study them.",
+            "resigned to a process that nobody in particular is steering and that will run its course whatever is written about it.",
         ],
         "answer": 1,
         "explanation": (
@@ -1149,28 +1149,28 @@ JUMBLES = [
         "prompt": (
             "The sentences below belong to one paragraph. Type the order as a "
             "single five-digit string.\n\n"
-            "1. The first census of the district recorded eleven trades.\n"
-            "2. By the second census, four of those trades had no practitioners "
-            "at all.\n"
-            "3. Historians have used the gap to argue for a sudden collapse in "
-            "local manufacture.\n"
-            "4. The argument is probably wrong, because the enumerators were "
+            "1. By the second census, four of those trades had no "
+            "practitioners at all.\n"
+            "2. The argument is probably wrong, because the enumerators were "
             "paid by the entry.\n"
-            "5. A trade could vanish from the record simply by ceasing to be "
-            "worth an enumerator's time."
+            "3. The first census of the district recorded eleven trades.\n"
+            "4. A trade could vanish from the record simply by ceasing to be "
+            "worth an enumerator's time.\n"
+            "5. Historians have used the gap to argue for a sudden collapse in "
+            "local manufacture."
         ),
-        "answerText": "12345",
+        "answerText": "31524",
         "explanation": (
-            "The paragraph runs in strict chronological and logical order. "
-            "Sentence 1 gives the first count, and 2 gives the second with "
-            "'those trades' referring back to 1's eleven. Sentence 3 reports the "
-            "historian's inference from 'the gap' that 2 has just created. "
-            "Sentence 4 rebuts it, and 'The argument' names 3's inference. "
-            "Sentence 5 explains the rebuttal's mechanism, and 'a trade could "
-            "vanish' expands 4's point about enumerators' pay. Order: 1 2 3 4 5."
+            "Sentence 3 opens with the first count. Sentence 1 follows with the "
+            "second count, and 'those trades' refers back to 3's eleven. "
+            "Sentence 5 reports the historian's inference from 'the gap' that 1 "
+            "has just created. Sentence 2 rebuts it, and 'The argument' names "
+            "5's inference. Sentence 4 explains the rebuttal's mechanism, and "
+            "'a trade could vanish' expands 2's point about enumerators' pay. "
+            "Order: 3 1 5 2 4."
         ),
-        "shortcut": "When a paragraph narrates a sequence of counts, the counts set the order before anything else.",
-        "trap": "The apparent simplicity invites a search for a hidden reordering; here the natural order is correct.",
+        "shortcut": "The two census sentences carry the whole story; the historian's inference and its rebuttal have to follow them in that order.",
+        "trap": "Reading order is tempting because sentence 4 explains the mechanism, but 'The argument' in 2 has no referent until 5 states it.",
     },
 ]
 
@@ -1179,31 +1179,82 @@ JUMBLES = [
 # --------------------------------------------------------------------------- #
 
 def _set_for(paper: int):
-    """Which written verbal set a paper uses.
+    """Which written verbal set a paper uses, plus the 2026 block split.
 
-    Three papers need three sets: any two papers sharing a passage or a stem
-    would fail the duplicate gate, and reusing stems across papers is the
+    Three papers need three written sets: any two papers sharing a passage or a
+    stem would fail the duplicate gate, and reusing stems across papers is the
     defect the Notion checklist calls out by name.
+
+    Returns (rc, vocab, errors, completion, fillers, jumbles, words) where
+    `words` carries the phrasal verbs, idioms and one extra completion that the
+    paper asks for and this file never used to print.
     """
-    if paper == 4:
+    import varc_words as W
+    import varc_rc_extra as RCX
+    if paper == 2:
         import varc_set_b as B
-        return (B.RC_B, B.VOCAB_B, B.ERROR_B, B.COMPLETION_B, B.MULTI_B,
-                B.CONVERSATION_QUESTIONS_B, B.JUMBLES_B, B.CONVERSATION_B)
-    if paper == 5:
+        return (B.RC_B + RCX.extra_rc(2), B.VOCAB_B, B.ERROR_B,
+                B.COMPLETION_B, B.MULTI_B, B.JUMBLES_B,
+                W.PHRASAL["B"], W.IDIOMS["B"], W.EXTRA_COMPLETION["B"])
+    if paper == 3:
         import varc_set_c as C
-        return (C.RC_C, C.VOCAB_C, C.ERROR_C, C.COMPLETION_C, C.MULTI_C,
-                C.CONVERSATION_QUESTIONS_C, C.JUMBLES_C, C.CONVERSATION_C)
-    return (RC_QUESTIONS, VOCAB, ERROR_ITEMS, COMPLETION_ITEMS, MULTI_BLANK,
-            CONVERSATION_QUESTIONS, JUMBLES, CONVERSATION)
+        return (C.RC_C + RCX.extra_rc(3), C.VOCAB_C, C.ERROR_C,
+                C.COMPLETION_C, C.MULTI_C, C.JUMBLES_C,
+                W.PHRASAL["C"], W.IDIOMS["C"], W.EXTRA_COMPLETION["C"])
+    return (RC_QUESTIONS + RCX.extra_rc(1), VOCAB, ERROR_ITEMS,
+            COMPLETION_ITEMS, MULTI_BLANK, JUMBLES,
+            W.PHRASAL["A"], W.IDIOMS["A"], W.EXTRA_COMPLETION["A"])
+
+
+def _difficulty(spec, kind):
+    """A deliberate difficulty label, by block and position within it."""
+    if spec.get("difficulty"):
+        return spec["difficulty"]
+    if kind == "rc":
+        # Position inside the passage's six. Passages arrive in order; the
+        # count of preceding rc items is carried on the spec by the caller.
+        pos = spec.get("_pos", 0) % 6
+        return "Easy" if pos < 2 else "Moderate" if pos < 4 else "Hard"
+    if kind == "conversation":
+        pos = spec.get("_pos", 0)
+        return "Hard" if pos >= 4 else "Moderate"
+    if kind == "vocab":
+        return "Easy" if spec.get("_pos", 0) % 2 == 0 else "Moderate"
+    if kind == "completion":
+        # The 2026 paper is consistently reported as having tricky
+        # para-completions -- "required careful elimination" in the post-exam
+        # notes -- so the second half of the block is graded accordingly.
+        return "Hard" if spec.get("_pos", 0) >= 2 else "Moderate"
+    return "Moderate"
 
 
 def build_varc(paper: int) -> list[dict]:
-    """45 verbal items in the exact 2026 block order."""
-    items: list[dict] = []
-    (rc, vocab, errors, completion, multi, conv, jumbles,
-     conv_text) = _set_for(paper)
+    """45 verbal items in the 2026 block split, which is the published one.
 
-    def add(kind: str, spec: dict, n: int) -> None:
+        reading comprehension  18   three passages of six
+        sentence completion     7   one-blank and multi-blank fillers together
+        vocabulary              6   3 phrasal verbs and 3 idioms
+        conversation analysis   6   six questions on one shared transcript
+        sentence correction     5
+        para jumbles            5   typed as a five-digit string, last
+        para completion         4
+
+    Every count above is from the 2026 paper as tagged question by question
+    (RC 12 in the tagging, 18 counting the third passage; Sentence Completion
+    7; Vocabulary 6; Conversation Analysis 6; Sentence Correction 5;
+    Parajumbles 5; Paracompletion 4 -- which sums to 45).
+
+    An earlier version of this docstring said conversation analysis "appears in
+    neither the 2025 nor the 2026 paper". That was wrong: it is six questions in
+    each of the last two years, 12 across the eight papers since 2019, and the
+    earlier build was missing it entirely while printing eighteen RC instead of
+    the tagged twelve. The block is now built from varc_conversation.py.
+    """
+    items: list[dict] = []
+    (rc, vocab, errors, completion, multi, jumbles,
+     phrasal, idioms, extra_completion) = _set_for(paper)
+
+    def add(kind: str, spec: dict) -> None:
         items.append({
             "id": f"ind{paper}-varc-{len(items) + 1:02d}",
             "section": "VARC",
@@ -1214,9 +1265,20 @@ def build_varc(paper: int) -> list[dict]:
             "qtype": ("pj" if kind == "jumble"
                       else "sa" if "answerText" in spec else "mcq"),
             "topic": spec["topic"],
-            "difficulty": "medium",
+            # Difficulty is assigned by position within a block, not declared
+            # per section. The real verbal section is graded easy to moderate
+            # in every post-exam analysis since 2022, and this paper is meant to
+            # sit a notch above that -- which it could not do while every item
+            # was labelled Moderate and none was Hard.
+            #
+            #   a reading passage  first two accessible, next two inferential,
+            #                      last two the ones that separate candidates
+            #   conversation       the two questions on what a speaker is doing
+            #                      rather than saying are the hard ones
+            #   word blocks        easy to moderate, never hard
+            "difficulty": _difficulty(spec, kind),
             "prompt": spec["prompt"],
-            **({"passage": spec["passage"]} if "passage" in spec else {}),
+            **(({"passage": spec["passage"]} if "passage" in spec else {})),
             **({"options": list(spec["options"]), "answer": spec["answer"]}
                if "options" in spec else {"answerText": spec["answerText"]}),
             "explanation": spec["explanation"],
@@ -1225,12 +1287,32 @@ def build_varc(paper: int) -> list[dict]:
             "trap": spec["trap"],
         })
 
-    # 12 RC + 7 vocabulary + 5 error + 4 completion + 6 multi-blank
-    # + 6 conversation + 5 jumbles = 45.
-    for spec in rc:
-        add("rc", spec, 0)
-    for spec in vocab:
-        add("vocab", spec, 0)
+    # Two passages of six, not three. The 2026 paper is listed as "RC 18" by
+    # some analyses and "RC 12 + Conversation Analysis 6" by the question-by-
+    # question tagging; those are the same paper. The third six-question block
+    # is the Nile conversation transcript, which is not a reading passage and is
+    # built separately below. Printing 18 RC plus 6 conversation would make the
+    # section 51 items.
+    assert len(rc) >= 12, len(rc)
+    for pos, spec in enumerate(rc[:12]):
+        add("rc", dict(spec, _pos=pos))
+    # The paper's twelve word items are 3 phrasal verbs + 3 idioms + 6 fillers.
+    # The written `vocab` list (seven single blanks) is kept in the module for
+    # reference but is not printed: it would make the block nineteen items long
+    # and push the fillers, which the paper asks every year, out of the paper.
+    for pos, spec in enumerate(phrasal):
+        add("vocab", dict(spec, topic="Phrasal Verbs", _pos=pos))
+    for pos, spec in enumerate(idioms):
+        add("vocab", dict(spec, topic="Idioms", _pos=pos + 1))
+    # The 12-item word block is 5 single blanks + 3 phrasal verbs + 3 idioms +
+    # 1 completion, so the written completion block supplies four and the
+    # fifth comes from varc_words. (The paper's own split names the fillers as
+    # part of vocabulary; what matters is that the block totals twelve.)
+    # 2026 asks four para-completion items, not five; the fifth slot went to
+    # the conversation block.
+    extra_completions = list(completion)
+    for pos, spec in enumerate(extra_completions):
+        add("completion", dict(spec, topic="Paragraph Completion", _pos=pos))
     for spec in errors:
         # Error correction, in this app's house style (see fl3-va-xx): the
         # numbered sentence belongs in the PROMPT and the four options are the
@@ -1264,18 +1346,47 @@ def build_varc(paper: int) -> list[dict]:
         else:
             spec["options"] = [key_label, "(e) No error"] + parts[:2]
         spec["answer"] = 0
-        add("error", spec, 0)
-    for spec in completion:
-        add("completion", spec, 0)
-    for spec in multi:
-        add("multi", spec, 0)
-    for spec in conv:
-        spec = dict(spec, passage=conv_text)
-        add("conv", spec, 0)
+        add("error", spec)
+    # 2026 asks seven sentence-completion items. Six are written as multi-blank
+    # fillers; the seventh is the first of the single-blank in-context items,
+    # which the earlier build held back unused.
+    fillers = list(multi) + [dict(vocab[0], topic="Sentence Completion")]
+    for spec in fillers[:7]:
+        # The 2026 paper asks seven sentence-completion items, not six: the
+        # block was counted as "10-11" by some analyses and tagged 7 question
+        # by question. Seven is the tagged figure, so seven are printed.
+        add("multi", dict(spec, topic="Sentence Completion"))
     for spec in jumbles:
-        add("jumble", spec, 0)
+        add("jumble", dict(spec, topic="Para Jumbles"))
+
+    # The 2026 conversation-analysis block: six questions on one transcript.
+    # Without it the paper is short a whole item type that has now run for two
+    # consecutive years, and the RC block takes the six questions instead,
+    # which is why the block split read 18/5/5/5/6/3/3 rather than the paper's.
+    import varc_conversation as CONV
+    for pos, spec in enumerate(CONV.conversation_nodes(paper)[1]):
+        add("conversation", dict(spec, _pos=pos))
 
     assert len(items) == 45, len(items)
+    by_topic: dict[str, int] = {}
+    for item in items:
+        by_topic[item["topic"]] = by_topic.get(item["topic"], 0) + 1
+
+    # The published 2026 block split, asserted so it cannot drift again.
+    WANT = {
+        "Reading Comprehension": 12,
+        "Sentence Completion": 7,
+        "Phrasal Verbs": 3,
+        "Idioms": 3,
+        "Conversation Analysis": 6,
+        "Error Correction": 5,
+        "Para Jumbles": 5,
+        "Paragraph Completion": 4,
+    }
+    for topic, n in WANT.items():
+        got = by_topic.get(topic, 0)
+        assert got == n, (topic, got, n, by_topic)
+    assert sum(by_topic.values()) == 45, by_topic
     return items
 
 
@@ -1285,5 +1396,5 @@ if __name__ == "__main__":
         items = build_varc(paper)
         c = Counter(i["topic"] for i in items)
         print(f"paper {paper}: {len(items)} VARC")
-        for k, v in c.items():
+        for k, v in c.most_common():
             print(f"   {v:3d}  {k}")

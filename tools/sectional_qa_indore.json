@@ -239,28 +239,28 @@
           "id": "sec-qa-m1-q09",
           "topic": "Arithmetic",
           "qtype": "mcq",
-          "prompt": "The population of a town is now 92% of what it will be next year. If next year's figure is expected to be 15% higher than today, by what percent must today's figure be the reference? Choose the statement that is exactly true.",
+          "prompt": "A town's population grows by 15% each year. Today's figure is 92% of what next year's will be, and next year's figure is projected at ₹138,000. What is the population today?",
           "options": [
-            "Today's figure is 80% of next year's",
-            "Today's figure is 85% of next year's",
-            "Today's figure is 77% of next year's",
-            "Today's figure is 92% of next year's"
+            "₹126,960",
+            "₹120,000",
+            "₹11,040",
+            "₹158,700"
           ],
           "answer": 0,
-          "explanation": "Read the sentence literally: today = 92% of next year. No calculation is needed at all, and 15% is a distractor describing the growth in the other direction.",
+          "explanation": "Today's figure is 92% of next year's, so multiply next year's figure by 0.92: ₹138,000 × 0.92 = ₹126,960. The 15% growth rate is not used at all, because the ratio between the two years is already stated.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
             "Arithmetic"
           ],
-          "shortcut": "When a question already states the ratio as a percentage of a named base, believe it and stop — that is the whole test.",
-          "trap": "Dividing 92 by 1.15 gives 8000%, which answers a different question: what today is as a percentage of *today's* growth. The prompt names next year's figure as the base."
+          "shortcut": "When a percentage-of-a-named-base is given, multiply by it directly; the growth rate belongs to a different question.",
+          "trap": "Dividing ₹138,000 by 1.15 gives ₹120,000, which would be right only if today's figure were the base and next year's the result. The prompt makes next year's figure the base."
         },
         {
           "id": "sec-qa-m1-q10",
           "topic": "Arithmetic",
           "qtype": "mcq",
-          "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B. Working together, in how many days will they finish it?",
+          "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B, so A alone would finish it in half the time. Working together, in how many days will they finish it?",
           "options": [
             "8 days",
             "9 days",
@@ -268,7 +268,7 @@
             "12 days"
           ],
           "answer": 0,
-          "explanation": "A is 1.5 times as efficient, so A needs 24 × 2/3 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
+          "explanation": "Twice as efficient means half the time, so A needs 24 ÷ 2 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
@@ -533,7 +533,7 @@
           "id": "sec-qa-m1-q23",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The midpoint of the segment joining (2, 3) and (8, 11) lies on the line x + y = k. What is k?",
+          "prompt": "A surveyor marks two boundary posts at (2, 3) and (8, 11) on a site plan, and a fence post must go exactly halfway between them. That midpoint also has to sit on a service line drawn as x + y = k. What is k?",
           "options": [
             "12",
             "24",
@@ -1101,7 +1101,7 @@
           "id": "sec-qa-m2-q17",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The side of a square is 10 cm. What is the square of its diagonal, in cm²?",
+          "prompt": "A tiler cutting a square slab measures one side as 10 cm and needs the square of the slab's diagonal, in cm², to size the diagonal cut. What is that value?",
           "options": [
             "200",
             "100",
@@ -1332,7 +1332,7 @@
           "id": "sec-qa-m2-q28",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:",
+          "prompt": "The three angles of a triangular plot are in the ratio 2 : 3 : 4 and the surveyor must mark the largest one. How many degrees is it?",
           "options": [
             "72°",
             "60°",
@@ -2153,7 +2153,7 @@
           "id": "sec-qa-m4-q01",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "In a triangle the sides are 7 cm, 24 cm and 25 cm. The area of the triangle is:",
+          "prompt": "A surveyor records the three sides of a triangular plot as 7 cm, 24 cm and 25 cm on a scale drawing and needs its area to price the turf. What is the area of the triangle?",
           "options": [
             "96 cm²",
             "84 cm²",
@@ -2174,7 +2174,7 @@
           "id": "sec-qa-m4-q02",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The circumference of a circle is 44 cm. Its area, in cm², is: (take π = 22/7)",
+          "prompt": "A circular flowerbed is edged with 44 cm of border in a model, and its area must be worked out to order soil. Taking π as 22/7, what is the area in cm²?",
           "options": [
             "154",
             "44",
@@ -2195,7 +2195,7 @@
           "id": "sec-qa-m4-q03",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The diagonal of a cube is 6√3 cm. Its total surface area is:",
+          "prompt": "A cube-shaped crate is to be painted on all six faces. Its space diagonal is 6√3 cm. What is the total surface area to be painted?",
           "options": [
             "108 cm²",
             "144 cm²",
@@ -2216,7 +2216,7 @@
           "id": "sec-qa-m4-q04",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "A cone has radius 7 cm and height 24 cm. Its slant height is:",
+          "prompt": "A conical tent has base radius 7 cm in a scale model and height 24 cm. The canvas is cut to follow the slant edge rather than the vertical. What is the slant height?",
           "options": [
             "24 cm",
             "17 cm",
@@ -2237,7 +2237,7 @@
           "id": "sec-qa-m4-q05",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The volume of a cylinder of radius 7 cm and height 10 cm, in cm³, is: (π = 22/7)",
+          "prompt": "A water drum is a cylinder of radius 7 cm and height 10 cm. A supplier quotes its capacity in cm³ and asks you to confirm the figure before the order is placed. Using π = 22/7, what is the volume in cm³?",
           "options": [
             "220",
             "1540",
@@ -2258,7 +2258,7 @@
           "id": "sec-qa-m4-q06",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The sum of the interior angles of a regular hexagon is:",
+          "prompt": "A hexagonal paving slab is laid in a garden and each of its corners is to be trimmed with edging strip. What is the sum of its six interior angles, and what is each interior angle of the regular hexagon?",
           "options": [
             "720°",
             "360°",
@@ -2279,7 +2279,7 @@
           "id": "sec-qa-m4-q07",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "Two circles of radii 8 cm and 3 cm touch externally. The distance between their centres is:",
+          "prompt": "Two circular gears of radii 8 cm and 3 cm are mounted so that their rims just touch externally, with no overlap and no gap. What distance must their centres be set apart on the mounting plate?",
           "options": [
             "5 cm",
             "24 cm",
@@ -2300,22 +2300,22 @@
           "id": "sec-qa-m4-q08",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The radius of a circle is doubled. Its area becomes:",
+          "prompt": "A circular lawn of radius 7 m is to be re-turfed. The gardener proposes doubling the radius, and the supplier prices turf by area. By what factor does the quantity of turf required change, and what is the new area if π is taken as 22/7?",
           "options": [
-            "3 times",
-            "8 times",
-            "4 times",
-            "2 times"
+            "4 times, giving 308 m²",
+            "8 times, giving 1,232 m²",
+            "4 times, giving 616 m²",
+            "2 times, giving 308 m²"
           ],
           "answer": 2,
-          "explanation": "Area = πr², so doubling r multiplies the area by 2² = 4.",
+          "explanation": "Area = πr², so doubling r multiplies the area by 2² = 4. The original area is (22/7) × 49 = 154 m², and four times that is 616 m².",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
             "Geometry"
           ],
-          "shortcut": "Any linear scale factor k scales area by k² — no calculation needed.",
-          "trap": "Answering 2 times applies the linear scaling to an area; areas grow as the square of the scale."
+          "shortcut": "Any linear scale factor k scales area by k² — no calculation needed for the factor itself, only for the final figure.",
+          "trap": "Answering 2 times applies the linear scaling to an area; areas grow as the square of the scale. 308 m² doubles the area instead of quadrupling it, which is the same error in figures."
         },
         {
           "id": "sec-qa-m4-q09",
@@ -2342,7 +2342,7 @@
           "id": "sec-qa-m4-q10",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The diagonals of a rhombus are 10 cm and 24 cm. Its perimeter is:",
+          "prompt": "A kite-shaped garden bed is a rhombus whose diagonals measure 10 cm and 24 cm in a plan drawing. A border is to run round all four sides. What is the perimeter?",
           "options": [
             "48 cm",
             "52 cm",
@@ -2363,7 +2363,7 @@
           "id": "sec-qa-m4-q11",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "A square and an equilateral triangle stand on the same base. The ratio of their areas is:",
+          "prompt": "A square and an equilateral triangle stand on exactly the same base, one of them a lawn and the other a flower bed sharing that edge. The ratio of their areas is:",
           "options": [
             "4 : √3",
             "1 : 1",
@@ -2678,22 +2678,22 @@
           "id": "sec-qa-m4-q26",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The area of an equilateral triangle of side 6 cm is:",
+          "prompt": "A decorative equilateral triangle of side 6 cm is to be cut from a larger sheet and then edged with ribbon along all three sides. The area of the triangle and the length of ribbon needed are:",
           "options": [
-            "36√3 cm²",
-            "9 cm²",
-            "9√3 cm²",
-            "18√3 cm²"
+            "36√3 cm² and 12 cm",
+            "9 cm² and 18 cm",
+            "9√3 cm² and 18 cm",
+            "18√3 cm² and 18 cm"
           ],
           "answer": 2,
-          "explanation": "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm².",
+          "explanation": "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm², and the perimeter, which is what the ribbon follows, is 3 × 6 = 18 cm.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
             "Geometry"
           ],
-          "shortcut": "The formula is (√3/4)a² — square the side first, then take a quarter.",
-          "trap": "Answering 36√3 omits the /4, and 18√3 halves instead of quartering."
+          "shortcut": "The formula is (√3/4)a² — square the side first, then take a quarter. The ribbon is a perimeter, so it is 3a, not the area.",
+          "trap": "Answering 36√3 omits the /4, and 18√3 halves instead of quartering. 12 cm takes the perimeter of a square of side 3 rather than of a triangle of side 6."
         },
         {
           "id": "sec-qa-m4-q27",
@@ -3372,7 +3372,7 @@
           "id": "sec-qa-m5-q26",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The perimeter of a rectangle is 40 cm and its length is 12 cm. Its area is:",
+          "prompt": "A rectangular notice board has perimeter 40 cm and length 12 cm, and the school needs the area to price the backing sheet. What is its area?",
           "options": [
             "80 cm²",
             "96 cm²",
@@ -3393,7 +3393,7 @@
           "id": "sec-qa-m5-q27",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The volume of a sphere of radius 3 cm, in cm³, is: (π = 3.14)",
+          "prompt": "A spherical steel ball bearing has radius 3 cm and steel costs by volume. Taking π as 3.14, what is the volume of one bearing in cm³?",
           "options": [
             "113.04",
             "37.68",
@@ -3414,7 +3414,7 @@
           "id": "sec-qa-m5-q28",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "In a cyclic quadrilateral, one angle is 80°. The angle opposite to it is:",
+          "prompt": "A plot is a cyclic quadrilateral, meaning its four corners lie on one circle. One of its angles measures 80°. What is the angle opposite that one?",
           "options": [
             "80°",
             "90°",
@@ -3940,7 +3940,7 @@
           "id": "sec-qa-m6-q20",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The angle between the hands of a clock at 3:30 is:",
+          "prompt": "A wall clock has hour and minute hands of different lengths, and its face is being set for a photograph. What is the smaller angle between the two hands at 3:30?",
           "options": [
             "60°",
             "85°",
@@ -3961,7 +3961,7 @@
           "id": "sec-qa-m6-q21",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The number of sides of a regular polygon whose each interior angle is 144° is:",
+          "prompt": "A garden gazebo is built with a regular polygonal base, and the joiner reports that every interior corner measures 144°. Before cutting the panels, how many sides does the base have?",
           "options": [
             "9",
             "10",
@@ -3982,7 +3982,7 @@
           "id": "sec-qa-m6-q22",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The length of the longest side of a right triangle with legs 5 cm and 12 cm is:",
+          "prompt": "A right-angled brace has its two shorter members cut to 5 cm and 12 cm and is then fixed across a gap at the corner. What length must the longest side, the brace itself, be cut to?",
           "options": [
             "13 cm",
             "17 cm",
@@ -4024,7 +4024,7 @@
           "id": "sec-qa-m6-q24",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The area of a triangle with base 12 cm and height 7 cm is:",
+          "prompt": "A triangular pennant has base 12 cm and height 7 cm, and the fabric is priced by area. What area of fabric does one pennant need?",
           "options": [
             "19 cm²",
             "21 cm²",

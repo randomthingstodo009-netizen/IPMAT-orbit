@@ -175,16 +175,38 @@ def _has_source_sentence(prompt: str) -> bool:
         len(re.findall(r"[A-Za-z]+", prompt)) > 14
 
 
+def _instruction_text(prompt: str) -> str:
+    """The part of a prompt that is instruction, not the material to work on.
+
+    A para-jumble prints six numbered sentences followed by one line asking
+    for their order. Those sentences are the question's content, and a sentence
+    that happens to contain "define" -- 'The two properties that define the
+    category are technological' -- was being read as the prompt asking for a
+    definition, which failed the build on an item that is a perfectly good
+    jumble. Anything from the first numbered line onward is material.
+    """
+    # Keep the lines that are not numbered material. The instruction can sit
+    # before the sentences or after them, and in a jumble it sits after, so
+    # collecting only the lines up to the first numbered one returned the whole
+    # prompt and the marker still matched.
+    kept = [ln for ln in prompt.splitlines()
+            if not re.match(r"^\s*\d+[.)]\s", ln)]
+    return "\n".join(kept)
+
+
 def format_flags(item: dict) -> list[str]:
     prompt = item["prompt"]
     text = prompt.lower().strip()
+    # Drill markers describe what the prompt asks the candidate to do, so they
+    # are matched against the instruction only.
+    instruction = _instruction_text(prompt).lower()
     flags = []
 
     for pattern, why in NO_TASK_MARKERS:
         if re.search(pattern, text) and not _has_source_sentence(prompt):
             flags.append(why)
     for pattern, why in DRILL_MARKERS:
-        if re.search(pattern, text):
+        if re.search(pattern, instruction):
             flags.append(why)
 
     if re.search(r"\b(?:hence|so|therefore)\s+the\s+answer\s+is\b", text) or \

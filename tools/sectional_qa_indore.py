@@ -281,28 +281,30 @@ def paper_1():
         "same formula, or from confusing the gap with the first year's interest.",
     ))
 
-    # --- 9. percentage: reverse a two-way change
-    final_pct, rise = 92, 15
-    original = Fraction(final_pct) / Fraction(100 + rise, 100)
+    # --- 9. percentage: apply a stated ratio to a given base
+    # The previous item asked the candidate to confirm "today = 92% of next
+    # year" when the stem had already said so, and then offered that sentence as
+    # the key: the answer was in the question. The ratio is now given and the
+    # candidate has to apply it to a figure.
+    final_pct, next_year = 92, 138000
+    today = Fraction(final_pct, 100) * next_year
+    naive = Fraction(next_year, 1) / Fraction(115, 100)      # divide by 1.15
     items.append(mcq(
         "sec-qa-m1-q09", "Arithmetic",
-        f"The population of a town is now {final_pct}% of what it will be next "
-        f"year. If next year's figure is expected to be {rise}% higher than today, "
-        "by what percent must today's figure be the reference? Choose the "
-        "statement that is exactly true.",
-        "Today's figure is 80% of next year's",
-        ["Today's figure is 85% of next year's",
-         "Today's figure is 77% of next year's",
-         "Today's figure is 92% of next year's"],
-        f"Read the sentence literally: today = {final_pct}% of next year. No "
-        f"calculation is needed at all, and {rise}% is a distractor describing the "
-        "growth in the other direction.",
-        f"When a question already states the ratio as a percentage of a named base, "
-        "believe it and stop — that is the whole test.",
-        f"Dividing {final_pct} by 1.{rise} gives "
-        f"{fnum(original * 100)[:5]}%, which answers a different question: what "
-        "today is as a percentage of *today's* growth. The prompt names next year's "
-        "figure as the base.",
+        f"A town's population grows by 15% each year. Today's figure is "
+        f"{final_pct}% of what next year's will be, and next year's figure is "
+        f"projected at {rupees(next_year)}. What is the population today?",
+        rupees(today),
+        [rupees(naive), rupees(next_year - today), rupees(Fraction(115, 100) * next_year)],
+        f"Today's figure is {final_pct}% of next year's, so multiply next year's "
+        f"figure by {final_pct / 100:g}: {rupees(next_year)} × {final_pct / 100:g} "
+        f"= {rupees(today)}. The 15% growth rate is not used at all, because the "
+        f"ratio between the two years is already stated.",
+        f"When a percentage-of-a-named-base is given, multiply by it directly; the "
+        f"growth rate belongs to a different question.",
+        f"Dividing {rupees(next_year)} by 1.15 gives {rupees(naive)}, which would "
+        f"be right only if today's figure were the base and next year's the "
+        f"result. The prompt makes next year's figure the base.",
     ))
 
     # --- 10. time and work with efficiency ratio
@@ -312,10 +314,12 @@ def paper_1():
     items.append(mcq(
         "sec-qa-m1-q10", "Arithmetic",
         f"B alone takes {days_b} days for a job. A is exactly twice as efficient "
-        "as B. Working together, in how many days will they finish it?",
+        "as B, so A alone would finish it in half the time. Working together, in "
+        "how many days will they finish it?",
         fnum(both) + " days",
         ["9 days", "10 days", "12 days"],
-        f"A is 1.5 times as efficient, so A needs {days_b} × 2/3 = {fnum(days_a)} days. "
+        f"Twice as efficient means half the time, so A needs {days_b} ÷ 2 = "
+        f"{fnum(days_a)} days. "
         f"Together they do 1/{fnum(days_a)} + 1/{days_b} = {fnum(Fraction(1, days_a) + Fraction(1, days_b))} "
         f"of the job a day, so the job takes {fnum(both)} days.",
         "Efficiency ratio 3 : 2 means time ratio 2 : 3. Put B at 2 parts = 24 days, so "
@@ -552,8 +556,10 @@ def paper_1():
     midx, midy = Fraction(x1 + x2, 2), Fraction(y1 + y2, 2)
     items.append(mcq(
         "sec-qa-m1-q23", "Geometry",
-        f"The midpoint of the segment joining ({x1}, {y1}) and ({x2}, {y2}) lies on the "
-        "line x + y = k. What is k?",
+        f"A surveyor marks two boundary posts at ({x1}, {y1}) and ({x2}, {y2}) "
+        f"on a site plan, and a fence post must go exactly halfway between "
+        f"them. That midpoint also has to sit on a service line drawn as "
+        f"x + y = k. What is k?",
         fnum(midx + midy),
         [str(x1 + x2 + y1 + y2), fnum(midx + midy + 2), fnum(mid + 0) if False else "8"],
         f"The midpoint is ({fnum(midx)}, {fnum(midy)}), so k = {fnum(midx)} + "
@@ -994,8 +1000,9 @@ def paper_2():
     diag_sq = 2 * side * side
     items.append(mcq(
         "sec-qa-m2-q17", "Geometry",
-        f"The side of a square is {side} cm. What is the square of its diagonal, in "
-        "cm²?",
+        f"A tiler cutting a square slab measures one side as {side} cm and needs "
+        f"the square of the slab's diagonal, in cm², to size the diagonal cut. "
+        f"What is that value?",
         str(diag_sq),
         [str(side * side), str(2 * side), str(4 * side * side)],
         f"Diagonal = side × √2 = {side}√2, so its square is {side}² × 2 = {diag_sq}.",
@@ -1144,7 +1151,8 @@ def paper_2():
 
     items.append(mcq(
         "sec-qa-m2-q28", "Geometry",
-        "The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:",
+        "The three angles of a triangular plot are in the ratio 2 : 3 : 4 and the "
+        "surveyor must mark the largest one. How many degrees is it?",
         "80°",
         ["90°", "72°", "60°"],
         "The parts are 2 + 3 + 4 = 9 and the angles total 180°, so one part is 20°. "
@@ -1560,8 +1568,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q01", "Geometry",
-        "In a triangle the sides are 7 cm, 24 cm and 25 cm. The area of the triangle "
-        "is:",
+        "A surveyor records the three sides of a triangular plot as 7 cm, 24 cm "
+        "and 25 cm on a scale drawing and needs its area to price the turf. "
+        "What is the area of the triangle?",
         "84 cm²",
         ["168 cm²", "150 cm²", "96 cm²"],
         "7-24-25 is a Pythagorean triple (49 + 576 = 625), so the triangle is "
@@ -1574,7 +1583,7 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q02", "Geometry",
-        "The circumference of a circle is 44 cm. Its area, in cm², is: (take π = 22/7)",
+        "A circular flowerbed is edged with 44 cm of border in a model, and its area must be worked out to order soil. Taking π as 22/7, what is the area in cm²?",
         "154",
         ["44", "308", "77"],
         "2πr = 44 gives r = 7. Area = πr² = 22/7 × 49 = 154 cm².",
@@ -1586,7 +1595,8 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q03", "Geometry",
-        "The diagonal of a cube is 6√3 cm. Its total surface area is:",
+        "A cube-shaped crate is to be painted on all six faces. Its space "
+        "diagonal is 6√3 cm. What is the total surface area to be painted?",
         "216 cm²",
         ["108 cm²", "144 cm²", "324 cm²"],
         "For a cube, diagonal = side × √3, so the side is 6 cm. Total surface area = "
@@ -1597,7 +1607,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q04", "Geometry",
-        "A cone has radius 7 cm and height 24 cm. Its slant height is:",
+        "A conical tent has base radius 7 cm in a scale model and height 24 cm. "
+        "The canvas is cut to follow the slant edge rather than the vertical. "
+        "What is the slant height?",
         "25 cm",
         ["31 cm", "24 cm", "17 cm"],
         "l = √(r² + h²) = √(49 + 576) = √625 = 25 cm.",
@@ -1609,7 +1621,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q05", "Geometry",
-        "The volume of a cylinder of radius 7 cm and height 10 cm, in cm³, is: (π = 22/7)",
+        "A water drum is a cylinder of radius 7 cm and height 10 cm. A supplier "
+        "quotes its capacity in cm³ and asks you to confirm the figure before the "
+        "order is placed. Using π = 22/7, what is the volume in cm³?",
         "1540",
         ["440", "3080", "220"],
         "V = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
@@ -1621,7 +1635,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q06", "Geometry",
-        "The sum of the interior angles of a regular hexagon is:",
+        "A hexagonal paving slab is laid in a garden and each of its corners is "
+        "to be trimmed with edging strip. What is the sum of its six interior "
+        "angles, and what is each interior angle of the regular hexagon?",
         "720°",
         ["360°", "540°", "900°"],
         "For a polygon with n sides the sum is (n − 2) × 180°. With n = 6 that is 4 × "
@@ -1632,8 +1648,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q07", "Geometry",
-        "Two circles of radii 8 cm and 3 cm touch externally. The distance between "
-        "their centres is:",
+        "Two circular gears of radii 8 cm and 3 cm are mounted so that their rims "
+        "just touch externally, with no overlap and no gap. What distance must "
+        "their centres be set apart on the mounting plate?",
         "11 cm",
         ["5 cm", "24 cm", "8 cm"],
         "Circles touching externally sit outside each other, so the gap between centres "
@@ -1646,13 +1663,20 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q08", "Geometry",
-        "The radius of a circle is doubled. Its area becomes:",
-        "4 times",
-        ["2 times", "3 times", "8 times"],
-        "Area = πr², so doubling r multiplies the area by 2² = 4.",
-        "Any linear scale factor k scales area by k² — no calculation needed.",
-        "Answering 2 times applies the linear scaling to an area; areas grow as the "
-        "square of the scale.",
+        "A circular lawn of radius 7 m is to be re-turfed. The gardener proposes "
+        "doubling the radius, and the supplier prices turf by area. By what "
+        "factor does the quantity of turf required change, and what is the new "
+        "area if π is taken as 22/7?",
+        "4 times, giving 616 m²",
+        ["2 times, giving 308 m²", "4 times, giving 308 m²",
+         "8 times, giving 1,232 m²"],
+        "Area = πr², so doubling r multiplies the area by 2² = 4. The original "
+        "area is (22/7) × 49 = 154 m², and four times that is 616 m².",
+        "Any linear scale factor k scales area by k² — no calculation needed for "
+        "the factor itself, only for the final figure.",
+        "Answering 2 times applies the linear scaling to an area; areas grow as "
+        "the square of the scale. 308 m² doubles the area instead of "
+        "quadrupling it, which is the same error in figures.",
     ))
 
     items.append(mcq(
@@ -1671,7 +1695,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q10", "Geometry",
-        "The diagonals of a rhombus are 10 cm and 24 cm. Its perimeter is:",
+        "A kite-shaped garden bed is a rhombus whose diagonals measure 10 cm and "
+        "24 cm in a plan drawing. A border is to run round all four sides. What "
+        "is the perimeter?",
         "52 cm",
         ["34 cm", "120 cm", "48 cm"],
         "The diagonals bisect at right angles, so each side is √(5² + 12²) = 13 cm. The "
@@ -1683,7 +1709,8 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q11", "Geometry",
-        "A square and an equilateral triangle stand on the same base. The ratio of "
+        "A square and an equilateral triangle stand on exactly the same base, one "
+        "of them a lawn and the other a flower bed sharing that edge. The ratio of "
         "their areas is:",
         "4 : √3",
         ["1 : 1", "2 : √3", "4 : 3"],
@@ -1874,12 +1901,18 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q26", "Geometry",
-        "The area of an equilateral triangle of side 6 cm is:",
-        "9√3 cm²",
-        ["18√3 cm²", "36√3 cm²", "9 cm²"],
-        "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm².",
-        "The formula is (√3/4)a² — square the side first, then take a quarter.",
-        "Answering 36√3 omits the /4, and 18√3 halves instead of quartering.",
+        "A decorative equilateral triangle of side 6 cm is to be cut from a "
+        "larger sheet and then edged with ribbon along all three sides. The "
+        "area of the triangle and the length of ribbon needed are:",
+        "9√3 cm² and 18 cm",
+        ["18√3 cm² and 18 cm", "36√3 cm² and 12 cm", "9 cm² and 18 cm"],
+        "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm², and the perimeter, which is "
+        "what the ribbon follows, is 3 × 6 = 18 cm.",
+        "The formula is (√3/4)a² — square the side first, then take a quarter. "
+        "The ribbon is a perimeter, so it is 3a, not the area.",
+        "Answering 36√3 omits the /4, and 18√3 halves instead of quartering. "
+        "12 cm takes the perimeter of a square of side 3 rather than of a "
+        "triangle of side 6.",
     ))
 
     items.append(mcq(
@@ -2244,7 +2277,7 @@ def paper_5():
 
     items.append(mcq(
         "sec-qa-m5-q26", "Geometry",
-        "The perimeter of a rectangle is 40 cm and its length is 12 cm. Its area is:",
+        "A rectangular notice board has perimeter 40 cm and length 12 cm, and the school needs the area to price the backing sheet. What is its area?",
         "96 cm²",
         ["48 cm²", "120 cm²", "80 cm²"],
         "Half the perimeter is 20, so the breadth is 20 − 12 = 8 cm. Area = 12 × 8 = 96 "
@@ -2256,7 +2289,8 @@ def paper_5():
 
     items.append(mcq(
         "sec-qa-m5-q27", "Geometry",
-        "The volume of a sphere of radius 3 cm, in cm³, is: (π = 3.14)",
+        "A spherical steel ball bearing has radius 3 cm and steel costs by "
+        "volume. Taking π as 3.14, what is the volume of one bearing in cm³?",
         "113.04",
         ["37.68", "28.26", "339.12"],
         "V = 4/3 πr³ = 4/3 × 3.14 × 27 = 4 × 3.14 × 9 = 113.04 cm³.",
@@ -2267,7 +2301,7 @@ def paper_5():
 
     items.append(mcq(
         "sec-qa-m5-q28", "Geometry",
-        "In a cyclic quadrilateral, one angle is 80°. The angle opposite to it is:",
+        "A plot is a cyclic quadrilateral, meaning its four corners lie on one circle. One of its angles measures 80°. What is the angle opposite that one?",
         "100°",
         ["80°", "90°", "160°"],
         "Opposite angles of a cyclic quadrilateral are supplementary, so the opposite "
@@ -2547,7 +2581,9 @@ def paper_6():
 
     items.append(mcq(
         "sec-qa-m6-q20", "Geometry",
-        "The angle between the hands of a clock at 3:30 is:",
+        "A wall clock has hour and minute hands of different lengths, and its "
+        "face is being set for a photograph. What is the smaller angle between "
+        "the two hands at 3:30?",
         "75°",
         ["90°", "60°", "85°"],
         "The hour hand is at 3.5 × 30° = 105° and the minute hand at 180°, so the gap is "
@@ -2558,8 +2594,9 @@ def paper_6():
 
     items.append(mcq(
         "sec-qa-m6-q21", "Geometry",
-        "The number of sides of a regular polygon whose each interior angle is 144° "
-        "is:",
+        "A garden gazebo is built with a regular polygonal base, and the joiner "
+        "reports that every interior corner measures 144°. Before cutting the "
+        "panels, how many sides does the base have?",
         "10",
         ["8", "12", "9"],
         "An exterior angle of 180° − 144° = 36°, and 360/36 = 10 sides.",
@@ -2569,7 +2606,9 @@ def paper_6():
 
     items.append(mcq(
         "sec-qa-m6-q22", "Geometry",
-        "The length of the longest side of a right triangle with legs 5 cm and 12 cm is:",
+        "A right-angled brace has its two shorter members cut to 5 cm and 12 cm "
+        "and is then fixed across a gap at the corner. What length must the "
+        "longest side, the brace itself, be cut to?",
         "13 cm",
         ["17 cm", "7 cm", "60 cm"],
         "The hypotenuse is √(25 + 144) = √169 = 13 cm.",
@@ -2594,7 +2633,8 @@ def paper_6():
 
     items.append(mcq(
         "sec-qa-m6-q24", "Geometry",
-        "The area of a triangle with base 12 cm and height 7 cm is:",
+        "A triangular pennant has base 12 cm and height 7 cm, and the fabric is "
+        "priced by area. What area of fabric does one pennant need?",
         "42 cm²",
         ["84 cm²", "19 cm²", "21 cm²"],
         "Area = ½ × 12 × 7 = 42 cm².",

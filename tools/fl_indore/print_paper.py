@@ -5,8 +5,8 @@ something a student can print, mark with a pen, and check against a key without
 a browser. These files are generated from src/mock-data.js, so they cannot drift
 from what the app serves.
 
-    python3 tools/fl_indore/print_paper.py            # both papers
-    python3 tools/fl_indore/print_paper.py indore-exam-03
+    python3 tools/fl_indore/print_paper.py            # every shipped mock
+    python3 tools/fl_indore/print_paper.py indore-exam-05
 
 Output lands in papers/ as one question paper and one answer key per mock.
 """
@@ -24,8 +24,9 @@ OUT = ROOT / "papers"
 # are gone from papers/ as well: a printed copy of a retired paper would outlive
 # the decision to retire it.
 PAPERS = {
-    "indore-exam-04": ("ipmat-indore-exam-04", "Exam Mock 02"),
-    "indore-exam-03": ("ipmat-indore-exam-03", "Exam Mock 01"),
+    "indore-exam-07": ("ipmat-indore-exam-07", "Exam Mock 05"),
+    "indore-exam-06": ("ipmat-indore-exam-06", "Exam Mock 04"),
+    "indore-exam-05": ("ipmat-indore-exam-05", "Exam Mock 03"),
 }
 
 # key, heading, count line, marking line
