@@ -114,17 +114,23 @@ def check_row(bank):
         return [f"roh2 row: {len(sols)} solutions, expected 1"]
     ring, s = sols[0]
     at = lambda i: ring[i - 1]  # noqa: E731
-    # roh2-lr-12..15 were overwritten by critical-reasoning items that kept the
-    # seating question ids but not the seating passage, so this check compared a
-    # seating key against an argument question and reported a mismatch that was
-    # really a missing question. The four are seating questions again, and the
-    # expectations below follow the solved row ('I O K L N J H M').
+    # The seating items now live under the ids the logic repair pass assigns
+    # them (rohtak-05-logic-seating-N), because that pass rebuilds the set from
+    # the verified row every time it runs. They were briefly at roh2-lr-11..15,
+    # where a rebuild that could not recognise them overwrote four of the five
+    # with critical-reasoning items while keeping the seating ids. The check
+    # follows the ids the paper actually uses, and the expectations follow the
+    # solved row ('I O K L N J H M'):
+    #
+    #   1 extreme right end            -> M
+    #   2 how many between I and M     -> 6
+    #   3 who is exactly between L, J  -> N
+    #   4 the two extreme ends         -> I and M
     expect = {
-        "roh2-lr-11": at(8),                              # extreme right
-        "roh2-lr-12": at(4),                              # right of K
-        "roh2-lr-13": str(s["M"] - s["I"] - 1),           # between I and M
-        "roh2-lr-14": at(5),                              # between L and J
-        "roh2-lr-15": f"{at(1)} and {at(8)}",             # the two ends
+        "rohtak-05-logic-seating-1": at(8),
+        "rohtak-05-logic-seating-2": str(s["M"] - s["I"] - 1),
+        "rohtak-05-logic-seating-3": at(5),
+        "rohtak-05-logic-seating-4": f"{at(1)} and {at(8)}",
     }
     return compare(bank, expect, marker='Eight students')
 

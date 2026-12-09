@@ -26,93 +26,7 @@ FIXES = {
     # an all-face-the-centre puzzle with a unique solution; seats 1..8 clockwise
     # are P U T R Q V W S.
     # ================================================================== #
-    "roh2-lr-01": {
-        "passage": (
-            "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n"
-            "• T sits exactly opposite W.\n"
-            "• V sits immediately clockwise from Q.\n"
-            "• Q sits immediately clockwise from R.\n"
-            "• P sits third counter-clockwise from R.\n"
-            "• U sits third clockwise from W.\n"
-        ),
-        "prompt": "Who sits exactly opposite P?",
-        "options": ["Q", "W", "T", "S"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="Number the seats and walk the ring one clue at a time; only the starting seat is arbitrary.",
-            steps=(
-                "Take R at seat 4 on an eight-seat ring numbered 1 to 8 clockwise. "
-                "Q is immediately clockwise from R, so Q is at 5; V is immediately clockwise from Q, so V is at 6. "
-                "P is third counter-clockwise from R, so P is at 1. T and W must be opposite each other, "
-                "which puts T at 3 and W at 7; U, third clockwise from W, lands on 2. "
-                "Seats 1 to 7 are now used and S takes seat 8. "
-                "The ring reads P, U, T, R, Q, V, W, S. "
-                "Checking every clue: T(3) opposite W(7); V(6) immediately clockwise from Q(5); "
-                "Q(5) immediately clockwise from R(4); P(1) third counter-clockwise from R(4); U(2) third clockwise from W(7). "
-                "P is at seat 1, so the opposite seat is 1 + 4 = 5, which is Q."
-            ),
-            shortcut="Two clues pin the whole ring; the remaining four just confirm it.",
-            trap="Counting 'third from R' as three seats away instead of landing on the third seat.",
-        ),
-    },
-    "roh2-lr-02": {
-        "prompt": "Who sits third clockwise from S?",
-        "options": ["T", "P", "R", "V"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="'Third clockwise from S' is the seat three steps clockwise from S.",
-            steps=(
-                "The ring is P, U, T, R, Q, V, W, S at seats 1 to 8 clockwise, so S is at seat 8. "
-                "Three clockwise steps from 8 give 8 → 1 → 2 → 3, and seat 3 holds T."
-            ),
-            shortcut="From seat 8 the count wraps to seat 1 before it can move on.",
-            trap="Counting S itself as the first step, which lands on U.",
-        ),
-    },
-    "roh2-lr-03": {
-        "prompt": "Who sits exactly opposite R?",
-        "options": ["S", "V", "P", "W"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="In an eight-person circle the opposite seat is four places away.",
-            steps=(
-                "The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). "
-                "R is at seat 4, so the opposite seat is 4 + 4 = 8, which holds S."
-            ),
-            shortcut="The four diameters are P–Q, U–V, T–W and R–S.",
-            trap="Answering V, who is the colleague nearest R rather than the one opposite.",
-        ),
-    },
-    "roh2-lr-04": {
-        "prompt": "How many people sit between Q and W when counted clockwise from Q?",
-        "options": ["1", "2", "3", "4"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="People between two seats = clockwise separation − 1.",
-            steps=(
-                "Q is at seat 5 and W is at seat 7, a separation of two seats. "
-                "The only seat between them is 6, which holds V."
-            ),
-            shortcut="7 − 5 − 1 = 1.",
-            trap="Reporting the separation (2), or counting the long way round the circle.",
-        ),
-    },
-    "roh2-lr-05": {
-        "prompt": "Which pair are the immediate neighbours of U?",
-        "options": ["P and T", "T and R", "Q and V", "W and S"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="In a circle a person's immediate neighbours are the two seats on either side.",
-            steps=(
-                "The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). "
-                "U is at seat 2, so the neighbours are seat 1 (P) and seat 3 (T)."
-            ),
-            shortcut="Read the ring and look either side of U.",
-            trap="Picking T and R, which are neighbours of each other but only one of them borders U.",
-        ),
-    },
-
-    # ================================================================== #
+                        # ================================================================== #
     # roh3-lr-01..05 — the passage is sound and has a unique solution
     # (seats 1..8 clockwise: Q T P U S V R W) but several keys/options did not
     # match it.
@@ -197,101 +111,13 @@ FIXES = {
     # ("I sits at one of the extreme ends") makes the row unique:
     #   I O K L N J H M  (left to right)
     # ================================================================== #
-    "roh2-lr-11": {
-        "passage": (
-            "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n"
-            "• K sits third from the extreme left end.\n"
-            "• Exactly two people sit between K and J, who sits to the right of K.\n"
-            "• M sits second to the right of J.\n"
-            "• H sits immediately to the left of M.\n"
-            "• L sits immediately to the left of N.\n"
-            "• I does not sit adjacent to K.\n"
-            "• I sits at one of the extreme ends of the row.\n"
-        ),
-        "prompt": "Who sits at the extreme right end of the row?",
-        "options": ["M", "H", "J", "O"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="Fix the anchored seats from the left, then drop the rigid blocks into the gaps that remain.",
-            steps=(
-                "K is third from the left, so K is at 3. With exactly two people between K and J, J is at 6. "
-                "M is second to the right of J, so M is at 8; H is immediately left of M, so H is at 7. "
-                "L and N form a block and the free seats are 1, 2, 4, 5, so the block takes 4–5. "
-                "I sits at an extreme end and is not adjacent to K (seat 3), which rules out seat 2, "
-                "so I is at 1 and O at 2. The row is I, O, K, L, N, J, H, M and the rightmost seat is M."
-            ),
-            shortcut="The K–J–M–H chain fixes four seats with no branching; only the L–N block and I need care.",
-            trap="Putting L and N at 1–2, which leaves I adjacent to K and breaks the last two clues.",
-        ),
-    },
-
-    # ================================================================== #
+        # ================================================================== #
     # roh3-lr-11..15 — box-stack set.  The passage is sound and determines the
     # stack uniquely; three of the five explanations carried the author's
     # discarded attempt.  Stack, Box 1 (bottom) to 7: Orange, Purple, White,
     # Blue, Yellow, Green, Red.
     # ================================================================== #
-    "roh3-lr-11": {
-        "explanation": EXPL.format(
-            concept="Anchor the fixed seats first, then fill the gap with the paired clues.",
-            steps=(
-                "Blue is on Box 4, and Red is exactly two boxes above Blue, so Red is on Box 7. "
-                "Green is immediately below Red, so Green is on Box 6; Yellow is immediately below Green, so Yellow is on Box 5. "
-                "White is immediately above Purple and Boxes 1–3 are the only free seats, so Purple is on Box 2 and White on Box 3. "
-                "Orange is on Box 1. The stack from the bottom is Orange, Purple, White, Blue, Yellow, Green, Red, "
-                "so the top box is Red."
-            ),
-            shortcut="Build the Red–Green–Yellow column on Boxes 7, 6 and 5 first, then slot White–Purple beneath it.",
-            trap="Reading Blue as the top box because the first clue names Box 4.",
-        ),
-    },
-    "roh3-lr-12": {
-        "explanation": EXPL.format(
-            concept="Deduce the stack, then read the box at the requested level.",
-            steps=(
-                "Red is on Box 7, Green on Box 6, Yellow on Box 5, Blue on Box 4, Orange on Box 1. "
-                "White sits immediately above Purple, and the only consecutive pair left is Boxes 2–3, "
-                "so Purple is on Box 2 and White on Box 3."
-            ),
-            shortcut="The White–Purple block is the last free pair, so it fills Boxes 2 and 3.",
-            trap="Swapping White and Purple.",
-        ),
-    },
-    "roh3-lr-13": {
-        "explanation": EXPL.format(
-            concept="With a settled stack, 'how many boxes between' is the level difference minus one.",
-            steps=(
-                "Yellow is on Box 5 and Purple is on Box 2. "
-                "The boxes between them are Box 4 (Blue) and Box 3 (White), which is two boxes."
-            ),
-            shortcut="5 − 2 − 1 = 2.",
-            trap="Reporting the difference 5 − 2 = 3.",
-        ),
-    },
-    "roh3-lr-14": {
-        "explanation": EXPL.format(
-            concept="'Immediately above' is the next level up.",
-            steps=(
-                "Blue is on Box 4, and the stack is Orange(1), Purple(2), White(3), Blue(4), Yellow(5), Green(6), Red(7). "
-                "The box immediately above Box 4 is Box 5, which is Yellow."
-            ),
-            shortcut="Box 4 + 1 = Box 5 = Yellow.",
-            trap="Answering Green, which sits above Yellow rather than above Blue.",
-        ),
-    },
-    "roh3-lr-15": {
-        "explanation": EXPL.format(
-            concept="Deduce the stack and read off the level asked for.",
-            steps=(
-                "Red(7), Green(6), Yellow(5), Blue(4), Orange(1) are fixed, "
-                "and White immediately above Purple fills Boxes 3 and 2. Box 2 therefore holds Purple."
-            ),
-            shortcut="The White–Purple block has nowhere else to go.",
-            trap="Answering White, which is on Box 3.",
-        ),
-    },
-
-    # ================================================================== #
+                        # ================================================================== #
     # roh3-lr-06..10 — two facing rows, unique solution:
     #   Row 1 (facing south, positions 1-4 left to right): B D A C
     #   Row 2 (facing north, positions 1-4 left to right): F H E G
@@ -1197,25 +1023,7 @@ FIXES = {
         ),
     },
 
-    "varc-hs30": {
-        "topic": 'Tone',
-        "prompt": 'A reviewer calls a biography ‘less a portrait than a cabinet of curiosities’. The tone is',
-        "options": [
-            'critical but amused',
-            'solemn and admiring',
-            'anxious',
-            'technical and neutral',
-        ],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="The 'less X than Y' construction replaces the expected praise with a deflating comparison.",
-            steps='A portrait implies a coherent whole; a cabinet of curiosities is a jumble of interesting fragments. Calling the book the second rather than the first denies it unity while conceding that parts of it divert — critical, but with amusement rather than anger.',
-            shortcut="'Less A than B' almost always deflates: judge the tone from B.",
-            trap="Stopping at 'curiosities' and reading it as curiosity, hence as praise.",
-        ),
-    },
-
-    # ================================================================== #
+        # ================================================================== #
     # koz-qa-25 — was a verbatim copy of lr-s-32 (a DBE paper item), so the
     # same question appeared in two mocks. Replaced with a different
     # data-sufficiency item whose answer is derived below.
@@ -1390,35 +1198,7 @@ FIXES = {
     # set held four argument questions and one seating question. Restored from
     # the solved arrangement I O K L M J H M -> I O K L N J H M.
     # ================================================================== #
-    "roh2-lr-12": {
-        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
-        "prompt": "Who sits immediately to the right of K?",
-        "options": ["O", "J", "L", "I"],
-        "answer": "L",
-        "explanation": "From the clues the row from left to right is I O K L N J H M. Who sits immediately to the right of K is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
-    },
-    "roh2-lr-13": {
-        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
-        "prompt": "How many students sit between I and M?",
-        "options": ["6", "5", "7", "4"],
-        "answer": "6",
-        "explanation": "From the clues the row from left to right is I O K L N J H M. How many students sit between I and M is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
-    },
-    "roh2-lr-14": {
-        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
-        "prompt": "Who sits exactly between L and J?",
-        "options": ["K", "N", "H", "I"],
-        "answer": "N",
-        "explanation": "From the clues the row from left to right is I O K L N J H M. Who sits exactly between L and J is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
-    },
-    "roh2-lr-15": {
-        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
-        "prompt": "Which of the following pairs sits at the two ends of the row?",
-        "options": ["O and H", "L and N", "K and J", "I and M"],
-        "answer": "I and M",
-        "explanation": "From the clues the row from left to right is I O K L N J H M. Which of the following pairs sits at the two ends of the row is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
-    },
-    # ================================================================== #
+                    # ================================================================== #
     # Two QA items whose stored key disagreed with their own working.
     # ================================================================== #
     # Keyed 67.5%, the plain average of 60% and 75%; the weighted share is
@@ -1638,5 +1418,261 @@ FIXES = {
 
     "roh2-lr-10": {
         "explanation": "Number the row from the left and put Meera in slot 9. There are 35 - 9 = 26 children to her right, occupying slots 10 to 35. Her rank from the right counts those 26 plus Meera herself, so it is 26 + 1 = 27. Dropping the +1 counts only the children beyond her and answers 26, which is the option most candidates take; adding the two given numbers, 35 + 9, is the other common slip and produces a rank larger than the row.",
+    },
+
+    "roh2-lr-01": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
+        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks who is exactly opposite P. Opposite means four seats away either way, and four clockwise from P is Q. T sits opposite W and S opposite R, so Q is the only person across from P.",
+    },
+    "roh2-lr-02": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
+        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks who is third clockwise from S. S is the last seat in the ring, so counting three places clockwise from S passes P and U and lands on T. Counting three places counter-clockwise instead gives R, which is the offered distractor.",
+    },
+    "roh2-lr-03": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
+        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks who is exactly opposite R. Four seats clockwise from R runs Q, V, W, S, so S sits across from R. P and Q are also offered, but P is four seats from W and Q is four seats from P, not from R.",
+    },
+    "roh2-lr-04": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
+        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks how many people sit strictly between Q and W counting clockwise from Q. Q is followed clockwise by V, then W, so exactly one person, V, lies between them. Counting the endpoints as well gives 3, which is the offered distractor.",
+    },
+    "roh2-lr-05": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
+        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks for U's immediate neighbours. In the ring U is preceded by P and followed by T, so the pair is P and T. T and R are adjacent to each other but not both to U, and Q and V sit on the far side.",
+    },
+
+    "roh3-lr-01": {
+        "passage": "Eight colleagues—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• T sits immediately clockwise from Q.\n• P sits immediately clockwise from T.\n• U sits immediately clockwise from P.\n• S sits exactly opposite Q.\n• V sits immediately clockwise from S.\n• R sits immediately clockwise from V.\n",
+        "options": ["R", "V", "W", "Q"],
+        "answer": 0,
+        "answerText": "R",
+        "explanation": "Fix Q and read the ring clockwise. The first three conditions make T, P and U three consecutive seats clockwise from Q. S is exactly opposite Q, which is four seats across. V sits immediately clockwise from S and R immediately clockwise from V. The seven conditions leave one seat, which W takes, so the ring clockwise is Q W R V S U P T starting at Q. Exactly one arrangement satisfies all seven, so every question about this ring has a single answer. The question asks who is diametrically opposite P. Opposite means four seats away. P is the third seat after Q, so four clockwise from P is the seventh seat, which is R. The diameters here are Q-U, W-P, R-T and V-S.",
+    },
+    "roh3-lr-02": {
+        "passage": "Eight colleagues—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• T sits immediately clockwise from Q.\n• P sits immediately clockwise from T.\n• U sits immediately clockwise from P.\n• S sits exactly opposite Q.\n• V sits immediately clockwise from S.\n• R sits immediately clockwise from V.\n",
+        "options": ["S", "R", "W", "Q"],
+        "answer": 0,
+        "answerText": "S",
+        "explanation": "Fix Q and read the ring clockwise. The first three conditions make T, P and U three consecutive seats clockwise from Q. S is exactly opposite Q, which is four seats across. V sits immediately clockwise from S and R immediately clockwise from V. The seven conditions leave one seat, which W takes, so the ring clockwise is Q W R V S U P T starting at Q. Exactly one arrangement satisfies all seven, so every question about this ring has a single answer. The question asks who sits immediately clockwise from V. One step forward from V in the ring is S. Reading anticlockwise instead gives R, and that is the offered distractor.",
+    },
+    "roh3-lr-03": {
+        "passage": "Eight colleagues—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• T sits immediately clockwise from Q.\n• P sits immediately clockwise from T.\n• U sits immediately clockwise from P.\n• S sits exactly opposite Q.\n• V sits immediately clockwise from S.\n• R sits immediately clockwise from V.\n",
+        "options": ["3", "2", "4", "5"],
+        "answer": 0,
+        "answerText": "3",
+        "explanation": "Fix Q and read the ring clockwise. The first three conditions make T, P and U three consecutive seats clockwise from Q. S is exactly opposite Q, which is four seats across. V sits immediately clockwise from S and R immediately clockwise from V. The seven conditions leave one seat, which W takes, so the ring clockwise is Q W R V S U P T starting at Q. Exactly one arrangement satisfies all seven, so every question about this ring has a single answer. The question asks how many people sit strictly between T and V counting clockwise from T. T is the last seat and V the fourth, so going clockwise from T passes Q, W and R before reaching V. That is three people. Counting the endpoints as well gives 4, and stopping one short gives 2.",
+    },
+    "roh3-lr-04": {
+        "passage": "Eight colleagues—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• T sits immediately clockwise from Q.\n• P sits immediately clockwise from T.\n• U sits immediately clockwise from P.\n• S sits exactly opposite Q.\n• V sits immediately clockwise from S.\n• R sits immediately clockwise from V.\n",
+        "options": ["V", "R", "U", "W"],
+        "answer": 0,
+        "answerText": "V",
+        "explanation": "Fix Q and read the ring clockwise. The first three conditions make T, P and U three consecutive seats clockwise from Q. S is exactly opposite Q, which is four seats across. V sits immediately clockwise from S and R immediately clockwise from V. The seven conditions leave one seat, which W takes, so the ring clockwise is Q W R V S U P T starting at Q. Exactly one arrangement satisfies all seven, so every question about this ring has a single answer. The question asks who sits diametrically opposite T. T is the last seat in the ring, so four seats from it is the fourth, which V holds. W is opposite P and R is opposite T's neighbour, so neither is across from T.",
+    },
+    "roh3-lr-05": {
+        "passage": "Eight colleagues—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• T sits immediately clockwise from Q.\n• P sits immediately clockwise from T.\n• U sits immediately clockwise from P.\n• S sits exactly opposite Q.\n• V sits immediately clockwise from S.\n• R sits immediately clockwise from V.\n",
+        "options": ["S and V", "Q and P", "T and U", "W and U"],
+        "answer": 0,
+        "answerText": "S and V",
+        "explanation": "Fix Q and read the ring clockwise. The first three conditions make T, P and U three consecutive seats clockwise from Q. S is exactly opposite Q, which is four seats across. V sits immediately clockwise from S and R immediately clockwise from V. The seven conditions leave one seat, which W takes, so the ring clockwise is Q W R V S U P T starting at Q. Exactly one arrangement satisfies all seven, so every question about this ring has a single answer. The question asks which pair occupies adjacent seats. In this ring the adjacent pairs are Q-W, W-R, R-V, V-S, S-U, U-P and P-T. Only S and V appears on that list. The other three options each have at least one person sitting between them: Q and P are three seats apart, T and U are three apart, and W and U are two apart.",
+    },
+
+    "roh2-lr-11": {
+        "prompt": "A hospital reports that its death rate fell from 4.1 per cent to 3.2 per cent after it introduced a new triage system, and concludes that the system saved lives. Which of the following, if true, most weakens that conclusion?\n\nThe hospital also began redirecting its most severely ill patients to a specialist centre in the same year, so they were never counted in its figures.",
+        "options": ["The hospital also began redirecting its most severely ill patients to a specialist centre in the same year, so they were never counted in its figures.", "The triage system was designed by clinicians rather than by administrators.", "The death rate at comparable hospitals fell by a similar amount over the same period.", "The hospital admitted more patients in the year after the change than in the year before it."],
+        "answer": 0,
+        "answerText": "The hospital also began redirecting its most severely ill patients to a specialist centre in the same year, so they were never counted in its figures.",
+        "explanation": "The conclusion reads a falling death rate as a fall in deaths prevented. A death rate is a count divided by the patients the hospital treated, and the weakening case is that the denominator quietly lost its sickest members: once the most severely ill are sent elsewhere, the patients remaining are less likely to die whatever the triage does, so the rate would fall even with the system saving nobody. That breaks the link between the number and the claim. A similar fall at comparable hospitals is suggestive but leaves open that the system was adopted widely for the same good reasons; a rise in admissions changes the denominator but says nothing about severity; and who designed the system is irrelevant to whether it worked.",
+        "trap": "A similar fall elsewhere looks like a weakening but does not explain the hospital's own number.",
+        "shortcut": "Ask what else changed the denominator before accepting a rate as evidence.",
+    },
+
+    "roh2-lr-12": {
+        "prompt": "A university reports that graduates of its law school earn 22 per cent more five years after qualifying than graduates of other law schools in the same city, and advertises this as the value of its teaching. Which of the following, if true, most weakens that claim?\n\nIts admission process selects applicants with the highest entrance scores, and entrance score is the strongest single predictor of later earnings.",
+        "options": ["The survey response rate among its own graduates was lower than among graduates of the other schools.", "Its admission process selects applicants with the highest entrance scores, and entrance score is the strongest single predictor of later earnings.", "Its fees are higher than those of the other law schools in the city.", "Some of its graduates leave the city within five years of qualifying."],
+        "answer": 1,
+        "answerText": "Its admission process selects applicants with the highest entrance scores, and entrance score is the strongest single predictor of later earnings.",
+        "explanation": "The advertisement treats an earnings gap between schools as a measurement of teaching. The weakening case is selection: if the school admits the applicants who already have the strongest predictor of earnings, then those graduates would have earned more than their peers whether or not the teaching differed, and the gap is evidence about who was admitted rather than about what was taught. That removes the support the claim needs. A lower response rate would blur the figure but does not say which way, higher fees speak to cost rather than earnings, and graduates leaving the city affects all the schools alike rather than separating them.",
+        "trap": "A poor response rate looks damaging, but it attacks the measurement rather than the inference from measurement to teaching.",
+        "shortcut": "When a group is compared with another, ask how members were selected.",
+    },
+    "roh2-lr-13": {
+        "prompt": "A city reports that recorded burglaries fell by 18 per cent in the year after it installed cameras in three shopping streets, and credits the cameras. Which of the following, if true, most seriously undermines that explanation?\n\nIn the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced, and most of the fall was in cases where a door or window had been left open.",
+        "options": ["In the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced, and most of the fall was in cases where a door or window had been left open.", "The cameras were installed in streets that already had more police patrols than the rest of the city.", "Some residents said they felt safer after the cameras went up.", "Burglaries rose in a neighbouring city over the same year."],
+        "answer": 0,
+        "answerText": "In the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced, and most of the fall was in cases where a door or window had been left open.",
+        "explanation": "A fall in recorded burglaries can mean fewer burglaries or a narrower definition, and the explanation offered here is the second: the cases that stopped being counted are exactly the ones the new rule excludes. If that is so, the count fell without any burglar being deterred, so the cameras are credited with an arithmetic change. Cameras in already well-patrolled streets would make the fall harder to attribute but does not explain it away; feeling safer is not a fall at all; and a rise next door, if anything, supports the cameras.",
+        "trap": "The neighbouring-city comparison feels like a confound, but the definition change is inside the city's own number.",
+        "shortcut": "Ask whether the thing being counted changed before asking why the count moved.",
+    },
+    "roh2-lr-14": {
+        "prompt": "A company's sales of own-brand products rose from 30 to 44 per cent of its total sales after it moved them to shelves at eye level, and its managers conclude that the new placement increased demand. Which of the following, if true, most weakens that conclusion?\n\nIn the same period the company cut the price of its own-brand lines by 20 per cent while holding the branded prices, and own-brand profit per item fell.",
+        "options": ["Some customers said they had not noticed the products had moved.", "The company's total sales revenue was broadly flat over the same period.", "In the same period the company cut the price of its own-brand lines by 20 per cent while holding the branded prices, and own-brand profit per item fell.", "The branded suppliers were paid a fixed wholesale price regardless of where their goods sat."],
+        "answer": 2,
+        "answerText": "In the same period the company cut the price of its own-brand lines by 20 per cent while holding the branded prices, and own-brand profit per item fell.",
+        "explanation": "A rising share is consistent with two quite different stories: customers were attracted by where the goods sat, or the goods became cheaper relative to the alternatives. A 20 per cent cut on the own-brand lines while branded prices stood still changes the price ratio by exactly the amount needed to produce a shift in share with no change in preference at all, so the placement cannot be credited from this evidence. Falling profit per item is the second half of the same point. Flat revenue does not discriminate between the two stories; customers not noticing the move is a self-report; and a fixed wholesale price concerns the suppliers, not the shoppers.",
+        "trap": "Flat revenue looks relevant, but it is neutral between the two explanations.",
+        "shortcut": "Before crediting a visible change, check whether any price changed at the same time.",
+    },
+
+    "roh2-lr-01": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• P sits immediately clockwise from S.\n• U sits immediately clockwise from P.\n• T sits immediately clockwise from U.\n• R sits immediately clockwise from T.\n• Q sits immediately clockwise from R.\n• V sits immediately clockwise from Q.\n• W sits immediately clockwise from V.\n",
+        "prompt": "Who sits exactly opposite P?",
+        "options": ["Q", "W", "T", "S"],
+        "answer": 0,
+        "answerText": "Q",
+        "explanation": "Six of the seven conditions link consecutive seats, so the ring is a single run: starting at S and moving clockwise the order is S, P, U, T, R, Q, V, and W sits immediately clockwise from V, which brings the run back to S. The ring clockwise is therefore P, U, T, R, Q, V, W, S. Read from any other starting point it is the same ring, so the arrangement is fixed. The question asks who is exactly opposite P. On an eight-seat table opposite means four seats away, and four clockwise from P runs U, T, R, Q, so Q is across from P. The other diameters are S-T, U-R and V-W, none of which touches P.",
+    },
+    "roh2-lr-02": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• P sits immediately clockwise from S.\n• U sits immediately clockwise from P.\n• T sits immediately clockwise from U.\n• R sits immediately clockwise from T.\n• Q sits immediately clockwise from R.\n• V sits immediately clockwise from Q.\n• W sits immediately clockwise from V.\n",
+        "prompt": "Who sits third clockwise from S?",
+        "options": ["T", "P", "R", "V"],
+        "answer": 0,
+        "answerText": "T",
+        "explanation": "Six of the seven conditions link consecutive seats, so the ring is a single run: starting at S and moving clockwise the order is S, P, U, T, R, Q, V, and W sits immediately clockwise from V, which brings the run back to S. The ring clockwise is therefore P, U, T, R, Q, V, W, S. Read from any other starting point it is the same ring, so the arrangement is fixed. The question asks who is third clockwise from S. S is the last seat in the run, so counting three places clockwise from S passes P and U and lands on T. Counting three places anticlockwise instead gives R, which is the offered distractor.",
+    },
+    "roh2-lr-03": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• P sits immediately clockwise from S.\n• U sits immediately clockwise from P.\n• T sits immediately clockwise from U.\n• R sits immediately clockwise from T.\n• Q sits immediately clockwise from R.\n• V sits immediately clockwise from Q.\n• W sits immediately clockwise from V.\n",
+        "prompt": "Who sits exactly opposite R?",
+        "options": ["S", "V", "P", "W"],
+        "answer": 0,
+        "answerText": "S",
+        "explanation": "Six of the seven conditions link consecutive seats, so the ring is a single run: starting at S and moving clockwise the order is S, P, U, T, R, Q, V, and W sits immediately clockwise from V, which brings the run back to S. The ring clockwise is therefore P, U, T, R, Q, V, W, S. Read from any other starting point it is the same ring, so the arrangement is fixed. The question asks who is exactly opposite R. Four seats clockwise from R runs Q, V, W, S, so S sits across from R. V is only two seats from R and W is three, so neither is opposite.",
+    },
+    "roh2-lr-04": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• P sits immediately clockwise from S.\n• U sits immediately clockwise from P.\n• T sits immediately clockwise from U.\n• R sits immediately clockwise from T.\n• Q sits immediately clockwise from R.\n• V sits immediately clockwise from Q.\n• W sits immediately clockwise from V.\n",
+        "prompt": "How many people sit between Q and W when counted clockwise from Q?",
+        "options": ["1", "2", "3", "0"],
+        "answer": 0,
+        "answerText": "1",
+        "explanation": "Six of the seven conditions link consecutive seats, so the ring is a single run: starting at S and moving clockwise the order is S, P, U, T, R, Q, V, and W sits immediately clockwise from V, which brings the run back to S. The ring clockwise is therefore P, U, T, R, Q, V, W, S. Read from any other starting point it is the same ring, so the arrangement is fixed. The question asks how many people sit strictly between Q and W counting clockwise from Q. Q is followed clockwise by V, then W, so exactly one person, V, lies between them. Counting the endpoints as well gives 2, which is the offered distractor.",
+    },
+    "roh2-lr-05": {
+        "passage": "Eight executives—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• P sits immediately clockwise from S.\n• U sits immediately clockwise from P.\n• T sits immediately clockwise from U.\n• R sits immediately clockwise from T.\n• Q sits immediately clockwise from R.\n• V sits immediately clockwise from Q.\n• W sits immediately clockwise from V.\n",
+        "prompt": "Which pair are the immediate neighbours of U?",
+        "options": ["P and T", "T and R", "Q and V", "W and S"],
+        "answer": 0,
+        "answerText": "P and T",
+        "explanation": "Six of the seven conditions link consecutive seats, so the ring is a single run: starting at S and moving clockwise the order is S, P, U, T, R, Q, V, and W sits immediately clockwise from V, which brings the run back to S. The ring clockwise is therefore P, U, T, R, Q, V, W, S. Read from any other starting point it is the same ring, so the arrangement is fixed. The question asks for U's immediate neighbours. In the ring U is preceded by P and followed by T, so the pair is P and T. T and R are neighbours of each other but not both of U, and Q and V sit on the far side of the table.",
+    },
+
+    "roh3-lr-11": {
+        "prompt": "A study found that children who ate breakfast every day scored higher on a standard test than children who skipped it. A newspaper concluded that eating breakfast raises test scores. Which of the following, if true, most weakens that conclusion?",
+        "options": ["Breakfast cereals vary widely in their sugar content.", "Families that can provide a reliable breakfast also tend to have more books at home, steadier routines and more time to help with homework.", "Some children dislike eating in the morning.", "The test was taken in the morning."],
+        "answer": 1,
+        "explanation": "The newspaper reads a comparison between two groups as an effect of the one habit that separates them, but the two groups differ in other ways that also raise scores. Option B supplies exactly such a difference: a household that reliably provides breakfast is also the household with books, routine and help with homework, so breakfast is not isolated as the cause. The finding can be true and the conclusion still unsupported. Option A is about cereal quality and affects neither group systematically; option C concerns preference, not performance; option D, if anything, would help the newspaper by making the test a fair test of morning fuel.",
+        "trap": "Accepting the correlation because a mechanism sounds plausible. The question asks what weakens the inference from an observed difference to a causal claim, and an alternative explanation does that whatever the mechanism.",
+        "shortcut": "Ask what else separates the two groups. The answer that names a second difference correlated with breakfast is the weakening one.",
+    },
+    "roh3-lr-12": {
+        "prompt": "A government reports that the proportion of households owning their home rose from 64 per cent to 68 per cent over a decade, and claims credit for its housing policy. Which of the following, if true, most weakens the government's claim?",
+        "options": ["The number of households in the country fell over the decade as the population aged.", "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share.", "House prices rose faster than incomes over the decade.", "The government spent more on housing than the previous administration."],
+        "answer": 1,
+        "explanation": "The claim is that the policy produced the four-point rise. Option B shows the rise can be an artefact of the measurement: if people living alone began to count as separate households, and a lodger or a grown child at home stops counting as part of the parent's household, the property-owning household's share of a larger count of households rises without a single additional home being bought. The numerator is unchanged and the denominator has grown, so the policy need not have done anything. Option A also moves the denominator, but a fall in the number of households would shrink the same count that B expands, so it cannot explain the rise; option C would make ownership harder, which does not show the rise was policy-driven either way; option D is about spending, not about whether spending worked.",
+        "trap": "Choosing A because it also mentions households. The direction of the arithmetic matters: a definition change that splits households raises the share, while a fall in household numbers has no such effect on the ratio.",
+        "shortcut": "For any claim about a proportion, ask separately what happened to the numerator and to the denominator, and reject options that move the one in the wrong direction.",
+    },
+    "roh3-lr-13": {
+        "prompt": "A study of 2,000 people aged 55 to 70 found that those who drank two cups of coffee a day were less likely to develop a particular heart condition over ten years than those who drank none. Which of the following, if true, most weakens the conclusion that coffee protects the heart?",
+        "options": ["Coffee contains caffeine.", "People who already have a heart condition or a family history of one may have been advised to avoid coffee, so the abstainers were the higher-risk group from the start.", "The study did not include people under 55.", "Two cups is a modest amount."],
+        "answer": 1,
+        "explanation": "A cohort study compares people who chose their own habits, so the groups can differ before the coffee is drunk. Option B is reverse causation operating through medical advice: those told to give up coffee are precisely those already at higher risk, which would produce a lower rate in the coffee drinkers even if coffee did nothing. That is the standard healthy-user problem, and it removes the inference the study wants. Option A states a fact about the drink that no one disputes and implies no mechanism either way; option C limits the population studied but does not bias the comparison inside it; option D is a matter of quantity, and the study already fixed the dose it measured.",
+        "trap": "Reading the conclusion as 'coffee is harmless' rather than 'coffee protects'. Only the second claim needs the comparison to be fair before the coffee was chosen.",
+        "shortcut": "Ask whether the comparison groups were already different when the study began. Advice-driven self-selection is the usual answer.",
+    },
+    "roh3-lr-14": {
+        "prompt": "A retailer's sales of own-brand goods rose from 30 per cent of its total to 45 per cent in a year in which total sales fell. The retailer says customers are trading down because of the economy. Which of the following, if true, most weakens that explanation?",
+        "options": ["The retailer closed twelve of its largest stores during the year.", "The retailer cut the price of own-brand goods and removed three national brands from its shelves.", "Own-brand goods carry a higher margin than national brands.", "Unemployment rose during the year."],
+        "answer": 1,
+        "explanation": "The retailer's explanation is a shift in customer preference caused by hard times. Option B offers a supply-side cause that produces the same figures with no change in preference at all: cut the price of the own-brand lines and take three national brands off the shelf, and the own-brand share rises because the alternatives became dearer or unavailable, not because shoppers decided to trade down. When one explanation is in the data and the other is in the shoppers' heads, the one in the data is enough to carry the observation. Option A changes store numbers but not the mix inside a store; option C is a fact about margins and says nothing about why the mix moved; option D is consistent with the retailer's story rather than against it.",
+        "trap": "Taking D as a weakening option because it describes a bad economy. A fact that supports the explanation cannot weaken it -- check the direction of each option before weighing how strongly it bears.",
+        "shortcut": "When a firm credits customer choice, look for a change it made itself. Price and shelf decisions are the retailer's, not the shopper's.",
+    },
+    "roh3-lr-15": {
+        "prompt": "A city reports that cycling injuries rose by 30 per cent in the three years after it built twenty kilometres of protected cycle lanes, and a councillor concludes that the lanes made cycling more dangerous. Which of the following, if true, most weakens the councillor's conclusion?",
+        "options": ["Some cyclists ride on the pavement rather than in the lanes.", "The number of people cycling daily more than doubled over the same three years, and injuries per million kilometres cycled fell.", "The city's population grew over the same three years.", "The lanes cost more per kilometre than expected."],
+        "answer": 1,
+        "explanation": "A rising count of injuries is not a rising risk. If the number of people cycling more than doubled while injuries rose by only thirty per cent, then the share of journeys that ended in injury fell, and the per-kilometre figure confirms it directly. Option B therefore supplies the denominator the councillor's argument leaves out, and with it the conclusion reverses: the lanes coincided with safer cycling. Option A describes a minority behaviour and cuts both ways; option C raises the population but says nothing about exposure among cyclists; option D is about cost and does not bear on safety at all.",
+        "trap": "Treating a raw count and a rate as interchangeable. Injuries can rise while risk falls whenever the number of participants rises faster.",
+        "shortcut": "Whenever a conclusion compares counts over time, ask what the denominator did. The option that supplies it usually settles the question.",
+    },
+    "roh-1-rc-A1-1": {
+        "trap": "The wrong options here are not random: two of them are the positions the passage sets out to reject, which is what makes them feel familiar while you read. Before weighing anything, put a mark beside the sentence that states the author's own view rather than a view being reported.",
+        "shortcut": "Find the sentence where the author stops reporting and starts arguing, and answer from that sentence alone.",
+    },
+    "roh-1-rc-A1-2": {
+        "trap": "A question that asks what the passage says is answered by the text, not by what is true of journalism in general. The distractor that sounds sensible but appears nowhere in the passage is the one to drop first.",
+        "shortcut": "Point to the line before you choose; if you cannot, the option is outside the passage.",
+    },
+    "roh-1-rc-A1-3": {
+        "trap": "'Alike in that both' pulls you towards the differences the passage carefully draws. The shared assumption is stated once, in a single sentence, and the two options describing only one of the two responses are the ones built to catch a partial reading.",
+        "shortcut": "Look for the sentence containing 'both', and check the option against the whole of it.",
+    },
+    "roh-1-rc-A1-4": {
+        "trap": "An inference question allows only what the passage implies, and the tempting option usually adds a step the author never takes. Keep the claim weaker than the text rather than stronger.",
+        "shortcut": "Ask of each option: could a careful reader deny this and still accept every sentence of the passage?",
+    },
+    "roh-1-rc-A1-5": {
+        "trap": "The passage's tone is argued rather than neutral, and an option that reads like a summary of the topic will miss the author's attitude towards it. Match the option to the stance, not to the subject.",
+        "shortcut": "Decide first whether the author is for, against or between, then eliminate every option that takes a different side.",
+    },
+    "roh-1-rc-A1-6": {
+        "trap": "This one asks what would follow, so the passage is evidence rather than the answer itself. The strongest-sounding option is usually the one that goes further than the argument licenses.",
+        "shortcut": "Take the conclusion the passage actually reaches and look for the option that extends it by the smallest step.",
+    },
+    "roh-2-rc-A2-2": {
+        "trap": "A 'which of the following' question over a long passage rewards locating the paragraph first. Reading every option against the whole passage wastes time and lets a plausible option from another paragraph win.",
+        "shortcut": "Fix the paragraph that decides the question, then test options only against that paragraph.",
+    },
+    "roh-2-rc-A2-3": {
+        "trap": "The passage uses a technical term in a specific sense, and one option trades on the everyday sense of the same word. When a term is defined in the text, its definition governs the answer.",
+        "shortcut": "Underline the definition when you meet it; questions on that paragraph are usually answered by it.",
+    },
+    "roh-2-rc-A2-4": {
+        "trap": "'Primarily concerned with' asks for the passage's purpose, not its subject. An option that names the topic accurately but misses what the author is doing with it is the standard wrong answer here.",
+        "shortcut": "Complete the sentence 'The author is trying to ...' in your own words before reading the options.",
+    },
+    "roh-2-rc-A2-5": {
+        "trap": "In a NOT question every option except the key is supported, so the work is the reverse of usual: confirm three options against the text and let the fourth go. One option here is the direct negation of a sentence the passage writes in the affirmative.",
+        "shortcut": "For NOT questions, tick the options the passage does state; the unticked one is the answer.",
+    },
+    "roh-2-rc-A2-6": {
+        "trap": "The final option set mixes a claim the passage makes with a claim it deliberately stops short of. The safe answer keeps the author's qualification intact.",
+        "shortcut": "Prefer the option that preserves the passage's own hedge, such as 'suggests' or 'in part'.",
+    },
+    "roh-3-rc-A3-1": {
+        "trap": "The passage distinguishes two things that ordinary usage runs together, and the wrong options merge them again. Track which of the two the question is actually about.",
+        "shortcut": "Name the distinction the passage is drawing before you read the options.",
+    },
+    "roh-3-rc-A3-2": {
+        "trap": "Two options here restate the passage's evidence while one states its conclusion. A question about the argument wants the conclusion.",
+        "shortcut": "Separate what the passage shows from what it concludes, then check which one the question asks for.",
+    },
+    "roh-3-rc-A3-3": {
+        "trap": "The temptation is to import a familiar objection from outside the passage. The question asks what the passage supports, and an objection the author never addresses cannot be the answer.",
+        "shortcut": "Reject any option you cannot tie to a sentence in the passage, however good an objection it makes.",
+    },
+    "roh-3-rc-A3-4": {
+        "trap": "An option that is true in the real world but absent from the text is the most common wrong answer on this kind of question. The passage is the only evidence you may use.",
+        "shortcut": "Mark each option with the line that supports it; discard the ones with no line.",
+    },
+    "roh-3-rc-A3-5": {
+        "trap": "The passage weighs a benefit against a cost and does not resolve them. An option that claims the author has settled the matter overstates the text.",
+        "shortcut": "Where the passage balances two considerations, the answer usually preserves the balance.",
+    },
+    "roh-3-rc-A3-6": {
+        "trap": "The mechanism in the passage is reward, and the wrong options substitute a different mechanism while keeping the same subject. Watch for options that are about the right topic but the wrong process.",
+        "shortcut": "For a question about how something happens, eliminate options that describe a different mechanism, however relevant the topic.",
+    },
+
+    "roh-2-rc-A2-1": {
+        "trap": "The opening paragraph sets out the problem and the later ones answer it; an option drawn from the framing paragraph describes the question the passage asks rather than the position it reaches.",
+        "shortcut": "Skip the opening paragraph when choosing, and answer from the paragraph that draws the conclusion.",
+    },
+    "roh1-lr-12": {
+        "shortcut": "Name the two statistics the two sides are quoting. A mean and a median can both be reported honestly and still tell opposite stories.",
+    },
+    "roh1-lr-16": {
+        "shortcut": "Check whether the groups compared at the end are the groups that were assigned at the start. Any difference in who dropped out breaks the comparison.",
     },
 }

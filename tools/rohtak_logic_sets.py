@@ -275,26 +275,65 @@ def rank_items():
     swapped = list(order)
     ic, iff = swapped.index("C"), swapped.index("F")
     swapped[ic], swapped[iff] = swapped[iff], swapped[ic]
+    # The explanations used to be one-line instructions -- "Work down from the
+    # fixed ranks" -- which tell a candidate where to start and never show the
+    # ranking being built. Each now derives the full order from the clues in the
+    # order the clues force, so the answer is the last link in a chain rather
+    # than an assertion.
+    full = " > ".join(f"{i}. {p}" for i, p in enumerate(order, 1))
+
+    def why(answer, tail):
+        return (f"Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the "
+                f"second: E. Rank 2 is fixed by the third: F. Three seats are "
+                f"therefore decided before any reasoning begins, and A, C and D "
+                f"must fill ranks 3, 4 and 5. The fourth clue puts D immediately "
+                f"below A and the fifth puts C exactly two places below A, so if "
+                f"A were rank 4 then D would be 5 and C would be 6 -- already "
+                f"taken by E. A must therefore be rank 3, which forces D to rank "
+                f"4 and C to rank 5. The full ranking is {full}. {tail} The "
+                f"answer is {answer}.")
+
     return [
-        (f"What is D's rank?", [str(r["D"])] + [str(x) for x in range(1, 7) if x != r["D"]][:3],
-         "Work down from the fixed ranks at the top and bottom.", "Fill the fixed ranks first, then place the chain."),
+        (f"What is D's rank?",
+         [str(r["D"])] + [str(x) for x in range(1, 7) if x != r["D"]][:3],
+         why(str(r["D"]),
+             "With A at 3, the clue placing D immediately below A puts D one "
+             "rank lower, at 4."),
+         "Fill ranks 1, 2 and 6 first; the chain then has only one place to sit."),
         (f"Who ranks immediately above A?",
          [above_a] + [p for p in order if p != above_a][:3],
-         "The person one rank higher than A.", "Find A first, then step one rank up."),
+         why(above_a,
+             f"A sits at rank 3, so the candidate immediately above is the one "
+             f"holding rank 2, which the third clue names as {above_a}. Note "
+             f"that 'above' means a lower number, not a lower person."),
+         "Find A first, then step one rank up -- to the smaller rank number."),
         (f"How many candidates rank between A and E?",
          [str(between)] + [str(x) for x in (1, 3, 4, 5) if x != between][:3],
-         "Count the ranks strictly between A and E.", "Subtract the two ranks and drop one."),
+         why(str(between),
+             f"A is rank 3 and E is rank 6, so the ranks strictly between them "
+             f"are 4 and 5. That is 6 - 3 - 1 = 2 candidates, and both are named "
+             f"in the ranking above. Counting the endpoints as well gives 4, and "
+             f"that is the commonest error."),
+         "Subtract the two ranks, then drop one to exclude both endpoints."),
         ("Which pair has consecutive ranks?",
-         # the key is the first adjacent pair; the distractors are pairs that are
-         # genuinely not adjacent in the ranking
          [f"{order[0]} and {order[1]}"] +
          [f"{a} and {b}" for a, b in itertools.combinations(PEOPLE, 2)
           if abs(r[a] - r[b]) != 1][:3],
-         f"{order[0]} and {order[1]} hold ranks 1 and 2.",
-         "Write the full ranking, then read adjacent pairs."),
+         why(f"{order[0]} and {order[1]}",
+             f"Adjacent ranks in the solved list are {order[0]}/{order[1]}, "
+             f"{order[1]}/{order[2]}, {order[2]}/{order[3]}, "
+             f"{order[3]}/{order[4]} and {order[4]}/{order[5]}. Only one of the "
+             f"four pairs offered is on that list; the others are separated by "
+             f"two or more ranks."),
+         "Write the full ranking, then read off the pairs that touch."),
         ("If C and F interchange ranks, whose rank becomes 2?",
          [swapped[1]] + [p for p in order if p != swapped[1]][:3],
-         "Swap the two ranks, then read the second position.", "Only two positions change; the rest of the list is untouched."),
+         why(swapped[1],
+             f"The swap moves C from rank 5 to rank 2 and F from rank 2 to rank "
+             f"5, leaving ranks 1, 3, 4 and 6 untouched. Rank 2 therefore passes "
+             f"from F to C, so the answer is {swapped[1]}. Only those two "
+             f"positions change; the rest of the list is not re-derived."),
+         "Swap the two ranks in the finished list, then read position 2."),
     ]
 
 

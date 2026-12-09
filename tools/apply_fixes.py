@@ -59,6 +59,13 @@ def main():
             q["prompt"] = patch["prompt"]
         if "explanation" in patch:
             q["explanation"] = patch["explanation"]
+        # trap and shortcut were not handled at all, so every FIXES entry that
+        # carried only those two keys applied as a silent no-op and the item
+        # kept whatever it had.
+        if "trap" in patch:
+            q["trap"] = patch["trap"]
+        if "shortcut" in patch:
+            q["shortcut"] = patch["shortcut"]
         if "answerText" in patch:
             q["answerText"] = patch["answerText"]
         if "options" in patch:
