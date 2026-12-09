@@ -231,13 +231,14 @@ def page_mock_tests(mocks, by_section, by_type):
     shelves = (mocks.get('topicMocks') or {}).get('shelves') or {}
     def topic_summary():
         bits = []
-        for key, label in (('indore', 'IIM Indore'), ('rohtak', 'IIM Rohtak')):
-            sets = shelves.get(key) or []
-            if not sets:
-                continue
-            qs = sum(x.get('questionCount', 0) for x in sets)
-            bits.append(f'{label} ({qs} questions in {len(sets)} sets)')
-        return ('Right now that is ' + ', and '.join(bits) + '.') if bits else ''
+        for sec_name, sec in shelves.items():
+            for key, label in (('indore', 'IIM Indore'), ('rohtak', 'IIM Rohtak')):
+                sets = sec.get(key) or []
+                if not sets:
+                    continue
+                qs = sum(x.get('questionCount', 0) for x in sets)
+                bits.append(f'{sec_name.title()} / {label} ({qs} questions in {len(sets)} sets)')
+        return ('Right now that is ' + ', '.join(bits) + '.') if bits else ''
     topic_totals = topic_summary()
 
     sample = render_question(mocks, 'ind-mcq-01', 'Sample from an IPMAT Indore pattern mock')

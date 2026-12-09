@@ -551,7 +551,7 @@ window.initOrbitMocks = function (deps) {
         : Object.values(topicMockShelves()).reduce((n, v) => n + v.length, 0);
       b.append(h('span', 'mx-menu-count', counts + (counts === 1 ? ' set' : ' sets')));
       b.addEventListener('click', () => row.key === 'prev-full'
-        ? renderCatalogue('prev-full') : renderPreviousTopicWise());
+        ? renderCatalogue('prev-full') : renderPreviousTopicWise(null, null));
       list.append(b);
     });
     body.append(list);
@@ -569,51 +569,88 @@ window.initOrbitMocks = function (deps) {
   const INSTITUTE_ORDER = ['indore', 'rohtak'];
   const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak' };
 
-  function renderPreviousTopicWise(institute) {
+  // Topic Wise browses in three steps: section, institute, then the topic sets.
+  // Arithmetic and Algebra are separate sections, so a student looking for
+  // Logarithms never scrolls past Percentages to reach it.
+  function renderPreviousTopicWise(institute, section) {
     stopTick();
     destroyCalculator();
-    const shelves = topicMockShelves();
-    const available = INSTITUTE_ORDER.filter(k => (shelves[k] || []).length);
-    const chosen = available.includes(institute) ? institute
-      : (institute && shelves[institute] ? institute : null);
+    const all = topicMockShelves();
+    const sections = (DATA.topicMocks && DATA.topicMocks.sections) || [];
+    const setsFor = (sec, inst) => (((all[sec] || {})[inst]) || []);
+    const totalFor = (sec) => Object.keys(all[sec] || {})
+      .reduce((n, inst) => n + setsFor(sec, inst)
+        .reduce((m, x) => m + x.questionCount, 0), 0);
 
-    if (!chosen) {
-      setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE', 'Topic Wise',
-        'Past questions grouped by topic, with the paper and year on every question.');
-      body.replaceChildren();
-      body.append(btn('‹ Previous Year', 'mx-link', () => previousLanding()));
+    const menu = (rows, back) => {
       const list = h('div', 'mx-menu');
-      available.forEach(key => {
-        const sets = shelves[key] || [];
-        const qs = sets.reduce((n, x) => n + x.questionCount, 0);
+      rows.forEach(row => {
         const b = h('button', 'mx-menu-row');
         b.type = 'button';
         const copy = h('span', 'mx-menu-copy');
-        copy.append(h('strong', '', INSTITUTE_NAME[key] || key));
-        copy.append(h('span', '', sets.length + ' topic sets · ' + qs +
-          ' previous-year questions'));
-        b.append(copy, h('span', 'mx-menu-count', sets.length + ' sets'));
+        copy.append(h('strong', '', row.title));
+        copy.append(h('span', '', row.note));
+        b.append(copy, h('span', 'mx-menu-count', row.count));
         b.append(h('svg', 'icon mx-menu-arrow', ''));
         b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
-        b.addEventListener('click', () => renderPreviousTopicWise(key));
+        b.addEventListener('click', row.open);
         list.append(b);
       });
-      body.append(list);
+      body.replaceChildren(back, list);
+    };
+
+    // Step 1: which section.
+    if (!section) {
+      setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE', 'Topic Wise',
+        'Past questions grouped by topic, with the paper and year on every question.');
+      menu(sections
+        .filter(sec => totalFor(sec.id) > 0)
+        .map(sec => ({
+          title: sec.label,
+          note: totalFor(sec.id) + ' previous-year questions',
+          count: SECTIONS_COUNT(all, sec.id) + ' sets',
+          open: () => renderPreviousTopicWise(null, sec.id),
+        })), btn('‹ Previous Year', 'mx-link', () => previousLanding()));
       body.append(h('p', 'mx-disclaimer', (DATA.topicMocks || {}).note || ''));
       open();
       return;
     }
 
-    const sets = shelves[chosen] || [];
+    const sectionLabel = (sections.find(x => x.id === section) || {}).label || section;
+    const available = INSTITUTE_ORDER.filter(k => setsFor(section, k).length);
+
+    // Step 2: which institute. Indore and Rohtak are never pooled.
+    if (!institute || !setsFor(section, institute).length) {
+      setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
+        sectionLabel + ' — pick an institute',
+        'Indore and Rohtak are different exams, so they are kept apart.');
+      menu(available.map(key => {
+        const sets = setsFor(section, key);
+        return {
+          title: INSTITUTE_NAME[key] || key,
+          note: sets.length + ' topic sets · ' +
+            sets.reduce((n, x) => n + x.questionCount, 0) + ' previous-year questions',
+          count: sets.length + ' sets',
+          open: () => renderPreviousTopicWise(key, section),
+        };
+      }), btn('‹ Topic Wise', 'mx-link', () => renderPreviousTopicWise(null, null)));
+      open();
+      return;
+    }
+
+    // Step 3: the topic sets themselves.
+    const sets = setsFor(section, institute);
     const totalQs = sets.reduce((n, x) => n + x.questionCount, 0);
-    setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE', INSTITUTE_NAME[chosen],
+    setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
+      (INSTITUTE_NAME[institute] || institute) + ' — ' + sectionLabel,
       totalQs + ' real previous-year questions in ' + sets.length +
       ' topic sets. The paper and year are printed on every question.');
     body.replaceChildren();
     const backRow = h('div', 'mx-row');
-    backRow.append(btn('‹ Previous Year', 'mx-link', () => previousLanding()));
+    backRow.append(btn('‹ Topic Wise', 'mx-link', () => renderPreviousTopicWise(null, null)));
     if (available.length > 1) {
-      backRow.append(btn('‹ All institutes', 'mx-link', () => renderPreviousTopicWise(null)));
+      backRow.append(btn('‹ All institutes', 'mx-link',
+        () => renderPreviousTopicWise(null, section)));
     }
     body.append(backRow);
 
@@ -623,7 +660,7 @@ window.initOrbitMocks = function (deps) {
       if (!paper) return;
       const card = h('article', 'mx-card');
       const top = h('div', 'mx-card-top');
-      top.append(h('span', 'mx-badge', INSTITUTE_NAME[chosen] + ' · previous year'));
+      top.append(h('span', 'mx-badge', INSTITUTE_NAME[institute] + ' · previous year'));
       const best = bestFor(paper.id);
       if (best) top.append(h('span', 'mx-best', 'Best ' + fmtScore(best.score) + '/' + fmtScore(best.maxScore)));
       card.append(top);
@@ -634,9 +671,6 @@ window.initOrbitMocks = function (deps) {
       meta.append(h('span', '', set.durationMin + ' min'));
       meta.append(h('span', '', '+' + fmtScore(set.correct || 4) + ' · no negative'));
       card.append(meta);
-      // The papers each set draws on, named once on the card. `note` is not
-      // printed here: it tallies the same papers again, and two lists of the
-      // same thing on one card is noise.
       if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
       const shared = Object.keys(set.crossTopic || {}).length;
       if (shared) {
@@ -658,6 +692,11 @@ window.initOrbitMocks = function (deps) {
     open();
   }
 
+  function SECTIONS_COUNT(all, section) {
+    return Object.keys(all[section] || {})
+      .reduce((n, inst) => n + (all[section][inst] || []).length, 0);
+  }
+
   function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
     stopTick();
     destroyCalculator();
@@ -675,7 +714,7 @@ window.initOrbitMocks = function (deps) {
       renderPracticeCatalogue(streamFilter, subFilter);
       return;
     }
-    if (curCat === 'prev-topic') { renderPreviousTopicWise(null); return; }
+    if (curCat === 'prev-topic') { renderPreviousTopicWise(null, null); return; }
     // "Previous Year" is a choice between full papers and topic-wise sets, so it
     // opens that choice rather than dropping the student straight into one half.
     if (curCat === 'previous') { previousLanding(); return; }
