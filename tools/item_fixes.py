@@ -1254,6 +1254,8 @@ FIXES = {
         "options": ["540 rupees, and the rival is right", "600 rupees, and the rival is right", "540 rupees, and the rival is wrong", "660 rupees, and the rival is wrong"],
         "answer": 2,
         "answerText": "540 rupees, and the rival is wrong",
+        "shortcut": "Chain the factors: an x% rise multiplies by (1 + x/100) and a y% cut taken on the marked price multiplies by (1 - y/100). Here 1.20 x 0.75 = 0.90, so the article ends 10% below trade price.",
+        "trap": "600 rupees is the answer only if the two adjustments cancel. They do not: the 25% comes off the marked-up figure and the 20% went on the cost.",
         "explanation": "Carry the price through both adjustments as one product. The mark-up gives 600 x 1.20 = 720. The discount is then taken on the marked price, not on cost, so the sale price is 720 x 0.75 = 540. In one line that is 600 x 1.20 x 0.75 = 600 x 0.90 = 540. The two factors do not cancel: 0.90 is not 1, because the 25% comes off the larger marked figure while the 20% went on the smaller cost. The article therefore sells 10% below trade price, and the rival is wrong.",
     },
     "roh3-qa-16": {
@@ -1692,6 +1694,63 @@ FIXES_LATE.update({
     "roh3-lr-17": {
         "options": ["The firm handled more orders in that year than in the previous one, so a rise in complaints would have been the natural outcome.", "The portal requires customers to select a category before submitting a complaint, and complaints that do not fit a category cannot be submitted.", "Some customers prefer to telephone rather than use a portal, and their calls are logged separately from the complaints in the portal.", "The portal was expensive to build, and the firm has an interest in showing the investment has produced an improvement in service."],
         "answer": 1,
+    },
+})
+
+# ================================================================== #
+# Three rohtak-03 QA items that shipped in the papers while every gate
+# was green. Each is repaired from its own statement, not relabelled.
+# ================================================================== #
+FIXES_LATE.update({
+    # Every option was priced in rupees on a question about a town's
+    # population, and the stem contradicted itself: 1,38,000 next year with
+    # 15% growth implies 1,20,000 today, not the 92%-of figure it also gave.
+    # Rebuilt around the one relation that holds: today grows by 15% to
+    # 1,38,000, so today is 1,38,000 / 1.15 = 1,20,000.
+    "roh3-qa-02": {
+        "prompt": "A town's population grows by 15% every year. Next year it "
+                  "is projected to be 1,38,000. What is the town's population "
+                  "today?",
+        "options": ["1,20,000", "1,26,960", "1,58,700", "1,17,300"],
+        "answer": 0,
+        "explanation": "Next year's figure is this year's increased by 15%, so "
+                       "this year's is next year's divided by 1.15: "
+                       "1,38,000 / 1.15 = 1,20,000. Multiplying by 0.85 "
+                       "instead subtracts 15% of the WRONG base.",
+        "shortcut": "To undo a 15% rise, divide by 1.15 -- do not subtract 15%.",
+        "trap": "1,17,300 is 1,38,000 less 15%, which removes 15% of next "
+                "year's larger figure instead of finding the smaller base it "
+                "grew from.",
+    },
+    # The third option read "₹-20 more": a minus sign and the word "more" in
+    # one answer, which no candidate can interpret.
+    "roh3-qa-07": {
+        "options": ["₹20 less", "₹50 less", "₹20 more", "the same as ₹500"],
+        "answer": 0,
+        "trap": "A 20% rise and a 20% fall do not cancel: the fall is taken "
+                "on the larger, increased price, so the final figure sits "
+                "below the start.",
+    },
+    # The stem gave a rate for the upgraded line but none for the first
+    # stage, so the first 12 cartons had no time attached and no answer
+    # followed from it. Both rates are now stated and the key is derived.
+    "roh3-qa-12": {
+        "prompt": "A production line must pack 40 cartons to close a run. For "
+                  "the first 12 cartons it packs 2 cartons a day. It is then "
+                  "upgraded and packs 3 cartons a day. At the end of which day "
+                  "does the run close?",
+        "options": ["Day 15", "Day 16", "Day 17", "Day 18"],
+        "answer": 1,
+        "answerText": "Day 16",
+        "explanation": "Two stages. The first 12 cartons at 2 a day take "
+                       "12 / 2 = 6 days. The remaining 28 at 3 a day take "
+                       "28 / 3 = 9 full days with 1 carton left, so 10 days "
+                       "once the last part-day is counted. The run closes at "
+                       "the end of day 6 + 10 = 16.",
+        "shortcut": "Cost each stage separately and round the second one up: "
+                    "a part-packed day still closes at the end of that day.",
+        "trap": "Rounding 28 / 3 down to 9 loses the leftover carton and "
+                "closes the run on day 15, a day early.",
     },
 })
 

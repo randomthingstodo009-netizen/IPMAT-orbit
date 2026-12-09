@@ -1,5 +1,25 @@
 """Assemble the IPMAT Rohtak pattern papers.
 
+.. warning::
+
+   **This is not the script that builds the shipped Rohtak mocks.** It is the
+   original assembler, kept for its item-generation modules. The papers in
+   `src/mock-data.js` are built by `tools/rohtak_rebuild.py`, which is the one
+   that deals by topic spread and difficulty band and writes the papers'
+   description of themselves from the measurement. Running this file today
+   refuses to write, because it looks for words and devices that the rebuild
+   has already placed in the papers:
+
+       paper 1: 38 lr items, need 40
+       paper 1: 19 varc items, need 40
+
+   It also still stamps the constant difficulty line this rebuild replaced.
+   If you are here to change what the Rohtak mocks contain, run
+   `python3 tools/rohtak_rebuild.py` instead, then `python3 build.py`.
+
+Shape: 120 MCQs, 480 marks, 120 minutes, three sections of 40 with no
+sectional lock. Sections are QA -> LR -> VARC, as the paper runs them.
+
 Shape: 120 MCQs, 480 marks, 120 minutes, three sections of 40 with no
 sectional lock. Sections are QA -> LR -> VARC, as the paper runs them.
 

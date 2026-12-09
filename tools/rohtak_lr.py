@@ -687,6 +687,65 @@ def cubes(slot=0):
         "separately; the four counts must add to the total cubes."
 
 
+def trap_for(prompt, answer, options):
+    """A warning that names what this item actually punishes.
+
+    The builder used to staple one of two notes onto every generated device
+    ("Distractors restate the given information..."), which made the gate's
+    "every item has a trap" requirement true while telling the candidate
+    nothing. Each branch below reads the stem and the key, so the note differs
+    between a clock item and a blood-relation item, and between two items of
+    the same device.
+    """
+    p = " ".join(str(prompt or "").split())
+    low = p.lower()
+    key = str(answer or "").strip()
+    if "lcm" in low or "hcf" in low:
+        return ("HCF and LCM multiply to the product of the two numbers; the "
+                "difference asked for is not that product.")
+    if "remainder" in low:
+        return (f"A remainder is not the power: check {key} against the divisor "
+                f"by multiplying back, not against the exponent in the stem.")
+    if "zeros" in low or "trailing" in low:
+        return ("Trailing zeros come from factors of 10, which means the smaller "
+                "of the counts of 2 and 5 -- not the number of terms.")
+    if "log" in low:
+        return ("A log question usually turns on one product-or-power rule; an "
+                "answer that fits the rule but ignores the stated domain is the trap.")
+    if "clock" in low or "minute hand" in low or "angle" in low:
+        return ("The minute hand moves 6 degrees a minute and the hour hand "
+                "0.5, so the hour hand is not still while the minutes advance.")
+    if "cube" in low or "cuboid" in low or "dice" in low:
+        return ("The four counts (three faces, two, one, none) partition the "
+                "cubes; any answer that double-counts an edge is wrong.")
+    if any(w in low for w in ("blood", "father", "mother", "sister", "brother",
+                              "son of", "daughter of", "grandfather", "grandmother",
+                              "uncle", "aunt", "niece", "nephew", "photograph", "family")):
+        return ("Draw the family one generation at a time; the usual miss is "
+                "reading a sibling as a parent or the reverse.")
+    if "series" in low or "next term" in low or "sequence" in low:
+        return ("Test the step between consecutive terms before the differences "
+                "of those steps; a repeating step and a growing step can share "
+                "their first two terms.")
+    if "coding" in low or "code" in low or "coded" in low:
+        return ("Work out the shift on one letter position at a time; applying "
+                "the whole-word rule backwards is the common error.")
+    if "syllog" in low or "only a few" in low or "all " in low:
+        return ("Two possibilities follow from 'some' unless the stem rules one "
+                "out; an option that must hold is stronger than one that can.")
+    if "direction" in low or "north" in low or "south" in low or "walk" in low:
+        return ("Track the two axes separately; turning is a change of heading, "
+                "not a change of position.")
+    if "rank" in low or "position" in low or "row" in low:
+        return ("Count from the end in the opposite direction and add one for "
+                "the person who is counted twice.")
+    if "analog" in low or ":" in p or "related" in low:
+        return ("Name the relationship in a sentence before looking at the "
+                "choices; a pair sharing the topic but not the relation is the decoy.")
+    return ("Check the answer against the exact condition stated in the stem, "
+            "not against the one the options imply.")
+
+
 def run_stats():
     fails = []
     for v in range(8):

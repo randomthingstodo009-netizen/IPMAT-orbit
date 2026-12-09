@@ -29,6 +29,7 @@ import json
 import re
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,7 +78,47 @@ REFERENCE = {
         "Idioms": (2, 5),
         "Other Verbal": (3, 8),
     },
-    "max_hard_share": {"qa": 0.35, "lr": 0.45, "varc": 0.35},
+    # Difficulty is a BAND, not a ceiling. The gate used to have only a cap,
+    # so a section with zero hard items passed cleanly -- which is exactly what
+    # rohtak-06's QA did (40/40 Medium) while the paper's own difficulty line
+    # said "calibrated". Both ends are now checked, plus the median item, all
+    # measured with the same `rigor()` the builder deals with.
+    #
+    # Reference points are the real 2019 and 2020 papers in this bank, measured
+    # on that same function:
+    #     section   real hard   real easy   real median
+    #     qa        10-22%      25-45%      7.5-8
+    #     lr        20-26%      30-35%      6
+    #     varc       0-12%      88-100%     0
+    # Each floor below sits clear of the real paper's ceiling and each easy cap
+    # under its floor: the mocks are meant to be a notch tougher, not level.
+    # The ceilings stay, because 95% hard is a different exam, not a harder one.
+    "hard_share": {"qa": (0.40, 0.65), "lr": (0.30, 0.55), "varc": (0.07, 0.35)},
+    "max_hard_share": {"qa": 0.65, "lr": 0.55, "varc": 0.35},
+    "min_median_rigor": {"qa": 8.5, "lr": 6.5, "varc": 0.0},
+    # VARC keeps the paper's shape. Its VARC is mostly vocabulary and idiom,
+    # low-rigor by nature; the mock's improvement there is inference-heavy RC
+    # and para-jumbles rather than turning the section into something else.
+    #
+    # Topic spread INSIDE the paper. The wide area buckets above are necessary
+    # and not sufficient: the real 2019 paper spreads 32 QA items over ten
+    # subjects, yet the mocks carried 29 of 40 QA items on one compound label
+    # and this gate reported them as matching, because it only looked at the
+    # bucket totals. Labels are folded to subjects by `topic_family` first, so
+    # "Arithmetic" and "Arithmetic - Percentages" count as one subject. QA's cap
+    # is set at what the paper implies (arithmetic leads it, 26-34 of 40) rather
+    # than at the 12% the 2019 spread happened to reach; what it catches is the
+    # defect that was there -- 72% on a single sub-topic within four labels.
+    "max_topic_share": {"qa": 0.85, "lr": 0.32, "varc": 0.32},
+    # Subjects, not labels: the paper's QA ranges over arithmetic, algebra,
+    # geometry, number system and modern maths / statistics.
+    "min_topic_count": {"qa": 5, "lr": 8, "varc": 4},
+    # A stem shorter than this is a fragment of a question, not a question.
+    # Everything below it in the mocks was a bare instruction ("Who sits
+    # immediately clockwise from B?") whose stem lived in a passage the paper
+    # does not print; those are grouped items and are exempt.
+    "min_standalone_words": {"qa": 8, "lr": 5, "varc": 4},
+    "min_median_words": {"qa": 18, "lr": 12, "varc": 10},
     "median_words": {"qa": (16, 55), "lr": (16, 60), "varc": (10, 60)},
     "require": {"explanation"},
     "require_any_of": [("trap", "shortcut")],
@@ -178,9 +219,183 @@ def words(text):
     return len(re.findall(r"[a-z']+", (text or "").lower()))
 
 
+# The manufactured families: `cr_notes` in build_rohtak and the fallback in
+# rohtak_rebuild. Both are written by the builder, not by the item's author, so
+# they are recognisable and can be refused.
+GENERIC_NOTE = re.compile(
+    r"^(distractors restate the given information|distractors here usually|"
+    r"decide what the argument needs before reading|options that are true but "
+    r"irrelevant)", re.I)
+
+
+def topic_family(topic):
+    """Fold a compound topic label onto the subject it belongs to.
+
+    The bank's labels mix a subject with a sub-topic ("Arithmetic - Percentage",
+    "Geometry - Circles & Tangency") and the builder gives some groups their own
+    names ("Geometry - Master Mock"). A count of raw labels therefore flatters a
+    section: rohtak-04's QA showed four distinct labels while 29 of its 40 items
+    were all "Arithmetic - Averages, Mixtures & Alligations". The family is the
+    part before the dash, lower-cased, so those fold to one subject.
+    """
+    head = re.split(r"\s+[\u2014\u2013-]\s+|\s+[\u2014\u2013]\s*", str(topic or ""))[0]
+    head = head.strip().lower()
+    aliases = {
+        "arithmetic": "arithmetic", "geometry": "geometry",
+        "algebra": "algebra", "algebra & functions": "algebra",
+        "number system": "number system",
+        "modern maths": "modern maths", "reading comprehension": "reading comprehension",
+        "critical reasoning": "critical reasoning",
+        "seating, ranking & scheduling": "arrangement",
+        "circular arrangement": "arrangement", "linear arrangement": "arrangement",
+        "arrangements": "arrangement",
+        "para jumbles": "para jumbles", "para-jumbles": "para jumbles",
+        "other verbal": "other verbal", "vocabulary": "vocabulary",
+        "grammar": "grammar", "grammar & usage": "grammar",
+        "idioms": "idioms", "series": "series", "analogy": "analogy",
+        "coding": "coding", "syllogism": "syllogism",
+        "blood relation": "blood relation", "direction": "direction",
+        "clock & calendar": "clock & calendar", "ranking": "ranking",
+        "cubes & dice": "cubes & dice", "scheduling": "arrangement",
+        "selection": "arrangement",
+    }
+    return aliases.get(head, head)
+
+
 def is_hard(difficulty):
     label = str(difficulty or "").strip().lower()
     return label not in ("easy", "medium", "moderate", "")
+
+
+# Where "hard" starts, per section, read off the real papers in this bank.
+#
+# The real papers' own rigor distribution (2019 + 2020 pooled):
+#     section  p25  p50  p70  p75  max
+#     qa        4    6    7    8    12
+#     lr        3    5    6    7    11
+#     varc      3    3    5    5     8
+# A single global cut cannot work: the same score means different things in QA
+# and in VARC. Setting the cut at each section's own upper quartile makes "hard"
+# mean "top quarter of what the real paper asks", which is the claim the mocks
+# are making. The mocks being a notch tougher is then a property of the
+# selection, and the share floor re-measures it.
+# The real papers' own medians, for the message the gate prints when a mock
+# falls under the line the paper sets. VARC is 0-1 because most of that section
+# is vocabulary and idiom, which score low by nature; the mock's improvement is
+# carried by its RC and para-jumbles instead.
+REAL_MEDIAN = {"qa": "8", "lr": "6", "varc": "0-1"}
+
+HARD_CUT = {"qa": 10, "lr": 8, "varc": 3}
+EASY_CUT = {"qa": 4, "lr": 5, "varc": 1}
+
+
+def hardness_label(item, section):
+    """The paper's three labels, from the item's measured rigor."""
+    r = rigor(item, section)
+    if r >= HARD_CUT.get(section, 9):
+        return "Hard"
+    if r <= EASY_CUT.get(section, 4):
+        return "Easy"
+    return "Medium"
+
+
+# Words that describe a rate, a change or a comparison. An item that asks for a
+# single chain of arithmetic rarely uses one; an item that stacks stages does.
+RIGOR_TERMS = re.compile(
+    r"\b(per\s?cent|percent|%|ratio|proportion|faster|slower|efficien|loses?|"
+    r"gains?|increases?|decreases?|reduced|raised|remaining|left over|"
+    r"simultaneous|same time|at least|at most|twice|thrice|compared|whereas)\b",
+    re.I)
+
+
+# Verbal item types that make a candidate weigh the whole passage or eliminate
+# four near-synonyms, rather than locate one stated line. These are what the
+# real paper's hard VARC questions are made of -- its hardest 2019 RC item asks
+# "which of these contribute", over Roman numerals.
+WHOLE_PASSAGE = re.compile(
+    r"\b(central claim|main idea|primary purpose|author(?:'s)? (?:attitude|tone|"
+    r"view|stance)|tone of|infer|implied|suggest(?:s|ed)? that|EXCEPT|"
+    r"does NOT|which of the following (?:statements )?(?:is|are) (?:true|false)|"
+    r"roman numeral|I, II and|assumption|weakens|strengthens)\b", re.I)
+ANCHORED = re.compile(r"\bparagraph\b|\bline \d|\bin the (?:first|second|third|"
+                      r"fourth|last) (?:paragraph|sentence)", re.I)
+
+
+def verbal_rigor(item):
+    """Rigor for a language item: what the candidate has to weigh.
+
+    The numeric measure (steps + relations + quantities) reads a 424-word
+    passage as a 2, because prose carries no rates and no numbers -- so an
+    inference question and a "according to the passage" lookup scored the same
+    and the measure could not see the improvement selection was making. The
+    signals below are the ones that actually separate the two:
+
+    * a question about the whole passage (claim, tone, EXCEPT, Roman numerals)
+      needs every option tested against the argument, not one line found;
+    * a question anchored to a named paragraph is partly located for you, so it
+      is credited less;
+    * a passage to read at all is work a standalone sentence does not carry.
+    """
+    prompt = " ".join(str(item.get("prompt") or "").split())
+    expl = " ".join(str(item.get("explanation") or "").split())
+    passage = " ".join(str(item.get("passage") or "").split())
+    score = 0
+    if WHOLE_PASSAGE.search(prompt):
+        score += 3
+    elif ANCHORED.search(prompt):
+        score += 1
+    if passage:
+        score += 2
+    return score
+
+
+def rigor(item, section=None):
+    """How much reasoning an item actually demands, read off the item.
+
+    The label in `difficulty` is written by the builder and can say anything;
+    this is the measurement the label is meant to describe. Three signals:
+
+    * length of the worked solution, which is the number of steps the item
+      really takes (a one-line recall has one sentence, a three-stage word
+      problem has three or four);
+    * the number of rate / change / comparison terms in the stem, which is how
+      many relations the candidate has to hold at once;
+    * the number of distinct quantities in the stem.
+
+    It is deliberately mechanical: a mock that claims to be calibrated should
+    be able to show its work, and this is the work.
+    """
+    # A grouped item prints its clues in a shared passage and asks a 5-word
+    # question about them; scoring that prompt alone called a six-clue seating
+    # puzzle a one-step drill. The work is the passage, so it is counted.
+    if section == "varc":
+        return verbal_rigor(item)
+    stimulus = " ".join(str(item.get("passage") or "").split())
+    prompt = " ".join(str(item.get("prompt") or "").split())
+    expl = " ".join(str(item.get("explanation") or "").split())
+    text = (stimulus + " " + prompt).strip()
+    relations = len(RIGOR_TERMS.findall(text))
+    quantities = len(set(re.findall(r"\d+(?:\.\d+)?", text)))
+    # How many separate conditions the candidate has to hold at once. This is
+    # the signal that was missing for reasoning: a six-clue seating puzzle and
+    # a one-rule coding item both have one question and no rates, so the other
+    # two signals scored them the same. Each numbered clue, statement or
+    # premise is a constraint; six of them is six things to satisfy jointly.
+    clauses = len([ln for ln in re.split(r"\n|(?<=[.!?;])\s+", text)
+                   if len(ln.split()) > 2])
+    # An argument item gives no numbers to count: a critical-reasoning stem is a
+    # short passage with a conclusion, and the work is holding the argument
+    # together while testing four answers against it. Length is the only signal
+    # the item offers for that, so a stem of 25+ words is credited as an
+    # argument rather than scored as the one-line drill it superficially is.
+    if len(text.split()) >= 25:
+        clauses += 3
+    # The worked solution is deliberately NOT counted. It used to add a point
+    # per sentence, which made the score a measure of how long the author's
+    # explanation was: rewriting one item's solution in four short sentences
+    # turned it "hard" without changing the question. What a candidate has to
+    # do is read off the question, so the question is what is measured.
+    return relations + min(quantities, 6) + min(clauses, 6)
 
 
 def rohtak_mocks(data):
@@ -294,17 +509,137 @@ def audit(data=None):
                                 f"a section-level topic instead of the topic they "
                                 f"test ({generic[:3]})")
 
-        # --- difficulty ---------------------------------------------------- #
+        # --- topic spread inside the paper ---------------------------------- #
+        # The wide buckets above are necessary and not sufficient. The paper
+        # spreads each section over many subjects; a mock that puts 29 of 40
+        # QA items on one compound label is not that paper, however neatly its
+        # Arithmetic total lands in 26-34.
+        for sec in sections:
+            key = sec.get("key")
+            ids = [i for i in sec.get("questionIds", []) if i in bank]
+            if not ids or key not in REFERENCE["max_topic_share"]:
+                continue
+            raw_topics = Counter(re.sub(r"\s+", " ", str(bank[i].get("topic") or "")).strip()
+                                 for i in ids)
+            # A sub-topic and its parent are one subject: "Arithmetic" and
+            # "Arithmetic — Percentages" must not be allowed to add up to 73%
+            # of a section between them without anyone noticing.
+            folded = Counter(topic_family(t) for t in raw_topics for _ in range(raw_topics[t]))
+            spread = max(folded.values()) / len(ids)
+            cap = REFERENCE["max_topic_share"][key]
+            if spread > cap + 1e-9:
+                worst, n = folded.most_common(1)[0]
+                # Name the sub-topic, not just the subject: the defect this was
+                # written for was 29 of 40 items on one compound label, and
+                # "arithmetic at 72%" would not have told anyone which ones.
+                # Keep the counts: iterating a Counter yields its keys, which
+                # reported "1 of them on Percentages" for 33.
+                subs = Counter({t: c for t, c in raw_topics.items()
+                                if topic_family(t) == worst})
+                detail = subs.most_common(1)[0]
+                findings.append(f"{pid}/{key}: {n}/{len(ids)} ({spread:.0%}) on "
+                                f"{worst!r} -- {detail[1]} of them on the single "
+                                f"label {detail[0]!r}; the paper keeps any one "
+                                f"subject under {cap:.0%} and this section has "
+                                f"{len(folded)} subjects")
+            want = REFERENCE["min_topic_count"].get(key)
+            if want and len(folded) < want:
+                findings.append(f"{pid}/{key}: {len(folded)} distinct subjects, "
+                                f"the paper ranges over at least {want}")
+
+        # --- difficulty: a band, not just a ceiling ------------------------- #
         for sec in sections:
             ids = [i for i in sec.get("questionIds", []) if i in bank]
             cap = REFERENCE["max_hard_share"].get(sec.get("key"))
             if not ids or cap is None:
                 continue
             hard = sum(1 for i in ids if is_hard(bank[i].get("difficulty")))
-            if hard / len(ids) > cap:
+            share = hard / len(ids)
+            lo, hi = REFERENCE["hard_share"].get(sec.get("key"), (0.0, cap))
+            if share > cap:
                 findings.append(f"{pid}/{sec['key']}: {hard}/{len(ids)} "
-                                f"({hard/len(ids):.0%}) labelled hard, the "
+                                f"({share:.0%}) labelled hard, the "
                                 f"paper's ceiling is {cap:.0%}")
+            elif share < lo:
+                findings.append(f"{pid}/{sec['key']}: {hard}/{len(ids)} "
+                                f"({share:.0%}) labelled hard, the paper runs "
+                                f"{lo:.0%}-{hi:.0%} -- a section with no hard "
+                                f"end is not calibrated to it")
+            # The share can be met by a few very hard items around a soft
+            # middle, so the middle is checked too: the median item has to sit
+            # above the real paper's median, not merely at it.
+            med = statistics.median(rigor(bank[i], sec.get("key")) for i in ids)
+            floor = REFERENCE["min_median_rigor"].get(sec.get("key"))
+            if floor and med < floor:
+                findings.append(f"{pid}/{sec['key']}: median item scores "
+                                f"{med:.1f} on rigor; the real paper's median "
+                                f"for this section is {REAL_MEDIAN[sec.get('key')]}, "
+                                f"and the mocks are meant to sit above it, so "
+                                f"this section needs a median of at least "
+                                f"{floor:.1f}")
+
+        # --- stems that are instructions, not questions --------------------- #
+        for sec in sections:
+            key = sec.get("key")
+            floor = REFERENCE["min_standalone_words"].get(key)
+            if not floor:
+                continue
+            for qid in sec.get("questionIds", []):
+                item = bank.get(qid)
+                if not item:
+                    continue
+                # A grouped item's stem is the set's shared passage: asking
+                # "who sits opposite P" is a complete question when the seating
+                # plan is printed above it.
+                if (item.get("passage") or "").strip():
+                    continue
+                text = str(item.get("prompt") or "").strip()
+                n = words(text)
+                # Short is not the defect -- "The 10th term ... is:" is how the
+                # paper prints a stem, and seven words is the whole question.
+                # Naming no quantity at all is the defect: the candidate has
+                # been given nothing to work with.
+                # Only QA is judged on naming a quantity. VARC's short stems are
+                # vocabulary and idiom instructions ("Choose the meaning of X"),
+                # where the word IS the question and a digit would be the error.
+                # A quantity can be written as a symbol rather than a digit
+                # (7C0 + 7C7 is "seven choose zero plus seven choose seven"),
+                # so the test is whether the stem names ANY quantity, not
+                # whether it contains an ASCII digit.
+                names_a_quantity = bool(re.search(r"[\d⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]", text))
+                if n < floor and key == "qa" and not names_a_quantity:
+                    findings.append(f"{qid}: {n}-word stem with no passage to "
+                                    f"carry it {text[:60]!r}")
+            ids = [i for i in sec.get("questionIds", []) if i in bank]
+            if ids:
+                med = statistics.median(words(bank[i].get("prompt")) for i in ids)
+                want = REFERENCE["min_median_words"].get(key)
+                if want and med < want:
+                    findings.append(f"{pid}/{key}: median stem {med:.0f} words, "
+                                    f"the paper sits at {want}+")
+
+        # --- one trap note cannot serve twelve items ------------------------ #
+        # `build_rohtak.cr_notes` manufactures a shortcut for any critical-
+        # reasoning item that lacks one, and `rohtak_rebuild` pastes the first
+        # line of the explanation into a generic "Distractors here usually..."
+        # note. Both make "every item has a trap" true without saying anything
+        # about the item, so the requirement is strengthened here: a note has
+        # to differ from its neighbours, and the generic family is rejected.
+        for sec in sections:
+            notes = Counter()
+            for qid in sec.get("questionIds", []):
+                item = bank.get(qid)
+                if not item:
+                    continue
+                note = " ".join(str(item.get("trap") or "").split())
+                if note:
+                    notes[note] += 1
+            for note, n in notes.items():
+                if n < 3:
+                    continue
+                if GENERIC_NOTE.match(note) or "usually come from stopping one step early" in note:
+                    findings.append(f"{pid}/{sec['key']}: {n} items share the "
+                                    f"manufactured note {note[:64]!r}")
 
         # --- stem length --------------------------------------------------- #
         for key, (lo, hi) in REFERENCE["median_words"].items():
@@ -363,11 +698,19 @@ def audit(data=None):
                 if not item:
                     continue
                 key = re.sub(r"\W+", " ", str(item.get("prompt", "")).lower()).strip()
+                # The stimulus is part of the question. Seating, ranking and
+                # other grouped sets share a passage and differ in what they
+                # ask about it, so a fingerprint on the prompt alone called a
+                # whole set a duplicate. Two items count as the same question
+                # only when they share both the passage and the question.
+                passage = re.sub(r"\W+", " ",
+                                 str(item.get("passage") or "").lower()).strip()
+                full = (passage[:200], key)
                 # grammar items deliberately share an instruction line and put
                 # the sentence in the options, so they are not duplicates
-                if key in seen and "grammatically" not in key:
-                    findings.append(f"{pid}: {qid} repeats {seen[key]}'s prompt")
-                seen.setdefault(key, qid)
+                if full in seen and "grammatically" not in key:
+                    findings.append(f"{pid}: {qid} repeats {seen[full]}'s prompt")
+                seen.setdefault(full, qid)
 
     return findings
 

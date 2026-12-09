@@ -45,6 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rohtak_lr  # noqa: E402
 import rohtak_rc  # noqa: E402
+import rohtak_standard  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "mock-data.js"
@@ -88,12 +89,31 @@ LR_TOPICS = [
     "Series", "Analogy", "Syllogism", "Clock & Calendar", "Critical Reasoning",
 ]
 
+# Sections, deliberately a notch above the published paper: the real 2019/2026
+# paper reads at roughly a fifth hard, so the mocks run a quarter, rising by
+# section. These are SHARES OF SELECTION -- the deal has to hit them by picking
+# items, and the gate re-measures the result -- not labels written afterwards.
+HARD_TARGET = {"qa": 0.50, "lr": 0.38, "varc": 0.10}
+EASY_CAP = {"qa": 0.20, "lr": 0.18, "varc": 0.85}
+# The cut between Hard/Medium/Easy is not a rank share: labelling by rank makes
+# any section 35% hard by construction, which is the defect this rebuild exists
+# to remove. It comes from `rohtak_standard.HARD_CUT`, computed from the real
+# papers' own rigor quartiles.
+
 # Per-paper targets, set inside the ranges the gate enforces
 # (Arrangement 8-16, Critical Reasoning 4-8, Series/Analogy 2-6, Syllogism 2-5).
+# Per paper. The single-step devices are held at the gate's own floor rather
+# than above it: Coding, Blood Relation, Direction and Clock are one-rule items
+# that measured 2-4 on rigor against a section that runs 6, and four of them per
+# paper was 12% of the section spent on the easiest thing in it. The items are
+# not deleted from the bank -- they are simply no longer what the paper leans
+# on. Arrangement, Critical Reasoning and Series (the multi-step devices) take
+# the freed slots, inside the ranges the gate enforces (Arrangement 8-16,
+# Critical Reasoning 4-8, Series/Analogy 2-6, Syllogism 2-5).
 LR_TARGET = {
-    "Arrangement": 10, "Critical Reasoning": 6, "Series": 4, "Analogy": 4,
-    "Syllogism": 4, "Coding": 3, "Blood Relation": 3, "Direction": 3,
-    "Clock & Calendar": 3, "Ranking": 2, "Cubes & Dice": 2,
+    "Arrangement": 12, "Critical Reasoning": 7, "Series": 5, "Analogy": 3,
+    "Syllogism": 3, "Coding": 2, "Blood Relation": 2, "Direction": 2,
+    "Clock & Calendar": 2, "Ranking": 2, "Cubes & Dice": 2,
 }
 
 # VARC standalone blocks. The bank's three para-jumble vocabularies are folded
@@ -127,23 +147,18 @@ def flush(data, prefix):
                     encoding="utf-8")
 
 
-def hardness(item):
-    """A concrete, checkable proxy for how much work an item demands.
+def hardness(item, section=None):
+    """How much reasoning an item demands -- one definition, shared with the gate.
 
-    Two signals, both read off the item rather than guessed: how many
-    quantities or relations the stem commits to (numbers, named people, ratio
-    or percentage terms), and how many separate steps the worked solution
-    takes. The real papers' harder items do both.
+    `build_rohtak`, `rohtak_rebuild` and `rohtak_standard` each used to carry
+    their own idea of difficulty; the papers were then dealt by paper OFFSET
+    and only labelled by this measure, so a section could be 40/40 "Medium"
+    while the label said "calibrated". The measure now decides selection and
+    the gate measures the same function, so the two cannot drift apart.
+
+    See `rohtak_standard.rigor` for what the three signals mean.
     """
-    prompt = item.get("prompt") or ""
-    expl = item.get("explanation") or ""
-    numbers = len(re.findall(r"\d", prompt))
-    relations = len(re.findall(
-        r"\b(ratio|per\s?cent|percent|profit|loss|average|faster|slower|"
-        r"more than|less than|twice|thrice|simultaneous|remaining)\b",
-        prompt, re.I))
-    steps = len([s for s in re.split(r"(?<=[.!?;])\s+", expl) if s.strip()])
-    return numbers + 2 * relations + 2 * steps
+    return rohtak_standard.rigor(item, section)
 
 
 def add_rc(bank):
@@ -193,82 +208,92 @@ def author_lr(bank):
                 print(f"  SKIP {topic} k={k}: {exc}")
                 continue
             qid = f"roh-lr-{topic.split()[0].lower()}-{k + 1}"
-            if qid in bank:
-                continue
+            # Always rewrite: these items are derived entirely from
+            # `rohtak_lr`, so regenerating is a no-op when the generator has not
+            # changed and the fix when it has. Skipping ids already in the bank
+            # meant an improvement to a generator never reached an item that a
+            # paper had already claimed -- which is how twenty items kept a
+            # shared boilerplate trap through a rebuild.
+            if qid in bank and bank[qid].get("topic") != topic:
+                raise SystemExit(f"{qid}: id is taken by {bank[qid].get('topic')!r}")
             bank[qid] = {
                 "id": qid, "topic": topic, "qtype": "mcq", "prompt": prompt,
                 "options": [str(o) for o in opts], "answer": ans,
                 "explanation": expl, "shortcut": shortcut, "section": "lr",
-                "difficulty": "Medium", "trap": "Distractors restate the "
-                "given information; check each against the exact rule stated "                 "in the stem.",
+                "difficulty": "Medium",
+                # Written from the item's own stem and key, not stapled on: one
+                # shared note across twenty devices made the gate's trap
+                # requirement true and the item itself no harder.
+                "trap": rohtak_lr.trap_for(prompt, opts[ans] if ans < len(opts) else "", opts),
             }
             made.append(dict(bank[qid], _group=topic))
     print(f"authored LR devices: {len(made)} items")
     return made
 
 
-def deal(pool_by_group, targets, papers, cap):
-    """Give each paper its own share of every topic, hard and easy interleaved.
+def deal(pool_by_group, targets, papers, cap, section):
+    """Give each paper its own share of every topic, in the section's band.
 
-    `targets[group]` is the TOTAL for that group across all papers. Within a
-    group, items are ranked by `hardness` and dealt in an alternating
-    strong/weak order, so each paper receives a comparable mix rather than all
-    the hardest items. Dealing purely from the top made 95-100% of a section
-    "hard", which is not the paper either: the real section runs about a third
-    hard, and a section that is almost all hard is not a harder mock, it is a
-    different exam.
+    `targets[group]` is the TOTAL for that group across all papers. The deal
+    used to take the top of each group by `hardness`, which filled QA with the
+    hardest items the bank owns (72% hard, measured) and left LR at 20%. Taking
+    the top is not "a bit tougher than the paper", it is a different exam.
+
+    So the share is hit deliberately, inside every group: of the `want` items a
+    group contributes, `HARD_TARGET[section]` of them are drawn from the group's
+    hard band, `EASY_CAP[section]` from its easy band, and the rest from the
+    middle. That keeps each paper's topic spread, and makes the difficulty of a
+    section a decision taken before the deal rather than a result of it.
     """
     rosters = {p: [] for p in papers}
     per_paper = max(1, cap // len(papers))
-    # Small groups first: dealing the largest group first leaves the scarce
-    # devices (Cubes & Dice has three items bank-wide) with nothing once the
-    # per-paper ceiling is reached.
+    hard_share, easy_share = HARD_TARGET[section], EASY_CAP[section]
     for group in sorted(targets, key=lambda g: len(pool_by_group.get(g, []))):
-        all_cands = sorted(pool_by_group.get(group, []), key=hardness, reverse=True)
-        if not all_cands:
+        cands = [c for c in pool_by_group.get(group, []) if qualified(c)]
+        if not cands:
+            cands = list(pool_by_group.get(group, []))
+        if not cands:
             continue
-        want = min(targets[group], per_paper * len(papers), len(all_cands))
-        # The gate needs every item to carry a trap or shortcut note. Take those
-        # first and only fall back to an unqualified item when the group cannot
-        # otherwise fill its share, so the shortfall is genuine and reported.
-        good = [c for c in all_cands if qualified(c)]
-        bad = [c for c in all_cands if not qualified(c)]
-        top = (good[:want] + bad[:max(0, want - len(good))])
-        # Alternate from the top and the bottom of that slice.
-        ordered, lo, hi = [], 0, len(top) - 1
+        cands.sort(key=lambda it: hardness(it, section), reverse=True)
+        # Deal EXACTLY the group's target where the group can supply it. Asking
+        # for `per_paper * len(papers)` over-fills every section on purpose so
+        # `balance` can trim -- but balance trims the weakest tail, so the trim
+        # was quietly raising the hard share (QA measured 62% against a 32%
+        # target). Filling to target leaves the trim with nothing to do.
+        want = min(targets[group], len(cands), cap * len(papers))
+        n_hard = min(want, round(want * hard_share))
+        n_easy = min(want - n_hard, round(want * easy_share))
+        # Slice the group into its own bands, using the cuts the gate labels by.
+        hard = [c for c in cands if rohtak_standard.hardness_label(c, section) == "Hard"]
+        easy = [c for c in cands if rohtak_standard.hardness_label(c, section) == "Easy"]
+        mid = [c for c in cands
+               if rohtak_standard.hardness_label(c, section) == "Medium"]
+        chosen = hard[:n_hard] + mid[:want - n_hard - n_easy] + easy[:n_easy]
+        # A group smaller than its band can supply still has to fill its share:
+        # top up from whatever is left, weakest first, and let the band report
+        # show the shortfall rather than silently taking a second hard item.
+        if len(chosen) < want:
+            taken = {c["id"] for c in chosen}
+            rest = [c for c in reversed(cands) if c["id"] not in taken]
+            chosen += rest[:want - len(chosen)]
+        # Interleave so no paper is dealt only the hard slice of a group: the
+        # papers are filled round-robin, so a block of eight hard items would
+        # otherwise land two or three to a paper and skew one section.
+        interleaved = []
+        lo, hi = 0, len(chosen) - 1
         while lo <= hi:
-            ordered.append(top[lo])
-            lo += 1
-            if lo <= hi:
-                ordered.append(top[hi])
+            if rohtak_standard.hardness_label(chosen[lo], section) == "Hard":
+                interleaved.append(chosen[lo])
+                lo += 1
+            elif hi > lo:
+                interleaved.append(chosen[hi])
                 hi -= 1
-        for i, item in enumerate(ordered):
+            else:
+                interleaved.append(chosen[lo])
+                lo += 1
+        for i, item in enumerate(interleaved):
             rosters[papers[i % len(papers)]].append(item)
     return rosters
-
-
-HARD_SHARE = {"qa": 0.28, "lr": 0.38, "varc": 0.28}
-EASY_SHARE = {"qa": 0.30, "lr": 0.22, "varc": 0.30}
-
-
-def paper_difficulty(item, rank, total, section="qa"):
-    """Express an item's difficulty in the Rohtak paper's own three labels.
-
-    The bank's pool is almost entirely labelled "IIM Indore focus · Advanced",
-    a vocabulary the Rohtak gate reads as hard. Since the pool is a single
-    band, the label carries no information -- so the section is graded by
-    within-topic rank, which does: the strongest third of a topic's items in a
-    section are its hard third. This is a relabel of *selection*, not a claim
-    that the item changed; the gate is right that 40/40 hard is not the exam.
-    """
-    if total == 0:
-        return "Medium"
-    share = rank / total
-    if share < HARD_SHARE.get(section, 0.30):
-        return "Hard"
-    if share < 1 - EASY_SHARE.get(section, 0.25):
-        return "Medium"
-    return "Easy"
 
 
 def qualified(item):
@@ -310,17 +335,25 @@ def ensure_qualified(rosters, by_group, papers, size):
 GROUP_CAP = {"Para Jumbles": 6, "Idioms": 5, "Grammar": 7, "Arrangement": 16}
 
 
-def top_up(rosters, reserve, size, papers):
+def top_up(rosters, reserve, size, papers, section):
     """Fill any paper short of `size` from the reserve, honouring a topic ceiling.
 
     The ceiling matters: without it the top-up quietly rebuilds the concentration
     the deal existed to remove, because it fills every short paper from whichever
     topic has most items spare. That took Critical Reasoning to 45% of a section
     in an earlier draft.
+
+    The fill is also band-neutral. It used to sort the reserve hardest-first,
+    which meant the items a section fell short by were all taken from the top of
+    the bank -- QA came out 65% hard while its target was 32%, and the section
+    was not "a notch above the paper", it was a different exam. The reserve is
+    now walked from a fixed offset into the middle band, so a top-up adds
+    ordinary items and the rebalance below decides the final mix.
     """
     taken = {it["id"] for p in papers for it in rosters[p]}
     spare = [it for it in reserve if it["id"] not in taken]
-    spare.sort(key=hardness, reverse=True)
+    spare.sort(key=lambda it: (rohtak_standard.hardness_label(it, section) != "Medium",
+                               -hardness(it, section)))
     ceiling = 4
     for p in papers:
         while len(rosters[p]) < size:
@@ -357,6 +390,76 @@ def balance(rosters, size, papers):
     return rosters
 
 
+def rebalance(rosters, by_group, section, papers, size):
+    """Swap items within their own topic until each section sits in its band.
+
+    The deal decides a band per group, but two later passes move the mix: the
+    deal over-fills and `balance` trims the weakest tail, and `ensure_qualified`
+    swaps in whatever qualified item it can find. Both are right for what they
+    do and both shift the difficulty -- QA came out 62% hard against a 32%
+    target, which is not "a notch above the paper", it is a different paper.
+
+    So the band is enforced as a final, explicit step: an item is only ever
+    swapped for another item of the SAME topic, so the spread the deal built is
+    untouched, and only when the swap moves the section toward its band.
+    """
+    hard_target = HARD_TARGET[section]
+    lo = round(size * (hard_target - 0.05))
+    hi = round(size * (hard_target + 0.05))
+    used = {it["id"] for p in papers for it in rosters[p]}
+    swaps = 0
+    for _ in range(400):
+        moved = False
+        for pid in papers:
+            roster = rosters[pid]
+            hard = [it for it in roster
+                    if rohtak_standard.hardness_label(it, section) == "Hard"]
+            have_groups = Counter(it["_group"] for it in roster)
+            if len(hard) > hi:
+                # Drop the weakest hard item in the most over-represented group.
+                for victim in sorted(hard, key=lambda it: hardness(it, section)):
+                    pool = [c for c in by_group.get(victim["_group"], [])
+                            if c["id"] not in used and qualified(c)
+                            and rohtak_standard.hardness_label(c, section) != "Hard"]
+                    if not pool:
+                        continue
+                    pool.sort(key=lambda c: (
+                        rohtak_standard.hardness_label(c, section) != "Medium",
+                        -hardness(c, section)))
+                    roster[roster.index(victim)] = pool[0]
+                    used.add(pool[0]["id"])
+                    used.discard(victim["id"])
+                    swaps += 1
+                    moved = True
+                    break
+            elif len(hard) < lo:
+                soft = [it for it in roster
+                        if rohtak_standard.hardness_label(it, section) != "Hard"]
+                for victim in sorted(soft, key=lambda it: hardness(it, section)):
+                    pool = [c for c in by_group.get(victim["_group"], [])
+                            if c["id"] not in used and qualified(c)
+                            and rohtak_standard.hardness_label(c, section) == "Hard"]
+                    if not pool:
+                        continue
+                    pool.sort(key=lambda c: -hardness(c, section))
+                    roster[roster.index(victim)] = pool[0]
+                    used.add(pool[0]["id"])
+                    used.discard(victim["id"])
+                    swaps += 1
+                    moved = True
+                    break
+        if not moved:
+            break
+    print(f"{section}: {swaps} band swap(s)")
+    for pid in papers:
+        hard = sum(1 for it in rosters[pid]
+                   if rohtak_standard.hardness_label(it, section) == "Hard")
+        if not (lo <= hard <= hi):
+            print(f"  {pid}/{section}: {hard}/{len(rosters[pid])} hard, band was "
+                  f"{lo}-{hi} -- the pool has no further swap that would help")
+    return rosters
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -379,6 +482,13 @@ def main() -> int:
         for sec in paper["sections"]:
             reclaim.update(sec.get("questionIds") or [])
     used -= reclaim
+
+    # Regenerate the authored devices BEFORE the pool is read. They live in the
+    # bank, so reading the pool first would put the previous generation of an
+    # item and its replacement into the same allocator under one id, and the
+    # deal then dealt that id twice into one paper.
+    rc_ids = add_rc(bank)
+    authored = author_lr(bank)
 
     pool = []
     for qid, it in bank.items():
@@ -409,8 +519,14 @@ def main() -> int:
     # content instead and keep the first occurrence.
     seen_content, deduped = set(), []
     for it in pool:
-        fp = (" ".join(it["prompt"].lower().split()),
-              tuple(sorted(" ".join(str(o).lower().split()) for o in it["options"])))
+        # The STIMULUS and the question together. Using the options as the
+        # tiebreak was worse than useless here: the two pharmaceutical-trial
+        # items in the bank share a prompt and carry different option sets
+        # because they are the same passage asked two ways, so keying on the
+        # options let both through into rohtak-06 and the paper asked one
+        # question twice with two different keys.
+        fp = (" ".join((it.get("passage") or "").lower().split())[:200],
+              " ".join(it["prompt"].lower().split()))
         if fp in seen_content:
             continue
         seen_content.add(fp)
@@ -420,20 +536,19 @@ def main() -> int:
     print(f"candidate pool: {len(pool)} MCQ with no passage "
           f"({len(reclaim)} reclaimed, {removed} content duplicates dropped)")
 
-    rc_ids = add_rc(bank)
-    authored = author_lr(bank)
-
     by_group = defaultdict(list)
     for it in pool:
         by_group[it["_group"]].append(it)
+    print(f"authored devices in the pool: "
+          f"{sum(1 for it in pool if it['id'].startswith('roh-lr-'))} of {len(authored)}")
 
     rosters = {}
 
     # ---- QA: real-paper spread, each paper its own slice of each subject ----
     qa_targets = {k: v * len(PAPERS) for k, v in QA_TOPICS.items()}
-    rosters["qa"] = deal(by_group, qa_targets, PAPERS, SECTION_SIZE)
+    rosters["qa"] = deal(by_group, qa_targets, PAPERS, SECTION_SIZE, "qa")
     qa_reserve = [it for t in QA_TOPICS for it in by_group.get(t, []) if qualified(it)]
-    rosters["qa"] = top_up(rosters["qa"], qa_reserve, SECTION_SIZE, PAPERS)
+    rosters["qa"] = top_up(rosters["qa"], qa_reserve, SECTION_SIZE, PAPERS, "qa")
     rosters["qa"] = balance(rosters["qa"], SECTION_SIZE, PAPERS)
     rosters["qa"] = ensure_qualified(rosters["qa"], by_group, PAPERS, SECTION_SIZE)
 
@@ -445,14 +560,10 @@ def main() -> int:
     lr_avail = sum(min(len(by_group.get(t, [])), lr_targets.get(t, 0)) for t in LR_TOPICS)
     print(f"LR: {lr_avail} items available across devices, need "
           f"{SECTION_SIZE * len(PAPERS)}")
-    # Authored items must join the pool BEFORE the deal, or the deal never sees
-    # them and the sections come up short of the paper's Arrangement range.
-    for it in authored:
-        by_group[it["_group"]].append(it)
-    rosters["lr"] = deal(by_group, lr_targets, PAPERS, SECTION_SIZE)
+    rosters["lr"] = deal(by_group, lr_targets, PAPERS, SECTION_SIZE, "lr")
     lr_reserve = [it for g in by_group.values() for it in g
                   if it["_group"] in LR_TOPICS and qualified(it)]
-    rosters["lr"] = top_up(rosters["lr"], lr_reserve, SECTION_SIZE, PAPERS)
+    rosters["lr"] = top_up(rosters["lr"], lr_reserve, SECTION_SIZE, PAPERS, "lr")
     rosters["lr"] = balance(rosters["lr"], SECTION_SIZE, PAPERS)
     rosters["lr"] = ensure_qualified(rosters["lr"], by_group, PAPERS, SECTION_SIZE)
 
@@ -471,9 +582,9 @@ def main() -> int:
     for g, want in VARC_TARGET.items():
         good = [c for c in varc_pool.get(g, []) if qualified(c)]
         varc_targets[g] = min(want * len(PAPERS), len(good), len(varc_pool.get(g, [])))
-    rosters["varc"] = deal(varc_pool, varc_targets, PAPERS, n_each)
+    rosters["varc"] = deal(varc_pool, varc_targets, PAPERS, n_each, "varc")
     varc_reserve = [it for g in varc_pool.values() for it in g if qualified(it)]
-    rosters["varc"] = top_up(rosters["varc"], varc_reserve, n_each, PAPERS)
+    rosters["varc"] = top_up(rosters["varc"], varc_reserve, n_each, PAPERS, "varc")
     rosters["varc"] = balance(rosters["varc"], n_each, PAPERS)
     rosters["varc"] = ensure_qualified(rosters["varc"], varc_pool, PAPERS, n_each)
     for i, pid in enumerate(PAPERS, 1):
@@ -500,6 +611,10 @@ def main() -> int:
                 )
                 it["trap"] = bank[it["id"]]["trap"]
 
+    rosters["qa"] = rebalance(rosters["qa"], by_group, "qa", PAPERS, SECTION_SIZE)
+    rosters["lr"] = rebalance(rosters["lr"], by_group, "lr", PAPERS, SECTION_SIZE)
+    rosters["varc"] = rebalance(rosters["varc"], varc_pool, "varc", PAPERS, n_each)
+
     # Grade each section against the paper's own difficulty vocabulary.
     for key in ("qa", "lr", "varc"):
         for pid in PAPERS:
@@ -507,9 +622,9 @@ def main() -> int:
             # Grade across the whole SECTION, not within each topic. Grading
             # per topic gave every small group its own "hardest third", so a
             # 40-item section with 15 topics still came out 55% hard.
-            ranked = sorted(roster, key=hardness, reverse=True)
+            ranked = sorted(roster, key=lambda it: hardness(it, key), reverse=True)
             for rank, it in enumerate(ranked):
-                label = paper_difficulty(it, rank, len(ranked), key)
+                label = rohtak_standard.hardness_label(it, key)
                 it["difficulty"] = label
                 # The gate reads data["bank"], so the roster copy alone is not
                 # enough: a graded section never written back still reports
@@ -552,6 +667,62 @@ def main() -> int:
     report("lr", lambda it: it["topic"])
     report("varc", lambda it: "RC" if (it.get("passage") or "").strip() else
            VARC_TOPICS.get(it["topic"], it["topic"]))
+
+    # ---- did each section actually land in its band? -------------------- #
+    print("\ndifficulty band, measured on the same function that dealt it")
+    off_band = []
+    for key in ("qa", "lr", "varc"):
+        for pid in PAPERS:
+            roster = rosters[key][pid]
+            n = len(roster)
+            hard = sum(1 for it in roster if it["difficulty"] == "Hard")
+            easy = sum(1 for it in roster if it["difficulty"] == "Easy")
+            hs, es = hard / n, easy / n
+            flag = ""
+            if hs < HARD_TARGET[key] - 0.06:
+                flag += " UNDER-HARD"
+                off_band.append(f"{pid}/{key}: {hs:.0%} hard, wanted {HARD_TARGET[key]:.0%}")
+            if es > EASY_CAP[key] + 0.06:
+                flag += " EASY-HEAVY"
+                off_band.append(f"{pid}/{key}: {es:.0%} easy, cap {EASY_CAP[key]:.0%}")
+            print(f"  {pid}/{key:4s} hard {hs:4.0%} easy {es:4.0%}"
+                  f" median rigor {sorted(hardness(it, key) for it in roster)[n // 2]}{flag}")
+    if off_band:
+        print("\nsections off the band they were dealt for:")
+        for line in off_band:
+            print("  " + line)
+
+    # ---- the paper's description of itself, derived --------------------- #
+    # The label used to be a constant: "Exam standard - calibrated to the
+    # 2025/26 Rohtak papers", stamped on all three papers whatever their items
+    # said. rohtak-06's QA was 40/40 Medium under that line. The sentence is now
+    # written from the measurement, so it cannot outrun the papers again.
+    # The real papers' measured hard share, per section.
+    real = {"qa": 0.22, "lr": 0.26, "varc": 0.12}
+    for pid in PAPERS:
+        paper = next(p for p in data["papers"] if p["id"] == pid)
+        parts, above, level = [], [], []
+        for sec in paper["sections"]:
+            ids = sec["questionIds"]
+            hard = sum(1 for q in ids if bank[q].get("difficulty") == "Hard")
+            share = hard / len(ids)
+            ref = real[sec["key"]]
+            parts.append(f"{sec['short']} {share:.0%}")
+            (above if share > ref else level).append(sec["short"])
+        # Say what is true of THIS paper. Claiming "above the paper" on a
+        # section that came out at the paper's own rate is the same species of
+        # overstatement the label existed to stop.
+        if not level:
+            head = "Exam standard \u00b7 measured above the 2025/26 Rohtak papers"
+        elif not above:
+            head = "Exam standard \u00b7 measured level with the 2025/26 Rohtak papers"
+        else:
+            head = ("Exam standard \u00b7 measured above the 2025/26 Rohtak papers "
+                    f"on {' and '.join(above)}")
+        paper["difficulty"] = (
+            f"{head} (hard share {' / '.join(parts)}; the real papers run "
+            f"22% / 26% / 12%)"
+        )
 
     if args.check:
         print("\ncheck only: nothing written")

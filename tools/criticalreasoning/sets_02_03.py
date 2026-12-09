@@ -618,10 +618,11 @@ SETS = {
             },
             {
                 "stem": (
-                    "A pharmaceutical trial of a new painkiller enrolled 900 patients. Twenty per "
-                    "cent of those given the drug withdrew because of side effects, compared with "
-                    "five per cent of those given a placebo. At the end of the trial, pain scores "
-                    "among the patients who remained were slightly better on the drug."
+                    "A twelve-week trial of a new painkiller enrolled 900 patients with "
+                    "chronic back pain. Twenty per cent of those given the drug withdrew "
+                    "because of side effects, compared with five per cent of those given a "
+                    "placebo. At the end of the trial, pain scores among the patients who "
+                    "remained were slightly better on the drug."
                 ),
                 "q": "Which of the following is the most serious problem in concluding that the drug relieves pain?",
                 "options": [

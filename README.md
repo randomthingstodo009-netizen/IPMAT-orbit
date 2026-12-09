@@ -448,6 +448,64 @@ silently diverge from the keyed answer.
 Run `tools/apply_fixes.py --dry-run` first; it validates every MCQ (four
 distinct options, key in range) and refuses to write while problems remain.
 
+## The Rohtak mocks, and how they are held to the paper
+
+The three Rohtak papers are built, not written. The script that builds them is
+`tools/rohtak_rebuild.py`; `tools/rohtak_mocks/build_rohtak.py` is the original
+assembler, now only a home for its item generators, and refuses to write.
+
+```bash
+python3 tools/apply_fixes.py            # curated item repairs (idempotent)
+python3 tools/rohtak_rebuild.py         # deal the three papers, then grade them
+python3 tools/rohtak_standard.py        # the gate: exit 1 on any drift
+python3 build.py
+```
+
+**The defect this section exists for.** The papers carried the line "Exam
+standard · calibrated to the 2025/26 Rohtak papers" while nothing in the build
+looked at difficulty. Items were dealt by paper offset and then *labelled*
+afterwards, so rohtak-06's QA came out 40/40 "Medium" and the label still said
+calibrated. Three separate things were wrong, and all three are now checked:
+
+* **Selection ignored difficulty.** `deal()` now takes each section's band as
+  a target and draws that share from each topic's own hard/middle/easy slices,
+  so the mix is decided before the deal rather than described after it.
+* **The gate only had a ceiling.** `max_hard_share` meant a section with zero
+  hard items passed cleanly. `rohtak_standard.py` now enforces a *band* per
+  section plus a floor on the median item, both measured with the same
+  `rigor()` function the builder deals with — so the builder and the gate
+  cannot drift apart. `rigor()` counts rate/change/comparison terms, distinct
+  quantities and separate conditions, and for VARC the kind of question asked
+  (whole-passage inference counts; a paragraph-anchored lookup counts less). It
+  deliberately does **not** count the length of the worked solution: that
+  measured the author, not the question.
+* **The "every item has a trap" rule was near-vacuous.** The builder manufactured
+  a note for any item that lacked one, and one note served twenty devices. The
+  gate now rejects a note shared by three or more items when it belongs to that
+  manufactured family, and the generated LR devices write their trap from their
+  own stem and key (`tools/rohtak_lr.trap_for`).
+
+**What "a notch tougher than the real paper" means here**, measured on that
+function against the real 2019 and 2020 papers in the same bank:
+
+| Section | Real papers (hard) | Mocks (hard) | Real median | Mock median |
+|---|---|---|---|---|
+| QA | 10–22% | 42–48% | 7.5–8 | 9 |
+| LR | 20–26% | 32% | 6 | 7 |
+| VARC | 0–12% | 8–15% | 0 | 0 |
+
+Two papers claim more than the other on a section, and their `difficulty` line
+says so: the sentence is derived from the measurement at build time and names
+the sections that beat it, instead of asserting the whole paper is above the
+paper. A section that measures level with the real paper says "level with".
+
+**What was removed.** Topic concentration inside QA (72% of a section on one
+compound label while the whole section held four labels), the duplicate stems
+that shipped because the dedupe keyed on the options rather than the passage,
+a `₹-20 more` option, a population priced in rupees, an unreachable two-stage
+rate stem, and a shortcut on `roh3-qa-14` that described a different question.
+`tools/rohtak_standard.py` now checks each of those directly.
+
 ## Short-answer sectionals
 
 The six `IPMAT Indore — SA Sectional` papers reproduce the 15-question short-answer block that
