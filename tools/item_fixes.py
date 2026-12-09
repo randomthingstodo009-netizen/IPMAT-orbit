@@ -31,80 +31,7 @@ FIXES = {
     # (seats 1..8 clockwise: Q T P U S V R W) but several keys/options did not
     # match it.
     # ================================================================== #
-    "roh3-lr-01": {
-        "prompt": "Who sits diametrically opposite P?",
-        "options": ["V", "R", "W", "Q"],
-        "answer": 1,
-        "explanation": EXPL.format(
-            concept="Diametrically opposite means four seats away on an eight-person circle.",
-            steps=(
-                "Working clockwise from Q: P is second clockwise from Q, T sits between Q and P, "
-                "Q is opposite S, U sits between P and S, R is second clockwise from S, and W sits between R and Q. "
-                "That fixes the ring as Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
-                "P is at seat 3, so the opposite seat is 3 + 4 = 7, which holds R."
-            ),
-            shortcut="The diameters are Q–S, T–V, P–R and U–W.",
-            trap="Answering W, who is opposite U, or V, who is only three seats away.",
-        ),
-    },
-    "roh3-lr-02": {
-        "prompt": "Who sits immediately clockwise from V?",
-        "options": ["R", "W", "S", "Q"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="'Immediately clockwise from V' is the single next seat in the clockwise direction.",
-            steps=(
-                "The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
-                "V is at seat 6, so the next seat clockwise is 7, which holds R."
-            ),
-            shortcut="Read the entry that follows V in the ring.",
-            trap="Going the other way and answering S.",
-        ),
-    },
-    "roh3-lr-03": {
-        "prompt": "How many people sit between T and V when counted clockwise from T?",
-        "options": ["3", "2", "4", "5"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="People between two seats = clockwise separation − 1.",
-            steps=(
-                "T is at seat 2 and V is at seat 6, a separation of four seats. "
-                "The seats strictly between them are 3, 4 and 5, holding P, U and S — three people."
-            ),
-            shortcut="6 − 2 − 1 = 3.",
-            trap="Reporting the separation itself (4).",
-        ),
-    },
-    "roh3-lr-04": {
-        "prompt": "Which person sits diametrically opposite T?",
-        "options": ["V", "R", "U", "W"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="Opposite seats are four apart on an eight-person circle.",
-            steps=(
-                "The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
-                "T is at seat 2, so the opposite seat is 6, which holds V."
-            ),
-            shortcut="The diameters are Q–S, T–V, P–R and U–W.",
-            trap="Answering W, who is opposite U.",
-        ),
-    },
-    "roh3-lr-05": {
-        "prompt": "Which of the following is an adjacent pair?",
-        "options": ["S and V", "Q and P", "T and U", "R and W"],
-        "answer": 0,
-        "explanation": EXPL.format(
-            concept="Two people are adjacent only when their seats are consecutive.",
-            steps=(
-                "The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). "
-                "The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. "
-                "S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart."
-            ),
-            shortcut="List the eight consecutive pairs once and test the options against the list.",
-            trap="Assuming two people who are close in the ring must be adjacent.",
-        ),
-    },
-
+                    
     # ================================================================== #
     # roh2-lr-11..15 — the eight-student row admts two layouts; the drafting
     # notes assumed the wrong one and two keys followed it.  One extra clue
@@ -1119,37 +1046,7 @@ FIXES = {
     },
 
     # canonical spelling for the α/β cubic-question prompts
-    "alg-quad-m1-q26": {
-        "prompt": "If α and β are the roots of x² − 13x + 36 = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q27": {
-        "prompt": "If α and β are the roots of x² − 5x − 24 = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q28": {
-        "prompt": "If α and β are the roots of x² − 17x + 66 = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q29": {
-        "prompt": "If α and β are the roots of x² − 20x + 91 = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q30": {
-        "prompt": "If α and β are the roots of x² − 17x + 60 = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q26": {
-        "prompt": "If α and β are the roots of x² − 14x + 33 = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q27": {
-        "prompt": "If α and β are the roots of x² − 4x − 45 = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q28": {
-        "prompt": "If α and β are the roots of x² − 22x + 112 = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q29": {
-        "prompt": "If α and β are the roots of x² − 25x + 144 = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q30": {
-        "prompt": "If α and β are the roots of x² − 22x + 105 = 0, find α³+β³.",
-    },
-
+                                        
     "roh3-qa-02": {
         "prompt": (
             "A town's population grows by 15% each year. Today's figure is 92% "
@@ -1420,27 +1317,7 @@ FIXES = {
         "explanation": "Number the row from the left and put Meera in slot 9. There are 35 - 9 = 26 children to her right, occupying slots 10 to 35. Her rank from the right counts those 26 plus Meera herself, so it is 26 + 1 = 27. Dropping the +1 counts only the children beyond her and answers 26, which is the option most candidates take; adding the two given numbers, 35 + 9, is the other common slip and produces a rank larger than the row.",
     },
 
-    "roh2-lr-01": {
-        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
-        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks who is exactly opposite P. Opposite means four seats away either way, and four clockwise from P is Q. T sits opposite W and S opposite R, so Q is the only person across from P.",
-    },
-    "roh2-lr-02": {
-        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
-        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks who is third clockwise from S. S is the last seat in the ring, so counting three places clockwise from S passes P and U and lands on T. Counting three places counter-clockwise instead gives R, which is the offered distractor.",
-    },
-    "roh2-lr-03": {
-        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
-        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks who is exactly opposite R. Four seats clockwise from R runs Q, V, W, S, so S sits across from R. P and Q are also offered, but P is four seats from W and Q is four seats from P, not from R.",
-    },
-    "roh2-lr-04": {
-        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
-        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks how many people sit strictly between Q and W counting clockwise from Q. Q is followed clockwise by V, then W, so exactly one person, V, lies between them. Counting the endpoints as well gives 3, which is the offered distractor.",
-    },
-    "roh2-lr-05": {
-        "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n",
-        "explanation": "Fix P and read the ring clockwise. The four conditions put the eight executives in the order P U T R Q V W S starting from P. Working from the clues: R has Q immediately clockwise of it, and Q has V immediately clockwise of it, so R-Q-V are consecutive. P is third counter-clockwise from R, which places P three seats before R. T is exactly opposite W, which is four seats across, and U is third clockwise from W. Only one arrangement satisfies all five, so every question about this ring has a single answer. The question asks for U's immediate neighbours. In the ring U is preceded by P and followed by T, so the pair is P and T. T and R are adjacent to each other but not both to U, and Q and V sit on the far side.",
-    },
-
+                    
     "roh3-lr-01": {
         "passage": "Eight colleagues—P, Q, R, S, T, U, V and W—sit around a circular table, all facing the centre. Positions are read clockwise.\n• T sits immediately clockwise from Q.\n• P sits immediately clockwise from T.\n• U sits immediately clockwise from P.\n• S sits exactly opposite Q.\n• V sits immediately clockwise from S.\n• R sits immediately clockwise from V.\n",
         "options": ["R", "V", "W", "Q"],
@@ -1676,3 +1553,166 @@ FIXES = {
         "shortcut": "Check whether the groups compared at the end are the groups that were assigned at the start. Any difference in who dropped out breaks the comparison.",
     },
 }
+
+# ==================================================================== #
+# Late corrections, merged AFTER FIXES so that a later entry always wins.
+# The entries above this comment had accumulated duplicate keys -- a second
+# "roh1-lr-13" entry silently replaced the first, so a correction written to
+# balance an option list lost to an older entry that set only the answer. From
+# here on, corrections go in this dict and `apply_fixes` merges it on top.
+# ==================================================================== #
+FIXES_LATE = {
+    "roh1-lr-13": {
+        "options": ["Whether other trusts in the region have introduced the same scheduling software and seen the same fall in their one-year waits.", "Whether the trust also changed the definition of a one-year wait during the year, so that more patients were reclassified as under a year.", "Whether the cost of the scheduling system was met from the trust's own capital budget or from a national fund for waiting-list work.", "Whether the trust employs more surgeons per head of population than comparable trusts elsewhere in the country."],
+        "answer": 1,
+    },
+    "roh1-lr-15": {
+        "options": ["The poll was conducted online and the magazine printed its own summary of the results alongside a feature on the four brands.", "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs.", "The magazine accepts advertising from garden-tool makers and gave the four brands equal space in the issue in which the poll appeared.", "Four brands is a small number to compare when the market for secateurs contains several dozen makers, most of them imported."],
+        "answer": 1,
+    },
+    "roh1-lr-16": {
+        "options": ["Some patients in the placebo group also improved, so the comparison between the arms rests on a difference smaller than the raw scores suggest.", "The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.", "The trial did not last long enough to show whether the painkiller loses its effect after several months of continuous use by the same patients.", "Pain scores are subjective, and patients who expect a new drug to work may report less pain whether or not the drug is doing anything."],
+        "answer": 1,
+    },
+    "roh1-lr-17": {
+        "options": ["Its drivers receive regular training in defensive driving and the network has a lower staff turnover than the operators it is compared with.", "The railway runs far fewer train-kilometres than the operators it is being compared with, so no accident is what its exposure would predict.", "The railway has replaced much of its rolling stock over the five years, and the new trains have signalling that the old ones did not.", "The railway carried fewer passengers last year than five years ago, largely because a fare increase moved commuters onto the buses."],
+        "answer": 1,
+    },
+    "roh2-lr-15": {
+        "options": ["92 per cent is a high score for any service industry, and scores of that order usually place a firm in the top decile of its sector.", "The population surveyed consists only of customers whose problem was solved on the first call, so the score measures that group rather than customers in general.", "Support calls are expensive to run and the firm has an interest in showing that the calls it does take are resolving problems.", "Some customers prefer email to the telephone and never appear in any figure that is calculated from the calls that are made."],
+        "answer": 1,
+    },
+    "roh2-lr-16": {
+        "options": ["The reform is expensive to administer, and no figure is offered for what it will cost to run across the country as a whole.", "The pilot cannot attribute the reduction to the reform, because a second change in the same period provides an equally good explanation.", "One region is not the whole country, and the demand for hospital care varies with age profiles that differ between regions.", "Hospital admissions are hard to measure, and a fall in admissions may reflect a rise in day cases that never reach a ward."],
+        "answer": 1,
+    },
+    "roh2-lr-17": {
+        "options": ["Some practices are more harmful than others, and the ones employers are most likely to adopt are the ones that save the most labour.", "The absence of proof of harm is not proof of safety, and the burden of showing that something is safe has been silently reversed.", "The practice may be popular with employees, which tells you something about how it is received but nothing about its effects.", "Employers are not experts in occupational health, and a judgement of safety made from a desk is not the judgement of a clinician."],
+        "answer": 1,
+    },
+    "roh3-lr-11": {
+        "options": ["Breakfast cereals vary widely in their sugar content, so some children in the breakfast group were eating a substantially worse diet than others.", "Families that can provide a reliable breakfast also tend to have more books at home, steadier routines and more time to help with homework.", "Some children dislike eating in the morning, and forcing them to eat before school may make the morning less calm than for those who skip it.", "The test was taken in the morning, so the children who had eaten had more recent energy than the children who had eaten nothing."],
+        "answer": 1,
+    },
+    "roh3-lr-12": {
+        "options": ["The number of households in the country fell over the decade as the population aged, so the base against which the share is calculated shrank.", "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share.", "House prices rose faster than incomes over the decade, which made ownership harder to reach and would, if anything, push the share down.", "The government spent more on housing than the previous administration, which shows that housing was a priority but not that the policy worked."],
+        "answer": 1,
+    },
+    "roh3-lr-13": {
+        "options": ["Coffee contains caffeine, and caffeine raises the heart rate, which is at least a plausible route by which coffee might affect the heart.", "People who already have a heart condition or a family history of one may have been advised to avoid coffee, so the abstainers were the higher-risk group from the start.", "The study did not include people under 55, so it says nothing about the age group in which heart conditions most often first appear.", "Two cups is a modest amount, and the result may not hold at the higher intakes found in countries where coffee is drunk all day."],
+        "answer": 1,
+    },
+    "roh3-lr-15": {
+        "options": ["Some cyclists ride on the pavement rather than in the lanes, so the lanes are not where the injuries the city counted necessarily happened.", "The number of people cycling daily more than doubled over the same three years, and injuries per million kilometres cycled fell.", "The city's population grew over the same three years, which raises the number of people exposed to every kind of traffic injury.", "The lanes cost more per kilometre than expected, which is a reason to review the programme but not a reason to doubt the injury figures."],
+        "answer": 1,
+    },
+    "roh3-lr-16": {
+        "options": ["Some graduates work in law part-time, so the seventy per cent includes people whose connection with the profession is a few hours a week.", "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.", "Law salaries vary between cities, and a graduate in a small firm in a low-wage city may be earning less than a graduate elsewhere.", "The university's law programme is the largest in the country, so it produces more graduates than the market for law jobs can absorb."],
+        "answer": 1,
+    },
+    "roh3-lr-17": {
+        "options": ["The firm handled more orders in that year than in the previous one, so a rise in complaints would have been the natural outcome.", "The portal requires customers to select a category before submitting a complaint, and complaints that do not fit a category cannot be submitted.", "Some customers prefer to telephone rather than use a portal, and their calls are logged separately from the complaints in the portal.", "The portal was expensive to build, and the firm has an interest in showing the investment has produced an improvement in service."],
+        "answer": 1,
+    },
+    "roh1-varc-01": {
+        "options": ["Filled with horror or shock, as if struck by something appalling", "An extremely strong reaction of anger, indignation, or shock at something unjust", "Subject to lasting shock as a result of a disturbing experience or physical injury", "Struck with overwhelming surprise or dismay at something wholly unexpected"],
+        "answer": 0,
+    },
+    "roh2-varc-03": {
+        "options": ["A general agreement among the members of a group or between parties", "Express approval of or agreement with a proposal that has been put forward", "A proverb or short statement expressing a general truth about conduct", "An official order revoking or cancelling a law, agreement, or practice"],
+        "answer": 0,
+    },
+    "roh2-varc-10": {
+        "options": ["All the future generations of people who are yet to be born", "A large number of people or things gathered together in one place", "A person who lives a solitary life and avoids the company of others", "Money or food given to poor people, in historical or religious usage"],
+        "answer": 0,
+    },
+    "roh3-varc-10": {
+        "options": ["A temporary prohibition of an activity, usually imposed until a question is settled", "The quality of being characterized by vigorous activity, energy, and progress", "A person who is new to a subject, activity, or profession and still learning it", "A temporary alliance for combined action between political parties"],
+        "answer": 0,
+    },
+    "roh3-varc-40": {
+        "options": ["No error in the sentence as written", "'data' should take a singular verb, 'suggests'", "'collected' should be changed to 'collecting'", "'the trend' should be changed to 'a trend'"],
+        "answer": 0,
+    },
+}
+
+FIXES_LATE.update({
+    "roh1-lr-11": {
+        "options": ["Road X is the longest road in the county and carries six times the traffic of any other.", "Most accidents on Road X happen at a single junction that was rebuilt last year.", "The council's safety budget would be spent on resurfacing rather than on enforcement.", "Two other roads in the county have accident rates per vehicle-kilometre twice that of Road X."],
+        "answer": 3,
+    },
+    "roh1-lr-12": {
+        "options": ["A small number of very senior employees received large increases, which raised the mean far above the typical rise.", "The union counted only employees who are members of it, so its figure describes a subset of the staff.", "The firm's total salary bill rose by less than six per cent over the year in question.", "Most of the firm's employees were hired during the year at junior grades on the entry scale."],
+        "answer": 0,
+    },
+    "roh2-lr-13": {
+        "options": ["In the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced.", "The cameras were installed in streets that already had more police patrols than the rest of the city.", "Some residents said they felt safer after the cameras went up, which the council cites as support.", "Burglaries rose in a neighbouring city over the same year, for reasons nobody has established."],
+        "answer": 0,
+    },
+    "roh1-lr-16": {"shortcut": "Check whether the groups compared at the end are the groups that were assigned at the start. Unequal dropout between the arms silently rebuilds both groups."},
+    "roh3-lr-12": {"shortcut": "For any claim about a proportion, ask separately what happened to the numerator and to the denominator, and reject options that move the one in the wrong direction."},
+})
+
+FIXES_LATE.update({
+    "roh1-lr-13": {
+        "options": ["Whether other trusts in the region have introduced the same scheduling software and seen the same fall in their one-year waits.", "Whether the trust also changed the definition of a one-year wait during the year, so that more patients were reclassified as under a year.", "Whether the cost of the scheduling system was met from the trust's own capital budget or from a national fund for waiting-list work.", "Whether the trust employs more surgeons per head of population than comparable trusts elsewhere in the country."],
+        "answer": 1,
+    },
+    "roh1-lr-15": {
+        "options": ["The poll was conducted online and the magazine printed its own summary of the results alongside a feature on the four brands.", "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs.", "The magazine accepts advertising from garden-tool makers and gave the four brands equal space in the issue in which the poll appeared.", "Four brands is a small number to compare when the market for secateurs contains several dozen makers, most of them imported."],
+        "answer": 1,
+    },
+    "roh1-lr-16": {
+        "options": ["Some patients in the placebo group also improved, so the comparison between the arms rests on a difference smaller than the raw scores suggest.", "The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.", "The trial did not last long enough to show whether the painkiller loses its effect after several months of continuous use by the same patients.", "Pain scores are subjective, and patients who expect a new drug to work may report less pain whether or not the drug is doing anything."],
+        "answer": 1,
+    },
+    "roh1-lr-17": {
+        "options": ["Its drivers receive regular training in defensive driving and the network has a lower staff turnover than the operators it is compared with.", "The railway runs far fewer train-kilometres than the operators it is being compared with, so no accident is what its exposure would predict.", "The railway has replaced much of its rolling stock over the five years, and the new trains have signalling that the old ones did not.", "The railway carried fewer passengers last year than five years ago, largely because a fare increase moved commuters onto the buses."],
+        "answer": 1,
+    },
+    "roh2-lr-15": {
+        "options": ["92 per cent is a high score for any service industry, and scores of that order usually place a firm in the top decile of its sector.", "The population surveyed consists only of customers whose problem was solved on the first call, so the score measures that group rather than customers in general.", "Support calls are expensive to run and the firm has an interest in showing that the calls it does take are resolving problems.", "Some customers prefer email to the telephone and never appear in any figure that is calculated from the calls that are made."],
+        "answer": 1,
+    },
+    "roh2-lr-16": {
+        "options": ["The reform is expensive to administer, and no figure is offered for what it will cost to run across the country as a whole.", "The pilot cannot attribute the reduction to the reform, because a second change in the same period provides an equally good explanation.", "One region is not the whole country, and the demand for hospital care varies with age profiles that differ between regions.", "Hospital admissions are hard to measure, and a fall in admissions may reflect a rise in day cases that never reach a ward."],
+        "answer": 1,
+    },
+    "roh2-lr-17": {
+        "options": ["Some practices are more harmful than others, and the ones employers are most likely to adopt are the ones that save the most labour.", "The absence of proof of harm is not proof of safety, and the burden of showing that something is safe has been silently reversed.", "The practice may be popular with employees, which tells you something about how it is received but nothing about its effects.", "Employers are not experts in occupational health, and a judgement of safety made from a desk is not the judgement of a clinician."],
+        "answer": 1,
+    },
+    "roh3-lr-11": {
+        "options": ["Breakfast cereals vary widely in their sugar content, so some children in the breakfast group were eating a substantially worse diet than others.", "Families that can provide a reliable breakfast also tend to have more books at home, steadier routines and more time to help with homework.", "Some children dislike eating in the morning, and forcing them to eat before school may make the morning less calm than for those who skip it.", "The test was taken in the morning, so the children who had eaten had more recent energy than the children who had eaten nothing."],
+        "answer": 1,
+    },
+    "roh3-lr-12": {
+        "options": ["The number of households in the country fell over the decade as the population aged, so the base against which the share is calculated shrank.", "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share.", "House prices rose faster than incomes over the decade, which made ownership harder to reach and would, if anything, push the share down.", "The government spent more on housing than the previous administration, which shows that housing was a priority but not that the policy worked."],
+        "answer": 1,
+    },
+    "roh3-lr-13": {
+        "options": ["Coffee contains caffeine, and caffeine raises the heart rate, which is at least a plausible route by which coffee might affect the heart.", "People who already have a heart condition or a family history of one may have been advised to avoid coffee, so the abstainers were the higher-risk group from the start.", "The study did not include people under 55, so it says nothing about the age group in which heart conditions most often first appear.", "Two cups is a modest amount, and the result may not hold at the higher intakes found in countries where coffee is drunk all day."],
+        "answer": 1,
+    },
+    "roh3-lr-15": {
+        "options": ["Some cyclists ride on the pavement rather than in the lanes, so the lanes are not where the injuries the city counted necessarily happened.", "The number of people cycling daily more than doubled over the same three years, and injuries per million kilometres cycled fell.", "The city's population grew over the same three years, which raises the number of people exposed to every kind of traffic injury.", "The lanes cost more per kilometre than expected, which is a reason to review the programme but not a reason to doubt the injury figures."],
+        "answer": 1,
+    },
+    "roh3-lr-16": {
+        "options": ["Some graduates work in law part-time, so the seventy per cent includes people whose connection with the profession is a few hours a week.", "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.", "Law salaries vary between cities, and a graduate in a small firm in a low-wage city may be earning less than a graduate elsewhere.", "The university's law programme is the largest in the country, so it produces more graduates than the market for law jobs can absorb."],
+        "answer": 1,
+    },
+    "roh3-lr-17": {
+        "options": ["The firm handled more orders in that year than in the previous one, so a rise in complaints would have been the natural outcome.", "The portal requires customers to select a category before submitting a complaint, and complaints that do not fit a category cannot be submitted.", "Some customers prefer to telephone rather than use a portal, and their calls are logged separately from the complaints in the portal.", "The portal was expensive to build, and the firm has an interest in showing the investment has produced an improvement in service."],
+        "answer": 1,
+    },
+})
+
+# A shallow dict merge is not enough: the same id can appear in both dicts, one
+# carrying the balanced options and the other a rewritten shortcut, and a plain
+# update would throw the first away. Merge per id, field by field.
+FIXES = {k: dict(v) for k, v in FIXES.items()}
+for _qid, _patch in FIXES_LATE.items():
+    FIXES.setdefault(_qid, {}).update(_patch)
+del _qid, _patch
+

@@ -59670,12 +59670,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "Road X has more accidents per year than any other road in the county, and the council has voted to spend its entire safety budget on Road X.\n\nWhich of the following, if true, most undermines the council's decision?",
       "options": [
-        "Road X was resurfaced last year.",
         "Road X is the longest road in the county and carries six times the traffic of any other.",
-        "Most accidents on Road X happen at one junction.",
-        "The council's safety budget is small."
+        "Most accidents on Road X happen at a single junction that was rebuilt last year.",
+        "The council's safety budget would be spent on resurfacing rather than on enforcement.",
+        "Two other roads in the county have accident rates per vehicle-kilometre twice that of Road X."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Rule: a count without an exposure denominator says nothing about danger. D gives both the length and the traffic that produce the count, so Road X may be the safest road per vehicle-kilometre and the budget would be spent where the risk is lowest. A and B are context; C is the opposite kind of fact, since a single junction concentrates the problem and makes a targeted spending case stronger.",
       "tags": [
         "Critical Reasoning",
@@ -59693,12 +59693,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A firm reports that the average salary of its employees rose by six per cent last year. The union replies that most employees received a rise of two per cent or less.\n\nWhich of the following best explains how both statements can be accurate?",
       "options": [
-        "The union counted only employees who are members.",
-        "A small number of very senior employees received large increases, which raised the mean far more than the typical employee's rise.",
-        "The firm made an arithmetic error.",
-        "The firm hired many new employees during the year."
+        "A small number of very senior employees received large increases, which raised the mean far above the typical rise.",
+        "The union counted only employees who are members of it, so its figure describes a subset of the staff.",
+        "The firm's total salary bill rose by less than six per cent over the year in question.",
+        "Most of the firm's employees were hired during the year at junior grades on the entry scale."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Rule: a mean is pulled by the tail, and 'average' in the firm's statement need not be the median the union describes. A reconciles the two figures without either side being wrong. C is an accusation the arithmetic does not support; B changes the population slightly but not the shape of the distribution; D would affect the mean through the composition of the workforce, not through the size of anyone's rise.",
       "tags": [
         "Critical Reasoning",
@@ -59716,10 +59716,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A hospital trust reports that the number of patients waiting more than a year for surgery fell by half. It attributes the fall to a new scheduling system.\n\nWhich of the following would be the most useful additional information in judging that attribution?",
       "options": [
-        "Whether other trusts use scheduling software.",
+        "Whether other trusts in the region have introduced the same scheduling software and seen the same fall in their one-year waits.",
         "Whether the trust also changed the definition of a one-year wait during the year, so that more patients were reclassified as under a year.",
-        "The cost of the scheduling system.",
-        "How many surgeons the trust employs."
+        "Whether the cost of the scheduling system was met from the trust's own capital budget or from a national fund for waiting-list work.",
+        "Whether the trust employs more surgeons per head of population than comparable trusts elsewhere in the country."
       ],
       "answer": 1,
       "explanation": "Rule: when the outcome is a count defined by a threshold, the threshold is part of the measurement and must be checked before the cause is assigned. C tests whether the fall is a change in waiting or a change in who is counted as waiting. B and D are resources that the mechanism would use but do not test the number; A is about diffusion of practice elsewhere.",
@@ -59762,10 +59762,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A market research firm asked readers of a gardening magazine to rate four brands of secateurs. Brand K won with 61 per cent of the votes, and the magazine announced it as the readers' choice.\n\nWhich of the following is the most serious limitation of the announcement?",
       "options": [
-        "The poll was conducted online.",
+        "The poll was conducted online and the magazine printed its own summary of the results alongside a feature on the four brands.",
         "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs.",
-        "The magazine accepts advertising from garden-tool makers.",
-        "Four brands is a small number to compare."
+        "The magazine accepts advertising from garden-tool makers and gave the four brands equal space in the issue in which the poll appeared.",
+        "Four brands is a small number to compare when the market for secateurs contains several dozen makers, most of them imported."
       ],
       "answer": 1,
       "explanation": "Rule: a self-selected sample drawn from a special population cannot support a claim about buyers in general, and the magazine's wording overreaches on both counts. D names both defects. A describes the medium, which is not itself a bias; B is a complaint about the design the stimulus describes, not about the inference; C raises a conflict of interest without showing that the votes were misread.",
@@ -59785,10 +59785,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A pharmaceutical trial of a new painkiller enrolled 900 patients. Twenty per cent of those given the drug withdrew because of side effects, compared with five per cent of those given a placebo. At the end of the trial, pain scores among the patients who remained were slightly better on the drug.\n\nWhich of the following is the most serious problem in concluding that the drug relieves pain?",
       "options": [
-        "Some patients in the placebo group also improved.",
+        "Some patients in the placebo group also improved, so the comparison between the arms rests on a difference smaller than the raw scores suggest.",
         "The patients who could not tolerate the drug left the trial, so the comparison at the end is between patients who tolerated it and a largely unselected placebo group.",
-        "The trial did not last long enough.",
-        "Pain scores are subjective."
+        "The trial did not last long enough to show whether the painkiller loses its effect after several months of continuous use by the same patients.",
+        "Pain scores are subjective, and patients who expect a new drug to work may report less pain whether or not the drug is doing anything."
       ],
       "answer": 1,
       "explanation": "Rule: differential dropout breaks randomisation, because the groups compared at the end are no longer the groups that were assigned. A is exactly that attrition bias, and it removes the comparison the conclusion needs. D would apply equally to both arms; C is about duration rather than the groups; B is expected in any trial and is the reason a comparison arm exists.",
@@ -59808,10 +59808,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A railway reports that in the last five years it has had no fatal accidents. Its safety director concludes that the network is now safer than that of any comparable operator.\n\nWhich of the following, if true, most weakens that conclusion?",
       "options": [
-        "Its drivers receive regular training.",
+        "Its drivers receive regular training in defensive driving and the network has a lower staff turnover than the operators it is compared with.",
         "The railway runs far fewer train-kilometres than the operators it is being compared with, so no accident is what its exposure would predict.",
-        "The railway has replaced much of its rolling stock.",
-        "The railway carried fewer passengers last year than five years ago."
+        "The railway has replaced much of its rolling stock over the five years, and the new trains have signalling that the old ones did not.",
+        "The railway carried fewer passengers last year than five years ago, largely because a fare increase moved commuters onto the buses."
       ],
       "answer": 1,
       "explanation": "Rule: the absence of accidents is a count, and a count must be judged against exposure. A small operator with a short network will have long clean runs without being safer per kilometre, which is B. D affects exposure too but far too weakly to explain a five-year run and is given without the comparison figure; C and A are measures the network takes, not objections to the inference from silence.",
@@ -61017,13 +61017,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Aghast”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "Filled with horror or shock",
-        "Shock or horrify (someone) by a real or imagined violation of propriety or morality",
+        "Filled with horror or shock, as if struck by something appalling",
+        "An extremely strong reaction of anger, indignation, or shock at something unjust",
         "Subject to lasting shock as a result of a disturbing experience or physical injury",
-        "An extremely strong reaction of anger, shock, or indignation"
+        "Struck with overwhelming surprise or dismay at something wholly unexpected"
       ],
       "answer": 0,
-      "explanation": "“Aghast” means Filled with horror or shock. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- outrage means An extremely strong reaction of anger, shock, or indignation; scandalising means Shock or horrify (someone) by a real or imagined violation of propriety or morality; traumatize means Subject to lasting shock as a result of a disturbing experience or physical injury -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Aghast” means Filled with horror or shock. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- grisly means Causing horror or disgust; outrage means An extremely strong reaction of anger, shock, or indignation; traumatize means Subject to lasting shock as a result of a disturbing experience or physical injury -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-01",
@@ -61036,12 +61036,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option closest in meaning to “Unrelenting”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
         "Not yielding in strength, severity, or determination",
-        "His high, intelligent forehead proclaimed a strength of mind that was almost tangible",
         "Possessing or showing courage or determination",
-        "Recover one's health and strength over a period of time after an illness or medical treatment"
+        "Lacking physical strength, especially as a result of age or illness",
+        "His high, intelligent forehead proclaimed a strength of mind that was almost tangible"
       ],
       "answer": 0,
-      "explanation": "“Unrelenting” means Not yielding in strength, severity, or determination. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- proclaim means His high, intelligent forehead proclaimed a strength of mind that was almost tangible; valiant means Possessing or showing courage or determination; convalesce means Recover one's health and strength over a period of time after an illness or medical treatment -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Unrelenting” means Not yielding in strength, severity, or determination. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- valiant means Possessing or showing courage or determination; feeble means Lacking physical strength, especially as a result of age or illness; proclaim means His high, intelligent forehead proclaimed a strength of mind that was almost tangible -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-02",
@@ -61054,12 +61054,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option that comes closest in meaning to “Jubilant”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
         "Feeling or expressing great happiness and triumph",
-        "A feeling of discontented or resentful longing aroused by someone else's possessions, qualities, or luck",
-        "Expressing something forcibly and clearly",
-        "Cause or give rise to (a feeling, situation, or condition)"
+        "carried out without real interest, feeling, or effort",
+        "Great sorrow or distress (often used hyperbolically)",
+        "Having or showing great knowledge or learning"
       ],
       "answer": 0,
-      "explanation": "“Jubilant” means Feeling or expressing great happiness and triumph. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- emphatic means Expressing something forcibly and clearly; engender means Cause or give rise to (a feeling, situation, or condition); envy means A feeling of discontented or resentful longing aroused by someone else's possessions, qualities, or luck -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Jubilant” means Feeling or expressing great happiness and triumph. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- woe means Great sorrow or distress (often used hyperbolically); erudite means Having or showing great knowledge or learning; perfunctory means carried out without real interest, feeling, or effort -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-03",
@@ -61072,12 +61072,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Select the word or phrase that best matches the meaning of “Orthodoxy” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
         "Authorized or generally accepted theory, doctrine, or practice",
-        "The practice of spying or of using spies, typically by governments to obtain political and military information",
-        "Erring or straying from the accepted course or standards",
-        "Based on, concerned with, or verifiable by observation or experience rather than theory or pure logic"
+        "The forming of a theory or conjecture without firm evidence",
+        "Based on or in accordance with what is generally done or believed",
+        "Confirm or give support to (a statement, theory, or finding)"
       ],
       "answer": 0,
-      "explanation": "“Orthodoxy” means Authorized or generally accepted theory, doctrine, or practice. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- empirical means Based on, concerned with, or verifiable by observation or experience rather than theory or pure logic; errant means Erring or straying from the accepted course or standards; espionage means The practice of spying or of using spies, typically by governments to obtain political and military information -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Orthodoxy” means Authorized or generally accepted theory, doctrine, or practice. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- corroborate means Confirm or give support to (a statement, theory, or finding); conventional means Based on or in accordance with what is generally done or believed; speculation means The forming of a theory or conjecture without firm evidence -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-04",
@@ -61090,12 +61090,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Of the four options below, which one is nearest in meaning to “Zenith”? Only one option matches the word's ordinary sense.",
       "options": [
         "The time at which something is most powerful or successful",
-        "Most noticeable or important",
         "Avoid making a decision or committing oneself in order to gain time",
-        "A person who spends their time wandering"
+        "Generous or forgiving, especially towards a rival or less powerful person",
+        "Widespread in a particular area or at a particular time"
       ],
       "answer": 0,
-      "explanation": "“Zenith” means The time at which something is most powerful or successful. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- rover means A person who spends their time wandering; salient means Most noticeable or important; temporize means Avoid making a decision or committing oneself in order to gain time -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Zenith” means The time at which something is most powerful or successful. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- prevalent means Widespread in a particular area or at a particular time; temporize means Avoid making a decision or committing oneself in order to gain time; magnanimous means Generous or forgiving, especially towards a rival or less powerful person -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-05",
@@ -61109,11 +61109,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "Be a sign that (something) is about to happen",
         "Argue about petty and trivial matters",
-        "Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities",
+        "Make more noticeable or prominent",
         "A person who boasts about their achievements or possessions"
       ],
       "answer": 0,
-      "explanation": "“Herald” means Be a sign that (something) is about to happen. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- bicker means Argue about petty and trivial matters; boast means Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities; braggart means A person who boasts about their achievements or possessions -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Herald” means Be a sign that (something) is about to happen. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- bicker means Argue about petty and trivial matters; accentuate means Make more noticeable or prominent; braggart means A person who boasts about their achievements or possessions -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-06",
@@ -61126,12 +61126,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option closest in meaning to “Reiterate”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
         "Say something again or a number of times, typically for emphasis or clarity",
-        "A poem of fourteen lines using any of a number of formal rhyme schemes, in English typically having ten syllables...",
-        "A change of circumstances or fortune, typically one that is unwelcome or unpleasant",
-        "An asset or object bought or obtained, typically by a library or museum"
+        "An asset or object bought or obtained, typically by a library or museum",
+        "made or used as a substitute, typically an inferior one, for something else",
+        "A departure from what is normal, usual, or expected, typically an unwelcome one"
       ],
       "answer": 0,
-      "explanation": "“Reiterate” means Say something again or a number of times, typically for emphasis or clarity. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- vicissitude means A change of circumstances or fortune, typically one that is unwelcome or unpleasant; acquisition means An asset or object bought or obtained, typically by a library or museum; sonnet means A poem of fourteen lines using any of a number of formal rhyme schemes, in English typically having ten syllables... -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Reiterate” means Say something again or a number of times, typically for emphasis or clarity. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- ersatz means made or used as a substitute, typically an inferior one, for something else; aberration means A departure from what is normal, usual, or expected, typically an unwelcome one; acquisition means An asset or object bought or obtained, typically by a library or museum -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-07",
@@ -61144,12 +61144,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option that comes closest in meaning to “Acquittal”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
         "A judgement or verdict that a person is not guilty of the crime with which they have been charged",
-        "A person who helps another commit a crime",
+        "A statement or assertion that expresses a judgement or opinion",
         "A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are...",
-        "A statement or assertion that expresses a judgement or opinion"
+        "The crime of killing a human being without malice aforethought, or in circumstances not amounting to murder"
       ],
       "answer": 0,
-      "explanation": "“Acquittal” means A judgement or verdict that a person is not guilty of the crime with which they have been charged. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- proposition means A statement or assertion that expresses a judgement or opinion; yoke means A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are...; accomplice means A person who helps another commit a crime -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Acquittal” means A judgement or verdict that a person is not guilty of the crime with which they have been charged. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- manslaughter means The crime of killing a human being without malice aforethought, or in circumstances not amounting to murder; yoke means A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are...; proposition means A statement or assertion that expresses a judgement or opinion -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-08",
@@ -61163,11 +61163,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "Put a harness on (a horse or other draught animal)",
         "Formally accuse of or charge with a crime",
-        "Draw or be drawn back or back in",
+        "Make (a bill or other proposal) law",
         "Regard something as being due to (a cause)"
       ],
       "answer": 0,
-      "explanation": "“Harness” means Put a harness on (a horse or other draught animal). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- ascribing means Regard something as being due to (a cause); indict means Formally accuse of or charge with a crime; retract means Draw or be drawn back or back in -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Harness” means Put a harness on (a horse or other draught animal). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- ascribing means Regard something as being due to (a cause); indict means Formally accuse of or charge with a crime; enact means Make (a bill or other proposal) law -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-09",
@@ -61180,12 +61180,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Of the four options below, which one is nearest in meaning to “Presumption”? Only one option matches the word's ordinary sense.",
       "options": [
         "Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate",
-        "Anger or annoyance provoked by what is perceived as unfair treatment",
+        "A person's moral sense of right and wrong, viewed as acting as a guide to one's behaviour",
         "A departure from what is normal, usual, or expected, typically an unwelcome one",
-        "Something that deviates from what is standard, normal, or expected"
+        "Unwillingness to accept views, beliefs, or behaviour that differ from one's own"
       ],
       "answer": 0,
-      "explanation": "“Presumption” means Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- indignation means Anger or annoyance provoked by what is perceived as unfair treatment; aberration means A departure from what is normal, usual, or expected, typically an unwelcome one; anomaly means Something that deviates from what is standard, normal, or expected -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Presumption” means Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- conscience means A person's moral sense of right and wrong, viewed as acting as a guide to one's behaviour; aberration means A departure from what is normal, usual, or expected, typically an unwelcome one; intolerance means Unwillingness to accept views, beliefs, or behaviour that differ from one's own -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-10",
@@ -61197,13 +61197,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Frivolous”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "Having or showing great knowledge or learning",
+        "Having many varied parts or aspects",
         "Not having any serious purpose or value",
-        "Having or showing deep religious feeling or commitment",
-        "Special importance, value, or prominence given to something"
+        "Reduce the force, effect, or value of",
+        "Having or displaying a passionate intensity"
       ],
       "answer": 1,
-      "explanation": "“Frivolous” means Not having any serious purpose or value. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- devout means Having or showing deep religious feeling or commitment; emphasis means Special importance, value, or prominence given to something; erudite means Having or showing great knowledge or learning -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Frivolous” means Not having any serious purpose or value. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- attenuate means Reduce the force, effect, or value of; fervent means Having or displaying a passionate intensity; multifarious means Having many varied parts or aspects -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-11",
@@ -61215,13 +61215,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the option closest in meaning to “Multifarious”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "The quality of being honest and having strong moral principles",
+        "not having a sharp edge or point",
         "Having many varied parts or aspects",
-        "Having the power to make laws",
-        "Having or showing a tendency to be quickly irritated or provoked"
+        "Not having any serious purpose or value",
+        "Having a red or flushed complexion"
       ],
       "answer": 1,
-      "explanation": "“Multifarious” means Having many varied parts or aspects. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- impatient means Having or showing a tendency to be quickly irritated or provoked; integrity means The quality of being honest and having strong moral principles; legislative means Having the power to make laws -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Multifarious” means Having many varied parts or aspects. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- florid means Having a red or flushed complexion; blunt means not having a sharp edge or point; frivolous means Not having any serious purpose or value -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-12",
@@ -61233,10 +61233,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The idiom “Sound as a bell” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "They lose the courage to do it",
+        "They are always joking and they find them funny",
         "They are very healthy or in very good condition",
-        "They try something where they have little hope of success",
-        "They have to make a conscious effort not to react or to keep quiet about something that"
+        "It isn't serious or meant to be taken seriously",
+        "Rather than seeing them on TV or in other media"
       ],
       "answer": 1,
       "explanation": "“Sound as a bell” means If something or someone is as sound as a bell, they are very healthy or in very good condition. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Sound” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -61251,10 +61251,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What does the idiom “Full of beans” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "They try something where they have little hope of success",
+        "It frightens they a lot",
         "They are very energetic",
-        "They have to make a conscious effort not to react or to keep quiet about something that",
-        "They lose the courage to do it"
+        "It happens very quickly",
+        "It suits they perfectly"
       ],
       "answer": 1,
       "explanation": "“Full of beans” means If someone's full of beans, they are very energetic. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Full” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -61269,10 +61269,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Tighten your belt”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "They lose the courage to do it",
+        "It is genuine and good",
         "They have to economise",
-        "They take control and do it properly",
-        "They are extremely worried or agitated about something"
+        "They really annoy they",
+        "They lose their temper"
       ],
       "answer": 1,
       "explanation": "“Tighten your belt” means If you have to tighten your belt, you have to economise. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Tighten” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -61287,10 +61287,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The idiom “Blink of an eye” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "They lose the courage to do it",
+        "It has about as many disadvantages as it has advantages",
         "It happens so fast it is almost impossible to notice it",
-        "They have a dark, shameful secret in their past that they want to remain secret",
-        "They have to make a conscious effort not to react or to keep quiet about something that"
+        "They ruin a plan. In American English, 'wrench' is used",
+        "It amazes and surprises they, usually in a positive way"
       ],
       "answer": 1,
       "explanation": "“Blink of an eye” means If something happens in the blink of an eye, it happens so fast it is almost impossible to notice it. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Blink” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -64179,10 +64179,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A city reports that recorded burglaries fell by 18 per cent in the year after it installed cameras in three shopping streets, and credits the cameras. Which of the following, if true, most seriously undermines that explanation?\n\nIn the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced, and most of the fall was in cases where a door or window had been left open.",
       "options": [
-        "In the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced, and most of the fall was in cases where a door or window had been left open.",
+        "In the same year the city changed its recording rules so that a break-in counted as burglary only if entry was forced.",
         "The cameras were installed in streets that already had more police patrols than the rest of the city.",
-        "Some residents said they felt safer after the cameras went up.",
-        "Burglaries rose in a neighbouring city over the same year."
+        "Some residents said they felt safer after the cameras went up, which the council cites as support.",
+        "Burglaries rose in a neighbouring city over the same year, for reasons nobody has established."
       ],
       "answer": 0,
       "explanation": "A fall in recorded burglaries can mean fewer burglaries or a narrower definition, and the explanation offered here is the second: the cases that stopped being counted are exactly the ones the new rule excludes. If that is so, the count fell without any burglar being deterred, so the cameras are credited with an arithmetic change. Cameras in already well-patrolled streets would make the fall harder to attribute but does not explain it away; feeling safer is not a fall at all; and a rise next door, if anything, supports the cameras.",
@@ -64227,10 +64227,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A firm says: 'Our customer satisfaction score is 92 per cent. We surveyed all customers who contacted support and resolved their issue in the same call.'\n\nThe firm's statement is best criticised on the ground that",
       "options": [
-        "92 per cent is a high score.",
-        "the population surveyed consists only of customers whose problem was solved quickly, so the score measures that group rather than customers in general.",
-        "support calls are expensive.",
-        "some customers use email."
+        "92 per cent is a high score for any service industry, and scores of that order usually place a firm in the top decile of its sector.",
+        "The population surveyed consists only of customers whose problem was solved on the first call, so the score measures that group rather than customers in general.",
+        "Support calls are expensive to run and the firm has an interest in showing that the calls it does take are resolving problems.",
+        "Some customers prefer email to the telephone and never appear in any figure that is calculated from the calls that are made."
       ],
       "answer": 1,
       "explanation": "Rule: the population defines what a percentage can mean, and a success-only sample cannot report on the whole. D states it. A accepts the figure; C and B are facts about the support channel that do not address the composition of the sample.",
@@ -64250,10 +64250,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A government announces that its reform will pay for itself because it will reduce hospital admissions. Asked for the basis of the reduction, it cites a pilot in one region that also introduced a new discharge policy in the same period.\n\nThe strongest criticism of the announcement is that",
       "options": [
-        "the reform is expensive to administer.",
-        "the pilot cannot attribute the reduction to the reform, because a second change in the same period provides an equally good explanation.",
-        "one region is not the whole country.",
-        "hospital admissions are hard to measure."
+        "The reform is expensive to administer, and no figure is offered for what it will cost to run across the country as a whole.",
+        "The pilot cannot attribute the reduction to the reform, because a second change in the same period provides an equally good explanation.",
+        "One region is not the whole country, and the demand for hospital care varies with age profiles that differ between regions.",
+        "Hospital admissions are hard to measure, and a fall in admissions may reflect a rise in day cases that never reach a ward."
       ],
       "answer": 1,
       "explanation": "Rule: the internal validity of the pilot is prior to any question of scaling it, and the second change destroys the attribution. B states that as the strongest point. C is the external-validity objection, which is real but weaker here; D and A are practical concerns rather than defects in the evidence.",
@@ -64273,10 +64273,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A commentator writes: 'Nobody has proved that the new working practice is harmful. Therefore employers may safely adopt it.'\n\nThe commentator's reasoning is flawed because",
       "options": [
-        "some practices are harmful.",
-        "the absence of proof of harm is not proof of safety, and the burden of showing that something is safe has been silently reversed.",
-        "the practice may be popular.",
-        "employers are not experts."
+        "Some practices are more harmful than others, and the ones employers are most likely to adopt are the ones that save the most labour.",
+        "The absence of proof of harm is not proof of safety, and the burden of showing that something is safe has been silently reversed.",
+        "The practice may be popular with employees, which tells you something about how it is received but nothing about its effects.",
+        "Employers are not experts in occupational health, and a judgement of safety made from a desk is not the judgement of a clinician."
       ],
       "answer": 1,
       "explanation": "Rule: an appeal to ignorance treats an unproved claim as disproved, and the criticism is to name the reversal. B does that. C is popularity; D is an authority point that does not address the logic; A is a generality that would apply to any practice without showing the error in this argument.",
@@ -65495,12 +65495,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Select the word or phrase that best matches the meaning of “Thrall” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
         "The state of being in someone's power, or of having great power over someone",
-        "A sudden accident or a natural catastrophe that causes great damage or loss of life",
-        "Having or showing deep religious feeling or commitment",
-        "Cause (someone) to lose the power of hearing permanently or temporarily"
+        "withdraw from enemy forces as a result of their superior power or after a defeat",
+        "Undermine the power and authority of (an established system or institution)",
+        "Leadership or dominance, especially by one state or social group over others"
       ],
       "answer": 0,
-      "explanation": "“Thrall” means The state of being in someone's power, or of having great power over someone. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- deafen means Cause (someone) to lose the power of hearing permanently or temporarily; devout means Having or showing deep religious feeling or commitment; disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Thrall” means The state of being in someone's power, or of having great power over someone. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- hegemony means Leadership or dominance, especially by one state or social group over others; subvert means Undermine the power and authority of (an established system or institution); retreat means withdraw from enemy forces as a result of their superior power or after a defeat -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-01",
@@ -65513,12 +65513,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Of the four options below, which one is nearest in meaning to “Philanthropist”? Only one option matches the word's ordinary sense.",
       "options": [
         "A person who seeks to promote the welfare of others, especially by the generous donation of money to good causes",
+        "Special words or expressions used by a profession or group that are difficult for others to understand",
         "Expressing or intending to promote a particular cause or point of view, especially a controversial one",
-        "Relating to or consisting of money",
         "Equivalent to, equal to, amounting to, as good as, more or less, synonymous with, virtually the same as, much the..."
       ],
       "answer": 0,
-      "explanation": "“Philanthropist” means A person who seeks to promote the welfare of others, especially by the generous donation of money to good causes. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- tantamount means Equivalent to, equal to, amounting to, as good as, more or less, synonymous with, virtually the same as, much the...; tendentious means Expressing or intending to promote a particular cause or point of view, especially a controversial one; pecuniary means Relating to or consisting of money -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Philanthropist” means A person who seeks to promote the welfare of others, especially by the generous donation of money to good causes. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- tantamount means Equivalent to, equal to, amounting to, as good as, more or less, synonymous with, virtually the same as, much the...; jargon means Special words or expressions used by a profession or group that are difficult for others to understand; tendentious means Expressing or intending to promote a particular cause or point of view, especially a controversial one -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-02",
@@ -65530,13 +65530,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Consensus”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "A general agreement",
-        "A general law, rule, principle, or criterion by which something is judged",
-        "Permission for something to happen or agreement to do something",
-        "Revoke, cancel, or repeal (a law, order, or agreement)"
+        "A general agreement among the members of a group or between parties",
+        "Express approval of or agreement with a proposal that has been put forward",
+        "A proverb or short statement expressing a general truth about conduct",
+        "An official order revoking or cancelling a law, agreement, or practice"
       ],
       "answer": 0,
-      "explanation": "“Consensus” means A general agreement. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- canon means A general law, rule, principle, or criterion by which something is judged; consent means Permission for something to happen or agreement to do something; rescind means Revoke, cancel, or repeal (a law, order, or agreement) -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Consensus” means A general agreement. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- assent means Express approval or agreement; rescind means Revoke, cancel, or repeal (a law, order, or agreement); adage means A proverb or short statement expressing a general truth -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-03",
@@ -65549,12 +65549,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option closest in meaning to “Epicure”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
         "A person who takes particular pleasure in fine food and drink",
-        "Deriving pleasure from inflicting pain, suffering, or humiliation on others",
-        "Allow oneself to enjoy the pleasure of",
-        "A feeling of intense pleasure or joy"
+        "(especially of food, money, or some other resource) insufficient for the demand",
+        "(in historical contexts) money or food given to poor people",
+        "Deriving pleasure from inflicting pain, suffering, or humiliation on others"
       ],
       "answer": 0,
-      "explanation": "“Epicure” means A person who takes particular pleasure in fine food and drink. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- indulge means Allow oneself to enjoy the pleasure of; rapture means A feeling of intense pleasure or joy; sadistic means Deriving pleasure from inflicting pain, suffering, or humiliation on others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Epicure” means A person who takes particular pleasure in fine food and drink. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- alms means (in historical contexts) money or food given to poor people; sadistic means Deriving pleasure from inflicting pain, suffering, or humiliation on others; scarce means (especially of food, money, or some other resource) insufficient for the demand -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-04",
@@ -65568,11 +65568,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "A speech or piece of writing that praises someone or something highly, especially a tribute to someone who has just died",
         "A system of voting secretly and in writing on a particular issue",
-        "Concise and exact use of words in writing or speech",
-        "A person highly skilled in music or another artistic pursuit"
+        "Careful and prudent in one's speech or actions, especially in order to keep something confidential or to avoid...",
+        "A figure of speech in which a word or phrase is applied to an object or action to which it is not literally applicable"
       ],
       "answer": 0,
-      "explanation": "“Eulogy” means A speech or piece of writing that praises someone or something highly, especially a tribute to someone who has just died. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- virtuoso means A person highly skilled in music or another artistic pursuit; brevity means Concise and exact use of words in writing or speech; ballot means A system of voting secretly and in writing on a particular issue -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Eulogy” means A speech or piece of writing that praises someone or something highly, especially a tribute to someone who has just died. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- metaphor means A figure of speech in which a word or phrase is applied to an object or action to which it is not literally applicable; discreet means Careful and prudent in one's speech or actions, especially in order to keep something confidential or to avoid...; ballot means A system of voting secretly and in writing on a particular issue -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-05",
@@ -65585,12 +65585,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Select the word or phrase that best matches the meaning of “Corporeal” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
         "Relating to a person's body, especially as opposed to their spirit",
-        "declared in law as unable to pay their debts",
-        "A person who boasts about their achievements or possessions",
-        "Relating to or consisting of money"
+        "Call on (a deity or spirit) in prayer, as a witness, or for inspiration",
+        "(especially of a person or their appearance) untidy and dirty",
+        "The extreme edge of land before a steep slope or a body or water"
       ],
       "answer": 0,
-      "explanation": "“Corporeal” means Relating to a person's body, especially as opposed to their spirit. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- pecuniary means Relating to or consisting of money; bankrupt means declared in law as unable to pay their debts; braggart means A person who boasts about their achievements or possessions -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Corporeal” means Relating to a person's body, especially as opposed to their spirit. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- brink means The extreme edge of land before a steep slope or a body or water; invoked means Call on (a deity or spirit) in prayer, as a witness, or for inspiration; slovenly means (especially of a person or their appearance) untidy and dirty -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-06",
@@ -65603,12 +65603,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Of the four options below, which one is nearest in meaning to “Garrulous”? Only one option matches the word's ordinary sense.",
       "options": [
         "Excessively talkative, especially on trivial matters",
+        "Excessively complicated administrative procedure",
         "An excessively abundant supply of something",
-        "A person who is excessively concerned with minor details and rules or with displaying academic learning",
-        "Having or showing an excessively high opinion of one's appearance, abilities, or worth"
+        "Argue about petty and trivial matters"
       ],
       "answer": 0,
-      "explanation": "“Garrulous” means Excessively talkative, especially on trivial matters. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- glut means An excessively abundant supply of something; pedant means A person who is excessively concerned with minor details and rules or with displaying academic learning; vain means Having or showing an excessively high opinion of one's appearance, abilities, or worth -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Garrulous” means Excessively talkative, especially on trivial matters. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- bureaucracy means Excessively complicated administrative procedure; glut means An excessively abundant supply of something; bicker means Argue about petty and trivial matters -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-07",
@@ -65621,12 +65621,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Impair”. The other three describe different ideas and are not close paraphrases.",
       "options": [
         "Weaken or damage (something, especially a faculty or function)",
-        "A sudden accident or a natural catastrophe that causes great damage or loss of life",
         "Cause (a device) to function",
+        "A sudden accident or a natural catastrophe that causes great damage or loss of life",
         "Damage (someone's reputation)"
       ],
       "answer": 0,
-      "explanation": "“Impair” means Weaken or damage (something, especially a faculty or function). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- triggered means Cause (a device) to function; besmirch means Damage (someone's reputation); disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Impair” means Weaken or damage (something, especially a faculty or function). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life; besmirch means Damage (someone's reputation); triggered means Cause (a device) to function -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-08",
@@ -65639,12 +65639,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option closest in meaning to “Devious”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
         "Showing a skilful use of underhand tactics to achieve goals",
-        "Having or showing a wish to do evil to others",
-        "Showing a casual lack of concern",
-        "Showing a rude and arrogant lack of respect"
+        "Feeling or showing caution about possible dangers or problems",
+        "Calm, dependable, and showing little emotion or animation",
+        "Having or showing a strong or unreasoning desire for revenge"
       ],
       "answer": 0,
-      "explanation": "“Devious” means Showing a skilful use of underhand tactics to achieve goals. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- insolent means Showing a rude and arrogant lack of respect; insouciant means Showing a casual lack of concern; malevolent means Having or showing a wish to do evil to others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Devious” means Showing a skilful use of underhand tactics to achieve goals. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- vindictive means Having or showing a strong or unreasoning desire for revenge; stolid means Calm, dependable, and showing little emotion or animation; wary means Feeling or showing caution about possible dangers or problems -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-09",
@@ -65656,13 +65656,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the option that comes closest in meaning to “Posterity”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "A large number of people or things",
-        "All future generations of people",
-        "A person who lives a solitary life and tends to avoid other people",
-        "(especially of a large group of people) move through a place in a violent and uncontrollable manner"
+        "All the future generations of people who are yet to be born",
+        "A large number of people or things gathered together in one place",
+        "A person who lives a solitary life and avoids the company of others",
+        "Money or food given to poor people, in historical or religious usage"
       ],
-      "answer": 1,
-      "explanation": "“Posterity” means All future generations of people. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- multitude means A large number of people or things; rampage means (especially of a large group of people) move through a place in a violent and uncontrollable manner; recluse means A person who lives a solitary life and tends to avoid other people -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "answer": 0,
+      "explanation": "“Posterity” means All future generations of people. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- multitude means A large number of people or things; alms means (in historical contexts) money or food given to poor people; recluse means A person who lives a solitary life and tends to avoid other people -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-10",
@@ -65674,13 +65674,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Select the word or phrase that best matches the meaning of “Garrulity” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities",
+        "Complimentary or flattering to an excessive degree",
         "Excessive talkativeness, especially on trivial matters",
-        "The final part of a play, film, or narrative in which the strands of the plot are drawn together and matters are...",
-        "Complimentary or flattering to an excessive degree"
+        "Argue about petty and trivial matters",
+        "An excessive amount of something"
       ],
       "answer": 1,
-      "explanation": "“Garrulity” means Excessive talkativeness, especially on trivial matters. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- boast means Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities; denouement means The final part of a play, film, or narrative in which the strands of the plot are drawn together and matters are...; fulsome means Complimentary or flattering to an excessive degree -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Garrulity” means Excessive talkativeness, especially on trivial matters. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- fulsome means Complimentary or flattering to an excessive degree; bicker means Argue about petty and trivial matters; surfeit means An excessive amount of something -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-11",
@@ -65692,13 +65692,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Of the four options below, which one is nearest in meaning to “ENDURANCE”? Only one option matches the word's ordinary sense.",
       "options": [
-        "A change of circumstances or fortune, typically one that is unwelcome or unpleasant",
+        "Likely or liable to suffer from, do, or experience something unpleasant or regrettable",
         "The ability to endure an unpleasant or difficult process or situation without giving way",
-        "Suppose that something is true without having evidence to confirm it",
-        "Difficult to put up with or accept"
+        "The process of releasing, and thereby providing relief from, strong or repressed emotions",
+        "A feeling of revulsion or strong disapproval aroused by something unpleasant or offensive"
       ],
       "answer": 1,
-      "explanation": "“ENDURANCE” means The ability to endure an unpleasant or difficult process or situation without giving way. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- surmise means Suppose that something is true without having evidence to confirm it; unpalatable means Difficult to put up with or accept; vicissitude means A change of circumstances or fortune, typically one that is unwelcome or unpleasant -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“ENDURANCE” means The ability to endure an unpleasant or difficult process or situation without giving way. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- catharsis means The process of releasing, and thereby providing relief from, strong or repressed emotions; disgust means A feeling of revulsion or strong disapproval aroused by something unpleasant or offensive; prone means Likely or liable to suffer from, do, or experience something unpleasant or regrettable -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-12",
@@ -65710,10 +65710,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Constitution of an ox”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "They have a dark, shameful secret in their past that they want to remain secret",
+        "Someone is experiencing what they used to make others experience, normally",
         "They are less affected than most people by things like tiredness, illness,",
-        "They are extremely worried or agitated about something",
-        "They lose the courage to do it"
+        "They are a long way in front of them in terms of development, success, etc",
+        "It is part of a job or responsibility and just has to be accepted, even if"
       ],
       "answer": 1,
       "explanation": "“Constitution of an ox” means If someone has the constitution of an ox, they are less affected than most people by things like tiredness, illness, alcohol, etc. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Constitution” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -65728,10 +65728,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The idiom “If you'll pardon my French” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "They take control and do it properly",
+        "They tease them, but not maliciously",
         "as a way of apologising for swearing",
-        "They have a dark, shameful secret in their past that they want to remain secret",
-        "They are extremely worried or agitated about something"
+        "It happens suddenly and unexpectedly",
+        "They take control and do it properly"
       ],
       "answer": 1,
       "explanation": "“If you'll pardon my French” means (UK) This idiom is used as a way of apologising for swearing. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “If” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -65746,10 +65746,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What does the idiom “Thick as thieves” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "They are extremely worried or agitated about something",
+        "It far exceeds the normal standards, good or bad, for something",
         "They are very close friends who have no secrets from each other",
-        "They take control and do it properly",
-        "They make a lot of money out of any scheme they try"
+        "It happens during the day and should have been seen and stopped",
+        "They establish a limit beyond which things will be unacceptable"
       ],
       "answer": 1,
       "explanation": "“Thick as thieves” means If people are thick as thieves, they are very close friends who have no secrets from each other. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Thick” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -65764,10 +65764,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Murder will out”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "They are extremely worried or agitated about something",
+        "Rather than actually dealing with it, it is",
         "that bad deeds can't be kept secret forever",
-        "They make a lot of money out of any scheme they try",
-        "They take control and do it properly"
+        "They go somewhere where they are not wanted",
+        "Then everything is going well in their life"
       ],
       "answer": 1,
       "explanation": "“Murder will out” means This idiom means that bad deeds can't be kept secret forever. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Murder” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -67700,10 +67700,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A study found that children who ate breakfast every day scored higher on a standard test than children who skipped it. A newspaper concluded that eating breakfast raises test scores. Which of the following, if true, most weakens that conclusion?",
       "options": [
-        "Breakfast cereals vary widely in their sugar content.",
+        "Breakfast cereals vary widely in their sugar content, so some children in the breakfast group were eating a substantially worse diet than others.",
         "Families that can provide a reliable breakfast also tend to have more books at home, steadier routines and more time to help with homework.",
-        "Some children dislike eating in the morning.",
-        "The test was taken in the morning."
+        "Some children dislike eating in the morning, and forcing them to eat before school may make the morning less calm than for those who skip it.",
+        "The test was taken in the morning, so the children who had eaten had more recent energy than the children who had eaten nothing."
       ],
       "answer": 1,
       "explanation": "The newspaper reads a comparison between two groups as an effect of the one habit that separates them, but the two groups differ in other ways that also raise scores. Option B supplies exactly such a difference: a household that reliably provides breakfast is also the household with books, routine and help with homework, so breakfast is not isolated as the cause. The finding can be true and the conclusion still unsupported. Option A is about cereal quality and affects neither group systematically; option C concerns preference, not performance; option D, if anything, would help the newspaper by making the test a fair test of morning fuel.",
@@ -67723,10 +67723,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A government reports that the proportion of households owning their home rose from 64 per cent to 68 per cent over a decade, and claims credit for its housing policy. Which of the following, if true, most weakens the government's claim?",
       "options": [
-        "The number of households in the country fell over the decade as the population aged.",
+        "The number of households in the country fell over the decade as the population aged, so the base against which the share is calculated shrank.",
         "The definition of a household changed in the middle of the decade to count single people living alone as separate households, which mechanically raised the ownership share.",
-        "House prices rose faster than incomes over the decade.",
-        "The government spent more on housing than the previous administration."
+        "House prices rose faster than incomes over the decade, which made ownership harder to reach and would, if anything, push the share down.",
+        "The government spent more on housing than the previous administration, which shows that housing was a priority but not that the policy worked."
       ],
       "answer": 1,
       "explanation": "The claim is that the policy produced the four-point rise. Option B shows the rise can be an artefact of the measurement: if people living alone began to count as separate households, and a lodger or a grown child at home stops counting as part of the parent's household, the property-owning household's share of a larger count of households rises without a single additional home being bought. The numerator is unchanged and the denominator has grown, so the policy need not have done anything. Option A also moves the denominator, but a fall in the number of households would shrink the same count that B expands, so it cannot explain the rise; option C would make ownership harder, which does not show the rise was policy-driven either way; option D is about spending, not about whether spending worked.",
@@ -67746,10 +67746,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A study of 2,000 people aged 55 to 70 found that those who drank two cups of coffee a day were less likely to develop a particular heart condition over ten years than those who drank none. Which of the following, if true, most weakens the conclusion that coffee protects the heart?",
       "options": [
-        "Coffee contains caffeine.",
+        "Coffee contains caffeine, and caffeine raises the heart rate, which is at least a plausible route by which coffee might affect the heart.",
         "People who already have a heart condition or a family history of one may have been advised to avoid coffee, so the abstainers were the higher-risk group from the start.",
-        "The study did not include people under 55.",
-        "Two cups is a modest amount."
+        "The study did not include people under 55, so it says nothing about the age group in which heart conditions most often first appear.",
+        "Two cups is a modest amount, and the result may not hold at the higher intakes found in countries where coffee is drunk all day."
       ],
       "answer": 1,
       "explanation": "A cohort study compares people who chose their own habits, so the groups can differ before the coffee is drunk. Option B is reverse causation operating through medical advice: those told to give up coffee are precisely those already at higher risk, which would produce a lower rate in the coffee drinkers even if coffee did nothing. That is the standard healthy-user problem, and it removes the inference the study wants. Option A states a fact about the drink that no one disputes and implies no mechanism either way; option C limits the population studied but does not bias the comparison inside it; option D is a matter of quantity, and the study already fixed the dose it measured.",
@@ -67792,10 +67792,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A city reports that cycling injuries rose by 30 per cent in the three years after it built twenty kilometres of protected cycle lanes, and a councillor concludes that the lanes made cycling more dangerous. Which of the following, if true, most weakens the councillor's conclusion?",
       "options": [
-        "Some cyclists ride on the pavement rather than in the lanes.",
+        "Some cyclists ride on the pavement rather than in the lanes, so the lanes are not where the injuries the city counted necessarily happened.",
         "The number of people cycling daily more than doubled over the same three years, and injuries per million kilometres cycled fell.",
-        "The city's population grew over the same three years.",
-        "The lanes cost more per kilometre than expected."
+        "The city's population grew over the same three years, which raises the number of people exposed to every kind of traffic injury.",
+        "The lanes cost more per kilometre than expected, which is a reason to review the programme but not a reason to doubt the injury figures."
       ],
       "answer": 1,
       "explanation": "A rising count of injuries is not a rising risk. If the number of people cycling more than doubled while injuries rose by only thirty per cent, then the share of journeys that ended in injury fell, and the per-kilometre figure confirms it directly. Option B therefore supplies the denominator the councillor's argument leaves out, and with it the conclusion reverses: the lanes coincided with safer cycling. Option A describes a minority behaviour and cuts both ways; option C raises the population but says nothing about exposure among cyclists; option D is about cost and does not bear on safety at all.",
@@ -67815,10 +67815,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A survey finds that 70 per cent of the graduates of a university's law programme are working in law within six months of graduating. The university advertises this as evidence that the programme is an effective route into the profession.\n\nWhich of the following, if true, would most weaken the advertisement's claim?",
       "options": [
-        "Some graduates work in law part-time.",
+        "Some graduates work in law part-time, so the seventy per cent includes people whose connection with the profession is a few hours a week.",
         "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.",
-        "Law salaries vary between cities.",
-        "The university's law programme is the largest in the country."
+        "Law salaries vary between cities, and a graduate in a small firm in a low-wage city may be earning less than a graduate elsewhere.",
+        "The university's law programme is the largest in the country, so it produces more graduates than the market for law jobs can absorb."
       ],
       "answer": 1,
       "explanation": "Rule: a response rate that is correlated with the outcome makes the reported share an upper bound, not an estimate. C shows the missing graduates are disproportionately the ones whose answer would lower the figure. A would if anything lower the reported number rather than inflate it; D is scale; B concerns pay rather than employment.",
@@ -67838,10 +67838,10 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "prompt": "A firm's customer complaints fell by 40 per cent in the year it introduced an automated complaints portal, and it concluded that service quality had improved.\n\nWhich of the following, if true, most seriously weakens that conclusion?",
       "options": [
-        "The firm handled more orders in that year than in the previous one.",
+        "The firm handled more orders in that year than in the previous one, so a rise in complaints would have been the natural outcome.",
         "The portal requires customers to select a category before submitting a complaint, and complaints that do not fit a category cannot be submitted.",
-        "Some customers prefer to telephone.",
-        "The portal was expensive to build."
+        "Some customers prefer to telephone rather than use a portal, and their calls are logged separately from the complaints in the portal.",
+        "The portal was expensive to build, and the firm has an interest in showing the investment has produced an improvement in service."
       ],
       "answer": 1,
       "explanation": "Rule: a fall in recorded complaints is evidence about the recording system until the system is shown to be neutral. A builds a filter that discards exactly the complaints that are hardest to classify, so the count can fall while the experience worsens. D is a cost; C describes a preference, which affects channel not quality; B would if anything predict more complaints, which makes the fall more puzzling but does not identify its cause.",
@@ -69131,12 +69131,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option closest in meaning to “Dogmatic”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
         "Inclined to lay down principles as undeniably true",
-        "A statement or proposition which is regarded as being established, accepted, or self-evidently true",
-        "Suppose that something is true without having evidence to confirm it",
-        "of doubtful authenticity, although widely circulated as being true"
+        "Belief in or acceptance of something as true",
+        "Conceal or disguise one's true feelings or beliefs",
+        "Stated or appearing to be true, but not necessarily so"
       ],
       "answer": 0,
-      "explanation": "“Dogmatic” means Inclined to lay down principles as undeniably true. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- surmise means Suppose that something is true without having evidence to confirm it; apocryphal means of doubtful authenticity, although widely circulated as being true; axiom means A statement or proposition which is regarded as being established, accepted, or self-evidently true -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Dogmatic” means Inclined to lay down principles as undeniably true. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- dissemble means Conceal or disguise one's true feelings or beliefs; ostensible means Stated or appearing to be true, but not necessarily so; credence means Belief in or acceptance of something as true -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-01",
@@ -69151,10 +69151,10 @@ window.ORBIT_MOCK_DATA = {
         "A natural or intuitive way of acting or thinking",
         "intelligently analytical and clear-thinking",
         "Acting or done quickly and without thought or care",
-        "A sudden accident or a natural catastrophe that causes great damage or loss of life"
+        "Rid (a person or place) of a supposed evil spirit"
       ],
       "answer": 0,
-      "explanation": "“Instincts” means A natural or intuitive way of acting or thinking. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life; impetuous means Acting or done quickly and without thought or care; incisive means intelligently analytical and clear-thinking -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Instincts” means A natural or intuitive way of acting or thinking. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- exorcise means Rid (a person or place) of a supposed evil spirit; impetuous means Acting or done quickly and without thought or care; incisive means intelligently analytical and clear-thinking -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-02",
@@ -69167,12 +69167,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Select the word or phrase that best matches the meaning of “Recede” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
         "Go or move back or further away from a previous position",
-        "waste away, especially as a result of the degeneration of cells, or become vestigial during evolution",
-        "Move slowly and carefully in order to avoid being heard or noticed",
-        "Able to move quickly and easily"
+        "Run away from a place or situation of danger",
+        "Move with a smooth wave-like motion",
+        "Move slowly and carefully in order to avoid being heard or noticed"
       ],
       "answer": 0,
-      "explanation": "“Recede” means Go or move back or further away from a previous position. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- agile means Able to move quickly and easily; atrophy means waste away, especially as a result of the degeneration of cells, or become vestigial during evolution; creep means Move slowly and carefully in order to avoid being heard or noticed -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Recede” means Go or move back or further away from a previous position. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- creep means Move slowly and carefully in order to avoid being heard or noticed; flee means Run away from a place or situation of danger; undulate means Move with a smooth wave-like motion -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-03",
@@ -69185,12 +69185,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Of the four options below, which one is nearest in meaning to “Relevant”? Only one option matches the word's ordinary sense.",
       "options": [
         "Closely connected or appropriate to the matter in hand",
-        "Remove matter thought to be objectionable or unsuitable from (a text or account)",
-        "A movement of part of the body, especially a hand or the head, to express an idea or meaning",
-        "Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate"
+        "cloudy, opaque, or thick with suspended matter",
+        "A sharp slap or blow, typically one given with the palm of the hand",
+        "Growth or increase by the gradual accumulation of additional layers or matter"
       ],
       "answer": 0,
-      "explanation": "“Relevant” means Closely connected or appropriate to the matter in hand. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- expurgate means Remove matter thought to be objectionable or unsuitable from (a text or account); gestures means A movement of part of the body, especially a hand or the head, to express an idea or meaning; presumption means Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Relevant” means Closely connected or appropriate to the matter in hand. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- turbid means cloudy, opaque, or thick with suspended matter; smacks means A sharp slap or blow, typically one given with the palm of the hand; accretion means Growth or increase by the gradual accumulation of additional layers or matter -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-04",
@@ -69203,12 +69203,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Bankrupt”. The other three describe different ideas and are not close paraphrases.",
       "options": [
         "declared in law as unable to pay their debts",
+        "A person who spends their time wandering",
         "Unable to be attacked, questioned, or defeated",
-        "(especially of a person or their appearance) untidy and dirty",
         "Make (someone) unable to think or feel properly"
       ],
       "answer": 0,
-      "explanation": "“Bankrupt” means (of a person or organization) declared in law as unable to pay their debts. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- slovenly means (especially of a person or their appearance) untidy and dirty; stupefy means Make (someone) unable to think or feel properly; unassailable means Unable to be attacked, questioned, or defeated -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Bankrupt” means (of a person or organization) declared in law as unable to pay their debts. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- unassailable means Unable to be attacked, questioned, or defeated; stupefy means Make (someone) unable to think or feel properly; rover means A person who spends their time wandering -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-05",
@@ -69239,12 +69239,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Choose the option that comes closest in meaning to “Litigation”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
         "The process of taking legal action",
-        "Make (an action or process) happen sooner or be accomplished more quickly",
-        "The process or result of joining two or more things together to form a single entity",
-        "The process of becoming visible after being concealed"
+        "The process of becoming visible after being concealed",
+        "The action or process of adhering to a surface or object",
+        "Hinder, restrain, or prevent (an action or process)"
       ],
       "answer": 0,
-      "explanation": "“Litigation” means The process of taking legal action. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- emergence means The process of becoming visible after being concealed; expedite means Make (an action or process) happen sooner or be accomplished more quickly; fusion means The process or result of joining two or more things together to form a single entity -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Litigation” means The process of taking legal action. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- inhibit means Hinder, restrain, or prevent (an action or process); emergence means The process of becoming visible after being concealed; adhesion means The action or process of adhering to a surface or object -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-07",
@@ -69257,12 +69257,12 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "Select the word or phrase that best matches the meaning of “Brutalize” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
         "Treat (someone) in a savage and violent way",
-        "Savagely violent",
         "A sudden violent political or social upheaval",
-        "Instigate or stir up (an undesirable or violent sentiment or course of action)"
+        "Become less intense, violent, or severe",
+        "Blame or insult (someone) in strong or violent language"
       ],
       "answer": 0,
-      "explanation": "“Brutalize” means Treat (someone) in a savage and violent way. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- brutal means Savagely violent; cataclysm means A sudden violent political or social upheaval; foment means Instigate or stir up (an undesirable or violent sentiment or course of action) -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Brutalize” means Treat (someone) in a savage and violent way. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- cataclysm means A sudden violent political or social upheaval; subside means Become less intense, violent, or severe; vituperate means Blame or insult (someone) in strong or violent language -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-08",
@@ -69276,11 +69276,11 @@ window.ORBIT_MOCK_DATA = {
       "options": [
         "Go without (something desirable)",
         "Bold and without shame",
-        "Be enough or adequate",
-        "Confer or bestow (power, authority, property, etc.) on someone"
+        "Go on board a ship or aircraft",
+        "Allow oneself to enjoy the pleasure of"
       ],
       "answer": 0,
-      "explanation": "“Forgoing” means Go without (something desirable). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- suffice means Be enough or adequate; vest means Confer or bestow (power, authority, property, etc.) on someone; brazen means Bold and without shame -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Forgoing” means Go without (something desirable). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- embark means Go on board a ship or aircraft; indulge means Allow oneself to enjoy the pleasure of; brazen means Bold and without shame -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-09",
@@ -69292,13 +69292,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Pick the alternative that most nearly expresses the meaning of “Moratorium”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "Offend against the prohibition or order of (a law, treaty, or code of conduct)",
-        "A temporary prohibition of an activity",
-        "The quality of being characterized by vigorous activity and progress",
-        "A temporary alliance for combined action, especially of political parties forming a government"
+        "A temporary prohibition of an activity, usually imposed until a question is settled",
+        "The quality of being characterized by vigorous activity, energy, and progress",
+        "A person who is new to a subject, activity, or profession and still learning it",
+        "A temporary alliance for combined action between political parties"
       ],
-      "answer": 1,
-      "explanation": "“Moratorium” means A temporary prohibition of an activity. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- coalition means A temporary alliance for combined action, especially of political parties forming a government; contravene means Offend against the prohibition or order of (a law, treaty, or code of conduct); dynamism means The quality of being characterized by vigorous activity and progress -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "answer": 0,
+      "explanation": "“Moratorium” means A temporary prohibition of an activity. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- neophyte means A person who is new to a subject or activity; dynamism means The quality of being characterized by vigorous activity and progress; contravene means Offend against the prohibition or order of (a law, treaty, or code of conduct) -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-10",
@@ -69310,13 +69310,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the option closest in meaning to “Interrogation”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "Hinder, restrain, or prevent (an action or process)",
-        "The action of interrogating or the process of being interrogated",
         "The action or process of calculating or estimating something",
-        "The process of taking legal action"
+        "The action of interrogating or the process of being interrogated",
+        "Make (an action or process) happen sooner or be accomplished more quickly",
+        "The action or process of adhering to a surface or object"
       ],
       "answer": 1,
-      "explanation": "“Interrogation” means The action of interrogating or the process of being interrogated. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- inhibit means Hinder, restrain, or prevent (an action or process); litigation means The process of taking legal action; reckoning means The action or process of calculating or estimating something -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Interrogation” means The action of interrogating or the process of being interrogated. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- reckoning means The action or process of calculating or estimating something; adhesion means The action or process of adhering to a surface or object; expedite means Make (an action or process) happen sooner or be accomplished more quickly -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-11",
@@ -69328,13 +69328,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the option that comes closest in meaning to “Laggard”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "Make (previously unknown or secret information) known to others",
+        "A person who annoys others especially with constant criticism",
         "A person who makes slow progress and falls behind others",
-        "Deriving pleasure from inflicting pain, suffering, or humiliation on others",
-        "Showing or having an insensitive and cruel disregard for others"
+        "A thing that blocks one's way or prevents or hinders progress",
+        "Generosity in bestowing money or gifts upon others"
       ],
       "answer": 1,
-      "explanation": "“Laggard” means A person who makes slow progress and falls behind others. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- reveal means Make (previously unknown or secret information) known to others; sadistic means Deriving pleasure from inflicting pain, suffering, or humiliation on others; callous means Showing or having an insensitive and cruel disregard for others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "explanation": "“Laggard” means A person who makes slow progress and falls behind others. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- gadfly means A person who annoys others especially with constant criticism; obstacle means A thing that blocks one's way or prevents or hinders progress; largesse means Generosity in bestowing money or gifts upon others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
       "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
       "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-12",
@@ -69346,10 +69346,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What does the idiom “On the shelf” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "They take control and do it properly",
+        "It is the real thing, not reduced in any way",
         "Nothing is being done about it at the moment",
-        "They don't have a plan of action, but decide what to do as events take shape",
-        "They make a lot of money out of any scheme they try"
+        "They lose their temper and become very angry",
+        "It stands absolutely no chance of succeeding"
       ],
       "answer": 1,
       "explanation": "“On the shelf” means If something like a project is on the shelf, nothing is being done about it at the moment. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “On” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -69364,10 +69364,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Choose the meaning of the idiom “Circle the wagons”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "They make a lot of money out of any scheme they try",
+        "They accidentally use the wrong word, but in doing so reveal what they are really",
         "They stop communicating with people who don't think the same way as they to avoid",
-        "They don't have a plan of action, but decide what to do as events take shape",
-        "They take control and do it properly"
+        "They enter a project or venture at the start before people know how successful it",
+        "It is familiar to they, reminds they of something or is connected to they somehow"
       ],
       "answer": 1,
       "explanation": "“Circle the wagons” means (USA) If you circle the wagons, you stop communicating with people who don't think the same way as you to avoid their ideas. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Circle” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -69382,10 +69382,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The idiom “Snug as a bug in a rug” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "They don't have a plan of action, but decide what to do as events take shape",
+        "They punish them as severely as possible",
         "They are feeling very comfortable indeed",
-        "They take control and do it properly",
-        "They make a lot of money out of any scheme they try"
+        "Then huge numbers of people were present",
+        "They have unrealistic, impractical ideas"
       ],
       "answer": 1,
       "explanation": "“Snug as a bug in a rug” means If you're as snug as a bug in a rug, you are feeling very comfortable indeed. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Snug” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -69400,10 +69400,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "What does the idiom “Sharp as a tack” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "They take control and do it properly",
+        "It is very good or reliable",
         "They are very clever indeed",
-        "They make a lot of money out of any scheme they try",
-        "They don't have a plan of action, but decide what to do as events take shape"
+        "They are making no progress",
+        "They cause a lot of trouble"
       ],
       "answer": 1,
       "explanation": "“Sharp as a tack” means (USA) If someone is as sharp as a tack, they are very clever indeed. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Sharp” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
@@ -69757,12 +69757,12 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Grammar & Usage",
       "prompt": "Identify the error, if any, in the sentence below.\n\n'The data collected over three years suggest that the trend is real.'",
       "options": [
-        "'the trend' should be 'a trend'",
+        "No error in the sentence as written",
         "'data' should take a singular verb, 'suggests'",
-        "'collected' should be 'collecting'",
-        "No error"
+        "'collected' should be changed to 'collecting'",
+        "'the trend' should be changed to 'a trend'"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "In formal written English 'data' is the plural of 'datum' and takes a plural verb, so 'suggest' is correct. The sentence contains no fault.",
       "trap": "Many candidates mark option 2 because 'data' feels like a mass noun; the paper follows the formal convention.",
       "shortcut": "If a sentence has no obvious fault, check whether the apparent fault is a genuine rule or a habit of speech.",

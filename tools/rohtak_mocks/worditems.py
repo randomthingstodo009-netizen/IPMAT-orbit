@@ -244,6 +244,7 @@ def vocab_mcq(paper, k, used_keys):
         pool = pool[off:] + pool[:off]
     key_term = entry["term"].lower()
     key_syns = {x.lower() for x in entry["synonyms"]}
+    candidates = []
     for cand in pool:
         cand_term = cand["term"].lower()
         if cand_term == key_term:
@@ -256,11 +257,22 @@ def vocab_mcq(paper, k, used_keys):
         cand_syns = {x.lower() for x in cand["synonyms"]}
         if key_term in cand_syns or cand_term in key_syns:
             continue
-        if cand_term in {g[0] for g in glosses}:
+        if cand_term in {c[0] for c in candidates}:
             continue
         gloss = _clean(cand["meaning"])
         if _too_close(gloss, meaning):
             continue
+        if any(_too_close(gloss, c[1]) for c in candidates):
+            continue
+        candidates.append((cand_term, gloss))
+    # The three wrong options used to be whatever the pool offered first, which
+    # meant the key's gloss was often the shortest by a wide margin -- "A general
+    # agreement" against glosses forty characters longer. A candidate could then
+    # score by picking the shortest option without knowing the word, and the
+    # section measured nothing. Choose the three glosses closest in length to the
+    # key's own, so length carries no signal either way.
+    candidates.sort(key=lambda c: (abs(len(c[1]) - len(meaning)), c[0]))
+    for cand_term, gloss in candidates:
         if any(_too_close(gloss, d) for d in distractors):
             continue
         distractors.append(gloss)
@@ -420,15 +432,24 @@ def idiom_mcq(paper, k, used_keys):
     pool = [c for c in idioms if c["term"].lower() != entry["term"].lower()]
     off = (paper * 5 + k) % max(1, len(pool))
     pool = pool[off:] + pool[:off]
-    distractors = []
-    start = (paper * 17 + k * 5) % len(idioms)
-    for cand in pool + idioms:
+    # Same defect as the vocabulary items: the wrong options were taken in pool
+    # order, so the key was frequently the shortest and a candidate could score
+    # by picking it without knowing the idiom. Sort candidates by how close
+    # their gloss is in length to the key's, so length carries no signal.
+    cands = []
+    for cand in pool:
         if cand["term"].lower() == entry["term"].lower():
             continue
         gloss = _idiom_option(_clean(cand["meaning"]), cand["term"])
         if not gloss:
             continue
-        if _too_close(gloss, meaning) or any(_too_close(gloss, d) for d in distractors):
+        if _too_close(gloss, meaning):
+            continue
+        cands.append(gloss)
+    cands.sort(key=lambda g: (abs(len(g) - len(meaning)), g))
+    distractors = []
+    for gloss in cands:
+        if any(_too_close(gloss, d) for d in distractors):
             continue
         distractors.append(gloss)
         if len(distractors) == 3:

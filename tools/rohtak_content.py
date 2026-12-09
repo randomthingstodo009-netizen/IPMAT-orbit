@@ -289,8 +289,64 @@ def check_answer_not_self_evident(data):
     return problems
 
 
+def check_item_notes_present(data):
+    """Every item must carry a trap and a shortcut, not just an explanation.
+
+    Both are shown to the candidate after the section, and two items lost their
+    shortcut when their options were rewritten -- the rewrite replaced the whole
+    option list but not the notes, and a partial patch that only touched
+    `options` and `answer` silently dropped the rest.
+    """
+    problems = []
+    for pid in PAPERS:
+        _, by_section = paper_items(data, pid)
+        for key in ("qa", "lr", "varc"):
+            for it in by_section.get(key, []):
+                for field in ("explanation", "trap", "shortcut"):
+                    if not str(it.get(field) or "").strip():
+                        problems.append(f"{pid} {it.get('id')}: no {field}")
+    return problems
+
+
+def check_option_length_tell(data):
+    """No option may be identifiable from its length alone.
+
+    Found by hand, twice: sixteen critical-reasoning items had the keyed option
+    three times as long as every distractor, because the answer needed a
+    qualifier and the distractors did not, and the vocabulary items drew their
+    wrong options in lexicon order, which left the key's gloss the shortest by
+    thirty characters. In both cases a candidate could score without knowing
+    anything, so the section measured nothing. The thresholds are loose -- a
+    correct qualifier does cost words -- and only flag an option that stands
+    out from all three others.
+    """
+    problems = []
+    for pid in PAPERS:
+        _, by_section = paper_items(data, pid)
+        for key in ("qa", "lr", "varc"):
+            for it in by_section.get(key, []):
+                opts = [str(o) for o in (it.get("options") or [])]
+                if len(opts) != 4:
+                    continue
+                answer = it.get("answer", 0)
+                lengths = [len(o) for o in opts]
+                keyed = lengths[answer]
+                others = [l for i, l in enumerate(lengths) if i != answer]
+                if max(others) > 2.0 * keyed and max(others) - keyed > 30:
+                    problems.append(
+                        f"{pid} {it.get('id')}: keyed option is {keyed} chars "
+                        f"against {others} -- the shortest option is the answer")
+                elif keyed > 1.8 * max(others) and keyed - min(others) > 25:
+                    problems.append(
+                        f"{pid} {it.get('id')}: keyed option is {keyed} chars "
+                        f"against {others} -- the longest option is the answer")
+    return problems
+
+
 CHECKS = (
     ("answer-key spread", check_keys),
+    ("option-length tell", check_option_length_tell),
+    ("item notes present", check_item_notes_present),
     ("self-answering items", check_self_answering),
     ("arithmetic in the verbal section", check_verbal_has_no_arithmetic),
     ("reading passage band", check_passage_length),
