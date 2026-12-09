@@ -92543,7 +92543,7 @@ window.ORBIT_MOCK_DATA = {
         {
           "id": "topic-mock-indore-percentages",
           "kind": "topicmock",
-          "title": "Percentages — 3 previous-year questions",
+          "title": "Percentages — 6 previous-year questions",
           "subject": "QA",
           "category": "QA",
           "subcategory": "Arithmetic",
@@ -92555,18 +92555,32 @@ window.ORBIT_MOCK_DATA = {
             "topic": "Percentages"
           },
           "durationMin": 10,
-          "questionCount": 3,
+          "questionCount": 6,
           "correct": 4,
           "negative": 0,
           "negativeSA": 0,
           "locked": false,
-          "note": "Real previous-year questions only. By paper: IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2026 (1).",
+          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (2) · IPMAT Indore 2026 (1).",
           "difficulty": "Previous year · as asked",
-          "sources": "IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
+          "sources": "IPMAT Indore 2019, IPMAT Indore 2021, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
           "sourceByQuestion": {
+            "ind19-sa-07": "IPMAT Indore 2019",
+            "ind21-sa-06": "IPMAT Indore 2021",
             "ind23-sa-12": "IPMAT Indore 2023",
+            "ind24-sa-14": "IPMAT Indore 2024",
             "ind24-mc-29": "IPMAT Indore 2024",
             "ind26-sa-13": "IPMAT Indore 2026"
+          },
+          "crossTopic": {
+            "ind19-sa-07": [
+              "Profit, Loss & Discount"
+            ],
+            "ind21-sa-06": [
+              "Averages"
+            ],
+            "ind24-sa-14": [
+              "Profit, Loss & Discount"
+            ]
           },
           "sections": [
             {
@@ -92574,9 +92588,12 @@ window.ORBIT_MOCK_DATA = {
               "short": "QA",
               "label": "Percentages",
               "qtype": "mixed",
-              "count": 3,
+              "count": 6,
               "questionIds": [
+                "ind19-sa-07",
+                "ind21-sa-06",
                 "ind23-sa-12",
+                "ind24-sa-14",
                 "ind24-mc-29",
                 "ind26-sa-13"
               ]
@@ -92612,6 +92629,14 @@ window.ORBIT_MOCK_DATA = {
             "ind24-sa-14": "IPMAT Indore 2024",
             "ind26-sa-14": "IPMAT Indore 2026"
           },
+          "crossTopic": {
+            "ind19-sa-07": [
+              "Percentages"
+            ],
+            "ind24-sa-14": [
+              "Percentages"
+            ]
+          },
           "sections": [
             {
               "key": "main",
@@ -92631,7 +92656,7 @@ window.ORBIT_MOCK_DATA = {
         {
           "id": "topic-mock-indore-ratio-proportion-variation",
           "kind": "topicmock",
-          "title": "Ratio, Proportion & Variation — 12 previous-year questions",
+          "title": "Ratio, Proportion & Variation — 16 previous-year questions",
           "subject": "QA",
           "category": "QA",
           "subcategory": "Arithmetic",
@@ -92642,28 +92667,55 @@ window.ORBIT_MOCK_DATA = {
             "parts": 1,
             "topic": "Ratio, Proportion & Variation"
           },
-          "durationMin": 18,
-          "questionCount": 12,
+          "durationMin": 24,
+          "questionCount": 16,
           "correct": 4,
           "negative": 0,
           "negativeSA": 0,
           "locked": false,
-          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (2) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (2) · IPMAT Indore 2026 (1).",
+          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
           "difficulty": "Previous year · as asked",
-          "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
+          "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
           "sourceByQuestion": {
             "ind19-sa-06": "IPMAT Indore 2019",
+            "ind19-mc-52": "IPMAT Indore 2019",
             "ind19-mc-53": "IPMAT Indore 2019",
             "ind20-sa-06": "IPMAT Indore 2020",
             "ind20-mc-19": "IPMAT Indore 2020",
             "ind20-mc-24": "IPMAT Indore 2020",
+            "ind22-sa-03": "IPMAT Indore 2022",
             "ind22-mc-30": "IPMAT Indore 2022",
             "ind22-mc-34": "IPMAT Indore 2022",
+            "ind23-sa-01": "IPMAT Indore 2023",
             "ind23-sa-09": "IPMAT Indore 2023",
             "ind23-mc-28": "IPMAT Indore 2023",
             "ind24-sa-02": "IPMAT Indore 2024",
             "ind24-mc-40": "IPMAT Indore 2024",
+            "ind25-sa-01": "IPMAT Indore 2025",
             "ind26-sa-11": "IPMAT Indore 2026"
+          },
+          "crossTopic": {
+            "ind19-mc-52": [
+              "Speed, Time & Distance"
+            ],
+            "ind19-mc-53": [
+              "Mixtures & Alligation"
+            ],
+            "ind20-mc-19": [
+              "Mixtures & Alligation"
+            ],
+            "ind22-sa-03": [
+              "Speed, Time & Distance"
+            ],
+            "ind22-mc-30": [
+              "Mixtures & Alligation"
+            ],
+            "ind23-sa-01": [
+              "Speed, Time & Distance"
+            ],
+            "ind25-sa-01": [
+              "Time, Work & Pipes"
+            ]
           },
           "sections": [
             {
@@ -92671,19 +92723,23 @@ window.ORBIT_MOCK_DATA = {
               "short": "QA",
               "label": "Ratio, Proportion & Variation",
               "qtype": "mixed",
-              "count": 12,
+              "count": 16,
               "questionIds": [
                 "ind19-sa-06",
+                "ind19-mc-52",
                 "ind19-mc-53",
                 "ind20-sa-06",
                 "ind20-mc-19",
                 "ind20-mc-24",
+                "ind22-sa-03",
                 "ind22-mc-30",
                 "ind22-mc-34",
+                "ind23-sa-01",
                 "ind23-sa-09",
                 "ind23-mc-28",
                 "ind24-sa-02",
                 "ind24-mc-40",
+                "ind25-sa-01",
                 "ind26-sa-11"
               ]
             }
@@ -92717,6 +92773,11 @@ window.ORBIT_MOCK_DATA = {
             "ind21-sa-06": "IPMAT Indore 2021",
             "ind22-sa-15": "IPMAT Indore 2022",
             "ind22-mc-23": "IPMAT Indore 2022"
+          },
+          "crossTopic": {
+            "ind21-sa-06": [
+              "Percentages"
+            ]
           },
           "sections": [
             {
@@ -92766,6 +92827,7 @@ window.ORBIT_MOCK_DATA = {
             "ind25-mc-28": "IPMAT Indore 2025",
             "ind26-sa-05": "IPMAT Indore 2026"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -92821,6 +92883,17 @@ window.ORBIT_MOCK_DATA = {
             "ind26-sa-15": "IPMAT Indore 2026",
             "ind26-mc-23": "IPMAT Indore 2026"
           },
+          "crossTopic": {
+            "ind19-mc-52": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind22-sa-03": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind23-sa-01": [
+              "Ratio, Proportion & Variation"
+            ]
+          },
           "sections": [
             {
               "key": "main",
@@ -92874,6 +92947,11 @@ window.ORBIT_MOCK_DATA = {
             "ind25-sa-01": "IPMAT Indore 2025",
             "ind26-mc-26": "IPMAT Indore 2026"
           },
+          "crossTopic": {
+            "ind25-sa-01": [
+              "Ratio, Proportion & Variation"
+            ]
+          },
           "sections": [
             {
               "key": "main",
@@ -92887,6 +92965,60 @@ window.ORBIT_MOCK_DATA = {
                 "ind23-sa-11",
                 "ind25-sa-01",
                 "ind26-mc-26"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "topic-mock-indore-mixtures-alligation",
+          "kind": "topicmock",
+          "title": "Mixtures & Alligation — 3 previous-year questions",
+          "subject": "QA",
+          "category": "QA",
+          "subcategory": "Arithmetic",
+          "subtopicGroup": "Mixtures & Alligation",
+          "topicMock": {
+            "institute": "indore",
+            "part": 1,
+            "parts": 1,
+            "topic": "Mixtures & Alligation"
+          },
+          "durationMin": 10,
+          "questionCount": 3,
+          "correct": 4,
+          "negative": 0,
+          "negativeSA": 0,
+          "locked": false,
+          "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2020 (1) · IPMAT Indore 2022 (1).",
+          "difficulty": "Previous year · as asked",
+          "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022",
+          "sourceByQuestion": {
+            "ind19-mc-53": "IPMAT Indore 2019",
+            "ind20-mc-19": "IPMAT Indore 2020",
+            "ind22-mc-30": "IPMAT Indore 2022"
+          },
+          "crossTopic": {
+            "ind19-mc-53": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind20-mc-19": [
+              "Ratio, Proportion & Variation"
+            ],
+            "ind22-mc-30": [
+              "Ratio, Proportion & Variation"
+            ]
+          },
+          "sections": [
+            {
+              "key": "main",
+              "short": "QA",
+              "label": "Mixtures & Alligation",
+              "qtype": "mixed",
+              "count": 3,
+              "questionIds": [
+                "ind19-mc-53",
+                "ind20-mc-19",
+                "ind22-mc-30"
               ]
             }
           ]
@@ -92922,6 +93054,7 @@ window.ORBIT_MOCK_DATA = {
             "roh19-qa-22": "IPMAT Rohtak 2019",
             "roh20-qa-05": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -92965,6 +93098,7 @@ window.ORBIT_MOCK_DATA = {
             "roh19-qa-05": "IPMAT Rohtak 2019",
             "roh19-qa-06": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93008,6 +93142,7 @@ window.ORBIT_MOCK_DATA = {
             "roh19-qa-19": "IPMAT Rohtak 2019",
             "roh19-qa-26": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93054,6 +93189,7 @@ window.ORBIT_MOCK_DATA = {
             "roh20-qa-18": "IPMAT Rohtak 2020",
             "roh20-qa-19": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93099,6 +93235,7 @@ window.ORBIT_MOCK_DATA = {
             "roh20-qa-01": "IPMAT Rohtak 2020",
             "roh20-qa-02": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93143,6 +93280,7 @@ window.ORBIT_MOCK_DATA = {
             "roh20-qa-06": "IPMAT Rohtak 2020",
             "roh20-qa-07": "IPMAT Rohtak 2020"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93186,6 +93324,7 @@ window.ORBIT_MOCK_DATA = {
             "roh19-qa-17": "IPMAT Rohtak 2019",
             "roh19-qa-27": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93226,6 +93365,7 @@ window.ORBIT_MOCK_DATA = {
           "sourceByQuestion": {
             "roh19-qa-01": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93265,6 +93405,7 @@ window.ORBIT_MOCK_DATA = {
           "sourceByQuestion": {
             "roh19-qa-31": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",
@@ -93305,6 +93446,7 @@ window.ORBIT_MOCK_DATA = {
             "roh19-lr-11": "IPMAT Rohtak 2019",
             "roh19-lr-25": "IPMAT Rohtak 2019"
           },
+          "crossTopic": {},
           "sections": [
             {
               "key": "main",

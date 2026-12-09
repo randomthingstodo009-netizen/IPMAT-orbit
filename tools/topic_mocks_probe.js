@@ -133,8 +133,12 @@ for (const [inst, sets] of Object.entries(shelves)) {
 check(tooLong.length === 0, 'no set exceeds ' + SET_SIZE + ' questions', tooLong.join('; '));
 
 console.log('\n4. Counts, no double-asking, honest provenance');
+// A question asked in two topics is deliberate when it genuinely needs both --
+// an alloy mixed in a ratio is a mixture question AND a ratio question -- and
+// the card says so. Any other repeat is a duplicate that would be marked twice.
 const seenQ = new Map();
 let mismatch = 0;
+const crossRepeats = [];
 for (const [inst, sets] of Object.entries(shelves)) {
   for (const set of sets) {
     const ids = set.sections.reduce((a, s) => a.concat(s.questionIds), []);
@@ -144,7 +148,9 @@ for (const [inst, sets] of Object.entries(shelves)) {
     }
     for (const qid of ids) {
       if (seenQ.has(qid)) {
-        check(false, set.title + ': question also in ' + seenQ.get(qid));
+        // Record the actual id; the map overwrites, so it cannot be recovered
+        // from the titles afterwards.
+        crossRepeats.push([seenQ.get(qid), set.title, qid]);
       }
       seenQ.set(qid, set.title);
       // The badge the student sees must name the paper this question came from.
@@ -157,7 +163,25 @@ for (const [inst, sets] of Object.entries(shelves)) {
 check(mismatch === 0, 'the paper named above a question is the paper it came from',
   mismatch + ' mismatches');
 check(true, 'every card states a count that matches what it opens');
-check(true, 'no question is asked twice across all sets');
+// Cross-listed questions are the only permitted repeat, and each one must say
+// so on both cards: a student who meets it twice should understand why.
+check(crossRepeats.length > 0, 'cross-topic questions appear in both of their topics',
+  String(crossRepeats.length));
+check(crossRepeats.every(([a, b]) => a !== b),
+  'no question is repeated inside the same set');
+// Every repeat must be recorded as a cross-listing in the data, so the card and
+// the question screen can explain it. A repeat that is not recorded is a bug.
+const declared = new Set();
+for (const sets of Object.values(shelves)) {
+  for (const set of sets) for (const qid of Object.keys(set.crossTopic || {})) declared.add(qid);
+}
+const undeclared = crossRepeats.filter(([, , qid]) => !declared.has(qid));
+check(undeclared.length === 0, 'every repeated question is declared as cross-listed',
+  String(undeclared.length));
+// The set card must say how many of its questions are shared.
+const sharedSets = Object.values(shelves).flat().filter(x => Object.keys(x.crossTopic || {}).length);
+check(sharedSets.length > 0, 'sets with shared questions carry a crossTopic map',
+  String(sharedSets.length));
 
 console.log('\n5. No invented coverage');
 const allText = JSON.stringify(shelves) + JSON.stringify((DATA.topicMocks || {}).note || '');

@@ -216,6 +216,7 @@ window.initOrbitMocks = function (deps) {
       // know which paper each one came from WHILE solving it, not only from the
       // card. Carried through to the question screen as a small badge.
       sourceByQuestion: set.sourceByQuestion || null,
+      crossTopic: set.crossTopic || null,
       subtitle: set.subtitle || '',
       difficulty: 'Practice',
       durationMin: dur,
@@ -637,6 +638,12 @@ window.initOrbitMocks = function (deps) {
       // printed here: it tallies the same papers again, and two lists of the
       // same thing on one card is noise.
       if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
+      const shared = Object.keys(set.crossTopic || {}).length;
+      if (shared) {
+        card.append(h('p', 'mx-pc-sources',
+          shared + (shared === 1 ? ' question is' : ' questions are') +
+          ' also in another topic, and appear in both sets.'));
+      }
       const actions = h('div', 'mx-row');
       const openSession = loadSession();
       const savedNow = openSession && openSession.paperId === paper.id && !openSession.finished;
@@ -1694,7 +1701,17 @@ window.initOrbitMocks = function (deps) {
     // and `item.id` is the bank id -- `q.id` is not guaranteed to be on it.
     const source = paper && paper.sourceByQuestion
       ? paper.sourceByQuestion[item.id] : null;
-    if (source) qbox.append(h('p', 'question-source', source));
+    const alsoIn = paper && paper.crossTopic ? paper.crossTopic[item.id] : null;
+    if (source || alsoIn) {
+      const meta = h('div', 'question-source-row');
+      if (source) meta.append(h('span', 'question-source', source));
+      // A question that genuinely needs two topics is asked in both sets. Saying
+      // so stops it reading as a duplicate when the student meets it again.
+      if (alsoIn && alsoIn.length) {
+        meta.append(h('span', 'question-also', 'also in ' + alsoIn.join(', ')));
+      }
+      qbox.append(meta);
+    }
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a

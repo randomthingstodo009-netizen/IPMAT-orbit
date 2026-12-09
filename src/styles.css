@@ -490,6 +490,14 @@ body.formulas-open { overflow: hidden; }
    the question. Sage/lime on paper, matching the rest of the shelf. */
 .question-source{display:inline-flex;align-items:center;gap:0.3125rem;font-size:0.5625rem;font-weight:700;letter-spacing:0.06rem;text-transform:uppercase;color:#5f7350;background:#eef2e2;border:0.0625rem solid #e0e7d5;border-radius:62.4375rem;padding:0.1875rem 0.5rem;margin-bottom:0.5rem;font-variant-numeric:tabular-nums}
 .question-source .icon{width:0.625rem;height:0.625rem;opacity:.65}
+/* A question that also belongs to a second topic. Sits beside the paper badge
+   so it reads as one line of provenance, and uses the coral accent already in
+   the palette rather than a new colour. */
+.question-source-row{display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;margin-bottom:0.5rem}
+.question-source-row .question-source{margin-bottom:0}
+.question-also{font-size:0.5625rem;font-weight:600;letter-spacing:0.02rem;color:#a4693f;
+background:#fbf0e9;border:0.0625rem solid #f0dccd;border-radius:62.4375rem;
+padding:0.1875rem 0.5rem;white-space:nowrap}
 .practice-set-sources{font-size:0.5625rem;color:#98a28a;line-height:1.5}
 .mx-pc-sources{font-size:0.5625rem;line-height:1.5;color:#8e9a80;margin-top:0.25rem}
 
@@ -604,12 +612,26 @@ body.formulas-open { overflow: hidden; }
 .mx-sa-wrap{display:flex;flex-direction:column;gap:.75rem;max-width:22rem}
 .mx-sa-wrap .mx-sa-input{max-width:100%;font-size:1.5rem;font-weight:700;letter-spacing:.08em;text-align:center;background:#fff;border-color:#cbd5e1}
 .mx-sa-wrap .mx-sa-input:focus{outline:.125rem solid #6366f1;outline-offset:.0625rem;background:#fff}
+/* The number pad, laid out as the exam lays it out:
+     [   Clear All (2 cols)  ] [ ⌫ ]
+     [ 7 ] [ 8 ] [ 9 ]
+     [ 4 ] [ 5 ] [ 6 ]
+     [ 1 ] [ 2 ] [ 3 ]
+     [        0 (3 cols)        ]
+   The keys used to carry `aspect-ratio`, which made a two-column Clear All
+   twice as tall as the digit beside it and pushed the digits off the bottom of
+   a phone screen. A fixed key height and explicit column spans keep every row
+   the same height and the whole pad inside one screen. */
 .mx-numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.mx-numpad-key{aspect-ratio:1.6;border:1px solid #cbd5e1;background:#fff;border-radius:.5rem;font-size:1.0625rem;font-weight:700;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s}
+.mx-numpad-key{height:3.125rem;border:1px solid #cbd5e1;background:#fff;border-radius:.5rem;font-size:1.125rem;font-weight:700;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .12s,border-color .12s;display:grid;place-items:center;padding:0}
+.mx-numpad-key:active{background:#eef2fb;border-color:#94a3b8}
+.mx-numpad-clear{grid-column:span 2;font-size:.9375rem;font-weight:600}
+.mx-numpad-zero{grid-column:span 3}
 .mx-numpad-key:hover{background:#eef2ff;border-color:#6366f1}
 .mx-numpad-key:active{background:#e0e7ff}
 .mx-numpad-key.mx-numpad-fn{color:#64748b;font-size:.9375rem;background:#f8fafc}
-@media (max-width:40rem){.mx-numpad-key{aspect-ratio:1.4;font-size:1rem}}
+.mx-numpad-fn.mx-numpad-clear{font-size:.9375rem}
+@media (max-width:40rem){.mx-numpad-key{height:2.875rem;font-size:1rem}}
 .mx-actions{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem}
 .mx-candidate{display:flex;flex-direction:column;gap:.25rem;font-size:.8125rem;padding-bottom:.75rem;border-bottom:.0625rem solid var(--line)}
 .mx-candidate span{font-size:.6875rem;color:#8a987a}
@@ -3455,9 +3477,12 @@ html[data-viewmode="phone"] .mock-dialog.exam-mode .mx-submit{
     grid-template-columns: repeat(3, 1fr) !important;
   }
   .mx-numpad-key {
-    aspect-ratio: 1.9 !important;
-    font-size: 1.3rem !important;
-    min-height: 3rem;
+    /* No aspect-ratio here. On a spanned key it made the box size itself from
+       its content instead of filling its two or three columns, so Clear All and
+       0 came out as small squares while the digits stayed wide. A fixed height
+       is what keeps the rows even, and the columns do the rest. */
+    height: 2.875rem !important;
+    font-size: 1.15rem !important;
     touch-action: manipulation;
   }
   .mx-numpad-key.mx-numpad-fn { font-size: 1.05rem !important; }
