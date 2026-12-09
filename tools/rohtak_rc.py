@@ -144,10 +144,18 @@ SETS = [
              "'scepticism'?",
              ["doubt", "hostility", "indifference", "confusion"],
              0,
-             "The author says the premise \"deserves more scepticism than it "
-             "receives\" and then argues the premise is wrong, so the word means "
-             "doubt rather than hostility: the author is not against public "
-             "funding, only unconvinced by the argument for it."),
+             "Read the sentence the word sits in before choosing. The author "
+             "writes that a premise \"deserves more scepticism than it "
+             "receives\" and then spends the next two paragraphs arguing that "
+             "the premise is wrong, so the whole passage performs the scepticism "
+             "it asks for. That fixes the meaning as doubt -- a refusal to "
+             "accept a claim on insufficient evidence. Now test the "
+             "distractors against that sentence: hostility would require the "
+             "author to be against public funding, but the next paragraph "
+             "supports funding while rejecting this particular argument for it; "
+             "indifference cannot prompt two paragraphs of argument; and "
+             "confusion describes a state of mind, not the weighing of "
+             "evidence the sentence calls for."),
 
             ("Reading Comprehension",
              "Which of the following does the passage suggest about the "
@@ -397,10 +405,18 @@ SETS = [
               "the point at which a product becomes unsafe",
               "the highest quality currently attainable in the industry"],
              3,
-             "\"The competent clear it, and the frontier stops moving again a "
-             "little further along.\" The frontier is what moves when the "
-             "standard changes -- the leading edge of quality, distinct from the "
-             "floor that the same sentence treats as a separate thing."),
+             "Locate the word and look at what it is doing. The sentence reads "
+             "\"the competent clear it, and the frontier stops moving again a "
+             "little further along\", so the frontier is the thing that moves "
+             "forward once the current requirement has been met -- the leading "
+             "edge of what is actually being achieved. Two features of the "
+             "sentence rule out the alternatives. It moves, which a mere "
+             "\"level at which the standard is set\" does not do; and the same "
+             "sentence treats the floor as a separate thing from it, so the "
+             "frontier cannot be the standard itself. That leaves the highest "
+             "quality currently attainable. The regulatory and safety readings "
+             "would both have to be supported by the paragraph, and neither "
+             "word appears in it."),
 
             ("Reading Comprehension",
              "Which of the following best describes the relationship between "

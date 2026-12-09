@@ -147,31 +147,80 @@ def circ_items(variant=0):
             out.append(p)
         return out[:4]
 
+    # The ring used to be printed in the stem ("the ring runs A -> C -> D ...")
+    # because the duplicate gate rejected two papers printing the identical
+    # question. That solved the gate by deleting the puzzle: a candidate could
+    # read the answer off the bracket without touching the clues. The stems are
+    # now made distinct by rotating *who* is asked about, and the ring is never
+    # printed. Every answer has to come from the five conditions.
+    v = variant % n
+    def who(i):
+        return order[(i + v) % n]
+
+    q1_subject = who(0)
+    q1_opposite = cw(q1_subject, 3)
+    q2_subject = who(1)
+    q2_answer = cw(q2_subject, 1)
+    q3_from, q3_to = who(2), who(4)
+    gap = (pos[q3_to] - pos[q3_from]) % n
+    q3_between = (gap - 1) % n
+    q5_subject = who(1)
+    q5_partner = cw(who(0), 3)
+
+    def gap_options(correct):
+        """The key plus three other small counts, as strings."""
+        out = [str(correct)]
+        for x in (0, 1, 2, 3, 4, 5):
+            if len(out) == 4:
+                break
+            if str(x) != str(correct):
+                out.append(str(x))
+        return out
+
     return [
-        # never offer the subject as a candidate answer to "who sits opposite A"
-        # Name the subject and the direction in the stem. Two papers with
-        # different rings would otherwise print the identical question "Who sits
-        # opposite A?", which the duplicate gate rightly rejects.
-        (f"In the seating arrangement described, who sits directly opposite A "
-         f"(the ring runs {' -> '.join(order)} clockwise)?",
-         pick(cw("A", 3), order, exclude=("A",)),
-         f"Opposite on a six-seat table is three places away, and three clockwise from A is {cw('A', 3)}.",
-         "Count three seats in either direction."),
-        (f"Who sits immediately clockwise from {cw('B', 1)}?",
-         pick(cw(cw("B", 1), 1), order, exclude=(cw("B", 1),)),
-         "One seat clockwise from the named person.", "Clockwise is forward in the stated reading direction: a single step."),
-        (f"How many people sit between C and F moving clockwise from C "
-         f"(ring {' -> '.join(order)})?", between_opts,
-         f"From C to F is {(pos['F']-pos['C'])%n} seats, so {between} people lie strictly between.",
+        # never offer the subject as a candidate answer to "who sits opposite X"
+        (f"Taking only the seating conditions given, who sits directly opposite "
+         f"{q1_subject}?",
+         pick(q1_opposite, order, exclude=(q1_subject,)),
+         f"The table has six seats, so opposite is three seats away in either "
+         f"direction. Place {q1_subject}, fix the two neighbours the conditions "
+         f"name, and the seat across from {q1_subject} is forced: it is "
+         f"{q1_opposite}. The remaining seats follow from the same clues, and "
+         f"the count comes out to {q1_opposite} whichever way round the ring is "
+         f"read, because only the reflection changes.",
+         "Count three seats in either direction from the named person."),
+        (f"Who sits immediately clockwise from {q2_subject}?",
+         pick(q2_answer, order, exclude=(q2_subject,)),
+         f"Clockwise means one step forward in the direction the conditions are "
+         f"written in. Build the ring from the clues, find {q2_subject}, and "
+         f"take the next seat forward: that is {q2_answer}. Working "
+         f"anticlockwise instead gives the person on the other side, which is "
+         f"offered as a distractor.",
+         "Clockwise is forward in the stated reading direction: a single step."),
+        (f"How many people sit between {q3_from} and {q3_to} moving clockwise "
+         f"from {q3_from}?",
+         gap_options(q3_between),
+         f"Count the seats strictly between the two, excluding both people. "
+         f"Going clockwise, {q3_from} to {q3_to} spans {gap} seats, so "
+         f"{gap} - 1 = {q3_between} people lie between them. Counting the "
+         f"endpoints as well gives {gap}, and that is the commonest error.",
          "Count only the people strictly between the two; exclude both endpoints."),
-        (f"Which of these pairs occupies two adjacent seats in the ring "
-         f"{' -> '.join(order)}?", opts_adj,
-         "An adjacent pair occupies two neighbouring seats in the ring.",
+        (f"Which of these pairs occupies two adjacent seats in the ring?",
+         opts_adj,
+         "An adjacent pair occupies two neighbouring seats. Test each option "
+         "against the solved ring rather than against the clue list: the ring "
+         "places every person exactly once, and three of the four pairs offered "
+         "here have at least one person sitting between them.",
          "Check each option against the ring rather than against the clue list."),
-        (f"If A and {partner} interchange seats in the ring "
-         f"{' -> '.join(order)}, who then sits opposite B?",
-         pick(scw("B", 3), swapped, exclude=("B",)),
-         "Redraw the ring with A and D exchanged, then read across from B.",
+        (f"If {who(0)} and {q5_partner} interchange seats, who then sits "
+         f"opposite {q5_subject}?",
+         pick(scw(q5_subject, 3), swapped, exclude=(q5_subject,)),
+         f"This is two questions in one. First solve the original ring, then "
+         f"exchange the two named seats -- the swap moves both people three "
+         f"places, so it turns the ring inside out rather than shifting it -- "
+         f"and only then read across from {q5_subject}. The answer is "
+         f"{scw(q5_subject, 3)}. Answering from the unswapped ring is the trap, "
+         f"and it gives {cw(q5_subject, 3)}.",
          "Do not reason from the original layout; swap first, then answer."),
     ]
 

@@ -58488,7 +58488,7 @@ window.ORBIT_MOCK_DATA = {
         "doubt"
       ],
       "answer": 3,
-      "explanation": "The author says the premise \"deserves more scepticism than it receives\" and then argues the premise is wrong, so the word means doubt rather than hostility: the author is not against public funding, only unconvinced by the argument for it.",
+      "explanation": "Read the sentence the word sits in before choosing. The author writes that a premise \"deserves more scepticism than it receives\" and then spends the next two paragraphs arguing that the premise is wrong, so the whole passage performs the scepticism it asks for. That fixes the meaning as doubt -- a refusal to accept a claim on insufficient evidence. Now test the distractors against that sentence: hostility would require the author to be against public funding, but the next paragraph supports funding while rejecting this particular argument for it; indifference cannot prompt two paragraphs of argument; and confusion describes a state of mind, not the weighing of evidence the sentence calls for.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "For most of the twentieth century, journalism was funded by an accident of packaging. A reader bought a newspaper for the news and received the advertisements without paying for them; an advertiser bought space beside the news and received the readers without knowing which of them mattered. Neither party chose the other. The arrangement worked because the interests of the three parties were never required to align, only to coexist.\n\nThe internet dissolved the packaging without dissolving the interests. News can now be separated from advertising, and is: a reader who wants the news can reach it without passing an advertisement, and an advertiser who wants an audience can reach it without paying a newsroom. What was once a bundle is now two markets with different customers and different notions of value. The consequence is not that readers stopped valuing news. It is that they stopped valuing it enough to fund it directly, having never been asked to before.\n\nTwo familiar responses follow. The first says the reader must be taught to pay, and points to subscriptions as evidence that the lesson is being learned. The second says the advertiser must be made to pay, and points to the platforms as evidence that the money still exists, merely in the wrong hands. Both responses accept the premise that a market failure of this kind can be corrected by moving money from one pocket to another.\n\nThat premise deserves more scepticism than it receives. Advertising did not merely pay for journalism; it paid for journalism of a particular shape -- cheap to produce, broad in appeal, and refreshed often enough to justify daily purchase. A subscription model funds a different shape: expensive to produce, narrow in appeal, and valuable precisely because it need not be refreshed daily. The question is therefore not who should pay but what the payer will expect to receive, because the payer will reliably get it.\n\nThis is why the most common defence of public funding misses the point. It argues that public money protects journalism from commercial pressure. In practice public money substitutes a different set of expectations -- of reach, of balance, of demonstrable utility to a defined public -- and those expectations shape the product as surely as an advertiser's did. No funding arrangement is neutral, and the honest argument is between the shapes they produce, not between funding and independence. Asking who should pay is therefore the wrong question; asking what the payer will demand of the work is the one that decides what readers actually receive.",
       "qtype": "mcq",
@@ -58686,7 +58686,7 @@ window.ORBIT_MOCK_DATA = {
         "the highest quality currently attainable in the industry"
       ],
       "answer": 3,
-      "explanation": "\"The competent clear it, and the frontier stops moving again a little further along.\" The frontier is what moves when the standard changes -- the leading edge of quality, distinct from the floor that the same sentence treats as a separate thing.",
+      "explanation": "Locate the word and look at what it is doing. The sentence reads \"the competent clear it, and the frontier stops moving again a little further along\", so the frontier is the thing that moves forward once the current requirement has been met -- the leading edge of what is actually being achieved. Two features of the sentence rule out the alternatives. It moves, which a mere \"level at which the standard is set\" does not do; and the same sentence treats the floor as a separate thing from it, so the frontier cannot be the standard itself. That leaves the highest quality currently attainable. The regulatory and safety readings would both have to be supported by the paragraph, and neither word appears in it.",
       "shortcut": "Locate the line that settles the question before weighing the options.",
       "passage": "Standards are usually imagined as ceilings: a bar the competent clear and the incompetent fail to reach. In most institutions they function as floors instead. A regulation that says a building must be safe does not make builders strive for unusual safety; it makes them build to the regulation and stop. The standard becomes the definition of adequate, and adequate is exactly as much as anyone will supply.\n\nThe mechanism is not laziness. It is that a standard supplies information the market would otherwise have to generate, and it supplies it in a form that settles disputes. Before a standard exists, a buyer who wants better than average must investigate, compare and take a risk on a seller's claim. After it exists, the buyer can ask whether the product meets the standard, and the seller can answer without being believed. Both sides are better off, and both sides have stopped looking above the line.\n\nThe effect is strongest where the quality being regulated is hard to observe. Where a defect is visible, a buyer who is offered more than the standard can see it and will pay for it. Where a defect is invisible -- structural strength, hygiene, the diligence behind an audit -- the standard becomes the only thing the buyer can check, and so it becomes the only thing the seller is asked to deliver. The standards that matter most are therefore the ones most likely to become targets rather than floors.\n\nThis is why the reform that suggests itself, tightening the standard, tends to disappoint. A tighter ceiling raises the floor and leaves the mechanism untouched: the industry reorganises around the new number, the competent clear it, and the frontier stops moving again a little further along. The one intervention that alters the mechanism is to make the standard a disclosed minimum rather than a total description, so that meeting it is reported as a floor that has been cleared and not as a verdict on the product.\n\nWhether that is possible depends on a fact about the buyer rather than the regulator. A buyer who is told only that a product meets the standard has no way to reward more; a buyer who is told the margin by which it exceeds the standard does. The information design, not the number, is what decides whether a standard lifts an industry or flattens it. Every standard sends two instructions at once, one about the floor and one about the ceiling, and the second is rarely written down or intended.",
       "qtype": "mcq",
@@ -59398,6 +59398,131 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-lr-01": {
       "qtype": "mcq",
+      "topic": "Linear Arrangement",
+      "difficulty": "Medium",
+      "prompt": "Which pair sits at the two ends?",
+      "options": [
+        "D and F",
+        "E and F",
+        "A and F",
+        "D and E"
+      ],
+      "answer": 0,
+      "explanation": "Place the row left to right in six slots 1 to 6. C is third from the right, which is slot 4. A sits immediately to the left of C, so A is slot 3. B sits second to the right of A: counting two places right from slot 3 puts B in slot 5. D sits at the left end, slot 1. Three slots are now filled and three people remain -- E, F and the gap at slot 2. E does not sit adjacent to B, and the seats adjacent to B in slot 5 are 4 and 6, both already taken, so E can go anywhere left; slot 2 and slot 6 remain, and F takes the other. Either way the row reads D, E, A, C, B, F or D, F, A, C, B, D -- and in both, the two ends are held by D and F. Note that the last clue is what fixes the ends rather than the middle: without it E and F could swap, but the seats at the ends do not move.",
+      "tags": [
+        "Logical Reasoning",
+        "Linear Arrangement",
+        "Linear Arrangement"
+      ],
+      "shortcut": "Read the first and last positions.",
+      "trap": "Do not confuse ‘end’ with ‘adjacent to end’.",
+      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B.",
+      "sourceId": "lr-roh-1-4",
+      "id": "roh1-lr-01",
+      "section": "LR"
+    },
+    "roh1-lr-02": {
+      "qtype": "mcq",
+      "topic": "Linear Arrangement",
+      "difficulty": "Medium",
+      "prompt": "How many people sit between E and B?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "E is position 2 and B is position 5; A and C sit between them, so 2 people.",
+      "tags": [
+        "Logical Reasoning",
+        "Linear Arrangement",
+        "Linear Arrangement"
+      ],
+      "shortcut": "Between = position difference − 1.",
+      "trap": "Do not count E or B.",
+      "passage": "Six people A, B, C, D, E and F sit in a row facing north.\n• C is third from the right.\n• A sits immediately to the left of C.\n• B sits second to the right of A.\n• D sits at the left end.\n• E does not sit adjacent to B.",
+      "sourceId": "lr-roh-1-5",
+      "id": "roh1-lr-02",
+      "section": "LR"
+    },
+    "roh1-lr-03": {
+      "qtype": "mcq",
+      "topic": "Circular Arrangement",
+      "difficulty": "Medium",
+      "prompt": "Who sits opposite B?",
+      "options": [
+        "F",
+        "C",
+        "E",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "The clockwise order is A, D, B, C, E, F. B is position 3; opposite is position 6, F.",
+      "tags": [
+        "Logical Reasoning",
+        "Circular Arrangement",
+        "Circular Arrangement"
+      ],
+      "shortcut": "In a 6-seat circle, opposite seats are 3 apart.",
+      "trap": "Do not use a 4-seat intuition.",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
+      "sourceId": "lr-roh-2-1",
+      "id": "roh1-lr-03",
+      "section": "LR"
+    },
+    "roh1-lr-04": {
+      "qtype": "mcq",
+      "topic": "Circular Arrangement",
+      "difficulty": "Medium",
+      "prompt": "Who sits immediately clockwise from C?",
+      "options": [
+        "E",
+        "F",
+        "D",
+        "B"
+      ],
+      "answer": 0,
+      "explanation": "Clockwise order: A, D, B, C, E, F. Immediately clockwise from C is E.",
+      "tags": [
+        "Logical Reasoning",
+        "Circular Arrangement",
+        "Circular Arrangement"
+      ],
+      "shortcut": "Facing centre, clockwise is the stated direction.",
+      "trap": "Do not reverse clockwise and anticlockwise.",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
+      "sourceId": "lr-roh-2-2",
+      "id": "roh1-lr-04",
+      "section": "LR"
+    },
+    "roh1-lr-05": {
+      "qtype": "mcq",
+      "topic": "Circular Arrangement",
+      "difficulty": "Medium",
+      "prompt": "How many people sit between A and E when moving clockwise from A?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Clockwise from A to E passes D, B, C: three people.",
+      "tags": [
+        "Logical Reasoning",
+        "Circular Arrangement",
+        "Circular Arrangement"
+      ],
+      "shortcut": "Count the seats strictly between.",
+      "trap": "Do not include A or E.",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
+      "sourceId": "lr-roh-2-3",
+      "id": "roh1-lr-05",
+      "section": "LR"
+    },
+    "roh1-lr-06": {
+      "qtype": "mcq",
       "topic": "Circular Arrangement",
       "difficulty": "Medium",
       "prompt": "If A and C interchange seats, who sits opposite D?",
@@ -59418,10 +59543,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not keep A opposite C after the swap.",
       "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
       "sourceId": "lr-roh-2-4",
-      "id": "roh1-lr-01",
+      "id": "roh1-lr-06",
       "section": "LR"
     },
-    "roh1-lr-02": {
+    "roh1-lr-07": {
       "qtype": "mcq",
       "topic": "Circular Arrangement",
       "difficulty": "Medium",
@@ -59443,10 +59568,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not treat opposite seats as neighbours.",
       "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
       "sourceId": "lr-roh-2-5",
-      "id": "roh1-lr-02",
+      "id": "roh1-lr-07",
       "section": "LR"
     },
-    "roh1-lr-03": {
+    "roh1-lr-08": {
       "qtype": "mcq",
       "topic": "Ranking",
       "difficulty": "Medium",
@@ -59468,10 +59593,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not confuse rank number with score.",
       "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last.",
       "sourceId": "lr-roh-3-1",
-      "id": "roh1-lr-03",
+      "id": "roh1-lr-08",
       "section": "LR"
     },
-    "roh1-lr-04": {
+    "roh1-lr-09": {
       "qtype": "mcq",
       "topic": "Ranking",
       "difficulty": "Medium",
@@ -59493,10 +59618,10 @@ window.ORBIT_MOCK_DATA = {
       "trap": "‘Immediately above’ means rank one less.",
       "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last.",
       "sourceId": "lr-roh-3-2",
-      "id": "roh1-lr-04",
+      "id": "roh1-lr-09",
       "section": "LR"
     },
-    "roh1-lr-05": {
+    "roh1-lr-10": {
       "qtype": "mcq",
       "topic": "Ranking",
       "difficulty": "Medium",
@@ -59518,131 +59643,6 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Do not count B or C.",
       "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last.",
       "sourceId": "lr-roh-3-3",
-      "id": "roh1-lr-05",
-      "section": "LR"
-    },
-    "roh1-lr-06": {
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "Medium",
-      "prompt": "If E and F interchange ranks, who is rank 2?",
-      "options": [
-        "B",
-        "E",
-        "F",
-        "D"
-      ],
-      "answer": 0,
-      "explanation": "After swapping E and F: E, B, D, A, C, F. Rank 2 is still B.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Only ranks 1 and 6 change.",
-      "trap": "Do not reorder the middle ranks.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last.",
-      "sourceId": "lr-roh-3-4",
-      "id": "roh1-lr-06",
-      "section": "LR"
-    },
-    "roh1-lr-07": {
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "Medium",
-      "prompt": "Which pair has consecutive ranks?",
-      "options": [
-        "A and C",
-        "C and F",
-        "D and F",
-        "B and E"
-      ],
-      "answer": 0,
-      "explanation": "A=4 and C=5 are consecutive. The other options are not consecutive pairs.",
-      "tags": [
-        "Logical Reasoning",
-        "Ranking",
-        "Ranking"
-      ],
-      "shortcut": "Check rank differences of 1.",
-      "trap": "Do not assume only one consecutive pair exists in the whole ranking.",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 highest.\n• A ranks immediately above C.\n• B ranks two places above A.\n• D ranks below B but above A.\n• E is last.\n• F is not last.",
-      "sourceId": "lr-roh-3-5",
-      "id": "roh1-lr-07",
-      "section": "LR"
-    },
-    "roh1-lr-08": {
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "Medium",
-      "prompt": "Which of the following is a valid committee?",
-      "options": [
-        "P, R, S, V",
-        "P, U, R, V",
-        "P, Q, R, S",
-        "R, S, T, U"
-      ],
-      "answer": 0,
-      "explanation": "P, R, S, V satisfies all rules: P excludes Q, R and S are together, T is absent, exactly one of V/Q is chosen (V), and U is absent.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Test each rule against the option.",
-      "trap": "Do not forget the exactly-one rule for V and Q.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected.",
-      "sourceId": "lr-roh-4-1",
-      "id": "roh1-lr-08",
-      "section": "LR"
-    },
-    "roh1-lr-09": {
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "Medium",
-      "prompt": "If P is selected, which candidate must be selected?",
-      "options": [
-        "V",
-        "Q",
-        "T",
-        "U"
-      ],
-      "answer": 0,
-      "explanation": "P excludes Q. Since exactly one of V and Q must be selected, V must be selected.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Use the contrapositive of P → not Q.",
-      "trap": "Do not infer U from P.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected.",
-      "sourceId": "lr-roh-4-2",
-      "id": "roh1-lr-09",
-      "section": "LR"
-    },
-    "roh1-lr-10": {
-      "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "Medium",
-      "prompt": "If T is selected, which candidate must be selected?",
-      "options": [
-        "U",
-        "Q",
-        "R",
-        "P"
-      ],
-      "answer": 0,
-      "explanation": "T is selected only if U is selected, so U must be present.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "‘Only if’ introduces a necessary condition.",
-      "trap": "Do not treat U as sufficient for T.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected.",
-      "sourceId": "lr-roh-4-3",
       "id": "roh1-lr-10",
       "section": "LR"
     },
@@ -60161,9 +60161,9 @@ window.ORBIT_MOCK_DATA = {
         "102.5°"
       ],
       "answer": 3,
-      "explanation": "At 3:35 the hour hand sits at 107.5 degrees and the minute hand at 210 degrees, so the angle is 102.5 degrees.",
+      "explanation": "Start both hands from twelve and find how far each has travelled. At 3:35 the hour hand has gone round 3 hours and on by 35 minutes, so it stands at 30 x 3 + 0.5 x 35 = 107.5 degrees; the minute hand stands at 6 x 35 = 210 degrees. The two readings differ by 102.5 degrees, and an angle between two hands is by convention the smaller of the two gaps, so compare that with 360 minus itself and keep the smaller: 102.5 degrees here.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "trap": "Using 30h - 6m omits the hour hand's drift and answers 120 degrees, which is one of the options.",
       "id": "roh1-lr-37",
       "section": "LR"
     },
@@ -63922,7 +63922,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-36",
+      "sourceId": "roh-lr-arrangement-24",
       "id": "roh2-lr-01",
       "section": "LR",
       "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n"
@@ -63942,7 +63942,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-37",
+      "sourceId": "roh-lr-arrangement-25",
       "id": "roh2-lr-02",
       "section": "LR"
     },
@@ -63961,7 +63961,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-38",
+      "sourceId": "roh-lr-arrangement-28",
       "id": "roh2-lr-03",
       "section": "LR"
     },
@@ -63980,7 +63980,7 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-39",
+      "sourceId": "roh-lr-arrangement-29",
       "id": "roh2-lr-04",
       "section": "LR"
     },
@@ -63999,102 +63999,102 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-40",
+      "sourceId": "roh-lr-arrangement-30",
       "id": "roh2-lr-05",
       "section": "LR"
     },
     "roh2-lr-06": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nE sits at the left end. D sits at the right end. C does not sit at either end. B sits immediately next to D. A sits two places away from D.\n\nWho sits at position 4 from the left?",
+      "prompt": "Study the following information and answer the question.\nC sits at the left end. B does not sit at either end. E sits immediately next to C. A sits two places away from E. D sits at the right end.\n\nWho sits at position 2 from the left?",
       "options": [
-        "B",
+        "E",
+        "A",
         "C",
-        "D",
-        "A"
+        "B"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: E - C - A - B - D.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "explanation": "Only one seating order satisfies every clue: C - E - B - A - D.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-41",
+      "sourceId": "roh-lr-arrangement-31",
       "id": "roh2-lr-06",
       "section": "LR"
     },
     "roh2-lr-07": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nA sits at the left end. D sits immediately next to B. F sits two places away from E. C does not sit at either end. E sits at the right end. B sits immediately next to F.\n\nWho sits third from the left?",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E does not sit at either end. A sits at the right end. B sits immediately next to D. F sits immediately next to A. C sits two places away from A.\n\nWho sits immediately to the right of B?",
       "options": [
-        "B",
+        "E",
         "A",
-        "D",
+        "B",
         "C"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: A - D - B - F - C - E.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "explanation": "Only one seating order satisfies every clue: D - B - E - C - F - A.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-42",
+      "sourceId": "roh-lr-arrangement-32",
       "id": "roh2-lr-07",
       "section": "LR"
     },
     "roh2-lr-08": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nD sits at the left end. A sits two places away from C. E sits immediately next to C. B sits immediately next to A. C sits at the right end.\n\nWho sits at position 2 from the left?",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. A sits two places away from B. C does not sit at either end. E sits at the right end. B sits immediately next to E.\n\nWho sits at position 2 from the left?",
       "options": [
-        "B",
         "A",
         "C",
+        "B",
         "D"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: D - B - A - E - C.\nReading the row from the left, B is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "explanation": "Only one seating order satisfies every clue: D - A - C - B - E.\nReading the row from the left, A is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-43",
+      "sourceId": "roh-lr-arrangement-33",
       "id": "roh2-lr-08",
       "section": "LR"
     },
     "roh2-lr-09": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nD sits at the left end. E does not sit at either end. A sits at the right end. B sits two places away from A. F sits immediately next to B. C sits immediately next to F.\n\nWho sits at the extreme right?",
+      "prompt": "Study the following information and answer the question.\nF sits at the left end. C does not sit at either end. D sits immediately next to B. E sits two places away from D. B sits immediately next to F. A sits at the right end.\n\nWho sits third from the left?",
       "options": [
-        "A",
         "D",
-        "C",
-        "B"
+        "A",
+        "B",
+        "C"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: D - C - F - B - E - A.\nReading the row from the left, A is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "explanation": "Only one seating order satisfies every clue: F - B - D - C - E - A.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-arrangement-44",
+      "sourceId": "roh-lr-arrangement-34",
       "id": "roh2-lr-09",
       "section": "LR"
     },
     "roh2-lr-10": {
-      "topic": "Ranking",
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "In a row of 35 children, Meera is 9th from the left end. What is her position from the right end?",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. C sits immediately next to D. B sits two places away from D. A sits immediately next to E. D sits at the right end.\n\nWho sits at the extreme right?",
       "options": [
-        "27",
-        "28",
-        "25",
-        "26"
+        "D",
+        "A",
+        "B",
+        "C"
       ],
       "answer": 0,
-      "explanation": "Children to her right = 35 - 9 = 26, so she is 27th from the right.",
-      "shortcut": "Rank from the other end = total - rank from this end + 1. Between two people = (position of one - position of the other) - 1.",
+      "explanation": "Only one seating order satisfies every clue: E - A - B - C - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
-      "sourceId": "roh-lr-ranking-2",
+      "sourceId": "roh-lr-arrangement-35",
       "id": "roh2-lr-10",
       "section": "LR"
     },
@@ -64306,13 +64306,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "One term is missing at the end of this series. Work out the rule and select the term that completes it.\n\n18, 23, 32, 45, 62, ___",
       "options": [
-        "84",
+        "79",
         "83",
-        "82",
-        "85"
+        "84",
+        "82"
       ],
       "answer": 1,
-      "explanation": "The gaps grow by 4 each time: 5, 9, 13, 17, so the next gap is 25 and the next term is 83.",
+      "explanation": "The gaps between consecutive terms are 5, 9, 13, 17 -- they grow by 4 each time, so the rule is not a constant difference. Continuing that growth, the next gap is 17 + 4 = 21, and 62 + 21 = 83. Reusing the last printed gap of 17 instead gives 79, which is the option the rule is designed to catch.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh2-lr-20",
@@ -64618,9 +64618,9 @@ window.ORBIT_MOCK_DATA = {
         "120°"
       ],
       "answer": 3,
-      "explanation": "At 4:00 the hour hand sits at 120 degrees and the minute hand at 0 degrees, so the angle is 120 degrees.",
+      "explanation": "Start both hands from twelve and find how far each has travelled. At 4:00 the hour hand has gone round 4 hours and on by 0 minutes, so it stands at 30 x 4 + 0.5 x 0 = 120 degrees; the minute hand stands at 6 x 0 = 0 degrees. The two readings differ by 120 degrees, and an angle between two hands is by convention the smaller of the two gaps, so compare that with 360 minus itself and keep the smaller: 120 degrees here.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "trap": "Using 30h - 6m omits the hour hand's drift and answers 120 degrees, which is one of the options.",
       "id": "roh2-lr-37",
       "section": "LR"
     },
@@ -64636,9 +64636,9 @@ window.ORBIT_MOCK_DATA = {
         "15°"
       ],
       "answer": 3,
-      "explanation": "At 6:30 the hour hand sits at 195 degrees and the minute hand at 180 degrees, so the angle is 15 degrees.",
+      "explanation": "Start both hands from twelve and find how far each has travelled. At 6:30 the hour hand has gone round 6 hours and on by 30 minutes, so it stands at 30 x 6 + 0.5 x 30 = 195 degrees; the minute hand stands at 6 x 30 = 180 degrees. The two readings differ by 15 degrees, and an angle between two hands is by convention the smaller of the two gaps, so compare that with 360 minus itself and keep the smaller: 15 degrees here.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "trap": "Using 30h - 6m omits the hour hand's drift and answers 0 degrees, which is one of the options.",
       "id": "roh2-lr-38",
       "section": "LR"
     },
@@ -67419,9 +67419,8 @@ window.ORBIT_MOCK_DATA = {
       ]
     },
     "roh3-lr-01": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "Medium",
       "prompt": "Who sits diametrically opposite P?",
       "options": [
         "V",
@@ -67431,22 +67430,16 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 1,
       "explanation": "Key Concept: Diametrically opposite means four seats away on an eight-person circle.\nStep-by-Step Solution: Working clockwise from Q: P is second clockwise from Q, T sits between Q and P, Q is opposite S, U sits between P and S, R is second clockwise from S, and W sits between R and Q. That fixes the ring as Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). P is at seat 3, so the opposite seat is 3 + 4 = 7, which holds R.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U, or V, who is only three seats away.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "Facing centre, clockwise is the stated direction.",
-      "trap": "Do not reverse clockwise and anticlockwise.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
-      "sourceId": "lr-roh-2-2",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-23",
       "id": "roh3-lr-01",
       "section": "LR"
     },
     "roh3-lr-02": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Circular Arrangement",
-      "difficulty": "Medium",
       "prompt": "Who sits immediately clockwise from V?",
       "options": [
         "R",
@@ -67456,22 +67449,16 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: 'Immediately clockwise from V' is the single next seat in the clockwise direction.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). V is at seat 6, so the next seat clockwise is 7, which holds R.\nShortcut: Read the entry that follows V in the ring.\nExam Trap: Going the other way and answering S.",
-      "tags": [
-        "Logical Reasoning",
-        "Circular Arrangement",
-        "Circular Arrangement"
-      ],
-      "shortcut": "Count the seats strictly between.",
-      "trap": "Do not include A or E.",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table facing the centre. Clockwise order is to be determined.\n• C sits opposite A.\n• B sits second clockwise from A.\n• D sits immediately clockwise from A.\n• E sits immediately anticlockwise from C.",
-      "sourceId": "lr-roh-2-3",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-36",
       "id": "roh3-lr-02",
       "section": "LR"
     },
     "roh3-lr-03": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "Medium",
       "prompt": "How many people sit between T and V when counted clockwise from T?",
       "options": [
         "3",
@@ -67481,22 +67468,16 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: T is at seat 2 and V is at seat 6, a separation of four seats. The seats strictly between them are 3, 4 and 5, holding P, U and S — three people.\nShortcut: 6 − 2 − 1 = 3.\nExam Trap: Reporting the separation itself (4).",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Use the contrapositive.",
-      "trap": "Do not confuse ‘cannot both’ with ‘must both’.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected.",
-      "sourceId": "lr-roh-4-4",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-37",
       "id": "roh3-lr-03",
       "section": "LR"
     },
     "roh3-lr-04": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Selection",
-      "difficulty": "Medium",
       "prompt": "Which person sits diametrically opposite T?",
       "options": [
         "V",
@@ -67506,22 +67487,16 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: Opposite seats are four apart on an eight-person circle.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). T is at seat 2, so the opposite seat is 6, which holds V.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U.",
-      "tags": [
-        "Logical Reasoning",
-        "Selection",
-        "Selection"
-      ],
-      "shortcut": "Treat R and S as a block.",
-      "trap": "Do not assume S can appear alone.",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n• If P is selected, Q is not selected.\n• R and S must be selected together.\n• T is selected only if U is selected.\n• Exactly one of V and Q is selected.\n• P and U cannot both be selected.",
-      "sourceId": "lr-roh-4-5",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-38",
       "id": "roh3-lr-04",
       "section": "LR"
     },
     "roh3-lr-05": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "Medium",
       "prompt": "Which of the following is an adjacent pair?",
       "options": [
         "S and V",
@@ -67531,135 +67506,105 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: Two people are adjacent only when their seats are consecutive.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart.\nShortcut: List the eight consecutive pairs once and test the options against the list.\nExam Trap: Assuming two people who are close in the ring must be adjacent.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Place the fixed day and the consecutive block first.",
-      "trap": "Do not put M before N.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday.",
-      "sourceId": "lr-roh-5-1",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-39",
       "id": "roh3-lr-05",
       "section": "LR"
     },
     "roh3-lr-06": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "Medium",
-      "prompt": "Which task is scheduled immediately before L?",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E sits immediately next to C. B does not sit at either end. A sits immediately next to D. F sits two places away from C. C sits at the right end.\n\nWho sits at position 5 from the left?",
       "options": [
-        "K",
-        "M",
-        "N",
-        "J"
+        "E",
+        "A",
+        "C",
+        "B"
       ],
       "answer": 0,
       "explanation": "Key Concept: In two facing rows, position i of Row 1 faces position i of Row 2.\nStep-by-Step Solution: A is opposite E and E is not at an end; H is immediately left of E; B is second to the right of A. Since A faces south, A's right is towards the lower position number, which forces A to position 3 and B to position 1. G is at an end and C is opposite G, so G is at position 4 and C at position 4 of Row 1. Row 1 is B, D, A, C and Row 2 is F, H, E, G. D is at position 2 of Row 1, so its opposite is H at position 2 of Row 2.\nShortcut: Settle the A–E pair, then use H (left of E) to orient Row 2 and B to orient Row 1.\nExam Trap: Mirroring Row 2 — people facing north have their right on the opposite side to people facing south.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Read Tuesday from the final schedule.",
-      "trap": "Do not use the original clue order as the schedule.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday.",
-      "sourceId": "lr-roh-5-2",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-40",
       "id": "roh3-lr-06",
       "section": "LR"
     },
     "roh3-lr-07": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "Medium",
-      "prompt": "Which task is scheduled on Friday?",
+      "prompt": "Study the following information and answer the question.\nE sits at the left end. D sits at the right end. C does not sit at either end. B sits immediately next to D. A sits two places away from D.\n\nWho sits at position 4 from the left?",
       "options": [
-        "M",
-        "L",
-        "N",
-        "K"
+        "B",
+        "C",
+        "D",
+        "A"
       ],
       "answer": 0,
       "explanation": "Key Concept: Opposite seats share a position number across the two rows.\nStep-by-Step Solution: Row 1 is B, D, A, C and Row 2 is F, H, E, G. B is at position 1 of Row 1, so its opposite is position 1 of Row 2, which is F.\nShortcut: The four opposite pairs are B–F, D–H, A–E and C–G.\nExam Trap: Answering H, who is opposite D.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Use the N-M block.",
-      "trap": "Do not schedule K on Friday.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday.",
-      "sourceId": "lr-roh-5-3",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-41",
       "id": "roh3-lr-07",
       "section": "LR"
     },
     "roh3-lr-08": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "Medium",
-      "prompt": "If J and N interchange days, on which day is K scheduled?",
+      "prompt": "Study the following information and answer the question.\nA sits at the left end. D sits immediately next to B. F sits two places away from E. C does not sit at either end. E sits at the right end. B sits immediately next to F.\n\nWho sits third from the left?",
       "options": [
-        "Tuesday",
-        "Thursday",
-        "Monday",
-        "Wednesday"
+        "B",
+        "A",
+        "D",
+        "C"
       ],
       "answer": 0,
       "explanation": "Key Concept: The extreme ends of a row are its first and last positions.\nStep-by-Step Solution: Row 1 is B, D, A, C from left to right, so the two ends hold B and C.\nShortcut: Read the first and last entries of Row 1 only.\nExam Trap: Reading Row 2, whose ends hold F and G.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Only Monday and Thursday change.",
-      "trap": "Do not move K.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday.",
-      "sourceId": "lr-roh-5-4",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-42",
       "id": "roh3-lr-08",
       "section": "LR"
     },
     "roh3-lr-09": {
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "topic": "Scheduling",
-      "difficulty": "Medium",
-      "prompt": "How many tasks are scheduled between J and M?",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. A sits two places away from C. E sits immediately next to C. B sits immediately next to A. C sits at the right end.\n\nWho sits at position 2 from the left?",
       "options": [
-        "3",
-        "2",
-        "4",
-        "1"
+        "B",
+        "A",
+        "C",
+        "D"
       ],
       "answer": 0,
       "explanation": "Key Concept: For a person facing north, 'right' is towards the higher position number.\nStep-by-Step Solution: Row 2 is F(1), H(2), E(3), G(4). F is at position 1 and faces north, so second to the right is position 1 + 2 = 3, which holds E.\nShortcut: 1 + 2 = 3.\nExam Trap: Counting F itself as step one and stopping at H.",
-      "tags": [
-        "Logical Reasoning",
-        "Scheduling",
-        "Scheduling"
-      ],
-      "shortcut": "Count the days strictly between.",
-      "trap": "Do not include J or M.",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one per day.\n• J is scheduled earlier than K.\n• L is scheduled on Wednesday.\n• M is scheduled immediately after N.\n• K is not scheduled on Friday.",
-      "sourceId": "lr-roh-5-5",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
+      "difficulty": "Medium",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-43",
       "id": "roh3-lr-09",
       "section": "LR"
     },
     "roh3-lr-10": {
-      "topic": "Circular Arrangement",
+      "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Who sits directly opposite P?",
+      "prompt": "Study the following information and answer the question.\nD sits at the left end. E does not sit at either end. A sits at the right end. B sits two places away from A. F sits immediately next to B. C sits immediately next to F.\n\nWho sits at the extreme right?",
       "options": [
-        "Q",
-        "S",
-        "P",
-        "U"
+        "A",
+        "D",
+        "C",
+        "B"
       ],
       "answer": 0,
       "explanation": "Key Concept: For a person facing south, 'left' is towards the higher position number.\nStep-by-Step Solution: Row 1 is B(1), D(2), A(3), C(4). A is at position 3 and faces south, so its left is towards position 4, which holds C.\nShortcut: 3 + 1 = 4.\nExam Trap: Using the north-facing rule, which would give D.",
+      "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
-      "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
-      "shortcut": "In a ring of 6, opposite is always exactly 3 seats away in either direction",
-      "trap": "Counting three seats as three *people between* lands one seat short, the standard circular-seating slip",
-      "sourceId": "lrdi-circ-m1-q01",
+      "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
+      "sourceId": "roh-lr-arrangement-44",
       "id": "roh3-lr-10",
       "section": "LR"
     },
@@ -68160,9 +68105,9 @@ window.ORBIT_MOCK_DATA = {
         "12.5°"
       ],
       "answer": 3,
-      "explanation": "At 5:25 the hour hand sits at 162.5 degrees and the minute hand at 150 degrees, so the angle is 12.5 degrees.",
+      "explanation": "Start both hands from twelve and find how far each has travelled. At 5:25 the hour hand has gone round 5 hours and on by 25 minutes, so it stands at 30 x 5 + 0.5 x 25 = 162.5 degrees; the minute hand stands at 6 x 25 = 150 degrees. The two readings differ by 12.5 degrees, and an angle between two hands is by convention the smaller of the two gaps, so compare that with 360 minus itself and keep the smaller: 12.5 degrees here.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "trap": "Using 30h - 6m omits the hour hand's drift and answers 0 degrees, which is one of the options.",
       "id": "roh3-lr-36",
       "section": "LR"
     },
@@ -68196,9 +68141,9 @@ window.ORBIT_MOCK_DATA = {
         "37.5°"
       ],
       "answer": 3,
-      "explanation": "At 7:45 the hour hand sits at 232.5 degrees and the minute hand at 270 degrees, so the angle is 37.5 degrees.",
+      "explanation": "Start both hands from twelve and find how far each has travelled. At 7:45 the hour hand has gone round 7 hours and on by 45 minutes, so it stands at 30 x 7 + 0.5 x 45 = 232.5 degrees; the minute hand stands at 6 x 45 = 270 degrees. The two readings differ by 37.5 degrees, and an angle between two hands is by convention the smaller of the two gaps, so compare that with 360 minus itself and keep the smaller: 37.5 degrees here.",
       "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-      "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+      "trap": "Using 30h - 6m omits the hour hand's drift and answers 60 degrees, which is one of the options.",
       "id": "roh3-lr-38",
       "section": "LR"
     },
@@ -68285,7 +68230,7 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-03": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B. Working together, in how many days will they finish it?",
+      "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B, so A alone would finish it in half the time. Working together, in how many days will they finish it?",
       "options": [
         "8 days",
         "9 days",
@@ -68483,15 +68428,15 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-12": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A student has watched 12 of 40 episodes and now watches 3 a day. In how many days will 80% of the series be watched?",
+      "prompt": "A production line packs cartons in batches. Batch one is filled at a steady rate, and the firm's quality rule is that a run is closed only when exactly 80% of the scheduled cartons have been packed. After 12 of the 40 scheduled cartons the line is upgraded and from then on packs 3 cartons a day. The supervisor wants to book the closing date. At the end of which day does the run first reach the 80% mark?",
       "options": [
-        "7 days",
-        "7",
-        "12 days",
-        "9 days"
+        "Day 6",
+        "Day 7",
+        "Day 8",
+        "Day 9"
       ],
       "answer": 1,
-      "explanation": "80% of 40 is 32 episodes. That is 20 more than 12, and at 3 a day it takes 7 full days.",
+      "explanation": "Two stages, and the second cannot start until the first is costed. Target: 80% of 40 = 0.8 x 40 = 32 cartons. Already packed: 12, so 32 - 12 = 20 remain. At 3 a day that is 20 / 3 = 6 days and 2 cartons, and the run closes at the end of the day on which the target is first reached, so it is day 7, not day 6. Rounding down to 6 leaves 2 cartons short; rounding 6.67 up without asking whether a part-day closes the run is the second error.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68500,7 +68445,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Rounding down gives one day too few, because the last episode finishes mid-day but the day has still been spent.",
       "sourceId": "sec-qa-m2-q10",
       "id": "roh3-qa-12",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "Day 7"
     },
     "roh3-qa-13": {
       "topic": "Arithmetic",
@@ -68527,15 +68473,15 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-14": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "In a town of 5,000 people the ratio of men to women is 5 : 4. If the number of women rises by 25% and the number of men stays the same, what is the new ratio of men to women?",
+      "prompt": "A shopkeeper buys an article at a trade price of 600 rupees, marks it up by 20% and then, at a festival sale, gives a single discount of 25% on the marked price. A rival claims the two adjustments cancel out and the article sells at the trade price. What is the selling price, and is the rival right?",
       "options": [
-        "6 : 4",
-        "1 : 1",
-        "5 : 4",
-        "5 : 5"
+        "540 rupees, and the rival is right",
+        "600 rupees, and the rival is right",
+        "540 rupees, and the rival is wrong",
+        "660 rupees, and the rival is wrong"
       ],
-      "answer": 1,
-      "explanation": "A ratio only needs the parts, so the population figure is never used. Women rise from 4 parts to 5 parts, and 5 : 5 reduces to 1 : 1.",
+      "answer": 2,
+      "explanation": "Carry the price through both adjustments as one product. The mark-up gives 600 x 1.20 = 720. The discount is then taken on the marked price, not on cost, so the sale price is 720 x 0.75 = 540. In one line that is 600 x 1.20 x 0.75 = 600 x 0.90 = 540. The two factors do not cancel: 0.90 is not 1, because the 25% comes off the larger marked figure while the 20% went on the smaller cost. The article therefore sells 10% below trade price, and the rival is wrong.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68544,7 +68490,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Recomputing with 5,000 and mixing in the 20% of the total rather than 20% of the women's share is the usual error.",
       "sourceId": "sec-qa-m2-q12",
       "id": "roh3-qa-14",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "540 rupees, and the rival is wrong"
     },
     "roh3-qa-15": {
       "topic": "Arithmetic",
@@ -68571,15 +68518,15 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-16": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A boat covers 14 km/h downstream and 8 km/h upstream. What is the speed of the stream?",
+      "prompt": "A ferry's log records that its downstream speed on a river is 12 km/h and its upstream speed on the same stretch is 8 km/h, measured over the same stretch of bank. A passenger asks how fast the ferry would make the crossing on a still lake, and how fast the river is running. What are those two speeds?",
       "options": [
-        "11 km/h",
-        "3 km/h",
-        "2 km/h",
-        "6 km/h"
+        "6 km/h and 2 km/h",
+        "10 km/h and 4 km/h",
+        "20 km/h and 2 km/h",
+        "10 km/h and 2 km/h"
       ],
-      "answer": 1,
-      "explanation": "Stream speed = (downstream − upstream)/2 = (14 − 8)/2 = 3 km/h. Boat speed in still water would be (14 + 8)/2 = 11 km/h.",
+      "answer": 3,
+      "explanation": "Set the still-water speed to b and the current to s. Going downstream the current helps, so b + s = 12. Going upstream it hinders, so b - s = 8. Adding the two equations gives 2b = 20, so b = 10 km/h; subtracting them gives 2s = 4, so s = 2 km/h. The check is that the two speeds straddle the still-water speed equally: 10 + 2 and 10 - 2 as required. Halving the difference gives the stream but not the boat, and quoting 4 km/h for the stream is the same error without the final division.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68588,20 +68535,21 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Reporting 6 km/h gives the difference, which is twice the stream speed.",
       "sourceId": "sec-qa-m2-q14",
       "id": "roh3-qa-16",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "10 km/h and 2 km/h"
     },
     "roh3-qa-17": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "If 6 men build a shed in 24 days, how many men are needed to build it in 8 days?",
+      "prompt": "A contractor's gang of 8 workers completes a stretch of trench in 14 days, all working at the same steady rate. A second stretch needs four times as many worker-days of effort as the first. The contractor puts 16 workers on the second stretch. How many days will it take?",
       "options": [
-        "6",
-        "18",
-        "24",
-        "12"
+        "7 days",
+        "28 days",
+        "14 days",
+        "56 days"
       ],
       "answer": 1,
-      "explanation": "One shed = 6 × 24 = 144 man-days. To finish that much work in 8 days you need 144/8 = 18 men.",
+      "explanation": "Convert the first job into worker-days, the only quantity that carries over: 8 x 14 = 112 worker-days. The second stretch needs four times as much effort, so 4 x 112 = 448 worker-days. With 16 workers that is 448 / 16 = 28 days. Two opposite effects are at work and they must both be priced: doubling the gang halves the time for a given job, but this job is four times as large, and four divided by two is two, so the time doubles from 14 to 28. Stopping at the halving gives 7, which is what the trap option offers.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68610,7 +68558,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Answering 6 keeps the head count and shrinks the days, which builds only 48 man-days instead of 144.",
       "sourceId": "sec-qa-m2-q15",
       "id": "roh3-qa-17",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "28 days"
     },
     "roh3-qa-18": {
       "topic": "Arithmetic",
@@ -68637,15 +68586,15 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-19": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "If 3/4 of a class of 60 students play cricket and 1/3 of the remaining play football, how many play neither?",
+      "prompt": "In a class of 60 students, exactly two-thirds play at least one sport. Of the students who play a sport, a quarter also take part in the inter-school chess league, and the rest do not. Chess is not counted as a sport. How many students play neither a sport nor chess?",
       "options": [
-        "5",
-        "10",
         "15",
-        "20"
+        "10",
+        "20",
+        "30"
       ],
-      "answer": 1,
-      "explanation": "Cricket is 3/4 × 60 = 45, leaving 15. A third of those is 5, so 10 play neither.",
+      "answer": 2,
+      "explanation": "The last clause decides the question: chess does not count as a sport, and the chess players are drawn from the students who already play a sport, so chess adds nobody to the count. The number who play a sport is two-thirds of 60 = 40, and everyone outside that 40 plays no sport at all, chess included. That gives 60 - 40 = 20 students. The quarter clause is there to be read carefully: a quarter of 40 is 10, which is how many sports players also play chess, and it changes nothing. Taking the quarter of the whole class, 15, or subtracting the 10 from the 40, answers a question that was not asked.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68654,20 +68603,21 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Taking 1/3 of 60 instead of 1/3 of the remainder gives 20, which overcounts the footballers.",
       "sourceId": "sec-qa-m2-q21",
       "id": "roh3-qa-19",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "20"
     },
     "roh3-qa-20": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A sum doubles itself in 8 years at simple interest. In how many years will it become four times itself at the same rate?",
+      "prompt": "A fixed deposit of 1,500 rupees earns simple interest at 8% per annum. The bank quotes the maturity value rather than the interest. A clerk works out that the maturity value is 1,860 rupees and writes the deposit period on the form. How many years is it?",
       "options": [
-        "12 years",
-        "24 years",
-        "16 years",
-        "32 years"
+        "5 years",
+        "2 years",
+        "4 years",
+        "3 years"
       ],
-      "answer": 1,
-      "explanation": "Doubling means the interest earned equals the principal, so 8 years of interest = 100% of P. Four times means 300% of P in interest, which is three such periods: 3 × 8 = 24 years.",
+      "answer": 3,
+      "explanation": "Simple interest grows by the same amount every year, so the maturity value is P(1 + rt). Here 1,860 = 1,500(1 + 0.08t). Divide both sides by 1,500 to get 1.24 = 1 + 0.08t, so 0.08t = 0.24 and t = 3 years. Check year by year: interest is 1,500 x 0.08 = 120, and 3 x 120 = 360, which takes 1,500 to 1,860. Dividing the whole maturity value by the annual interest, 1,860 / 120 = 15.5, is the trap: it treats the interest as if the principal had to be repaid out of it too.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68676,7 +68626,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Answering 16 years assumes simple interest compounds; at simple interest, quadrupling is 3 × the doubling time, not 2 ×.",
       "sourceId": "sec-qa-m2-q30",
       "id": "roh3-qa-20",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "3 years"
     },
     "roh3-qa-21": {
       "topic": "Arithmetic",
@@ -68791,15 +68742,15 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-26": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A sum invested at simple interest doubles in 10 years. What annual rate of interest is being paid?",
+      "prompt": "A sum of 1,500 rupees is placed at a rate of 12% per annum compounded annually. The depositor wants to know the interest alone at the end of two years, because the interest is what gets reinvested elsewhere. What interest is earned?",
       "options": [
-        "5%",
-        "20%",
-        "10%",
-        "12%"
+        "381.60 rupees",
+        "360 rupees",
+        "180 rupees",
+        "420 rupees"
       ],
-      "answer": 2,
-      "explanation": "Doubling means earning 100% of the principal as interest. Over 10 years that is 10% a year, since simple interest pays the same amount each year.",
+      "answer": 0,
+      "explanation": "Compound interest has to be built year by year because the second year's interest is charged on a larger principal. Year one: 1,500 x 0.12 = 180, taking the balance to 1,680. Year two: 1,680 x 0.12 = 201.60, taking it to 1,881.60. The interest is 1,881.60 - 1,500 = 381.60. The one-line form is 1,500 x (1.12 squared - 1) = 1,500 x 0.2544 = 381.60. Simple interest would have paid 2 x 180 = 360, and the 21.60 difference is the interest earned on the first year's interest.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68808,7 +68759,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Answering 20% assumes the interest is only on half the principal, which is not how simple interest works.",
       "sourceId": "sec-qa-m4-q24",
       "id": "roh3-qa-26",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "381.60 rupees"
     },
     "roh3-qa-27": {
       "topic": "Arithmetic",
@@ -68955,21 +68907,22 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-34": {
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the smallest number with exactly four distinct prime factors?",
+      "prompt": "A cryptography exercise asks for the smallest positive integer that has exactly five distinct prime factors, none of them repeated. A student offers 210 as the answer, arguing that 2 x 3 x 5 x 7 already has four distinct prime factors. What is the correct value?",
       "options": [
+        "420",
+        "210",
         "2310",
-        "120",
-        "30",
-        "210"
+        "1155"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Multiply the four smallest distinct primes for the minimum.\nStep-by-Step Solution: 2 × 3 × 5 × 7 = 210.",
+      "answer": 2,
+      "explanation": "To keep the number as small as possible, every prime used must be as small as possible and must appear only once; repeating a prime adds size without adding a new factor. The five smallest distinct primes are 2, 3, 5, 7 and 11, so the number is 2 x 3 x 5 x 7 x 11. Four of those multiply to 210, and 210 x 11 = 2310. 420 is 2 squared x 3 x 5 x 7, which repeats 2 and still has only four distinct primes; 1155 = 3 x 5 x 7 x 11 has four as well, and is larger than 210 besides.",
       "difficulty": "Medium",
       "shortcut": "Never reuse a prime: the product of the smallest four distinct primes is the answer",
       "trap": "30 has only three distinct prime factors. 2310 uses five. 120 has only three (2, 3, 5)",
       "sourceId": "nsx-pri-m1-q06",
       "id": "roh3-qa-34",
-      "section": "QA"
+      "section": "QA",
+      "answerText": "2310"
     },
     "roh3-qa-35": {
       "topic": "Number System",
@@ -71938,7 +71891,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q10",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B. Working together, in how many days will they finish it?",
+      "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B, so A alone would finish it in half the time. Working together, in how many days will they finish it?",
       "options": [
         "8 days",
         "9 days",
@@ -71946,7 +71899,7 @@ window.ORBIT_MOCK_DATA = {
         "12 days"
       ],
       "answer": 0,
-      "explanation": "A is 1.5 times as efficient, so A needs 24 × 2/3 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
+      "explanation": "Twice as efficient means half the time, so A needs 24 ÷ 2 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -72715,7 +72668,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q17",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A square tile has side 10 cm, and a diagonal brace is to be ordered by the square of its length. What is the square of the diagonal, in cm²?",
+      "prompt": "A tiler cutting a square slab measures one side as 10 cm and needs the square of the slab's diagonal, in cm², to size the diagonal cut. What is that value?",
       "options": [
         "200",
         "100",
@@ -73639,7 +73592,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q01",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A triangular sail has sides 7 cm, 24 cm and 25 cm in a scale model, and the cloth is priced by area. What is the area of the triangle?",
+      "prompt": "A surveyor records the three sides of a triangular plot as 7 cm, 24 cm and 25 cm on a scale drawing and needs its area to price the turf. What is the area of the triangle?",
       "options": [
         "96 cm²",
         "84 cm²",
@@ -73723,7 +73676,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q05",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A cylindrical tin has base radius 7 cm and stands 10 cm tall, and a label states its capacity. Taking π as 22/7, what is its volume in cm³?",
+      "prompt": "A water drum is a cylinder of radius 7 cm and height 10 cm. A supplier quotes its capacity in cm³ and asks you to confirm the figure before the order is placed. Using π = 22/7, what is the volume in cm³?",
       "options": [
         "220",
         "1540",
@@ -73765,7 +73718,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q07",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "Two circular gears of radii 8 cm and 3 cm are mounted so that they just touch externally. What is the distance between their centres?",
+      "prompt": "Two circular gears of radii 8 cm and 3 cm are mounted so that their rims just touch externally, with no overlap and no gap. What distance must their centres be set apart on the mounting plate?",
       "options": [
         "5 cm",
         "24 cm",
@@ -73849,7 +73802,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q11",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A square and an equilateral triangle are drawn on the same base for a logo, and the design brief needs the ratio of their areas. What is that ratio?",
+      "prompt": "A square and an equilateral triangle stand on exactly the same base, one of them a lawn and the other a flower bed sharing that edge. The ratio of their areas is:",
       "options": [
         "4 : √3",
         "1 : 1",
@@ -75319,7 +75272,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q21",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A regular tile in a mosaic has every interior angle equal to 150°. How many sides does the tile have?",
+      "prompt": "A garden gazebo is built with a regular polygonal base, and the joiner reports that every interior corner measures 144°. Before cutting the panels, how many sides does the base have?",
       "options": [
         "9",
         "10",
@@ -75340,7 +75293,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q22",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A right-angled brace has legs of 5 cm and 12 cm, and the carpenter needs its longest side to cut the strut. What is that length?",
+      "prompt": "A right-angled brace has its two shorter members cut to 5 cm and 12 cm and is then fixed across a gap at the corner. What length must the longest side, the brace itself, be cut to?",
       "options": [
         "13 cm",
         "17 cm",
@@ -80688,7 +80641,7 @@ window.ORBIT_MOCK_DATA = {
     "rohtak-04-logic-circular-1": {
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "In the seating arrangement described, who sits directly opposite A (the ring runs A -> B -> C -> D -> E -> F clockwise)?",
+      "prompt": "Taking only the seating conditions given, who sits directly opposite A?",
       "options": [
         "D",
         "B",
@@ -80696,9 +80649,9 @@ window.ORBIT_MOCK_DATA = {
         "E"
       ],
       "answer": 0,
-      "explanation": "Opposite on a six-seat table is three places away, and three clockwise from A is D.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "explanation": "The table has six seats, so opposite is three seats away in either direction. Place A, fix the two neighbours the conditions name, and the seat across from A is forced: it is D. The remaining seats follow from the same clues, and the count comes out to D whichever way round the ring is read, because only the reflection changes.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
       "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
-      "shortcut": "Count three seats in either direction.",
+      "shortcut": "Count three seats in either direction from the named person.",
       "difficulty": "Hard",
       "section": "LR",
       "id": "rohtak-04-logic-circular-1",
@@ -80707,20 +80660,77 @@ window.ORBIT_MOCK_DATA = {
     "rohtak-04-logic-circular-2": {
       "topic": "Circular Arrangement",
       "qtype": "mcq",
-      "prompt": "Who sits immediately clockwise from C?",
+      "prompt": "Who sits immediately clockwise from B?",
       "options": [
-        "D",
+        "C",
         "A",
-        "B",
+        "D",
         "E"
       ],
       "answer": 0,
-      "explanation": "One seat clockwise from the named person.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "explanation": "Clockwise means one step forward in the direction the conditions are written in. Build the ring from the clues, find B, and take the next seat forward: that is C. Working anticlockwise instead gives the person on the other side, which is offered as a distractor.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
       "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
       "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
       "difficulty": "Hard",
       "section": "LR",
       "id": "rohtak-04-logic-circular-2",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-circular-3": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "How many people sit between C and E moving clockwise from C?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Count the seats strictly between the two, excluding both people. Going clockwise, C to E spans 2 seats, so 2 - 1 = 1 people lie between them. Counting the endpoints as well gives 2, and that is the commonest error.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Count only the people strictly between the two; exclude both endpoints.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-3",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-circular-4": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which of these pairs occupies two adjacent seats in the ring?",
+      "options": [
+        "A and B",
+        "C and E",
+        "D and F",
+        "A and C"
+      ],
+      "answer": 0,
+      "explanation": "An adjacent pair occupies two neighbouring seats. Test each option against the solved ring rather than against the clue list: the ring places every person exactly once, and three of the four pairs offered here have at least one person sitting between them.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Check each option against the ring rather than against the clue list.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-4",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-circular-5": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "If A and D interchange seats, who then sits opposite B?",
+      "options": [
+        "E",
+        "D",
+        "C",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "This is two questions in one. First solve the original ring, then exchange the two named seats -- the swap moves both people three places, so it turns the ring inside out rather than shifting it -- and only then read across from B. The answer is E. Answering from the unswapped ring is the trap, and it gives E.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Do not reason from the original layout; swap first, then answer.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-5",
       "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
     },
     "rohtak-04-logic-ranking-1": {
@@ -80779,272 +80789,6 @@ window.ORBIT_MOCK_DATA = {
       "section": "LR",
       "id": "rohtak-04-logic-ranking-3",
       "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-ranking-4": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "Which pair has consecutive ranks?",
-      "options": [
-        "B and F",
-        "A and B",
-        "A and C",
-        "A and E"
-      ],
-      "answer": 0,
-      "explanation": "B and F hold ranks 1 and 2.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Write the full ranking, then read adjacent pairs.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-4",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-ranking-5": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "If C and F interchange ranks, whose rank becomes 2?",
-      "options": [
-        "C",
-        "B",
-        "F",
-        "A"
-      ],
-      "answer": 0,
-      "explanation": "Swap the two ranks, then read the second position.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Only two positions change; the rest of the list is untouched.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-5",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-committee-1": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "Which of the following is a valid committee?",
-      "options": [
-        "PRSV",
-        "PQRS",
-        "PQRV",
-        "PQSV"
-      ],
-      "answer": 0,
-      "explanation": "PRSV selects P without Q, keeps R with S, and selects exactly one of V and Q.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "Each wrong option breaks exactly one rule; find the broken rule rather than re-checking every clause.",
-      "shortcut": "Test the options that share most members with a valid one first.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-committee-1",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-04-logic-committee-2": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "If R is selected, which other candidate must also be selected?",
-      "options": [
-        "S",
-        "P",
-        "Q",
-        "T"
-      ],
-      "answer": 0,
-      "explanation": "R and S must be selected together, so R forces S.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "R without S is the single most common slip; the rule is a pair, not a preference.",
-      "shortcut": "Look for the clause that names two people together.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-committee-2",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-04-logic-committee-3": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "If T is selected, which candidate must be selected?",
-      "options": [
-        "U",
-        "P",
-        "Q",
-        "R"
-      ],
-      "answer": 0,
-      "explanation": "T can be selected only if U is selected, so T forces U.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "'Only if' points from T to U and not the reverse; U can be selected without T.",
-      "shortcut": "Read 'only if' as an arrow: T implies U, never U implies T.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-committee-3",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-06-logic-circular2-1": {
-      "topic": "Circular Arrangement",
-      "qtype": "mcq",
-      "prompt": "In the seating arrangement described, who sits directly opposite A (the ring runs A -> C -> D -> E -> F -> B clockwise)?",
-      "options": [
-        "E",
-        "C",
-        "D",
-        "F"
-      ],
-      "answer": 0,
-      "explanation": "Opposite on a six-seat table is three places away, and three clockwise from A is E.",
-      "trap": "Only one option keeps the cyclic order the clues fix.",
-      "shortcut": "Count three seats in either direction.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-circular2-1",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
-    },
-    "rohtak-06-logic-circular2-2": {
-      "topic": "Circular Arrangement",
-      "qtype": "mcq",
-      "prompt": "Who sits immediately clockwise from A?",
-      "options": [
-        "C",
-        "D",
-        "E",
-        "F"
-      ],
-      "answer": 0,
-      "explanation": "One seat clockwise from the named person.",
-      "trap": "Only one option keeps the cyclic order the clues fix.",
-      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-circular2-2",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
-    },
-    "rohtak-06-logic-committee2-1": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "Which of the following committees satisfies every condition?",
-      "options": [
-        "QRSU",
-        "PQRS",
-        "PQRU",
-        "PQSU"
-      ],
-      "answer": 0,
-      "explanation": "QRSU takes Q without P, keeps R with S, and takes U without needing T.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "An option that looks balanced can still break one pairing rule; check each clause once.",
-      "shortcut": "Verify the exclusivity clause first: it rules out options fastest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-committee2-1",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-06-logic-committee2-2": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "If V is selected, which candidate cannot be selected?",
-      "options": [
-        "Q",
-        "P",
-        "S",
-        "T"
-      ],
-      "answer": 0,
-      "explanation": "Exactly one of V and Q is selected, so choosing V excludes Q.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "The exclusion runs both ways; V does not merely fail to require Q.",
-      "shortcut": "Read 'exactly one of' as excluding both and excluding neither.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-committee2-2",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-06-logic-sched-1": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "Which task is scheduled on Thursday?",
-      "options": [
-        "N",
-        "J",
-        "K",
-        "L"
-      ],
-      "answer": 0,
-      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-1",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-2": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "Which task is scheduled immediately before L?",
-      "options": [
-        "L",
-        "J",
-        "K",
-        "N"
-      ],
-      "answer": 0,
-      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-2",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-3": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "Which task is scheduled on Friday?",
-      "options": [
-        "M",
-        "J",
-        "K",
-        "L"
-      ],
-      "answer": 0,
-      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-3",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-4": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "How many tasks are scheduled between J and M?",
-      "options": [
-        "3",
-        "1",
-        "2",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "Wed is L, N then M occupy Thursday and Friday, and J precedes K, so the week is J K L N M.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-4",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-5": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "If J and N interchange days, on which day is K scheduled?",
-      "options": [
-        "Tuesday",
-        "Monday",
-        "Wednesday",
-        "Thursday"
-      ],
-      "answer": 0,
-      "explanation": "Swapping J and N gives N K L J M, so K falls on Tuesday.\nWorking: apply every clue to a single layout before looking at the options. The clues give exactly one arrangement, so any option that contradicts it is wrong.",
-      "trap": "The swap moves two tasks, not one; recompute the week before reading K's day.",
-      "shortcut": "Write the new week out in full rather than shifting one task in place.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-5",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
     }
   },
   "papers": [
@@ -83951,16 +83695,16 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
+            "roh1-lr-01",
+            "roh1-lr-02",
             "rohtak-04-logic-circular-1",
             "rohtak-04-logic-circular-2",
+            "rohtak-04-logic-circular-3",
+            "rohtak-04-logic-circular-4",
+            "rohtak-04-logic-circular-5",
             "rohtak-04-logic-ranking-1",
             "rohtak-04-logic-ranking-2",
             "rohtak-04-logic-ranking-3",
-            "rohtak-04-logic-ranking-4",
-            "rohtak-04-logic-ranking-5",
-            "rohtak-04-logic-committee-1",
-            "rohtak-04-logic-committee-2",
-            "rohtak-04-logic-committee-3",
             "roh1-lr-11",
             "roh1-lr-12",
             "roh1-lr-13",
@@ -84311,15 +84055,15 @@ window.ORBIT_MOCK_DATA = {
           "count": 40,
           "durationMin": 40,
           "questionIds": [
-            "rohtak-06-logic-circular2-1",
-            "rohtak-06-logic-circular2-2",
-            "rohtak-06-logic-committee2-1",
-            "rohtak-06-logic-committee2-2",
-            "rohtak-06-logic-sched-1",
-            "rohtak-06-logic-sched-2",
-            "rohtak-06-logic-sched-3",
-            "rohtak-06-logic-sched-4",
-            "rohtak-06-logic-sched-5",
+            "roh3-lr-01",
+            "roh3-lr-02",
+            "roh3-lr-03",
+            "roh3-lr-04",
+            "roh3-lr-05",
+            "roh3-lr-06",
+            "roh3-lr-07",
+            "roh3-lr-08",
+            "roh3-lr-09",
             "roh3-lr-10",
             "roh3-lr-11",
             "roh3-lr-12",

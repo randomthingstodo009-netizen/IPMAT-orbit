@@ -543,7 +543,11 @@ def ranking(slot=0):
          "Students below Ravi = 40 - 12 = 28, so he is the 29th from the bottom."),
         ("In a row of 35 children, Meera is 9th from the left end. What is her "
          "position from the right end?", 27, [26, 28, 25],
-         "Children to her right = 35 - 9 = 26, so she is 27th from the right."),
+         "Number the row from the left and put Meera in slot 9. There are "
+         "35 - 9 = 26 children to her right, occupying slots 10 to 35. Her rank "
+         "from the right counts those 26 plus Meera herself, so it is "
+         "26 + 1 = 27. Dropping the +1 counts only the children beyond her and "
+         "answers 26, which is the option most candidates take."),
         ("In a queue of 25 people, Amit is 14th from the front. How many people are "
          "behind him?", 11, [12, 10, 13],
          "People behind = 25 - 14 = 11."),

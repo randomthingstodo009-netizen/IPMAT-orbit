@@ -260,7 +260,7 @@
           "id": "sec-qa-m1-q10",
           "topic": "Arithmetic",
           "qtype": "mcq",
-          "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B. Working together, in how many days will they finish it?",
+          "prompt": "B alone takes 24 days for a job. A is exactly twice as efficient as B, so A alone would finish it in half the time. Working together, in how many days will they finish it?",
           "options": [
             "8 days",
             "9 days",
@@ -268,7 +268,7 @@
             "12 days"
           ],
           "answer": 0,
-          "explanation": "A is 1.5 times as efficient, so A needs 24 × 2/3 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
+          "explanation": "Twice as efficient means half the time, so A needs 24 ÷ 2 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
@@ -1101,7 +1101,7 @@
           "id": "sec-qa-m2-q17",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The side of a square is 10 cm. What is the square of its diagonal, in cm²?",
+          "prompt": "A tiler cutting a square slab measures one side as 10 cm and needs the square of the slab's diagonal, in cm², to size the diagonal cut. What is that value?",
           "options": [
             "200",
             "100",
@@ -2153,7 +2153,7 @@
           "id": "sec-qa-m4-q01",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "In a triangle the sides are 7 cm, 24 cm and 25 cm. The area of the triangle is:",
+          "prompt": "A surveyor records the three sides of a triangular plot as 7 cm, 24 cm and 25 cm on a scale drawing and needs its area to price the turf. What is the area of the triangle?",
           "options": [
             "96 cm²",
             "84 cm²",
@@ -2237,7 +2237,7 @@
           "id": "sec-qa-m4-q05",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The volume of a cylinder of radius 7 cm and height 10 cm, in cm³, is: (π = 22/7)",
+          "prompt": "A water drum is a cylinder of radius 7 cm and height 10 cm. A supplier quotes its capacity in cm³ and asks you to confirm the figure before the order is placed. Using π = 22/7, what is the volume in cm³?",
           "options": [
             "220",
             "1540",
@@ -2279,7 +2279,7 @@
           "id": "sec-qa-m4-q07",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "Two circles of radii 8 cm and 3 cm touch externally. The distance between their centres is:",
+          "prompt": "Two circular gears of radii 8 cm and 3 cm are mounted so that their rims just touch externally, with no overlap and no gap. What distance must their centres be set apart on the mounting plate?",
           "options": [
             "5 cm",
             "24 cm",
@@ -2363,7 +2363,7 @@
           "id": "sec-qa-m4-q11",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "A square and an equilateral triangle stand on the same base. The ratio of their areas is:",
+          "prompt": "A square and an equilateral triangle stand on exactly the same base, one of them a lawn and the other a flower bed sharing that edge. The ratio of their areas is:",
           "options": [
             "4 : √3",
             "1 : 1",
@@ -3961,7 +3961,7 @@
           "id": "sec-qa-m6-q21",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The number of sides of a regular polygon whose each interior angle is 144° is:",
+          "prompt": "A garden gazebo is built with a regular polygonal base, and the joiner reports that every interior corner measures 144°. Before cutting the panels, how many sides does the base have?",
           "options": [
             "9",
             "10",
@@ -3982,7 +3982,7 @@
           "id": "sec-qa-m6-q22",
           "topic": "Geometry",
           "qtype": "mcq",
-          "prompt": "The length of the longest side of a right triangle with legs 5 cm and 12 cm is:",
+          "prompt": "A right-angled brace has its two shorter members cut to 5 cm and 12 cm and is then fixed across a gap at the corner. What length must the longest side, the brace itself, be cut to?",
           "options": [
             "13 cm",
             "17 cm",

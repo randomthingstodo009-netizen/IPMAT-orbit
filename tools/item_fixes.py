@@ -1573,4 +1573,66 @@ FIXES = {
     "roh3-qa-29": {
         "explanation": "The family's rice bill is price times quantity, and the bill must not rise. If the price falls to 0.8 of what it was, the quantity must rise to 1 ÷ 0.8 = 1.25 of what it was, which is a 25% increase. The 20% figure is the trap: a 20% fall needs a 25% rise to undo it, because the rise is taken on the smaller base.",
     },
+
+    "roh1-lr-01": {
+        "explanation": "Place the row left to right in six slots 1 to 6. C is third from the right, which is slot 4. A sits immediately to the left of C, so A is slot 3. B sits second to the right of A: counting two places right from slot 3 puts B in slot 5. D sits at the left end, slot 1. Three slots are now filled and three people remain -- E, F and the gap at slot 2. E does not sit adjacent to B, and the seats adjacent to B in slot 5 are 4 and 6, both already taken, so E can go anywhere left; slot 2 and slot 6 remain, and F takes the other. Either way the row reads D, E, A, C, B, F or D, F, A, C, B, D -- and in both, the two ends are held by D and F. Note that the last clue is what fixes the ends rather than the middle: without it E and F could swap, but the seats at the ends do not move.",
+    },
+
+    "roh3-qa-12": {
+        "prompt": "A production line packs cartons in batches. Batch one is filled at a steady rate, and the firm's quality rule is that a run is closed only when exactly 80% of the scheduled cartons have been packed. After 12 of the 40 scheduled cartons the line is upgraded and from then on packs 3 cartons a day. The supervisor wants to book the closing date. At the end of which day does the run first reach the 80% mark?",
+        "options": ["Day 6", "Day 7", "Day 8", "Day 9"],
+        "answer": 1,
+        "answerText": "Day 7",
+        "explanation": "Two stages, and the second cannot start until the first is costed. Target: 80% of 40 = 0.8 x 40 = 32 cartons. Already packed: 12, so 32 - 12 = 20 remain. At 3 a day that is 20 / 3 = 6 days and 2 cartons, and the run closes at the end of the day on which the target is first reached, so it is day 7, not day 6. Rounding down to 6 leaves 2 cartons short; rounding 6.67 up without asking whether a part-day closes the run is the second error.",
+    },
+    "roh3-qa-14": {
+        "prompt": "A shopkeeper buys an article at a trade price of 600 rupees, marks it up by 20% and then, at a festival sale, gives a single discount of 25% on the marked price. A rival claims the two adjustments cancel out and the article sells at the trade price. What is the selling price, and is the rival right?",
+        "options": ["540 rupees, and the rival is right", "600 rupees, and the rival is right", "540 rupees, and the rival is wrong", "660 rupees, and the rival is wrong"],
+        "answer": 2,
+        "answerText": "540 rupees, and the rival is wrong",
+        "explanation": "Carry the price through both adjustments as one product. The mark-up gives 600 x 1.20 = 720. The discount is then taken on the marked price, not on cost, so the sale price is 720 x 0.75 = 540. In one line that is 600 x 1.20 x 0.75 = 600 x 0.90 = 540. The two factors do not cancel: 0.90 is not 1, because the 25% comes off the larger marked figure while the 20% went on the smaller cost. The article therefore sells 10% below trade price, and the rival is wrong.",
+    },
+    "roh3-qa-16": {
+        "prompt": "A ferry's log records that its downstream speed on a river is 12 km/h and its upstream speed on the same stretch is 8 km/h, measured over the same stretch of bank. A passenger asks how fast the ferry would make the crossing on a still lake, and how fast the river is running. What are those two speeds?",
+        "options": ["6 km/h and 2 km/h", "10 km/h and 4 km/h", "20 km/h and 2 km/h", "10 km/h and 2 km/h"],
+        "answer": 3,
+        "answerText": "10 km/h and 2 km/h",
+        "explanation": "Set the still-water speed to b and the current to s. Going downstream the current helps, so b + s = 12. Going upstream it hinders, so b - s = 8. Adding the two equations gives 2b = 20, so b = 10 km/h; subtracting them gives 2s = 4, so s = 2 km/h. The check is that the two speeds straddle the still-water speed equally: 10 + 2 and 10 - 2 as required. Halving the difference gives the stream but not the boat, and quoting 4 km/h for the stream is the same error without the final division.",
+    },
+            "roh3-qa-20": {
+        "prompt": "A fixed deposit of 1,500 rupees earns simple interest at 8% per annum. The bank quotes the maturity value rather than the interest. A clerk works out that the maturity value is 1,860 rupees and writes the deposit period on the form. How many years is it?",
+        "options": ["5 years", "2 years", "4 years", "3 years"],
+        "answer": 3,
+        "answerText": "3 years",
+        "explanation": "Simple interest grows by the same amount every year, so the maturity value is P(1 + rt). Here 1,860 = 1,500(1 + 0.08t). Divide both sides by 1,500 to get 1.24 = 1 + 0.08t, so 0.08t = 0.24 and t = 3 years. Check year by year: interest is 1,500 x 0.08 = 120, and 3 x 120 = 360, which takes 1,500 to 1,860. Dividing the whole maturity value by the annual interest, 1,860 / 120 = 15.5, is the trap: it treats the interest as if the principal had to be repaid out of it too.",
+    },
+    "roh3-qa-26": {
+        "prompt": "A sum of 1,500 rupees is placed at a rate of 12% per annum compounded annually. The depositor wants to know the interest alone at the end of two years, because the interest is what gets reinvested elsewhere. What interest is earned?",
+        "options": ["381.60 rupees", "360 rupees", "180 rupees", "420 rupees"],
+        "answer": 0,
+        "answerText": "381.60 rupees",
+        "explanation": "Compound interest has to be built year by year because the second year's interest is charged on a larger principal. Year one: 1,500 x 0.12 = 180, taking the balance to 1,680. Year two: 1,680 x 0.12 = 201.60, taking it to 1,881.60. The interest is 1,881.60 - 1,500 = 381.60. The one-line form is 1,500 x (1.12 squared - 1) = 1,500 x 0.2544 = 381.60. Simple interest would have paid 2 x 180 = 360, and the 21.60 difference is the interest earned on the first year's interest.",
+    },
+    "roh3-qa-34": {
+        "prompt": "A cryptography exercise asks for the smallest positive integer that has exactly five distinct prime factors, none of them repeated. A student offers 210 as the answer, arguing that 2 x 3 x 5 x 7 already has four distinct prime factors. What is the correct value?",
+        "options": ["420", "210", "2310", "1155"],
+        "answer": 2,
+        "answerText": "2310",
+        "explanation": "To keep the number as small as possible, every prime used must be as small as possible and must appear only once; repeating a prime adds size without adding a new factor. The five smallest distinct primes are 2, 3, 5, 7 and 11, so the number is 2 x 3 x 5 x 7 x 11. Four of those multiply to 210, and 210 x 11 = 2310. 420 is 2 squared x 3 x 5 x 7, which repeats 2 and still has only four distinct primes; 1155 = 3 x 5 x 7 x 11 has four as well, and is larger than 210 besides.",
+    },
+
+    "roh3-qa-17": {
+        "prompt": "A contractor's gang of 8 workers completes a stretch of trench in 14 days, all working at the same steady rate. A second stretch needs four times as many worker-days of effort as the first. The contractor puts 16 workers on the second stretch. How many days will it take?",
+        "options": ["7 days", "28 days", "14 days", "56 days"],
+        "answer": 1,
+        "answerText": "28 days",
+        "explanation": "Convert the first job into worker-days, the only quantity that carries over: 8 x 14 = 112 worker-days. The second stretch needs four times as much effort, so 4 x 112 = 448 worker-days. With 16 workers that is 448 / 16 = 28 days. Two opposite effects are at work and they must both be priced: doubling the gang halves the time for a given job, but this job is four times as large, and four divided by two is two, so the time doubles from 14 to 28. Stopping at the halving gives 7, which is what the trap option offers.",
+    },
+    "roh3-qa-19": {
+        "prompt": "In a class of 60 students, exactly two-thirds play at least one sport. Of the students who play a sport, a quarter also take part in the inter-school chess league, and the rest do not. Chess is not counted as a sport. How many students play neither a sport nor chess?",
+        "options": ["15", "10", "20", "30"],
+        "answer": 2,
+        "answerText": "20",
+        "explanation": "The last clause decides the question: chess does not count as a sport, and the chess players are drawn from the students who already play a sport, so chess adds nobody to the count. The number who play a sport is two-thirds of 60 = 40, and everyone outside that 40 plays no sport at all, chess included. That gives 60 - 40 = 20 students. The quarter clause is there to be read carefully: a quarter of 40 is 10, which is how many sports players also play chess, and it changes nothing. Taking the quarter of the whole class, 15, or subtracting the 10 from the 40, answers a question that was not asked.",
+    },
 }

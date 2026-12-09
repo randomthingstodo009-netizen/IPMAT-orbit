@@ -1000,8 +1000,9 @@ def paper_2():
     diag_sq = 2 * side * side
     items.append(mcq(
         "sec-qa-m2-q17", "Geometry",
-        f"The side of a square is {side} cm. What is the square of its diagonal, in "
-        "cm²?",
+        f"A tiler cutting a square slab measures one side as {side} cm and needs "
+        f"the square of the slab's diagonal, in cm², to size the diagonal cut. "
+        f"What is that value?",
         str(diag_sq),
         [str(side * side), str(2 * side), str(4 * side * side)],
         f"Diagonal = side × √2 = {side}√2, so its square is {side}² × 2 = {diag_sq}.",
@@ -1567,8 +1568,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q01", "Geometry",
-        "In a triangle the sides are 7 cm, 24 cm and 25 cm. The area of the triangle "
-        "is:",
+        "A surveyor records the three sides of a triangular plot as 7 cm, 24 cm "
+        "and 25 cm on a scale drawing and needs its area to price the turf. "
+        "What is the area of the triangle?",
         "84 cm²",
         ["168 cm²", "150 cm²", "96 cm²"],
         "7-24-25 is a Pythagorean triple (49 + 576 = 625), so the triangle is "
@@ -1619,7 +1621,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q05", "Geometry",
-        "The volume of a cylinder of radius 7 cm and height 10 cm, in cm³, is: (π = 22/7)",
+        "A water drum is a cylinder of radius 7 cm and height 10 cm. A supplier "
+        "quotes its capacity in cm³ and asks you to confirm the figure before the "
+        "order is placed. Using π = 22/7, what is the volume in cm³?",
         "1540",
         ["440", "3080", "220"],
         "V = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
@@ -1644,8 +1648,9 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q07", "Geometry",
-        "Two circles of radii 8 cm and 3 cm touch externally. The distance between "
-        "their centres is:",
+        "Two circular gears of radii 8 cm and 3 cm are mounted so that their rims "
+        "just touch externally, with no overlap and no gap. What distance must "
+        "their centres be set apart on the mounting plate?",
         "11 cm",
         ["5 cm", "24 cm", "8 cm"],
         "Circles touching externally sit outside each other, so the gap between centres "
@@ -1704,7 +1709,8 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q11", "Geometry",
-        "A square and an equilateral triangle stand on the same base. The ratio of "
+        "A square and an equilateral triangle stand on exactly the same base, one "
+        "of them a lawn and the other a flower bed sharing that edge. The ratio of "
         "their areas is:",
         "4 : √3",
         ["1 : 1", "2 : √3", "4 : 3"],
@@ -2588,8 +2594,9 @@ def paper_6():
 
     items.append(mcq(
         "sec-qa-m6-q21", "Geometry",
-        "The number of sides of a regular polygon whose each interior angle is 144° "
-        "is:",
+        "A garden gazebo is built with a regular polygonal base, and the joiner "
+        "reports that every interior corner measures 144°. Before cutting the "
+        "panels, how many sides does the base have?",
         "10",
         ["8", "12", "9"],
         "An exterior angle of 180° − 144° = 36°, and 360/36 = 10 sides.",
@@ -2599,7 +2606,9 @@ def paper_6():
 
     items.append(mcq(
         "sec-qa-m6-q22", "Geometry",
-        "The length of the longest side of a right triangle with legs 5 cm and 12 cm is:",
+        "A right-angled brace has its two shorter members cut to 5 cm and 12 cm "
+        "and is then fixed across a gap at the corner. What length must the "
+        "longest side, the brace itself, be cut to?",
         "13 cm",
         ["17 cm", "7 cm", "60 cm"],
         "The hypotenuse is √(25 + 144) = √169 = 13 cm.",

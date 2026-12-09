@@ -55,20 +55,33 @@ SERIES_ROWS = [
 def series_item(paper, k):
     kind, a, b = SERIES_ROWS[(paper * 3 + k) % len(SERIES_ROWS)]
     terms = []
+    trap_val = None      # the option a candidate who commits the classic error picks
 
     if kind == "add":
         start = 2 + (paper * 5 + k * 3) % 40
         step, grow = a + (paper % 3), b
         t, s = start, step
+        gaps = []
         for _ in range(5):
             terms.append(t)
+            gaps.append(s)          # the gap that is actually used to step on
             t += s
             s += grow
         nxt = t
-        wrong = [nxt + 1, nxt - s + grow, nxt - grow]
-        why = (f"The gaps grow by {grow} each time: "
-               + ", ".join(str(terms[i+1] - terms[i]) for i in range(len(terms)-1))
-               + f", so the next gap is {s} and the next term is {nxt}.")
+        used = gaps[-1]             # step 5, the one that produced nxt
+        # The trap is continuing the last printed gap instead of the growing
+        # one, so that has to be a real option. The others are the near misses
+        # on the increment itself.
+        wrong = [terms[-1] + used - grow, nxt + grow, nxt - grow]
+        stale = terms[-1] + used - grow     # reuses the last printed gap
+        trap_val = stale
+        why = (f"The gaps between consecutive terms are "
+               f"{', '.join(str(g) for g in gaps[:-1])} -- they grow by {grow} "
+               f"each time, so the rule is not a constant difference. "
+               f"Continuing that growth, the next gap is {used - grow} + {grow} "
+               f"= {used}, and {terms[-1]} + {used} = {nxt}. Reusing the last "
+               f"printed gap of {used - grow} instead gives {stale}, which is "
+               f"the option the rule is designed to catch.")
 
     elif kind == "mul":
         start = 2 + (paper * 3 + k * 2) % 30
@@ -161,9 +174,13 @@ def series_item(paper, k):
                f"picking the next odd number instead of the next prime is the "
                f"trap.")
 
-    # distinct options only: some rules make two of the near-misses coincide
+    # The distractors used to be nxt +/- 1 or 2 for every rule, which meant the
+    # one error a candidate actually makes was usually absent while the
+    # explanation went on to name it. Each branch now hands over its own trap
+    # value, and that value is placed first.
     seen, wrong = {nxt}, []
-    for w in [nxt + 1, nxt - 1, nxt + 2, nxt - 2, nxt + 3]:
+    for w in ([trap_val] if trap_val is not None else []) + \
+             [nxt + 1, nxt - 1, nxt + 2, nxt - 2, nxt + 3]:
         if w not in seen and len(wrong) < 3:
             seen.add(w)
             wrong.append(w)
@@ -478,11 +495,19 @@ def clock_item(paper, k):
                    f"hour hand and the minute hand?"),
         "options": opts,
         "answer": opts.index(opts_s[0]),
-        "explanation": (f"At {hour}:{minute:02d} the hour hand sits at "
-                        f"{30*hour + 0.5*minute:g} degrees and the minute hand at "
-                        f"{6*minute:g} degrees, so the angle is {val:g} degrees."),
+        "explanation": (f"Start both hands from twelve and find how far each has "
+                        f"travelled. At {hour}:{minute:02d} the hour hand has gone "
+                        f"round {hour} hours and on by {minute} minutes, so it stands "
+                        f"at 30 x {hour} + 0.5 x {minute} = "
+                        f"{30*hour + 0.5*minute:g} degrees; the minute hand stands at "
+                        f"6 x {minute} = {6*minute:g} degrees. The two readings "
+                        f"differ by {abs(30*hour + 0.5*minute - 6*minute):g} degrees, "
+                        f"and an angle between two hands is by convention the "
+                        f"smaller of the two gaps, so compare that with 360 minus "
+                        f"itself and keep the smaller: {val:g} degrees here."),
         "shortcut": "Use 30h - 5.5m and take the smaller of the result and 360 minus it.",
-        "trap": "Using 30h - 6m forgets that the hour hand has moved on too.",
+        "trap": (f"Using 30h - 6m omits the hour hand's drift and answers "
+                 f"{abs(30*hour - 6*minute):g} degrees, which is one of the options."),
     }
 
 
