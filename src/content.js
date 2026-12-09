@@ -28,6 +28,9 @@
     if (!q) return null;
     return {
       source: source || '',
+      // The topic decides whether a passage is labelled a caselet or a prose
+      // passage, so it has to survive the trip into the runner.
+      topic: q.topic || '',
       question: q.prompt,
       options: q.options || [],
       answer: q.answer,

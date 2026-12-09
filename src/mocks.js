@@ -593,6 +593,11 @@ window.initOrbitMocks = function (deps) {
         b.append(copy, h('span', 'mx-menu-count', row.count));
         b.append(h('svg', 'icon mx-menu-arrow', ''));
         b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
+        // A machine-readable label for what this row opens. The probe walks
+        // the shelf through these, and deriving the section from a heading's
+        // wording would break the moment the copy is edited.
+        if (row.section) b.setAttribute('data-section', row.section);
+        if (row.institute) b.setAttribute('data-institute', row.institute);
         b.addEventListener('click', row.open);
         list.append(b);
       });
@@ -609,6 +614,7 @@ window.initOrbitMocks = function (deps) {
           title: sec.label,
           note: totalFor(sec.id) + ' previous-year questions',
           count: SECTIONS_COUNT(all, sec.id) + ' sets',
+          section: sec.id,
           open: () => renderPreviousTopicWise(null, sec.id),
         })), btn('‹ Previous Year', 'mx-link', () => previousLanding()));
       body.append(h('p', 'mx-disclaimer', (DATA.topicMocks || {}).note || ''));
@@ -631,6 +637,8 @@ window.initOrbitMocks = function (deps) {
           note: sets.length + ' topic sets · ' +
             sets.reduce((n, x) => n + x.questionCount, 0) + ' previous-year questions',
           count: sets.length + ' sets',
+          section,
+          institute: key,
           open: () => renderPreviousTopicWise(key, section),
         };
       }), btn('‹ Topic Wise', 'mx-link', () => renderPreviousTopicWise(null, null)));
@@ -669,7 +677,13 @@ window.initOrbitMocks = function (deps) {
       const meta = h('div', 'mx-meta');
       meta.append(h('span', '', set.questionCount + ' questions'));
       meta.append(h('span', '', set.durationMin + ' min'));
-      meta.append(h('span', '', '+' + fmtScore(set.correct || 4) + ' · no negative'));
+      // Verbal and logical sets are all multiple choice on the real paper and
+      // carry its penalty; the quantitative sets mix typed short answers, which
+      // carry none. The set already knows which, so the card prints that rather
+      // than assuming every topic mock is unpenalised.
+      meta.append(h('span', '', (set.negative || 0) > 0
+        ? '+' + fmtScore(set.correct || 4) + ' / −' + fmtScore(set.negative)
+        : '+' + fmtScore(set.correct || 4) + ' · no negative'));
       card.append(meta);
       if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
       const shared = Object.keys(set.crossTopic || {}).length;
@@ -1388,6 +1402,15 @@ window.initOrbitMocks = function (deps) {
   }
 
   let passageFontSize = 15; // default px
+  // A caselet and a prose passage both render as a passage, but calling a table
+  // "Reading Comprehension" is wrong. The bank files a caselet under "Data
+  // Interpretation" whatever order came in, so the topic decides -- the paper's
+  // own prefix is not reliable, because the 2026 paper files its caselets as
+  // "Data Interpretation — ..." while the older ones use the bare label.
+  function isDataPassage(q) {
+    return /^data interpretation/i.test(String((q && q.topic) || ''));
+  }
+
   function renderPassage(passageText, container, isReview, kind) {
     const head = h('div', 'mx-passage-header');
     const headLeft = h('div', 'mx-passage-head-left');
@@ -1730,7 +1753,7 @@ window.initOrbitMocks = function (deps) {
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
-      renderPassage(item.q.passage, pass, false, item.q.topic && /^Data Interpretation/.test(item.q.topic) ? 'data' : 'text');
+      renderPassage(item.q.passage, pass, false, isDataPassage(item.q) ? 'data' : 'text');
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
@@ -2513,7 +2536,7 @@ window.initOrbitMocks = function (deps) {
       // Prompt card
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
-        renderPassage(item.q.passage, passCard, true, item.q.topic && /^Data Interpretation/.test(item.q.topic) ? 'data' : 'text');
+        renderPassage(item.q.passage, passCard, true, isDataPassage(item.q) ? 'data' : 'text');
         revScroll.append(passCard);
       }
 

@@ -92542,7 +92542,7 @@ window.ORBIT_MOCK_DATA = {
       "arithmetic": {
         "indore": [
           {
-            "id": "topic-mock-ari-indore-percentages",
+            "id": "topic-mock-arithmetic-indore-percentages",
             "kind": "topicmock",
             "title": "Percentages — 6 previous-year questions",
             "subject": "QA",
@@ -92550,6 +92550,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Percentages",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92559,7 +92560,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 6,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (2) · IPMAT Indore 2026 (1).",
@@ -92603,7 +92603,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-indore-profit-loss-discount",
+            "id": "topic-mock-arithmetic-indore-profit-loss-discount",
             "kind": "topicmock",
             "title": "Profit, Loss & Discount — 4 previous-year questions",
             "subject": "QA",
@@ -92611,6 +92611,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Profit, Loss & Discount",
+            "negative": 0,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92620,7 +92621,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 4,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2022 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2026 (1).",
@@ -92657,27 +92657,27 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-indore-ratio-proportion-variation",
+            "id": "topic-mock-arithmetic-indore-ratio-proportion-variation",
             "kind": "topicmock",
-            "title": "Ratio, Proportion & Variation — 16 previous-year questions",
+            "title": "Ratio, Proportion & Variation — 17 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Ratio, Proportion & Variation",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
               "parts": 1,
               "topic": "Ratio, Proportion & Variation"
             },
-            "durationMin": 24,
-            "questionCount": 16,
+            "durationMin": 26,
+            "questionCount": 17,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (2) · IPMAT Indore 2026 (1).",
             "difficulty": "Previous year · as asked",
             "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
             "sourceByQuestion": {
@@ -92696,6 +92696,7 @@ window.ORBIT_MOCK_DATA = {
               "ind24-sa-02": "IPMAT Indore 2024",
               "ind24-mc-40": "IPMAT Indore 2024",
               "ind25-sa-01": "IPMAT Indore 2025",
+              "ind25-mc-38": "IPMAT Indore 2025",
               "ind26-sa-11": "IPMAT Indore 2026"
             },
             "crossTopic": {
@@ -92719,6 +92720,9 @@ window.ORBIT_MOCK_DATA = {
               ],
               "ind25-sa-01": [
                 "Time, Work & Pipes"
+              ],
+              "ind25-mc-38": [
+                "Sets & Venn Diagrams"
               ]
             },
             "sections": [
@@ -92727,7 +92731,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Ratio, Proportion & Variation",
                 "qtype": "mixed",
-                "count": 16,
+                "count": 17,
                 "questionIds": [
                   "ind19-sa-06",
                   "ind19-mc-52",
@@ -92744,13 +92748,14 @@ window.ORBIT_MOCK_DATA = {
                   "ind24-sa-02",
                   "ind24-mc-40",
                   "ind25-sa-01",
+                  "ind25-mc-38",
                   "ind26-sa-11"
                 ]
               }
             ]
           },
           {
-            "id": "topic-mock-ari-indore-averages",
+            "id": "topic-mock-arithmetic-indore-averages",
             "kind": "topicmock",
             "title": "Averages — 4 previous-year questions",
             "subject": "QA",
@@ -92758,6 +92763,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Averages",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92767,7 +92773,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 4,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (2).",
@@ -92801,7 +92806,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-indore-simple-compound-interest",
+            "id": "topic-mock-arithmetic-indore-simple-compound-interest",
             "kind": "topicmock",
             "title": "Simple & Compound Interest — 7 previous-year questions",
             "subject": "QA",
@@ -92809,6 +92814,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Simple & Compound Interest",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92818,7 +92824,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 7,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
@@ -92854,7 +92859,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-indore-speed-time-distance",
+            "id": "topic-mock-arithmetic-indore-speed-time-distance",
             "kind": "topicmock",
             "title": "Speed, Time & Distance — 11 previous-year questions",
             "subject": "QA",
@@ -92862,6 +92867,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92871,7 +92877,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 16,
             "questionCount": 11,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (2).",
@@ -92925,7 +92930,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-indore-time-work-pipes",
+            "id": "topic-mock-arithmetic-indore-time-work-pipes",
             "kind": "topicmock",
             "title": "Time, Work & Pipes — 5 previous-year questions",
             "subject": "QA",
@@ -92933,6 +92938,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Time, Work & Pipes",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92942,7 +92948,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 5,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2020 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2023 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
@@ -92978,7 +92983,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-indore-mixtures-alligation",
+            "id": "topic-mock-arithmetic-indore-mixtures-alligation",
             "kind": "topicmock",
             "title": "Mixtures & Alligation — 3 previous-year questions",
             "subject": "QA",
@@ -92986,6 +92991,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -92995,7 +93001,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 3,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2020 (1) · IPMAT Indore 2022 (1).",
@@ -93035,7 +93040,7 @@ window.ORBIT_MOCK_DATA = {
         ],
         "rohtak": [
           {
-            "id": "topic-mock-ari-rohtak-percentages",
+            "id": "topic-mock-arithmetic-rohtak-percentages",
             "kind": "topicmock",
             "title": "Percentages — 4 previous-year questions",
             "subject": "QA",
@@ -93043,6 +93048,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Percentages",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93052,7 +93058,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 4,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (1).",
@@ -93082,7 +93087,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-profit-loss-discount",
+            "id": "topic-mock-arithmetic-rohtak-profit-loss-discount",
             "kind": "topicmock",
             "title": "Profit, Loss & Discount — 2 previous-year questions",
             "subject": "QA",
@@ -93090,6 +93095,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Profit, Loss & Discount",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93099,7 +93105,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 2,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
@@ -93125,7 +93130,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-ratio-proportion-variation",
+            "id": "topic-mock-arithmetic-rohtak-ratio-proportion-variation",
             "kind": "topicmock",
             "title": "Ratio, Proportion & Variation — 4 previous-year questions",
             "subject": "QA",
@@ -93133,6 +93138,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Ratio, Proportion & Variation",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93142,7 +93148,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 4,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (4).",
@@ -93172,7 +93177,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-averages",
+            "id": "topic-mock-arithmetic-rohtak-averages",
             "kind": "topicmock",
             "title": "Averages — 5 previous-year questions",
             "subject": "QA",
@@ -93180,6 +93185,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Averages",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93189,7 +93195,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 5,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2020 (5).",
@@ -93221,7 +93226,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-simple-compound-interest",
+            "id": "topic-mock-arithmetic-rohtak-simple-compound-interest",
             "kind": "topicmock",
             "title": "Simple & Compound Interest — 3 previous-year questions",
             "subject": "QA",
@@ -93229,6 +93234,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Simple & Compound Interest",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93238,7 +93244,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 3,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (2).",
@@ -93266,7 +93271,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-speed-time-distance",
+            "id": "topic-mock-arithmetic-rohtak-speed-time-distance",
             "kind": "topicmock",
             "title": "Speed, Time & Distance — 4 previous-year questions",
             "subject": "QA",
@@ -93274,6 +93279,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93283,7 +93289,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 4,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2) · IPMAT Rohtak 2020 (2).",
@@ -93313,7 +93318,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-time-work-pipes",
+            "id": "topic-mock-arithmetic-rohtak-time-work-pipes",
             "kind": "topicmock",
             "title": "Time, Work & Pipes — 2 previous-year questions",
             "subject": "QA",
@@ -93321,6 +93326,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Time, Work & Pipes",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93330,7 +93336,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 2,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
@@ -93356,7 +93361,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-mixtures-alligation",
+            "id": "topic-mock-arithmetic-rohtak-mixtures-alligation",
             "kind": "topicmock",
             "title": "Mixtures & Alligation — 1 previous-year question",
             "subject": "QA",
@@ -93364,6 +93369,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93373,7 +93379,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 1,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
@@ -93397,7 +93402,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-hcf-lcm-number-properties",
+            "id": "topic-mock-arithmetic-rohtak-hcf-lcm-number-properties",
             "kind": "topicmock",
             "title": "HCF, LCM & Number Properties — 1 previous-year question",
             "subject": "QA",
@@ -93405,6 +93410,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "HCF, LCM & Number Properties",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93414,7 +93420,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 1,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
@@ -93438,7 +93443,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-ari-rohtak-clocks-calendar",
+            "id": "topic-mock-arithmetic-rohtak-clocks-calendar",
             "kind": "topicmock",
             "title": "Clocks & Calendar — 2 previous-year questions",
             "subject": "QA",
@@ -93446,6 +93451,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Arithmetic",
             "section": "arithmetic",
             "subtopicGroup": "Clocks & Calendar",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -93455,7 +93461,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 2,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
@@ -93485,7 +93490,7 @@ window.ORBIT_MOCK_DATA = {
       "algebra": {
         "indore": [
           {
-            "id": "topic-mock-alg-indore-logarithms",
+            "id": "topic-mock-algebra-indore-logarithms",
             "kind": "topicmock",
             "title": "Logarithms — 22 previous-year questions",
             "subject": "QA",
@@ -93493,6 +93498,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Logarithms",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93502,7 +93508,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 33,
             "questionCount": 22,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (5) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (3) · IPMAT Indore 2025 (4) · IPMAT Indore 2026 (2).",
@@ -93568,7 +93573,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-sequences-series",
+            "id": "topic-mock-algebra-indore-sequences-series",
             "kind": "topicmock",
             "title": "Sequences & Series — 21 previous-year questions",
             "subject": "QA",
@@ -93576,6 +93581,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Sequences & Series",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93585,7 +93591,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 32,
             "questionCount": 21,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (2) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (3) · IPMAT Indore 2022 (4) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (4) · IPMAT Indore 2026 (3).",
@@ -93614,7 +93619,11 @@ window.ORBIT_MOCK_DATA = {
               "ind26-mc-29": "IPMAT Indore 2026",
               "ind26-mc-34": "IPMAT Indore 2026"
             },
-            "crossTopic": {},
+            "crossTopic": {
+              "ind24-mc-21": [
+                "Quadratic Equations"
+              ]
+            },
             "sections": [
               {
                 "key": "main",
@@ -93649,27 +93658,27 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-quadratic-equations",
+            "id": "topic-mock-algebra-indore-quadratic-equations",
             "kind": "topicmock",
-            "title": "Quadratic Equations — 9 previous-year questions",
+            "title": "Quadratic Equations — 10 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
               "parts": 1,
               "topic": "Quadratic Equations"
             },
-            "durationMin": 14,
-            "questionCount": 9,
+            "durationMin": 15,
+            "questionCount": 10,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (1) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (1) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
             "difficulty": "Previous year · as asked",
             "sources": "IPMAT Indore 2019, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
             "sourceByQuestion": {
@@ -93680,17 +93689,22 @@ window.ORBIT_MOCK_DATA = {
               "ind23-mc-19": "IPMAT Indore 2023",
               "ind23-mc-34": "IPMAT Indore 2023",
               "ind24-mc-19": "IPMAT Indore 2024",
+              "ind24-mc-21": "IPMAT Indore 2024",
               "ind25-mc-23": "IPMAT Indore 2025",
               "ind26-sa-07": "IPMAT Indore 2026"
             },
-            "crossTopic": {},
+            "crossTopic": {
+              "ind24-mc-21": [
+                "Sequences & Series"
+              ]
+            },
             "sections": [
               {
                 "key": "main",
                 "short": "QA",
                 "label": "Quadratic Equations",
                 "qtype": "mixed",
-                "count": 9,
+                "count": 10,
                 "questionIds": [
                   "ind19-mc-41",
                   "ind21-mc-20",
@@ -93699,6 +93713,7 @@ window.ORBIT_MOCK_DATA = {
                   "ind23-mc-19",
                   "ind23-mc-34",
                   "ind24-mc-19",
+                  "ind24-mc-21",
                   "ind25-mc-23",
                   "ind26-sa-07"
                 ]
@@ -93706,7 +93721,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-polynomials",
+            "id": "topic-mock-algebra-indore-polynomials",
             "kind": "topicmock",
             "title": "Polynomials — 8 previous-year questions",
             "subject": "QA",
@@ -93714,6 +93729,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Polynomials",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93723,7 +93739,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 12,
             "questionCount": 8,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2023 (1) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (4) · IPMAT Indore 2026 (1).",
@@ -93761,7 +93776,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-functions-graphs",
+            "id": "topic-mock-algebra-indore-functions-graphs",
             "kind": "topicmock",
             "title": "Functions & Graphs — 15 previous-year questions",
             "subject": "QA",
@@ -93769,6 +93784,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Functions & Graphs",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93778,7 +93794,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 22,
             "questionCount": 15,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (4) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (2) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2026 (2).",
@@ -93830,7 +93845,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-inequalities-modulus",
+            "id": "topic-mock-algebra-indore-inequalities-modulus",
             "kind": "topicmock",
             "title": "Inequalities & Modulus — 10 previous-year questions",
             "subject": "QA",
@@ -93838,6 +93853,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Inequalities & Modulus",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93847,7 +93863,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 15,
             "questionCount": 10,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (1) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
@@ -93889,7 +93904,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-binomial-theorem",
+            "id": "topic-mock-algebra-indore-binomial-theorem",
             "kind": "topicmock",
             "title": "Binomial Theorem — 3 previous-year questions",
             "subject": "QA",
@@ -93897,6 +93912,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Binomial Theorem",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93906,7 +93922,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 3,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2022 (1) · IPMAT Indore 2023 (1).",
@@ -93934,7 +93949,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-linear-equations",
+            "id": "topic-mock-algebra-indore-linear-equations",
             "kind": "topicmock",
             "title": "Linear Equations — 1 previous-year question",
             "subject": "QA",
@@ -93942,6 +93957,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Linear Equations",
+            "negative": 0,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93951,7 +93967,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 1,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2025 (1).",
@@ -93975,7 +93990,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-indore-general-algebra",
+            "id": "topic-mock-algebra-indore-general-algebra",
             "kind": "topicmock",
             "title": "General Algebra — 1 previous-year question",
             "subject": "QA",
@@ -93983,6 +93998,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "General Algebra",
+            "negative": 1,
             "topicMock": {
               "institute": "indore",
               "part": 1,
@@ -93992,7 +94008,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 1,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Indore 2026 (1).",
@@ -94018,7 +94033,7 @@ window.ORBIT_MOCK_DATA = {
         ],
         "rohtak": [
           {
-            "id": "topic-mock-alg-rohtak-sequences-series",
+            "id": "topic-mock-algebra-rohtak-sequences-series",
             "kind": "topicmock",
             "title": "Sequences & Series — 4 previous-year questions",
             "subject": "QA",
@@ -94026,6 +94041,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Sequences & Series",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -94035,7 +94051,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 4,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (1).",
@@ -94065,7 +94080,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-rohtak-quadratic-equations",
+            "id": "topic-mock-algebra-rohtak-quadratic-equations",
             "kind": "topicmock",
             "title": "Quadratic Equations — 1 previous-year question",
             "subject": "QA",
@@ -94073,6 +94088,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -94082,7 +94098,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 1,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
@@ -94106,7 +94121,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-rohtak-inequalities-modulus",
+            "id": "topic-mock-algebra-rohtak-inequalities-modulus",
             "kind": "topicmock",
             "title": "Inequalities & Modulus — 3 previous-year questions",
             "subject": "QA",
@@ -94114,6 +94129,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Inequalities & Modulus",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -94123,7 +94139,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 3,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3).",
@@ -94151,7 +94166,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-rohtak-linear-equations",
+            "id": "topic-mock-algebra-rohtak-linear-equations",
             "kind": "topicmock",
             "title": "Linear Equations — 2 previous-year questions",
             "subject": "QA",
@@ -94159,6 +94174,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Linear Equations",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -94168,7 +94184,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 2,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (1).",
@@ -94194,7 +94209,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-rohtak-indices-surds",
+            "id": "topic-mock-algebra-rohtak-indices-surds",
             "kind": "topicmock",
             "title": "Indices & Surds — 3 previous-year questions",
             "subject": "QA",
@@ -94202,6 +94217,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Indices & Surds",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -94211,7 +94227,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 3,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (2).",
@@ -94239,7 +94254,7 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-alg-rohtak-factorisation",
+            "id": "topic-mock-algebra-rohtak-factorisation",
             "kind": "topicmock",
             "title": "Factorisation — 1 previous-year question",
             "subject": "QA",
@@ -94247,6 +94262,7 @@ window.ORBIT_MOCK_DATA = {
             "subcategory": "Algebra",
             "section": "algebra",
             "subtopicGroup": "Factorisation",
+            "negative": 1,
             "topicMock": {
               "institute": "rohtak",
               "part": 1,
@@ -94256,7 +94272,6 @@ window.ORBIT_MOCK_DATA = {
             "durationMin": 10,
             "questionCount": 1,
             "correct": 4,
-            "negative": 0,
             "negativeSA": 0,
             "locked": false,
             "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
@@ -94280,6 +94295,3532 @@ window.ORBIT_MOCK_DATA = {
             ]
           }
         ]
+      },
+      "geometry": {
+        "indore": [
+          {
+            "id": "topic-mock-geometry-indore-triangles-polygons",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — 20 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 30,
+            "questionCount": 20,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (4) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (6) · IPMAT Indore 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025",
+            "sourceByQuestion": {
+              "ind19-sa-01": "IPMAT Indore 2019",
+              "ind19-mc-31": "IPMAT Indore 2019",
+              "ind19-mc-32": "IPMAT Indore 2019",
+              "ind19-mc-33": "IPMAT Indore 2019",
+              "ind20-mc-12": "IPMAT Indore 2020",
+              "ind21-mc-18": "IPMAT Indore 2021",
+              "ind22-mc-19": "IPMAT Indore 2022",
+              "ind22-mc-20": "IPMAT Indore 2022",
+              "ind23-mc-31": "IPMAT Indore 2023",
+              "ind24-sa-06": "IPMAT Indore 2024",
+              "ind24-sa-10": "IPMAT Indore 2024",
+              "ind24-mc-17": "IPMAT Indore 2024",
+              "ind24-mc-25": "IPMAT Indore 2024",
+              "ind24-mc-26": "IPMAT Indore 2024",
+              "ind24-mc-37": "IPMAT Indore 2024",
+              "ind25-sa-10": "IPMAT Indore 2025",
+              "ind25-mc-22": "IPMAT Indore 2025",
+              "ind25-mc-26": "IPMAT Indore 2025",
+              "ind25-mc-27": "IPMAT Indore 2025",
+              "ind25-mc-31": "IPMAT Indore 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 20,
+                "questionIds": [
+                  "ind19-sa-01",
+                  "ind19-mc-31",
+                  "ind19-mc-32",
+                  "ind19-mc-33",
+                  "ind20-mc-12",
+                  "ind21-mc-18",
+                  "ind22-mc-19",
+                  "ind22-mc-20",
+                  "ind23-mc-31",
+                  "ind24-sa-06",
+                  "ind24-sa-10",
+                  "ind24-mc-17",
+                  "ind24-mc-25",
+                  "ind24-mc-26",
+                  "ind24-mc-37",
+                  "ind25-sa-10",
+                  "ind25-mc-22",
+                  "ind25-mc-26",
+                  "ind25-mc-27",
+                  "ind25-mc-31"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-indore-circles",
+            "kind": "topicmock",
+            "title": "Circles — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Circles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Circles"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2026 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind26-sa-06": "IPMAT Indore 2026",
+              "ind26-mc-28": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Circles",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "ind26-sa-06",
+                  "ind26-mc-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-indore-mensuration",
+            "kind": "topicmock",
+            "title": "Mensuration — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Mensuration",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mensuration"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (2) · IPMAT Indore 2023 (1) · IPMAT Indore 2026 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2023, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-sa-15": "IPMAT Indore 2019",
+              "ind19-mc-49": "IPMAT Indore 2019",
+              "ind23-mc-17": "IPMAT Indore 2023",
+              "ind26-mc-36": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mensuration",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "ind19-sa-15",
+                  "ind19-mc-49",
+                  "ind23-mc-17",
+                  "ind26-mc-36"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-indore-coordinate-geometry",
+            "kind": "topicmock",
+            "title": "Coordinate Geometry — 25 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Coordinate Geometry",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Coordinate Geometry"
+            },
+            "durationMin": 38,
+            "questionCount": 25,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (5) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (2) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (5) · IPMAT Indore 2024 (3) · IPMAT Indore 2025 (2) · IPMAT Indore 2026 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-sa-09": "IPMAT Indore 2019",
+              "ind19-sa-12": "IPMAT Indore 2019",
+              "ind19-mc-34": "IPMAT Indore 2019",
+              "ind19-mc-35": "IPMAT Indore 2019",
+              "ind19-mc-51": "IPMAT Indore 2019",
+              "ind20-sa-02": "IPMAT Indore 2020",
+              "ind20-mc-13": "IPMAT Indore 2020",
+              "ind21-sa-08": "IPMAT Indore 2021",
+              "ind21-mc-25": "IPMAT Indore 2021",
+              "ind22-sa-02": "IPMAT Indore 2022",
+              "ind22-mc-18": "IPMAT Indore 2022",
+              "ind22-mc-31": "IPMAT Indore 2022",
+              "ind23-sa-10": "IPMAT Indore 2023",
+              "ind23-sa-15": "IPMAT Indore 2023",
+              "ind23-mc-35": "IPMAT Indore 2023",
+              "ind23-mc-36": "IPMAT Indore 2023",
+              "ind23-mc-37": "IPMAT Indore 2023",
+              "ind24-sa-11": "IPMAT Indore 2024",
+              "ind24-mc-18": "IPMAT Indore 2024",
+              "ind24-mc-33": "IPMAT Indore 2024",
+              "ind25-mc-24": "IPMAT Indore 2025",
+              "ind25-mc-30": "IPMAT Indore 2025",
+              "ind26-mc-18": "IPMAT Indore 2026",
+              "ind26-mc-19": "IPMAT Indore 2026",
+              "ind26-mc-20": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Coordinate Geometry",
+                "qtype": "mixed",
+                "count": 25,
+                "questionIds": [
+                  "ind19-sa-09",
+                  "ind19-sa-12",
+                  "ind19-mc-34",
+                  "ind19-mc-35",
+                  "ind19-mc-51",
+                  "ind20-sa-02",
+                  "ind20-mc-13",
+                  "ind21-sa-08",
+                  "ind21-mc-25",
+                  "ind22-sa-02",
+                  "ind22-mc-18",
+                  "ind22-mc-31",
+                  "ind23-sa-10",
+                  "ind23-sa-15",
+                  "ind23-mc-35",
+                  "ind23-mc-36",
+                  "ind23-mc-37",
+                  "ind24-sa-11",
+                  "ind24-mc-18",
+                  "ind24-mc-33",
+                  "ind25-mc-24",
+                  "ind25-mc-30",
+                  "ind26-mc-18",
+                  "ind26-mc-19",
+                  "ind26-mc-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-indore-trigonometry",
+            "kind": "topicmock",
+            "title": "Trigonometry — 10 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Trigonometry",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Trigonometry"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (2) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024",
+            "sourceByQuestion": {
+              "ind19-sa-11": "IPMAT Indore 2019",
+              "ind19-mc-36": "IPMAT Indore 2019",
+              "ind19-mc-37": "IPMAT Indore 2019",
+              "ind20-mc-14": "IPMAT Indore 2020",
+              "ind21-mc-15": "IPMAT Indore 2021",
+              "ind21-mc-17": "IPMAT Indore 2021",
+              "ind22-sa-10": "IPMAT Indore 2022",
+              "ind22-mc-40": "IPMAT Indore 2022",
+              "ind23-mc-38": "IPMAT Indore 2023",
+              "ind24-mc-35": "IPMAT Indore 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Trigonometry",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "ind19-sa-11",
+                  "ind19-mc-36",
+                  "ind19-mc-37",
+                  "ind20-mc-14",
+                  "ind21-mc-15",
+                  "ind21-mc-17",
+                  "ind22-sa-10",
+                  "ind22-mc-40",
+                  "ind23-mc-38",
+                  "ind24-mc-35"
+                ]
+              }
+            ]
+          }
+        ],
+        "rohtak": [
+          {
+            "id": "topic-mock-geometry-rohtak-triangles-polygons",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-qa-24": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "roh19-qa-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-rohtak-circles",
+            "kind": "topicmock",
+            "title": "Circles — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Circles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Circles"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-qa-15": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Circles",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "roh19-qa-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-rohtak-mensuration",
+            "kind": "topicmock",
+            "title": "Mensuration — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Mensuration",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mensuration"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-qa-12": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mensuration",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "roh19-qa-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-rohtak-trigonometry",
+            "kind": "topicmock",
+            "title": "Trigonometry — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Trigonometry",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Trigonometry"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-qa-07": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Trigonometry",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "roh19-qa-07"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "numbers": {
+        "indore": [
+          {
+            "id": "topic-mock-numbers-indore-number-system-set-1",
+            "kind": "topicmock",
+            "title": "Number System — Set 1 — 30 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Number System",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 2,
+              "topic": "Number System"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (8) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (4) · IPMAT Indore 2022 (4) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (3) · IPMAT Indore 2025 (5) · IPMAT Indore 2026 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-sa-14": "IPMAT Indore 2019",
+              "ind19-sa-16": "IPMAT Indore 2019",
+              "ind19-sa-18": "IPMAT Indore 2019",
+              "ind19-sa-19": "IPMAT Indore 2019",
+              "ind19-mc-22": "IPMAT Indore 2019",
+              "ind19-mc-23": "IPMAT Indore 2019",
+              "ind19-mc-24": "IPMAT Indore 2019",
+              "ind19-mc-50": "IPMAT Indore 2019",
+              "ind20-sa-01": "IPMAT Indore 2020",
+              "ind20-sa-07": "IPMAT Indore 2020",
+              "ind21-sa-01": "IPMAT Indore 2021",
+              "ind21-sa-07": "IPMAT Indore 2021",
+              "ind21-mc-16": "IPMAT Indore 2021",
+              "ind21-mc-19": "IPMAT Indore 2021",
+              "ind22-mc-21": "IPMAT Indore 2022",
+              "ind22-mc-33": "IPMAT Indore 2022",
+              "ind22-mc-38": "IPMAT Indore 2022",
+              "ind22-mc-39": "IPMAT Indore 2022",
+              "ind23-sa-08": "IPMAT Indore 2023",
+              "ind23-mc-39": "IPMAT Indore 2023",
+              "ind24-sa-08": "IPMAT Indore 2024",
+              "ind24-mc-20": "IPMAT Indore 2024",
+              "ind24-mc-32": "IPMAT Indore 2024",
+              "ind25-sa-13": "IPMAT Indore 2025",
+              "ind25-sa-14": "IPMAT Indore 2025",
+              "ind25-mc-21": "IPMAT Indore 2025",
+              "ind25-mc-37": "IPMAT Indore 2025",
+              "ind25-mc-40": "IPMAT Indore 2025",
+              "ind26-sa-03": "IPMAT Indore 2026",
+              "ind26-mc-27": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Number System",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-sa-14",
+                  "ind19-sa-16",
+                  "ind19-sa-18",
+                  "ind19-sa-19",
+                  "ind19-mc-22",
+                  "ind19-mc-23",
+                  "ind19-mc-24",
+                  "ind19-mc-50",
+                  "ind20-sa-01",
+                  "ind20-sa-07",
+                  "ind21-sa-01",
+                  "ind21-sa-07",
+                  "ind21-mc-16",
+                  "ind21-mc-19",
+                  "ind22-mc-21",
+                  "ind22-mc-33",
+                  "ind22-mc-38",
+                  "ind22-mc-39",
+                  "ind23-sa-08",
+                  "ind23-mc-39",
+                  "ind24-sa-08",
+                  "ind24-mc-20",
+                  "ind24-mc-32",
+                  "ind25-sa-13",
+                  "ind25-sa-14",
+                  "ind25-mc-21",
+                  "ind25-mc-37",
+                  "ind25-mc-40",
+                  "ind26-sa-03",
+                  "ind26-mc-27"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-indore-number-system-set-2",
+            "kind": "topicmock",
+            "title": "Number System — Set 2 — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Number System",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 2,
+              "topic": "Number System"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2026 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind26-mc-32": "IPMAT Indore 2026",
+              "ind26-mc-35": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Number System",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "ind26-mc-32",
+                  "ind26-mc-35"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-indore-sets-venn-diagrams",
+            "kind": "topicmock",
+            "title": "Sets & Venn Diagrams — 19 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Sets & Venn Diagrams",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sets & Venn Diagrams"
+            },
+            "durationMin": 28,
+            "questionCount": 19,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (2) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (2) · IPMAT Indore 2026 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-sa-20": "IPMAT Indore 2019",
+              "ind19-mc-25": "IPMAT Indore 2019",
+              "ind19-mc-26": "IPMAT Indore 2019",
+              "ind20-sa-08": "IPMAT Indore 2020",
+              "ind20-mc-21": "IPMAT Indore 2020",
+              "ind21-sa-10": "IPMAT Indore 2021",
+              "ind21-mc-21": "IPMAT Indore 2021",
+              "ind22-sa-12": "IPMAT Indore 2022",
+              "ind22-mc-36": "IPMAT Indore 2022",
+              "ind23-mc-24": "IPMAT Indore 2023",
+              "ind24-sa-13": "IPMAT Indore 2024",
+              "ind24-mc-39": "IPMAT Indore 2024",
+              "ind25-sa-06": "IPMAT Indore 2025",
+              "ind25-mc-38": "IPMAT Indore 2025",
+              "ind26-sa-02": "IPMAT Indore 2026",
+              "ind26-sa-08": "IPMAT Indore 2026",
+              "ind26-sa-09": "IPMAT Indore 2026",
+              "ind26-mc-30": "IPMAT Indore 2026",
+              "ind26-mc-37": "IPMAT Indore 2026"
+            },
+            "crossTopic": {
+              "ind25-mc-38": [
+                "Ratio, Proportion & Variation"
+              ]
+            },
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sets & Venn Diagrams",
+                "qtype": "mixed",
+                "count": 19,
+                "questionIds": [
+                  "ind19-sa-20",
+                  "ind19-mc-25",
+                  "ind19-mc-26",
+                  "ind20-sa-08",
+                  "ind20-mc-21",
+                  "ind21-sa-10",
+                  "ind21-mc-21",
+                  "ind22-sa-12",
+                  "ind22-mc-36",
+                  "ind23-mc-24",
+                  "ind24-sa-13",
+                  "ind24-mc-39",
+                  "ind25-sa-06",
+                  "ind25-mc-38",
+                  "ind26-sa-02",
+                  "ind26-sa-08",
+                  "ind26-sa-09",
+                  "ind26-mc-30",
+                  "ind26-mc-37"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-indore-permutation-combination",
+            "kind": "topicmock",
+            "title": "Permutation & Combination — 20 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Permutation & Combination",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Permutation & Combination"
+            },
+            "durationMin": 30,
+            "questionCount": 20,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (3) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (5) · IPMAT Indore 2024 (3) · IPMAT Indore 2025 (2) · IPMAT Indore 2026 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-mc-54": "IPMAT Indore 2019",
+              "ind20-sa-10": "IPMAT Indore 2020",
+              "ind21-sa-04": "IPMAT Indore 2021",
+              "ind21-mc-23": "IPMAT Indore 2021",
+              "ind21-mc-24": "IPMAT Indore 2021",
+              "ind22-sa-04": "IPMAT Indore 2022",
+              "ind22-sa-14": "IPMAT Indore 2022",
+              "ind22-mc-22": "IPMAT Indore 2022",
+              "ind23-sa-03": "IPMAT Indore 2023",
+              "ind23-sa-14": "IPMAT Indore 2023",
+              "ind23-mc-20": "IPMAT Indore 2023",
+              "ind23-mc-32": "IPMAT Indore 2023",
+              "ind23-mc-33": "IPMAT Indore 2023",
+              "ind24-mc-22": "IPMAT Indore 2024",
+              "ind24-mc-31": "IPMAT Indore 2024",
+              "ind24-mc-36": "IPMAT Indore 2024",
+              "ind25-sa-04": "IPMAT Indore 2025",
+              "ind25-mc-39": "IPMAT Indore 2025",
+              "ind26-sa-04": "IPMAT Indore 2026",
+              "ind26-mc-31": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Permutation & Combination",
+                "qtype": "mixed",
+                "count": 20,
+                "questionIds": [
+                  "ind19-mc-54",
+                  "ind20-sa-10",
+                  "ind21-sa-04",
+                  "ind21-mc-23",
+                  "ind21-mc-24",
+                  "ind22-sa-04",
+                  "ind22-sa-14",
+                  "ind22-mc-22",
+                  "ind23-sa-03",
+                  "ind23-sa-14",
+                  "ind23-mc-20",
+                  "ind23-mc-32",
+                  "ind23-mc-33",
+                  "ind24-mc-22",
+                  "ind24-mc-31",
+                  "ind24-mc-36",
+                  "ind25-sa-04",
+                  "ind25-mc-39",
+                  "ind26-sa-04",
+                  "ind26-mc-31"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-indore-probability",
+            "kind": "topicmock",
+            "title": "Probability — 12 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Probability",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Probability"
+            },
+            "durationMin": 18,
+            "questionCount": 12,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (2) · IPMAT Indore 2020 (2) · IPMAT Indore 2022 (1) · IPMAT Indore 2023 (3) · IPMAT Indore 2024 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-mc-44": "IPMAT Indore 2019",
+              "ind19-mc-45": "IPMAT Indore 2019",
+              "ind20-mc-11": "IPMAT Indore 2020",
+              "ind20-mc-16": "IPMAT Indore 2020",
+              "ind22-mc-28": "IPMAT Indore 2022",
+              "ind23-mc-16": "IPMAT Indore 2023",
+              "ind23-mc-25": "IPMAT Indore 2023",
+              "ind23-mc-40": "IPMAT Indore 2023",
+              "ind24-mc-28": "IPMAT Indore 2024",
+              "ind25-mc-36": "IPMAT Indore 2025",
+              "ind26-mc-24": "IPMAT Indore 2026",
+              "ind26-mc-38": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Probability",
+                "qtype": "mixed",
+                "count": 12,
+                "questionIds": [
+                  "ind19-mc-44",
+                  "ind19-mc-45",
+                  "ind20-mc-11",
+                  "ind20-mc-16",
+                  "ind22-mc-28",
+                  "ind23-mc-16",
+                  "ind23-mc-25",
+                  "ind23-mc-40",
+                  "ind24-mc-28",
+                  "ind25-mc-36",
+                  "ind26-mc-24",
+                  "ind26-mc-38"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-indore-matrices-determinants",
+            "kind": "topicmock",
+            "title": "Matrices & Determinants — 15 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Matrices & Determinants",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Matrices & Determinants"
+            },
+            "durationMin": 22,
+            "questionCount": 15,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (4) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (3) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-sa-04": "IPMAT Indore 2019",
+              "ind19-sa-05": "IPMAT Indore 2019",
+              "ind19-sa-13": "IPMAT Indore 2019",
+              "ind19-mc-38": "IPMAT Indore 2019",
+              "ind20-sa-04": "IPMAT Indore 2020",
+              "ind20-mc-23": "IPMAT Indore 2020",
+              "ind21-mc-14": "IPMAT Indore 2021",
+              "ind22-sa-07": "IPMAT Indore 2022",
+              "ind22-mc-25": "IPMAT Indore 2022",
+              "ind22-mc-26": "IPMAT Indore 2022",
+              "ind23-mc-22": "IPMAT Indore 2023",
+              "ind24-sa-07": "IPMAT Indore 2024",
+              "ind25-sa-07": "IPMAT Indore 2025",
+              "ind26-sa-12": "IPMAT Indore 2026",
+              "ind26-mc-25": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Matrices & Determinants",
+                "qtype": "mixed",
+                "count": 15,
+                "questionIds": [
+                  "ind19-sa-04",
+                  "ind19-sa-05",
+                  "ind19-sa-13",
+                  "ind19-mc-38",
+                  "ind20-sa-04",
+                  "ind20-mc-23",
+                  "ind21-mc-14",
+                  "ind22-sa-07",
+                  "ind22-mc-25",
+                  "ind22-mc-26",
+                  "ind23-mc-22",
+                  "ind24-sa-07",
+                  "ind25-sa-07",
+                  "ind26-sa-12",
+                  "ind26-mc-25"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-indore-statistics",
+            "kind": "topicmock",
+            "title": "Statistics — 7 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Statistics",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Statistics"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Indore 2020 (1) · IPMAT Indore 2024 (3) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-mc-46": "IPMAT Indore 2019",
+              "ind20-mc-25": "IPMAT Indore 2020",
+              "ind24-sa-04": "IPMAT Indore 2024",
+              "ind24-sa-09": "IPMAT Indore 2024",
+              "ind24-sa-12": "IPMAT Indore 2024",
+              "ind25-mc-19": "IPMAT Indore 2025",
+              "ind26-mc-21": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Statistics",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "ind19-mc-46",
+                  "ind20-mc-25",
+                  "ind24-sa-04",
+                  "ind24-sa-09",
+                  "ind24-sa-12",
+                  "ind25-mc-19",
+                  "ind26-mc-21"
+                ]
+              }
+            ]
+          }
+        ],
+        "rohtak": [
+          {
+            "id": "topic-mock-numbers-rohtak-permutation-combination",
+            "kind": "topicmock",
+            "title": "Permutation & Combination — 7 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Permutation & Combination",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Permutation & Combination"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2020 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh20-qa-08": "IPMAT Rohtak 2020",
+              "roh20-qa-09": "IPMAT Rohtak 2020",
+              "roh20-qa-10": "IPMAT Rohtak 2020",
+              "roh20-qa-11": "IPMAT Rohtak 2020",
+              "roh20-qa-12": "IPMAT Rohtak 2020",
+              "roh20-qa-13": "IPMAT Rohtak 2020",
+              "roh20-qa-20": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Permutation & Combination",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "roh20-qa-08",
+                  "roh20-qa-09",
+                  "roh20-qa-10",
+                  "roh20-qa-11",
+                  "roh20-qa-12",
+                  "roh20-qa-13",
+                  "roh20-qa-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-rohtak-probability",
+            "kind": "topicmock",
+            "title": "Probability — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System & Counting",
+            "section": "numbers",
+            "subtopicGroup": "Probability",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Probability"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-qa-16": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Probability",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "roh19-qa-16"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "varc": {
+        "indore": [
+          {
+            "id": "topic-mock-varc-indore-reading-comprehension-set-1",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 1 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 3,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (10) · IPMAT Indore 2020 (5) · IPMAT Indore 2021 (4) · IPMAT Indore 2022 (11).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022",
+            "sourceByQuestion": {
+              "ind19-va-61": "IPMAT Indore 2019",
+              "ind19-va-62": "IPMAT Indore 2019",
+              "ind19-va-63": "IPMAT Indore 2019",
+              "ind19-va-64": "IPMAT Indore 2019",
+              "ind19-va-65": "IPMAT Indore 2019",
+              "ind19-va-66": "IPMAT Indore 2019",
+              "ind19-va-67": "IPMAT Indore 2019",
+              "ind19-va-68": "IPMAT Indore 2019",
+              "ind19-va-69": "IPMAT Indore 2019",
+              "ind19-va-70": "IPMAT Indore 2019",
+              "ind20-va-31": "IPMAT Indore 2020",
+              "ind20-va-32": "IPMAT Indore 2020",
+              "ind20-va-33": "IPMAT Indore 2020",
+              "ind20-va-34": "IPMAT Indore 2020",
+              "ind20-va-36": "IPMAT Indore 2020",
+              "ind21-va-31": "IPMAT Indore 2021",
+              "ind21-va-32": "IPMAT Indore 2021",
+              "ind21-va-33": "IPMAT Indore 2021",
+              "ind21-va-36": "IPMAT Indore 2021",
+              "ind22-va-46": "IPMAT Indore 2022",
+              "ind22-va-47": "IPMAT Indore 2022",
+              "ind22-va-49": "IPMAT Indore 2022",
+              "ind22-va-50": "IPMAT Indore 2022",
+              "ind22-va-51": "IPMAT Indore 2022",
+              "ind22-va-52": "IPMAT Indore 2022",
+              "ind22-va-53": "IPMAT Indore 2022",
+              "ind22-va-54": "IPMAT Indore 2022",
+              "ind22-va-55": "IPMAT Indore 2022",
+              "ind22-va-56": "IPMAT Indore 2022",
+              "ind22-va-57": "IPMAT Indore 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-va-61",
+                  "ind19-va-62",
+                  "ind19-va-63",
+                  "ind19-va-64",
+                  "ind19-va-65",
+                  "ind19-va-66",
+                  "ind19-va-67",
+                  "ind19-va-68",
+                  "ind19-va-69",
+                  "ind19-va-70",
+                  "ind20-va-31",
+                  "ind20-va-32",
+                  "ind20-va-33",
+                  "ind20-va-34",
+                  "ind20-va-36",
+                  "ind21-va-31",
+                  "ind21-va-32",
+                  "ind21-va-33",
+                  "ind21-va-36",
+                  "ind22-va-46",
+                  "ind22-va-47",
+                  "ind22-va-49",
+                  "ind22-va-50",
+                  "ind22-va-51",
+                  "ind22-va-52",
+                  "ind22-va-53",
+                  "ind22-va-54",
+                  "ind22-va-55",
+                  "ind22-va-56",
+                  "ind22-va-57"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-reading-comprehension-set-2",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 2 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 3,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2023 (12) · IPMAT Indore 2024 (11) · IPMAT Indore 2025 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025",
+            "sourceByQuestion": {
+              "ind23-va-46": "IPMAT Indore 2023",
+              "ind23-va-47": "IPMAT Indore 2023",
+              "ind23-va-48": "IPMAT Indore 2023",
+              "ind23-va-49": "IPMAT Indore 2023",
+              "ind23-va-50": "IPMAT Indore 2023",
+              "ind23-va-51": "IPMAT Indore 2023",
+              "ind23-va-52": "IPMAT Indore 2023",
+              "ind23-va-53": "IPMAT Indore 2023",
+              "ind23-va-54": "IPMAT Indore 2023",
+              "ind23-va-55": "IPMAT Indore 2023",
+              "ind23-va-56": "IPMAT Indore 2023",
+              "ind23-va-57": "IPMAT Indore 2023",
+              "ind24-va-46": "IPMAT Indore 2024",
+              "ind24-va-47": "IPMAT Indore 2024",
+              "ind24-va-48": "IPMAT Indore 2024",
+              "ind24-va-49": "IPMAT Indore 2024",
+              "ind24-va-50": "IPMAT Indore 2024",
+              "ind24-va-52": "IPMAT Indore 2024",
+              "ind24-va-53": "IPMAT Indore 2024",
+              "ind24-va-54": "IPMAT Indore 2024",
+              "ind24-va-55": "IPMAT Indore 2024",
+              "ind24-va-56": "IPMAT Indore 2024",
+              "ind24-va-57": "IPMAT Indore 2024",
+              "ind25-va-46": "IPMAT Indore 2025",
+              "ind25-va-47": "IPMAT Indore 2025",
+              "ind25-va-48": "IPMAT Indore 2025",
+              "ind25-va-49": "IPMAT Indore 2025",
+              "ind25-va-50": "IPMAT Indore 2025",
+              "ind25-va-51": "IPMAT Indore 2025",
+              "ind25-va-52": "IPMAT Indore 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind23-va-46",
+                  "ind23-va-47",
+                  "ind23-va-48",
+                  "ind23-va-49",
+                  "ind23-va-50",
+                  "ind23-va-51",
+                  "ind23-va-52",
+                  "ind23-va-53",
+                  "ind23-va-54",
+                  "ind23-va-55",
+                  "ind23-va-56",
+                  "ind23-va-57",
+                  "ind24-va-46",
+                  "ind24-va-47",
+                  "ind24-va-48",
+                  "ind24-va-49",
+                  "ind24-va-50",
+                  "ind24-va-52",
+                  "ind24-va-53",
+                  "ind24-va-54",
+                  "ind24-va-55",
+                  "ind24-va-56",
+                  "ind24-va-57",
+                  "ind25-va-46",
+                  "ind25-va-47",
+                  "ind25-va-48",
+                  "ind25-va-49",
+                  "ind25-va-50",
+                  "ind25-va-51",
+                  "ind25-va-52"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-reading-comprehension-set-3",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — Set 3 — 29 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 3,
+              "parts": 3,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 44,
+            "questionCount": 29,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2025 (11) · IPMAT Indore 2026 (18).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind25-va-53": "IPMAT Indore 2025",
+              "ind25-va-54": "IPMAT Indore 2025",
+              "ind25-va-55": "IPMAT Indore 2025",
+              "ind25-va-56": "IPMAT Indore 2025",
+              "ind25-va-57": "IPMAT Indore 2025",
+              "ind25-va-80": "IPMAT Indore 2025",
+              "ind25-va-81": "IPMAT Indore 2025",
+              "ind25-va-82": "IPMAT Indore 2025",
+              "ind25-va-83": "IPMAT Indore 2025",
+              "ind25-va-84": "IPMAT Indore 2025",
+              "ind25-va-85": "IPMAT Indore 2025",
+              "ind26-va-46": "IPMAT Indore 2026",
+              "ind26-va-47": "IPMAT Indore 2026",
+              "ind26-va-48": "IPMAT Indore 2026",
+              "ind26-va-49": "IPMAT Indore 2026",
+              "ind26-va-50": "IPMAT Indore 2026",
+              "ind26-va-51": "IPMAT Indore 2026",
+              "ind26-va-52": "IPMAT Indore 2026",
+              "ind26-va-53": "IPMAT Indore 2026",
+              "ind26-va-54": "IPMAT Indore 2026",
+              "ind26-va-55": "IPMAT Indore 2026",
+              "ind26-va-56": "IPMAT Indore 2026",
+              "ind26-va-57": "IPMAT Indore 2026",
+              "ind26-va-80": "IPMAT Indore 2026",
+              "ind26-va-81": "IPMAT Indore 2026",
+              "ind26-va-82": "IPMAT Indore 2026",
+              "ind26-va-83": "IPMAT Indore 2026",
+              "ind26-va-84": "IPMAT Indore 2026",
+              "ind26-va-85": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 29,
+                "questionIds": [
+                  "ind25-va-53",
+                  "ind25-va-54",
+                  "ind25-va-55",
+                  "ind25-va-56",
+                  "ind25-va-57",
+                  "ind25-va-80",
+                  "ind25-va-81",
+                  "ind25-va-82",
+                  "ind25-va-83",
+                  "ind25-va-84",
+                  "ind25-va-85",
+                  "ind26-va-46",
+                  "ind26-va-47",
+                  "ind26-va-48",
+                  "ind26-va-49",
+                  "ind26-va-50",
+                  "ind26-va-51",
+                  "ind26-va-52",
+                  "ind26-va-53",
+                  "ind26-va-54",
+                  "ind26-va-55",
+                  "ind26-va-56",
+                  "ind26-va-57",
+                  "ind26-va-80",
+                  "ind26-va-81",
+                  "ind26-va-82",
+                  "ind26-va-83",
+                  "ind26-va-84",
+                  "ind26-va-85"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-vocabulary-set-1",
+            "kind": "topicmock",
+            "title": "Vocabulary — Set 1 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Vocabulary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 3,
+              "topic": "Vocabulary"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (12) · IPMAT Indore 2020 (11) · IPMAT Indore 2021 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021",
+            "sourceByQuestion": {
+              "ind19-va-71": "IPMAT Indore 2019",
+              "ind19-va-72": "IPMAT Indore 2019",
+              "ind19-va-88": "IPMAT Indore 2019",
+              "ind19-va-89": "IPMAT Indore 2019",
+              "ind19-va-90": "IPMAT Indore 2019",
+              "ind19-va-91": "IPMAT Indore 2019",
+              "ind19-va-92": "IPMAT Indore 2019",
+              "ind19-va-93": "IPMAT Indore 2019",
+              "ind19-va-94": "IPMAT Indore 2019",
+              "ind19-va-95": "IPMAT Indore 2019",
+              "ind19-va-96": "IPMAT Indore 2019",
+              "ind19-va-97": "IPMAT Indore 2019",
+              "ind20-va-35": "IPMAT Indore 2020",
+              "ind20-va-48": "IPMAT Indore 2020",
+              "ind20-va-49": "IPMAT Indore 2020",
+              "ind20-va-50": "IPMAT Indore 2020",
+              "ind20-va-51": "IPMAT Indore 2020",
+              "ind20-va-52": "IPMAT Indore 2020",
+              "ind20-va-53": "IPMAT Indore 2020",
+              "ind20-va-54": "IPMAT Indore 2020",
+              "ind20-va-55": "IPMAT Indore 2020",
+              "ind20-va-56": "IPMAT Indore 2020",
+              "ind20-va-57": "IPMAT Indore 2020",
+              "ind21-va-34": "IPMAT Indore 2021",
+              "ind21-va-35": "IPMAT Indore 2021",
+              "ind21-va-37": "IPMAT Indore 2021",
+              "ind21-va-38": "IPMAT Indore 2021",
+              "ind21-va-48": "IPMAT Indore 2021",
+              "ind21-va-49": "IPMAT Indore 2021",
+              "ind21-va-50": "IPMAT Indore 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Vocabulary",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-va-71",
+                  "ind19-va-72",
+                  "ind19-va-88",
+                  "ind19-va-89",
+                  "ind19-va-90",
+                  "ind19-va-91",
+                  "ind19-va-92",
+                  "ind19-va-93",
+                  "ind19-va-94",
+                  "ind19-va-95",
+                  "ind19-va-96",
+                  "ind19-va-97",
+                  "ind20-va-35",
+                  "ind20-va-48",
+                  "ind20-va-49",
+                  "ind20-va-50",
+                  "ind20-va-51",
+                  "ind20-va-52",
+                  "ind20-va-53",
+                  "ind20-va-54",
+                  "ind20-va-55",
+                  "ind20-va-56",
+                  "ind20-va-57",
+                  "ind21-va-34",
+                  "ind21-va-35",
+                  "ind21-va-37",
+                  "ind21-va-38",
+                  "ind21-va-48",
+                  "ind21-va-49",
+                  "ind21-va-50"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-vocabulary-set-2",
+            "kind": "topicmock",
+            "title": "Vocabulary — Set 2 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Vocabulary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 3,
+              "topic": "Vocabulary"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2021 (7) · IPMAT Indore 2022 (16) · IPMAT Indore 2023 (7).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023",
+            "sourceByQuestion": {
+              "ind21-va-51": "IPMAT Indore 2021",
+              "ind21-va-52": "IPMAT Indore 2021",
+              "ind21-va-53": "IPMAT Indore 2021",
+              "ind21-va-54": "IPMAT Indore 2021",
+              "ind21-va-55": "IPMAT Indore 2021",
+              "ind21-va-56": "IPMAT Indore 2021",
+              "ind21-va-57": "IPMAT Indore 2021",
+              "ind22-va-48": "IPMAT Indore 2022",
+              "ind22-va-59": "IPMAT Indore 2022",
+              "ind22-va-61": "IPMAT Indore 2022",
+              "ind22-va-68": "IPMAT Indore 2022",
+              "ind22-va-74": "IPMAT Indore 2022",
+              "ind22-va-75": "IPMAT Indore 2022",
+              "ind22-va-76": "IPMAT Indore 2022",
+              "ind22-va-77": "IPMAT Indore 2022",
+              "ind22-va-78": "IPMAT Indore 2022",
+              "ind22-va-79": "IPMAT Indore 2022",
+              "ind22-va-80": "IPMAT Indore 2022",
+              "ind22-va-81": "IPMAT Indore 2022",
+              "ind22-va-82": "IPMAT Indore 2022",
+              "ind22-va-83": "IPMAT Indore 2022",
+              "ind22-va-84": "IPMAT Indore 2022",
+              "ind22-va-85": "IPMAT Indore 2022",
+              "ind23-va-74": "IPMAT Indore 2023",
+              "ind23-va-75": "IPMAT Indore 2023",
+              "ind23-va-76": "IPMAT Indore 2023",
+              "ind23-va-77": "IPMAT Indore 2023",
+              "ind23-va-78": "IPMAT Indore 2023",
+              "ind23-va-79": "IPMAT Indore 2023",
+              "ind23-va-80": "IPMAT Indore 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Vocabulary",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind21-va-51",
+                  "ind21-va-52",
+                  "ind21-va-53",
+                  "ind21-va-54",
+                  "ind21-va-55",
+                  "ind21-va-56",
+                  "ind21-va-57",
+                  "ind22-va-48",
+                  "ind22-va-59",
+                  "ind22-va-61",
+                  "ind22-va-68",
+                  "ind22-va-74",
+                  "ind22-va-75",
+                  "ind22-va-76",
+                  "ind22-va-77",
+                  "ind22-va-78",
+                  "ind22-va-79",
+                  "ind22-va-80",
+                  "ind22-va-81",
+                  "ind22-va-82",
+                  "ind22-va-83",
+                  "ind22-va-84",
+                  "ind22-va-85",
+                  "ind23-va-74",
+                  "ind23-va-75",
+                  "ind23-va-76",
+                  "ind23-va-77",
+                  "ind23-va-78",
+                  "ind23-va-79",
+                  "ind23-va-80"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-vocabulary-set-3",
+            "kind": "topicmock",
+            "title": "Vocabulary — Set 3 — 27 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Vocabulary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 3,
+              "parts": 3,
+              "topic": "Vocabulary"
+            },
+            "durationMin": 40,
+            "questionCount": 27,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2023 (5) · IPMAT Indore 2024 (13) · IPMAT Indore 2025 (6) · IPMAT Indore 2026 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind23-va-81": "IPMAT Indore 2023",
+              "ind23-va-82": "IPMAT Indore 2023",
+              "ind23-va-83": "IPMAT Indore 2023",
+              "ind23-va-84": "IPMAT Indore 2023",
+              "ind23-va-85": "IPMAT Indore 2023",
+              "ind24-va-51": "IPMAT Indore 2024",
+              "ind24-va-74": "IPMAT Indore 2024",
+              "ind24-va-75": "IPMAT Indore 2024",
+              "ind24-va-76": "IPMAT Indore 2024",
+              "ind24-va-77": "IPMAT Indore 2024",
+              "ind24-va-78": "IPMAT Indore 2024",
+              "ind24-va-79": "IPMAT Indore 2024",
+              "ind24-va-80": "IPMAT Indore 2024",
+              "ind24-va-81": "IPMAT Indore 2024",
+              "ind24-va-82": "IPMAT Indore 2024",
+              "ind24-va-83": "IPMAT Indore 2024",
+              "ind24-va-84": "IPMAT Indore 2024",
+              "ind24-va-85": "IPMAT Indore 2024",
+              "ind25-va-74": "IPMAT Indore 2025",
+              "ind25-va-75": "IPMAT Indore 2025",
+              "ind25-va-76": "IPMAT Indore 2025",
+              "ind25-va-77": "IPMAT Indore 2025",
+              "ind25-va-78": "IPMAT Indore 2025",
+              "ind25-va-79": "IPMAT Indore 2025",
+              "ind26-va-60": "IPMAT Indore 2026",
+              "ind26-va-62": "IPMAT Indore 2026",
+              "ind26-va-63": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Vocabulary",
+                "qtype": "mixed",
+                "count": 27,
+                "questionIds": [
+                  "ind23-va-81",
+                  "ind23-va-82",
+                  "ind23-va-83",
+                  "ind23-va-84",
+                  "ind23-va-85",
+                  "ind24-va-51",
+                  "ind24-va-74",
+                  "ind24-va-75",
+                  "ind24-va-76",
+                  "ind24-va-77",
+                  "ind24-va-78",
+                  "ind24-va-79",
+                  "ind24-va-80",
+                  "ind24-va-81",
+                  "ind24-va-82",
+                  "ind24-va-83",
+                  "ind24-va-84",
+                  "ind24-va-85",
+                  "ind25-va-74",
+                  "ind25-va-75",
+                  "ind25-va-76",
+                  "ind25-va-77",
+                  "ind25-va-78",
+                  "ind25-va-79",
+                  "ind26-va-60",
+                  "ind26-va-62",
+                  "ind26-va-63"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-idioms-phrases-set-1",
+            "kind": "topicmock",
+            "title": "Idioms & Phrases — Set 1 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Idioms & Phrases",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 2,
+              "topic": "Idioms & Phrases"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (6) · IPMAT Indore 2020 (6) · IPMAT Indore 2021 (4) · IPMAT Indore 2022 (5) · IPMAT Indore 2023 (6) · IPMAT Indore 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024",
+            "sourceByQuestion": {
+              "ind19-va-73": "IPMAT Indore 2019",
+              "ind19-va-74": "IPMAT Indore 2019",
+              "ind19-va-75": "IPMAT Indore 2019",
+              "ind19-va-76": "IPMAT Indore 2019",
+              "ind19-va-77": "IPMAT Indore 2019",
+              "ind19-va-78": "IPMAT Indore 2019",
+              "ind20-va-37": "IPMAT Indore 2020",
+              "ind20-va-38": "IPMAT Indore 2020",
+              "ind20-va-39": "IPMAT Indore 2020",
+              "ind20-va-40": "IPMAT Indore 2020",
+              "ind20-va-41": "IPMAT Indore 2020",
+              "ind20-va-42": "IPMAT Indore 2020",
+              "ind21-va-39": "IPMAT Indore 2021",
+              "ind21-va-40": "IPMAT Indore 2021",
+              "ind21-va-41": "IPMAT Indore 2021",
+              "ind21-va-42": "IPMAT Indore 2021",
+              "ind22-va-58": "IPMAT Indore 2022",
+              "ind22-va-60": "IPMAT Indore 2022",
+              "ind22-va-62": "IPMAT Indore 2022",
+              "ind22-va-63": "IPMAT Indore 2022",
+              "ind22-va-64": "IPMAT Indore 2022",
+              "ind23-va-58": "IPMAT Indore 2023",
+              "ind23-va-59": "IPMAT Indore 2023",
+              "ind23-va-60": "IPMAT Indore 2023",
+              "ind23-va-61": "IPMAT Indore 2023",
+              "ind23-va-62": "IPMAT Indore 2023",
+              "ind23-va-63": "IPMAT Indore 2023",
+              "ind24-va-58": "IPMAT Indore 2024",
+              "ind24-va-59": "IPMAT Indore 2024",
+              "ind24-va-60": "IPMAT Indore 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Idioms & Phrases",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-va-73",
+                  "ind19-va-74",
+                  "ind19-va-75",
+                  "ind19-va-76",
+                  "ind19-va-77",
+                  "ind19-va-78",
+                  "ind20-va-37",
+                  "ind20-va-38",
+                  "ind20-va-39",
+                  "ind20-va-40",
+                  "ind20-va-41",
+                  "ind20-va-42",
+                  "ind21-va-39",
+                  "ind21-va-40",
+                  "ind21-va-41",
+                  "ind21-va-42",
+                  "ind22-va-58",
+                  "ind22-va-60",
+                  "ind22-va-62",
+                  "ind22-va-63",
+                  "ind22-va-64",
+                  "ind23-va-58",
+                  "ind23-va-59",
+                  "ind23-va-60",
+                  "ind23-va-61",
+                  "ind23-va-62",
+                  "ind23-va-63",
+                  "ind24-va-58",
+                  "ind24-va-59",
+                  "ind24-va-60"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-idioms-phrases-set-2",
+            "kind": "topicmock",
+            "title": "Idioms & Phrases — Set 2 — 8 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Idioms & Phrases",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 2,
+              "topic": "Idioms & Phrases"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2024 (4) · IPMAT Indore 2026 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2024, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind24-va-61": "IPMAT Indore 2024",
+              "ind24-va-62": "IPMAT Indore 2024",
+              "ind24-va-63": "IPMAT Indore 2024",
+              "ind24-va-64": "IPMAT Indore 2024",
+              "ind26-va-58": "IPMAT Indore 2026",
+              "ind26-va-59": "IPMAT Indore 2026",
+              "ind26-va-61": "IPMAT Indore 2026",
+              "ind26-va-64": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Idioms & Phrases",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "ind24-va-61",
+                  "ind24-va-62",
+                  "ind24-va-63",
+                  "ind24-va-64",
+                  "ind26-va-58",
+                  "ind26-va-59",
+                  "ind26-va-61",
+                  "ind26-va-64"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-para-jumbles-set-1",
+            "kind": "topicmock",
+            "title": "Para Jumbles — Set 1 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 0,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 2,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (3) · IPMAT Indore 2021 (3) · IPMAT Indore 2022 (5) · IPMAT Indore 2023 (5) · IPMAT Indore 2024 (5) · IPMAT Indore 2025 (5) · IPMAT Indore 2026 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-va-98": "IPMAT Indore 2019",
+              "ind19-va-99": "IPMAT Indore 2019",
+              "ind19-va-100": "IPMAT Indore 2019",
+              "ind20-va-58": "IPMAT Indore 2020",
+              "ind20-va-59": "IPMAT Indore 2020",
+              "ind20-va-60": "IPMAT Indore 2020",
+              "ind21-va-58": "IPMAT Indore 2021",
+              "ind21-va-59": "IPMAT Indore 2021",
+              "ind21-va-60": "IPMAT Indore 2021",
+              "ind22-va-86": "IPMAT Indore 2022",
+              "ind22-va-87": "IPMAT Indore 2022",
+              "ind22-va-88": "IPMAT Indore 2022",
+              "ind22-va-89": "IPMAT Indore 2022",
+              "ind22-va-90": "IPMAT Indore 2022",
+              "ind23-va-86": "IPMAT Indore 2023",
+              "ind23-va-87": "IPMAT Indore 2023",
+              "ind23-va-88": "IPMAT Indore 2023",
+              "ind23-va-89": "IPMAT Indore 2023",
+              "ind23-va-90": "IPMAT Indore 2023",
+              "ind24-va-86": "IPMAT Indore 2024",
+              "ind24-va-87": "IPMAT Indore 2024",
+              "ind24-va-88": "IPMAT Indore 2024",
+              "ind24-va-89": "IPMAT Indore 2024",
+              "ind24-va-90": "IPMAT Indore 2024",
+              "ind25-va-86": "IPMAT Indore 2025",
+              "ind25-va-87": "IPMAT Indore 2025",
+              "ind25-va-88": "IPMAT Indore 2025",
+              "ind25-va-89": "IPMAT Indore 2025",
+              "ind25-va-90": "IPMAT Indore 2025",
+              "ind26-va-86": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-va-98",
+                  "ind19-va-99",
+                  "ind19-va-100",
+                  "ind20-va-58",
+                  "ind20-va-59",
+                  "ind20-va-60",
+                  "ind21-va-58",
+                  "ind21-va-59",
+                  "ind21-va-60",
+                  "ind22-va-86",
+                  "ind22-va-87",
+                  "ind22-va-88",
+                  "ind22-va-89",
+                  "ind22-va-90",
+                  "ind23-va-86",
+                  "ind23-va-87",
+                  "ind23-va-88",
+                  "ind23-va-89",
+                  "ind23-va-90",
+                  "ind24-va-86",
+                  "ind24-va-87",
+                  "ind24-va-88",
+                  "ind24-va-89",
+                  "ind24-va-90",
+                  "ind25-va-86",
+                  "ind25-va-87",
+                  "ind25-va-88",
+                  "ind25-va-89",
+                  "ind25-va-90",
+                  "ind26-va-86"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-para-jumbles-set-2",
+            "kind": "topicmock",
+            "title": "Para Jumbles — Set 2 — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 0,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 2,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2026 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind26-va-87": "IPMAT Indore 2026",
+              "ind26-va-88": "IPMAT Indore 2026",
+              "ind26-va-89": "IPMAT Indore 2026",
+              "ind26-va-90": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "ind26-va-87",
+                  "ind26-va-88",
+                  "ind26-va-89",
+                  "ind26-va-90"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-sentence-correction-set-1",
+            "kind": "topicmock",
+            "title": "Sentence Correction — Set 1 — 30 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Sentence Correction",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 2,
+              "topic": "Sentence Correction"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (6) · IPMAT Indore 2020 (3) · IPMAT Indore 2021 (3) · IPMAT Indore 2022 (4) · IPMAT Indore 2023 (5) · IPMAT Indore 2024 (5) · IPMAT Indore 2025 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025",
+            "sourceByQuestion": {
+              "ind19-va-79": "IPMAT Indore 2019",
+              "ind19-va-80": "IPMAT Indore 2019",
+              "ind19-va-81": "IPMAT Indore 2019",
+              "ind19-va-82": "IPMAT Indore 2019",
+              "ind19-va-83": "IPMAT Indore 2019",
+              "ind19-va-84": "IPMAT Indore 2019",
+              "ind20-va-43": "IPMAT Indore 2020",
+              "ind20-va-44": "IPMAT Indore 2020",
+              "ind20-va-45": "IPMAT Indore 2020",
+              "ind21-va-43": "IPMAT Indore 2021",
+              "ind21-va-44": "IPMAT Indore 2021",
+              "ind21-va-45": "IPMAT Indore 2021",
+              "ind22-va-65": "IPMAT Indore 2022",
+              "ind22-va-66": "IPMAT Indore 2022",
+              "ind22-va-67": "IPMAT Indore 2022",
+              "ind22-va-69": "IPMAT Indore 2022",
+              "ind23-va-65": "IPMAT Indore 2023",
+              "ind23-va-66": "IPMAT Indore 2023",
+              "ind23-va-67": "IPMAT Indore 2023",
+              "ind23-va-68": "IPMAT Indore 2023",
+              "ind23-va-69": "IPMAT Indore 2023",
+              "ind24-va-65": "IPMAT Indore 2024",
+              "ind24-va-66": "IPMAT Indore 2024",
+              "ind24-va-67": "IPMAT Indore 2024",
+              "ind24-va-68": "IPMAT Indore 2024",
+              "ind24-va-69": "IPMAT Indore 2024",
+              "ind25-va-65": "IPMAT Indore 2025",
+              "ind25-va-66": "IPMAT Indore 2025",
+              "ind25-va-67": "IPMAT Indore 2025",
+              "ind25-va-68": "IPMAT Indore 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sentence Correction",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-va-79",
+                  "ind19-va-80",
+                  "ind19-va-81",
+                  "ind19-va-82",
+                  "ind19-va-83",
+                  "ind19-va-84",
+                  "ind20-va-43",
+                  "ind20-va-44",
+                  "ind20-va-45",
+                  "ind21-va-43",
+                  "ind21-va-44",
+                  "ind21-va-45",
+                  "ind22-va-65",
+                  "ind22-va-66",
+                  "ind22-va-67",
+                  "ind22-va-69",
+                  "ind23-va-65",
+                  "ind23-va-66",
+                  "ind23-va-67",
+                  "ind23-va-68",
+                  "ind23-va-69",
+                  "ind24-va-65",
+                  "ind24-va-66",
+                  "ind24-va-67",
+                  "ind24-va-68",
+                  "ind24-va-69",
+                  "ind25-va-65",
+                  "ind25-va-66",
+                  "ind25-va-67",
+                  "ind25-va-68"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-sentence-correction-set-2",
+            "kind": "topicmock",
+            "title": "Sentence Correction — Set 2 — 6 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Sentence Correction",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 2,
+              "topic": "Sentence Correction"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2025 (1) · IPMAT Indore 2026 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind25-va-69": "IPMAT Indore 2025",
+              "ind26-va-65": "IPMAT Indore 2026",
+              "ind26-va-66": "IPMAT Indore 2026",
+              "ind26-va-67": "IPMAT Indore 2026",
+              "ind26-va-68": "IPMAT Indore 2026",
+              "ind26-va-69": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sentence Correction",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "ind25-va-69",
+                  "ind26-va-65",
+                  "ind26-va-66",
+                  "ind26-va-67",
+                  "ind26-va-68",
+                  "ind26-va-69"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-grammar-usage",
+            "kind": "topicmock",
+            "title": "Grammar & Usage — 1 previous-year question",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Grammar & Usage",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Grammar & Usage"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2023 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2023",
+            "sourceByQuestion": {
+              "ind23-va-64": "IPMAT Indore 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Grammar & Usage",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "ind23-va-64"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-sentence-completion",
+            "kind": "topicmock",
+            "title": "Sentence Completion — 13 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Sentence Completion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sentence Completion"
+            },
+            "durationMin": 20,
+            "questionCount": 13,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2025 (7) · IPMAT Indore 2026 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind25-va-58": "IPMAT Indore 2025",
+              "ind25-va-59": "IPMAT Indore 2025",
+              "ind25-va-60": "IPMAT Indore 2025",
+              "ind25-va-61": "IPMAT Indore 2025",
+              "ind25-va-62": "IPMAT Indore 2025",
+              "ind25-va-63": "IPMAT Indore 2025",
+              "ind25-va-64": "IPMAT Indore 2025",
+              "ind26-va-74": "IPMAT Indore 2026",
+              "ind26-va-75": "IPMAT Indore 2026",
+              "ind26-va-76": "IPMAT Indore 2026",
+              "ind26-va-77": "IPMAT Indore 2026",
+              "ind26-va-78": "IPMAT Indore 2026",
+              "ind26-va-79": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sentence Completion",
+                "qtype": "mixed",
+                "count": 13,
+                "questionIds": [
+                  "ind25-va-58",
+                  "ind25-va-59",
+                  "ind25-va-60",
+                  "ind25-va-61",
+                  "ind25-va-62",
+                  "ind25-va-63",
+                  "ind25-va-64",
+                  "ind26-va-74",
+                  "ind26-va-75",
+                  "ind26-va-76",
+                  "ind26-va-77",
+                  "ind26-va-78",
+                  "ind26-va-79"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-indore-paragraph-completion",
+            "kind": "topicmock",
+            "title": "Paragraph Completion — 27 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Paragraph Completion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Paragraph Completion"
+            },
+            "durationMin": 40,
+            "questionCount": 27,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (3) · IPMAT Indore 2020 (2) · IPMAT Indore 2021 (2) · IPMAT Indore 2022 (4) · IPMAT Indore 2023 (4) · IPMAT Indore 2024 (4) · IPMAT Indore 2025 (4) · IPMAT Indore 2026 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind19-va-85": "IPMAT Indore 2019",
+              "ind19-va-86": "IPMAT Indore 2019",
+              "ind19-va-87": "IPMAT Indore 2019",
+              "ind20-va-46": "IPMAT Indore 2020",
+              "ind20-va-47": "IPMAT Indore 2020",
+              "ind21-va-46": "IPMAT Indore 2021",
+              "ind21-va-47": "IPMAT Indore 2021",
+              "ind22-va-70": "IPMAT Indore 2022",
+              "ind22-va-71": "IPMAT Indore 2022",
+              "ind22-va-72": "IPMAT Indore 2022",
+              "ind22-va-73": "IPMAT Indore 2022",
+              "ind23-va-70": "IPMAT Indore 2023",
+              "ind23-va-71": "IPMAT Indore 2023",
+              "ind23-va-72": "IPMAT Indore 2023",
+              "ind23-va-73": "IPMAT Indore 2023",
+              "ind24-va-70": "IPMAT Indore 2024",
+              "ind24-va-71": "IPMAT Indore 2024",
+              "ind24-va-72": "IPMAT Indore 2024",
+              "ind24-va-73": "IPMAT Indore 2024",
+              "ind25-va-70": "IPMAT Indore 2025",
+              "ind25-va-71": "IPMAT Indore 2025",
+              "ind25-va-72": "IPMAT Indore 2025",
+              "ind25-va-73": "IPMAT Indore 2025",
+              "ind26-va-70": "IPMAT Indore 2026",
+              "ind26-va-71": "IPMAT Indore 2026",
+              "ind26-va-72": "IPMAT Indore 2026",
+              "ind26-va-73": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Paragraph Completion",
+                "qtype": "mixed",
+                "count": 27,
+                "questionIds": [
+                  "ind19-va-85",
+                  "ind19-va-86",
+                  "ind19-va-87",
+                  "ind20-va-46",
+                  "ind20-va-47",
+                  "ind21-va-46",
+                  "ind21-va-47",
+                  "ind22-va-70",
+                  "ind22-va-71",
+                  "ind22-va-72",
+                  "ind22-va-73",
+                  "ind23-va-70",
+                  "ind23-va-71",
+                  "ind23-va-72",
+                  "ind23-va-73",
+                  "ind24-va-70",
+                  "ind24-va-71",
+                  "ind24-va-72",
+                  "ind24-va-73",
+                  "ind25-va-70",
+                  "ind25-va-71",
+                  "ind25-va-72",
+                  "ind25-va-73",
+                  "ind26-va-70",
+                  "ind26-va-71",
+                  "ind26-va-72",
+                  "ind26-va-73"
+                ]
+              }
+            ]
+          }
+        ],
+        "rohtak": [
+          {
+            "id": "topic-mock-varc-rohtak-reading-comprehension",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — 18 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 27,
+            "questionCount": 18,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (14) · IPMAT Rohtak 2020 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-va-07": "IPMAT Rohtak 2019",
+              "roh19-va-08": "IPMAT Rohtak 2019",
+              "roh19-va-09": "IPMAT Rohtak 2019",
+              "roh19-va-10": "IPMAT Rohtak 2019",
+              "roh19-va-31": "IPMAT Rohtak 2019",
+              "roh19-va-32": "IPMAT Rohtak 2019",
+              "roh19-va-33": "IPMAT Rohtak 2019",
+              "roh19-va-34": "IPMAT Rohtak 2019",
+              "roh19-va-35": "IPMAT Rohtak 2019",
+              "roh19-va-36": "IPMAT Rohtak 2019",
+              "roh19-va-37": "IPMAT Rohtak 2019",
+              "roh19-va-38": "IPMAT Rohtak 2019",
+              "roh19-va-39": "IPMAT Rohtak 2019",
+              "roh19-va-40": "IPMAT Rohtak 2019",
+              "roh20-va-14": "IPMAT Rohtak 2020",
+              "roh20-va-15": "IPMAT Rohtak 2020",
+              "roh20-va-16": "IPMAT Rohtak 2020",
+              "roh20-va-17": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 18,
+                "questionIds": [
+                  "roh19-va-07",
+                  "roh19-va-08",
+                  "roh19-va-09",
+                  "roh19-va-10",
+                  "roh19-va-31",
+                  "roh19-va-32",
+                  "roh19-va-33",
+                  "roh19-va-34",
+                  "roh19-va-35",
+                  "roh19-va-36",
+                  "roh19-va-37",
+                  "roh19-va-38",
+                  "roh19-va-39",
+                  "roh19-va-40",
+                  "roh20-va-14",
+                  "roh20-va-15",
+                  "roh20-va-16",
+                  "roh20-va-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-rohtak-vocabulary",
+            "kind": "topicmock",
+            "title": "Vocabulary — 13 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Vocabulary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Vocabulary"
+            },
+            "durationMin": 20,
+            "questionCount": 13,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (8) · IPMAT Rohtak 2020 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-va-01": "IPMAT Rohtak 2019",
+              "roh19-va-02": "IPMAT Rohtak 2019",
+              "roh19-va-03": "IPMAT Rohtak 2019",
+              "roh19-va-04": "IPMAT Rohtak 2019",
+              "roh19-va-05": "IPMAT Rohtak 2019",
+              "roh19-va-06": "IPMAT Rohtak 2019",
+              "roh19-va-29": "IPMAT Rohtak 2019",
+              "roh19-va-30": "IPMAT Rohtak 2019",
+              "roh20-va-03": "IPMAT Rohtak 2020",
+              "roh20-va-04": "IPMAT Rohtak 2020",
+              "roh20-va-18": "IPMAT Rohtak 2020",
+              "roh20-va-19": "IPMAT Rohtak 2020",
+              "roh20-va-20": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Vocabulary",
+                "qtype": "mixed",
+                "count": 13,
+                "questionIds": [
+                  "roh19-va-01",
+                  "roh19-va-02",
+                  "roh19-va-03",
+                  "roh19-va-04",
+                  "roh19-va-05",
+                  "roh19-va-06",
+                  "roh19-va-29",
+                  "roh19-va-30",
+                  "roh20-va-03",
+                  "roh20-va-04",
+                  "roh20-va-18",
+                  "roh20-va-19",
+                  "roh20-va-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-rohtak-idioms-phrases",
+            "kind": "topicmock",
+            "title": "Idioms & Phrases — 2 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Idioms & Phrases",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Idioms & Phrases"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-va-19": "IPMAT Rohtak 2019",
+              "roh19-va-20": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Idioms & Phrases",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "roh19-va-19",
+                  "roh19-va-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-rohtak-para-jumbles",
+            "kind": "topicmock",
+            "title": "Para Jumbles — 5 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-va-14": "IPMAT Rohtak 2019",
+              "roh19-va-15": "IPMAT Rohtak 2019",
+              "roh19-va-16": "IPMAT Rohtak 2019",
+              "roh20-va-07": "IPMAT Rohtak 2020",
+              "roh20-va-08": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "roh19-va-14",
+                  "roh19-va-15",
+                  "roh19-va-16",
+                  "roh20-va-07",
+                  "roh20-va-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-rohtak-grammar-usage",
+            "kind": "topicmock",
+            "title": "Grammar & Usage — 12 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Grammar & Usage",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Grammar & Usage"
+            },
+            "durationMin": 18,
+            "questionCount": 12,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (6) · IPMAT Rohtak 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-va-21": "IPMAT Rohtak 2019",
+              "roh19-va-22": "IPMAT Rohtak 2019",
+              "roh19-va-25": "IPMAT Rohtak 2019",
+              "roh19-va-26": "IPMAT Rohtak 2019",
+              "roh19-va-27": "IPMAT Rohtak 2019",
+              "roh19-va-28": "IPMAT Rohtak 2019",
+              "roh20-va-05": "IPMAT Rohtak 2020",
+              "roh20-va-06": "IPMAT Rohtak 2020",
+              "roh20-va-09": "IPMAT Rohtak 2020",
+              "roh20-va-10": "IPMAT Rohtak 2020",
+              "roh20-va-12": "IPMAT Rohtak 2020",
+              "roh20-va-13": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Grammar & Usage",
+                "qtype": "mixed",
+                "count": 12,
+                "questionIds": [
+                  "roh19-va-21",
+                  "roh19-va-22",
+                  "roh19-va-25",
+                  "roh19-va-26",
+                  "roh19-va-27",
+                  "roh19-va-28",
+                  "roh20-va-05",
+                  "roh20-va-06",
+                  "roh20-va-09",
+                  "roh20-va-10",
+                  "roh20-va-12",
+                  "roh20-va-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-rohtak-sentence-completion",
+            "kind": "topicmock",
+            "title": "Sentence Completion — 3 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Sentence Completion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sentence Completion"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-va-11": "IPMAT Rohtak 2019",
+              "roh19-va-12": "IPMAT Rohtak 2019",
+              "roh19-va-13": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sentence Completion",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "roh19-va-11",
+                  "roh19-va-12",
+                  "roh19-va-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-rohtak-critical-reasoning",
+            "kind": "topicmock",
+            "title": "Critical Reasoning — 3 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Critical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Critical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2) · IPMAT Rohtak 2020 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-va-23": "IPMAT Rohtak 2019",
+              "roh19-va-24": "IPMAT Rohtak 2019",
+              "roh20-va-11": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Critical Reasoning",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "roh19-va-23",
+                  "roh19-va-24",
+                  "roh20-va-11"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lrdi": {
+        "indore": [
+          {
+            "id": "topic-mock-lrdi-indore-logical-reasoning",
+            "kind": "topicmock",
+            "title": "Logical Reasoning — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Logical Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 1,
+              "topic": "Logical Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2022",
+            "sourceByQuestion": {
+              "ind22-mc-41": "IPMAT Indore 2022",
+              "ind22-mc-42": "IPMAT Indore 2022",
+              "ind22-mc-43": "IPMAT Indore 2022",
+              "ind22-mc-44": "IPMAT Indore 2022",
+              "ind22-mc-45": "IPMAT Indore 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Logical Reasoning",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "ind22-mc-41",
+                  "ind22-mc-42",
+                  "ind22-mc-43",
+                  "ind22-mc-44",
+                  "ind22-mc-45"
+                ]
+              }
+            ]
+          }
+        ],
+        "rohtak": [
+          {
+            "id": "topic-mock-lrdi-rohtak-analogy",
+            "kind": "topicmock",
+            "title": "Analogy — 7 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Analogy",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Analogy"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (4) · IPMAT Rohtak 2020 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-02": "IPMAT Rohtak 2019",
+              "roh19-lr-03": "IPMAT Rohtak 2019",
+              "roh19-va-17": "IPMAT Rohtak 2019",
+              "roh19-va-18": "IPMAT Rohtak 2019",
+              "roh20-lr-15": "IPMAT Rohtak 2020",
+              "roh20-va-01": "IPMAT Rohtak 2020",
+              "roh20-va-02": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Analogy",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "roh19-lr-02",
+                  "roh19-lr-03",
+                  "roh19-va-17",
+                  "roh19-va-18",
+                  "roh20-lr-15",
+                  "roh20-va-01",
+                  "roh20-va-02"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-arrangements",
+            "kind": "topicmock",
+            "title": "Arrangements — 9 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Arrangements",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Arrangements"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (6).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-07": "IPMAT Rohtak 2019",
+              "roh19-lr-08": "IPMAT Rohtak 2019",
+              "roh19-lr-09": "IPMAT Rohtak 2019",
+              "roh20-lr-01": "IPMAT Rohtak 2020",
+              "roh20-lr-02": "IPMAT Rohtak 2020",
+              "roh20-lr-11": "IPMAT Rohtak 2020",
+              "roh20-lr-12": "IPMAT Rohtak 2020",
+              "roh20-lr-18": "IPMAT Rohtak 2020",
+              "roh20-lr-19": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Arrangements",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "roh19-lr-07",
+                  "roh19-lr-08",
+                  "roh19-lr-09",
+                  "roh20-lr-01",
+                  "roh20-lr-02",
+                  "roh20-lr-11",
+                  "roh20-lr-12",
+                  "roh20-lr-18",
+                  "roh20-lr-19"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-series-sequences",
+            "kind": "topicmock",
+            "title": "Series & Sequences — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Series & Sequences",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Series & Sequences"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-qa-11": "IPMAT Rohtak 2019",
+              "roh19-lr-17": "IPMAT Rohtak 2019",
+              "roh19-lr-18": "IPMAT Rohtak 2019",
+              "roh20-lr-10": "IPMAT Rohtak 2020",
+              "roh20-lr-13": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Series & Sequences",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "roh19-qa-11",
+                  "roh19-lr-17",
+                  "roh19-lr-18",
+                  "roh20-lr-10",
+                  "roh20-lr-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-coding-decoding",
+            "kind": "topicmock",
+            "title": "Coding & Decoding — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Coding & Decoding",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Coding & Decoding"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-12": "IPMAT Rohtak 2019",
+              "roh19-lr-13": "IPMAT Rohtak 2019",
+              "roh19-lr-31": "IPMAT Rohtak 2019",
+              "roh20-lr-05": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Coding & Decoding",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "roh19-lr-12",
+                  "roh19-lr-13",
+                  "roh19-lr-31",
+                  "roh20-lr-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-blood-relations",
+            "kind": "topicmock",
+            "title": "Blood Relations — 3 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Blood Relations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Blood Relations"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-01": "IPMAT Rohtak 2019",
+              "roh20-lr-03": "IPMAT Rohtak 2020",
+              "roh20-lr-14": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Blood Relations",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "roh19-lr-01",
+                  "roh20-lr-03",
+                  "roh20-lr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-statement-conclusion",
+            "kind": "topicmock",
+            "title": "Statement & Conclusion — 9 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Statement & Conclusion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Statement & Conclusion"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (7) · IPMAT Rohtak 2020 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-04": "IPMAT Rohtak 2019",
+              "roh19-lr-05": "IPMAT Rohtak 2019",
+              "roh19-lr-06": "IPMAT Rohtak 2019",
+              "roh19-lr-14": "IPMAT Rohtak 2019",
+              "roh19-lr-15": "IPMAT Rohtak 2019",
+              "roh19-lr-19": "IPMAT Rohtak 2019",
+              "roh19-lr-20": "IPMAT Rohtak 2019",
+              "roh20-lr-16": "IPMAT Rohtak 2020",
+              "roh20-lr-17": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Statement & Conclusion",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "roh19-lr-04",
+                  "roh19-lr-05",
+                  "roh19-lr-06",
+                  "roh19-lr-14",
+                  "roh19-lr-15",
+                  "roh19-lr-19",
+                  "roh19-lr-20",
+                  "roh20-lr-16",
+                  "roh20-lr-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-syllogism",
+            "kind": "topicmock",
+            "title": "Syllogism — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Syllogism",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Syllogism"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-28": "IPMAT Rohtak 2019",
+              "roh20-lr-07": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Syllogism",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "roh19-lr-28",
+                  "roh20-lr-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-ranking-directions",
+            "kind": "topicmock",
+            "title": "Ranking & Directions — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Ranking & Directions",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ranking & Directions"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2) · IPMAT Rohtak 2020 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-lr-16": "IPMAT Rohtak 2019",
+              "roh19-lr-29": "IPMAT Rohtak 2019",
+              "roh20-lr-06": "IPMAT Rohtak 2020",
+              "roh20-lr-09": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ranking & Directions",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "roh19-lr-16",
+                  "roh19-lr-29",
+                  "roh20-lr-06",
+                  "roh20-lr-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-data-sufficiency",
+            "kind": "topicmock",
+            "title": "Data Sufficiency — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Data Sufficiency",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Data Sufficiency"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-lr-10": "IPMAT Rohtak 2019",
+              "roh19-lr-30": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Sufficiency",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "roh19-lr-10",
+                  "roh19-lr-30"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-input-output",
+            "kind": "topicmock",
+            "title": "Input & Output — 3 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Input & Output",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Input & Output"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-lr-21": "IPMAT Rohtak 2019",
+              "roh19-lr-22": "IPMAT Rohtak 2019",
+              "roh19-lr-23": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Input & Output",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "roh19-lr-21",
+                  "roh19-lr-22",
+                  "roh19-lr-23"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-dice-cubes",
+            "kind": "topicmock",
+            "title": "Dice & Cubes — 1 previous-year question",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Dice & Cubes",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Dice & Cubes"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2020 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh20-lr-04": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Dice & Cubes",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "roh20-lr-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-mathematical-operations",
+            "kind": "topicmock",
+            "title": "Mathematical Operations — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Mathematical Operations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mathematical Operations"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-qa-23": "IPMAT Rohtak 2019",
+              "roh20-lr-20": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mathematical Operations",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "roh19-qa-23",
+                  "roh20-lr-20"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-rohtak-mixed-reasoning",
+            "kind": "topicmock",
+            "title": "Mixed Reasoning — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Mixed Reasoning",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mixed Reasoning"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019",
+            "sourceByQuestion": {
+              "roh19-qa-30": "IPMAT Rohtak 2019",
+              "roh19-lr-24": "IPMAT Rohtak 2019"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mixed Reasoning",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "roh19-qa-30",
+                  "roh19-lr-24"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "indore": [
+          {
+            "id": "topic-mock-data-indore-data-interpretation-set-1",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 1 — 30 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 1,
+              "parts": 2,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (5) · IPMAT Indore 2020 (5) · IPMAT Indore 2021 (5) · IPMAT Indore 2023 (5) · IPMAT Indore 2024 (5) · IPMAT Indore 2025 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025",
+            "sourceByQuestion": {
+              "ind19-mc-56": "IPMAT Indore 2019",
+              "ind19-mc-57": "IPMAT Indore 2019",
+              "ind19-mc-58": "IPMAT Indore 2019",
+              "ind19-mc-59": "IPMAT Indore 2019",
+              "ind19-mc-60": "IPMAT Indore 2019",
+              "ind20-mc-26": "IPMAT Indore 2020",
+              "ind20-mc-27": "IPMAT Indore 2020",
+              "ind20-mc-28": "IPMAT Indore 2020",
+              "ind20-mc-29": "IPMAT Indore 2020",
+              "ind20-mc-30": "IPMAT Indore 2020",
+              "ind21-mc-26": "IPMAT Indore 2021",
+              "ind21-mc-27": "IPMAT Indore 2021",
+              "ind21-mc-28": "IPMAT Indore 2021",
+              "ind21-mc-29": "IPMAT Indore 2021",
+              "ind21-mc-30": "IPMAT Indore 2021",
+              "ind23-mc-41": "IPMAT Indore 2023",
+              "ind23-mc-42": "IPMAT Indore 2023",
+              "ind23-mc-43": "IPMAT Indore 2023",
+              "ind23-mc-44": "IPMAT Indore 2023",
+              "ind23-mc-45": "IPMAT Indore 2023",
+              "ind24-mc-41": "IPMAT Indore 2024",
+              "ind24-mc-42": "IPMAT Indore 2024",
+              "ind24-mc-43": "IPMAT Indore 2024",
+              "ind24-mc-44": "IPMAT Indore 2024",
+              "ind24-mc-45": "IPMAT Indore 2024",
+              "ind25-sa-02": "IPMAT Indore 2025",
+              "ind25-sa-08": "IPMAT Indore 2025",
+              "ind25-sa-12": "IPMAT Indore 2025",
+              "ind25-mc-41": "IPMAT Indore 2025",
+              "ind25-mc-42": "IPMAT Indore 2025"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "ind19-mc-56",
+                  "ind19-mc-57",
+                  "ind19-mc-58",
+                  "ind19-mc-59",
+                  "ind19-mc-60",
+                  "ind20-mc-26",
+                  "ind20-mc-27",
+                  "ind20-mc-28",
+                  "ind20-mc-29",
+                  "ind20-mc-30",
+                  "ind21-mc-26",
+                  "ind21-mc-27",
+                  "ind21-mc-28",
+                  "ind21-mc-29",
+                  "ind21-mc-30",
+                  "ind23-mc-41",
+                  "ind23-mc-42",
+                  "ind23-mc-43",
+                  "ind23-mc-44",
+                  "ind23-mc-45",
+                  "ind24-mc-41",
+                  "ind24-mc-42",
+                  "ind24-mc-43",
+                  "ind24-mc-44",
+                  "ind24-mc-45",
+                  "ind25-sa-02",
+                  "ind25-sa-08",
+                  "ind25-sa-12",
+                  "ind25-mc-41",
+                  "ind25-mc-42"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-indore-data-interpretation-set-2",
+            "kind": "topicmock",
+            "title": "Data Interpretation — Set 2 — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Data Interpretation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "indore",
+              "part": 2,
+              "parts": 2,
+              "topic": "Data Interpretation"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Indore 2025 (3) · IPMAT Indore 2026 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Indore 2025, IPMAT Indore 2026",
+            "sourceByQuestion": {
+              "ind25-mc-43": "IPMAT Indore 2025",
+              "ind25-mc-44": "IPMAT Indore 2025",
+              "ind25-mc-45": "IPMAT Indore 2025",
+              "ind26-di-41": "IPMAT Indore 2026",
+              "ind26-di-42": "IPMAT Indore 2026",
+              "ind26-di-43": "IPMAT Indore 2026",
+              "ind26-di-44": "IPMAT Indore 2026",
+              "ind26-di-45": "IPMAT Indore 2026"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Interpretation",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "ind25-mc-43",
+                  "ind25-mc-44",
+                  "ind25-mc-45",
+                  "ind26-di-41",
+                  "ind26-di-42",
+                  "ind26-di-43",
+                  "ind26-di-44",
+                  "ind26-di-45"
+                ]
+              }
+            ]
+          }
+        ]
       }
     },
     "sections": [
@@ -94290,6 +97831,26 @@ window.ORBIT_MOCK_DATA = {
       {
         "id": "algebra",
         "label": "Algebra"
+      },
+      {
+        "id": "geometry",
+        "label": "Geometry"
+      },
+      {
+        "id": "numbers",
+        "label": "Number System & Counting"
+      },
+      {
+        "id": "varc",
+        "label": "Verbal Ability"
+      },
+      {
+        "id": "lrdi",
+        "label": "Logical Reasoning"
+      },
+      {
+        "id": "data",
+        "label": "Data Interpretation"
       }
     ],
     "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. Indore and Rohtak are kept apart because they are different exams; a topic with more than 30 questions is split into numbered sets. A question that genuinely needs two topics appears in both. No JIPMAT, IIM Bangalore or IIM Kozhikode previous-year papers are held here, so none are claimed."
