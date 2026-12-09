@@ -24946,7 +24946,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-04": {
       "topic": "Functions",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "Suppose a real-valued function obeys f(x + y) = f(x)f(y) identically in x and y. You are told one value of it.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(5) = 243, what is f(-10)?",
       "options": [
         "1/59049",
@@ -24955,7 +24955,7 @@ window.ORBIT_MOCK_DATA = {
         "-1/59049"
       ],
       "answer": 0,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f0f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
       "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
       "trap": "f(-10) is 1/59049, not -243 or a sign change.",
       "id": "ind1-mcq-04",
@@ -24967,7 +24967,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-05": {
       "topic": "Inequalities",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A polynomial inequality contains one squared factor; count the integer solutions in the stated range.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 5) < 0?",
       "options": [
         "9",
@@ -24989,17 +24989,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "5 people are to be seated in a row of 3 seats, one to a seat. 3 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "5 people are to be seated in a row of 5 seats, one to a seat. 3 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
         "120",
         "108",
         "36",
-        "6"
+        "48"
       ],
       "answer": 2,
-      "explanation": "Tie the 3 together into one block. The block and the other 2 people make 3 objects (the -2 spare seats are empty and are not objects), which can be ordered in 3! = 6 ways, and the 3 inside the block can be ordered in 3! = 6 ways. The product is 36.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 6 forgets the order inside the block.",
+      "explanation": "Tie the 3 together into one block. A block of 3 consecutive seats can begin at any of the 5 - 3 + 1 = 3 positions in the row, and inside the block the 3 people can be ordered in 3! = 6 ways, giving 3 x 6 = 18 ways to place the block. The remaining 2 people then take distinct seats from the 2 left outside the block, which they can do in P(2, 2) = 2 ways. The product is 36. With 5 seats exactly filled the same sum collapses to 36 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 36, which is right only when every seat is taken.",
       "id": "ind1-mcq-06",
       "tags": [
         "Permutations & Combinations"
@@ -25010,17 +25010,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "7 people are to be seated in a row of 5 seats, one to a seat. 3 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "7 people are to be seated in a row of 8 seats, one to a seat. 3 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "120",
+        "720",
         "5040",
-        "2160",
-        "720"
+        "12960",
+        "4320"
       ],
       "answer": 3,
-      "explanation": "Tie the 3 together into one block. The block and the other 4 people make 5 objects (the -2 spare seats are empty and are not objects), which can be ordered in 5! = 120 ways, and the 3 inside the block can be ordered in 3! = 6 ways. The product is 720.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 120 forgets the order inside the block.",
+      "explanation": "Tie the 3 together into one block. A block of 3 consecutive seats can begin at any of the 8 - 3 + 1 = 6 positions in the row, and inside the block the 3 people can be ordered in 3! = 6 ways, giving 6 x 6 = 36 ways to place the block. The remaining 4 people then take distinct seats from the 5 left outside the block, which they can do in P(5, 4) = 120 ways. The product is 4320. With 8 seats exactly filled the same sum collapses to 720 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 720, which is right only when every seat is taken.",
       "id": "ind1-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -25051,7 +25051,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-09": {
       "topic": "Probability",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nA bag holds exactly 5 red and 3 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
       "options": [
         "2/7",
@@ -25093,7 +25093,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-11": {
       "topic": "Statistics",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A small dataset has four distinct values, and the tallies for the two largest are missing.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 5, 4, x and y respectively, where x and y are unknown positive integers. The observations total 12 and their mean is exactly 2. What is x?",
       "options": [
         "2",
@@ -25198,7 +25198,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-16": {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A line segment has one endpoint on the x-axis and the other on the y-axis, as described.\n\nA chord of a circle cuts the x-axis at (8, 0) and the y-axis at (0, 15). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
       "options": [
         "17",
@@ -25219,7 +25219,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-17": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "An investor's holding is marked up, marked down and marked up again, each change computed on the value at that point.\n\nA sum of money is increased by 15%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "37% higher",
@@ -25240,7 +25240,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-18": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.\n\nA sum of money is increased by 25%, then decreased by 10%, then increased by 20%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "34% higher",
@@ -25346,17 +25346,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "9 people are to be seated in a row of 10 seats, one to a seat. 2 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "9 people are to be seated in a row of 10 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "40320",
+        "80640",
         "362880",
-        "161280",
-        "80640"
+        "1451520",
+        "725760"
       ],
       "answer": 3,
-      "explanation": "Tie the 2 together into one block. The block and the other 7 people make 8 objects (the 1 spare seats are empty and are not objects), which can be ordered in 8! = 40320 ways, and the 2 inside the block can be ordered in 2! = 2 ways. The product is 80640.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 40320 forgets the order inside the block.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 10 - 2 + 1 = 9 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 9 x 2 = 18 ways to place the block. The remaining 7 people then take distinct seats from the 8 left outside the block, which they can do in P(8, 7) = 40320 ways. The product is 725760. With 10 seats exactly filled the same sum collapses to 80640 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 80640, which is right only when every seat is taken.",
       "id": "ind1-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -25387,7 +25387,7 @@ window.ORBIT_MOCK_DATA = {
     "ind1-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "31% higher",
@@ -25409,7 +25409,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-26",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Reading the table, which plan leaves the most units actually usable?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25431,7 +25431,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-27",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "For E, what quantity survives wastage?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25453,7 +25453,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-28",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Taking all four rows together, what is the cost per usable unit, rounded UP to the next rupee?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25475,7 +25475,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-29",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Where is the largest total outlay, counting wasted stock at full price?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25497,7 +25497,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind1-mcq-30",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Which row throws away the most, in absolute units?",
       "passage": "The table gives a tailor's four cloth rolls.\n\nRoll | Cost per metre (Rs) | Metres bought | Metres rejected\nE | 320 | 45 | 5\nF | 260 | 60 | 4\nG | 410 | 30 | 2\nH | 290 | 52 | 8\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -25550,10 +25550,10 @@ window.ORBIT_MOCK_DATA = {
     },
     "ind1-sa-03": {
       "topic": "Number System",
-      "prompt": "The number 12^200 is written out in full and then divided by 11. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
-      "answerText": "1",
-      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 12 modulo 11 repeat every 1 steps, because 12^1 leaves remainder 1. Now reduce the exponent: 200 = 1 x 200 + 0, so 12^200 and 12^1 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 1.",
-      "shortcut": "Find the power of 12 that is 1 mod 11, then reduce the exponent mod that length.",
+      "prompt": "The number 3^200 is written out in full and then divided by 13. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "answerText": "9",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 3 modulo 13 repeat every 3 steps, because 3^3 leaves remainder 1. Now reduce the exponent: 200 = 3 x 66 + 2, so 3^200 and 3^2 have the same remainder. That remainder is 9. The cycle length is the whole question; once you have it the exponent shrinks to under 3.",
+      "shortcut": "Find the power of 3 that is 1 mod 13, then reduce the exponent mod that length.",
       "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
       "qtype": "sa",
       "difficulty": "Hard",
@@ -25598,38 +25598,22 @@ window.ORBIT_MOCK_DATA = {
     },
     "ind1-sa-06": {
       "topic": "Algebra — Logarithms",
-      "prompt": "If the logarithm to the base 2 of the quantity 4x equals 3, what is the value of x?",
-      "answerText": "2",
-      "explanation": "A logarithm is an exponent, so the statement unpacks as 4x = 2^3 = 8. Then x = 8/4 = 2. The step that catches people is that the argument is the whole product 4x, so dividing by 4 is part of undoing the logarithm rather than a second equation.",
-      "shortcut": "log_b(y) = m means y = b^m, and here y is the entire product 4x.",
-      "trap": "Answering 8, the value of 2^3, and stopping before dividing by 4.",
-      "difficulty": "Easy",
+      "prompt": "If the logarithm to the base 2 of the quantity 2x, minus the logarithm to the base 2 of 6, equals 2, what is the value of x?",
+      "answerText": "12",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(2x / 6) = 2. A logarithm is an exponent, so 2x / 6 = 2^2 = 4, giving 2x = 6 x 4 = 24 and x = 12. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 6 as a subtraction gives a different answer.",
+      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
+      "trap": "Unpacking the first logarithm on its own and then subtracting 6, which treats a difference of logs as a difference of arguments.",
+      "difficulty": "Moderate",
       "tags": [
         "Algebra — Logarithms",
-        "logarithms"
+        "logarithms",
+        "product rule"
       ],
       "id": "ind1-sa-06",
       "qtype": "sa",
       "section": "QA"
     },
     "ind1-sa-07": {
-      "topic": "Permutations & Combinations",
-      "prompt": "8 students are to be seated in a row of 8 chairs. A particular group of 3 students refuses to sit next to one another — that is, no two of the 3 may be adjacent. In how many ways can the seating be done?",
-      "answerText": "36000",
-      "explanation": "Count what is forbidden instead, because 'not adjacent' is a union of cases while 'together' is a single block. All 8 students can be seated in 8! = 40320 ways. To put the 3 together, tie them into one block: the block plus the other 5 students is 6 objects, arranged in 6! = 720 ways, and the 3 inside the block in 3! = 6 ways, giving 4320 forbidden seatings. The answer is 40320 - 4320 = 36000.",
-      "shortcut": "'Never adjacent' means all seatings minus the block-seatings.",
-      "trap": "Answering 4320, which counts exactly the seatings the question forbids.",
-      "difficulty": "Moderate",
-      "tags": [
-        "Permutations & Combinations",
-        "restrictions",
-        "complementary counting"
-      ],
-      "id": "ind1-sa-07",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind1-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Amit, Bela, Chirag, Divya and Esha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Amit lives exactly two floors above Chirag. Amit lives immediately above Bela. Divya lives exactly two floors above Amit.\n\nWhich floor does Amit live on?",
       "answerText": "3",
@@ -25643,11 +25627,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-amit",
-      "id": "ind1-sa-08",
+      "id": "ind1-sa-07",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-09": {
+    "ind1-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Amit, Bela, Chirag, Divya and Esha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Amit lives exactly two floors above Chirag. Amit lives immediately above Bela. Divya lives exactly two floors above Amit.\n\nHow many floors lie strictly between the floor Amit lives on and the floor Chirag lives on?",
       "answerText": "1",
@@ -25661,11 +25645,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-amit",
-      "id": "ind1-sa-09",
+      "id": "ind1-sa-08",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-10": {
+    "ind1-sa-09": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Amit, Bela, Chirag, Divya and Esha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Amit lives exactly two floors above Chirag. Amit lives immediately above Bela. Divya lives exactly two floors above Amit.\n\nWhat is the sum of the floor numbers of Amit and Chirag?",
       "answerText": "4",
@@ -25679,11 +25663,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-amit",
-      "id": "ind1-sa-10",
+      "id": "ind1-sa-09",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-11": {
+    "ind1-sa-10": {
       "topic": "Arithmetic — Speed, Time & Distance",
       "prompt": "A cyclist covers the first 60 km of a trip at 15 km/h and the next 60 km at 30 km/h. What is the average speed for the whole trip, in km/h?",
       "answerText": "20",
@@ -25695,11 +25679,11 @@ window.ORBIT_MOCK_DATA = {
         "Arithmetic — Speed, Time & Distance",
         "average speed"
       ],
-      "id": "ind1-sa-11",
+      "id": "ind1-sa-10",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-12": {
+    "ind1-sa-11": {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 5x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "23",
@@ -25712,28 +25696,11 @@ window.ORBIT_MOCK_DATA = {
         "roots",
         "sum and product"
       ],
-      "id": "ind1-sa-12",
+      "id": "ind1-sa-11",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind1-sa-13": {
-      "topic": "Matrices & Determinants",
-      "prompt": "A is the 2 x 2 matrix with first row (5, 1) and second row (2, 3). What is the determinant of 3A, where 3A means every entry of A multiplied by 3?",
-      "answerText": "117",
-      "explanation": "The determinant of A is 5 x 3 - 1 x 2 = 15 - 2 = 13. Multiplying every entry by 3 multiplies the determinant by 3^2 = 9, because each of the two products in the determinant picks up one 3 from each of its two entries. So the answer is 13 x 9 = 117. In general det(3A) = 3^n det(A) for an n x n matrix, and here n = 2.",
-      "shortcut": "det(kA) = k^n det(A), with n the order of the matrix.",
-      "trap": "Answering 39, which multiplies by 3 instead of 9.",
-      "difficulty": "Easy",
-      "tags": [
-        "Matrices & Determinants",
-        "determinant",
-        "scalar multiple"
-      ],
-      "id": "ind1-sa-13",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind1-sa-14": {
+    "ind1-sa-12": {
       "topic": "Matrices & Determinants",
       "prompt": "Let A be a 2x2 matrix with trace 36, and let B and C be 2x2 matrices such that BC = 5I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/10 + tr(A(BC)^2)/10^2 + tr(A(BC)^3)/10^3 + ...",
       "answerText": "72",
@@ -25745,21 +25712,58 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Matrices & Determinants"
       ],
+      "id": "ind1-sa-12",
+      "section": "QA"
+    },
+    "ind1-sa-13": {
+      "topic": "Arithmetic — Percentages",
+      "prompt": "The price of an article is increased by 100%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
+      "answerText": "50",
+      "explanation": "Percentages do not add, so the reduction is not 100%. Write the two moves as multipliers: the increase makes the price 1 + 100/100 = 2, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 1/2, giving d/100 = 1/2 and d = 50%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
+      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
+      "trap": "Answering 100%, which assumes the two percentages cancel by adding to zero.",
+      "difficulty": "Hard",
+      "tags": [
+        "Arithmetic — Percentages",
+        "percentages",
+        "reverse",
+        "multipliers"
+      ],
+      "id": "ind1-sa-13",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind1-sa-14": {
+      "topic": "Permutations & Combinations",
+      "prompt": "5 people are to be seated in a row of 5 chairs. A group of 3 of them will not sit in adjacent chairs, and no two members of the group may be adjacent to each other. In how many ways can the seating be done?",
+      "answerText": "12",
+      "explanation": "Build the row instead of correcting it. Seat the other 2 people first: 2! = 2 orders, which leave 3 gaps. The 3 members of the group must take 3 different gaps, one person per gap, which is C(3, 3) = 1 ways, and they can be ordered inside their gaps in 3! = 6 ways. The product is 12. Subtracting the single-block count gives 84 instead, and that is wrong for 3 >= 3: it leaves in every seating where exactly two of the group touch.",
+      "shortcut": "Seat the unrestricted people first, then place the restricted ones one per gap.",
+      "trap": "Subtracting 36 from 120 gives 84, which treats 'no two adjacent' as the complement of one block.",
+      "difficulty": "Hard",
+      "tags": [
+        "Permutations & Combinations",
+        "counting",
+        "seating",
+        "gaps"
+      ],
       "id": "ind1-sa-14",
+      "qtype": "sa",
       "section": "QA"
     },
     "ind1-sa-15": {
-      "topic": "Arithmetic — Averages",
-      "prompt": "The average of a list of 20 numbers is 60. One of the numbers in the list, which was 100, is replaced by 20 and no other number changes. What is the average of the list after the replacement?",
-      "answerText": "56",
-      "explanation": "The mean falls by the change in the number divided by the count, not by the change itself: 100 - 20 = 80, spread over 20 numbers, is a fall of 80/20 = 4. So the new average is 60 - 4 = 56. The long way agrees: the old total was 20 x 60 = 1200, the new total is 1120, and its average is 56.",
-      "shortcut": "Fall in mean = (fall in one number) / (number of observations).",
-      "trap": "Answering 80, the fall in the number, instead of the fall in the mean.",
-      "difficulty": "Easy",
+      "topic": "Number System",
+      "prompt": "How many integers from 75 to 350, both included, are not multiples of 4?",
+      "answerText": "207",
+      "explanation": "The range holds 350 - 75 + 1 = 276 integers. Counting the multiples by listing them is avoidable: the multiples of 4 up to 350 number floor(350/4) = 87, and those below 75 number floor((75 - 1)/4) = 18. The difference, 69, is the count inside the range, so the integers that are not multiples of 4 number 276 - 69 = 207.",
+      "shortcut": "Count the multiples inside a range as floor(hi/4) - floor((lo-1)/4); never multiply an average density by the width.",
+      "trap": "Counting floor((350 - 75 + 1)/4) = 69 instead, which ignores where the range starts.",
+      "difficulty": "Hard",
       "tags": [
-        "Arithmetic — Averages",
-        "averages",
-        "mean shift"
+        "Number System",
+        "counting",
+        "number system",
+        "dedup"
       ],
       "id": "ind1-sa-15",
       "qtype": "sa",
@@ -25905,13 +25909,13 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The author's main argument is that",
       "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
       "options": [
-        "automation will not eliminate work.",
+        "automation will not eliminate work, although it will move it around between sectors faster than the workers doing it can retrain.",
         "the claim that automation frees workers for better tasks fails because being automatable and being valuable are different properties.",
-        "machines have never actually replaced human workers.",
-        "care work should be better paid."
+        "machines have never actually replaced human workers, and the fear that they might has been repeated in every generation without ever coming true.",
+        "care work should be better paid, because the tasks that resist automation are exactly the ones the labour market has decided to value least."
       ],
       "answer": 1,
-      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is option B almost verbatim. “Automation will not eliminate work” is a claim the author makes in passing but it is not the argument. “Machines have never actually replaced human workers” is false and the passage says the clerk 'became a clerk doing a narrower job'. “Care work should be better paid” is an example the author uses, not the thesis.",
+      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is option B almost verbatim. “Automation will not eliminate work ...” is a claim the author makes in passing but it is not the argument. “Machines have never actually replaced human ...” is false and the passage says the clerk 'became a clerk doing a narrower job'. “Care work should be better paid ...” is an example the author uses, not the thesis.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -25993,13 +25997,13 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The tone of the passage is best described as",
       "passage": "The argument that machines will take the routine work and leave the interesting work to us has been made, in roughly its present form, for about two hundred years. It has been wrong for two hundred years, and the interesting question is not whether it is wrong now but why it keeps being made with such confidence.\n\nThe prediction's structure is always the same. Some set of tasks is identified as routine: arithmetic, filing, the drawing of standard contracts. It is observed that these tasks can be described precisely enough to be automated, and concluded that the people who did them will move up to tasks that cannot be described precisely - judgement, persuasion, care. The conclusion does not follow, and the reason is that the two halves of the sentence 'describe precisely enough to automate' and valuable enough to employ someone' are not the same property, and nothing makes them move together. Filing was routine and it was also, for a great many clerks, the whole of a career that paid for a house.\n\nThere is a second difficulty the prediction tends to skip. The tasks that survive automation are not automatically the tasks that pay. Care work is the standard example and always has been: it resists automation precisely because it is relational, and it is badly paid precisely because it is done mostly by women and mostly without an alternative buyer. A technological change that moves a workforce from filing to care has moved it upward in exactly the sense that matters least.\n\nNone of which means that nothing changes, and it would be a mistake to read this as a defence of the status quo. What changes, historically, is not the quantity of work but its distribution and its bargaining position. The clerk who lost a task to a machine in 1910 did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost. That is a real loss and it is invisible in the aggregate statistics that the prediction likes to cite, because employment in those statistics is counted in people rather than in leverage.\n\nThe useful question, then, is not what work will remain but who will be holding it when the price of the alternative falls. A society can automate a great deal and distribute the gain, or automate the same amount and concentrate it, and the technology cannot tell you which of those it is doing. That is decided somewhere else, in institutions that were built for the purpose and are therefore the actual subject of the debate.",
       "options": [
-        "alarmed",
-        "analytical and mildly sceptical",
-        "celebratory",
-        "resigned"
+        "alarmed at the pace of change and impatient with the people who keep insisting that nothing much is happening.",
+        "analytical and mildly sceptical about the confidence of the prediction.",
+        "celebratory about the productivity gains, and impatient with the pessimism of the people who study them.",
+        "resigned to a process that nobody in particular is steering and that will run its course whatever is written about it."
       ],
       "answer": 1,
-      "explanation": "The author dissects the structure of a recurring prediction, grants that things do change, and refuses the alarmist reading ('it would be a mistake to read this as a defence of the status quo'). The register is reasoned, with a persistent scepticism about the prediction's confidence. A and “resigned” are moods the passage explicitly declines. “Celebratory” is the opposite of the passage's stance.",
+      "explanation": "The author dissects the structure of a recurring prediction, grants that things do change, and refuses the alarmist reading ('it would be a mistake to read this as a defence of the status quo'). The register is reasoned, with a persistent scepticism about the prediction's confidence. A and “resigned to a process that nobody in particular is ...” are moods the passage explicitly declines. “Celebratory about the productivity gains ...” is the opposite of the passage's stance.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -28781,13 +28785,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Moderate",
       "prompt": "A geometric progression with positive common ratio has first term 4 and third term 36. Working from those two terms, what is its sixth term?",
       "options": [
-        "1.2",
-        "1.5",
-        "1.8",
-        "2.4"
+        "2916",
+        "324",
+        "8748",
+        "972"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Swap x with 1/x to get a second equation, then solve the pair for f.\nStep-by-Step Solution: Given 2f(x) + 3f(1/x) = 5x + 4/x. Replacing x by 1/x gives 3f(x) + 2f(1/x) = 5/x + 4x. Multiply the first by 3 and the second by 2, then subtract: 5f(1/x) = 15x + 12/x − (10/x + 8x) = 7x + 2/x, so f(1/x) = (7x + 2/x)/5. Write y = 1/x, so x = 1/y and f(y) = (7/y + 2y)/5. At y = 2: f(2) = (3.5 + 4)/5 = 7.5/5 = 1.5.\nShortcut: Once one of the two unknowns is isolated the other follows by changing variables.\nExam Trap: Substituting x = 2 into the original equation and treating f(1/2) as zero.",
+      "answer": 3,
+      "explanation": "The third term is ar^2 = 36, and the first is a = 4, so r^2 = 9 and r = 3. The sixth term is ar^5 = 4 x 3^5 = 972. The wrong answers come from multiplying by r twice more from the third term without counting which power is which.",
       "shortcut": "ar^2 to ar^5 is three multiplications by r, not two.",
       "trap": "Answering 324, which reaches the fifth term rather than the sixth.",
       "id": "ind2-mcq-02",
@@ -28802,13 +28806,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Moderate",
       "prompt": "What is the value of log to the base 2 of (8^2) minus log to the base 2 of (2^3)?",
       "options": [
-        "4",
-        "6",
-        "7",
-        "10"
+        "3",
+        "9",
+        "0",
+        "6"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Turn the logarithm inequality into a modulus inequality, then count integer squares.\nStep-by-Step Solution: log₂|x² − 7| ≤ 3 means 0 < |x² − 7| ≤ 8, i.e. −8 ≤ x² − 7 ≤ 8 with x² ≠ 7, so −1 ≤ x² ≤ 15 and x² ≠ 7. Since x² ≥ 0 this is 0 ≤ x² ≤ 15, x² ≠ 7. Integer squares in range are 0, 1, 4, 9 — none of them equals 7, so the base condition holds. x² = 0 gives x = 0 (one value); x² = 1, 4, 9 each give two integers, so 1 + 2 + 2 + 2 = 7.\nShortcut: Count x² values, not x values: 4 squares, one of which is 0.\nExam Trap: Forgetting that x = 0 is a single solution while every other square contributes two.",
+      "answer": 0,
+      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_2(8) = 2 x 3 = 6, because 2^3 = 8. The second term is exactly 3, because log_b(b^3) = 3. The difference is 6 - 3 = 3.",
       "shortcut": "A power inside a logarithm is a multiplier in front of it.",
       "trap": "Adding instead of subtracting gives 9.",
       "id": "ind2-mcq-03",
@@ -28820,7 +28824,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-04": {
       "topic": "Functions",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "Let f be a real-valued function defined for all reals with f(x + y) = f(x)f(y) for every x and y.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 16, what is f(-6)?",
       "options": [
         "-1/64",
@@ -28829,7 +28833,7 @@ window.ORBIT_MOCK_DATA = {
         "64"
       ],
       "answer": 1,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f0f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
       "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
       "trap": "f(-6) is 1/64, not -16 or a sign change.",
       "id": "ind2-mcq-04",
@@ -28841,16 +28845,16 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-05": {
       "topic": "Inequalities",
       "qtype": "mcq",
-      "difficulty": "hard",
-      "prompt": "Let A be a 2×2 matrix satisfying A² − 4A + 3I = O, where O is the zero matrix and I is the identity matrix. If A⁵ = pA + qI for scalar constants p and q, what is the value of p?",
+      "difficulty": "Hard",
+      "prompt": "Find how many integers lie in the interval below and satisfy the strict inequality given.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
       "options": [
         "4",
         "7",
         "5",
         "6"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Reduce the high power of A using the relation A² = 4A − 3I, and write the result as pA + qI.\nStep-by-Step Solution: A² = 4A − 3I. A³ = 4A² − 3A = 4(4A − 3I) − 3A = 13A − 12I. A⁴ = 13A² − 12A = 13(4A − 3I) − 12A = 40A − 39I. A⁵ = 40A² − 39A = 40(4A − 3I) − 39A = 121A − 120I. Matching coefficients gives p = 121 and q = −120.\nShortcut: The coefficients 1, 4, 13, 40, 121 follow aₙ₊₁ = 4aₙ − 3aₙ₋₁.\nExam Trap: Reading the answer as p + q = 1, which is a different question.",
+      "answer": 2,
+      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 2), and the product is strictly negative only when x < 2. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 2. The integers -3 to 1 number 5, and removing x = 3 leaves 5. Forgetting to remove the repeated root gives 5.",
       "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
       "trap": "5 forgets that the repeated root makes the product exactly zero.",
       "id": "ind2-mcq-05",
@@ -28863,17 +28867,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "5 people are to be seated in a row of 7 seats, one to a seat. 2 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "5 people are to be seated in a row of 7 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "24",
+        "48",
         "120",
-        "96",
-        "48"
+        "1440",
+        "720"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Count non-negative solutions with stars and bars, then subtract the cases that break the cap.\nStep-by-Step Solution: Give each student one book, then let yᵢ = xᵢ − 1, so y₁ + y₂ + y₃ = 7 with 0 ≤ yᵢ ≤ 4. Unrestricted solutions: C(9, 2) = 36. If one yᵢ ≥ 5 the remaining sum is 2, giving C(4, 2) = 6 solutions, and there are 3 choices of variable, so subtract 18. Two variables cannot both exceed 4 because 5 + 5 > 7. Answer = 36 − 18 = 18.\nShortcut: C(9,2) − 3·C(4,2) = 36 − 18.\nExam Trap: Forgetting that only one student can exceed the cap, and subtracting 3 × 6 twice.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 24 forgets the order inside the block.",
+      "answer": 3,
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 7 - 2 + 1 = 6 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 6 x 2 = 12 ways to place the block. The remaining 3 people then take distinct seats from the 5 left outside the block, which they can do in P(5, 3) = 60 ways. The product is 720. With 7 seats exactly filled the same sum collapses to 48 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 48, which is right only when every seat is taken.",
       "id": "ind2-mcq-06",
       "tags": [
         "Permutations & Combinations"
@@ -28884,17 +28888,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "6 people are to be seated in a row of 6 seats, one to a seat. 3 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "6 people are to be seated in a row of 6 seats, one to a seat. 3 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
         "144",
-        "24",
+        "156",
         "720",
         "432"
       ],
       "answer": 0,
-      "explanation": "Tie the 3 together into one block. The block and the other 3 people make 4 objects (the 0 spare seats are empty and are not objects), which can be ordered in 4! = 24 ways, and the 3 inside the block can be ordered in 3! = 6 ways. The product is 144.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 24 forgets the order inside the block.",
+      "explanation": "Tie the 3 together into one block. A block of 3 consecutive seats can begin at any of the 6 - 3 + 1 = 4 positions in the row, and inside the block the 3 people can be ordered in 3! = 6 ways, giving 4 x 6 = 24 ways to place the block. The remaining 3 people then take distinct seats from the 3 left outside the block, which they can do in P(3, 3) = 6 ways. The product is 144. With 6 seats exactly filled the same sum collapses to 144 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 144, which is right only when every seat is taken.",
       "id": "ind2-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -28907,13 +28911,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nThe probability that event A occurs is 1/2, and the probability that event B occurs is 1/3. The two events are independent. What is the probability that exactly one of them occurs?",
       "options": [
-        "7.2 hours",
-        "8.0 hours",
-        "9.2 hours",
-        "10.29 hours"
+        "3/2",
+        "1/2",
+        "1/6",
+        "5/6"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Add filling rates and subtract the emptying rate, working in tank-per-hour.\nStep-by-Step Solution: A fills at 1/12 per hour, B at 1/18, and C empties at 1/24 per hour. Net rate = 1/12 + 1/18 − 1/24 = 6/72 + 4/72 − 3/72 = 7/72 per hour. Time = 72/7 hours ≈ 10.29 hours.\nShortcut: The LCM of 12, 18 and 24 is 72, so the rates become 6/72, 4/72 and 3/72.\nExam Trap: Adding the emptying pipe's rate instead of subtracting it, which gives 72/13 ≈ 5.5 hours.",
+      "answer": 1,
+      "explanation": "'Exactly one' is A and not-B, or B and not-A, and the two cases are mutually exclusive so their probabilities add: 1/2 x (1 - 1/3) + (1 - 1/2) x 1/3 = 1/3 + 1/6 = 1/2. The probability that neither occurs is 1/3, and 1/2 + 0 adds up correctly with the two cases where both occur, 1/6, and neither, 1/3.",
       "shortcut": "'Exactly one' = one occurs and the other does not; add the two exclusive cases.",
       "trap": "Answering 5/6, which double-counts the case where both occur.",
       "id": "ind2-mcq-08",
@@ -28925,7 +28929,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-09": {
       "topic": "Probability",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A drawer contains socks of two colours and a handful is taken out at once.\n\nA bag holds exactly 4 red and 4 blue balls. 3 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
       "options": [
         "3/8",
@@ -28967,7 +28971,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-11": {
       "topic": "Statistics",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "Two entries in a frequency table have been erased, though the totals were kept.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 1, 3, x and y respectively, where x and y are unknown positive integers. The observations total 13 and their mean is exactly 3. What is x?",
       "options": [
         "4",
@@ -28989,17 +28993,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Number System",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the units digit of the number 5 raised to the power 24?",
+      "prompt": "What is the units digit of the number 3 raised to the power 40?",
       "options": [
-        "6",
-        "5",
-        "7",
-        "9"
+        "2",
+        "1",
+        "3",
+        "5"
       ],
       "answer": 1,
-      "explanation": "The units digits of powers of 5 repeat every 1: 5^1 ends in 5. Since 24 leaves remainder 0 on division by 1, 5^24 ends in the same digit as 5^1, which is 5.",
+      "explanation": "The units digits of powers of 3 repeat every 4: 3^1 ends in 3, 3^2 ends in 9, 3^3 ends in 7, 3^4 ends in 1. Since 40 leaves remainder 0 on division by 4, 3^40 ends in the same digit as 3^4, which is 1.",
       "shortcut": "Reduce the exponent modulo the cycle length, which is 4 for most bases.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 1.",
+      "trap": "Reducing the exponent modulo 10 rather than modulo 4.",
       "id": "ind2-mcq-12",
       "tags": [
         "Number System"
@@ -29072,7 +29076,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-16": {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A thread is stretched between a point on the x-axis and a point on the y-axis.\n\nA chord of a circle cuts the x-axis at (5, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
       "options": [
         "19",
@@ -29093,7 +29097,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-17": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A fund revalues a portfolio in three steps; every step applies to the balance carried into it.\n\nA sum of money is increased by 10%, then decreased by 25%, then increased by 60%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "34% higher",
@@ -29114,7 +29118,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-18": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 25%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "30% higher",
@@ -29220,17 +29224,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. 2 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "7 people are to be seated in a row of 11 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
+        "302400",
         "1440",
-        "720",
         "5040",
-        "2880"
+        "604800"
       ],
       "answer": 0,
-      "explanation": "Tie the 2 together into one block. The block and the other 5 people make 6 objects (the 4 spare seats are empty and are not objects), which can be ordered in 6! = 720 ways, and the 2 inside the block can be ordered in 2! = 2 ways. The product is 1440.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 720 forgets the order inside the block.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 11 - 2 + 1 = 10 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 10 x 2 = 20 ways to place the block. The remaining 5 people then take distinct seats from the 9 left outside the block, which they can do in P(9, 5) = 15120 ways. The product is 302400. With 11 seats exactly filled the same sum collapses to 1440 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 1440, which is right only when every seat is taken.",
       "id": "ind2-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -29261,7 +29265,7 @@ window.ORBIT_MOCK_DATA = {
     "ind2-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.\n\nA sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "12% higher",
@@ -29283,7 +29287,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-26",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Which of the four rows yields the highest usable quantity?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29293,7 +29297,7 @@ window.ORBIT_MOCK_DATA = {
         "J"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Reconstruct the six results from the points table, then use the goal tallies to pin the scoreline.\nStep-by-Step Solution: A has 7 points from 2 wins and 1 draw, and D has 2 points from 2 draws and 1 loss. Since A drew with D, D's other draw must be with B (C has no draws), so A beat B and C, B drew with D, B beat C, and C beat D. A conceded exactly 1 goal in three matches and beat B and C; D scored exactly 2 goals in three matches and lost to C. If A vs D had been 0–0 then D's two goals would have to come entirely against B, making B–D 2–2; but then D's goals against B are 2, leaving none for A, and A would have conceded its single goal against B or C, which contradicts D's tally of 2. D's two goals split as 1 against A and 1 against B, so A vs D finished 1–1 and B vs D finished 1–1.\nShortcut: A conceded exactly one goal in the whole tournament and the only drawn match it played was against D.\nExam Trap: Assuming a draw must be goalless and answering 0–0.",
+      "explanation": "Usable units are bought minus wasted. J has 200 - 10 = 190, K has 150 - 6 = 144, L has 175 - 14 = 161, M has 120 - 5 = 115. The largest is J.",
       "tags": [
         "Data Interpretation"
       ],
@@ -29305,7 +29309,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-27",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "In the case of J, how much of the quantity bought can actually be used?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29327,7 +29331,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-28",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "If the whole outlay is spread over the units that are usable, the cost per usable unit is what, rounded UP?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29349,7 +29353,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-29",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Which row accounts for the biggest single outlay?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29371,7 +29375,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind2-mcq-30",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Ranked by absolute wastage, which row loses the most?",
       "passage": "The table gives a bakery's four flour sacks.\n\nSack | Cost per kg (Rs) | Kg received | Kg lost\nJ | 48 | 200 | 10\nK | 62 | 150 | 6\nL | 55 | 175 | 14\nM | 70 | 120 | 5\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -29393,7 +29397,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Arithmetic — Percentages",
       "prompt": "A shopkeeper marks a shirt at Rs 1600. During a sale he raises the marked price by 20% and then, on the raised price, offers a 50% discount. What does a customer finally pay, in rupees?",
       "answerText": "960",
-      "explanation": "Key Concept: Clear the fractions and complete the product to use the divisor-counting trick.\nStep-by-Step Solution: 36(x + y) = xy rearranges to xy − 36x − 36y = 0. Adding 36² gives (x − 36)(y − 36) = 1296. Since 1296 = 2⁴·3⁴, it has (4 + 1)(4 + 1) = 25 divisors. Positive x and y force x > 36 and y > 36, so each divisor d of 1296 gives the pair x = 36 + d, y = 36 + 1296/d. The condition x ≤ y keeps one member of each divisor pair; as 1296 is a perfect square the pairs number (25 + 1)/2 = 13.\nShortcut: Number of solutions to 1/x + 1/y = 1/n with x ≤ y is ⌈d(n²)/2⌉.\nExam Trap: Counting all 25 divisors, which double-counts each (x, y) with its mirror image.",
+      "explanation": "The two changes act on different bases, so they do not simply cancel. Raising Rs 1600 by 20% gives 1600 x 120/100 = 1920. The 50% discount applies to 1920, not to 1600: 1920 x 50/100 = 960. The equivalent single multiplier is (120/100) x (50/100) = 3/5, so the sale price differs from the marked price by Rs -640.",
       "shortcut": "Two successive changes multiply: (120) x (50) / 10000.",
       "trap": "Taking the 50% discount on Rs 1600 instead of on 1920, which gives 800.",
       "difficulty": "Easy",
@@ -29410,7 +29414,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Algebra — Linear Equations",
       "prompt": "2 pens and 2 notebooks cost Rs 44 together. 3 pens and 6 notebooks cost Rs 108 together. What is the price of one pen, in rupees?",
       "answerText": "8",
-      "explanation": "Key Concept: Use the symmetric power identity for the sum of cubes of the roots.\nStep-by-Step Solution: For x³ − 3x² − 4x + 2: α + β + γ = 3, αβ + βγ + γα = −4 and αβγ = −2. α³ + β³ + γ³ = (α + β + γ)³ − 3(α + β + γ)(αβ + βγ + γα) + 3αβγ = 27 − 3(3)(−4) + 3(−2) = 27 + 36 − 6 = 57.\nShortcut: Write the three Vieta values down first; the identity then needs no expansion.\nExam Trap: Sign errors on the middle term — the product (sum)(sum of pairs) is negative, so it adds.",
+      "explanation": "Call the pen price x and the notebook price y: 2x + 2y = 44 and 3x + 6y = 108. Multiplying the first by 6 and the second by 2 makes the y-terms equal, and subtracting leaves (12 - 6)x = 264 - 216, so 6x = 48 and x = 8. A notebook is then 14, and both statements check: 2 x 8 + 2 x 14 = 44.",
       "shortcut": "Equalise one coefficient across the two equations, then subtract.",
       "trap": "Solving for the notebook and reporting 14, the other price.",
       "difficulty": "Easy",
@@ -29424,10 +29428,10 @@ window.ORBIT_MOCK_DATA = {
     },
     "ind2-sa-03": {
       "topic": "Number System",
-      "prompt": "The number 3^120 is written out in full and then divided by 7. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "prompt": "The number 9^120 is written out in full and then divided by 7. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
       "answerText": "1",
-      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 3 modulo 7 repeat every 6 steps, because 3^6 leaves remainder 1. Now reduce the exponent: 120 = 6 x 20 + 0, so 3^120 and 3^6 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 6.",
-      "shortcut": "Find the power of 3 that is 1 mod 7, then reduce the exponent mod that length.",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 9 modulo 7 repeat every 3 steps, because 9^3 leaves remainder 1. Now reduce the exponent: 120 = 3 x 40 + 0, so 9^120 and 9^3 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 3.",
+      "shortcut": "Find the power of 9 that is 1 mod 7, then reduce the exponent mod that length.",
       "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
       "qtype": "sa",
       "difficulty": "Hard",
@@ -29441,7 +29445,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Geometry — Triangles & Similarity",
       "prompt": "A right-angled triangle has legs of 10 cm and 24 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
       "answerText": "1920",
-      "explanation": "Key Concept: Use the telescoping identity k·k! = (k + 1)! − k!.\nStep-by-Step Solution: Σ k·k! from k = 1 to 50 telescopes to 51! − 1. 51! contains far more factors of 2 and 5 than needed for 100, so 51! ≡ 0 (mod 100). The remainder is therefore 0 − 1 ≡ 99 (mod 100).\nShortcut: A single application of k·k! = (k + 1)! − k! collapses the whole sum.\nExam Trap: Reporting 0, forgetting that 51! − 1 leaves a remainder of 99, not 100.",
+      "explanation": "The first area is 10 x 24/2 = 120 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 120 x 16 = 1920. The same figure comes from the new legs, 40 and 96, whose half-product is 1920.",
       "shortcut": "Area scales as the square of the length ratio.",
       "trap": "Multiplying the area by 4 rather than 16, giving 480.",
       "difficulty": "Easy",
@@ -29472,38 +29476,22 @@ window.ORBIT_MOCK_DATA = {
     },
     "ind2-sa-06": {
       "topic": "Algebra — Logarithms",
-      "prompt": "If the logarithm to the base 2 of the quantity 8x equals 4, what is the value of x?",
-      "answerText": "2",
-      "explanation": "Key Concept: Reduce the exponent modulo the order of 3 modulo 100.\nStep-by-Step Solution: φ(100) = 40, and the order of 3 modulo 100 is 20 because 3²⁰ = (3⁴)⁵ = 81⁵ = (80 + 1)⁵ ≡ 1 (mod 100). 2026 = 20 × 101 + 6, so 3²⁰²⁶ ≡ 3⁶ (mod 100). 3⁶ = 729 ≡ 29 (mod 100).\nShortcut: Compute successive squares: 3² = 9, 3⁴ = 81 ≡ −19, then 3⁶ = 81 × 9 = 729 → 29.\nExam Trap: Reducing the exponent modulo 40 and still arriving at 29, which hides the fact that the true order is 20.",
-      "shortcut": "log_b(y) = m means y = b^m, and here y is the entire product 8x.",
-      "trap": "Answering 16, the value of 2^4, and stopping before dividing by 8.",
-      "difficulty": "Easy",
+      "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 3, equals 2, what is the value of x?",
+      "answerText": "3",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 3) = 2. A logarithm is an exponent, so 4x / 3 = 2^2 = 4, giving 4x = 3 x 4 = 12 and x = 3. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 3 as a subtraction gives a different answer.",
+      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
+      "trap": "Unpacking the first logarithm on its own and then subtracting 3, which treats a difference of logs as a difference of arguments.",
+      "difficulty": "Moderate",
       "tags": [
         "Algebra — Logarithms",
-        "logarithms"
+        "logarithms",
+        "product rule"
       ],
       "id": "ind2-sa-06",
       "qtype": "sa",
       "section": "QA"
     },
     "ind2-sa-07": {
-      "topic": "Permutations & Combinations",
-      "prompt": "5 students are to be seated in a row of 5 chairs. A particular group of 3 students refuses to sit next to one another — that is, no two of the 3 may be adjacent. In how many ways can the seating be done?",
-      "answerText": "84",
-      "explanation": "Count what is forbidden instead, because 'not adjacent' is a union of cases while 'together' is a single block. All 5 students can be seated in 5! = 120 ways. To put the 3 together, tie them into one block: the block plus the other 2 students is 3 objects, arranged in 3! = 6 ways, and the 3 inside the block in 3! = 6 ways, giving 36 forbidden seatings. The answer is 120 - 36 = 84.",
-      "shortcut": "'Never adjacent' means all seatings minus the block-seatings.",
-      "trap": "Answering 36, which counts exactly the seatings the question forbids.",
-      "difficulty": "Moderate",
-      "tags": [
-        "Permutations & Combinations",
-        "restrictions",
-        "complementary counting"
-      ],
-      "id": "ind2-sa-07",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind2-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nWhich floor does Ravi live on?",
       "answerText": "1",
@@ -29517,11 +29505,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-ravi",
-      "id": "ind2-sa-08",
+      "id": "ind2-sa-07",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-09": {
+    "ind2-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nHow many floors lie strictly between the floor Ravi lives on and the floor Sana lives on?",
       "answerText": "3",
@@ -29535,15 +29523,15 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-ravi",
-      "id": "ind2-sa-09",
+      "id": "ind2-sa-08",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-10": {
+    "ind2-sa-09": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nWhat is the sum of the floor numbers of Ravi and Sana?",
       "answerText": "6",
-      "explanation": "Key Concept: Count the conditional outcomes in two passes: all outcomes with sum 10, then those with distinct faces.\nStep-by-Step Solution: Triples from {1,...,6} summing to 10 come from the partitions 6+3+1, 6+2+2, 5+4+1, 5+3+2, 4+4+2 and 4+3+3. Their permutation counts are 6, 3, 6, 6, 3 and 3, totalling 27 outcomes. The partitions with three distinct parts are 6+3+1, 5+4+1 and 5+3+2, each contributing 6, so 18 favourable outcomes. The probability is 18/27 = 2/3, giving a = 2 and b = 3, and 10a + b = 23.\nShortcut: 18/27 reduces to 2/3 at once; the question only needs 10(2) + 3.\nExam Trap: Using ordered partitions of 10 without the face limit of 6, which allows 7+2+1 and inflates the total.",
+      "explanation": "From floor 1: Ravi, floor 2: Varun, floor 3: Uma, floor 4: Tarun, floor 5: Sana: Ravi is on 1 and Sana on 5, so the sum is 6. The arrangement is worth fixing once and reading three times, which is what the paper's own grouped questions reward.",
       "shortcut": "Solve the grid once; three questions then read off it.",
       "trap": "Using the gap between them (4) in place of the two floor numbers.",
       "difficulty": "Easy",
@@ -29553,11 +29541,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-ravi",
-      "id": "ind2-sa-10",
+      "id": "ind2-sa-09",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-11": {
+    "ind2-sa-10": {
       "topic": "Arithmetic — Speed, Time & Distance",
       "prompt": "A cyclist covers the first 60 km of a trip at 20 km/h and the next 60 km at 30 km/h. What is the average speed for the whole trip, in km/h?",
       "answerText": "24",
@@ -29569,15 +29557,15 @@ window.ORBIT_MOCK_DATA = {
         "Arithmetic — Speed, Time & Distance",
         "average speed"
       ],
-      "id": "ind2-sa-11",
+      "id": "ind2-sa-10",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-12": {
+    "ind2-sa-11": {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 8x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "62",
-      "explanation": "Key Concept: Factor the difference of cubes and supply each factor from the given symmetric data.\nStep-by-Step Solution: (x − y)² = x² + y² − 2xy = 25 − 24 = 1, so |x − y| = 1. |x³ − y³| = |x − y|·(x² + xy + y²) = 1 × (25 + 12) = 37.\nShortcut: Only |x − y| and x² + xy + y² are needed — both come straight from the givens.\nExam Trap: Computing (x + y)² and then using |x + y| in the factorisation, which does not appear there.",
+      "explanation": "Read the two symmetric sums straight off the coefficients: p + q = 8 and pq = 1. Then p^2 + q^2 = (p + q)^2 - 2pq = (8)^2 - 2 x 1 = 62. No root has to be found — which is the point, because the roots here are irrational. (Discriminant 60: both roots are real.)",
       "shortcut": "p^2 + q^2 = (p + q)^2 - 2pq; every symmetric expression is a formula in the sum and the product.",
       "trap": "Solving for the roots first and carrying two surds through the arithmetic.",
       "difficulty": "Easy",
@@ -29586,28 +29574,11 @@ window.ORBIT_MOCK_DATA = {
         "roots",
         "sum and product"
       ],
-      "id": "ind2-sa-12",
+      "id": "ind2-sa-11",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind2-sa-13": {
-      "topic": "Matrices & Determinants",
-      "prompt": "A is the 2 x 2 matrix with first row (5, 1) and second row (1, 5). What is the determinant of 3A, where 3A means every entry of A multiplied by 3?",
-      "answerText": "216",
-      "explanation": "Key Concept: The remainder modulo x² + 1 is P(i) written as ai + b.\nStep-by-Step Solution: i²⁰²⁶ = (i²)¹⁰¹³ = (−1)¹⁰¹³ = −1. i¹⁰¹³ = (i⁴)²⁵³ · i = i. P(i) = (−1) − 3(i) + 5 = 4 − 3i, so b = 4 and a = −3, giving a + b = 1.\nShortcut: Reduce the two exponents modulo 4 before doing anything else.\nExam Trap: Reporting a − b or |a| + b; read the question as a + b, which is 1.",
-      "shortcut": "det(kA) = k^n det(A), with n the order of the matrix.",
-      "trap": "Answering 72, which multiplies by 3 instead of 9.",
-      "difficulty": "Easy",
-      "tags": [
-        "Matrices & Determinants",
-        "determinant",
-        "scalar multiple"
-      ],
-      "id": "ind2-sa-13",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind2-sa-14": {
+    "ind2-sa-12": {
       "topic": "Matrices & Determinants",
       "prompt": "Let A be a 2x2 matrix with trace 24, and let B and C be 2x2 matrices such that BC = 3I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/9 + tr(A(BC)^2)/9^2 + tr(A(BC)^3)/9^3 + ...",
       "answerText": "36",
@@ -29619,21 +29590,58 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Matrices & Determinants"
       ],
+      "id": "ind2-sa-12",
+      "section": "QA"
+    },
+    "ind2-sa-13": {
+      "topic": "Arithmetic — Percentages",
+      "prompt": "The price of an article is increased by 150%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
+      "answerText": "60",
+      "explanation": "Percentages do not add, so the reduction is not 150%. Write the two moves as multipliers: the increase makes the price 1 + 150/100 = 5/2, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 2/5, giving d/100 = 3/5 and d = 60%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
+      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
+      "trap": "Answering 150%, which assumes the two percentages cancel by adding to zero.",
+      "difficulty": "Hard",
+      "tags": [
+        "Arithmetic — Percentages",
+        "percentages",
+        "reverse",
+        "multipliers"
+      ],
+      "id": "ind2-sa-13",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind2-sa-14": {
+      "topic": "Permutations & Combinations",
+      "prompt": "6 people are to be seated in a row of 6 chairs. A group of 3 of them will not sit in adjacent chairs, and no two members of the group may be adjacent to each other. In how many ways can the seating be done?",
+      "answerText": "144",
+      "explanation": "Build the row instead of correcting it. Seat the other 3 people first: 3! = 6 orders, which leave 4 gaps. The 3 members of the group must take 3 different gaps, one person per gap, which is C(4, 3) = 4 ways, and they can be ordered inside their gaps in 3! = 6 ways. The product is 144. Subtracting the single-block count gives 576 instead, and that is wrong for 3 >= 3: it leaves in every seating where exactly two of the group touch.",
+      "shortcut": "Seat the unrestricted people first, then place the restricted ones one per gap.",
+      "trap": "Subtracting 144 from 720 gives 576, which treats 'no two adjacent' as the complement of one block.",
+      "difficulty": "Hard",
+      "tags": [
+        "Permutations & Combinations",
+        "counting",
+        "seating",
+        "gaps"
+      ],
       "id": "ind2-sa-14",
+      "qtype": "sa",
       "section": "QA"
     },
     "ind2-sa-15": {
-      "topic": "Arithmetic — Averages",
-      "prompt": "The average of a list of 9 numbers is 38. One of the numbers in the list, which was 130, is replaced by 94 and no other number changes. What is the average of the list after the replacement?",
-      "answerText": "34",
-      "explanation": "The mean falls by the change in the number divided by the count, not by the change itself: 130 - 94 = 36, spread over 9 numbers, is a fall of 36/9 = 4. So the new average is 38 - 4 = 34. The long way agrees: the old total was 9 x 38 = 342, the new total is 306, and its average is 34.",
-      "shortcut": "Fall in mean = (fall in one number) / (number of observations).",
-      "trap": "Answering 36, the fall in the number, instead of the fall in the mean.",
-      "difficulty": "Easy",
+      "topic": "Number System",
+      "prompt": "How many integers from 80 to 320, both included, are not multiples of 5?",
+      "answerText": "192",
+      "explanation": "The range holds 320 - 80 + 1 = 241 integers. Counting the multiples by listing them is avoidable: the multiples of 5 up to 320 number floor(320/5) = 64, and those below 80 number floor((80 - 1)/5) = 15. The difference, 49, is the count inside the range, so the integers that are not multiples of 5 number 241 - 49 = 192.",
+      "shortcut": "Count the multiples inside a range as floor(hi/5) - floor((lo-1)/5); never multiply an average density by the width.",
+      "trap": "Counting floor((320 - 80 + 1)/5) = 48 instead, which ignores where the range starts.",
+      "difficulty": "Hard",
       "tags": [
-        "Arithmetic — Averages",
-        "averages",
-        "mean shift"
+        "Number System",
+        "counting",
+        "number system",
+        "dedup"
       ],
       "id": "ind2-sa-15",
       "qtype": "sa",
@@ -29912,9 +29920,9 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
       "options": [
         "reject the standard comparison between comment sections and letters pages, then argue that scale changes argument in a way that correction alone does not answer.",
-        "recommend smaller internet forums as the remedy for abusive argument.",
-        "defend anonymous speech against proposals for persistent identity.",
-        "establish that online abuse is no worse than the abuse that preceded it, and stop there."
+        "recommend smaller internet forums as the remedy for abusive argument, on the grounds that a room full of people who know one another corrects itself without needing a moderator to do it.",
+        "defend anonymous speech against proposals for persistent identity, because a reputation score attached to a real name silences the people least able to risk one.",
+        "establish that online abuse is no worse than the abuse that preceded it, and stop there, since the letters page shows that the problem is older than the technology being blamed for it."
       ],
       "answer": 0,
       "explanation": "The passage moves in two steps, and the second paragraph says so explicitly: the visibility correction 'is worth making, and it is also insufficient'. “Reject the standard comparison between comment ...” names both steps. A stops at the first step; “recommend smaller internet forums as the remedy for ...” is a remedy the author explicitly declines ('I do not think the remedy is a smaller internet'); “defend anonymous speech against proposals for ...” names one strand of the closing objection rather than the purpose.",
@@ -30000,12 +30008,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "Every few years someone announces that the internet has destroyed public argument. The claim is usually supported by a comparison between the comment section and the letters page, and the comparison is almost always rigged. A letters page is a curated selection: an editor chose twelve letters from four hundred, and the twelve are the ones that could be printed without a lawyer. The comment section is the four hundred, unedited, which is why it looks worse. It is not evidence that people have become more abusive; it is evidence that we are now able to see what we were previously protected from.\n\nThat correction is worth making, and it is also insufficient, because it treats the change as one of visibility. Something about scale does change the nature of the thing. In a room of thirty, a claim that is obviously false is contradicted by someone who knows the speaker, and the correction is cheap because it costs nothing socially to make it. In a room of three hundred thousand, the same claim can be met with silence, or with agreement, or with a volume of abuse that makes the correction not worth the trouble. The mechanism is not that people are worse. It is that the audience can no longer tell who is speaking to whom, and a norm that depends on being seen by people who will see you again does not survive the loss of that condition.\n\nI do not think the remedy is a smaller internet, and the people who propose one are usually proposing to return the letters page to the editor. The more interesting remedies are attempts to restore the condition rather than the size: persistent identity, so that a speaker carries a reputation between conversations; small bounded forums where the participants are known to one another; and, most contentiously, moderation that is transparent about its judgments rather than evenly applied. Each of these is a way of making the audience legible again.\n\nThe objection to all of them is the same, and it is serious. Every mechanism that makes people accountable to an audience also makes them afraid of it, and the speakers most afraid are rarely the ones who most need restraining. Anonymous speech has been a protection for the powerless for as long as there has been publishing; the pamphleteer who signed nothing was not a coward. So the question is not whether to restore accountability but to whom: accountability to the people in the room, which is what a small forum gives you, is a different thing from accountability to the platform, which is what a reputation score gives you, and only one of those is a public good.",
       "options": [
         "accountability to the people in the room and accountability to the platform.",
-        "small forums and large ones.",
-        "the powerless and the powerful.",
-        "anonymous and signed speech."
+        "small forums and large ones, where the first can police itself and the second can only be policed from outside.",
+        "the powerless and the powerful, since only one of the two can afford to be held to a reputation score.",
+        "anonymous and signed speech, and the different kinds of courage each of them asks of the person doing the speaking."
       ],
       "answer": 0,
-      "explanation": "The last sentence draws precisely that line and says 'only one of those is a public good'. A and “the powerless and the powerful” are the terms of the objection rather than the distinction that resolves it; “small forums and large ones” is the remedy the author has already declined.",
+      "explanation": "The last sentence draws precisely that line and says 'only one of those is a public good'. A and “the powerless and the powerful ...” are the terms of the objection rather than the distinction that resolves it; “small forums and large ones ...” is the remedy the author has already declined.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -42422,7 +42430,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-04": {
       "topic": "Functions",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A quantity grows multiplicatively: its value at the sum of two times is the product of its values at each.\n\nA function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(3) = 125, what is f(6)?",
       "options": [
         "1/15625",
@@ -42431,7 +42439,7 @@ window.ORBIT_MOCK_DATA = {
         "-15625"
       ],
       "answer": 2,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f0f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
       "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
       "trap": "f(6) is 15625, not -125 or a sign change.",
       "id": "ind3-mcq-04",
@@ -42443,7 +42451,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-05": {
       "topic": "Inequalities",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A sign chart would settle this inequality; the question is only how many integers satisfy it.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 2)^2 (x - 3) < 0?",
       "options": [
         "6",
@@ -42465,17 +42473,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "8 people are to be seated in a row of 9 seats, one to a seat. 2 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "8 people are to be seated in a row of 9 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
+        "80640",
         "10080",
-        "5040",
         "40320",
-        "20160"
+        "161280"
       ],
       "answer": 0,
-      "explanation": "Tie the 2 together into one block. The block and the other 6 people make 7 objects (the 1 spare seats are empty and are not objects), which can be ordered in 7! = 5040 ways, and the 2 inside the block can be ordered in 2! = 2 ways. The product is 10080.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 5040 forgets the order inside the block.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 9 - 2 + 1 = 8 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 8 x 2 = 16 ways to place the block. The remaining 6 people then take distinct seats from the 7 left outside the block, which they can do in P(7, 6) = 5040 ways. The product is 80640. With 9 seats exactly filled the same sum collapses to 10080 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 10080, which is right only when every seat is taken.",
       "id": "ind3-mcq-06",
       "tags": [
         "Permutations & Combinations"
@@ -42486,17 +42494,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "4 people are to be seated in a row of 4 seats, one to a seat. 2 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "4 people are to be seated in a row of 4 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "13",
+        "26",
         "12",
-        "6",
-        "24"
+        "24",
+        "25"
       ],
       "answer": 1,
-      "explanation": "Tie the 2 together into one block. The block and the other 2 people make 3 objects (the 0 spare seats are empty and are not objects), which can be ordered in 3! = 6 ways, and the 2 inside the block can be ordered in 2! = 2 ways. The product is 12.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 6 forgets the order inside the block.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 4 - 2 + 1 = 3 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 3 x 2 = 6 ways to place the block. The remaining 2 people then take distinct seats from the 2 left outside the block, which they can do in P(2, 2) = 2 ways. The product is 12. With 4 seats exactly filled the same sum collapses to 12 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 12, which is right only when every seat is taken.",
       "id": "ind3-mcq-07",
       "tags": [
         "Permutations & Combinations"
@@ -42527,7 +42535,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-09": {
       "topic": "Probability",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "Tokens of two colours are mixed in a jar and some are drawn off together.\n\nA bag holds exactly 6 red and 2 blue balls. 2 balls are drawn at random without replacement. What is the probability that exactly 2 of them are red?",
       "options": [
         "4/7",
@@ -42569,7 +42577,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-11": {
       "topic": "Statistics",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A teacher's tally sheet is missing two counts, but the number of students and the mean survive.\n\nA frequency table records the values 1, 2, 3 and 4 with frequencies 5, 2, x and y respectively, where x and y are unknown positive integers. The observations total 11 and their mean is exactly 2. What is x?",
       "options": [
         "5",
@@ -42674,7 +42682,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-16": {
       "topic": "Coordinate Geometry",
       "qtype": "mcq",
-      "difficulty": "hard",
+      "difficulty": "Hard",
       "prompt": "A ladder is placed so that it touches the two axes at the points given below.\n\nA chord of a circle cuts the x-axis at (9, 0) and the y-axis at (0, 12). Taking the chord's endpoints to be exactly those two intercept points, what is the length of the chord?",
       "options": [
         "3",
@@ -42695,7 +42703,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-17": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A salary is adjusted three times over two years, and each adjustment is a percentage of the salary at the time.\n\nA sum of money is increased by 10%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "15% higher",
@@ -42716,7 +42724,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-18": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A stock of goods is revalued at three successive stages, each stage from the figure it inherits.\n\nA sum of money is increased by 15%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "15% higher",
@@ -42822,17 +42830,17 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Permutations & Combinations",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "6 people are to be seated in a row of 8 seats, one to a seat. 2 particular people insist on sitting together. In how many ways can the seating be arranged?",
+      "prompt": "6 people are to be seated in a row of 8 seats, one to a seat. 2 particular people insist on sitting together in consecutive seats. In how many ways can the seating be arranged?",
       "options": [
-        "480",
+        "10080",
+        "5040",
         "240",
-        "120",
         "720"
       ],
       "answer": 1,
-      "explanation": "Tie the 2 together into one block. The block and the other 4 people make 5 objects (the 2 spare seats are empty and are not objects), which can be ordered in 5! = 120 ways, and the 2 inside the block can be ordered in 2! = 2 ways. The product is 240.",
-      "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
-      "trap": "Answering 120 forgets the order inside the block.",
+      "explanation": "Tie the 2 together into one block. A block of 2 consecutive seats can begin at any of the 8 - 2 + 1 = 7 positions in the row, and inside the block the 2 people can be ordered in 2! = 2 ways, giving 7 x 2 = 14 ways to place the block. The remaining 4 people then take distinct seats from the 6 left outside the block, which they can do in P(6, 4) = 360 ways. The product is 5040. With 8 seats exactly filled the same sum collapses to 240 -- the case where no seat is spare.",
+      "shortcut": "Treat a group that must stay together as one block, then count where the block can start before permuting inside it.",
+      "trap": "Tying the block and stopping gives 240, which is right only when every seat is taken.",
       "id": "ind3-mcq-23",
       "tags": [
         "Permutations & Combinations"
@@ -42863,7 +42871,7 @@ window.ORBIT_MOCK_DATA = {
     "ind3-mcq-25": {
       "topic": "Percentages",
       "qtype": "mcq",
-      "difficulty": "medium",
+      "difficulty": "Moderate",
       "prompt": "A shopkeeper revises a price three times, each revision stated as a percentage of the price at that moment.\n\nA sum of money is increased by 5%, then decreased by 20%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. The final amount differs from the original by what percentage, and in which direction?",
       "options": [
         "35% higher",
@@ -42885,7 +42893,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-26",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Which row has the largest number of usable units, where usable means bought minus wasted?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -42907,7 +42915,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-27",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "For row A, how many units are usable once the wastage is deducted?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -42929,7 +42937,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-28",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "The total cost of all four rows, divided by the total usable units, gives a cost per usable unit. Rounded UP to the next rupee, what is it?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -42951,7 +42959,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-29",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Which row costs the most in total, counting both used and wasted units?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -42973,7 +42981,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ind3-mcq-30",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "easy",
+      "difficulty": "Easy",
       "prompt": "Which row has the greatest wastage, in absolute units?",
       "passage": "The table gives a school canteen's four tiffin plans.\n\nPlan | Cost per tiffin (Rs) | Tiffins ordered | Wastage (tiffins)\nA | 40 | 120 | 6\nB | 55 | 90 | 4\nC | 35 | 150 | 12\nD | 60 | 80 | 3\n\nThe four rows are the only stock available. 'Wasted' units are paid for but cannot be used. Where a question asks for a whole number of units, round UP to the next whole unit.",
       "options": [
@@ -43026,10 +43034,10 @@ window.ORBIT_MOCK_DATA = {
     },
     "ind3-sa-03": {
       "topic": "Number System",
-      "prompt": "The number 6^90 is written out in full and then divided by 11. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
+      "prompt": "The number 3^90 is written out in full and then divided by 13. No calculator is assumed and the exponent is far too large to expand. What remainder does the division leave?",
       "answerText": "1",
-      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 6 modulo 11 repeat every 10 steps, because 6^10 leaves remainder 1. Now reduce the exponent: 90 = 10 x 9 + 0, so 6^90 and 6^10 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 10.",
-      "shortcut": "Find the power of 6 that is 1 mod 11, then reduce the exponent mod that length.",
+      "explanation": "The remainder is not found by dividing anything large; it is found by finding the cycle. Powers of 3 modulo 13 repeat every 3 steps, because 3^3 leaves remainder 1. Now reduce the exponent: 90 = 3 x 30 + 0, so 3^90 and 3^3 have the same remainder. That remainder is 1. The cycle length is the whole question; once you have it the exponent shrinks to under 3.",
+      "shortcut": "Find the power of 3 that is 1 mod 13, then reduce the exponent mod that length.",
       "trap": "Dividing the exponent by the modulus is not the same as reducing it modulo the cycle.",
       "qtype": "sa",
       "difficulty": "Hard",
@@ -43074,38 +43082,22 @@ window.ORBIT_MOCK_DATA = {
     },
     "ind3-sa-06": {
       "topic": "Algebra — Logarithms",
-      "prompt": "If the logarithm to the base 3 of the quantity 3x equals 4, what is the value of x?",
-      "answerText": "27",
-      "explanation": "A logarithm is an exponent, so the statement unpacks as 3x = 3^4 = 81. Then x = 81/3 = 27. The step that catches people is that the argument is the whole product 3x, so dividing by 3 is part of undoing the logarithm rather than a second equation.",
-      "shortcut": "log_b(y) = m means y = b^m, and here y is the entire product 3x.",
-      "trap": "Answering 81, the value of 3^4, and stopping before dividing by 3.",
-      "difficulty": "Easy",
+      "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 7, equals 2, what is the value of x?",
+      "answerText": "7",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 7) = 2. A logarithm is an exponent, so 4x / 7 = 2^2 = 4, giving 4x = 7 x 4 = 28 and x = 7. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 7 as a subtraction gives a different answer.",
+      "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
+      "trap": "Unpacking the first logarithm on its own and then subtracting 7, which treats a difference of logs as a difference of arguments.",
+      "difficulty": "Moderate",
       "tags": [
         "Algebra — Logarithms",
-        "logarithms"
+        "logarithms",
+        "product rule"
       ],
       "id": "ind3-sa-06",
       "qtype": "sa",
       "section": "QA"
     },
     "ind3-sa-07": {
-      "topic": "Permutations & Combinations",
-      "prompt": "6 students are to be seated in a row of 6 chairs. A particular group of 2 students refuses to sit next to one another — that is, no two of the 2 may be adjacent. In how many ways can the seating be done?",
-      "answerText": "480",
-      "explanation": "Count what is forbidden instead, because 'not adjacent' is a union of cases while 'together' is a single block. All 6 students can be seated in 6! = 720 ways. To put the 2 together, tie them into one block: the block plus the other 4 students is 5 objects, arranged in 5! = 120 ways, and the 2 inside the block in 2! = 2 ways, giving 240 forbidden seatings. The answer is 720 - 240 = 480.",
-      "shortcut": "'Never adjacent' means all seatings minus the block-seatings.",
-      "trap": "Answering 240, which counts exactly the seatings the question forbids.",
-      "difficulty": "Moderate",
-      "tags": [
-        "Permutations & Combinations",
-        "restrictions",
-        "complementary counting"
-      ],
-      "id": "ind3-sa-07",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind3-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Jaya, Karan, Lata, Manav and Nisha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Jaya lives above Manav. Jaya does not live on the top floor. Lata lives exactly two floors above Karan. Karan lives above Jaya.\n\nWhich floor does Jaya live on?",
       "answerText": "2",
@@ -43119,11 +43111,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-jaya",
-      "id": "ind3-sa-08",
+      "id": "ind3-sa-07",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-09": {
+    "ind3-sa-08": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Jaya, Karan, Lata, Manav and Nisha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Jaya lives above Manav. Jaya does not live on the top floor. Lata lives exactly two floors above Karan. Karan lives above Jaya.\n\nHow many floors lie strictly between the floor Jaya lives on and the floor Lata lives on?",
       "answerText": "2",
@@ -43137,11 +43129,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-jaya",
-      "id": "ind3-sa-09",
+      "id": "ind3-sa-08",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-10": {
+    "ind3-sa-09": {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Jaya, Karan, Lata, Manav and Nisha — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Jaya lives above Manav. Jaya does not live on the top floor. Lata lives exactly two floors above Karan. Karan lives above Jaya.\n\nWhat is the sum of the floor numbers of Jaya and Lata?",
       "answerText": "7",
@@ -43155,11 +43147,11 @@ window.ORBIT_MOCK_DATA = {
         "set of 3"
       ],
       "set": "arrangement-jaya",
-      "id": "ind3-sa-10",
+      "id": "ind3-sa-09",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-11": {
+    "ind3-sa-10": {
       "topic": "Arithmetic — Speed, Time & Distance",
       "prompt": "A cyclist covers the first 60 km of a trip at 25 km/h and the next 60 km at 100 km/h. What is the average speed for the whole trip, in km/h?",
       "answerText": "40",
@@ -43171,11 +43163,11 @@ window.ORBIT_MOCK_DATA = {
         "Arithmetic — Speed, Time & Distance",
         "average speed"
       ],
-      "id": "ind3-sa-11",
+      "id": "ind3-sa-10",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-12": {
+    "ind3-sa-11": {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 12x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "142",
@@ -43188,28 +43180,11 @@ window.ORBIT_MOCK_DATA = {
         "roots",
         "sum and product"
       ],
-      "id": "ind3-sa-12",
+      "id": "ind3-sa-11",
       "qtype": "sa",
       "section": "QA"
     },
-    "ind3-sa-13": {
-      "topic": "Matrices & Determinants",
-      "prompt": "A is the 2 x 2 matrix with first row (1, 2) and second row (1, 5). What is the determinant of 3A, where 3A means every entry of A multiplied by 3?",
-      "answerText": "27",
-      "explanation": "The determinant of A is 1 x 5 - 2 x 1 = 5 - 2 = 3. Multiplying every entry by 3 multiplies the determinant by 3^2 = 9, because each of the two products in the determinant picks up one 3 from each of its two entries. So the answer is 3 x 9 = 27. In general det(3A) = 3^n det(A) for an n x n matrix, and here n = 2.",
-      "shortcut": "det(kA) = k^n det(A), with n the order of the matrix.",
-      "trap": "Answering 9, which multiplies by 3 instead of 9.",
-      "difficulty": "Easy",
-      "tags": [
-        "Matrices & Determinants",
-        "determinant",
-        "scalar multiple"
-      ],
-      "id": "ind3-sa-13",
-      "qtype": "sa",
-      "section": "QA"
-    },
-    "ind3-sa-14": {
+    "ind3-sa-12": {
       "topic": "Matrices & Determinants",
       "prompt": "Let A be a 2x2 matrix with trace 12, and let B and C be 2x2 matrices such that BC = 6I, where I is the identity. Find the sum to infinity of tr(A) + tr(ABC)/18 + tr(A(BC)^2)/18^2 + tr(A(BC)^3)/18^3 + ...",
       "answerText": "18",
@@ -43221,21 +43196,58 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Matrices & Determinants"
       ],
+      "id": "ind3-sa-12",
+      "section": "QA"
+    },
+    "ind3-sa-13": {
+      "topic": "Arithmetic — Percentages",
+      "prompt": "The price of an article is increased by 300%, and the new price is then reduced by a single percentage so that the price returns to exactly where it started. What is the percentage of the reduction?",
+      "answerText": "75",
+      "explanation": "Percentages do not add, so the reduction is not 300%. Write the two moves as multipliers: the increase makes the price 1 + 300/100 = 4, and the reduction multiplies that by (1 - d/100). Returning to the starting price means the product is 1, so 1 - d/100 = 1/4, giving d/100 = 3/4 and d = 75%. Because the rise was taken on a smaller base than the fall, the fall percentage is always the smaller of the two.",
+      "shortcut": "A rise of r% is undone by a fall of 100r/(100+r)%: invert the multiplier, do not negate it.",
+      "trap": "Answering 300%, which assumes the two percentages cancel by adding to zero.",
+      "difficulty": "Hard",
+      "tags": [
+        "Arithmetic — Percentages",
+        "percentages",
+        "reverse",
+        "multipliers"
+      ],
+      "id": "ind3-sa-13",
+      "qtype": "sa",
+      "section": "QA"
+    },
+    "ind3-sa-14": {
+      "topic": "Permutations & Combinations",
+      "prompt": "7 people are to be seated in a row of 7 chairs. A group of 3 of them will not sit in adjacent chairs, and no two members of the group may be adjacent to each other. In how many ways can the seating be done?",
+      "answerText": "1440",
+      "explanation": "Build the row instead of correcting it. Seat the other 4 people first: 4! = 24 orders, which leave 5 gaps. The 3 members of the group must take 3 different gaps, one person per gap, which is C(5, 3) = 10 ways, and they can be ordered inside their gaps in 3! = 6 ways. The product is 1440. Subtracting the single-block count gives 4320 instead, and that is wrong for 3 >= 3: it leaves in every seating where exactly two of the group touch.",
+      "shortcut": "Seat the unrestricted people first, then place the restricted ones one per gap.",
+      "trap": "Subtracting 720 from 5040 gives 4320, which treats 'no two adjacent' as the complement of one block.",
+      "difficulty": "Hard",
+      "tags": [
+        "Permutations & Combinations",
+        "counting",
+        "seating",
+        "gaps"
+      ],
       "id": "ind3-sa-14",
+      "qtype": "sa",
       "section": "QA"
     },
     "ind3-sa-15": {
-      "topic": "Arithmetic — Averages",
-      "prompt": "The average of a list of 12 numbers is 25. One of the numbers in the list, which was 120, is replaced by 72 and no other number changes. What is the average of the list after the replacement?",
-      "answerText": "21",
-      "explanation": "The mean falls by the change in the number divided by the count, not by the change itself: 120 - 72 = 48, spread over 12 numbers, is a fall of 48/12 = 4. So the new average is 25 - 4 = 21. The long way agrees: the old total was 12 x 25 = 300, the new total is 252, and its average is 21.",
-      "shortcut": "Fall in mean = (fall in one number) / (number of observations).",
-      "trap": "Answering 48, the fall in the number, instead of the fall in the mean.",
-      "difficulty": "Easy",
+      "topic": "Number System",
+      "prompt": "How many integers from 60 to 360, both included, are not multiples of 9?",
+      "answerText": "267",
+      "explanation": "The range holds 360 - 60 + 1 = 301 integers. Counting the multiples by listing them is avoidable: the multiples of 9 up to 360 number floor(360/9) = 40, and those below 60 number floor((60 - 1)/9) = 6. The difference, 34, is the count inside the range, so the integers that are not multiples of 9 number 301 - 34 = 267.",
+      "shortcut": "Count the multiples inside a range as floor(hi/9) - floor((lo-1)/9); never multiply an average density by the width.",
+      "trap": "Counting floor((360 - 60 + 1)/9) = 33 instead, which ignores where the range starts.",
+      "difficulty": "Hard",
       "tags": [
-        "Arithmetic — Averages",
-        "averages",
-        "mean shift"
+        "Number System",
+        "counting",
+        "number system",
+        "dedup"
       ],
       "id": "ind3-sa-15",
       "qtype": "sa",
@@ -43316,12 +43328,12 @@ window.ORBIT_MOCK_DATA = {
       "passage": "The first maps of a coastline were made by people who could not see it from above, and the errors they left are therefore informative. A surveyor walking a shore records distance along the path he walked; a map needs distance across the page. The two are not the same quantity wherever the coast bends, and the discrepancy grows with every headland. What survives in an old chart is not a picture of the coast but a record of the route somebody took along it.\n\nThis is why the history of cartography is less a history of instruments than a history of decisions about what to leave out. A map that reproduced everything would be useless at the scale of the page, and the choice of what to omit is made by whoever is paying. Harbour charts mark depths and omit hills, because a ship needs one and not the other; parish maps mark boundaries and omit depths, because a tithe does not float. Neither is wrong. They answer different questions, and the answers are not interchangeable.\n\nThe mistake, and it is a common one in the reading of old maps, is to treat the omissions as ignorance. A chart with no hills is not a chart by somebody who had not noticed hills. It is a chart by somebody who had decided, or been told, that hills did not matter to the question in hand. Reading the omission as a gap in knowledge rather than a judgement about relevance turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source.\n\nThe practical consequence is that an old map can only be compared with a modern one after you know what each was for. Put a harbour chart beside a satellite image and the chart will look wrong everywhere the image is detailed, which tells you nothing except that the two were answering different questions. Put it beside another harbour chart and it becomes legible, including its errors, because now the questions match.",
       "options": [
         "converts a record of priorities into a charge of stupidity and flatters the reader.",
-        "prevents the maps from being used at all.",
-        "ignores the role of the paying patron.",
-        "underestimates how much early map-makers knew."
+        "prevents the maps from being used at all, since a map whose gaps are read as failure tells a later navigator nothing he can act on.",
+        "ignores the role of the paying patron, whose interests decided which stretches of coast were drawn and which were left blank.",
+        "underestimates how much early map-makers knew, when the surviving pilots show that they knew a great deal about the coasts they sailed."
       ],
       "answer": 0,
-      "explanation": "The passage says this reading 'turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source'. “Converts a record of priorities into a charge of ...” restates that. “Underestimates how much early map-makers knew” is close but incomplete: the author's objection is to what the misreading does to the document, not only to the estimate of knowledge. “Prevents the maps from being used at all” is too strong. “Ignores the role of the paying patron” names a factor from paragraph two but not the stated reason.",
+      "explanation": "The passage says this reading 'turns a document about priorities into a document about stupidity, and it flatters the reader at the expense of the source'. “Converts a record of priorities into a charge of ...” restates that. “Underestimates how much early map-makers knew ...” is close but incomplete: the author's objection is to what the misreading does to the document, not only to the estimate of knowledge. “Prevents the maps from being used at all ...” is too strong. “Ignores the role of the paying patron ...” names a factor from paragraph two but not the stated reason.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -43557,13 +43569,13 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The author describes the 'shorter showers' advice as having 'a political function' in order to",
       "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
       "options": [
-        "show that households use more water than industry.",
-        "recommend shorter showers as a complement to metering.",
-        "suggest that the advice is effective but badly communicated.",
+        "show that households use more water than industry, and so are the obvious place for a regulator to begin asking for savings.",
+        "recommend shorter showers as a complement to metering, since the infrastructure cannot be rebuilt quickly enough to help.",
+        "suggest that the advice is effective but badly communicated, and that a clearer message would raise the take-up among households.",
         "point out that it shifts responsibility onto individuals and away from the infrastructure that is actually failing."
       ],
       "answer": 3,
-      "explanation": "The sentence continues 'it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for'. “Point out that it shifts responsibility onto ...” is that claim in the passage's own terms. “Recommend shorter showers as a complement to ...” inverts it — the advice is criticised, not recommended; B concedes effectiveness the passage denies; “show that households use more water than industry” is not in the passage.",
+      "explanation": "The sentence continues 'it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for'. “Point out that it shifts responsibility onto ...” is that claim in the passage's own terms. “Recommend shorter showers as a complement to ...” inverts it — the advice is criticised, not recommended; B concedes effectiveness the passage denies; “show that households use more water than industry ...” is not in the passage.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -43623,13 +43635,13 @@ window.ORBIT_MOCK_DATA = {
       "prompt": "The claim that water demand is 'not very responsive to price' supports which conclusion in the passage?",
       "passage": "The case for charging households for water by volume rests on a comparison that is almost never stated. We meters electricity and gas, the argument goes, and nobody objects; water is a resource like any other, and pricing it is how a scarce thing is allocated. The comparison is attractive and misleading, because electricity is consumed once and water is used and returned. A metered household that takes three hundred litres a day does not destroy three hundred litres; it returns most of them to a river, a field or a treatment plant, where the next user finds them. What the meter measures is throughput, not consumption, and the two are not the same quantity.\n\nThis matters because the failure modes are different. An electricity shortage is a shortage of generating capacity, and the response that works is to use less. A water shortage, in most of the places that have one, is a shortage of storage and of distribution — of the dam that is not full and the pipe that leaks a third of what it carries. Telling households to take shorter showers addresses neither, and it has a political function that is worth naming: it makes the shortage a matter of private virtue, which is cheap to enforce and impossible to hold anyone accountable for.\n\nNone of which means meters are useless. Where a city's problem really is peak demand — the hour when everyone draws at once and the pressure falls at the end of the line — a tariff that shifts some of that draw is a precise instrument, and the evidence from cities that have tried it is respectable. The instrument is precise because it targets an hour, not a volume, and the mistake is to reach for it when the problem is a pipe.\n\nThere is a second cost, and it is distributional. Water demand is not very responsive to price at the volumes households actually use, which is why tariffs tend to be set high enough to hurt before they change anything. A charge that is designed to change behaviour therefore falls hardest on the households with the least room to change it, and the revenue it raises is usually not returned to them. The design that avoids this is dull and well known: a free or near-free allowance for essential use, and a steep charge above it. It is dull because it works, and it is unpopular with utilities because it raises less money than the alternative.",
       "options": [
-        "That metering should be replaced by a flat charge.",
-        "That tariffs should be set low enough to be fair.",
+        "That metering should be replaced by a flat charge, which would at least treat every household in the same way.",
+        "That tariffs should be set low enough to be fair, since a price that hurts is a price that the poorest households cannot avoid.",
         "That a tariff designed to change behaviour must be painful, and so falls hardest on those least able to change.",
-        "That households do not understand their bills."
+        "That households do not understand their bills, which is why price signals fail to change how much water they use."
       ],
       "answer": 2,
-      "explanation": "The sentence continues directly: tariffs 'tend to be set high enough to hurt before they change anything', and the burden falls on households 'with the least room to change it'. “That a tariff designed to change behaviour must be ...” is that chain. “That tariffs should be set low enough to be fair” contradicts the mechanism the passage describes; “That households do not understand their bills” is not claimed; “That metering should be replaced by a flat charge” is not proposed.",
+      "explanation": "The sentence continues directly: tariffs 'tend to be set high enough to hurt before they change anything', and the burden falls on households 'with the least room to change it'. “That a tariff designed to change behaviour must be ...” is that chain. “That tariffs should be set low enough to be fair ...” contradicts the mechanism the passage describes; “That households do not understand their bills ...” is not claimed; “That metering should be replaced by a flat charge ...” is not proposed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -69772,6 +69784,443 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Medium",
       "section": "VARC"
     },
+    "rohtak-04-logic-circular-1": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Taking only the seating conditions given, who sits directly opposite A?",
+      "options": [
+        "D",
+        "B",
+        "C",
+        "E"
+      ],
+      "answer": 0,
+      "explanation": "The table has six seats, so opposite is three seats away in either direction. Place A, fix the two neighbours the conditions name, and the seat across from A is forced: it is D. The remaining seats follow from the same clues, and the count comes out to D whichever way round the ring is read, because only the reflection changes.\nWorking: taking the ring clockwise from A, the seats are A -> B -> C -> D -> E -> F. The four conditions fix this ring uniquely up to reflection, so any option naming a seat or pair the ring does not give is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Count three seats in either direction from the named person.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-1",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-circular-2": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately clockwise from B?",
+      "options": [
+        "C",
+        "A",
+        "D",
+        "E"
+      ],
+      "answer": 0,
+      "explanation": "Clockwise means one step forward in the direction the conditions are written in. Build the ring from the clues, find B, and take the next seat forward: that is C. Working anticlockwise instead gives the person on the other side, which is offered as a distractor.\nWorking: taking the ring clockwise from A, the seats are A -> B -> C -> D -> E -> F. The four conditions fix this ring uniquely up to reflection, so any option naming a seat or pair the ring does not give is wrong.",
+      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
+      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-circular-2",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
+    },
+    "rohtak-04-logic-committee-1": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "Which of the following is a valid committee?",
+      "options": [
+        "PRSV",
+        "PQRS",
+        "PQRV",
+        "PQSV"
+      ],
+      "answer": 0,
+      "explanation": "The answer is PRSV. It takes P without Q, keeps R with S, and takes V while leaving Q out. Each wrong option breaks exactly one clause, and the enumeration above shows PRSV is one of only four committees that break none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
+      "shortcut": "Check the P/Q and V/Q clauses first: between them they eliminate most options in one pass.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-committee-1",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-04-logic-committee-2": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "If R is selected, which other candidate must also be selected?",
+      "options": [
+        "S",
+        "P",
+        "Q",
+        "T"
+      ],
+      "answer": 0,
+      "explanation": "The answer is S. The rule is a pair: R and S stand or fall together, so every valid committee containing R contains S. No other candidate is forced by R -- U, for instance, appears in only one of the two committees that carry R.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
+      "shortcut": "When a question says one person is selected, look for the clause that names them together with someone else.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-committee-2",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-04-logic-committee-3": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "If V is selected, which candidate can never be selected with V?",
+      "options": [
+        "Q",
+        "P",
+        "R",
+        "S"
+      ],
+      "answer": 0,
+      "explanation": "The answer is Q. Exactly one of V and Q is on the committee, so V rules Q out completely. P, S and U all appear alongside V in at least one valid committee, so none of them is excluded.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
+      "shortcut": "Read 'exactly one of' as a two-way exclusion, not as a preference for one of the pair.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-committee-3",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-04-logic-ranking-1": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "What is D's rank?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. With A at 3, the clue placing D immediately below A puts D one rank lower, at 4. The answer is 4.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Fill ranks 1, 2 and 6 first; the chain then has only one place to sit.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-1",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-2": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "Who ranks immediately above A?",
+      "options": [
+        "F",
+        "B",
+        "A",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. A sits at rank 3, so the candidate immediately above is the one holding rank 2, which the third clue names as F. Note that 'above' means a lower number, not a lower person. The answer is F.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Find A first, then step one rank up -- to the smaller rank number.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-2",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-3": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "How many candidates rank between A and E?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. A is rank 3 and E is rank 6, so the ranks strictly between them are 4 and 5. That is 6 - 3 - 1 = 2 candidates, and both are named in the ranking above. Counting the endpoints as well gives 4, and that is the commonest error. The answer is 2.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Subtract the two ranks, then drop one to exclude both endpoints.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-3",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-4": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "Which pair has consecutive ranks?",
+      "options": [
+        "B and F",
+        "A and B",
+        "A and C",
+        "A and E"
+      ],
+      "answer": 0,
+      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. Adjacent ranks in the solved list are B/F, F/A, A/D, D/C and C/E. Only one of the four pairs offered is on that list; the others are separated by two or more ranks. The answer is B and F.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Write the full ranking, then read off the pairs that touch.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-4",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-04-logic-ranking-5": {
+      "topic": "Ranking",
+      "qtype": "mcq",
+      "prompt": "If C and F interchange ranks, whose rank becomes 2?",
+      "options": [
+        "C",
+        "B",
+        "F",
+        "A"
+      ],
+      "answer": 0,
+      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. The swap moves C from rank 5 to rank 2 and F from rank 2 to rank 5, leaving ranks 1, 3, 4 and 6 untouched. Rank 2 therefore passes from F to C, so the answer is C. Only those two positions change; the rest of the list is not re-derived. The answer is C.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
+      "shortcut": "Swap the two ranks in the finished list, then read position 2.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-04-logic-ranking-5",
+      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
+    },
+    "rohtak-05-logic-seating-1": {
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits at the extreme right end of the row?",
+      "options": [
+        "M",
+        "H",
+        "J",
+        "O"
+      ],
+      "answer": 0,
+      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. The last seat is seat 8, which M occupies. H is at seat 7, one short of the end, and is the usual slip.",
+      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
+      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-05-logic-seating-1",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
+    },
+    "rohtak-05-logic-seating-2": {
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "How many students sit between I and M?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. I is at seat 1 and M at seat 8, so seats 2 to 7 lie between them: O, K, L, N, J and H. That is 6. Counting the endpoints gives 8; stopping a seat short gives 5.",
+      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
+      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-05-logic-seating-2",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
+    },
+    "rohtak-05-logic-seating-3": {
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits exactly between L and J?",
+      "options": [
+        "N",
+        "K",
+        "H",
+        "I"
+      ],
+      "answer": 0,
+      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. L is at seat 4 and J at seat 6, so the one seat between them is 5, which N occupies. Seats 3 and 7 hold K and H, and neither lies between L and J.",
+      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
+      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-05-logic-seating-3",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
+    },
+    "rohtak-05-logic-seating-4": {
+      "topic": "Arrangement",
+      "qtype": "mcq",
+      "prompt": "Which of these pairs holds the two extreme ends of the row?",
+      "options": [
+        "I and M",
+        "H and M",
+        "I and O",
+        "L and M"
+      ],
+      "answer": 0,
+      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. Seat 1 holds I and seat 8 holds M. Every other pair offered contains someone who sits inside the row.",
+      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
+      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-05-logic-seating-4",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
+    },
+    "rohtak-06-logic-circular2-1": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Taking only the seating conditions given, who sits directly opposite D?",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "E"
+      ],
+      "answer": 0,
+      "explanation": "The table has six seats, so opposite is three seats away in either direction. Place D, fix the two neighbours the conditions name, and the seat across from D is forced: it is B. The remaining seats follow from the same clues, and the count comes out to B whichever way round the ring is read, because only the reflection changes.",
+      "trap": "Only one option keeps the cyclic order the clues fix.",
+      "shortcut": "Count three seats in either direction from the named person.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-circular2-1",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
+    },
+    "rohtak-06-logic-circular2-2": {
+      "topic": "Circular Arrangement",
+      "qtype": "mcq",
+      "prompt": "Who sits immediately clockwise from E?",
+      "options": [
+        "F",
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "Clockwise means one step forward in the direction the conditions are written in. Build the ring from the clues, find E, and take the next seat forward: that is F. Working anticlockwise instead gives the person on the other side, which is offered as a distractor.",
+      "trap": "Only one option keeps the cyclic order the clues fix.",
+      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-circular2-2",
+      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
+    },
+    "rohtak-06-logic-committee2-1": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "Which of the following committees satisfies every condition?",
+      "options": [
+        "QRSU",
+        "PQRS",
+        "PQRU",
+        "PQSU"
+      ],
+      "answer": 0,
+      "explanation": "The answer is QRSU. It takes Q without P, keeps R with S, and takes U without needing T. The other options each break one clause, as the enumeration above shows by listing every committee that breaks none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
+      "shortcut": "Eliminate on the exclusivity clauses first, then confirm the pairing clause last.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-committee2-1",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-06-logic-committee2-2": {
+      "topic": "Selection",
+      "qtype": "mcq",
+      "prompt": "Of the valid committees, in how many is U a member?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The answer is 3. U is on three of the four valid committees -- PTUV, QRSU and RSUV. Only PRSV leaves U out, so 3 is the count and the other values come from counting a subset or double-counting PRSV.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
+      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
+      "shortcut": "Fix the four valid committees once, then answer every counting question from that list.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-committee2-2",
+      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
+    },
+    "rohtak-06-logic-sched-1": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which task is scheduled on Thursday?",
+      "options": [
+        "N",
+        "J",
+        "K",
+        "L"
+      ],
+      "answer": 0,
+      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-1",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-2": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which task is scheduled immediately before L?",
+      "options": [
+        "L",
+        "J",
+        "K",
+        "N"
+      ],
+      "answer": 0,
+      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-2",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-3": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "Which task is scheduled on Friday?",
+      "options": [
+        "M",
+        "J",
+        "K",
+        "L"
+      ],
+      "answer": 0,
+      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-3",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-4": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "How many tasks are scheduled between J and M?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
+      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-4",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
+    "rohtak-06-logic-sched-5": {
+      "topic": "Scheduling",
+      "qtype": "mcq",
+      "prompt": "If J and N interchange days, on which day is K scheduled?",
+      "options": [
+        "Tuesday",
+        "Monday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "answer": 0,
+      "explanation": "Swapping J and N gives N K L J M, so K falls on Tuesday.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
+      "trap": "The swap moves two tasks, not one; recompute the week before reading K's day.",
+      "shortcut": "Write the new week out in full rather than shifting one task in place.",
+      "difficulty": "Hard",
+      "section": "LR",
+      "id": "rohtak-06-logic-sched-5",
+      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
+    },
     "rpv1-mcq-01": {
       "id": "rpv1-mcq-01",
       "topic": "Arithmetic — Ratio, Proportion & Variation",
@@ -80723,443 +81172,6 @@ window.ORBIT_MOCK_DATA = {
       "explanation": "Key Concept: 'Prodigal' means recklessly wasteful with money or resources.\nStep-by-Step Solution: The opposite of reckless spending is careful saving. 'Wasteful' and 'lavish' are synonyms of prodigal; 'abundant' describes quantity, not spending habits.\nShortcut: Three options cluster around excess; the outlier is the answer.\nExam Trap: 'Abundant' shares the sense of plenty and is often chosen, but abundance is what you have; prodigality is what you do with it. The antonym needed concerns spending, not quantity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
-    },
-    "rohtak-04-logic-circular-1": {
-      "topic": "Circular Arrangement",
-      "qtype": "mcq",
-      "prompt": "Taking only the seating conditions given, who sits directly opposite A?",
-      "options": [
-        "D",
-        "B",
-        "C",
-        "E"
-      ],
-      "answer": 0,
-      "explanation": "The table has six seats, so opposite is three seats away in either direction. Place A, fix the two neighbours the conditions name, and the seat across from A is forced: it is D. The remaining seats follow from the same clues, and the count comes out to D whichever way round the ring is read, because only the reflection changes.\nWorking: taking the ring clockwise from A, the seats are A -> B -> C -> D -> E -> F. The four conditions fix this ring uniquely up to reflection, so any option naming a seat or pair the ring does not give is wrong.",
-      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
-      "shortcut": "Count three seats in either direction from the named person.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-circular-1",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
-    },
-    "rohtak-04-logic-circular-2": {
-      "topic": "Circular Arrangement",
-      "qtype": "mcq",
-      "prompt": "Who sits immediately clockwise from B?",
-      "options": [
-        "C",
-        "A",
-        "D",
-        "E"
-      ],
-      "answer": 0,
-      "explanation": "Clockwise means one step forward in the direction the conditions are written in. Build the ring from the clues, find B, and take the next seat forward: that is C. Working anticlockwise instead gives the person on the other side, which is offered as a distractor.\nWorking: taking the ring clockwise from A, the seats are A -> B -> C -> D -> E -> F. The four conditions fix this ring uniquely up to reflection, so any option naming a seat or pair the ring does not give is wrong.",
-      "trap": "Only one option keeps the cyclic order the clues fix; the others are pairs or seats the ring does not actually give.",
-      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-circular-2",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite D.\n- B sits immediately clockwise from A.\n- F sits immediately anticlockwise from A.\n- C sits immediately clockwise from B."
-    },
-    "rohtak-04-logic-ranking-1": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "What is D's rank?",
-      "options": [
-        "4",
-        "1",
-        "2",
-        "3"
-      ],
-      "answer": 0,
-      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. With A at 3, the clue placing D immediately below A puts D one rank lower, at 4. The answer is 4.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Fill ranks 1, 2 and 6 first; the chain then has only one place to sit.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-1",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-ranking-2": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "Who ranks immediately above A?",
-      "options": [
-        "F",
-        "B",
-        "A",
-        "D"
-      ],
-      "answer": 0,
-      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. A sits at rank 3, so the candidate immediately above is the one holding rank 2, which the third clue names as F. Note that 'above' means a lower number, not a lower person. The answer is F.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Find A first, then step one rank up -- to the smaller rank number.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-2",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-ranking-3": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "How many candidates rank between A and E?",
-      "options": [
-        "2",
-        "1",
-        "3",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. A is rank 3 and E is rank 6, so the ranks strictly between them are 4 and 5. That is 6 - 3 - 1 = 2 candidates, and both are named in the ranking above. Counting the endpoints as well gives 4, and that is the commonest error. The answer is 2.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Subtract the two ranks, then drop one to exclude both endpoints.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-3",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-ranking-4": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "Which pair has consecutive ranks?",
-      "options": [
-        "B and F",
-        "A and B",
-        "A and C",
-        "A and E"
-      ],
-      "answer": 0,
-      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. Adjacent ranks in the solved list are B/F, F/A, A/D, D/C and C/E. Only one of the four pairs offered is on that list; the others are separated by two or more ranks. The answer is B and F.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Write the full ranking, then read off the pairs that touch.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-4",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-ranking-5": {
-      "topic": "Ranking",
-      "qtype": "mcq",
-      "prompt": "If C and F interchange ranks, whose rank becomes 2?",
-      "options": [
-        "C",
-        "B",
-        "F",
-        "A"
-      ],
-      "answer": 0,
-      "explanation": "Rank 1 is fixed by the first clue: B. Rank 6 is fixed by the second: E. Rank 2 is fixed by the third: F. Three seats are therefore decided before any reasoning begins, and A, C and D must fill ranks 3, 4 and 5. The fourth clue puts D immediately below A and the fifth puts C exactly two places below A, so if A were rank 4 then D would be 5 and C would be 6 -- already taken by E. A must therefore be rank 3, which forces D to rank 4 and C to rank 5. The full ranking is 1. B > 2. F > 3. A > 4. D > 5. C > 6. E. The swap moves C from rank 5 to rank 2 and F from rank 2 to rank 5, leaving ranks 1, 3, 4 and 6 untouched. Rank 2 therefore passes from F to C, so the answer is C. Only those two positions change; the rest of the list is not re-derived. The answer is C.\nWorking: rank 1 B, rank 2 F, rank 3 A, rank 4 D, rank 5 C, rank 6 E. The ranking is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "Each fixed rank narrows the rest; answering before writing the whole list is what produces the wrong rank.",
-      "shortcut": "Swap the two ranks in the finished list, then read position 2.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-ranking-5",
-      "passage": "Six candidates A, B, C, D, E and F are ranked 1 to 6, with rank 1 the highest.\n- B is ranked first.\n- E is ranked last.\n- F is ranked second.\n- D is ranked immediately below A.\n- C is ranked two places below A."
-    },
-    "rohtak-04-logic-committee-1": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "Which of the following is a valid committee?",
-      "options": [
-        "PRSV",
-        "PQRS",
-        "PQRV",
-        "PQSV"
-      ],
-      "answer": 0,
-      "explanation": "The answer is PRSV. It takes P without Q, keeps R with S, and takes V while leaving Q out. Each wrong option breaks exactly one clause, and the enumeration above shows PRSV is one of only four committees that break none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
-      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
-      "shortcut": "Check the P/Q and V/Q clauses first: between them they eliminate most options in one pass.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-committee-1",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-04-logic-committee-2": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "If R is selected, which other candidate must also be selected?",
-      "options": [
-        "S",
-        "P",
-        "Q",
-        "T"
-      ],
-      "answer": 0,
-      "explanation": "The answer is S. The rule is a pair: R and S stand or fall together, so every valid committee containing R contains S. No other candidate is forced by R -- U, for instance, appears in only one of the two committees that carry R.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
-      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
-      "shortcut": "When a question says one person is selected, look for the clause that names them together with someone else.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-committee-2",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-04-logic-committee-3": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "If V is selected, which candidate can never be selected with V?",
-      "options": [
-        "Q",
-        "P",
-        "R",
-        "S"
-      ],
-      "answer": 0,
-      "explanation": "The answer is Q. Exactly one of V and Q is on the committee, so V rules Q out completely. P, S and U all appear alongside V in at least one valid committee, so none of them is excluded.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
-      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
-      "shortcut": "Read 'exactly one of' as a two-way exclusion, not as a preference for one of the pair.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-04-logic-committee-3",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-05-logic-seating-1": {
-      "topic": "Arrangement",
-      "qtype": "mcq",
-      "prompt": "Who sits at the extreme right end of the row?",
-      "options": [
-        "M",
-        "H",
-        "J",
-        "O"
-      ],
-      "answer": 0,
-      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. The last seat is seat 8, which M occupies. H is at seat 7, one short of the end, and is the usual slip.",
-      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
-      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-05-logic-seating-1",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
-    },
-    "rohtak-05-logic-seating-2": {
-      "topic": "Arrangement",
-      "qtype": "mcq",
-      "prompt": "How many students sit between I and M?",
-      "options": [
-        "6",
-        "5",
-        "7",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. I is at seat 1 and M at seat 8, so seats 2 to 7 lie between them: O, K, L, N, J and H. That is 6. Counting the endpoints gives 8; stopping a seat short gives 5.",
-      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
-      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-05-logic-seating-2",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
-    },
-    "rohtak-05-logic-seating-3": {
-      "topic": "Arrangement",
-      "qtype": "mcq",
-      "prompt": "Who sits exactly between L and J?",
-      "options": [
-        "N",
-        "K",
-        "H",
-        "I"
-      ],
-      "answer": 0,
-      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. L is at seat 4 and J at seat 6, so the one seat between them is 5, which N occupies. Seats 3 and 7 hold K and H, and neither lies between L and J.",
-      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
-      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-05-logic-seating-3",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
-    },
-    "rohtak-05-logic-seating-4": {
-      "topic": "Arrangement",
-      "qtype": "mcq",
-      "prompt": "Which of these pairs holds the two extreme ends of the row?",
-      "options": [
-        "I and M",
-        "H and M",
-        "I and O",
-        "L and M"
-      ],
-      "answer": 0,
-      "explanation": "Build the row from the fixed seats outward. K is third from the left end, so K is seat 3. Exactly two people sit between K and J and J is to the right of K, so J is seat 6. M is second to the right of J, so M is seat 8. H is immediately left of M, so H is seat 7. L sits immediately left of N, so L and N occupy a pair; the free seats are then 1, 2, 4 and 5, and the only adjacent pair among them is 4-5, giving L seat 4 and N seat 5. I sits at an extreme end and is not adjacent to K at seat 3, which rules out seat 2, so I is seat 1 and O is seat 2. The row is I O K L N J H M. Seat 1 holds I and seat 8 holds M. Every other pair offered contains someone who sits inside the row.",
-      "trap": "Every seat is fixed by the clues; check the seat numbers rather than the people.",
-      "shortcut": "Write seats 3, 6, 7 and 8 first, then place the L-N pair.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-05-logic-seating-4",
-      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
-    },
-    "rohtak-06-logic-circular2-1": {
-      "topic": "Circular Arrangement",
-      "qtype": "mcq",
-      "prompt": "Taking only the seating conditions given, who sits directly opposite D?",
-      "options": [
-        "B",
-        "A",
-        "C",
-        "E"
-      ],
-      "answer": 0,
-      "explanation": "The table has six seats, so opposite is three seats away in either direction. Place D, fix the two neighbours the conditions name, and the seat across from D is forced: it is B. The remaining seats follow from the same clues, and the count comes out to B whichever way round the ring is read, because only the reflection changes.",
-      "trap": "Only one option keeps the cyclic order the clues fix.",
-      "shortcut": "Count three seats in either direction from the named person.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-circular2-1",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
-    },
-    "rohtak-06-logic-circular2-2": {
-      "topic": "Circular Arrangement",
-      "qtype": "mcq",
-      "prompt": "Who sits immediately clockwise from E?",
-      "options": [
-        "F",
-        "A",
-        "C",
-        "D"
-      ],
-      "answer": 0,
-      "explanation": "Clockwise means one step forward in the direction the conditions are written in. Build the ring from the clues, find E, and take the next seat forward: that is F. Working anticlockwise instead gives the person on the other side, which is offered as a distractor.",
-      "trap": "Only one option keeps the cyclic order the clues fix.",
-      "shortcut": "Clockwise is forward in the stated reading direction: a single step.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-circular2-2",
-      "passage": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. Read positions clockwise.\n- A sits exactly opposite E.\n- C sits immediately clockwise from A.\n- B sits immediately anticlockwise from A.\n- D sits immediately clockwise from C."
-    },
-    "rohtak-06-logic-committee2-1": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "Which of the following committees satisfies every condition?",
-      "options": [
-        "QRSU",
-        "PQRS",
-        "PQRU",
-        "PQSU"
-      ],
-      "answer": 0,
-      "explanation": "The answer is QRSU. It takes Q without P, keeps R with S, and takes U without needing T. The other options each break one clause, as the enumeration above shows by listing every committee that breaks none.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
-      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
-      "shortcut": "Eliminate on the exclusivity clauses first, then confirm the pairing clause last.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-committee2-1",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-06-logic-committee2-2": {
-      "topic": "Selection",
-      "qtype": "mcq",
-      "prompt": "Of the valid committees, in how many is U a member?",
-      "options": [
-        "3",
-        "2",
-        "4",
-        "1"
-      ],
-      "answer": 0,
-      "explanation": "The answer is 3. U is on three of the four valid committees -- PTUV, QRSU and RSUV. Only PRSV leaves U out, so 3 is the count and the other values come from counting a subset or double-counting PRSV.\nWorking: enumerating the four-person committees that satisfy all four conditions leaves exactly PRSV, PTUV, QRSU, RSUV. There are no others, so any option outside this list breaks a stated rule and any option inside it that the question does not ask for is still a valid committee -- the question, not the rules, decides which one is wanted.",
-      "trap": "A committee question is decided by the clauses, not by which option looks balanced: test each option against one clause at a time and eliminate on the first broken rule.",
-      "shortcut": "Fix the four valid committees once, then answer every counting question from that list.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-committee2-2",
-      "passage": "A committee of exactly four is to be selected from P, Q, R, S, T, U and V.\n- P and Q cannot both be selected.\n- R and S must be selected together.\n- T can be selected only if U is selected.\n- Exactly one of V and Q is selected."
-    },
-    "rohtak-06-logic-sched-1": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "Which task is scheduled on Thursday?",
-      "options": [
-        "N",
-        "J",
-        "K",
-        "L"
-      ],
-      "answer": 0,
-      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-1",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-2": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "Which task is scheduled immediately before L?",
-      "options": [
-        "L",
-        "J",
-        "K",
-        "N"
-      ],
-      "answer": 0,
-      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-2",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-3": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "Which task is scheduled on Friday?",
-      "options": [
-        "M",
-        "J",
-        "K",
-        "L"
-      ],
-      "answer": 0,
-      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-3",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-4": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "How many tasks are scheduled between J and M?",
-      "options": [
-        "3",
-        "1",
-        "2",
-        "4"
-      ],
-      "answer": 0,
-      "explanation": "Three of the five days are fixed before any choice is made. L is on Wednesday by the second clue. M follows N immediately, and the pair cannot straddle Wednesday, so the pair sits either Tuesday-Wednesday or Thursday-Friday; Wednesday is L, so the pair must be Thursday N, Friday M. The remaining days are Monday and Tuesday, for J and K. J is earlier than K, which fixes Monday J and Tuesday K, and this also satisfies the last clue because K is not on Friday. The week is J K L N M.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "N and M are a pair in that order, which fixes two of the five days before anything else is placed.",
-      "shortcut": "Place the fixed day first, then the adjacent pair, then fill the rest.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-4",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
-    },
-    "rohtak-06-logic-sched-5": {
-      "topic": "Scheduling",
-      "qtype": "mcq",
-      "prompt": "If J and N interchange days, on which day is K scheduled?",
-      "options": [
-        "Tuesday",
-        "Monday",
-        "Wednesday",
-        "Thursday"
-      ],
-      "answer": 0,
-      "explanation": "Swapping J and N gives N K L J M, so K falls on Tuesday.\nWorking: Monday J, Tuesday K, Wednesday L, Thursday N, Friday M. The week is uniquely determined, so any option that contradicts it is wrong.",
-      "trap": "The swap moves two tasks, not one; recompute the week before reading K's day.",
-      "shortcut": "Write the new week out in full rather than shifting one task in place.",
-      "difficulty": "Hard",
-      "section": "LR",
-      "id": "rohtak-06-logic-sched-5",
-      "passage": "Five tasks J, K, L, M and N are scheduled from Monday to Friday, one task per day.\n- J is scheduled earlier than K.\n- L is scheduled on Wednesday.\n- M is scheduled immediately after N.\n- K is not scheduled on Friday."
     }
   },
   "papers": [

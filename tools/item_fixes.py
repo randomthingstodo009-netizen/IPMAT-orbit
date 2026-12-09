@@ -626,19 +626,6 @@ FIXES = {
             trap="Reducing the exponent modulo 40 and still arriving at 29, which hides the fact that the true order is 20.",
         ),
     },
-    "ind2-sa-10": {
-        "explanation": EXPL.format(
-            concept="Count the conditional outcomes in two passes: all outcomes with sum 10, then those with distinct faces.",
-            steps=(
-                "Triples from {1,...,6} summing to 10 come from the partitions 6+3+1, 6+2+2, 5+4+1, 5+3+2, 4+4+2 and 4+3+3. "
-                "Their permutation counts are 6, 3, 6, 6, 3 and 3, totalling 27 outcomes. "
-                "The partitions with three distinct parts are 6+3+1, 5+4+1 and 5+3+2, each contributing 6, so 18 favourable outcomes. "
-                "The probability is 18/27 = 2/3, giving a = 2 and b = 3, and 10a + b = 23."
-            ),
-            shortcut="18/27 reduces to 2/3 at once; the question only needs 10(2) + 3.",
-            trap="Using ordered partitions of 10 without the face limit of 6, which allows 7+2+1 and inflates the total.",
-        ),
-    },
     "ind2-sa-12": {
         "explanation": EXPL.format(
             concept="Factor the difference of cubes and supply each factor from the given symmetric data.",

@@ -192,31 +192,86 @@ def mcq_log_value(p, nudge):
 # --------------------------------------------------------------------------- #
 
 def mcq_pnc_line(p, nudge):
-    """Arrangements where two people refuse to be separated."""
-    rows = [(6, 2, 8), (5, 2, 7), (7, 3, 5), (8, 2, 9), (6, 3, 6),
-            (9, 2, 10), (4, 2, 4), (7, 2, 11), (5, 3, 3)]
+    """Arrangements where a named group must occupy consecutive seats.
+
+    The old version printed "{n} people in a row of {extra} seats" but keyed
+    `group! x (n-group+1)!`, which is the answer for n seats with no gaps. Two
+    of the nine rows (7 people into 5 seats, 5 into 3) were not merely
+    mis-keyed but impossible -- n distinct people cannot take n distinct seats
+    if there are fewer seats than people -- and the other five understated the
+    count, because a block of g seats can start anywhere in a run of `extra`.
+
+    The corrected count: the block of g consecutive seats can start in
+    (extra - g + 1) positions, the g people can be ordered inside it in g!
+    ways, and the remaining n - g people take distinct seats from the
+    extra - g seats left over in P(extra - g, n - g) ways. That formula is
+    checked against brute-force enumeration in check_against_brute.
+    """
+    rows = [(6, 2, 8), (5, 2, 7), (7, 3, 8), (8, 2, 9), (6, 3, 6),
+            (9, 2, 10), (4, 2, 4), (7, 2, 11), (5, 3, 5)]
     n, group, extra = rows[p % len(rows)]
-    key = math.factorial(group) * math.factorial(n - group + 1)
+    assert extra >= n, (n, extra)
+    key = (extra - group + 1) * math.factorial(group) * _perm(extra - group, n - group)
+    others = [math.factorial(n - group + 1) * math.factorial(group),
+              math.factorial(n),
+              key * group]
+    # Never let a distractor coincide with the key; replace with a near miss.
+    dedup = []
+    for cand in others:
+        if cand == key or cand in dedup:
+            cand = key + (12 if key % 2 == 0 else 11)
+            while cand == key or cand in dedup:
+                cand += 1
+        dedup.append(cand)
     return _mcq(
         "Permutations & Combinations",
         f"{n} people are to be seated in a row of {extra} seats, one to a "
-        f"seat. {group} particular people insist on sitting together. In how "
-        f"many ways can the seating be arranged?",
+        f"seat. {group} particular people insist on sitting together in "
+        f"consecutive seats. In how many ways can the seating be arranged?",
         key,
-        [math.factorial(n - group + 1), math.factorial(n), key * group],
-        f"Tie the {group} together into one block. The block and the other "
-        f"{n - group} people make {n - group + 1} objects (the "
-        f"{extra - n} spare seats are empty and are not objects), which can be "
-        f"ordered in {n - group + 1}! = {math.factorial(n - group + 1)} ways, "
-        f"and the {group} inside the block can be ordered in {group}! = "
-        f"{math.factorial(group)} ways. The product is {key}.",
-        "Treat a group that must stay together as a single object, then "
-        "permute inside it.",
-        f"Answering {math.factorial(n - group + 1)} forgets the order inside "
-        f"the block.",
+        dedup,
+        f"Tie the {group} together into one block. A block of {group} "
+        f"consecutive seats can begin at any of the {extra} - {group} + 1 = "
+        f"{extra - group + 1} positions in the row, and inside the block the "
+        f"{group} people can be ordered in {group}! = {math.factorial(group)} "
+        f"ways, giving {extra - group + 1} x {math.factorial(group)} = "
+        f"{(extra - group + 1) * math.factorial(group)} ways to place the "
+        f"block. The remaining {n - group} people then take distinct seats from "
+        f"the {extra - group} left outside the block, which they can do in "
+        f"P({extra - group}, {n - group}) = {_perm(extra - group, n - group)} "
+        f"ways. The product is {key}. With {extra} seats exactly filled the "
+        f"same sum collapses to {math.factorial(n - group + 1) * math.factorial(group)} "
+        f"-- the case where no seat is spare.",
+        "Treat a group that must stay together as one block, then count where "
+        "the block can start before permuting inside it.",
+        f"Tying the block and stopping gives "
+        f"{math.factorial(n - group + 1) * math.factorial(group)}, which is "
+        f"right only when every seat is taken.",
         "Moderate",
         nudge,
     )
+
+
+def _perm(n, r):
+    return math.factorial(n) // math.factorial(n - r)
+
+
+def check_against_brute():
+    """Enumerate small cases and confirm the closed form used above."""
+    import itertools
+    fails = []
+    for n, group, extra in ((4, 2, 5), (4, 2, 4), (3, 3, 5), (5, 2, 6),
+                            (5, 3, 5), (3, 2, 4)):
+        brute = 0
+        for seats in itertools.permutations(range(extra), n):
+            block = seats[:group]
+            if max(block) - min(block) == group - 1:
+                brute += 1
+        formula = (extra - group + 1) * math.factorial(group) * \
+            _perm(extra - group, n - group)
+        if brute != formula:
+            fails.append((n, group, extra, brute, formula))
+    return fails
 
 
 def mcq_prob_two(p, nudge):
@@ -412,9 +467,14 @@ def mcq_mixture(p, nudge):
 
 def mcq_unit_digit(p, nudge):
     """A units digit reached by a cycle of length four or two."""
-    rows = [(7, 43), (3, 27), (9, 15), (2, 32), (8, 21), (4, 37), (6, 19), (5, 24)]
+    # Bases 5 and 6 were in this table with cycle length 1, which made the
+    # item a one-line fact ("5^anything ends in 5") and the explanation
+    # degenerate: "the units digits of powers of 5 repeat every 1". Only bases
+    # with a real cycle belong here.
+    rows = [(7, 43), (3, 27), (9, 15), (2, 32), (8, 21), (4, 37), (7, 26),
+            (3, 40)]
     base, k = rows[p % len(rows)]
-    cycle = {2: 4, 3: 4, 4: 2, 5: 1, 6: 1, 7: 4, 8: 4, 9: 2}[base]
+    cycle = {2: 4, 3: 4, 4: 2, 7: 4, 8: 4, 9: 2}[base]
     idx = k % cycle or cycle
     key = pow(base, idx, 10)
     trail = ", ".join(f"{base}^{i} ends in {pow(base, i, 10)}"

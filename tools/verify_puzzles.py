@@ -251,11 +251,75 @@ def compare(bank, expect, marker=None):
     return errs
 
 
+
+# --------------------------------------------------------------------------- #
+# ind1/2/3-sa-07 — "no two of the group adjacent", and the seating block
+# --------------------------------------------------------------------------- #
+def check_nonadjacent(bank):
+    """The gapped-insertion count, against brute force on the small cases.
+
+    The bank used to answer n! - k!(n-k+1)! here. That complement is only
+    correct for k = 2; for k >= 3 it omits every seating where exactly two of
+    the group touch. ind1-sa-07 said 36000 where the truth is 14400 and
+    ind2-sa-07 said 84 where the truth is 12, and both were shipped. Anything
+    of this shape is now re-enumerated rather than trusted.
+    """
+    import math
+    import re
+    errs = []
+    for qid, item in bank.items():
+        prompt = " ".join(str(item.get("prompt", "")).split())
+        m = re.match(r"^(\d+) students are to be seated in a row of (\d+) chairs"
+                     r".*?group of (\d+) students", prompt)
+        if not m:
+            continue
+        n, seats, k = (int(g) for g in m.groups())
+        if n > 8:
+            continue                      # enumeration too big; covered by tests
+        brute = 0
+        for perm in itertools.permutations(range(n)):
+            group = perm[:k]
+            if all(abs(a - b) != 1 for a, b in itertools.combinations(group, 2)):
+                brute += 1
+        got = key_of(item)
+        if str(got).strip() != str(brute):
+            errs.append(f"{qid}: key {got!r} but brute force gives {brute}")
+    return errs
+
+
+def check_seating_blocks(bank):
+    """n people, m seats, g must sit in consecutive seats.
+
+    key = (m-g+1) * g! * P(m-g, n-g). The old generator ignored m entirely and
+    printed "7 people in a row of 5 seats" alongside 5! * 3!, which is both an
+    impossible stem and the wrong count.
+    """
+    import math
+    import re
+    errs = []
+    for qid, item in bank.items():
+        prompt = " ".join(str(item.get("prompt", "")).split())
+        m = re.match(r"(\d+) people are to be seated in a row of (\d+) seats"
+                     r".*?(\d+) particular people", prompt)
+        if not m:
+            continue
+        n, seats, g = (int(x) for x in m.groups())
+        if seats < n:
+            errs.append(f"{qid}: {n} people cannot occupy {seats} seats")
+            continue
+        want = (seats - g + 1) * math.factorial(g) * math.perm(seats - g, n - g)
+        got = key_of(item)
+        if str(got).strip() != str(want):
+            errs.append(f"{qid}: key {got!r} but the count is {want}")
+    return errs
+
+
 def main():
     bank = load_bank()
     errors = []
     for check in (check_roh2_seating, check_roh3_seating, check_row,
-                  check_facing_rows, check_boxes, check_schedule):
+                  check_facing_rows, check_boxes, check_schedule,
+                  check_nonadjacent, check_seating_blocks):
         errors += check(bank)
     if errors:
         print(f"{len(errors)} puzzle key mismatch(es)")

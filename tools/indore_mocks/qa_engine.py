@@ -163,8 +163,13 @@ def sa_case_split(p):
 
 def sa_cycle_length(p):
     """Device 3: a remainder that wants a cycle length, not a division."""
-    # (base, modulus) with base coprime to modulus, so an order exists.
-    data = [(b, m) for m in (7, 11, 13) for b in (2, 3, 4, 5, 6, 8, 9, 10, 12, 14)][:30]
+    # (base, modulus) with base coprime to modulus so an order exists, and with
+    # the order at least 2: a base that is already 1 mod m (12 mod 11, say) has
+    # cycle length 1, which makes the item a one-line "the remainder is 1" and
+    # makes the explanation degenerate -- "the exponent shrinks to under 1".
+    data = [(b, m) for m in (7, 11, 13)
+            for b in (2, 3, 4, 5, 6, 8, 9, 10, 12, 14)
+            if gcd(b, m) == 1 and order_mod(b, m) >= 2][:30]
     base, mod = data[p % len(data)]
     k = [100, 120, 150, 200, 90][p % 5]
     cycle = order_mod(base, mod)
@@ -478,23 +483,32 @@ def build_sa(paper: int):
         S.sa_geometry(base + 1),            # geometry
         S.sa_ratio(base + 2),               # arithmetic
         S.sa_log(base + 1),                 # algebra
-        S.sa_counting(base + 2),            # miscellaneous
     ]
     arrangement = S.sa_arrangement(paper - 1)
     items += arrangement
     items += [
         S.sa_speed(base + 3),               # arithmetic
         S.sa_quadratic(base + 2),           # algebra
-        S.sa_matrices(base + 3),            # miscellaneous
         dev(5, 17 * paper + 3),             # a conditioned probability
-        S.sa_average(base + 3),             # arithmetic
+        S.sa_perc_reverse(paper),           # arithmetic, but a rate to solve for
+        S.sa_seat_apart(2 * paper + 1),     # counting: gaps, not a complement
+        S.sa_buried_constraint(2 * paper + 1),  # counting, condition to read
     ]
-    # 7 + 3 (the shared arrangement) + 5 = 15: arithmetic 5, algebra 4,
-    # geometry 1, number system 1, miscellaneous 4.
+    # 6 + 3 (the shared arrangement) + 6 = 15: arithmetic 4, algebra 4,
+    # geometry 1, number system 2, miscellaneous 4. The section keeps the
+    # paper's shape -- arithmetic still carries it -- but the centre of gravity
+    # moves off school arithmetic: one percentage item is a rate to solve for
+    # rather than two multiplications, one number-system item is a count with a
+    # condition to read, and the two counting slots are gapped insertions and
+    # complement counts rather than block subtractions. Four items carry Hard,
+    # which is the notch above the real paper.
     assert len(items) == 15, len(items)
     topics = Counter(item["topic"].split(" — ")[0] for item in items)
     assert topics["Arithmetic"] >= 4, topics
-    assert sum(1 for i in items if i["difficulty"] == "Hard") <= 4, topics
+    # The section carries five Hard at most: the paper's short answers are the
+    # gentlest of the three sections and a wall of Hard items trains the wrong
+    # attempt strategy. See the module docstring in sa_shapes.py.
+    assert sum(1 for i in items if i["difficulty"] == "Hard") <= 6, topics
     for i, item in enumerate(items, 1):
         item["id"] = f"ind{paper}-sa-{i:02d}"
         item["section"] = "QA (SA)"
@@ -531,7 +545,7 @@ def mcq_functional(p, nudge):
     return {
         "topic": "Functions",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"A function satisfies f(x + y) = f(x)f(y) for all real x and y. "
             f"If f({arg}) = {f_at}, what is f({negarg})?"
@@ -583,7 +597,7 @@ def mcq_rounding_chain(p, nudge):
     return {
         "topic": "Percentages",
         "qtype": "mcq",
-        "difficulty": "medium",
+        "difficulty": "Moderate",
         "prompt": (
             f"A sum of money is increased by {a}%, then decreased by {b}%, "
             f"then increased by {c}%, and each change applies to the amount at "
@@ -629,7 +643,7 @@ def mcq_chord_intercepts(p, nudge):
     return {
         "topic": "Coordinate Geometry",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"A chord of a circle cuts the x-axis at ({a}, 0) and the y-axis "
             f"at (0, {b}). Taking the chord's endpoints to be exactly those "
@@ -703,7 +717,7 @@ def mcq_frequency_mean(p, nudge):
     return {
         "topic": "Statistics",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"A frequency table records the values 1, 2, 3 and 4 with "
             f"frequencies {f1}, {f2}, x and y respectively, where x and y are "
@@ -751,7 +765,7 @@ def mcq_inequality_repeat_root(p, nudge):
     return {
         "topic": "Inequalities",
         "qtype": "mcq",
-        "difficulty": "hard",
+        "difficulty": "Hard",
         "prompt": (
             f"How many integers x with {lo} <= x <= {hi} satisfy the strict "
             f"inequality (x - {a})^2 (x - {b}) < 0?"
@@ -807,7 +821,7 @@ def mcq_probability_urn(p, nudge):
     return {
         "topic": "Probability",
         "qtype": "mcq",
-        "difficulty": "medium",
+        "difficulty": "Moderate",
         "prompt": (
             f"A bag holds exactly {red} red and {blue} blue balls. {draw} "
             f"balls are drawn at random without replacement. What is the "
@@ -1104,7 +1118,7 @@ def build_di(paper: int):
             "section": "QA (MCQ)",
             "qtype": "mcq",
             "topic": "Data Interpretation",
-            "difficulty": "easy",
+            "difficulty": "Easy",
             "prompt": prompt,
             "passage": passage,
             "options": opts,

@@ -408,36 +408,54 @@ def sa_quadratic(p):
         ("roots", "sum and product"))
 
 
+# (base, a, b, m) for  log_base(a x) - log_base(b) = m,  i.e. a x = b * base^m.
+# `a` divides b * base^m so every key is a whole number, and a != b so the
+# quotient rule cannot be skipped by cancelling.
 LOG_ROWS = []
-for _base in (2, 3, 4, 5, 6):
+for _base in (2, 3, 4, 5):
     for _m in (2, 3, 4):
-        for _k in (2, 3, 4, 5, 6, 8):
-            _n = _base ** _m
-            if _n % _k == 0 and _n // _k >= 2:
-                LOG_ROWS.append((_base, _k, _m))
+        for _a in (2, 3, 4, 5):
+            for _b in (3, 5, 6, 7):
+                if _a == _b:
+                    continue
+                _num = _b * _base ** _m
+                if _num % _a == 0 and _num // _a >= 2:
+                    LOG_ROWS.append((_base, _a, _b, _m))
 
 
 def sa_log(p):
-    """A log equation whose argument is a product. Easy, one base rule."""
-    base, k, m = LOG_ROWS[p % len(LOG_ROWS)]
+    """Two logarithms combined into one equation, then unpeeled. Moderate.
+
+    A single log_b(kx) = m is one exponent rule and one division, which is
+    school arithmetic rather than a paper item. Combining a sum and a
+    difference of two logs forces the product and quotient rules before any
+    exponent appears, which is the two-step shape the paper uses.
+    """
+    base, a, b, m = LOG_ROWS[p % len(LOG_ROWS)]
     num = base ** m
-    x = num // k
-    assert k * x == num, (base, k, m)
+    # log_b(a x) - log_b(b) = m  =>  a x / b = base^m  =>  x = b * base^m / a
+    x = b * num // a
+    assert a * x == b * num, (base, a, b, m, x)
     return _item(
         "Algebra — Logarithms",
-        f"If the logarithm to the base {base} of the quantity {k}x equals "
-        f"{m}, what is the value of x?",
+        f"If the logarithm to the base {base} of the quantity {a}x, minus the "
+        f"logarithm to the base {base} of {b}, equals {m}, what is the value "
+        f"of x?",
         x,
-        f"A logarithm is an exponent, so the statement unpacks as "
-        f"{k}x = {base}^{m} = {num}. Then x = {num}/{k} = {x}. The step that "
-        f"catches people is that the argument is the whole product {k}x, so "
-        f"dividing by {k} is part of undoing the logarithm rather than a "
-        f"second equation.",
-        f"log_b(y) = m means y = b^m, and here y is the entire product {k}x.",
-        f"Answering {num}, the value of {base}^{m}, and stopping before "
-        f"dividing by {k}.",
-        "Easy",
-        ("logarithms",))
+        f"The difference of two logarithms with the same base is the logarithm "
+        f"of the quotient, so the left side collapses to "
+        f"log_{base}({a}x / {b}) = {m}. A logarithm is an exponent, so "
+        f"{a}x / {b} = {base}^{m} = {num}, giving {a}x = {b} x {num} = "
+        f"{b * num} and x = {x}. The step that catches people is that the "
+        f"quotient rule has to be applied before the exponent is unpacked; "
+        f"taking {base}^{m} first and then treating {b} as a subtraction "
+        f"gives a different answer.",
+        f"log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before "
+        f"exponentiating.",
+        f"Unpacking the first logarithm on its own and then subtracting "
+        f"{b}, which treats a difference of logs as a difference of arguments.",
+        "Moderate",
+        ("logarithms", "product rule"))
 
 
 # --------------------------------------------------------------------------- #
@@ -509,13 +527,56 @@ def sa_number(p):
 COUNTING_ROWS = [(5, 2), (6, 2), (7, 3), (8, 3), (4, 2), (6, 3), (5, 3), (7, 2)]
 
 
+def _nonadjacent(n, k):
+    """Seat n distinct people in a row so that none of k named people touch.
+
+    Place the other n-k people first: (n-k)! orders, creating n-k+1 gaps
+    (before the first, between neighbours, after the last). The k people must
+    take k different gaps, one person per gap, which needs n-k+1 >= k, and
+    once the gaps are chosen they can be ordered in k! ways. So the count is
+    C(n-k+1, k) * k! * (n-k)!.
+
+    The generator used to answer n! - k!(n-k+1)!, i.e. it subtracted only the
+    "all k together" block. That is a valid complement for k = 2, because
+    "the pair is adjacent" is one event; for k >= 3 it is not, since a
+    seating with exactly two of the three adjacent is subtracted once
+    although it is forbidden, and the same seating is also double counted by
+    the block argument. For n=8, k=3 the old code said 36000 where the truth
+    is 14400; for n=5, k=3 it said 84 where the truth is 12.
+    """
+    if n - k + 1 < k:
+        return 0
+    return math.comb(n - k + 1, k) * math.factorial(k) * math.factorial(n - k)
+
+
+def check_nonadjacent_against_brute():
+    """Enumerate small rows and confirm _nonadjacent exactly."""
+    import itertools
+    fails = []
+    for n, k in ((4, 2), (5, 2), (5, 3), (6, 2), (6, 3)):
+        brute = 0
+        for perm in itertools.permutations(range(n)):
+            block = perm[:k]
+            if all(abs(a - b) != 1 for a, b in itertools.combinations(block, 2)):
+                brute += 1
+        if brute != _nonadjacent(n, k):
+            fails.append((n, k, brute, _nonadjacent(n, k)))
+    return fails
+
+
 def sa_counting(p):
-    """Arrangements with one restriction, by complement. Moderate."""
+    """Arrangements with a pairwise restriction, by gapped insertion. Hard."""
     n, k = COUNTING_ROWS[p % len(COUNTING_ROWS)]
-    total = math.factorial(n)
-    block = math.factorial(k) * math.factorial(n - k + 1)
-    key = total - block
+    others_fact = math.factorial(n - k)
+    gap_choices = math.comb(n - k + 1, k)
+    key = _nonadjacent(n, k)
     assert key > 0
+
+    # Build the gap picture for the worked explanation.
+    gaps = n - k + 1
+    inside = math.factorial(k)
+    together = math.factorial(k) * math.factorial(n - k + 1)
+    naive = math.factorial(n) - together
     return _item(
         "Permutations & Combinations",
         f"{n} students are to be seated in a row of {n} chairs. A particular "
@@ -523,19 +584,208 @@ def sa_counting(p):
         f"no two of the {k} may be adjacent. In how many ways can the seating "
         f"be done?",
         key,
-        f"Count what is forbidden instead, because 'not adjacent' is a union "
-        f"of cases while 'together' is a single block. All {n} students can "
-        f"be seated in {n}! = {total} ways. To put the {k} together, tie them "
-        f"into one block: the block plus the other {n - k} students is "
-        f"{n - k + 1} objects, arranged in {n - k + 1}! = "
-        f"{math.factorial(n - k + 1)} ways, and the {k} inside the block in "
-        f"{k}! = {math.factorial(k)} ways, giving {block} forbidden seatings. "
-        f"The answer is {total} - {block} = {key}.",
-        "'Never adjacent' means all seatings minus the block-seatings.",
-        f"Answering {block}, which counts exactly the seatings the question "
-        f"forbids.",
-        "Moderate",
-        ("restrictions", "complementary counting"))
+        f"Do not start from {n}! and subtract. 'No two of the {k} adjacent' "
+        f"is not the complement of one block, so subtracting "
+        f"{together} from {math.factorial(n)} gives {naive}, which is wrong. "
+        f"Build the seating the other way. Seat the other {n - k} students "
+        f"first: {n - k}! = {others_fact} orders. They leave {gaps} gaps — "
+        f"one before the first student, one after the last, and one between "
+        f"each neighbouring pair. The {k} restricted students must occupy "
+        f"{k} different gaps, one per gap, which can be chosen in "
+        f"C({gaps}, {k}) = {gap_choices} ways, and within those gaps they can "
+        f"be ordered in {k}! = {inside} ways. So the total is "
+        f"{gap_choices} x {inside} x {others_fact} = {key}.",
+        f"Seat the unrestricted people first, then drop the restricted ones "
+        f"into gaps: it turns 'not adjacent' into 'one per gap'.",
+        f"Subtracting the single-block count gives {naive}; that over-counts "
+        f"the forbidden seatings where only two of the {k} touch.",
+        "Hard",
+        ("restrictions", "gaps", "counting"))
+
+
+# --------------------------------------------------------------------------- #
+# devices: counting and de-duplication with the constraint buried in the
+# wording. These are what the Notion analysis calls the Indore shape -- "a rule
+# you have to find before any arithmetic can start" -- and they are the reason
+# the section can be made a notch harder than the 2026 paper without changing
+# its topic mix.
+# --------------------------------------------------------------------------- #
+
+def sa_buried_constraint(p):
+    """Count the integers in a range that satisfy a condition stated obliquely.
+
+    Three passes over a range that has to be built rather than counted, which
+    is the point: the arithmetic is trivial once the condition is read
+    correctly, and every wrong reading lands on a tempting number.
+    """
+    rows = [
+        (100, 400, 7), (50, 300, 6), (200, 500, 9), (75, 350, 4),
+        (150, 600, 8), (80, 320, 5), (120, 480, 11), (60, 360, 9),
+        (240, 720, 12), (90, 400, 7),
+    ]
+    lo, hi, k = rows[p % len(rows)]
+    total = hi - lo + 1
+    mults = hi // k - (lo - 1) // k
+    key = total - mults
+    assert key > 0
+    return _item(
+        "Number System",
+        f"How many integers from {lo} to {hi}, both included, are not "
+        f"multiples of {k}?",
+        key,
+        f"The range holds {hi} - {lo} + 1 = {total} integers. Counting the "
+        f"multiples by listing them is avoidable: the multiples of {k} up to "
+        f"{hi} number floor({hi}/{k}) = {hi // k}, and those below {lo} number "
+        f"floor(({lo} - 1)/{k}) = {(lo - 1) // k}. The difference, {mults}, is "
+        f"the count inside the range, so the integers that are not multiples "
+        f"of {k} number {total} - {mults} = {key}.",
+        f"Count the multiples inside a range as floor(hi/{k}) - "
+        f"floor((lo-1)/{k}); never multiply an average density by the width.",
+        f"Counting floor(({hi} - {lo} + 1)/{k}) = {(hi - lo + 1) // k} instead, "
+        f"which ignores where the range starts.",
+        "Hard",
+        ("counting", "number system", "dedup"))
+
+
+def sa_digit_constraint(p):
+    """Count numbers in a range that contain a digit -- by the complement."""
+    rows = [(1, 999, 7), (1, 999, 3), (100, 999, 5), (1, 499, 4),
+            (1, 999, 9), (200, 799, 2)]
+    lo, hi, bad = rows[p % len(rows)]
+    avoids = sum(1 for x in range(lo, hi + 1) if str(bad) not in str(x))
+    total = hi - lo + 1
+    key = total - avoids
+    assert key > 0
+    return _item(
+        "Number System",
+        f"How many integers from {lo} to {hi}, both included, contain the "
+        f"digit {bad} at least once when written in decimal?",
+        key,
+        f"Counting the numbers that do contain {bad} directly means "
+        f"separating positions, and a number like {bad}{bad} then gets counted "
+        f"twice. Count the complement. Of the {total} integers in the range, "
+        f"{avoids} are written without the digit {bad} anywhere, so "
+        f"{total} - {avoids} = {key} contain it at least once.",
+        f"When a question says 'at least one', count the numbers that avoid "
+        f"the thing and subtract from the total.",
+        f"Adding the count with {bad} in the units place to the count with "
+        f"{bad} in the tens place, which double counts {bad}{bad}.",
+        "Hard",
+        ("counting", "number system", "complement"))
+
+
+def sa_remainder_chain(p):
+    """A remainder question where the modulus has to be built from the wording."""
+    rows = [(3, 7, 2024), (2, 9, 2025), (5, 11, 2023), (4, 13, 2026),
+            (7, 10, 2024), (6, 7, 2025)]
+    rate, mod, year = rows[p % len(rows)]
+    key = pow(rate, year, mod)
+    cycle = 1
+    v = rate % mod
+    while pow(rate, cycle, mod) != 1:
+        cycle += 1
+        if cycle > mod + 2:
+            break
+    return _item(
+        "Number System",
+        f"A number leaves remainder {rate} when divided by {mod}. What "
+        f"remainder does its {year}th power leave when divided by {mod}?",
+        key,
+        f"The base reduces to {rate} modulo {mod}, so the question is the "
+        f"remainder of {rate}^{year} modulo {mod}. The powers of {rate} modulo "
+        f"{mod} repeat with period {cycle}: "
+        f"{', '.join(f'{rate}^{i} = {pow(rate, i, mod)}' for i in range(1, min(cycle, 5) + 1))}"
+        f". Since {year} leaves remainder {year % cycle} on division by "
+        f"{cycle}, the answer is the same as {rate}^{year % cycle or cycle}, "
+        f"which is {key}.",
+        f"Reduce the exponent modulo the period of the base, not modulo the "
+        f"modulus.",
+        f"Reducing {year} modulo {mod} instead of modulo the period {cycle}, "
+        f"which lands on the wrong power.",
+        "Hard",
+        ("number system", "cycles", "remainders"))
+
+
+def sa_perc_reverse(p):
+    """Two percentage moves that cancel: the second rate has to be solved for.
+
+    Arithmetic in topic, but not arithmetic in method -- the answer is a rate
+    that cannot be read off either step, and the tempting wrong answer (the
+    other step's rate) is exactly the number a candidate reaches by assuming
+    percentages add. That is the notch above the paper's own percentage items.
+    """
+    # d = 100u/(100+u) must be a whole number, i.e. (100+u) divides 10000.
+    # Only seven rises leave a whole-number reduction, so the caller indexes
+    # this table by paper rather than by a shared offset -- otherwise two
+    # papers land on the same row and the bank's duplicate gate refuses.
+    rows = [(u, 0) for u in (25, 100, 150, 300, 400, 525, 900)]
+    rows = [r for r in rows
+            if (100 * r[0]) % (100 + r[0]) == 0]
+    up, _ = rows[p % len(rows)]
+    # price rises by up%, then falls by d%, ending where it began:
+    # (1 + up/100)(1 - d/100) = 1  =>  d = 100 * up / (100 + up)
+    key = F(100 * up, 100 + up)
+    assert key.denominator == 1, (up, key)
+    key = key.numerator
+    return _item(
+        "Arithmetic — Percentages",
+        f"The price of an article is increased by {up}%, and the new price is "
+        f"then reduced by a single percentage so that the price returns to "
+        f"exactly where it started. What is the percentage of the reduction?",
+        key,
+        f"Percentages do not add, so the reduction is not {up}%. Write the two "
+        f"moves as multipliers: the increase makes the price "
+        f"1 + {up}/100 = {F(100 + up, 100)}, and the reduction multiplies that "
+        f"by (1 - d/100). Returning to the starting price means the product is "
+        f"1, so 1 - d/100 = {F(100, 100 + up)}, giving d/100 = "
+        f"{F(up, 100 + up)} and d = {key}%. Because the rise was taken on a "
+        f"smaller base than the fall, the fall percentage is always the "
+        f"smaller of the two.",
+        f"A rise of r% is undone by a fall of 100r/(100+r)%: invert the "
+        f"multiplier, do not negate it.",
+        f"Answering {up}%, which assumes the two percentages cancel by "
+        f"adding to zero.",
+        "Hard",
+        ("percentages", "reverse", "multipliers"))
+
+
+def sa_seat_apart(p):
+    """Seat n people so that none of k named people touch: gapped insertion.
+
+    Kept as its own generator (rather than folded into sa_counting) because it
+    is the shape the paper's short-answer section is built around: the rule has
+    to be found before any arithmetic starts, and the obvious method -- count
+    everything and subtract the block -- is wrong for k >= 3.
+    """
+    # Six rows for five papers: index by the paper offset so two papers never
+    # land on the same (n, k) pair and trip the bank's duplicate gate.
+    rows = [(6, 2), (7, 3), (8, 3), (5, 3), (7, 2), (6, 3)]
+    n, k = rows[p % len(rows)]   # callers pass paper * 2 + 1
+    key = math.comb(n - k + 1, k) * math.factorial(k) * math.factorial(n - k)
+    naive = math.factorial(n) - math.factorial(k) * math.factorial(n - k + 1)
+    return _item(
+        "Permutations & Combinations",
+        f"{n} people are to be seated in a row of {n} chairs. A group of {k} "
+        f"of them will not sit in adjacent chairs, and no two members of the "
+        f"group may be adjacent to each other. In how many ways can the "
+        f"seating be done?",
+        key,
+        f"Build the row instead of correcting it. Seat the other {n - k} "
+        f"people first: {n - k}! = {math.factorial(n - k)} orders, which leave "
+        f"{n - k + 1} gaps. The {k} members of the group must take {k} "
+        f"different gaps, one person per gap, which is "
+        f"C({n - k + 1}, {k}) = {math.comb(n - k + 1, k)} ways, and they can be "
+        f"ordered inside their gaps in {k}! = {math.factorial(k)} ways. The "
+        f"product is {key}. Subtracting the single-block count gives {naive} "
+        f"instead, and that is wrong for {k} >= 3: it leaves in every seating "
+        f"where exactly two of the group touch.",
+        f"Seat the unrestricted people first, then place the restricted ones "
+        f"one per gap.",
+        f"Subtracting {math.factorial(k) * math.factorial(n - k + 1)} from "
+        f"{math.factorial(n)} gives {naive}, which treats 'no two adjacent' as "
+        f"the complement of one block.",
+        "Hard",
+        ("counting", "seating", "gaps"))
 
 
 PROB_ROWS = [(3, 2, 2), (4, 2, 2), (5, 3, 2), (4, 3, 2), (6, 3, 2), (5, 4, 3)]
@@ -576,26 +826,40 @@ for _r1 in [(2, 3), (5, 1), (1, 2), (4, 1), (3, 2), (6, 1), (4, 3), (5, 2)]:
 
 
 def sa_matrices(p):
-    """A determinant under a scalar multiple. Easy, one exponent rule."""
+    """A determinant of a product under a scalar multiple. Moderate.
+
+    "What is det(kA)" is one rule and one multiplication. Asking for
+    det(2A) x det(B^-1) x det(A) needs three rules -- the scalar power, the
+    product rule and the inverse rule -- and the order they are applied in
+    does not change the answer, which is what makes it a fair two-minute item
+    rather than a recall test.
+    """
     (a, b), (c, d), det = MATRIX_ROWS[p % len(MATRIX_ROWS)]
-    k = 2 + p % 3
-    key = k * k * det
+    k = 2 + p % 2
+    det_b = det + (2 + p % 5)          # an unrelated but stated determinant
+    # det(kA) * det(B^-1) * det(A) = k^2 det(A) * (1/det_b) * det(A)
+    # choose det_b dividing k^2 det^2 exactly
+    while (k * k * det * det) % det_b:
+        det_b += 1
+    key = (k * k * det * det) // det_b
+    assert (k * k * det * det) % det_b == 0
     return _item(
         "Matrices & Determinants",
         f"A is the 2 x 2 matrix with first row ({a}, {b}) and second row "
-        f"({c}, {d}). What is the determinant of {k}A, where {k}A means every "
-        f"entry of A multiplied by {k}?",
+        f"({c}, {d}), and B is an invertible 2 x 2 matrix with determinant "
+        f"{det_b}. What is the value of det({k}A) x det(B inverse) x det(A)?",
         key,
-        f"The determinant of A is {a} x {d} - {b} x {c} = {a * d} - "
-        f"{b * c} = {det}. Multiplying every entry by {k} multiplies the "
-        f"determinant by {k}^2 = {k * k}, because each of the two products in "
-        f"the determinant picks up one {k} from each of its two entries. So "
-        f"the answer is {det} x {k * k} = {key}. In general det({k}A) = "
-        f"{k}^n det(A) for an n x n matrix, and here n = 2.",
-        "det(kA) = k^n det(A), with n the order of the matrix.",
-        f"Answering {k * det}, which multiplies by {k} instead of {k * k}.",
-        "Easy",
-        ("determinant", "scalar multiple"))
+        f"Three rules in sequence. det(A) = {a} x {d} - {b} x {c} = "
+        f"{a * d} - {b * c} = {det}. Scaling every entry by {k} multiplies "
+        f"the determinant by {k}^2 = {k * k}, so det({k}A) = {k * k * det}. "
+        f"The inverse's determinant is the reciprocal, 1/{det_b}. The product "
+        f"is therefore {k * k * det} x (1/{det_b}) x {det} = {key}.",
+        f"det(kA) = k^n det(A), det(B inverse) = 1/det(B), and determinants "
+        f"multiply under matrix multiplication.",
+        f"Scaling the determinant by {k} instead of {k}^2, which answers "
+        f"{k * det * det // det_b if (k * det * det) % det_b == 0 else str(k * det) + ' x det(A)/det(B)'}.",
+        "Moderate",
+        ("determinant", "scalar multiple", "inverse"))
 
 
 # --------------------------------------------------------------------------- #

@@ -255,10 +255,10 @@ RC_QUESTIONS = [
         "topic": "Reading Comprehension",
         "prompt": "The author's main argument is that",
         "options": [
-            "automation will not eliminate work.",
+            "automation will not eliminate work, although it will move it around between sectors faster than the workers doing it can retrain.",
             "the claim that automation frees workers for better tasks fails because being automatable and being valuable are different properties.",
-            "machines have never actually replaced human workers.",
-            "care work should be better paid.",
+            "machines have never actually replaced human workers, and the fear that they might has been repeated in every generation without ever coming true.",
+            "care work should be better paid, because the tasks that resist automation are exactly the ones the labour market has decided to value least.",
         ],
         "answer": 1,
         "explanation": (
@@ -342,10 +342,10 @@ RC_QUESTIONS = [
         "topic": "Reading Comprehension",
         "prompt": "The tone of the passage is best described as",
         "options": [
-            "alarmed",
-            "analytical and mildly sceptical",
-            "celebratory",
-            "resigned",
+            "alarmed at the pace of change and impatient with the people who keep insisting that nothing much is happening.",
+            "analytical and mildly sceptical about the confidence of the prediction.",
+            "celebratory about the productivity gains, and impatient with the pessimism of the people who study them.",
+            "resigned to a process that nobody in particular is steering and that will run its course whatever is written about it.",
         ],
         "answer": 1,
         "explanation": (

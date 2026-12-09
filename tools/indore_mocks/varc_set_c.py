@@ -110,10 +110,13 @@ RC_SET_C = [
      "trap": "A is tempting because the passage does discuss omissions, but it treats them as choices rather than faults."},
     {"passage": PASSAGE_5, "topic": "Reading Comprehension",
      "prompt": "The author describes treating omissions as ignorance as a mistake because it",
-     "options": ["underestimates how much early map-makers knew.",
+     "options": ["underestimates how much early map-makers knew, when the surviving "
+                 "pilots show that they knew a great deal about the coasts they sailed.",
                  "converts a record of priorities into a charge of stupidity and flatters the reader.",
-                 "prevents the maps from being used at all.",
-                 "ignores the role of the paying patron."],
+                 "prevents the maps from being used at all, since a map whose gaps are read "
+                 "as failure tells a later navigator nothing he can act on.",
+                 "ignores the role of the paying patron, whose interests decided which "
+                 "stretches of coast were drawn and which were left blank."],
      "answer": 1,
      "explanation": ("The passage says this reading 'turns a document about priorities into a "
                      "document about stupidity, and it flatters the reader at the expense of the "

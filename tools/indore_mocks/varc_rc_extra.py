@@ -280,13 +280,17 @@ RC_4A = [
         "prompt": "The author's main purpose is to",
         "options": [
             "establish that online abuse is no worse than the abuse that "
-            "preceded it, and stop there.",
+            "preceded it, and stop there, since the letters page shows that "
+            "the problem is older than the technology being blamed for it.",
             "reject the standard comparison between comment sections and "
             "letters pages, then argue that scale changes argument in a way "
             "that correction alone does not answer.",
             "recommend smaller internet forums as the remedy for abusive "
-            "argument.",
-            "defend anonymous speech against proposals for persistent identity.",
+            "argument, on the grounds that a room full of people who know one "
+            "another corrects itself without needing a moderator to do it.",
+            "defend anonymous speech against proposals for persistent "
+            "identity, because a reputation score attached to a real name "
+            "silences the people least able to risk one.",
         ],
         "answer": 1,
         "explanation": (
@@ -379,11 +383,14 @@ RC_4A = [
         "topic": "Reading Comprehension",
         "prompt": "The distinction drawn at the end of the passage is between",
         "options": [
-            "anonymous and signed speech.",
+            "anonymous and signed speech, and the different kinds of courage "
+            "each of them asks of the person doing the speaking.",
             "accountability to the people in the room and accountability to the "
             "platform.",
-            "small forums and large ones.",
-            "the powerless and the powerful.",
+            "small forums and large ones, where the first can police itself "
+            "and the second can only be policed from outside.",
+            "the powerless and the powerful, since only one of the two can "
+            "afford to be held to a reputation score.",
         ],
         "answer": 1,
         "explanation": (
@@ -521,11 +528,14 @@ RC_5A = [
         "prompt": "The author describes the 'shorter showers' advice as having 'a "
                   "political function' in order to",
         "options": [
-            "recommend shorter showers as a complement to metering.",
-            "suggest that the advice is effective but badly communicated.",
+            "recommend shorter showers as a complement to metering, since "
+            "the infrastructure cannot be rebuilt quickly enough to help.",
+            "suggest that the advice is effective but badly communicated, and "
+            "that a clearer message would raise the take-up among households.",
             "point out that it shifts responsibility onto individuals and away "
             "from the infrastructure that is actually failing.",
-            "show that households use more water than industry.",
+            "show that households use more water than industry, and so are the "
+            "obvious place for a regulator to begin asking for savings.",
         ],
         "answer": 2,
         "explanation": (
@@ -595,11 +605,14 @@ RC_5A = [
         "prompt": "The claim that water demand is 'not very responsive to price' "
                   "supports which conclusion in the passage?",
         "options": [
-            "That tariffs should be set low enough to be fair.",
+            "That tariffs should be set low enough to be fair, since a price "
+            "that hurts is a price that the poorest households cannot avoid.",
             "That a tariff designed to change behaviour must be painful, and so "
             "falls hardest on those least able to change.",
-            "That households do not understand their bills.",
-            "That metering should be replaced by a flat charge.",
+            "That households do not understand their bills, which is why price "
+            "signals fail to change how much water they use.",
+            "That metering should be replaced by a flat charge, which would at "
+            "least treat every household in the same way.",
         ],
         "answer": 1,
         "explanation": (
