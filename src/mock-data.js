@@ -4932,9 +4932,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q26",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "Two machines cut out at speeds a and b that solve x^2 - 11x + 18 = 0. The maintenance log needs the sum of their squares. Find a^2 + b^2.",
-      "answerText": "85",
-      "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab.\nStep-by-Step Solution: 121 - 36 = 85.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Dropping the factor of two on the product.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 13x + 36 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "793",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 13 and ab = 36 from Vieta.\nStep-by-Step Solution: 13³ − 3(36)(13) = 2197 − 1404 = 793.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (97) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -4942,9 +4942,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q27",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A stress model is x^2 - 8x + 12 = 0, and the lab records the discriminant to decide whether the two stress values are real and distinct. Find that discriminant.",
-      "answerText": "16",
-      "explanation": "Key Concept: The discriminant is b^2 - 4ac.\nStep-by-Step Solution: 64 - 48 = 16.\nShortcut: Middle coefficient squared, minus four times the constant.\nExam Trap: Sign errors inside the bracket change the answer by 32.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 5x − 24 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "485",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 5 and ab = -24 from Vieta.\nStep-by-Step Solution: 5³ − 3(-24)(5) = 125 − -360 = 485.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (73) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -4952,9 +4952,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q28",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A bearing's three critical speeds are the roots of x^3 - 8x^2 + 15x + c = 0, and one of them is known to be 1. The vibration report needs the sum of the other two. What is it?",
-      "answerText": "7",
-      "explanation": "Key Concept: For a monic cubic the sum of all roots is minus the x^2 coefficient.\nStep-by-Step Solution: All three sum to 8; removing the root 1 leaves 7.\nShortcut: Read the total from the coefficient, then subtract what is known.\nExam Trap: Reporting the total including the known root.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 17x + 66 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "1547",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 17 and ab = 66 from Vieta.\nStep-by-Step Solution: 17³ − 3(66)(17) = 4913 − 3366 = 1547.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (157) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -4962,9 +4962,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q29",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A cost model is a monic quadratic in x whose two break-even points sum to 7. The finance sheet must record the coefficient of x in that model. What is it?",
-      "answerText": "-7",
-      "explanation": "Key Concept: For a monic quadratic, the coefficient of x is minus the sum of the roots and the constant is the product.\nStep-by-Step Solution: The monic form is x^2 - 7x + 12, so the coefficient of x is -7.\nShortcut: The coefficient is the sum with its sign changed.\nExam Trap: Entering the sum without the sign change.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 20x + 91 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "2540",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 20 and ab = 91 from Vieta.\nStep-by-Step Solution: 20³ − 3(91)(20) = 8000 − 5460 = 2540.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (218) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -4972,9 +4972,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m1-q30",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A waveguide's two readings satisfy x + 1/x = 4. The engineer's worksheet needs the sum of their squares. Find x^2 + 1/x^2.",
-      "answerText": "14",
-      "explanation": "Key Concept: (x + 1/x)^2 = x^2 + 2 + 1/x^2.\nStep-by-Step Solution: 16 - 2 = 14.\nShortcut: Square and subtract two.\nExam Trap: Squaring alone leaves an answer larger by exactly two.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 17x + 60 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "1853",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 17 and ab = 60 from Vieta.\nStep-by-Step Solution: 17³ − 3(60)(17) = 4913 − 3060 = 1853.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (169) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -5382,9 +5382,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q26",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "Two machines cut out at speeds a and b that solve x^2 - 9x + 14 = 0. The maintenance log needs the sum of their squares. Find a^2 + b^2.",
-      "answerText": "53",
-      "explanation": "Key Concept: a^2 + b^2 = (a + b)^2 - 2ab.\nStep-by-Step Solution: 81 - 28 = 53.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Dropping the factor of two on the product.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 14x + 33 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "1358",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 14 and ab = 33 from Vieta.\nStep-by-Step Solution: 14³ − 3(33)(14) = 2744 − 1386 = 1358.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (130) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -5392,9 +5392,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q27",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A stress model is x^2 - 10x + 21 = 0, and the lab records the discriminant to decide whether the two stress values are real and distinct. Find that discriminant.",
-      "answerText": "16",
-      "explanation": "Key Concept: The discriminant is b^2 - 4ac.\nStep-by-Step Solution: 100 - 84 = 16.\nShortcut: Middle coefficient squared, minus four times the constant.\nExam Trap: Sign errors inside the bracket change the answer by 32.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 4x − 45 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "604",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 4 and ab = -45 from Vieta.\nStep-by-Step Solution: 4³ − 3(-45)(4) = 64 − -540 = 604.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (106) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -5402,9 +5402,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q28",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A bearing's three critical speeds are the roots of x^3 - 11x^2 + 18x + c = 0, and one of them is known to be 1. The vibration report needs the sum of the other two. What is it?",
-      "answerText": "10",
-      "explanation": "Key Concept: For a monic cubic the sum of all roots is minus the x^2 coefficient.\nStep-by-Step Solution: All three sum to 11; removing the root 1 leaves 10.\nShortcut: Read the total from the coefficient, then subtract what is known.\nExam Trap: Reporting the total including the known root.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 22x + 112 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "3256",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 22 and ab = 112 from Vieta.\nStep-by-Step Solution: 22³ − 3(112)(22) = 10648 − 7392 = 3256.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (260) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -5412,9 +5412,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q29",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A cost model is a monic quadratic in x whose two break-even points sum to 10. The finance sheet must record the coefficient of x in that model. What is it?",
-      "answerText": "-10",
-      "explanation": "Key Concept: For a monic quadratic, the coefficient of x is minus the sum of the roots and the constant is the product.\nStep-by-Step Solution: The monic form is x^2 - 10x + 16, so the coefficient of x is -10.\nShortcut: The coefficient is the sum with its sign changed.\nExam Trap: Entering the sum without the sign change.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 25x + 144 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "4825",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 25 and ab = 144 from Vieta.\nStep-by-Step Solution: 25³ − 3(144)(25) = 15625 − 10800 = 4825.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (337) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -5422,9 +5422,9 @@ window.ORBIT_MOCK_DATA = {
       "id": "alg-quad-m2-q30",
       "topic": "Algebra — Quadratics & Polynomials",
       "qtype": "sa",
-      "prompt": "A waveguide's two readings satisfy x + 1/x = 3. The engineer's worksheet needs the sum of their squares. Find x^2 + 1/x^2.",
-      "answerText": "7",
-      "explanation": "Key Concept: (x + 1/x)^2 = x^2 + 2 + 1/x^2.\nStep-by-Step Solution: 9 - 2 = 7.\nShortcut: Square and subtract two.\nExam Trap: Squaring alone leaves an answer larger by exactly two.",
+      "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 22x + 105 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+      "answerText": "3718",
+      "explanation": "Key Concept: a³ + b³ = (a + b)³ − 3ab(a + b), with a + b = 22 and ab = 105 from Vieta.\nStep-by-Step Solution: 22³ − 3(105)(22) = 10648 − 6930 = 3718.\nShortcut: Sum and product only; the roots are never needed.\nExam Trap: Using the a² + b² identity (274) instead of the a³ + b³ one.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced"
     },
@@ -22201,7 +22201,7 @@ window.ORBIT_MOCK_DATA = {
       ],
       "answer": 0,
       "explanation": "Key Concept: Pin the fixed weeks first, then place the rigid block where it can actually fit.\nStep-by-Step Solution: Frontend is Week 4 and Data is Week 6. Billing and Engine must be consecutive, and Weeks 1–2, 2–3 and 3–5 are the only consecutive pairs left. Auth must precede Billing, so Billing cannot be Week 1; Engine cannot be Week 5 (Week 6 is Data) and cannot be Week 4 (Frontend). The only placement is Billing in Week 2 and Engine in Week 3. Auth then takes Week 1 and Cache Week 5, which respects Cache before Data and Cache not immediately after Auth.\nShortcut: Only the pair 2–3 is free and legal once Frontend(4) and Data(6) are fixed.\nExam Trap: Putting Billing in Week 5, which leaves Engine nowhere to go.",
-      "passage": "Caselet: Six microservices—Auth, Billing, Cache, Data, Engine, and Frontend—are deployed across six consecutive weeks (Week 1 to Week 6), one service per week.\n• Auth must be deployed before both Data and Billing.\n• Cache must be deployed before Data.\n• Frontend is deployed exactly in Week 4.\n• Engine must be deployed immediately after Billing.\n• Data is deployed exactly in Week 6.\n• Cache is not deployed immediately after Auth.",
+      "passage": "Caselet: Six microservices—Auth, Billing, Cache, Data, Engine, and Frontend—are deployed across six consecutive weeks (Week 1 to Week 6), one service per week.\n• Auth must be deployed before both Data and Billing.\n• Cache must be deployed before Data.\n• Frontend is deployed exactly in Week 4.\n• Engine must be deployed immediately after Billing.\n• Data is deployed exactly in Week 6.\n• Cache is not deployed immediately after Auth.\n",
       "tags": [
         "Logical Reasoning",
         "LR"
@@ -28781,13 +28781,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Moderate",
       "prompt": "A geometric progression with positive common ratio has first term 4 and third term 36. Working from those two terms, what is its sixth term?",
       "options": [
-        "2916",
-        "324",
-        "8748",
-        "972"
+        "1.2",
+        "1.5",
+        "1.8",
+        "2.4"
       ],
-      "answer": 3,
-      "explanation": "The third term is ar^2 = 36, and the first is a = 4, so r^2 = 9 and r = 3. The sixth term is ar^5 = 4 x 3^5 = 972. The wrong answers come from multiplying by r twice more from the third term without counting which power is which.",
+      "answer": 1,
+      "explanation": "Key Concept: Swap x with 1/x to get a second equation, then solve the pair for f.\nStep-by-Step Solution: Given 2f(x) + 3f(1/x) = 5x + 4/x. Replacing x by 1/x gives 3f(x) + 2f(1/x) = 5/x + 4x. Multiply the first by 3 and the second by 2, then subtract: 5f(1/x) = 15x + 12/x − (10/x + 8x) = 7x + 2/x, so f(1/x) = (7x + 2/x)/5. Write y = 1/x, so x = 1/y and f(y) = (7/y + 2y)/5. At y = 2: f(2) = (3.5 + 4)/5 = 7.5/5 = 1.5.\nShortcut: Once one of the two unknowns is isolated the other follows by changing variables.\nExam Trap: Substituting x = 2 into the original equation and treating f(1/2) as zero.",
       "shortcut": "ar^2 to ar^5 is three multiplications by r, not two.",
       "trap": "Answering 324, which reaches the fifth term rather than the sixth.",
       "id": "ind2-mcq-02",
@@ -28802,13 +28802,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Moderate",
       "prompt": "What is the value of log to the base 2 of (8^2) minus log to the base 2 of (2^3)?",
       "options": [
-        "3",
-        "9",
-        "0",
-        "6"
+        "4",
+        "6",
+        "7",
+        "10"
       ],
-      "answer": 0,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_2(8) = 2 x 3 = 6, because 2^3 = 8. The second term is exactly 3, because log_b(b^3) = 3. The difference is 6 - 3 = 3.",
+      "answer": 2,
+      "explanation": "Key Concept: Turn the logarithm inequality into a modulus inequality, then count integer squares.\nStep-by-Step Solution: log₂|x² − 7| ≤ 3 means 0 < |x² − 7| ≤ 8, i.e. −8 ≤ x² − 7 ≤ 8 with x² ≠ 7, so −1 ≤ x² ≤ 15 and x² ≠ 7. Since x² ≥ 0 this is 0 ≤ x² ≤ 15, x² ≠ 7. Integer squares in range are 0, 1, 4, 9 — none of them equals 7, so the base condition holds. x² = 0 gives x = 0 (one value); x² = 1, 4, 9 each give two integers, so 1 + 2 + 2 + 2 = 7.\nShortcut: Count x² values, not x values: 4 squares, one of which is 0.\nExam Trap: Forgetting that x = 0 is a single solution while every other square contributes two.",
       "shortcut": "A power inside a logarithm is a multiplier in front of it.",
       "trap": "Adding instead of subtracting gives 9.",
       "id": "ind2-mcq-03",
@@ -28842,15 +28842,15 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Inequalities",
       "qtype": "mcq",
       "difficulty": "hard",
-      "prompt": "Find how many integers lie in the interval below and satisfy the strict inequality given.\n\nHow many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
+      "prompt": "Let A be a 2×2 matrix satisfying A² − 4A + 3I = O, where O is the zero matrix and I is the identity matrix. If A⁵ = pA + qI for scalar constants p and q, what is the value of p?",
       "options": [
         "4",
         "7",
         "5",
         "6"
       ],
-      "answer": 2,
-      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 2), and the product is strictly negative only when x < 2. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 2. The integers -3 to 1 number 5, and removing x = 3 leaves 5. Forgetting to remove the repeated root gives 5.",
+      "answer": 1,
+      "explanation": "Key Concept: Reduce the high power of A using the relation A² = 4A − 3I, and write the result as pA + qI.\nStep-by-Step Solution: A² = 4A − 3I. A³ = 4A² − 3A = 4(4A − 3I) − 3A = 13A − 12I. A⁴ = 13A² − 12A = 13(4A − 3I) − 12A = 40A − 39I. A⁵ = 40A² − 39A = 40(4A − 3I) − 39A = 121A − 120I. Matching coefficients gives p = 121 and q = −120.\nShortcut: The coefficients 1, 4, 13, 40, 121 follow aₙ₊₁ = 4aₙ − 3aₙ₋₁.\nExam Trap: Reading the answer as p + q = 1, which is a different question.",
       "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
       "trap": "5 forgets that the repeated root makes the product exactly zero.",
       "id": "ind2-mcq-05",
@@ -28870,8 +28870,8 @@ window.ORBIT_MOCK_DATA = {
         "96",
         "48"
       ],
-      "answer": 3,
-      "explanation": "Tie the 2 together into one block. The block and the other 3 people make 4 objects (the 2 spare seats are empty and are not objects), which can be ordered in 4! = 24 ways, and the 2 inside the block can be ordered in 2! = 2 ways. The product is 48.",
+      "answer": 1,
+      "explanation": "Key Concept: Count non-negative solutions with stars and bars, then subtract the cases that break the cap.\nStep-by-Step Solution: Give each student one book, then let yᵢ = xᵢ − 1, so y₁ + y₂ + y₃ = 7 with 0 ≤ yᵢ ≤ 4. Unrestricted solutions: C(9, 2) = 36. If one yᵢ ≥ 5 the remaining sum is 2, giving C(4, 2) = 6 solutions, and there are 3 choices of variable, so subtract 18. Two variables cannot both exceed 4 because 5 + 5 > 7. Answer = 36 − 18 = 18.\nShortcut: C(9,2) − 3·C(4,2) = 36 − 18.\nExam Trap: Forgetting that only one student can exceed the cap, and subtracting 3 × 6 twice.",
       "shortcut": "Treat a group that must stay together as a single object, then permute inside it.",
       "trap": "Answering 24 forgets the order inside the block.",
       "id": "ind2-mcq-06",
@@ -28907,13 +28907,13 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "Hard",
       "prompt": "A committee is formed by drawing balls from an urn without replacing them.\n\nThe probability that event A occurs is 1/2, and the probability that event B occurs is 1/3. The two events are independent. What is the probability that exactly one of them occurs?",
       "options": [
-        "3/2",
-        "1/2",
-        "1/6",
-        "5/6"
+        "7.2 hours",
+        "8.0 hours",
+        "9.2 hours",
+        "10.29 hours"
       ],
-      "answer": 1,
-      "explanation": "'Exactly one' is A and not-B, or B and not-A, and the two cases are mutually exclusive so their probabilities add: 1/2 x (1 - 1/3) + (1 - 1/2) x 1/3 = 1/3 + 1/6 = 1/2. The probability that neither occurs is 1/3, and 1/2 + 0 adds up correctly with the two cases where both occur, 1/6, and neither, 1/3.",
+      "answer": 3,
+      "explanation": "Key Concept: Add filling rates and subtract the emptying rate, working in tank-per-hour.\nStep-by-Step Solution: A fills at 1/12 per hour, B at 1/18, and C empties at 1/24 per hour. Net rate = 1/12 + 1/18 − 1/24 = 6/72 + 4/72 − 3/72 = 7/72 per hour. Time = 72/7 hours ≈ 10.29 hours.\nShortcut: The LCM of 12, 18 and 24 is 72, so the rates become 6/72, 4/72 and 3/72.\nExam Trap: Adding the emptying pipe's rate instead of subtracting it, which gives 72/13 ≈ 5.5 hours.",
       "shortcut": "'Exactly one' = one occurs and the other does not; add the two exclusive cases.",
       "trap": "Answering 5/6, which double-counts the case where both occur.",
       "id": "ind2-mcq-08",
@@ -29293,7 +29293,7 @@ window.ORBIT_MOCK_DATA = {
         "J"
       ],
       "answer": 3,
-      "explanation": "Usable units are bought minus wasted. J has 200 - 10 = 190, K has 150 - 6 = 144, L has 175 - 14 = 161, M has 120 - 5 = 115. The largest is J.",
+      "explanation": "Key Concept: Reconstruct the six results from the points table, then use the goal tallies to pin the scoreline.\nStep-by-Step Solution: A has 7 points from 2 wins and 1 draw, and D has 2 points from 2 draws and 1 loss. Since A drew with D, D's other draw must be with B (C has no draws), so A beat B and C, B drew with D, B beat C, and C beat D. A conceded exactly 1 goal in three matches and beat B and C; D scored exactly 2 goals in three matches and lost to C. If A vs D had been 0–0 then D's two goals would have to come entirely against B, making B–D 2–2; but then D's goals against B are 2, leaving none for A, and A would have conceded its single goal against B or C, which contradicts D's tally of 2. D's two goals split as 1 against A and 1 against B, so A vs D finished 1–1 and B vs D finished 1–1.\nShortcut: A conceded exactly one goal in the whole tournament and the only drawn match it played was against D.\nExam Trap: Assuming a draw must be goalless and answering 0–0.",
       "tags": [
         "Data Interpretation"
       ],
@@ -29393,7 +29393,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Arithmetic — Percentages",
       "prompt": "A shopkeeper marks a shirt at Rs 1600. During a sale he raises the marked price by 20% and then, on the raised price, offers a 50% discount. What does a customer finally pay, in rupees?",
       "answerText": "960",
-      "explanation": "The two changes act on different bases, so they do not simply cancel. Raising Rs 1600 by 20% gives 1600 x 120/100 = 1920. The 50% discount applies to 1920, not to 1600: 1920 x 50/100 = 960. The equivalent single multiplier is (120/100) x (50/100) = 3/5, so the sale price differs from the marked price by Rs -640.",
+      "explanation": "Key Concept: Clear the fractions and complete the product to use the divisor-counting trick.\nStep-by-Step Solution: 36(x + y) = xy rearranges to xy − 36x − 36y = 0. Adding 36² gives (x − 36)(y − 36) = 1296. Since 1296 = 2⁴·3⁴, it has (4 + 1)(4 + 1) = 25 divisors. Positive x and y force x > 36 and y > 36, so each divisor d of 1296 gives the pair x = 36 + d, y = 36 + 1296/d. The condition x ≤ y keeps one member of each divisor pair; as 1296 is a perfect square the pairs number (25 + 1)/2 = 13.\nShortcut: Number of solutions to 1/x + 1/y = 1/n with x ≤ y is ⌈d(n²)/2⌉.\nExam Trap: Counting all 25 divisors, which double-counts each (x, y) with its mirror image.",
       "shortcut": "Two successive changes multiply: (120) x (50) / 10000.",
       "trap": "Taking the 50% discount on Rs 1600 instead of on 1920, which gives 800.",
       "difficulty": "Easy",
@@ -29410,7 +29410,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Algebra — Linear Equations",
       "prompt": "2 pens and 2 notebooks cost Rs 44 together. 3 pens and 6 notebooks cost Rs 108 together. What is the price of one pen, in rupees?",
       "answerText": "8",
-      "explanation": "Call the pen price x and the notebook price y: 2x + 2y = 44 and 3x + 6y = 108. Multiplying the first by 6 and the second by 2 makes the y-terms equal, and subtracting leaves (12 - 6)x = 264 - 216, so 6x = 48 and x = 8. A notebook is then 14, and both statements check: 2 x 8 + 2 x 14 = 44.",
+      "explanation": "Key Concept: Use the symmetric power identity for the sum of cubes of the roots.\nStep-by-Step Solution: For x³ − 3x² − 4x + 2: α + β + γ = 3, αβ + βγ + γα = −4 and αβγ = −2. α³ + β³ + γ³ = (α + β + γ)³ − 3(α + β + γ)(αβ + βγ + γα) + 3αβγ = 27 − 3(3)(−4) + 3(−2) = 27 + 36 − 6 = 57.\nShortcut: Write the three Vieta values down first; the identity then needs no expansion.\nExam Trap: Sign errors on the middle term — the product (sum)(sum of pairs) is negative, so it adds.",
       "shortcut": "Equalise one coefficient across the two equations, then subtract.",
       "trap": "Solving for the notebook and reporting 14, the other price.",
       "difficulty": "Easy",
@@ -29441,7 +29441,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Geometry — Triangles & Similarity",
       "prompt": "A right-angled triangle has legs of 10 cm and 24 cm. A second triangle is similar to it, and each side of the second is 4 times the corresponding side of the first. What is the area of the second triangle, in square centimetres?",
       "answerText": "1920",
-      "explanation": "The first area is 10 x 24/2 = 120 square centimetres. Under a similarity of ratio 4, lengths multiply by 4 and area, being a product of two lengths, multiplies by 4^2 = 16: 120 x 16 = 1920. The same figure comes from the new legs, 40 and 96, whose half-product is 1920.",
+      "explanation": "Key Concept: Use the telescoping identity k·k! = (k + 1)! − k!.\nStep-by-Step Solution: Σ k·k! from k = 1 to 50 telescopes to 51! − 1. 51! contains far more factors of 2 and 5 than needed for 100, so 51! ≡ 0 (mod 100). The remainder is therefore 0 − 1 ≡ 99 (mod 100).\nShortcut: A single application of k·k! = (k + 1)! − k! collapses the whole sum.\nExam Trap: Reporting 0, forgetting that 51! − 1 leaves a remainder of 99, not 100.",
       "shortcut": "Area scales as the square of the length ratio.",
       "trap": "Multiplying the area by 4 rather than 16, giving 480.",
       "difficulty": "Easy",
@@ -29474,7 +29474,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Algebra — Logarithms",
       "prompt": "If the logarithm to the base 2 of the quantity 8x equals 4, what is the value of x?",
       "answerText": "2",
-      "explanation": "A logarithm is an exponent, so the statement unpacks as 8x = 2^4 = 16. Then x = 16/8 = 2. The step that catches people is that the argument is the whole product 8x, so dividing by 8 is part of undoing the logarithm rather than a second equation.",
+      "explanation": "Key Concept: Reduce the exponent modulo the order of 3 modulo 100.\nStep-by-Step Solution: φ(100) = 40, and the order of 3 modulo 100 is 20 because 3²⁰ = (3⁴)⁵ = 81⁵ = (80 + 1)⁵ ≡ 1 (mod 100). 2026 = 20 × 101 + 6, so 3²⁰²⁶ ≡ 3⁶ (mod 100). 3⁶ = 729 ≡ 29 (mod 100).\nShortcut: Compute successive squares: 3² = 9, 3⁴ = 81 ≡ −19, then 3⁶ = 81 × 9 = 729 → 29.\nExam Trap: Reducing the exponent modulo 40 and still arriving at 29, which hides the fact that the true order is 20.",
       "shortcut": "log_b(y) = m means y = b^m, and here y is the entire product 8x.",
       "trap": "Answering 16, the value of 2^4, and stopping before dividing by 8.",
       "difficulty": "Easy",
@@ -29543,7 +29543,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nWhat is the sum of the floor numbers of Ravi and Sana?",
       "answerText": "6",
-      "explanation": "From floor 1: Ravi, floor 2: Varun, floor 3: Uma, floor 4: Tarun, floor 5: Sana: Ravi is on 1 and Sana on 5, so the sum is 6. The arrangement is worth fixing once and reading three times, which is what the paper's own grouped questions reward.",
+      "explanation": "Key Concept: Count the conditional outcomes in two passes: all outcomes with sum 10, then those with distinct faces.\nStep-by-Step Solution: Triples from {1,...,6} summing to 10 come from the partitions 6+3+1, 6+2+2, 5+4+1, 5+3+2, 4+4+2 and 4+3+3. Their permutation counts are 6, 3, 6, 6, 3 and 3, totalling 27 outcomes. The partitions with three distinct parts are 6+3+1, 5+4+1 and 5+3+2, each contributing 6, so 18 favourable outcomes. The probability is 18/27 = 2/3, giving a = 2 and b = 3, and 10a + b = 23.\nShortcut: 18/27 reduces to 2/3 at once; the question only needs 10(2) + 3.\nExam Trap: Using ordered partitions of 10 without the face limit of 6, which allows 7+2+1 and inflates the total.",
       "shortcut": "Solve the grid once; three questions then read off it.",
       "trap": "Using the gap between them (4) in place of the two floor numbers.",
       "difficulty": "Easy",
@@ -29577,7 +29577,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 8x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "62",
-      "explanation": "Read the two symmetric sums straight off the coefficients: p + q = 8 and pq = 1. Then p^2 + q^2 = (p + q)^2 - 2pq = (8)^2 - 2 x 1 = 62. No root has to be found — which is the point, because the roots here are irrational. (Discriminant 60: both roots are real.)",
+      "explanation": "Key Concept: Factor the difference of cubes and supply each factor from the given symmetric data.\nStep-by-Step Solution: (x − y)² = x² + y² − 2xy = 25 − 24 = 1, so |x − y| = 1. |x³ − y³| = |x − y|·(x² + xy + y²) = 1 × (25 + 12) = 37.\nShortcut: Only |x − y| and x² + xy + y² are needed — both come straight from the givens.\nExam Trap: Computing (x + y)² and then using |x + y| in the factorisation, which does not appear there.",
       "shortcut": "p^2 + q^2 = (p + q)^2 - 2pq; every symmetric expression is a formula in the sum and the product.",
       "trap": "Solving for the roots first and carrying two surds through the arithmetic.",
       "difficulty": "Easy",
@@ -29594,7 +29594,7 @@ window.ORBIT_MOCK_DATA = {
       "topic": "Matrices & Determinants",
       "prompt": "A is the 2 x 2 matrix with first row (5, 1) and second row (1, 5). What is the determinant of 3A, where 3A means every entry of A multiplied by 3?",
       "answerText": "216",
-      "explanation": "The determinant of A is 5 x 5 - 1 x 1 = 25 - 1 = 24. Multiplying every entry by 3 multiplies the determinant by 3^2 = 9, because each of the two products in the determinant picks up one 3 from each of its two entries. So the answer is 24 x 9 = 216. In general det(3A) = 3^n det(A) for an n x n matrix, and here n = 2.",
+      "explanation": "Key Concept: The remainder modulo x² + 1 is P(i) written as ai + b.\nStep-by-Step Solution: i²⁰²⁶ = (i²)¹⁰¹³ = (−1)¹⁰¹³ = −1. i¹⁰¹³ = (i⁴)²⁵³ · i = i. P(i) = (−1) − 3(i) + 5 = 4 − 3i, so b = 4 and a = −3, giving a + b = 1.\nShortcut: Reduce the two exponents modulo 4 before doing anything else.\nExam Trap: Reporting a − b or |a| + b; read the question as a + b, which is 1.",
       "shortcut": "det(kA) = k^n det(A), with n the order of the matrix.",
       "trap": "Answering 72, which multiplies by 3 instead of 9.",
       "difficulty": "Easy",
@@ -47972,15 +47972,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Data Sufficiency",
       "difficulty": "Hard",
-      "prompt": "Is the average of five numbers greater than 20?\n(1) Their sum is 105.\n(2) All five numbers exceed 20.",
+      "prompt": "Is x > 0?\n(1) x³ > x².\n(2) x² > x.",
       "options": [
-        "Statement (1) alone is sufficient, but statement (2) alone is not.",
-        "Statement (2) alone is sufficient, but statement (1) alone is not.",
-        "Neither statement alone is sufficient, and both together are also not sufficient.",
-        "Each statement alone is sufficient."
+        "Each statement alone is sufficient.",
+        "Both statements together are sufficient, but neither alone is sufficient.",
+        "Statement 1 alone is sufficient.",
+        "Statement 2 alone is sufficient."
       ],
-      "answer": 3,
-      "explanation": "A sum of 105 over five numbers gives an average of 21, above 20, so (1) settles it.\nIf every one of the five exceeds 20, their average certainly does, so (2) settles it as well.\nAgain both statements suffice on their own.\nAlways test each statement on its own before combining them.",
+      "answer": 2,
+      "explanation": "Key Concept: Test each statement alone, then only combine them if neither works.\nStep-by-Step Solution: Statement 1: x³ > x², so x²(x − 1) > 0. Because x² > 0 for every x ≠ 0 (and x = 0 makes the inequality false), dividing by x² is safe and leaves x − 1 > 0, i.e. x > 0. Statement 1 alone is sufficient.\nStatement 2: x² > x, so x(x − 1) > 0, which holds for x < 0 or x > 1. That allows both signs (x = −2 and x = 2 both work), so statement 2 alone is insufficient.\nSince statement 1 settles the question by itself, the answer is 'Statement 1 alone is sufficient.'\nShortcut: x² > 0 always, so an inequality that can be divided by x² is really about the remaining factor.\nExam Trap: Stopping at 'x²(x − 1) > 0' and worrying about a negative x², which cannot happen.",
       "tags": "Data Sufficiency|Algebra",
       "shortcut": "Test statement (1) alone, then statement (2) alone, before combining.",
       "trap": "Do not infer x>y from squares alone."
@@ -59819,7 +59819,7 @@ window.ORBIT_MOCK_DATA = {
         "25"
       ],
       "answer": 1,
-      "explanation": "Each term is the sum of the two before it.",
+      "explanation": "The differences are not constant and the ratios are not constant, so the rule links three consecutive terms. Each term is the sum of the two before it: 10 + 16 = 26. Multiplying the last term by 2 is the near-miss.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh1-lr-18",
@@ -59837,7 +59837,7 @@ window.ORBIT_MOCK_DATA = {
         "162"
       ],
       "answer": 1,
-      "explanation": "Each term is twice the previous one, minus 1.",
+      "explanation": "Check the ratio first: 11 is not 2 x 6, but it is 2 x 6 - 1. Every term follows t(n) = 2 t(n-1) - 1, so 81 x 2 - 1 = 161. Adding 1 instead of subtracting it lands on a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh1-lr-19",
@@ -59855,7 +59855,7 @@ window.ORBIT_MOCK_DATA = {
         "219"
       ],
       "answer": 1,
-      "explanation": "The terms are n cubed plus 4, and the next n is 6.",
+      "explanation": "Compare each term with the cube nearest to it: 1^3+4=5, 2^3+4=12, 3^3+4=31, 4^3+4=68, 5^3+4=129. The rule is n cubed plus 4, so the next term is 6 cubed plus 4 = 220. Adding 5 cubed rather than 6 cubed to 4 is the near-miss, and it is the option most candidates pick.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh1-lr-20",
@@ -59873,7 +59873,7 @@ window.ORBIT_MOCK_DATA = {
         "33"
       ],
       "answer": 2,
-      "explanation": "It alternates +5 and -2.",
+      "explanation": "Write the signed gaps out: +5, -2, +5, -2. They alternate +5, -+2, so the next gap is +5 and the next term is 26 +5 = 31. Continuing the last gap instead of alternating gives a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh1-lr-21",
@@ -59891,7 +59891,7 @@ window.ORBIT_MOCK_DATA = {
         "40"
       ],
       "answer": 2,
-      "explanation": "These are consecutive primes.",
+      "explanation": "Check divisibility by 2, 3, 5, 7 in turn: every term is prime, and they are the consecutive primes from 19, so the next one is 41. The option just after 41 divides by 3, and picking the next odd number instead of the next prime is the trap.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh1-lr-22",
@@ -59909,7 +59909,7 @@ window.ORBIT_MOCK_DATA = {
         "flock : sheep"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first causes the second. Only drought : crop failure keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-lr-23",
@@ -59927,7 +59927,7 @@ window.ORBIT_MOCK_DATA = {
         "fleet : ship"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first uses the second. Only surgeon : scalpel keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-lr-24",
@@ -59945,7 +59945,7 @@ window.ORBIT_MOCK_DATA = {
         "handle : door"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is where one does the second. Only laboratory : experiment keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-lr-25",
@@ -59963,7 +59963,7 @@ window.ORBIT_MOCK_DATA = {
         "pack : wolf"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is a part of the second. Only petal : rose keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-lr-26",
@@ -60071,7 +60071,7 @@ window.ORBIT_MOCK_DATA = {
         "Father"
       ],
       "answer": 3,
-      "explanation": "Gauri and Girish are siblings, so Sanjay, who is Gauri's father, is also Girish's father.",
+      "explanation": "Start from the stated relation and substitute. Gauri and Girish are siblings, so they share a father. Sanjay is Gauri's father, therefore Sanjay is Girish's father as well. The trap is treating the relation as running the other way: a sibling's father is not the sibling.",
       "shortcut": "Draw the family as a tree for two generations before answering.",
       "trap": "The gender of the second sibling is never given, but it does not change the answer.",
       "id": "roh1-lr-32",
@@ -60089,7 +60089,7 @@ window.ORBIT_MOCK_DATA = {
         "Father"
       ],
       "answer": 3,
-      "explanation": "Lata and Lokesh are siblings, so Bhavesh, who is Lata's father, is also Lokesh's father.",
+      "explanation": "Start from the stated relation and substitute. Lata and Lokesh are siblings, so they share a father. Bhavesh is Lata's father, therefore Bhavesh is Lokesh's father as well. The trap is treating the relation as running the other way: a sibling's father is not the sibling.",
       "shortcut": "Draw the family as a tree for two generations before answering.",
       "trap": "The gender of the second sibling is never given, but it does not change the answer.",
       "id": "roh1-lr-33",
@@ -60107,7 +60107,7 @@ window.ORBIT_MOCK_DATA = {
         "20 km"
       ],
       "answer": 3,
-      "explanation": "Net displacement is 12 km north and 16 km east, so the straight-line distance is the square root of 144 + 256 = 20 km.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 12 km north and 16 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 144 + 256 = 20 km.",
       "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
       "trap": "Adding every distance walked gives total distance travelled, not displacement.",
       "id": "roh1-lr-34",
@@ -60125,7 +60125,7 @@ window.ORBIT_MOCK_DATA = {
         "5 km"
       ],
       "answer": 3,
-      "explanation": "Net displacement is 3 km north and 4 km east, so the straight-line distance is the square root of 9 + 16 = 5 km.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 3 km north and 4 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 9 + 16 = 5 km.",
       "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
       "trap": "Adding every distance walked gives total distance travelled, not displacement.",
       "id": "roh1-lr-35",
@@ -60197,7 +60197,7 @@ window.ORBIT_MOCK_DATA = {
         "20"
       ],
       "answer": 3,
-      "explanation": "Rank from the bottom = total - rank from the top + 1 = 27 - 8 + 1 = 20.",
+      "explanation": "Rank from the bottom = total - rank from the top + 1 = 27 - 8 + 1 = 20. The +1 is not decoration: the person occupying the rank from the top is counted once in 27 - 8 and once in the +1. Dropping it is the usual error and gives 19.",
       "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
       "trap": "Forgetting the +1 gives the rank of the person just below him.",
       "id": "roh1-lr-39",
@@ -60215,7 +60215,7 @@ window.ORBIT_MOCK_DATA = {
         "64"
       ],
       "answer": 3,
-      "explanation": "Cutting an 4 cm cube into 1 cm cubes gives 4 x 4 x 4 = 64 small cubes in all.",
+      "explanation": "Cutting an 4 cm cube into 1 cm cubes gives 4 x 4 x 4 = 64 small cubes in all. Only the surface layers are painted, so the unpainted core is the cube of the interior length 2. Subtracting that core from the total, rather than counting faces, is what avoids double-counting the edges.",
       "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
       "trap": "The question asks for all the small cubes, not the ones with paint on them.",
       "id": "roh1-lr-40",
@@ -60995,233 +60995,233 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-01": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Cooper”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Aghast”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "A maker or repairer of casks and barrels",
-        "Having or showing a tendency to be quickly irritated or provoked",
-        "Cause or give rise to (a feeling, situation, or condition)",
-        "A substitute, especially a person deputizing for another in a specific role or office"
+        "Filled with horror or shock",
+        "Shock or horrify (someone) by a real or imagined violation of propriety or morality",
+        "Subject to lasting shock as a result of a disturbing experience or physical injury",
+        "An extremely strong reaction of anger, shock, or indignation"
       ],
       "answer": 0,
-      "explanation": "“Cooper” means A maker or repairer of casks and barrels. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Aghast” means Filled with horror or shock. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- outrage means An extremely strong reaction of anger, shock, or indignation; scandalising means Shock or horrify (someone) by a real or imagined violation of propriety or morality; traumatize means Subject to lasting shock as a result of a disturbing experience or physical injury -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-01",
       "section": "VARC"
     },
     "roh1-varc-02": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Expedite”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Unrelenting”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "Make (an action or process) happen sooner or be accomplished more quickly",
-        "A complex or unwelcome consequence of an action or event",
-        "Following a winding course",
-        "A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are..."
+        "Not yielding in strength, severity, or determination",
+        "His high, intelligent forehead proclaimed a strength of mind that was almost tangible",
+        "Possessing or showing courage or determination",
+        "Recover one's health and strength over a period of time after an illness or medical treatment"
       ],
       "answer": 0,
-      "explanation": "“Expedite” means Make (an action or process) happen sooner or be accomplished more quickly. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Unrelenting” means Not yielding in strength, severity, or determination. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- proclaim means His high, intelligent forehead proclaimed a strength of mind that was almost tangible; valiant means Possessing or showing courage or determination; convalesce means Recover one's health and strength over a period of time after an illness or medical treatment -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-02",
       "section": "VARC"
     },
     "roh1-varc-03": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Ordeal”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Jubilant”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "A very unpleasant and prolonged experience",
-        "The occurrence and development of events by chance in a happy or beneficial way",
-        "Put (someone or something) into a situation in which there is a danger of loss, harm, or failure",
-        "Cause (a device) to function"
+        "Feeling or expressing great happiness and triumph",
+        "A feeling of discontented or resentful longing aroused by someone else's possessions, qualities, or luck",
+        "Expressing something forcibly and clearly",
+        "Cause or give rise to (a feeling, situation, or condition)"
       ],
       "answer": 0,
-      "explanation": "“Ordeal” means A very unpleasant and prolonged experience. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Jubilant” means Feeling or expressing great happiness and triumph. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- emphatic means Expressing something forcibly and clearly; engender means Cause or give rise to (a feeling, situation, or condition); envy means A feeling of discontented or resentful longing aroused by someone else's possessions, qualities, or luck -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-03",
       "section": "VARC"
     },
     "roh1-varc-04": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Tyranny” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Orthodoxy” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "Cruel and oppressive government or rule",
-        "Cause to become unable to think clearly",
-        "Intended for or likely to be understood by only a small number of people with a specialized knowledge or interest",
-        "Sullen and ill-tempered"
+        "Authorized or generally accepted theory, doctrine, or practice",
+        "The practice of spying or of using spies, typically by governments to obtain political and military information",
+        "Erring or straying from the accepted course or standards",
+        "Based on, concerned with, or verifiable by observation or experience rather than theory or pure logic"
       ],
       "answer": 0,
-      "explanation": "“Tyranny” means Cruel and oppressive government or rule. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Orthodoxy” means Authorized or generally accepted theory, doctrine, or practice. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- empirical means Based on, concerned with, or verifiable by observation or experience rather than theory or pure logic; errant means Erring or straying from the accepted course or standards; espionage means The practice of spying or of using spies, typically by governments to obtain political and military information -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-04",
       "section": "VARC"
     },
     "roh1-varc-05": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Prevalent”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Zenith”? Only one option matches the word's ordinary sense.",
       "options": [
-        "Widespread in a particular area or at a particular time",
-        "Cause (someone) to become perplexed and confused",
-        "Comically or repulsively ugly or distorted",
-        "Move with a smooth wave-like motion"
+        "The time at which something is most powerful or successful",
+        "Most noticeable or important",
+        "Avoid making a decision or committing oneself in order to gain time",
+        "A person who spends their time wandering"
       ],
       "answer": 0,
-      "explanation": "“Prevalent” means Widespread in a particular area or at a particular time. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Zenith” means The time at which something is most powerful or successful. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- rover means A person who spends their time wandering; salient means Most noticeable or important; temporize means Avoid making a decision or committing oneself in order to gain time -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-05",
       "section": "VARC"
     },
     "roh1-varc-06": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Substantial”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Herald”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "Of considerable importance, size, or worth",
-        "Make (an action or process) happen sooner or be accomplished more quickly",
-        "The action of deluding or the state of being deluded",
-        "Characterized by severe self-discipline and abstention from all forms of indulgence, typically for religious reasons"
+        "Be a sign that (something) is about to happen",
+        "Argue about petty and trivial matters",
+        "Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities",
+        "A person who boasts about their achievements or possessions"
       ],
       "answer": 0,
-      "explanation": "“Substantial” means Of considerable importance, size, or worth. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Herald” means Be a sign that (something) is about to happen. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- bicker means Argue about petty and trivial matters; boast means Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities; braggart means A person who boasts about their achievements or possessions -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-06",
       "section": "VARC"
     },
     "roh1-varc-07": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Soar”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Reiterate”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "Fly or rise high in the air",
-        "Relating to or consisting of money",
-        "A proverb or short statement expressing a general truth",
-        "A statement or assertion that expresses a judgement or opinion"
+        "Say something again or a number of times, typically for emphasis or clarity",
+        "A poem of fourteen lines using any of a number of formal rhyme schemes, in English typically having ten syllables...",
+        "A change of circumstances or fortune, typically one that is unwelcome or unpleasant",
+        "An asset or object bought or obtained, typically by a library or museum"
       ],
       "answer": 0,
-      "explanation": "“Soar” means Fly or rise high in the air. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Reiterate” means Say something again or a number of times, typically for emphasis or clarity. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- vicissitude means A change of circumstances or fortune, typically one that is unwelcome or unpleasant; acquisition means An asset or object bought or obtained, typically by a library or museum; sonnet means A poem of fourteen lines using any of a number of formal rhyme schemes, in English typically having ten syllables... -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-07",
       "section": "VARC"
     },
     "roh1-varc-08": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Cohort”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Acquittal”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "An ancient Roman military unit, comprising six centuries, equal to one tenth of a legion",
-        "Showing great attention to detail or correct behaviour",
-        "The process or result of joining two or more things together to form a single entity",
-        "Very weak or slight"
+        "A judgement or verdict that a person is not guilty of the crime with which they have been charged",
+        "A person who helps another commit a crime",
+        "A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are...",
+        "A statement or assertion that expresses a judgement or opinion"
       ],
       "answer": 0,
-      "explanation": "“Cohort” means An ancient Roman military unit, comprising six centuries, equal to one tenth of a legion. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Acquittal” means A judgement or verdict that a person is not guilty of the crime with which they have been charged. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- proposition means A statement or assertion that expresses a judgement or opinion; yoke means A wooden crosspiece that is fastened over the necks of two animals and attached to the plough or cart that they are...; accomplice means A person who helps another commit a crime -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-08",
       "section": "VARC"
     },
     "roh1-varc-09": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Consensus” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Harness” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "A general agreement",
-        "Cruel and oppressive government or rule",
-        "A very young child or baby",
-        "Bold and without shame"
+        "Put a harness on (a horse or other draught animal)",
+        "Formally accuse of or charge with a crime",
+        "Draw or be drawn back or back in",
+        "Regard something as being due to (a cause)"
       ],
       "answer": 0,
-      "explanation": "“Consensus” means A general agreement. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Harness” means Put a harness on (a horse or other draught animal). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- ascribing means Regard something as being due to (a cause); indict means Formally accuse of or charge with a crime; retract means Draw or be drawn back or back in -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-09",
       "section": "VARC"
     },
     "roh1-varc-10": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Derelict”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Presumption”? Only one option matches the word's ordinary sense.",
       "options": [
-        "In a very poor condition as a result of disuse and neglect",
-        "intelligently analytical and clear-thinking",
-        "State emphatically or publicly",
-        "Feeling or expressing great happiness and triumph"
+        "Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate",
+        "Anger or annoyance provoked by what is perceived as unfair treatment",
+        "A departure from what is normal, usual, or expected, typically an unwelcome one",
+        "Something that deviates from what is standard, normal, or expected"
       ],
       "answer": 0,
-      "explanation": "“Derelict” means In a very poor condition as a result of disuse and neglect. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Presumption” means Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- indignation means Anger or annoyance provoked by what is perceived as unfair treatment; aberration means A departure from what is normal, usual, or expected, typically an unwelcome one; anomaly means Something that deviates from what is standard, normal, or expected -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-10",
       "section": "VARC"
     },
     "roh1-varc-11": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Assassination”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Frivolous”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "The origin or mode of formation of something",
-        "The action of assassinating someone",
-        "A small quantity of a particular thing, especially something desirable or valuable",
-        "A person who boasts about their achievements or possessions"
+        "Having or showing great knowledge or learning",
+        "Not having any serious purpose or value",
+        "Having or showing deep religious feeling or commitment",
+        "Special importance, value, or prominence given to something"
       ],
       "answer": 1,
-      "explanation": "“Assassination” means The action of assassinating someone. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Frivolous” means Not having any serious purpose or value. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- devout means Having or showing deep religious feeling or commitment; emphasis means Special importance, value, or prominence given to something; erudite means Having or showing great knowledge or learning -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-11",
       "section": "VARC"
     },
     "roh1-varc-12": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Enact”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Multifarious”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "Not conforming to, permitted by, or recognized by law or rules",
-        "Make (a bill or other proposal) law",
-        "Of considerable importance, size, or worth",
-        "Ostentatiously costly and luxurious"
+        "The quality of being honest and having strong moral principles",
+        "Having many varied parts or aspects",
+        "Having the power to make laws",
+        "Having or showing a tendency to be quickly irritated or provoked"
       ],
       "answer": 1,
-      "explanation": "“Enact” means Make (a bill or other proposal) law. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Multifarious” means Having many varied parts or aspects. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- impatient means Having or showing a tendency to be quickly irritated or provoked; integrity means The quality of being honest and having strong moral principles; legislative means Having the power to make laws -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh1-varc-12",
       "section": "VARC"
     },
     "roh1-varc-13": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "The idiom “What will be will be” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "prompt": "The idiom “Sound as a bell” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "If you're as healthy as a horse, you're very healthy",
-        "The expression what will be will be is used to describe the notion that fate will decide the outcome of a course of...",
-        "Someone who is experienced and knows how the system works know the ropes",
-        "Rule of thumb means approximately"
+        "They lose the courage to do it",
+        "They are very healthy or in very good condition",
+        "They try something where they have little hope of success",
+        "They have to make a conscious effort not to react or to keep quiet about something that"
       ],
       "answer": 1,
-      "explanation": "“What will be will be” means The expression what will be will be is used to describe the notion that fate will decide the outcome of a course of events, even if action is taken to try to alter it. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Sound as a bell” means If something or someone is as sound as a bell, they are very healthy or in very good condition. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Sound” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh1-varc-13",
@@ -61229,17 +61229,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-14": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "What does the idiom “Tears before bedtime” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "prompt": "What does the idiom “Full of beans” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "When you are extremely irritated and fed up with something or someone, you are fed up to the back teeth",
-        "(UK) This idiom is used when something seems certain to go wrong or cause trouble",
-        "If someone has the Midas touch, they make a lot of money out of any scheme they try",
-        "If you play it by ear, you don't have a plan of action, but decide what to do as events take shape"
+        "They try something where they have little hope of success",
+        "They are very energetic",
+        "They have to make a conscious effort not to react or to keep quiet about something that",
+        "They lose the courage to do it"
       ],
       "answer": 1,
-      "explanation": "“Tears before bedtime” means (UK) This idiom is used when something seems certain to go wrong or cause trouble. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Full of beans” means If someone's full of beans, they are very energetic. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Full” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh1-varc-14",
@@ -61247,17 +61247,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-15": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the meaning of the idiom “Run the show”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "prompt": "Choose the meaning of the idiom “Tighten your belt”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "If someone buys a pig in a poke, they buy something without checking the condition it was in, usually finding out...",
-        "If someone runs the show, they like to be in control and make all the decisions",
-        "If something is relatively easy and there are no problems doing it, it is plain sailing",
-        "If someone upsets you greatly, they break your heart, especially if they end a relationship"
+        "They lose the courage to do it",
+        "They have to economise",
+        "They take control and do it properly",
+        "They are extremely worried or agitated about something"
       ],
       "answer": 1,
-      "explanation": "“Run the show” means If someone runs the show, they like to be in control and make all the decisions. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Tighten your belt” means If you have to tighten your belt, you have to economise. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Tighten” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh1-varc-15",
@@ -61265,17 +61265,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh1-varc-16": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "The idiom “Black and white” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "prompt": "The idiom “Blink of an eye” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "If someone says they have to go back to the salt mine, they have to return to work",
-        "When it is very clear who or what is right and wrong, then the situation is black and white",
-        "This idiom is used when someone has done something wrong, suggesting that they should be forgiven",
-        "If something takes your breath away, it astonishes or surprises you"
+        "They lose the courage to do it",
+        "It happens so fast it is almost impossible to notice it",
+        "They have a dark, shameful secret in their past that they want to remain secret",
+        "They have to make a conscious effort not to react or to keep quiet about something that"
       ],
       "answer": 1,
-      "explanation": "“Black and white” means When it is very clear who or what is right and wrong, then the situation is black and white. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Blink of an eye” means If something happens in the blink of an eye, it happens so fast it is almost impossible to notice it. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Blink” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh1-varc-16",
@@ -61431,7 +61431,7 @@ window.ORBIT_MOCK_DATA = {
         "theatre : acting"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only choir : singer keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-varc-23",
@@ -61467,7 +61467,7 @@ window.ORBIT_MOCK_DATA = {
         "pack : wolf"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first causes the second. Only fire : smoke keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-varc-25",
@@ -61485,7 +61485,7 @@ window.ORBIT_MOCK_DATA = {
         "rain : flood"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only flock : sheep keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-varc-26",
@@ -61503,7 +61503,7 @@ window.ORBIT_MOCK_DATA = {
         "theatre : acting"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first causes the second. Only study : knowledge keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-varc-27",
@@ -61521,7 +61521,7 @@ window.ORBIT_MOCK_DATA = {
         "laboratory : experiment"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only pack : wolf keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh1-varc-28",
@@ -63910,34 +63910,35 @@ window.ORBIT_MOCK_DATA = {
     "roh2-lr-01": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nD sits at the left end. F does not sit at either end. A sits immediately next to C. E sits immediately next to D. C sits at the right end. B sits two places away from E.\n\nWho sits at position 2 from the left?",
+      "prompt": "Who sits exactly opposite P?",
       "options": [
-        "E",
-        "C",
-        "A",
-        "B"
+        "Q",
+        "W",
+        "T",
+        "S"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: D - E - F - B - A - C.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "explanation": "Key Concept: Number the seats and walk the ring one clue at a time; only the starting seat is arbitrary.\nStep-by-Step Solution: Take R at seat 4 on an eight-seat ring numbered 1 to 8 clockwise. Q is immediately clockwise from R, so Q is at 5; V is immediately clockwise from Q, so V is at 6. P is third counter-clockwise from R, so P is at 1. T and W must be opposite each other, which puts T at 3 and W at 7; U, third clockwise from W, lands on 2. Seats 1 to 7 are now used and S takes seat 8. The ring reads P, U, T, R, Q, V, W, S. Checking every clue: T(3) opposite W(7); V(6) immediately clockwise from Q(5); Q(5) immediately clockwise from R(4); P(1) third counter-clockwise from R(4); U(2) third clockwise from W(7). P is at seat 1, so the opposite seat is 1 + 4 = 5, which is Q.\nShortcut: Two clues pin the whole ring; the remaining four just confirm it.\nExam Trap: Counting 'third from R' as three seats away instead of landing on the third seat.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
       "sourceId": "roh-lr-arrangement-36",
       "id": "roh2-lr-01",
-      "section": "LR"
+      "section": "LR",
+      "passage": "Eight executives—P, Q, R, S, T, U, V, and W—sit around a circular table, all facing the centre.\n• T sits exactly opposite W.\n• V sits immediately clockwise from Q.\n• Q sits immediately clockwise from R.\n• P sits third counter-clockwise from R.\n• U sits third clockwise from W.\n"
     },
     "roh2-lr-02": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nE sits at the left end. B sits immediately next to E. C does not sit at either end. D sits two places away from C. A sits immediately next to D.\n\nWho sits third from the left?",
+      "prompt": "Who sits third clockwise from S?",
       "options": [
-        "C",
-        "D",
-        "A",
-        "B"
+        "T",
+        "P",
+        "R",
+        "V"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: E - B - C - A - D.\nReading the row from the left, C is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "explanation": "Key Concept: 'Third clockwise from S' is the seat three steps clockwise from S.\nStep-by-Step Solution: The ring is P, U, T, R, Q, V, W, S at seats 1 to 8 clockwise, so S is at seat 8. Three clockwise steps from 8 give 8 → 1 → 2 → 3, and seat 3 holds T.\nShortcut: From seat 8 the count wraps to seat 1 before it can move on.\nExam Trap: Counting S itself as the first step, which lands on U.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
@@ -63948,15 +63949,15 @@ window.ORBIT_MOCK_DATA = {
     "roh2-lr-03": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nC sits at the left end. D sits at the right end. F sits immediately next to D. B does not sit at either end. A sits two places away from F. E sits immediately next to C.\n\nWho sits at the extreme right?",
+      "prompt": "Who sits exactly opposite R?",
       "options": [
-        "D",
-        "B",
-        "A",
-        "C"
+        "S",
+        "V",
+        "P",
+        "W"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: C - E - A - B - F - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "explanation": "Key Concept: In an eight-person circle the opposite seat is four places away.\nStep-by-Step Solution: The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). R is at seat 4, so the opposite seat is 4 + 4 = 8, which holds S.\nShortcut: The four diameters are P–Q, U–V, T–W and R–S.\nExam Trap: Answering V, who is the colleague nearest R rather than the one opposite.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
@@ -63967,15 +63968,15 @@ window.ORBIT_MOCK_DATA = {
     "roh2-lr-04": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nA sits at the left end. D sits at the right end. C sits immediately next to D. B sits two places away from D. E does not sit at either end.\n\nWho sits at the extreme right?",
+      "prompt": "How many people sit between Q and W when counted clockwise from Q?",
       "options": [
-        "D",
-        "B",
-        "C",
-        "A"
+        "1",
+        "2",
+        "3",
+        "4"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: A - E - B - C - D.\nReading the row from the left, D is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 120 orders and confirming exactly one survives.",
+      "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: Q is at seat 5 and W is at seat 7, a separation of two seats. The only seat between them is 6, which holds V.\nShortcut: 7 − 5 − 1 = 1.\nExam Trap: Reporting the separation (2), or counting the long way round the circle.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
@@ -63986,15 +63987,15 @@ window.ORBIT_MOCK_DATA = {
     "roh2-lr-05": {
       "topic": "Arrangement",
       "qtype": "mcq",
-      "prompt": "Study the following information and answer the question.\nD sits at the left end. E sits immediately next to C. B does not sit at either end. A sits immediately next to D. F sits two places away from C. C sits at the right end.\n\nWho sits at position 5 from the left?",
+      "prompt": "Which pair are the immediate neighbours of U?",
       "options": [
-        "E",
-        "A",
-        "C",
-        "B"
+        "P and T",
+        "T and R",
+        "Q and V",
+        "W and S"
       ],
       "answer": 0,
-      "explanation": "Only one seating order satisfies every clue: D - A - B - F - E - C.\nReading the row from the left, E is the one the question asks for. Where a clue leaves two people interchangeable, the item would have no single answer, so this clue set was checked by enumerating all 720 orders and confirming exactly one survives.",
+      "explanation": "Key Concept: In a circle a person's immediate neighbours are the two seats on either side.\nStep-by-Step Solution: The ring is P(1), U(2), T(3), R(4), Q(5), V(6), W(7), S(8). U is at seat 2, so the neighbours are seat 1 (P) and seat 3 (T).\nShortcut: Read the ring and look either side of U.\nExam Trap: Picking T and R, which are neighbours of each other but only one of them borders U.",
       "shortcut": "Fix the ends first, then place the immediate neighbours; the row usually collapses after two or three clues.",
       "difficulty": "Medium",
       "trap": "Distractors restate the given information; check each against the exact rule stated in the stem.",
@@ -64101,15 +64102,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
       "difficulty": "Medium",
-      "prompt": "A firm's annual report states that its energy use per unit of output fell by 15 per cent, that it produced less in total than the year before, and that its total energy use rose.\n\nWhich of the following best accounts for all three statements?",
+      "prompt": "Who sits at the extreme right end of the row?",
       "options": [
-        "The firm shut a plant.",
-        "The firm's output mix shifted toward products that need more energy per unit, so energy per unit of a mixed basket fell while the fixed energy of running the plants over a lower output raised total use.",
-        "The firm bought renewable energy.",
-        "The firm changed its accounting year."
+        "M",
+        "H",
+        "J",
+        "O"
       ],
-      "answer": 1,
-      "explanation": "Rule: an intensity ratio and a total can move in opposite directions when the base falls and fixed costs do not, and the reconciliation must touch both. C does that. D is a bookkeeping change; B concerns the source of energy rather than the amount; A would normally lower both use and output, so it does not explain the rise.",
+      "answer": 0,
+      "explanation": "Key Concept: Fix the anchored seats from the left, then drop the rigid blocks into the gaps that remain.\nStep-by-Step Solution: K is third from the left, so K is at 3. With exactly two people between K and J, J is at 6. M is second to the right of J, so M is at 8; H is immediately left of M, so H is at 7. L and N form a block and the free seats are 1, 2, 4, 5, so the block takes 4–5. I sits at an extreme end and is not adjacent to K (seat 3), which rules out seat 2, so I is at 1 and O at 2. The row is I, O, K, L, N, J, H, M and the rightmost seat is M.\nShortcut: The K–J–M–H chain fixes four seats with no branching; only the L–N block and I need care.\nExam Trap: Putting L and N at 1–2, which leaves I adjacent to K and breaks the last two clues.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -64118,21 +64119,22 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Options that are true but irrelevant are the usual decoys.",
       "sourceId": "cr-08-06",
       "id": "roh2-lr-11",
-      "section": "LR"
+      "section": "LR",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
     },
     "roh2-lr-12": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
       "difficulty": "Medium",
-      "prompt": "A campaign argues that because countries with stricter environmental rules have cleaner air, other countries should adopt those rules. A critic replies that countries adopt strict rules after they have become rich, and rich countries have cleaner air for many reasons.\n\nThe critic's reply is best characterised as",
+      "prompt": "Who sits immediately to the right of K?",
       "options": [
-        "a suggestion that poorer countries cannot afford clean air.",
-        "an argument that the rules and the clean air are both consequences of wealth, so the observed association cannot show that the rules did the work.",
-        "a claim that rules are unnecessary.",
-        "a denial that the air is cleaner."
+        "O",
+        "J",
+        "L",
+        "I"
       ],
-      "answer": 1,
-      "explanation": "Rule: the reply supplies a prior cause of both variables, which is a confound argument rather than a denial of the evidence. A states it. D contradicts the premise; C is a policy conclusion the critic does not draw; B is a claim about affordability that the reply does not make.",
+      "answer": 2,
+      "explanation": "From the clues the row from left to right is I O K L N J H M. Who sits immediately to the right of K is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -64141,21 +64143,22 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Options that are true but irrelevant are the usual decoys.",
       "sourceId": "cr-08-07",
       "id": "roh2-lr-12",
-      "section": "LR"
+      "section": "LR",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
     },
     "roh2-lr-13": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
       "difficulty": "Medium",
-      "prompt": "A study finds that students in classrooms with more daylight have higher test scores. A commentator says this shows that skylights raise attainment.\n\nWhich of the following criticisms is the strongest?",
+      "prompt": "How many students sit between I and M?",
       "options": [
-        "Some students are shortsighted.",
-        "Classrooms with more daylight are typically in newer buildings in better-funded districts, so the daylight may be a marker of resources rather than their cause.",
-        "Skylights are expensive.",
-        "Test scores are noisy."
+        "6",
+        "5",
+        "7",
+        "4"
       ],
-      "answer": 1,
-      "explanation": "Rule: the strongest criticism names a specific confound that tracks the treatment, rather than a cost or a generic measurement complaint. B does that with funding and building age. C is a cost objection that would survive even if the effect were real; A is a fact about individuals; D is true of all scores and would not by itself explain a systematic difference.",
+      "answer": 0,
+      "explanation": "From the clues the row from left to right is I O K L N J H M. How many students sit between I and M is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -64164,21 +64167,22 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Options that are true but irrelevant are the usual decoys.",
       "sourceId": "cr-08-08",
       "id": "roh2-lr-13",
-      "section": "LR"
+      "section": "LR",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
     },
     "roh2-lr-14": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
       "difficulty": "Medium",
-      "prompt": "'The council must either raise parking charges or accept gridlock. It has refused to raise parking charges. So it has accepted gridlock.'\n\nThe argument's force depends on",
+      "prompt": "Who sits exactly between L and J?",
       "options": [
-        "gridlock being undesirable.",
-        "the disjunction being exhaustive, since if a third option exists the refusal to raise charges does not entail gridlock.",
-        "parking charges being currently low.",
-        "the council having considered other options."
+        "K",
+        "N",
+        "H",
+        "I"
       ],
       "answer": 1,
-      "explanation": "Rule: a disjunctive syllogism is only as good as its exhaustiveness, and the first premise claims only two options. D names the condition. B points at the same weakness from the other side but is about process rather than logic; C and A are background facts the argument does not use.",
+      "explanation": "From the clues the row from left to right is I O K L N J H M. Who sits exactly between L and J is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -64187,21 +64191,22 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Options that are true but irrelevant are the usual decoys.",
       "sourceId": "cr-08-09",
       "id": "roh2-lr-14",
-      "section": "LR"
+      "section": "LR",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
     },
     "roh2-lr-15": {
       "qtype": "mcq",
       "topic": "Critical Reasoning",
       "difficulty": "Medium",
-      "prompt": "A firm says: 'Our customer satisfaction score is 92 per cent. We surveyed all customers who contacted support and resolved their issue in the same call.'\n\nThe firm's statement is best criticised on the ground that",
+      "prompt": "Which of the following pairs sits at the two ends of the row?",
       "options": [
-        "92 per cent is a high score.",
-        "the population surveyed consists only of customers whose problem was solved quickly, so the score measures that group rather than customers in general.",
-        "support calls are expensive.",
-        "some customers use email."
+        "O and H",
+        "L and N",
+        "K and J",
+        "I and M"
       ],
-      "answer": 1,
-      "explanation": "Rule: the population defines what a percentage can mean, and a success-only sample cannot report on the whole. D states it. A accepts the figure; C and B are facts about the support channel that do not address the composition of the sample.",
+      "answer": 3,
+      "explanation": "From the clues the row from left to right is I O K L N J H M. Which of the following pairs sits at the two ends of the row is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -64210,7 +64215,8 @@ window.ORBIT_MOCK_DATA = {
       "trap": "Options that are true but irrelevant are the usual decoys.",
       "sourceId": "cr-08-10",
       "id": "roh2-lr-15",
-      "section": "LR"
+      "section": "LR",
+      "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n"
     },
     "roh2-lr-16": {
       "qtype": "mcq",
@@ -64270,7 +64276,7 @@ window.ORBIT_MOCK_DATA = {
         "30"
       ],
       "answer": 1,
-      "explanation": "It alternates +5 and -2.",
+      "explanation": "Write the signed gaps out: +5, -2, +5, -2. They alternate +5, -+2, so the next gap is +5 and the next term is 24 +5 = 29. Continuing the last gap instead of alternating gives a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh2-lr-18",
@@ -64288,7 +64294,7 @@ window.ORBIT_MOCK_DATA = {
         "40"
       ],
       "answer": 1,
-      "explanation": "These are consecutive primes.",
+      "explanation": "Check divisibility by 2, 3, 5, 7 in turn: every term is prime, and they are the consecutive primes from 19, so the next one is 41. The option just after 41 divides by 3, and picking the next odd number instead of the next prime is the trap.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh2-lr-19",
@@ -64324,7 +64330,7 @@ window.ORBIT_MOCK_DATA = {
         "540"
       ],
       "answer": 2,
-      "explanation": "Each term is twice the one before plus 3: 269 x 2 + 3 = 541.",
+      "explanation": "Test additive and multiplicative rules before anything else. The gaps 17, 34, 68 are not constant, so the rule is not simple addition. Each term is twice the one before plus 3: 133 x 2 + 3 = 269, and 269 x 2 + 3 = 541. Subtracting 3 instead of adding it gives one of the wrong options, which is the trap here.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh2-lr-21",
@@ -64342,7 +64348,7 @@ window.ORBIT_MOCK_DATA = {
         "72"
       ],
       "answer": 2,
-      "explanation": "The terms are n squared plus 22, and the next n is 7.",
+      "explanation": "Write each term against its position: 2^2+22=26, 3^2+22=31, 4^2+22=38, 5^2+22=47, 6^2+22=58. The next position is 7, so the next term is 49 + 22 = 71. Taking the next gap to be the last gap, rather than the gap between squares, gives a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh2-lr-22",
@@ -64360,7 +64366,7 @@ window.ORBIT_MOCK_DATA = {
         "brick : wall"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first uses the second. Only author : pen keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-lr-23",
@@ -64378,7 +64384,7 @@ window.ORBIT_MOCK_DATA = {
         "drought : crop failure"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is where one does the second. Only theatre : acting keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-lr-24",
@@ -64396,7 +64402,7 @@ window.ORBIT_MOCK_DATA = {
         "handle : door"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only bundle : stick keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-lr-25",
@@ -64414,7 +64420,7 @@ window.ORBIT_MOCK_DATA = {
         "theatre : acting"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only herd : cattle keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-lr-26",
@@ -64522,7 +64528,7 @@ window.ORBIT_MOCK_DATA = {
         "Father"
       ],
       "answer": 3,
-      "explanation": "Sana and Ravi are siblings, so Suresh, who is Sana's father, is also Ravi's father.",
+      "explanation": "Start from the stated relation and substitute. Sana and Ravi are siblings, so they share a father. Suresh is Sana's father, therefore Suresh is Ravi's father as well. The trap is treating the relation as running the other way: a sibling's father is not the sibling.",
       "shortcut": "Draw the family as a tree for two generations before answering.",
       "trap": "The gender of the second sibling is never given, but it does not change the answer.",
       "id": "roh2-lr-32",
@@ -64540,7 +64546,7 @@ window.ORBIT_MOCK_DATA = {
         "Father"
       ],
       "answer": 3,
-      "explanation": "Zara and Yogesh are siblings, so Zubin, who is Zara's father, is also Yogesh's father.",
+      "explanation": "Start from the stated relation and substitute. Zara and Yogesh are siblings, so they share a father. Zubin is Zara's father, therefore Zubin is Yogesh's father as well. The trap is treating the relation as running the other way: a sibling's father is not the sibling.",
       "shortcut": "Draw the family as a tree for two generations before answering.",
       "trap": "The gender of the second sibling is never given, but it does not change the answer.",
       "id": "roh2-lr-33",
@@ -64558,7 +64564,7 @@ window.ORBIT_MOCK_DATA = {
         "25 km"
       ],
       "answer": 3,
-      "explanation": "Net displacement is 7 km north and 24 km east, so the straight-line distance is the square root of 49 + 576 = 25 km.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 7 km north and 24 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 49 + 576 = 25 km.",
       "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
       "trap": "Adding every distance walked gives total distance travelled, not displacement.",
       "id": "roh2-lr-34",
@@ -64576,7 +64582,7 @@ window.ORBIT_MOCK_DATA = {
         "61 km"
       ],
       "answer": 3,
-      "explanation": "Net displacement is 11 km north and 60 km east, so the straight-line distance is the square root of 121 + 3600 = 61 km.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 11 km north and 60 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 121 + 3600 = 61 km.",
       "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
       "trap": "Adding every distance walked gives total distance travelled, not displacement.",
       "id": "roh2-lr-35",
@@ -64648,7 +64654,7 @@ window.ORBIT_MOCK_DATA = {
         "24"
       ],
       "answer": 3,
-      "explanation": "Rank from the bottom = total - rank from the top + 1 = 34 - 11 + 1 = 24.",
+      "explanation": "Rank from the bottom = total - rank from the top + 1 = 34 - 11 + 1 = 24. The +1 is not decoration: the person occupying the rank from the top is counted once in 34 - 11 and once in the +1. Dropping it is the usual error and gives 23.",
       "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
       "trap": "Forgetting the +1 gives the rank of the person just below him.",
       "id": "roh2-lr-39",
@@ -64666,7 +64672,7 @@ window.ORBIT_MOCK_DATA = {
         "125"
       ],
       "answer": 3,
-      "explanation": "Cutting an 5 cm cube into 1 cm cubes gives 5 x 5 x 5 = 125 small cubes in all.",
+      "explanation": "Cutting an 5 cm cube into 1 cm cubes gives 5 x 5 x 5 = 125 small cubes in all. Only the surface layers are painted, so the unpainted core is the cube of the interior length 3. Subtracting that core from the total, rather than counting faces, is what avoids double-counting the edges.",
       "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
       "trap": "The question asks for all the small cubes, not the ones with paint on them.",
       "id": "roh2-lr-40",
@@ -64699,13 +64705,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A 60 L acid solution is 40% acid. Remove 15 L and replace it with a 20% acid solution. How many litres of water must then be added to make the mixture 30% acid?",
       "options": [
-        "10 L",
-        "8 L",
-        "12 L",
-        "15 L"
+        "13.5 days",
+        "13.67 days",
+        "14 days",
+        "13.25 days"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Track pure acid through the replacement, then dilute to the target concentration.\nStep-by-Step Solution: Initially acid=24 L. Removing 15 L removes 6 L acid, leaving 18 L; adding 15 L of 20% solution adds 3 L, so acid=21 L in 60 L. For 30%, total volume must be 21/0.30=70 L; add 10 L water.",
+      "answer": 1,
+      "explanation": "Key Concept: With alternate-day work, count whole two-day cycles first and finish the remainder separately.\nStep-by-Step Solution: Work in units of 48: A does 4 per day, B does 3 per day, so a two-day cycle delivers 7 units. Six cycles deliver 42 units in 12 days, leaving 6 units. Day 13 is A's turn and adds 4, leaving 2. B needs 2/3 of a day to add the last 2 units at 3 per day. Total = 12 + 1 + 2/3 = 13.67 days.\nShortcut: 6 cycles = 42 units; the remainder is 6, which A and B clear in 1 + 2/3 days.\nExam Trap: Giving the final fraction to A (who would need half a day) instead of to whoever's turn it actually is.",
       "difficulty": "Medium",
       "shortcut": "After replacement there are 21 L acid; dilute to 70 L total",
       "trap": "Removing 15 L of solution removes 15 L of pure acid",
@@ -64718,13 +64724,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A company's annual budget gives 40% to R&D and 30% to marketing, takes half of what is left for administration, and sets aside the remainder as reserves, which comes to ₹1,50,000. The board wants the total budget before it approves the plan. What is it?",
       "options": [
-        "₹15,00,000",
         "₹10,00,000",
+        "₹15,00,000",
         "₹12,00,000",
         "₹20,00,000"
       ],
-      "answer": 1,
-      "explanation": "R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. If 15% is ₹1,50,000, the whole budget is ₹10,00,000. ₹15,00,000 is the trap: it treats ₹1,50,000 as 10%.",
+      "answer": 0,
+      "explanation": "R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. If 15% is ₹1,50,000, the whole budget is ₹1,50,000 ÷ 0.15 = ₹10,00,000. ₹15,00,000 treats ₹1,50,000 as 10% of the budget instead of 15%, which drops the administration step out of the chain.",
       "difficulty": "Hard",
       "tags": [
         "Arithmetic — Percentages"
@@ -65113,13 +65119,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A firm's staff is 40% male. Among the men 60% are graduates and among the women 75% are graduates, and the HR head needs the share of the whole workforce that holds a degree. What percentage is it?",
       "options": [
-        "72%",
-        "67.5%",
         "69%",
+        "67.5%",
+        "72%",
         "66%"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: The two graduate rates apply to different-sized groups, so they must be weighted by those group sizes before being added.\nStep-by-Step Solution: Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women 0.60 × 0.75 = 0.45, giving 69% in all.\nShortcut: Multiply each rate by its group share first; the two percentages cannot be averaged as they stand.\nExam Trap: 67.5% is the plain average of 60% and 75% and ignores that the women are the larger group.",
+      "answer": 0,
+      "explanation": "Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women 0.60 × 0.75 = 0.45, giving 0.69, or 69% in all. The two rates apply to different-sized groups, so they must be weighted by those group sizes before being added. 67.5% is the plain average of 60% and 75% and ignores that the women are the larger group.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic — Percentages"
@@ -65309,13 +65315,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A length of fencing is first bent into a circle of radius 7 m, then unpicked and re-bent into a square, using every centimetre both times. The crew needs the square's side before driving the posts. Taking pi as 22/7, how long is each side?",
       "options": [
-        "7 cm",
-        "22 cm",
-        "5.5 cm",
-        "11 cm"
+        "11 m",
+        "7 m",
+        "22 m",
+        "5.5 m"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: The wire keeps its length, so the circle's circumference becomes the square's perimeter.\nStep-by-Step Solution: Circumference = 2 x 22/7 x 7 = 44 cm, so each side is 11 cm.",
+      "answer": 0,
+      "explanation": "The same length is bent twice, so the circumference of the circle equals the perimeter of the square. The circle of radius 7 m has circumference 2π(7) = 44 m, taking π = 22/7. A square of perimeter 44 m has side 44 ÷ 4 = 11 m. Dividing by 4 is the whole step; 22 m is what the circumference is mistaken for, and 7 m is the radius carried across unchanged.",
       "difficulty": "Medium",
       "shortcut": "Equate the two perimeters, not the two areas",
       "trap": "Dividing the circumference by 2 gives half a square",
@@ -65458,233 +65464,233 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-01": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Debtor” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Thrall” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "A person, country, or organization that owes money",
-        "Cause (a device) to function",
-        "Put (someone or something) into a situation in which there is a danger of loss, harm, or failure",
-        "Special importance, value, or prominence given to something"
+        "The state of being in someone's power, or of having great power over someone",
+        "A sudden accident or a natural catastrophe that causes great damage or loss of life",
+        "Having or showing deep religious feeling or commitment",
+        "Cause (someone) to lose the power of hearing permanently or temporarily"
       ],
       "answer": 0,
-      "explanation": "“Debtor” means A person, country, or organization that owes money. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Thrall” means The state of being in someone's power, or of having great power over someone. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- deafen means Cause (someone) to lose the power of hearing permanently or temporarily; devout means Having or showing deep religious feeling or commitment; disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-01",
       "section": "VARC"
     },
     "roh2-varc-02": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Genesis”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Philanthropist”? Only one option matches the word's ordinary sense.",
       "options": [
-        "The origin or mode of formation of something",
-        "Sullen and ill-tempered",
-        "Intended for or likely to be understood by only a small number of people with a specialized knowledge or interest",
-        "A state of great disturbance, confusion, or uncertainty"
+        "A person who seeks to promote the welfare of others, especially by the generous donation of money to good causes",
+        "Expressing or intending to promote a particular cause or point of view, especially a controversial one",
+        "Relating to or consisting of money",
+        "Equivalent to, equal to, amounting to, as good as, more or less, synonymous with, virtually the same as, much the..."
       ],
       "answer": 0,
-      "explanation": "“Genesis” means The origin or mode of formation of something. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Philanthropist” means A person who seeks to promote the welfare of others, especially by the generous donation of money to good causes. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- tantamount means Equivalent to, equal to, amounting to, as good as, more or less, synonymous with, virtually the same as, much the...; tendentious means Expressing or intending to promote a particular cause or point of view, especially a controversial one; pecuniary means Relating to or consisting of money -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-02",
       "section": "VARC"
     },
     "roh2-varc-03": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Ostensible”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Consensus”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "Stated or appearing to be true, but not necessarily so",
-        "Showy but cheap and of poor quality",
-        "Move with a smooth wave-like motion",
-        "Cause (someone) to become perplexed and confused"
+        "A general agreement",
+        "A general law, rule, principle, or criterion by which something is judged",
+        "Permission for something to happen or agreement to do something",
+        "Revoke, cancel, or repeal (a law, order, or agreement)"
       ],
       "answer": 0,
-      "explanation": "“Ostensible” means Stated or appearing to be true, but not necessarily so. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Consensus” means A general agreement. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- canon means A general law, rule, principle, or criterion by which something is judged; consent means Permission for something to happen or agreement to do something; rescind means Revoke, cancel, or repeal (a law, order, or agreement) -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-03",
       "section": "VARC"
     },
     "roh2-varc-04": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Zenith”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Epicure”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "The time at which something is most powerful or successful",
-        "The action of deluding or the state of being deluded",
-        "Filled with horror or shock",
-        "Make (an action or process) happen sooner or be accomplished more quickly"
+        "A person who takes particular pleasure in fine food and drink",
+        "Deriving pleasure from inflicting pain, suffering, or humiliation on others",
+        "Allow oneself to enjoy the pleasure of",
+        "A feeling of intense pleasure or joy"
       ],
       "answer": 0,
-      "explanation": "“Zenith” means The time at which something is most powerful or successful. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Epicure” means A person who takes particular pleasure in fine food and drink. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- indulge means Allow oneself to enjoy the pleasure of; rapture means A feeling of intense pleasure or joy; sadistic means Deriving pleasure from inflicting pain, suffering, or humiliation on others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-04",
       "section": "VARC"
     },
     "roh2-varc-05": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Erudite”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Eulogy”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "Having or showing great knowledge or learning",
-        "A statement or assertion that expresses a judgement or opinion",
-        "A proverb or short statement expressing a general truth",
-        "Help (someone), typically by doing a share of the work"
+        "A speech or piece of writing that praises someone or something highly, especially a tribute to someone who has just died",
+        "A system of voting secretly and in writing on a particular issue",
+        "Concise and exact use of words in writing or speech",
+        "A person highly skilled in music or another artistic pursuit"
       ],
       "answer": 0,
-      "explanation": "“Erudite” means Having or showing great knowledge or learning. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Eulogy” means A speech or piece of writing that praises someone or something highly, especially a tribute to someone who has just died. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- virtuoso means A person highly skilled in music or another artistic pursuit; brevity means Concise and exact use of words in writing or speech; ballot means A system of voting secretly and in writing on a particular issue -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-05",
       "section": "VARC"
     },
     "roh2-varc-06": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Misconstrue” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Corporeal” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "Interpret (a person's words or actions) wrongly",
-        "Very weak or slight",
-        "The process or result of joining two or more things together to form a single entity",
-        "Not yielding in strength, severity, or determination"
+        "Relating to a person's body, especially as opposed to their spirit",
+        "declared in law as unable to pay their debts",
+        "A person who boasts about their achievements or possessions",
+        "Relating to or consisting of money"
       ],
       "answer": 0,
-      "explanation": "“Misconstrue” means Interpret (a person's words or actions) wrongly. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Corporeal” means Relating to a person's body, especially as opposed to their spirit. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- pecuniary means Relating to or consisting of money; bankrupt means declared in law as unable to pay their debts; braggart means A person who boasts about their achievements or possessions -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-06",
       "section": "VARC"
     },
     "roh2-varc-07": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Exacerbate”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Garrulous”? Only one option matches the word's ordinary sense.",
       "options": [
-        "Make (a problem, bad situation, or negative feeling) worse",
-        "Recover from illness or exertion",
-        "Bold and without shame",
-        "Cruel and oppressive government or rule"
+        "Excessively talkative, especially on trivial matters",
+        "An excessively abundant supply of something",
+        "A person who is excessively concerned with minor details and rules or with displaying academic learning",
+        "Having or showing an excessively high opinion of one's appearance, abilities, or worth"
       ],
       "answer": 0,
-      "explanation": "“Exacerbate” means Make (a problem, bad situation, or negative feeling) worse. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Garrulous” means Excessively talkative, especially on trivial matters. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- glut means An excessively abundant supply of something; pedant means A person who is excessively concerned with minor details and rules or with displaying academic learning; vain means Having or showing an excessively high opinion of one's appearance, abilities, or worth -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-07",
       "section": "VARC"
     },
     "roh2-varc-08": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Acumen”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Impair”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "The ability to make good judgements and take quick decisions",
-        "State emphatically or publicly",
-        "Causing horror or disgust",
-        "intelligently analytical and clear-thinking"
+        "Weaken or damage (something, especially a faculty or function)",
+        "A sudden accident or a natural catastrophe that causes great damage or loss of life",
+        "Cause (a device) to function",
+        "Damage (someone's reputation)"
       ],
       "answer": 0,
-      "explanation": "“Acumen” means The ability to make good judgements and take quick decisions. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Impair” means Weaken or damage (something, especially a faculty or function). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- triggered means Cause (a device) to function; besmirch means Damage (someone's reputation); disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-08",
       "section": "VARC"
     },
     "roh2-varc-09": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Enervate”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Devious”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "Make (someone) feel drained of energy or vitality",
-        "A person who boasts about their achievements or possessions",
-        "A small quantity of a particular thing, especially something desirable or valuable",
-        "Give or grant someone (power, status, or recognition)"
+        "Showing a skilful use of underhand tactics to achieve goals",
+        "Having or showing a wish to do evil to others",
+        "Showing a casual lack of concern",
+        "Showing a rude and arrogant lack of respect"
       ],
       "answer": 0,
-      "explanation": "“Enervate” means Make (someone) feel drained of energy or vitality. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Devious” means Showing a skilful use of underhand tactics to achieve goals. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- insolent means Showing a rude and arrogant lack of respect; insouciant means Showing a casual lack of concern; malevolent means Having or showing a wish to do evil to others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-09",
       "section": "VARC"
     },
     "roh2-varc-10": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Trepidation”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Posterity”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "Unable to be attacked, questioned, or defeated",
-        "A feeling of fear or anxiety about something that may happen",
-        "Not conforming to, permitted by, or recognized by law or rules",
-        "Ostentatiously costly and luxurious"
+        "A large number of people or things",
+        "All future generations of people",
+        "A person who lives a solitary life and tends to avoid other people",
+        "(especially of a large group of people) move through a place in a violent and uncontrollable manner"
       ],
       "answer": 1,
-      "explanation": "“Trepidation” means A feeling of fear or anxiety about something that may happen. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Posterity” means All future generations of people. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- multitude means A large number of people or things; rampage means (especially of a large group of people) move through a place in a violent and uncontrollable manner; recluse means A person who lives a solitary life and tends to avoid other people -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-10",
       "section": "VARC"
     },
     "roh2-varc-11": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Tractable” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Garrulity” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "Stated or appearing to be true, but not necessarily so",
-        "easy to control or influence",
-        "Describe or portray (something) precisely",
-        "The state of being in someone's power, or of having great power over someone"
+        "Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities",
+        "Excessive talkativeness, especially on trivial matters",
+        "The final part of a play, film, or narrative in which the strands of the plot are drawn together and matters are...",
+        "Complimentary or flattering to an excessive degree"
       ],
       "answer": 1,
-      "explanation": "“Tractable” means (of a person) easy to control or influence. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Garrulity” means Excessive talkativeness, especially on trivial matters. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- boast means Talk with excessive pride and self- satisfaction about one's achievements, possessions, or abilities; denouement means The final part of a play, film, or narrative in which the strands of the plot are drawn together and matters are...; fulsome means Complimentary or flattering to an excessive degree -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-11",
       "section": "VARC"
     },
     "roh2-varc-12": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Shoddy”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “ENDURANCE”? Only one option matches the word's ordinary sense.",
       "options": [
-        "A temporary stay",
-        "Badly made or done",
-        "Fly or rise high in the air",
-        "Cause (someone) to feel very embarrassed or ashamed"
+        "A change of circumstances or fortune, typically one that is unwelcome or unpleasant",
+        "The ability to endure an unpleasant or difficult process or situation without giving way",
+        "Suppose that something is true without having evidence to confirm it",
+        "Difficult to put up with or accept"
       ],
       "answer": 1,
-      "explanation": "“Shoddy” means Badly made or done. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“ENDURANCE” means The ability to endure an unpleasant or difficult process or situation without giving way. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- surmise means Suppose that something is true without having evidence to confirm it; unpalatable means Difficult to put up with or accept; vicissitude means A change of circumstances or fortune, typically one that is unwelcome or unpleasant -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh2-varc-12",
       "section": "VARC"
     },
     "roh2-varc-13": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the meaning of the idiom “Written all over your face”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "prompt": "Choose the meaning of the idiom “Constitution of an ox”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "If something has rough edges, it is still not a finished product and not all of a uniform standard",
-        "If someone has done something wrong or secret, but cannot hide it in their expression, it is written all over their face",
-        "If something will take blood, sweat and tears, it will be very difficult and will require a lot of effort and sacrifice",
-        "This idiom is used when someone has done something wrong, suggesting that they should be forgiven"
+        "They have a dark, shameful secret in their past that they want to remain secret",
+        "They are less affected than most people by things like tiredness, illness,",
+        "They are extremely worried or agitated about something",
+        "They lose the courage to do it"
       ],
       "answer": 1,
-      "explanation": "“Written all over your face” means If someone has done something wrong or secret, but cannot hide it in their expression, it is written all over their face. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Constitution of an ox” means If someone has the constitution of an ox, they are less affected than most people by things like tiredness, illness, alcohol, etc. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Constitution” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh2-varc-13",
@@ -65692,17 +65698,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-14": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "The idiom “Thick and fast” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "prompt": "The idiom “If you'll pardon my French” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "If people are in cahoots, they are conspiring together",
-        "If things are happening thick and fast, they are happening so fast they seemed to be joined together",
-        "If you jump the gun, you start doing something before the appropriate time",
-        "The expression what will be will be is used to describe the notion that fate will decide the outcome of a course of..."
+        "They take control and do it properly",
+        "as a way of apologising for swearing",
+        "They have a dark, shameful secret in their past that they want to remain secret",
+        "They are extremely worried or agitated about something"
       ],
       "answer": 1,
-      "explanation": "“Thick and fast” means If things are happening thick and fast, they are happening so fast they seemed to be joined together. The other three options are definitions of unrelated idioms.",
+      "explanation": "“If you'll pardon my French” means (UK) This idiom is used as a way of apologising for swearing. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “If” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh2-varc-14",
@@ -65710,17 +65716,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-15": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "What does the idiom “Pass muster” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "prompt": "What does the idiom “Thick as thieves” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "If you are out like a light, you fall fast asleep",
-        "If something passes muster, it meets the required standard",
-        "If you know which side one's bread is buttered on, you know where your interests lie and will act accordingly to...",
-        "When something is in the making, it means it is in the process of being made"
+        "They are extremely worried or agitated about something",
+        "They are very close friends who have no secrets from each other",
+        "They take control and do it properly",
+        "They make a lot of money out of any scheme they try"
       ],
       "answer": 1,
-      "explanation": "“Pass muster” means If something passes muster, it meets the required standard. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Thick as thieves” means If people are thick as thieves, they are very close friends who have no secrets from each other. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Thick” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh2-varc-15",
@@ -65728,17 +65734,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh2-varc-16": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the meaning of the idiom “Take the rough with the smooth”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "prompt": "Choose the meaning of the idiom “Murder will out”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "If an issue is on the back burner, it is being given low priority",
-        "People say that you have to take the rough with the smooth, meaning that you have to be prepared to accept the...",
-        "(UK) This idiom is used when something seems certain to go wrong or cause trouble",
-        "(UK) If something takes the biscuit, it is the absolute limit"
+        "They are extremely worried or agitated about something",
+        "that bad deeds can't be kept secret forever",
+        "They make a lot of money out of any scheme they try",
+        "They take control and do it properly"
       ],
       "answer": 1,
-      "explanation": "“Take the rough with the smooth” means People say that you have to take the rough with the smooth, meaning that you have to be prepared to accept the disadvantages as well of the advantages of something. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Murder will out” means This idiom means that bad deeds can't be kept secret forever. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Murder” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh2-varc-16",
@@ -65882,7 +65888,7 @@ window.ORBIT_MOCK_DATA = {
         "wheel : car"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is where one does the second. Only garage : car repair keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-varc-23",
@@ -65900,7 +65906,7 @@ window.ORBIT_MOCK_DATA = {
         "drought : crop failure"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is a part of the second. Only roof : house keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-varc-24",
@@ -65918,7 +65924,7 @@ window.ORBIT_MOCK_DATA = {
         "brick : wall"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first uses the second. Only painter : brush keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-varc-25",
@@ -65936,7 +65942,7 @@ window.ORBIT_MOCK_DATA = {
         "library : reading"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is a part of the second. Only toe : foot keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-varc-26",
@@ -65954,7 +65960,7 @@ window.ORBIT_MOCK_DATA = {
         "drought : crop failure"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first uses the second. Only welder : torch keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-varc-27",
@@ -65972,7 +65978,7 @@ window.ORBIT_MOCK_DATA = {
         "courtroom : trial"
       ],
       "answer": 3,
-      "explanation": "In the given pair the first is where one does the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is where one does the second. Only courtroom : trial keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh2-varc-28",
@@ -67416,15 +67422,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Circular Arrangement",
       "difficulty": "Medium",
-      "prompt": "Who sits immediately clockwise from C?",
+      "prompt": "Who sits diametrically opposite P?",
       "options": [
-        "E",
-        "F",
-        "D",
-        "B"
+        "V",
+        "R",
+        "W",
+        "Q"
       ],
-      "answer": 0,
-      "explanation": "Clockwise order: A, D, B, C, E, F. Immediately clockwise from C is E.",
+      "answer": 1,
+      "explanation": "Key Concept: Diametrically opposite means four seats away on an eight-person circle.\nStep-by-Step Solution: Working clockwise from Q: P is second clockwise from Q, T sits between Q and P, Q is opposite S, U sits between P and S, R is second clockwise from S, and W sits between R and Q. That fixes the ring as Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). P is at seat 3, so the opposite seat is 3 + 4 = 7, which holds R.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U, or V, who is only three seats away.",
       "tags": [
         "Logical Reasoning",
         "Circular Arrangement",
@@ -67441,15 +67447,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Circular Arrangement",
       "difficulty": "Medium",
-      "prompt": "How many people sit between A and E when moving clockwise from A?",
+      "prompt": "Who sits immediately clockwise from V?",
       "options": [
-        "3",
-        "5",
-        "2",
-        "4"
+        "R",
+        "W",
+        "S",
+        "Q"
       ],
       "answer": 0,
-      "explanation": "Clockwise from A to E passes D, B, C: three people.",
+      "explanation": "Key Concept: 'Immediately clockwise from V' is the single next seat in the clockwise direction.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). V is at seat 6, so the next seat clockwise is 7, which holds R.\nShortcut: Read the entry that follows V in the ring.\nExam Trap: Going the other way and answering S.",
       "tags": [
         "Logical Reasoning",
         "Circular Arrangement",
@@ -67466,15 +67472,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Selection",
       "difficulty": "Medium",
-      "prompt": "If Q is selected, which candidate cannot be selected?",
+      "prompt": "How many people sit between T and V when counted clockwise from T?",
       "options": [
-        "P",
-        "U",
-        "S",
-        "R"
+        "3",
+        "2",
+        "4",
+        "5"
       ],
       "answer": 0,
-      "explanation": "P → not Q is equivalent to Q → not P, so P cannot be selected when Q is selected.",
+      "explanation": "Key Concept: People between two seats = clockwise separation − 1.\nStep-by-Step Solution: T is at seat 2 and V is at seat 6, a separation of four seats. The seats strictly between them are 3, 4 and 5, holding P, U and S — three people.\nShortcut: 6 − 2 − 1 = 3.\nExam Trap: Reporting the separation itself (4).",
       "tags": [
         "Logical Reasoning",
         "Selection",
@@ -67491,15 +67497,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Selection",
       "difficulty": "Medium",
-      "prompt": "If R is not selected, which candidate cannot be selected?",
+      "prompt": "Which person sits diametrically opposite T?",
       "options": [
-        "S",
         "V",
-        "P",
-        "T"
+        "R",
+        "U",
+        "W"
       ],
       "answer": 0,
-      "explanation": "R and S must be selected together, so without R, S cannot be selected.",
+      "explanation": "Key Concept: Opposite seats are four apart on an eight-person circle.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). T is at seat 2, so the opposite seat is 6, which holds V.\nShortcut: The diameters are Q–S, T–V, P–R and U–W.\nExam Trap: Answering W, who is opposite U.",
       "tags": [
         "Logical Reasoning",
         "Selection",
@@ -67516,15 +67522,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Scheduling",
       "difficulty": "Medium",
-      "prompt": "Which task is scheduled on Thursday?",
+      "prompt": "Which of the following is an adjacent pair?",
       "options": [
-        "N",
-        "J",
-        "K",
-        "M"
+        "S and V",
+        "Q and P",
+        "T and U",
+        "R and W"
       ],
       "answer": 0,
-      "explanation": "L is Wednesday. The N-M block can only be Thursday-Friday; otherwise J-K would force K to Friday. Thus J=Mon, K=Tue, L=Wed, N=Thu, M=Fri.",
+      "explanation": "Key Concept: Two people are adjacent only when their seats are consecutive.\nStep-by-Step Solution: The ring is Q(1), T(2), P(3), U(4), S(5), V(6), R(7), W(8). The adjacent pairs are Q–T, T–P, P–U, U–S, S–V, V–R, R–W and W–Q. S and V are consecutive; Q and P are two apart, T and U are two apart, R and W are two apart.\nShortcut: List the eight consecutive pairs once and test the options against the list.\nExam Trap: Assuming two people who are close in the ring must be adjacent.",
       "tags": [
         "Logical Reasoning",
         "Scheduling",
@@ -67549,7 +67555,7 @@ window.ORBIT_MOCK_DATA = {
         "J"
       ],
       "answer": 0,
-      "explanation": "The schedule is J, K, L, N, M. K is immediately before L.",
+      "explanation": "Key Concept: In two facing rows, position i of Row 1 faces position i of Row 2.\nStep-by-Step Solution: A is opposite E and E is not at an end; H is immediately left of E; B is second to the right of A. Since A faces south, A's right is towards the lower position number, which forces A to position 3 and B to position 1. G is at an end and C is opposite G, so G is at position 4 and C at position 4 of Row 1. Row 1 is B, D, A, C and Row 2 is F, H, E, G. D is at position 2 of Row 1, so its opposite is H at position 2 of Row 2.\nShortcut: Settle the A–E pair, then use H (left of E) to orient Row 2 and B to orient Row 1.\nExam Trap: Mirroring Row 2 — people facing north have their right on the opposite side to people facing south.",
       "tags": [
         "Logical Reasoning",
         "Scheduling",
@@ -67574,7 +67580,7 @@ window.ORBIT_MOCK_DATA = {
         "K"
       ],
       "answer": 0,
-      "explanation": "M is immediately after N, and the only feasible block is Thursday-Friday, so M is Friday.",
+      "explanation": "Key Concept: Opposite seats share a position number across the two rows.\nStep-by-Step Solution: Row 1 is B, D, A, C and Row 2 is F, H, E, G. B is at position 1 of Row 1, so its opposite is position 1 of Row 2, which is F.\nShortcut: The four opposite pairs are B–F, D–H, A–E and C–G.\nExam Trap: Answering H, who is opposite D.",
       "tags": [
         "Logical Reasoning",
         "Scheduling",
@@ -67599,7 +67605,7 @@ window.ORBIT_MOCK_DATA = {
         "Wednesday"
       ],
       "answer": 0,
-      "explanation": "After swapping J and N: N, K, L, J, M. K remains on Tuesday.",
+      "explanation": "Key Concept: The extreme ends of a row are its first and last positions.\nStep-by-Step Solution: Row 1 is B, D, A, C from left to right, so the two ends hold B and C.\nShortcut: Read the first and last entries of Row 1 only.\nExam Trap: Reading Row 2, whose ends hold F and G.",
       "tags": [
         "Logical Reasoning",
         "Scheduling",
@@ -67624,7 +67630,7 @@ window.ORBIT_MOCK_DATA = {
         "1"
       ],
       "answer": 0,
-      "explanation": "J is Monday and M is Friday; K, L and N lie between them.",
+      "explanation": "Key Concept: For a person facing north, 'right' is towards the higher position number.\nStep-by-Step Solution: Row 2 is F(1), H(2), E(3), G(4). F is at position 1 and faces north, so second to the right is position 1 + 2 = 3, which holds E.\nShortcut: 1 + 2 = 3.\nExam Trap: Counting F itself as step one and stopping at H.",
       "tags": [
         "Logical Reasoning",
         "Scheduling",
@@ -67648,7 +67654,7 @@ window.ORBIT_MOCK_DATA = {
         "U"
       ],
       "answer": 0,
-      "explanation": "Key Concept: With six seats, opposite means three places away.\nStep-by-Step Solution: Reading clockwise the ring is P , S , U , Q , R , T (clockwise). Three seats clockwise from P is Q, and three anticlockwise gives the same person, so Q is opposite P.",
+      "explanation": "Key Concept: For a person facing south, 'left' is towards the higher position number.\nStep-by-Step Solution: Row 1 is B(1), D(2), A(3), C(4). A is at position 3 and faces south, so its left is towards position 4, which holds C.\nShortcut: 3 + 1 = 4.\nExam Trap: Using the north-facing rule, which would give D.",
       "difficulty": "Medium",
       "passage": "Six friends P, Q, R, S, T and U sit around a circular table, all facing the centre. Positions are read clockwise, and 'right of' means the next seat clockwise.\n- Q sits exactly opposite P.\n- R sits second to the left of P.\n- S sits immediately to the right of P.\n- U sits immediately to the left of Q.",
       "shortcut": "In a ring of 6, opposite is always exactly 3 seats away in either direction",
@@ -67669,7 +67675,7 @@ window.ORBIT_MOCK_DATA = {
         "The test was taken in the morning."
       ],
       "answer": 1,
-      "explanation": "Rule: a household characteristic that produces both the behaviour and the outcome is a rival cause, and a strong one when it acts through the same channel as the proposed cause. C supplies that cluster and shows breakfast is a marker of the household rather than a lever. A is about the content of the meal, which the study did not measure; B explains why some children skip; D is a scheduling detail with no bearing on the inference.",
+      "explanation": "Key Concept: Anchor the fixed seats first, then fill the gap with the paired clues.\nStep-by-Step Solution: Blue is on Box 4, and Red is exactly two boxes above Blue, so Red is on Box 7. Green is immediately below Red, so Green is on Box 6; Yellow is immediately below Green, so Yellow is on Box 5. White is immediately above Purple and Boxes 1–3 are the only free seats, so Purple is on Box 2 and White on Box 3. Orange is on Box 1. The stack from the bottom is Orange, Purple, White, Blue, Yellow, Green, Red, so the top box is Red.\nShortcut: Build the Red–Green–Yellow column on Boxes 7, 6 and 5 first, then slot White–Purple beneath it.\nExam Trap: Reading Blue as the top box because the first clue names Box 4.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -67692,7 +67698,7 @@ window.ORBIT_MOCK_DATA = {
         "The government spent more on housing than the previous administration."
       ],
       "answer": 1,
-      "explanation": "Rule: a change in what counts as a unit changes the ratio without anything happening in the world. D alters the denominator by splitting households, which raises the share even if no one buys a home. A also moves the denominator but in the opposite direction, and does not by itself produce the rise; C makes ownership harder and so would need explaining, not dismissing; B describes spending, which is the claim rather than a test of it.",
+      "explanation": "Key Concept: Deduce the stack, then read the box at the requested level.\nStep-by-Step Solution: Red is on Box 7, Green on Box 6, Yellow on Box 5, Blue on Box 4, Orange on Box 1. White sits immediately above Purple, and the only consecutive pair left is Boxes 2–3, so Purple is on Box 2 and White on Box 3.\nShortcut: The White–Purple block is the last free pair, so it fills Boxes 2 and 3.\nExam Trap: Swapping White and Purple.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -67715,7 +67721,7 @@ window.ORBIT_MOCK_DATA = {
         "Two cups is a modest amount."
       ],
       "answer": 1,
-      "explanation": "Rule: when a behaviour is medically discouraged for the people most at risk, abstention is a symptom of risk rather than a cause of it. B is that reverse causation, and it inverts the recommendation. A is a property of the drink rather than a defect in the study; D concerns dose and the study measured exactly that dose; C describes the population studied, which is the population advised.",
+      "explanation": "Key Concept: With a settled stack, 'how many boxes between' is the level difference minus one.\nStep-by-Step Solution: Yellow is on Box 5 and Purple is on Box 2. The boxes between them are Box 4 (Blue) and Box 3 (White), which is two boxes.\nShortcut: 5 − 2 − 1 = 2.\nExam Trap: Reporting the difference 5 − 2 = 3.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -67738,7 +67744,7 @@ window.ORBIT_MOCK_DATA = {
         "Unemployment rose during the year."
       ],
       "answer": 1,
-      "explanation": "Rule: a share can rise because the numerator grew, because the denominator shrank, or because the menu changed. B changes the menu and the relative price, so the shift is the retailer's own doing rather than a change in customer behaviour. A shrinks the denominator too but does not explain why the mix moved; D supports the trading-down story; C is a margin fact that concerns profit, not the customers' reason.",
+      "explanation": "Key Concept: 'Immediately above' is the next level up.\nStep-by-Step Solution: Blue is on Box 4, and the stack is Orange(1), Purple(2), White(3), Blue(4), Yellow(5), Green(6), Red(7). The box immediately above Box 4 is Box 5, which is Yellow.\nShortcut: Box 4 + 1 = Box 5 = Yellow.\nExam Trap: Answering Green, which sits above Yellow rather than above Blue.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -67761,7 +67767,7 @@ window.ORBIT_MOCK_DATA = {
         "The lanes cost more per kilometre than expected."
       ],
       "answer": 1,
-      "explanation": "Rule: injury counts follow exposure, and a policy that increases cycling will increase counts while reducing risk per trip, the standard result, and the reason counts cannot answer the question. B gives the rate, which is the measure of danger, and it fell. D is a cost, A describes a minority behaviour, and C is a general population trend too small to explain a doubling of cyclists.",
+      "explanation": "Key Concept: Deduce the stack and read off the level asked for.\nStep-by-Step Solution: Red(7), Green(6), Yellow(5), Blue(4), Orange(1) are fixed, and White immediately above Purple fills Boxes 3 and 2. Box 2 therefore holds Purple.\nShortcut: The White–Purple block has nowhere else to go.\nExam Trap: Answering White, which is on Box 3.",
       "tags": [
         "Critical Reasoning",
         "Verbal Ability"
@@ -67830,7 +67836,7 @@ window.ORBIT_MOCK_DATA = {
         "444"
       ],
       "answer": 1,
-      "explanation": "Each term is twice the one before plus 3: 221 x 2 + 3 = 445.",
+      "explanation": "Test additive and multiplicative rules before anything else. The gaps 14, 28, 56 are not constant, so the rule is not simple addition. Each term is twice the one before plus 3: 109 x 2 + 3 = 221, and 221 x 2 + 3 = 445. Subtracting 3 instead of adding it gives one of the wrong options, which is the trap here.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh3-lr-18",
@@ -67848,7 +67854,7 @@ window.ORBIT_MOCK_DATA = {
         "69"
       ],
       "answer": 1,
-      "explanation": "The terms are n squared plus 18, and the next n is 7.",
+      "explanation": "Write each term against its position: 2^2+18=22, 3^2+18=27, 4^2+18=34, 5^2+18=43, 6^2+18=54. The next position is 7, so the next term is 49 + 18 = 67. Taking the next gap to be the last gap, rather than the gap between squares, gives a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh3-lr-19",
@@ -67866,7 +67872,7 @@ window.ORBIT_MOCK_DATA = {
         "32"
       ],
       "answer": 1,
-      "explanation": "Each term is the sum of the two before it.",
+      "explanation": "The differences are not constant and the ratios are not constant, so the rule links three consecutive terms. Each term is the sum of the two before it: 12 + 21 = 33. Multiplying the last term by 2 is the near-miss.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh3-lr-20",
@@ -67884,7 +67890,7 @@ window.ORBIT_MOCK_DATA = {
         "482"
       ],
       "answer": 2,
-      "explanation": "Each term is twice the previous one, minus 1.",
+      "explanation": "Check the ratio first: 31 is not 2 x 16, but it is 2 x 16 - 1. Every term follows t(n) = 2 t(n-1) - 1, so 241 x 2 - 1 = 481. Adding 1 instead of subtracting it lands on a distractor.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh3-lr-21",
@@ -67902,7 +67908,7 @@ window.ORBIT_MOCK_DATA = {
         "228"
       ],
       "answer": 2,
-      "explanation": "The terms are n cubed plus 10, and the next n is 6.",
+      "explanation": "Compare each term with the cube nearest to it: 1^3+10=11, 2^3+10=18, 3^3+10=37, 4^3+10=74, 5^3+10=135. The rule is n cubed plus 10, so the next term is 6 cubed plus 10 = 226. Adding 5 cubed rather than 6 cubed to 10 is the near-miss, and it is the option most candidates pick.",
       "shortcut": "Check the gaps before the terms; a constant or growing gap settles it fastest.",
       "trap": "One option continues the last difference without noticing the gap grows.",
       "id": "roh3-lr-22",
@@ -67920,7 +67926,7 @@ window.ORBIT_MOCK_DATA = {
         "kitchen : cooking"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is a part of the second. Only key : keyboard keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-lr-23",
@@ -67938,7 +67944,7 @@ window.ORBIT_MOCK_DATA = {
         "crowd : person"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first uses the second. Only sculptor : chisel keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-lr-24",
@@ -67956,7 +67962,7 @@ window.ORBIT_MOCK_DATA = {
         "choir : singer"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is a part of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is a part of the second. Only petal : flower keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-lr-25",
@@ -67974,7 +67980,7 @@ window.ORBIT_MOCK_DATA = {
         "brick : wall"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first uses the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first uses the second. Only farmer : plough keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-lr-26",
@@ -68046,7 +68052,7 @@ window.ORBIT_MOCK_DATA = {
         "GPQVU"
       ],
       "answer": 2,
-      "explanation": "S becomes U, so every letter moves 2 places forward. Applying the same shift to the letters of TRAIN gives VTCKP.",
+      "explanation": "Key Concept: Read each coded expression as a chain of relationships and check the one the question asks for.\nStep-by-Step Solution: 'A # B' means A is the daughter of B, so the left-hand name is the child and the right-hand name is the parent. We want P to be the grandmother of S, i.e. a chain of two mother-links ending at P. 'S # R # P' reads: S is the daughter of R, and R is the daughter of P. That makes P the mother of R and the grandmother of S. The other options either put P at the wrong end ('P # R # S' makes P the child of R) or use @ ('S @ R # P', 'S # R @ P'), which puts a brother in the chain and breaks the grandmother relationship.\nShortcut: Grandmother needs two '#' links in a row, with P on the right: S # R # P.\nExam Trap: Picking 'P # R # S', which has the right shape but points the relationship the wrong way.",
       "shortcut": "Find the shift from the first letter alone, then apply it.",
       "trap": "One option reverses the word and one shifts by the wrong amount; both look systematic.",
       "id": "roh3-lr-30",
@@ -68082,7 +68088,7 @@ window.ORBIT_MOCK_DATA = {
         "Father"
       ],
       "answer": 3,
-      "explanation": "Neha and Manav are siblings, so Karan, who is Neha's father, is also Manav's father.",
+      "explanation": "Start from the stated relation and substitute. Neha and Manav are siblings, so they share a father. Karan is Neha's father, therefore Karan is Manav's father as well. The trap is treating the relation as running the other way: a sibling's father is not the sibling.",
       "shortcut": "Draw the family as a tree for two generations before answering.",
       "trap": "The gender of the second sibling is never given, but it does not change the answer.",
       "id": "roh3-lr-32",
@@ -68100,7 +68106,7 @@ window.ORBIT_MOCK_DATA = {
         "Father"
       ],
       "answer": 3,
-      "explanation": "Ananya and Aditya are siblings, so Rohan, who is Ananya's father, is also Aditya's father.",
+      "explanation": "Start from the stated relation and substitute. Ananya and Aditya are siblings, so they share a father. Rohan is Ananya's father, therefore Rohan is Aditya's father as well. The trap is treating the relation as running the other way: a sibling's father is not the sibling.",
       "shortcut": "Draw the family as a tree for two generations before answering.",
       "trap": "The gender of the second sibling is never given, but it does not change the answer.",
       "id": "roh3-lr-33",
@@ -68118,7 +68124,7 @@ window.ORBIT_MOCK_DATA = {
         "53 km"
       ],
       "answer": 3,
-      "explanation": "Net displacement is 28 km north and 45 km east, so the straight-line distance is the square root of 784 + 2025 = 53 km.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 28 km north and 45 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 784 + 2025 = 53 km.",
       "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
       "trap": "Adding every distance walked gives total distance travelled, not displacement.",
       "id": "roh3-lr-34",
@@ -68136,7 +68142,7 @@ window.ORBIT_MOCK_DATA = {
         "65 km"
       ],
       "answer": 3,
-      "explanation": "Net displacement is 33 km south and 56 km east, so the straight-line distance is the square root of 1089 + 3136 = 65 km.",
+      "explanation": "Resolve each leg into north-south and east-west. The net displacement is 33 km south and 56 km east. Those two are perpendicular, so the straight-line distance is the hypotenuse: the square root of 1089 + 3136 = 65 km.",
       "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
       "trap": "Adding every distance walked gives total distance travelled, not displacement.",
       "id": "roh3-lr-35",
@@ -68208,7 +68214,7 @@ window.ORBIT_MOCK_DATA = {
         "28"
       ],
       "answer": 3,
-      "explanation": "Rank from the bottom = total - rank from the top + 1 = 41 - 14 + 1 = 28.",
+      "explanation": "Rank from the bottom = total - rank from the top + 1 = 41 - 14 + 1 = 28. The +1 is not decoration: the person occupying the rank from the top is counted once in 41 - 14 and once in the +1. Dropping it is the usual error and gives 27.",
       "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
       "trap": "Forgetting the +1 gives the rank of the person just below him.",
       "id": "roh3-lr-39",
@@ -68226,7 +68232,7 @@ window.ORBIT_MOCK_DATA = {
         "27"
       ],
       "answer": 3,
-      "explanation": "Cutting an 3 cm cube into 1 cm cubes gives 3 x 3 x 3 = 27 small cubes in all.",
+      "explanation": "Cutting an 3 cm cube into 1 cm cubes gives 3 x 3 x 3 = 27 small cubes in all. Only the surface layers are painted, so the unpainted core is the cube of the interior length 1. Subtracting that core from the total, rather than counting faces, is what avoids double-counting the edges.",
       "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
       "trap": "The question asks for all the small cubes, not the ones with paint on them.",
       "id": "roh3-lr-40",
@@ -68243,7 +68249,7 @@ window.ORBIT_MOCK_DATA = {
         "₹240"
       ],
       "answer": 0,
-      "explanation": "CI = 12,000 × (1.10² − 1) = ₹2,520 and SI = 12,000 × 0.10 × 2 = ₹2,400. The difference is ₹120.",
+      "explanation": "For two years the gap between compound and simple interest is the interest earned on the first year's interest. CI = 12,000 × (1.10² − 1) = ₹2,520 and SI = 12,000 × 0.10 × 2 = ₹2,400, so the gap is ₹120. The quicker route is 12,000 × 0.10 × 0.10 = ₹120, one year's interest on one year's interest. ₹240 is the trap: it applies the shortcut as though the money ran for three years.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68257,21 +68263,21 @@ window.ORBIT_MOCK_DATA = {
     "roh3-qa-02": {
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "A town's population grows by 15% each year. If today's figure is 92% of next year's, what is today's population, given that next year's figure will be 1,38,000?",
+      "prompt": "A town's population grows by 15% each year. Today's figure is 92% of what next year's will be, and next year's figure is projected at ₹1,38,000. What is the population today?",
       "options": [
-        "1,26,960",
-        "1,20,000",
-        "1,18,680",
-        "1,32,480"
+        "₹1,26,960",
+        "₹1,20,000",
+        "₹11,040",
+        "₹1,58,700"
       ],
       "answer": 0,
-      "explanation": "Today's figure is 92% of next year's, so it is 0.92 x 1,38,000 = 1,26,960. The 15% growth rate is not needed: the question states the ratio directly, and the option 1,20,000 comes from dividing 1,38,000 by 1.15 instead of taking 92%.",
+      "explanation": "Today's figure is 92% of next year's, so multiply next year's figure by 0.92: ₹1,38,000 × 0.92 = ₹1,26,960. The 15% growth rate is not used at all, because the ratio between the two years is already stated. Dividing ₹1,38,000 by 1.15 gives ₹1,20,000, which would be right only if today's figure were the base and next year's the result; the prompt makes next year's figure the base.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "When a question already states the ratio as a percentage of a named base, believe it and stop — that is the whole test.",
-      "trap": "Dividing 92 by 1.15 gives 8000%, which answers a different question: what today is as a percentage of *today's* growth. The prompt names next year's figure as the base.",
+      "shortcut": "When a percentage-of-a-named-base is given, multiply by it directly; the growth rate belongs to a different question.",
+      "trap": "Dividing ₹138,000 by 1.15 gives ₹120,000, which would be right only if today's figure were the base and next year's the result. The prompt makes next year's figure the base.",
       "sourceId": "sec-qa-m1-q09",
       "id": "roh3-qa-02",
       "section": "QA"
@@ -68287,7 +68293,7 @@ window.ORBIT_MOCK_DATA = {
         "12 days"
       ],
       "answer": 0,
-      "explanation": "A is 1.5 times as efficient, so A needs 24 × 2/3 = 12 days. Together they do 1/12 + 1/24 = 1/8 of the job a day, so the job takes 8 days.",
+      "explanation": "Twice as efficient means half the time, so A needs 24 ÷ 2 = 12 days. Turn both into rates: A does 1/12 of the job a day and B does 1/24, and 1/12 + 1/24 = 3/24 = 1/8, so together they finish in 8 days. The answer is always less than the faster worker's own time, and 9 days is the trap that comes from adding the two times instead of adding the rates.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68309,7 +68315,7 @@ window.ORBIT_MOCK_DATA = {
         "12 hours"
       ],
       "answer": 0,
-      "explanation": "Rates subtract when they oppose: 1/6 − 1/18 = 1/9 of the tank an hour. The tank fills in 1 ÷ 1/9 = 9 hours.",
+      "explanation": "Rates add when they work together and subtract when they oppose. The inlet fills at 1/6 of the tank an hour and the drain empties at 1/18, so the net rate is 1/6 − 1/18 = 3/18 − 1/18 = 2/18 = 1/9. The tank fills in 1 ÷ 1/9 = 9 hours. Subtracting the times (6 − 18) instead of the rates is the trap, and it produces a negative answer, which should itself be a warning.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68331,7 +68337,7 @@ window.ORBIT_MOCK_DATA = {
         "8"
       ],
       "answer": 0,
-      "explanation": "Let the answer be t. Then 42 + t = 2(12 + t), so 42 + t = 24 + 2t and t = 42 − 24 = 18.",
+      "explanation": "Let the number of years be t. The father's age becomes 42 + t and the son's 12 + t, and the condition says 42 + t = 2(12 + t). Expanding gives 42 + t = 24 + 2t, so t = 42 − 24 = 18. Substituting back: in 18 years the father is 60 and the son is 30. Doubling the father's age is the trap -- it is the son's age that is doubled.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68375,7 +68381,7 @@ window.ORBIT_MOCK_DATA = {
         "the same as ₹500"
       ],
       "answer": 0,
-      "explanation": "1.20 × 0.80 = 0.96, so the final price is ₹480 — ₹20 below the original. Equal rises and falls never cancel.",
+      "explanation": "Carry the price through both changes as one product: 1.20 × 0.80 = 0.96, so the final price is 96% of the original. On a ₹500 item that is ₹480, which is ₹20 below the start. A rise and an equal fall never cancel, because the fall is taken on the larger, increased base; answering 'no change' is the trap.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68419,7 +68425,7 @@ window.ORBIT_MOCK_DATA = {
         "20%"
       ],
       "answer": 0,
-      "explanation": "Cost = 2 × 12 + 3 × 12 = 60. Profit = 75 − 60 = 15, and profit % is on cost: 15/60 × 100 = 25%.",
+      "explanation": "Cost = 2 × 12 + 3 × 12 = ₹60 and the selling price is ₹75, so the profit is ₹15. Profit percentage is taken on cost, not on selling price: 15/60 × 100 = 25%. Taking it on the selling price gives 20%, and that is the trap -- the base of a profit percentage is always what was paid.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68441,7 +68447,7 @@ window.ORBIT_MOCK_DATA = {
         "42%"
       ],
       "answer": 0,
-      "explanation": "0.75 × 0.80 = 0.60, so the customer pays 60% and the single equivalent discount is 40%.",
+      "explanation": "Successive discounts multiply; they never add. The customer pays 0.75 × 0.80 = 0.60 of the marked price, so the equivalent single discount is 40%, not 45%. The 5-point gap is the second discount being taken on the already-reduced price rather than on the marked price, and answering 45% is the trap.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68507,7 +68513,7 @@ window.ORBIT_MOCK_DATA = {
         "₹1,200"
       ],
       "answer": 1,
-      "explanation": "Amount = 8,000 × 1.05³ = ₹9,261, so CI = ₹1,261.",
+      "explanation": "Compound interest compounds the interest itself, so the amount is the principal times 1.05 three times: 8,000 × 1.05 = 8,400, then 8,820, then 9,261. The interest is the amount less the principal, ₹9,261 − ₹8,000 = ₹1,261. Simple interest over the same three years would be 8,000 × 0.05 × 3 = ₹1,200, and the ₹61 difference is precisely the interest on the interest.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68545,13 +68551,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "12 workers finish a wall in 15 days. After 6 days, 4 workers leave. How many more days will the remaining workers need?",
       "options": [
-        "9 days",
         "13.5 days",
+        "9 days",
         "12 days",
         "15 days"
       ],
-      "answer": 1,
-      "explanation": "Total work = 12 x 15 = 180 worker-days. In 6 days they complete 72, leaving 108. The 8 workers who remain need 108 / 8 = 13.5 days. The answer is a half day, so an option of 14 days is wrong by half a day.",
+      "answer": 0,
+      "explanation": "Total work = 12 × 15 = 180 worker-days. In 6 days the crew completes 72, leaving 108 worker-days. The 8 workers who remain need 108 ÷ 8 = 13.5 days. The answer is a half day, so an option of 14 days is wrong by half a day, and 12 days would need 9 workers.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68617,7 +68623,7 @@ window.ORBIT_MOCK_DATA = {
         "48"
       ],
       "answer": 1,
-      "explanation": "One part = 96/12 = 8, so the smaller is 5 parts = 40.",
+      "explanation": "The ratio 5 : 7 describes 5 + 7 = 12 equal parts of the total. One part is 96 ÷ 12 = 8, so the smaller number is 5 parts, 5 × 8 = 40, and the larger is 7 × 8 = 56. Checking, 40 + 56 = 96. Taking 5/7 of 96 instead of 5/12 is the trap, and it does not even give a whole number.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68683,7 +68689,7 @@ window.ORBIT_MOCK_DATA = {
         "₹5,400"
       ],
       "answer": 2,
-      "explanation": "Amount = 5000 × 1.08² = 5000 × 1.1664 = ₹5,832.",
+      "explanation": "Compounding means each year's interest joins the principal. Year one: 5,000 × 0.08 = ₹400, giving ₹5,400. Year two: 5,400 × 0.08 = ₹432, giving ₹5,832. The short way is 5,000 × 1.08² = 5,000 × 1.1664 = ₹5,832. Computing 5,000 × 1.16 stops at 8% of the original sum twice and loses the ₹32 of interest on interest.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68699,13 +68705,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A mixture of 60 litres has milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?",
       "options": [
-        "10 litres",
-        "30 litres",
-        "20 litres",
-        "15 litres"
+        "3/8",
+        "1/4",
+        "11/24",
+        "1/2"
       ],
-      "answer": 2,
-      "explanation": "Milk is 2/3 × 60 = 40 litres and water is 20 litres. For a 1 : 1 ratio the water must also be 40 litres, so 20 more litres are needed.",
+      "answer": 0,
+      "explanation": "Key Concept: Count the derangements of four items and divide by all arrangements.\nStep-by-Step Solution: Total arrangements = 4! = 24. Derangements satisfy D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 24 × 9/24 = 9. Probability = 9/24 = 3/8.\nShortcut: The derangement sequence is D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, so the answer is 9/24.\nExam Trap: Using 1 − 9/24 = 15/24, which is the probability that at least one letter is correct.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68727,7 +68733,7 @@ window.ORBIT_MOCK_DATA = {
         "18 years"
       ],
       "answer": 2,
-      "explanation": "The first five total 110 and the six together total 126, so the sixth friend is 126 − 110 = 16 years old.",
+      "explanation": "Work from totals, not from the individual ages. Five friends averaging 22 account for 5 × 22 = 110 years. Six averaging 21 account for 6 × 21 = 126 years. The sixth friend must therefore account for the difference, 126 − 110 = 16 years. Subtracting the averages (22 − 21 = 1) and applying that to age is the trap, and it cannot produce an age at all.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68837,7 +68843,7 @@ window.ORBIT_MOCK_DATA = {
         "9 hours"
       ],
       "answer": 2,
-      "explanation": "Combined rate = 1/12 + 1/18 = 5/36 of the tank an hour, so the time is 36/5 = 7 1/5 hours.",
+      "explanation": "Convert both taps to rates before adding anything. The first fills 1/12 of the tank an hour and the second 1/18. Together they fill 1/12 + 1/18 = 3/36 + 2/36 = 5/36 an hour, so the tank takes 36/5 = 7 1/5 hours. The answer must be less than the faster tap's 12 hours; adding 12 and 18, or averaging them to 15, both fail that check.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -68859,7 +68865,7 @@ window.ORBIT_MOCK_DATA = {
         "30%"
       ],
       "answer": 2,
-      "explanation": "The new price is 0.8 of the old, so consumption must be 1/0.8 = 1.25 of the old amount — a 25% increase.",
+      "explanation": "The family's rice bill is price times quantity, and the bill must not rise. If the price falls to 0.8 of what it was, the quantity must rise to 1 ÷ 0.8 = 1.25 of what it was, which is a 25% increase. The 20% figure is the trap: a 20% fall needs a 25% rise to undo it, because the rise is taken on the smaller base.",
       "difficulty": "Medium",
       "tags": [
         "Arithmetic"
@@ -69081,233 +69087,233 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-01": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Dissemble”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Dogmatic”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "Conceal or disguise one's true feelings or beliefs",
-        "Move with a smooth wave-like motion",
-        "A humorous or malicious deception",
-        "Showy but cheap and of poor quality"
+        "Inclined to lay down principles as undeniably true",
+        "A statement or proposition which is regarded as being established, accepted, or self-evidently true",
+        "Suppose that something is true without having evidence to confirm it",
+        "of doubtful authenticity, although widely circulated as being true"
       ],
       "answer": 0,
-      "explanation": "“Dissemble” means Conceal or disguise one's true feelings or beliefs. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Dogmatic” means Inclined to lay down principles as undeniably true. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- surmise means Suppose that something is true without having evidence to confirm it; apocryphal means of doubtful authenticity, although widely circulated as being true; axiom means A statement or proposition which is regarded as being established, accepted, or self-evidently true -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-01",
       "section": "VARC"
     },
     "roh3-varc-02": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Stringent”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Instincts”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "strict, precise, and exacting",
-        "Make (an action or process) happen sooner or be accomplished more quickly",
-        "Filled with horror or shock",
-        "(especially of fabric) light, delicate, and translucent"
+        "A natural or intuitive way of acting or thinking",
+        "intelligently analytical and clear-thinking",
+        "Acting or done quickly and without thought or care",
+        "A sudden accident or a natural catastrophe that causes great damage or loss of life"
       ],
       "answer": 0,
-      "explanation": "“Stringent” means (of regulations, requirements, or conditions) strict, precise, and exacting. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Instincts” means A natural or intuitive way of acting or thinking. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- disaster means A sudden accident or a natural catastrophe that causes great damage or loss of life; impetuous means Acting or done quickly and without thought or care; incisive means intelligently analytical and clear-thinking -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-02",
       "section": "VARC"
     },
     "roh3-varc-03": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Hatch” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Recede” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "Conspire to devise (a plot or plan)",
-        "Help (someone), typically by doing a share of the work",
-        "A proverb or short statement expressing a general truth",
-        "Defeat thoroughly"
+        "Go or move back or further away from a previous position",
+        "waste away, especially as a result of the degeneration of cells, or become vestigial during evolution",
+        "Move slowly and carefully in order to avoid being heard or noticed",
+        "Able to move quickly and easily"
       ],
       "answer": 0,
-      "explanation": "“Hatch” means Conspire to devise (a plot or plan). The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Recede” means Go or move back or further away from a previous position. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- agile means Able to move quickly and easily; atrophy means waste away, especially as a result of the degeneration of cells, or become vestigial during evolution; creep means Move slowly and carefully in order to avoid being heard or noticed -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-03",
       "section": "VARC"
     },
     "roh3-varc-04": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Laconic”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Relevant”? Only one option matches the word's ordinary sense.",
       "options": [
-        "using very few words",
-        "(especially of a pipe or container, or bodily part such as an organ or membrane) break or burst suddenly",
-        "Not yielding in strength, severity, or determination",
-        "Very weak or slight"
+        "Closely connected or appropriate to the matter in hand",
+        "Remove matter thought to be objectionable or unsuitable from (a text or account)",
+        "A movement of part of the body, especially a hand or the head, to express an idea or meaning",
+        "Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate"
       ],
       "answer": 0,
-      "explanation": "“Laconic” means (of a person, speech, or style of writing) using very few words. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Relevant” means Closely connected or appropriate to the matter in hand. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- expurgate means Remove matter thought to be objectionable or unsuitable from (a text or account); gestures means A movement of part of the body, especially a hand or the head, to express an idea or meaning; presumption means Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-04",
       "section": "VARC"
     },
     "roh3-varc-05": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Arbitrations”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Bankrupt”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "The use of an arbitrator to settle a dispute",
-        "Bold and without shame",
-        "Deceitful and untrustworthy",
-        "Recover from illness or exertion"
+        "declared in law as unable to pay their debts",
+        "Unable to be attacked, questioned, or defeated",
+        "(especially of a person or their appearance) untidy and dirty",
+        "Make (someone) unable to think or feel properly"
       ],
       "answer": 0,
-      "explanation": "“Arbitrations” means The use of an arbitrator to settle a dispute. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Bankrupt” means (of a person or organization) declared in law as unable to pay their debts. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- slovenly means (especially of a person or their appearance) untidy and dirty; stupefy means Make (someone) unable to think or feel properly; unassailable means Unable to be attacked, questioned, or defeated -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-05",
       "section": "VARC"
     },
     "roh3-varc-06": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Feasibility”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Anomaly”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "The state or degree of being easily or conveniently done",
-        "intelligently analytical and clear-thinking",
-        "Causing horror or disgust",
-        "A person, country, or organization that owes money"
+        "Something that deviates from what is standard, normal, or expected",
+        "Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate",
+        "Anger or annoyance provoked by what is perceived as unfair treatment",
+        "Based on or in accordance with what is generally done or believed"
       ],
       "answer": 0,
-      "explanation": "“Feasibility” means The state or degree of being easily or conveniently done. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Anomaly” means Something that deviates from what is standard, normal, or expected. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- conventional means Based on or in accordance with what is generally done or believed; indignation means Anger or annoyance provoked by what is perceived as unfair treatment; presumption means Behaviour perceived as arrogant, disrespectful, and transgressing the limits of what is permitted or appropriate -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-06",
       "section": "VARC"
     },
     "roh3-varc-07": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Hail”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Litigation”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "Pellets of frozen rain which fall in showers from cumulonimbus clouds",
-        "Give or grant someone (power, status, or recognition)",
-        "A small quantity of a particular thing, especially something desirable or valuable",
-        "Widespread in a particular area or at a particular time"
+        "The process of taking legal action",
+        "Make (an action or process) happen sooner or be accomplished more quickly",
+        "The process or result of joining two or more things together to form a single entity",
+        "The process of becoming visible after being concealed"
       ],
       "answer": 0,
-      "explanation": "“Hail” means Pellets of frozen rain which fall in showers from cumulonimbus clouds. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Litigation” means The process of taking legal action. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- emergence means The process of becoming visible after being concealed; expedite means Make (an action or process) happen sooner or be accomplished more quickly; fusion means The process or result of joining two or more things together to form a single entity -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-07",
       "section": "VARC"
     },
     "roh3-varc-08": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Select the word or phrase that best matches the meaning of “Tangible” as a dictionary would give it, ignoring any figurative extension.",
+      "prompt": "Select the word or phrase that best matches the meaning of “Brutalize” as a dictionary would give it, ignoring any figurative extension.",
       "options": [
-        "Perceptible by touch",
-        "A person who preaches, especially a minister of religion",
-        "Unable to be attacked, questioned, or defeated",
-        "Ostentatiously costly and luxurious"
+        "Treat (someone) in a savage and violent way",
+        "Savagely violent",
+        "A sudden violent political or social upheaval",
+        "Instigate or stir up (an undesirable or violent sentiment or course of action)"
       ],
       "answer": 0,
-      "explanation": "“Tangible” means Perceptible by touch. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Brutalize” means Treat (someone) in a savage and violent way. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- brutal means Savagely violent; cataclysm means A sudden violent political or social upheaval; foment means Instigate or stir up (an undesirable or violent sentiment or course of action) -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-08",
       "section": "VARC"
     },
     "roh3-varc-09": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Of the four options below, which one is nearest in meaning to “Quest”? Only one option matches the word's ordinary sense.",
+      "prompt": "Of the four options below, which one is nearest in meaning to “Forgoing”? Only one option matches the word's ordinary sense.",
       "options": [
-        "A long or arduous search for something",
-        "Describe or portray (something) precisely",
-        "Having or showing deep religious feeling or commitment",
-        "Stated or appearing to be true, but not necessarily so"
+        "Go without (something desirable)",
+        "Bold and without shame",
+        "Be enough or adequate",
+        "Confer or bestow (power, authority, property, etc.) on someone"
       ],
       "answer": 0,
-      "explanation": "“Quest” means A long or arduous search for something. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Forgoing” means Go without (something desirable). Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- suffice means Be enough or adequate; vest means Confer or bestow (power, authority, property, etc.) on someone; brazen means Bold and without shame -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-09",
       "section": "VARC"
     },
     "roh3-varc-10": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Pick the alternative that most nearly expresses the meaning of “Dissuade”. The other three describe different ideas and are not close paraphrases.",
+      "prompt": "Pick the alternative that most nearly expresses the meaning of “Moratorium”. The other three describe different ideas and are not close paraphrases.",
       "options": [
-        "Cause (someone) to feel very embarrassed or ashamed",
-        "Persuade (someone) not to take a particular course of action",
-        "A temporary stay",
-        "Fly or rise high in the air"
+        "Offend against the prohibition or order of (a law, treaty, or code of conduct)",
+        "A temporary prohibition of an activity",
+        "The quality of being characterized by vigorous activity and progress",
+        "A temporary alliance for combined action, especially of political parties forming a government"
       ],
       "answer": 1,
-      "explanation": "“Dissuade” means Persuade (someone) not to take a particular course of action. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Moratorium” means A temporary prohibition of an activity. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- coalition means A temporary alliance for combined action, especially of political parties forming a government; contravene means Offend against the prohibition or order of (a law, treaty, or code of conduct); dynamism means The quality of being characterized by vigorous activity and progress -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-10",
       "section": "VARC"
     },
     "roh3-varc-11": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option closest in meaning to “Revive”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
+      "prompt": "Choose the option closest in meaning to “Interrogation”. Read all four before deciding, since two of them are related to the word without meaning the same thing.",
       "options": [
-        "The process of becoming visible after being concealed",
-        "Restore to life or consciousness",
-        "Conceal or disguise one's true feelings or beliefs",
-        "Translucently clear"
+        "Hinder, restrain, or prevent (an action or process)",
+        "The action of interrogating or the process of being interrogated",
+        "The action or process of calculating or estimating something",
+        "The process of taking legal action"
       ],
       "answer": 1,
-      "explanation": "“Revive” means Restore to life or consciousness. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Interrogation” means The action of interrogating or the process of being interrogated. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- inhibit means Hinder, restrain, or prevent (an action or process); litigation means The process of taking legal action; reckoning means The action or process of calculating or estimating something -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-11",
       "section": "VARC"
     },
     "roh3-varc-12": {
       "topic": "Vocabulary",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the option that comes closest in meaning to “Garrulity”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
+      "prompt": "Choose the option that comes closest in meaning to “Laggard”. Treat the word as it is ordinarily used, without any technical or specialised sense.",
       "options": [
-        "Make or become less",
-        "Excessive talkativeness, especially on trivial matters",
-        "Extremely tall, especially in comparison with the surroundings",
-        "Having or showing great knowledge or learning"
+        "Make (previously unknown or secret information) known to others",
+        "A person who makes slow progress and falls behind others",
+        "Deriving pleasure from inflicting pain, suffering, or humiliation on others",
+        "Showing or having an insensitive and cruel disregard for others"
       ],
       "answer": 1,
-      "explanation": "“Garrulity” means Excessive talkativeness, especially on trivial matters. The other three options gloss different words entirely.",
-      "shortcut": "Cover the options and supply your own synonym first, then match.",
-      "trap": "The distractors are real definitions of other exam words, so they read plausibly out of context.",
+      "explanation": "“Laggard” means A person who makes slow progress and falls behind others. Substitute the key into a sentence of your own and see whether it still reads true; that is faster than testing the options one at a time. The three wrong options are the senses of words in the same field -- reveal means Make (previously unknown or secret information) known to others; sadistic means Deriving pleasure from inflicting pain, suffering, or humiliation on others; callous means Showing or having an insensitive and cruel disregard for others -- and each of them is a real definition, just not of this word. Shared field is exactly what makes an option plausible, so recognising the field is not enough: the word's own sense has to be known.",
+      "shortcut": "Supply your own synonym before reading the options. If two options fit it, the split is usually transitive versus intransitive, or literal versus figurative.",
+      "trap": "The distractors are near-synonyms. A word that merely belongs to the same family -- not the same sense -- is the trap.",
       "id": "roh3-varc-12",
       "section": "VARC"
     },
     "roh3-varc-13": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "What does the idiom “Hold your own” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "prompt": "What does the idiom “On the shelf” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "(UK) This idiom is used when something seems certain to go wrong or cause trouble",
-        "If you can hold your own, you can compete or perform equally with other people",
-        "This means that we shouldn't spend or waste money, but try to save it",
-        "If you are taken for a ride, you are deceived by someone"
+        "They take control and do it properly",
+        "Nothing is being done about it at the moment",
+        "They don't have a plan of action, but decide what to do as events take shape",
+        "They make a lot of money out of any scheme they try"
       ],
       "answer": 1,
-      "explanation": "“Hold your own” means If you can hold your own, you can compete or perform equally with other people. The other three options are definitions of unrelated idioms.",
+      "explanation": "“On the shelf” means If something like a project is on the shelf, nothing is being done about it at the moment. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “On” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh3-varc-13",
@@ -69315,17 +69321,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-14": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "Choose the meaning of the idiom “Right up my alley”. One option states the sense the phrase actually carries; the others read it word by word.",
+      "prompt": "Choose the meaning of the idiom “Circle the wagons”. One option states the sense the phrase actually carries; the others read it word by word.",
       "options": [
-        "'An elephant never forgets' is a saying, so if a person has a memory like an elephant, he or she has a very good...",
-        "If something is right up your alley, it suits you perfectly",
-        "If you take a rain check, you decline an offer now, suggesting you will accept it later. ('Raincheck' is also used.)",
-        "If trying to find something is like looking for a needle in a haystack, it means that it is very difficult, if not..."
+        "They make a lot of money out of any scheme they try",
+        "They stop communicating with people who don't think the same way as they to avoid",
+        "They don't have a plan of action, but decide what to do as events take shape",
+        "They take control and do it properly"
       ],
       "answer": 1,
-      "explanation": "“Right up my alley” means If something is right up your alley, it suits you perfectly. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Circle the wagons” means (USA) If you circle the wagons, you stop communicating with people who don't think the same way as you to avoid their ideas. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Circle” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh3-varc-14",
@@ -69333,17 +69339,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-15": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "The idiom “Fat chance!” is used in English in a settled figurative sense. Select the option that describes that sense.",
+      "prompt": "The idiom “Snug as a bug in a rug” is used in English in a settled figurative sense. Select the option that describes that sense.",
       "options": [
-        "If you are placed in a situation that is completely new to you and confuses you, you are like a fish out of water",
-        "This idiom is a way of telling someone they have no chance",
-        "If something or someone goes to rack and ruin, they are utterly destroyed or wrecked",
-        "If someone runs the show, they like to be in control and make all the decisions"
+        "They don't have a plan of action, but decide what to do as events take shape",
+        "They are feeling very comfortable indeed",
+        "They take control and do it properly",
+        "They make a lot of money out of any scheme they try"
       ],
       "answer": 1,
-      "explanation": "“Fat chance!” means This idiom is a way of telling someone they have no chance. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Snug as a bug in a rug” means If you're as snug as a bug in a rug, you are feeling very comfortable indeed. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Snug” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh3-varc-15",
@@ -69351,17 +69357,17 @@ window.ORBIT_MOCK_DATA = {
     },
     "roh3-varc-16": {
       "topic": "Idioms",
-      "difficulty": "Easy",
+      "difficulty": "Medium",
       "qtype": "mcq",
-      "prompt": "What does the idiom “Draw a line in the sand” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
+      "prompt": "What does the idiom “Sharp as a tack” mean? Choose the option that gives its established sense rather than the literal meaning of its words.",
       "options": [
-        "(USA) If you beat someone to the draw, you do something before they do",
-        "If you draw a line in the sand, you establish a limit beyond which things will be unacceptable",
-        "Someone who is hale and hearty is in very good health",
-        "A babe in arms is a very young child, or a person who is very young to be holding a position"
+        "They take control and do it properly",
+        "They are very clever indeed",
+        "They make a lot of money out of any scheme they try",
+        "They don't have a plan of action, but decide what to do as events take shape"
       ],
       "answer": 1,
-      "explanation": "“Draw a line in the sand” means If you draw a line in the sand, you establish a limit beyond which things will be unacceptable. The other three options are definitions of unrelated idioms.",
+      "explanation": "“Sharp as a tack” means (USA) If someone is as sharp as a tack, they are very clever indeed. Test it by putting the phrase into a sentence where its figurative sense is the only one that fits; the literal reading of “Sharp” will not survive that sentence. The three wrong options are the established senses of other idioms, so each one is true of some phrase -- just not of this one. Knowing the idiom is the only way through, which is why idiom questions are not guessable.",
       "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
       "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",
       "id": "roh3-varc-16",
@@ -69517,7 +69523,7 @@ window.ORBIT_MOCK_DATA = {
         "war : famine"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only fleet : ship keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-varc-23",
@@ -69535,7 +69541,7 @@ window.ORBIT_MOCK_DATA = {
         "courtroom : trial"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only crowd : person keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-varc-24",
@@ -69571,7 +69577,7 @@ window.ORBIT_MOCK_DATA = {
         "carelessness : accident"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first is made of the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first is made of the second. Only swarm : bee keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-varc-26",
@@ -69589,7 +69595,7 @@ window.ORBIT_MOCK_DATA = {
         "pack : wolf"
       ],
       "answer": 2,
-      "explanation": "In the given pair the first causes the second, and only one option keeps that relation.",
+      "explanation": "Put the stem pair into a sentence first: the first causes the second. Only exercise : fitness keeps that same relation in the same direction. The other three pairs are genuinely related, which is what makes them tempting: one of them reverses the direction of this relation, and the remaining two belong to a different relation altogether. Reading the options before naming the relation is how the reversed pair gets picked.",
       "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
       "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
       "id": "roh3-varc-27",
@@ -71774,7 +71780,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "The ratio has 12 parts and one part is 5400/12 = 450. The largest share is 5 parts = ₹2,250 and the smallest is 3 parts = ₹1,350, so the gap is ₹900.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -71835,13 +71841,13 @@ window.ORBIT_MOCK_DATA = {
         "64 litres"
       ],
       "answer": 0,
-      "explanation": "Each operation leaves (1 − 25/125) = 9/10 of the juice behind, so after 2 operations it is 125 × (9/10)² = 80 litres.",
+      "explanation": "Each operation leaves (1 − 25/125) = 9/10 of the juice behind, so after 2 operations it is 125 × (9/10)^2 = 80 litres.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "The ratio is unchanged from operation to operation, so raise it to the power once: 125 × 9²/10² = 80.",
+      "shortcut": "The ratio is unchanged from operation to operation, so raise it to the power once: 125 × 9^2/10^2 = 80.",
       "trap": "Subtracting 25 × 2 = 50 gives 75, which assumes every draw is pure juice. It is not: after the first draw the liquid is a mixture, so later draws remove water too."
     },
     "sec-qa-m1-q06": {
@@ -71858,7 +71864,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Cost price = selling price / (1 − loss fraction) = 1760/0.88 = ₹2,000. For a 12% gain the price is ₹2,000 × 1.12 = ₹2,240.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -71879,7 +71885,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "When two trains cross, the combined length 250 + 200 = 450 m has to be covered at the relative speed 54 + 36 = 90 km/h = 25 m/s. That takes 450 / 25 = 18 s.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -71911,22 +71917,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q09",
       "topic": "Arithmetic",
       "qtype": "mcq",
-      "prompt": "The population of a town is now 92% of what it will be next year. If next year's figure is expected to be 15% higher than today, by what percent must today's figure be the reference? Choose the statement that is exactly true.",
+      "prompt": "A town's population grows by 15% each year. Today's figure is 92% of what next year's will be, and next year's figure is projected at ₹138,000. What is the population today?",
       "options": [
-        "Today's figure is 80% of next year's",
-        "Today's figure is 85% of next year's",
-        "Today's figure is 77% of next year's",
-        "Today's figure is 92% of next year's"
+        "₹126,960",
+        "₹120,000",
+        "₹11,040",
+        "₹158,700"
       ],
       "answer": 0,
-      "explanation": "Read the sentence literally: today = 92% of next year. No calculation is needed at all, and 15% is a distractor describing the growth in the other direction.",
+      "explanation": "Today's figure is 92% of next year's, so multiply next year's figure by 0.92: ₹138,000 × 0.92 = ₹126,960. The 15% growth rate is not used at all, because the ratio between the two years is already stated.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
-      "shortcut": "When a question already states the ratio as a percentage of a named base, believe it and stop — that is the whole test.",
-      "trap": "Dividing 92 by 1.15 gives 8000%, which answers a different question: what today is as a percentage of *today's* growth. The prompt names next year's figure as the base."
+      "shortcut": "When a percentage-of-a-named-base is given, multiply by it directly; the growth rate belongs to a different question.",
+      "trap": "Dividing ₹138,000 by 1.15 gives ₹120,000, which would be right only if today's figure were the base and next year's the result. The prompt makes next year's figure the base."
     },
     "sec-qa-m1-q10": {
       "id": "sec-qa-m1-q10",
@@ -71953,7 +71959,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q11",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the unit digit of 7⁸³?",
+      "prompt": "What is the unit digit of 7^83?",
       "options": [
         "7",
         "9",
@@ -71974,7 +71980,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m1-q12",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "Find the remainder when 5¹⁰⁰ is divided by 13.",
+      "prompt": "Find the remainder when 5^100 is divided by 13.",
       "options": [
         "12",
         "8",
@@ -71982,9 +71988,9 @@ window.ORBIT_MOCK_DATA = {
         "5"
       ],
       "answer": 2,
-      "explanation": "By Fermat's little theorem 5¹² ≡ 1 (mod 13) because 13 is prime and does not divide 5. Now 100 = 12 × 8 + 4, so 5¹⁰⁰ ≡ 5⁴ ≡ 1 (mod 13).",
+      "explanation": "By Fermat's little theorem 5^12 ≡ 1 (mod 13) because 13 is prime and does not divide 5. Now 100 = 12 × 8 + 4, so 5^100 ≡ 5^4 ≡ 1 (mod 13).",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72003,9 +72009,9 @@ window.ORBIT_MOCK_DATA = {
         "20"
       ],
       "answer": 1,
-      "explanation": "360 = 2³ × 3² × 5¹. The count of divisors is the product of one more than each exponent: (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
+      "explanation": "360 = 2^3 × 3^2 × 5^1. The count of divisors is the product of one more than each exponent: (3 + 1)(2 + 1)(1 + 1) = 4 × 3 × 2 = 24.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72045,9 +72051,9 @@ window.ORBIT_MOCK_DATA = {
         "1024"
       ],
       "answer": 3,
-      "explanation": "Combine the logs: log₂(x(x − 512)) = 19, so x(x − 512) = 2¹⁹ = 524288. That quadratic x² − 512x − 524288 = 0 factors as (x − 1024)(x + 512) = 0, and the condition x > 512 rules out the negative root, leaving x = 1024.",
+      "explanation": "Combine the logs: log₂(x(x − 512)) = 19, so x(x − 512) = 2^19 = 524288. That quadratic x² − 512x − 524288 = 0 factors as (x − 1024)(x + 512) = 0, and the condition x > 512 rules out the negative root, leaving x = 1024.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -72152,7 +72158,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Glue the pair into one block. That leaves 4 units to arrange, which is 24 ways, and the two inside the block can swap in 2! = 2 ways. Total 24 × 2 = 48.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -72203,24 +72209,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m1-q23": {
       "id": "sec-qa-m1-q23",
-      "topic": "Coordinate Geometry",
+      "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A landscape architect marks two opposite corners of a rectangular lawn at (2, 3) and (8, 11) on a site plan and is checking that the lawn's centre falls on a boundary line drawn as x + y = 12. The centre of a rectangle is the midpoint of a diagonal. Where does the midpoint of the two corners lie relative to that boundary?",
+      "prompt": "A surveyor marks two boundary posts at (2, 3) and (8, 11) on a site plan, and a fence post must go exactly halfway between them. That midpoint also has to sit on a service line drawn as x + y = k. What is k?",
       "options": [
-        "On the line x + y = 12",
-        "One unit to its left",
-        "Two units to its right",
-        "Three units above it"
+        "12",
+        "24",
+        "14",
+        "8"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The midpoint of a segment is the average of the endpoints' coordinates.\nStep-by-Step Solution: The midpoint is ((2+8)/2, (3+11)/2) = (5, 7), and 5 + 7 = 12, exactly the constant in x + y = 12, so the centre is on the line.\nShortcut: Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.\nExam Trap: Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box.",
+      "explanation": "The midpoint is (5, 7), so k = 5 + 7 = 12.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
-        "Coordinate Geometry"
+        "Geometry"
       ],
-      "shortcut": "Average the x-coordinates and the y-coordinates separately; there is no need to draw the rectangle.",
-      "trap": "Adding the coordinates without halving puts the point at (10, 14), which is not the centre of the lawn but the opposite corner of its bounding box."
+      "shortcut": "k is simply the average of the x's plus the average of the y's — half of (2 + 8 + 3 + 11) = 12.",
+      "trap": "Adding all four coordinates without halving counts the midpoint as the far corner; the midpoint is always the average."
     },
     "sec-qa-m1-q24": {
       "id": "sec-qa-m1-q24",
@@ -72236,7 +72242,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "The rise is 1,200, and percentages of change are always taken on the *starting* value: 1200/4800 × 100 = 25%.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -72257,7 +72263,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Overall percentage weights each test by the marks available: total scored 165 out of 300, which is 55%.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -72383,7 +72389,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "4725 = 3³ × 5² × 7. The number of factors is (3+1)(2+1)(1+1) = 24.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72394,7 +72400,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q02",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "What is the remainder when 3²⁰⁴ is divided by 7?",
+      "prompt": "What is the remainder when 3^204 is divided by 7?",
       "options": [
         "4",
         "5",
@@ -72425,7 +72431,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "HCF = 42 and LCM = 84 × 126 / 42 = 252. The difference is 252 − 42 = 210.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72446,7 +72452,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "Remainders add: (29 + 7) mod 42 = 36 mod 42 = 36. The quotient does not change because 36 is still below 42.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72467,7 +72473,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Five digits hold five places, but 0 cannot lead. The first place has 4 choices, then the remaining four places take the rest in 4! ways: 4 × 24 = 96.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72488,7 +72494,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "The digit sum must be a multiple of 9. Without the missing digit the sum is 1 + 2 + 4 + 5 = 12, so the digit must be 6 to reach 18. Checking: 12465 ÷ 9 = 1385 exactly.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72627,13 +72633,13 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "12 workers finish a wall in 15 days. After 6 days, 4 workers leave. How many more days will the remaining workers need?",
       "options": [
-        "13.5 days",
+        "14",
         "9 days",
         "12 days",
         "15 days"
       ],
       "answer": 0,
-      "explanation": "Total work = 12 x 15 = 180 worker-days. In 6 days they complete 72, leaving 108. The 8 workers who remain need 108 / 8 = 13.5 days. The answer is a half day, so an option of 14 days is wrong by half a day.",
+      "explanation": "Total work = 12 × 15 = 180 worker-days. In 6 days they do 72, leaving 108. With 8 workers that takes 108/8 = 27/2 days.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -72709,22 +72715,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q17",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A carpenter is checking that a square table top is true by comparing its diagonal with the square of its side, which the drawing quotes as 10 cm. The workshop sheet asks for the square of the diagonal, in square centimetres, so that no square root is needed on site. What is it?",
+      "prompt": "A square tile has side 10 cm, and a diagonal brace is to be ordered by the square of its length. What is the square of the diagonal, in cm²?",
       "options": [
-        "200 cm²",
-        "100 cm²",
-        "400 cm²",
-        "50 cm²"
+        "200",
+        "100",
+        "20",
+        "400"
       ],
       "answer": 0,
-      "explanation": "Key Concept: In a square the diagonal is a√2, so the square of the diagonal is 2a² — which is exactly double the area.\nStep-by-Step Solution: 2 × 10² = 200 cm². Directly: the diagonal is 10√2, whose square is 100 × 2 = 200.\nShortcut: Skip the square root: the square of the diagonal of a square is twice the square of its side.\nExam Trap: 100 cm² is the side squared, not the diagonal squared. 50 cm² halves instead of doubling; 400 cm² doubles the side before squaring.",
+      "explanation": "Diagonal = side × √2 = 10√2, so its square is 10² × 2 = 200.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Skip the square root: the square of the diagonal of a square is twice the square of its side.",
-      "trap": "100 cm² is the side squared, not the diagonal squared. 50 cm² halves instead of doubling; 400 cm² doubles the side before squaring."
+      "shortcut": "The square of the diagonal is always twice the square of the side — no need for the √2 at all.",
+      "trap": "100 is the area of the square, not the square of the diagonal; the two differ by exactly a factor of two."
     },
     "sec-qa-m2-q18": {
       "id": "sec-qa-m2-q18",
@@ -72740,7 +72746,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "There are 36 equally likely pairs, and 6 of them sum to 7 — (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So the probability is 6/36 = 1/6.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -72761,7 +72767,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "All arrangements are 5! = 120. Treating O and I as one block gives 4! × 2 = 48 with the vowels together. So the count with vowels apart is 120 − 48 = 72.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -72782,7 +72788,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "The original total is 5 × 20 = 100 and the new total is 4 × 18 = 72, so the removed number is 100 − 72 = 28.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -72824,7 +72830,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "The LCM of 5, 6, 7 and 8 is 840. Every such number is 840k + 3, and the smallest positive one is 843.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -72887,7 +72893,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Adding the equations gives 5x + 5y = 25, so x + y = 5. No need to solve for either variable.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -72940,22 +72946,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m2-q28",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A surveyor sketches a triangular field whose three corners measure in the ratio 2 : 3 : 4. The drainage channel is to be cut along the longest of the three edges, so the surveyor needs the angle facing that edge. What is the largest of the three angles?",
+      "prompt": "The three angles of a triangular plot are in the ratio 2 : 3 : 4 and the surveyor must mark the largest one. How many degrees is it?",
       "options": [
-        "80°",
+        "72°",
         "60°",
-        "90°",
-        "100°"
+        "80°",
+        "90°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The angles of a triangle sum to 180°, so each share is 180 divided by the sum of the ratio terms.\nStep-by-Step Solution: One share is 180/(2 + 3 + 4) = 20°, and the largest angle is 4 × 20 = 80°. The three angles are 40°, 60° and 80°.\nShortcut: Divide 180 by the total of the ratio terms once, then multiply by the term you want.\nExam Trap: 100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right.",
+      "answer": 2,
+      "explanation": "The parts are 2 + 3 + 4 = 9 and the angles total 180°, so one part is 20°. The largest is 4 parts = 80°.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide 180 by the total of the ratio terms once, then multiply by the term you want.",
-      "trap": "100° comes from taking the 2 and the 4 as the extremes. 90° assumes the largest angle of a ratio triangle is right."
+      "shortcut": "Divide 180 by the sum of the ratio parts, then multiply by the largest part.",
+      "trap": "Answering 90° assumes the triangle is right-angled; nothing in a 2 : 3 : 4 split produces a right angle."
     },
     "sec-qa-m2-q29": {
       "id": "sec-qa-m2-q29",
@@ -72971,7 +72977,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "By inclusion–exclusion, at least one game is played by 25 + 20 − 10 = 35 students, leaving 40 − 35 = 5 who play neither.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -73055,7 +73061,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "8 = 2³, so log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -73108,7 +73114,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q06",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "For what value of x is 3 raised to the power (x+1) = 27 raised to the power (x−1)?",
+      "prompt": "For what value of x is 3^(x+1) = 27^(x−1)?",
       "options": [
         "4",
         "2",
@@ -73116,14 +73122,14 @@ window.ORBIT_MOCK_DATA = {
         "3"
       ],
       "answer": 1,
-      "explanation": "Write 27 as 3³, so the right side becomes 3 raised to the power (3x − 3). Equal bases mean equal exponents: x + 1 = 3x − 3, giving 4 = 2x and x = 2. Check both sides at x = 2: 3³ = 27 and 27¹ = 27.",
+      "explanation": "Write 27 as 3³, so the right side becomes 3^(3x − 3). Equal bases mean equal exponents: x + 1 = 3x − 3, giving 4 = 2x and x = 2. Check both sides at x = 2: 3³ = 27 and 27¹ = 27.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
       "shortcut": "Rewrite the larger base as a power of the smaller one, then drop the bases. One linear equation is left.",
-      "trap": "Equating x + 1 to 27 directly (reading 27 raised to the power (x−1) as if the exponent were 1) gives x = 26, which fails on substitution."
+      "trap": "Equating x + 1 to 27 directly (reading 27^(x−1) as if the exponent were 1) gives x = 26, which fails on substitution."
     },
     "sec-qa-m3-q07": {
       "id": "sec-qa-m3-q07",
@@ -73160,7 +73166,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "Sₙ = n/2[2(3) + (n − 1)4] = n/2(4n + 2) = n(2n + 1). Setting n(2n + 1) = 300 gives 2n² + n − 300 = 0, and n = 12 satisfies it: 12 × 25 = 300.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -73202,7 +73208,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Term 6 / term 3 = r³ = 96/12 = 8, so r = 2.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -73339,7 +73345,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q17",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If 5ˣ = 125 and 5ʸ = 25, what is x + y?",
+      "prompt": "If 5^x = 125 and 5^y = 25, what is x + y?",
       "options": [
         "4",
         "6",
@@ -73349,7 +73355,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 5.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -73370,7 +73376,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Let the value be y. Then y = √(6 + y), so y² = 6 + y and y² − y − 6 = 0, giving (y − 3)(y + 2) = 0. Since y is a square root it is positive, so y = 3.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -73486,7 +73492,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m3-q24",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If 2 raised to the power (x−1) = 8, then x equals:",
+      "prompt": "If 2^(x−1) = 8, then x equals:",
       "options": [
         "9",
         "4",
@@ -73633,169 +73639,169 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q01",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A surveyor measures a triangular plot as 7 m, 24 m and 25 m along its three boundaries and is quoting a buyer by area. The longest side is opposite the corner between the other two. What is the area of the plot?",
+      "prompt": "A triangular sail has sides 7 cm, 24 cm and 25 cm in a scale model, and the cloth is priced by area. What is the area of the triangle?",
       "options": [
-        "84 m²",
-        "168 m²",
-        "420 m²",
-        "87.5 m²"
+        "96 cm²",
+        "84 cm²",
+        "168 cm²",
+        "150 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: 7² + 24² = 25², so the plot is right-angled at the corner between the 7 m and 24 m sides, and the area is half their product.\nStep-by-Step Solution: (1/2)(7)(24) = 84 m². Heron's formula with s = 28 gives √(28 × 21 × 4 × 3) = √7056 = 84, the same number by a longer route.\nShortcut: Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.\nExam Trap: 168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle.",
+      "answer": 1,
+      "explanation": "7-24-25 is a Pythagorean triple (49 + 576 = 625), so the triangle is right-angled with the legs 7 and 24. Area = ½ × 7 × 24 = 84 cm².",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Spot 7-24-25 as a Pythagorean triple and use half the product of the legs instead of Heron.",
-      "trap": "168 m² forgets the half. 87.5 m² takes the two shorter sides as a rectangle and halves it without checking that they meet at a right angle."
+      "shortcut": "Spot the triple and use half the product of the two shorter sides — no Heron's formula needed.",
+      "trap": "Answering 168 forgets the half in the triangle-area formula and gives the area of the enclosing rectangle."
     },
     "sec-qa-m4-q02": {
       "id": "sec-qa-m4-q02",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A groundskeeper is buying grass seed for a circular lawn. The only fact recorded in the estate book is that the lawn's boundary is 44 m long, and the seed is sold by area. What is the area of the lawn? (take π = 22/7)",
+      "prompt": "A circular flowerbed is edged with 44 cm of border in a model, and its area must be worked out to order soil. Taking π as 22/7, what is the area in cm²?",
       "options": [
-        "154 m²",
-        "308 m²",
-        "616 m²",
-        "49 m²"
+        "154",
+        "44",
+        "308",
+        "77"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The circumference fixes the radius through C = 2πr; only then does the area πr² follow.\nStep-by-Step Solution: 2πr = 44 gives r = 44 ÷ (2 × 22/7) = 7 m, and the area is (22/7)(49) = 154 m².\nShortcut: With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.\nExam Trap: 308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r².",
+      "explanation": "2πr = 44 gives r = 7. Area = πr² = 22/7 × 49 = 154 cm².",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With π = 22/7, a circumference of 44 is exactly 2π × 7, so the radius is 7.",
-      "trap": "308 m² is 2 × area, from forgetting that the circumference already contains a factor of 2. 49 m² stops at r²."
+      "shortcut": "With π = 22/7, the circumference 2πr becomes 44 when r = 7 — a pair worth recognising on sight.",
+      "trap": "Reporting 44 repeats the circumference; 308 is 2 × area, the same slip as the half-forgotten factor."
     },
     "sec-qa-m4-q03": {
       "id": "sec-qa-m4-q03",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A confectioner is ordering edible foil to cover a cubical gift box. The only measurement on the box is its space diagonal, printed as 6√3 cm, and the foil is sold by the square centimetre of surface. How much foil does the box need?",
+      "prompt": "A cube-shaped crate is to be painted on all six faces. Its space diagonal is 6√3 cm. What is the total surface area to be painted?",
       "options": [
-        "216 cm²",
         "108 cm²",
+        "144 cm²",
         "324 cm²",
-        "72 cm²"
+        "216 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The space diagonal of a cube of side a is a√3, so the diagonal fixes the side at a = d/√3. The total surface area is 6a².\nStep-by-Step Solution: a = 6√3/√3 = 6 cm, so the area is 6 × 6² = 216 cm². Checking the other way: 6 × 36 = 216.\nShortcut: Divide the diagonal by √3 first — never square the diagonal and call it the surface area.\nExam Trap: 108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6.",
+      "answer": 3,
+      "explanation": "For a cube, diagonal = side × √3, so the side is 6 cm. Total surface area = 6 × 6² = 216 cm².",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Divide the diagonal by √3 first — never square the diagonal and call it the surface area.",
-      "trap": "108 cm² halves the surface (one face pair). 324 cm² squares 6√3 as if it were the side; 72 cm² divides by 3 instead of multiplying by 6."
+      "shortcut": "Cube diagonal is side√3; once the side is out, the surface area is 6a².",
+      "trap": "Answering 108 uses 3a² instead of 6a², counting only three of the six faces."
     },
     "sec-qa-m4-q04": {
       "id": "sec-qa-m4-q04",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A tent supplier is stitching a conical canopy whose base radius is 7 m and whose vertical height is 24 m. The canvas is cut to the slant edge, so the cutting table needs that length. What is the slant height of the canopy?",
+      "prompt": "A conical tent has base radius 7 cm in a scale model and height 24 cm. The canvas is cut to follow the slant edge rather than the vertical. What is the slant height?",
       "options": [
-        "25 m",
-        "31 m",
-        "24.5 m",
-        "17 m"
+        "24 cm",
+        "17 cm",
+        "25 cm",
+        "31 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The slant height, the radius and the vertical height form a right triangle with the slant height as hypotenuse: l² = r² + h².\nStep-by-Step Solution: l² = 7² + 24² = 49 + 576 = 625, so l = 25 m. The triple 7-24-25 confirms it without the square root.\nShortcut: Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.\nExam Trap: 31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy.",
+      "answer": 2,
+      "explanation": "l = √(r² + h²) = √(49 + 576) = √625 = 25 cm.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Recognise 7-24-25 as a scaled Pythagorean triple; the slant height is the 25.",
-      "trap": "31 m adds radius and height. 17 m subtracts them, and 24.5 m halves the diagonal — none of the three is the edge of the canopy."
+      "shortcut": "Radius, height and slant height form a right triangle: 7-24-25 is a triple worth memorising.",
+      "trap": "Adding 7 and 24 to get 31 treats the slant height as a sum, but it is a hypotenuse."
     },
     "sec-qa-m4-q05": {
       "id": "sec-qa-m4-q05",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A dairy fills cylindrical cans of radius 7 cm and height 10 cm and sells them by volume. The filling line is calibrated in cubic centimetres and the invoice has to show the capacity of one can. What is it? (take π = 22/7)",
+      "prompt": "A cylindrical tin has base radius 7 cm and stands 10 cm tall, and a label states its capacity. Taking π as 22/7, what is its volume in cm³?",
       "options": [
-        "440 cm³",
-        "1540 cm³",
-        "770 cm³",
-        "2200 cm³"
+        "220",
+        "1540",
+        "440",
+        "3080"
       ],
       "answer": 1,
-      "explanation": "Key Concept: The volume of a cylinder is πr²h, so the radius is squared before the height is applied.\nStep-by-Step Solution: πr²h = (22/7)(49)(10). The 7 in the denominator cancels one 7 in 49, leaving 22 × 7 × 10 = 1540 cm³.\nShortcut: With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.\nExam Trap: 440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten.",
+      "explanation": "V = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With π = 22/7 and a radius that is a multiple of 7, cancel the sevens before multiplying anything.",
-      "trap": "440 cm³ uses the radius once instead of squaring it. 2200 cm³ uses the diameter. 770 cm³ forgets the height's factor of ten."
+      "shortcut": "Cancel the 7 in 22/7 against the 49 before multiplying — it stays in whole numbers.",
+      "trap": "Using 2πrh instead (440) gives the curved surface area, which has the same numbers rearranged but is an area, not a volume."
     },
     "sec-qa-m4-q06": {
       "id": "sec-qa-m4-q06",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A landscaper is cutting a hexagonal pavement slab into a regular hexagon and needs the total of its six interior angles to set the cutting jig before the first cut. What is the sum of the interior angles of a regular hexagon?",
+      "prompt": "A hexagonal paving slab is laid in a garden and each of its corners is to be trimmed with edging strip. What is the sum of its six interior angles, and what is each interior angle of the regular hexagon?",
       "options": [
         "720°",
+        "360°",
         "540°",
-        "900°",
-        "1080°"
+        "900°"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The interior angles of any convex n-gon add to (n − 2) × 180°.\nStep-by-Step Solution: For n = 6 that is (6 − 2) × 180 = 720°. Each angle is 720/6 = 120°, and six of them give the same 720°.\nShortcut: Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.\nExam Trap: 540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well.",
+      "explanation": "For a polygon with n sides the sum is (n − 2) × 180°. With n = 6 that is 4 × 180° = 720°, so each interior angle of a regular hexagon is 120°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Each extra side adds 180° to the total: a quadrilateral is 360°, so a hexagon is 360 + 180 + 180 = 720.",
-      "trap": "540° is the quadrilateral-and-a-bit from using (n − 3) × 180; 1080° counts the exterior angles as well."
+      "shortcut": "Use (n − 2) × 180° for the sum and divide by n only when you want one angle.",
+      "trap": "Answering 540° is the pentagon; each extra side adds another 180°."
     },
     "sec-qa-m4-q07": {
       "id": "sec-qa-m4-q07",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "Two circular flower beds of radii 8 m and 3 m are laid so that their edges touch at a single point, and a paved path is to run from the centre of the larger bed to the centre of the smaller one. How long is that path?",
+      "prompt": "Two circular gears of radii 8 cm and 3 cm are mounted so that they just touch externally. What is the distance between their centres?",
       "options": [
-        "11 m",
-        "5 m",
-        "24 m",
-        "√73 m"
+        "5 cm",
+        "24 cm",
+        "8 cm",
+        "11 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: When two circles touch externally the distance between their centres is the sum of the radii, because the point of contact lies on the line of centres.\nStep-by-Step Solution: 8 + 3 = 11 m. The centres, the contact point and the two radii all lie on one straight line, so there is nothing to subtract.\nShortcut: External contact: add the radii. Internal contact: subtract them.\nExam Trap: 5 m is the difference, which is the distance when one circle sits inside the other. √73 m treats the radii as perpendicular.",
+      "answer": 3,
+      "explanation": "Circles touching externally sit outside each other, so the gap between centres is r₁ + r₂ = 8 + 3 = 11 cm.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "External contact: add the radii. Internal contact: subtract them.",
-      "trap": "5 m is the difference, which is the distance when one circle sits inside the other. √73 m treats the radii as perpendicular."
+      "shortcut": "External contact adds the radii; internal contact subtracts them. Read which one is asked.",
+      "trap": "Answering 5 subtracts the radii, which is the internal-tangency case, not external."
     },
     "sec-qa-m4-q08": {
       "id": "sec-qa-m4-q08",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A hotel is replacing the circular rug in its lobby. The new rug has twice the radius of the old one, and the management has budgeted for four times the carpet of the old rug on the assumption that the area grows with the radius. The purchase committee wants the correct multiplier before it releases the order. By what factor does the carpet area of the new rug exceed that of the old one?",
+      "prompt": "A circular lawn of radius 7 m is to be re-turfed. The gardener proposes doubling the radius, and the supplier prices turf by area. By what factor does the quantity of turf required change, and what is the new area if π is taken as 22/7?",
       "options": [
-        "2 times",
-        "8 times",
-        "4 times",
-        "16 times"
+        "4 times, giving 308 m²",
+        "8 times, giving 1,232 m²",
+        "4 times, giving 616 m²",
+        "2 times, giving 308 m²"
       ],
       "answer": 2,
-      "explanation": "Key Concept: The area of a circle is πr², so it scales with the square of the radius, not with the radius.\nStep-by-Step Solution: Doubling the radius multiplies the area by 2² = 4. A rug of radius 1 m has area π; at radius 2 m it has area 4π, and 4π/π = 4.\nShortcut: Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.\nExam Trap: 2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug.",
+      "explanation": "Area = πr², so doubling r multiplies the area by 2² = 4. The original area is (22/7) × 49 = 154 m², and four times that is 616 m².",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Any length scaled by k scales an area by k²; here k = 2, so the multiplier is 4.",
-      "trap": "2 times is the answer if area grew in step with the radius. 8 times comes from cubing the scale factor, which applies to volumes, not to a flat rug."
+      "shortcut": "Any linear scale factor k scales area by k² — no calculation needed for the factor itself, only for the final figure.",
+      "trap": "Answering 2 times applies the linear scaling to an area; areas grow as the square of the scale. 308 m² doubles the area instead of quadrupling it, which is the same error in figures."
     },
     "sec-qa-m4-q09": {
       "id": "sec-qa-m4-q09",
@@ -73822,28 +73828,28 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q10",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A tile in a hotel floor is a rhombus whose diagonals are 10 cm and 24 cm, and the edging is ordered by perimeter. The two diagonals are the only measurements given, and they cross at right angles at the tile's centre. What length of edging does one tile need?",
+      "prompt": "A kite-shaped garden bed is a rhombus whose diagonals measure 10 cm and 24 cm in a plan drawing. A border is to run round all four sides. What is the perimeter?",
       "options": [
-        "52 cm",
         "48 cm",
+        "52 cm",
         "34 cm",
         "120 cm"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The diagonals of a rhombus bisect each other at right angles, so each of the four triangles has legs half of each diagonal and hypotenuse one side.\nStep-by-Step Solution: The half-diagonals are 5 and 12, so one side is √(25 + 144) = 13 cm and the perimeter is 4 × 13 = 52 cm.\nShortcut: Halve both diagonals and look for a Pythagorean triple — 5-12-13 here — rather than working with the full diagonals.\nExam Trap: 48 cm is the area of the rhombus's bounding figure, not its perimeter. 34 cm adds the diagonals, and 120 cm is twice the area.",
+      "answer": 1,
+      "explanation": "The diagonals bisect at right angles, so each side is √(5² + 12²) = 13 cm. The perimeter is 4 × 13 = 52 cm.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve both diagonals and look for a Pythagorean triple — 5-12-13 here — rather than working with the full diagonals.",
-      "trap": "48 cm is the area of the rhombus's bounding figure, not its perimeter. 34 cm adds the diagonals, and 120 cm is twice the area."
+      "shortcut": "Halve both diagonals, use Pythagoras once for the side, then multiply by 4.",
+      "trap": "Answering 120 uses ½ × 10 × 24, which is the area in cm², not the perimeter in cm."
     },
     "sec-qa-m4-q11": {
       "id": "sec-qa-m4-q11",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A signboard is being redesigned: the square and the equilateral triangle on it share the same base, and the printer's estimate depends on how much more paint the square takes. The designer needs the ratio of the square's area to the triangle's. What is it?",
+      "prompt": "A square and an equilateral triangle are drawn on the same base for a logo, and the design brief needs the ratio of their areas. What is that ratio?",
       "options": [
         "4 : √3",
         "1 : 1",
@@ -73851,14 +73857,14 @@ window.ORBIT_MOCK_DATA = {
         "4 : 3"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Both figures sit on the same base, so take that base as a: the square has area a² and the triangle (√3/4)a².\nStep-by-Step Solution: The ratio is a² ÷ ((√3/4)a²) = 4/√3 ≈ 2.31, so the square takes about 2.31 times the paint of the triangle. Written as a ratio, 4 : √3.\nShortcut: The shared base cancels, so the ratio is a pure number and no side length is needed.\nExam Trap: 4 : 3 squares the triangle's √3 and treats the ratio as if both areas were polynomial multiples of a².",
+      "explanation": "Let the base be a. The square's area is a² and the triangle's is (√3/4)a², so the ratio is 1 : √3/4, that is 4 : √3.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "The shared base cancels, so the ratio is a pure number and no side length is needed.",
-      "trap": "4 : 3 squares the triangle's √3 and treats the ratio as if both areas were polynomial multiples of a²."
+      "shortcut": "Divide the two standard formulas and cancel a²; only the constants survive.",
+      "trap": "Answering 4 : 3 squares the √3 by mistake, which changes the ratio by a factor of √3."
     },
     "sec-qa-m4-q12": {
       "id": "sec-qa-m4-q12",
@@ -74051,24 +74057,24 @@ window.ORBIT_MOCK_DATA = {
     },
     "sec-qa-m4-q21": {
       "id": "sec-qa-m4-q21",
-      "topic": "Geometry",
+      "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "A ferris wheel's cabin ring is a regular polygon, and the fabricated joint at each corner opens to exactly 144° on the inside. The steel order is placed per joint, so the number of corners has to be known before the order goes out. How many corners does the ring have?",
+      "prompt": "If 40% of a number is 96, what is 60% of the same number?",
       "options": [
-        "10",
-        "8",
-        "12",
-        "15"
+        "120",
+        "160",
+        "136",
+        "144"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The exterior angle is 180° − interior angle, and exterior angles of any convex polygon add to 360°.\nStep-by-Step Solution: Each exterior angle is 180 − 144 = 36°, so n = 360/36 = 10 sides. The interior-angle formula also gives (n − 2)180 = 144n, so 36n = 360.\nShortcut: Count exterior angles, not interior ones: 360 divided by the exterior angle is one step.\nExam Trap: 8 sides comes from dividing 1440 by the interior angle. 15 is what using 144 as the exterior angle gives.",
+      "answer": 3,
+      "explanation": "The number is 96/0.4 = 240, and 60% of 240 is 144. Directly: 96 × 60/40 = 144.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
-        "Geometry"
+        "Algebra"
       ],
-      "shortcut": "Count exterior angles, not interior ones: 360 divided by the exterior angle is one step.",
-      "trap": "8 sides comes from dividing 1440 by the interior angle. 15 is what using 144 as the exterior angle gives."
+      "shortcut": "Scale the known percentage by the ratio of the percentages — 60/40 = 1.5.",
+      "trap": "Answering 160 multiplies 96 by 5/3 by mistake; the ratio is 6/4 = 1.5."
     },
     "sec-qa-m4-q22": {
       "id": "sec-qa-m4-q22",
@@ -74158,22 +74164,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m4-q26",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A gardener is laying an equilateral triangular bed with each side 6 m long and has been quoted for turf by area. The nursery's price list is per square metre, so the bed's area has to be exact before the order goes in. What is the area of the bed?",
+      "prompt": "A decorative equilateral triangle of side 6 cm is to be cut from a larger sheet and then edged with ribbon along all three sides. The area of the triangle and the length of ribbon needed are:",
       "options": [
-        "18√3 m²",
-        "36 m²",
-        "6√3 m²",
-        "9√3 m²"
+        "36√3 cm² and 12 cm",
+        "9 cm² and 18 cm",
+        "9√3 cm² and 18 cm",
+        "18√3 cm² and 18 cm"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: An equilateral triangle of side a has area (√3/4)a², which follows from height = (√3/2)a and area = half base × height.\nStep-by-Step Solution: With a = 6, height = (√3/2)(6) = 3√3 and area = (1/2)(6)(3√3) = 15.59 m². The formula route gives (√3/4)(36) = 9√3, the same value.\nShortcut: Remember (√3/4)a² and square the side once: 36/4 = 9, so the area is 9√3.\nExam Trap: 36 m² squares the side and forgets the √3/4. 18√3 doubles the area by using the whole base instead of half of it.",
+      "answer": 2,
+      "explanation": "Area = (√3/4) × 6² = (√3/4) × 36 = 9√3 cm², and the perimeter, which is what the ribbon follows, is 3 × 6 = 18 cm.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Remember (√3/4)a² and square the side once: 36/4 = 9, so the area is 9√3.",
-      "trap": "36 m² squares the side and forgets the √3/4. 18√3 doubles the area by using the whole base instead of half of it."
+      "shortcut": "The formula is (√3/4)a² — square the side first, then take a quarter. The ribbon is a perimeter, so it is 3a, not the area.",
+      "trap": "Answering 36√3 omits the /4, and 18√3 halves instead of quartering. 12 cm takes the perimeter of a square of side 3 rather than of a triangle of side 6."
     },
     "sec-qa-m4-q27": {
       "id": "sec-qa-m4-q27",
@@ -74431,7 +74437,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q09",
       "topic": "Number System",
       "qtype": "mcq",
-      "prompt": "The unit digit of 9⁹⁹ is:",
+      "prompt": "The unit digit of 9^99 is:",
       "options": [
         "9",
         "1",
@@ -74454,10 +74460,10 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "The number 1,00,000 written as a power of 10 is:",
       "options": [
-        "10⁵",
-        "10⁴",
-        "10⁶",
-        "5¹⁰"
+        "10^5",
+        "10^4",
+        "10^6",
+        "5^10"
       ],
       "answer": 0,
       "explanation": "One lakh is 1 followed by five zeros, which is 10⁵.",
@@ -74714,7 +74720,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "This is an AP with a = 2 and d = 4, so a₁₀ = 2 + 9 × 4 = 38.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Algebra"
       ],
@@ -74788,64 +74794,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m5-q26",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A farmer is fencing a rectangular vegetable patch whose boundary measures 40 m in all, and whose longer side measures 12 m. The seed order is priced per square metre of patch. What area will the order cover?",
+      "prompt": "A rectangular notice board has perimeter 40 cm and length 12 cm, and the school needs the area to price the backing sheet. What is its area?",
       "options": [
-        "96 m²",
-        "240 m²",
-        "48 m²",
-        "480 m²"
+        "80 cm²",
+        "96 cm²",
+        "48 cm²",
+        "120 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The perimeter is 2(l + w), so the width is half the perimeter minus the length; the area is lw.\nStep-by-Step Solution: l + w = 20, so w = 20 − 12 = 8 and the area is 12 × 8 = 96 m².\nShortcut: Halve the perimeter once to get l + w, and never divide the area by 2 at the end.\nExam Trap: 240 m² multiplies the perimeter by the length instead of deriving the width. 48 m² halves the area for no reason.",
+      "answer": 1,
+      "explanation": "Half the perimeter is 20, so the breadth is 20 − 12 = 8 cm. Area = 12 × 8 = 96 cm².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve the perimeter once to get l + w, and never divide the area by 2 at the end.",
-      "trap": "240 m² multiplies the perimeter by the length instead of deriving the width. 48 m² halves the area for no reason."
+      "shortcut": "Divide the perimeter by 2 first: length plus breadth is what that gives.",
+      "trap": "Answering 120 multiplies 12 by 10, taking half the perimeter as the breadth instead of subtracting."
     },
     "sec-qa-m5-q27": {
       "id": "sec-qa-m5-q27",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A sweet shop sells a spherical laddu of radius 3 cm and prices it by volume, using 3.14 for π. The cook's batch of syrup is measured in cubic centimetres, so each laddu has to be costed for the syrup it holds. What is the volume of one laddu?",
+      "prompt": "A spherical steel ball bearing has radius 3 cm and steel costs by volume. Taking π as 3.14, what is the volume of one bearing in cm³?",
       "options": [
-        "113.04 cm³",
-        "28.26 cm³",
-        "339.12 cm³",
-        "37.68 cm³"
+        "113.04",
+        "37.68",
+        "28.26",
+        "339.12"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The volume of a sphere is (4/3)πr³: the radius is cubed, and the whole thing is four-thirds of a cylinder of the same radius on a base of the same radius.\nStep-by-Step Solution: (4/3)(3.14)(27) = 4 × 3.14 × 9 = 113.04 cm³.\nShortcut: With r³ = 27 and the 4/3 outside, cancel to 4 × 3.14 × 9 before multiplying.\nExam Trap: 28.26 cm³ uses r² instead of r³ and forgets the factor 4/3. 339.12 cm³ multiplies by the diameter instead of the radius, and 37.68 cm³ is 4πr, a circumference rather than a volume.",
+      "explanation": "V = 4/3 πr³ = 4/3 × 3.14 × 27 = 4 × 3.14 × 9 = 113.04 cm³.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "With r³ = 27 and the 4/3 outside, cancel to 4 × 3.14 × 9 before multiplying.",
-      "trap": "28.26 cm³ uses r² instead of r³ and forgets the factor 4/3. 339.12 cm³ multiplies by the diameter instead of the radius, and 37.68 cm³ is 4πr, a circumference rather than a volume."
+      "shortcut": "The 27 in r³ cancels neatly with the 3 in the denominator — do that first.",
+      "trap": "Answering 37.68 is the surface area (4πr²); here the two differ by a factor of r/3 = 3."
     },
     "sec-qa-m5-q28": {
       "id": "sec-qa-m5-q28",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A stained-glass window is a cyclic quadrilateral, so all four of its corners lie on one circle. The glass-cutter has set one corner to 80° and needs the corner directly across the window. What is that opposite angle?",
+      "prompt": "A plot is a cyclic quadrilateral, meaning its four corners lie on one circle. One of its angles measures 80°. What is the angle opposite that one?",
       "options": [
-        "100°",
         "80°",
         "90°",
-        "280°"
+        "160°",
+        "100°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: Opposite angles of a cyclic quadrilateral are supplementary: together they make a straight angle.\nStep-by-Step Solution: 180 − 80 = 100°. The pair of them subtend the whole circle from opposite sides, which is why the two arcs add to 360 and the angles to 180.\nShortcut: In a cyclic quadrilateral, look for two angles that must add to 180 and subtract straight away.\nExam Trap: 80° repeats the given angle, which happens only in a rectangle. 280° subtracts from 360 and measures reflex angles the window does not have.",
+      "answer": 3,
+      "explanation": "Opposite angles of a cyclic quadrilateral are supplementary, so the opposite angle is 180° − 80° = 100°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "In a cyclic quadrilateral, look for two angles that must add to 180 and subtract straight away.",
-      "trap": "80° repeats the given angle, which happens only in a rectangle. 280° subtracts from 360 and measures reflex angles the window does not have."
+      "shortcut": "Cyclic quadrilateral means opposite angles add to 180° — nothing else is needed.",
+      "trap": "Answering 80° assumes a parallelogram, where opposite angles are equal; on a circle they are supplementary."
     },
     "sec-qa-m5-q29": {
       "id": "sec-qa-m5-q29",
@@ -75008,7 +75014,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "Interest for 2 years is 12,000 × 10/100 × 2 = ₹2,400, so the debt is ₹14,400. After repaying ₹10,000 he owes ₹4,400.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Arithmetic"
       ],
@@ -75113,7 +75119,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "n³ − n = n(n − 1)(n + 1), the product of three consecutive integers. One of them is divisible by 3 and at least one is even, so the product is always divisible by 6. Try n = 4: 64 − 4 = 60, and 60/6 = 10 exactly.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -75134,7 +75140,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 1,
       "explanation": "Zeros come from factors of 10, i.e. pairs of 2 and 5. Count fives: ⌊15/5⌋ = 3, and ⌊15/25⌋ = 0, so there are 3 zeros.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -75155,7 +75161,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "With digits a and b: a + b = 9 and (10b + a) − (10a + b) = 9(b − a) = 27, so b − a = 3. Then a = 3, b = 6 and the number is 36.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -75176,7 +75182,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 3,
       "explanation": "48² = 2304 and 49² = 2401. Since 2380 lies between them, the next perfect square is 2401 and the number to add is 2401 − 2380 = 21.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Number System"
       ],
@@ -75229,7 +75235,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q17",
       "topic": "Algebra",
       "qtype": "mcq",
-      "prompt": "If 3ˣ = 81, then 3 raised to the power (x+1) equals:",
+      "prompt": "If 3^x = 81, then 3^(x+1) equals:",
       "options": [
         "243",
         "82",
@@ -75237,7 +75243,7 @@ window.ORBIT_MOCK_DATA = {
         "324"
       ],
       "answer": 0,
-      "explanation": "3ˣ = 81 = 3⁴, so x = 4 and 3 raised to the power (x+1) = 3⁵ = 243.",
+      "explanation": "3^x = 81 = 3⁴, so x = 4 and 3^(x+1) = 3⁵ = 243.",
       "section": "QA",
       "difficulty": "exam-plus",
       "tags": [
@@ -75292,64 +75298,64 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q20",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A watchman who takes an hourly reading glances at an analogue clock and records the angle between the hands, and the sheet has a blank at half past three. The hour hand is between the 3 and the 4 at that moment. What angle do the hands make?",
+      "prompt": "A wall clock has hour and minute hands of different lengths, and its face is being set for a photograph. What is the smaller angle between the two hands at 3:30?",
       "options": [
+        "60°",
+        "85°",
         "75°",
-        "90°",
-        "105°",
-        "85°"
+        "90°"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The hour hand moves 30° per hour plus half a degree per minute, so at 3:30 it has moved past the 3.\nStep-by-Step Solution: The minute hand is on the 6, at 180°. The hour hand is at 3 × 30 + 30 × 0.5 = 105°. The gap is 180 − 105 = 105°.\nShortcut: At each half hour, the hour hand sits halfway between two numbers, so the gap is 30° smaller than the whole-number guess.\nExam Trap: 90° ignores the hour hand's half-hour movement. 105° is the hour hand's own position rather than the gap.",
+      "answer": 2,
+      "explanation": "The hour hand is at 3.5 × 30° = 105° and the minute hand at 180°, so the gap is 75°.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "At each half hour, the hour hand sits halfway between two numbers, so the gap is 30° smaller than the whole-number guess.",
-      "trap": "90° ignores the hour hand's half-hour movement. 105° is the hour hand's own position rather than the gap."
+      "shortcut": "Use 30° per hour for the hour hand plus 0.5° per minute — it is not stuck on 3.",
+      "trap": "Answering 90° ignores the hour hand's movement of 15° during the half hour."
     },
     "sec-qa-m6-q21": {
       "id": "sec-qa-m6-q21",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A municipal board is specifying a regular-polygon bandstand and the plan gives only the interior angle at each corner, 144°, because that is what the seating consultant set. The contractor needs the number of corners before ordering the panes. How many sides does the bandstand have?",
+      "prompt": "A regular tile in a mosaic has every interior angle equal to 150°. How many sides does the tile have?",
       "options": [
-        "10",
         "9",
+        "10",
         "8",
         "12"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The exterior angle is what the 360° of a full turn divides, not the interior angle.\nStep-by-Step Solution: Each exterior angle is 180° − 144° = 36°, so the number of sides is 360/36 = 10. Checking, a regular decagon's interior angle is 1440/10 = 144°.\nShortcut: Subtract the interior angle from 180° once, then divide 360° by what is left.\nExam Trap: 9 comes from dividing 360 by 40, which uses the wrong complement; 12 from dividing 1440 by the interior angle.",
+      "answer": 1,
+      "explanation": "An exterior angle of 180° − 144° = 36°, and 360/36 = 10 sides.",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Subtract the interior angle from 180° once, then divide 360° by what is left.",
-      "trap": "9 comes from dividing 360 by 40, which uses the wrong complement; 12 from dividing 1440 by the interior angle."
+      "shortcut": "Exterior angles always total 360° — one division finishes the question.",
+      "trap": "Answering 8 assumes 45° exterior, which would need an interior angle of 135°."
     },
     "sec-qa-m6-q22": {
       "id": "sec-qa-m6-q22",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A rectangular park gate is braced by a diagonal strut. The gate is 5 m wide and 12 m tall, and the fabricator has to order the strut in one piece. How long is the strut?",
+      "prompt": "A right-angled brace has legs of 5 cm and 12 cm, and the carpenter needs its longest side to cut the strut. What is that length?",
       "options": [
-        "13 m",
-        "17 m",
-        "7 m",
-        "√119 m"
+        "13 cm",
+        "17 cm",
+        "7 cm",
+        "60 cm"
       ],
       "answer": 0,
-      "explanation": "Key Concept: The strut is the hypotenuse of a right triangle with legs 5 and 12: c² = a² + b².\nStep-by-Step Solution: c² = 25 + 144 = 169, so c = 13 m. The 5-12-13 triple confirms it.\nShortcut: Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.\nExam Trap: 17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg.",
+      "explanation": "The hypotenuse is √(25 + 144) = √169 = 13 cm.",
       "section": "QA",
-      "difficulty": "Medium",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Memorise 5-12-13 alongside 3-4-5 and 7-24-25; exam braces are almost always one of them.",
-      "trap": "17 m adds the sides, which is the path along the gate, not across it. 7 m subtracts them; √119 m treats the strut as a leg."
+      "shortcut": "5-12-13 is a standard triple; recognise it instead of computing the root.",
+      "trap": "Answering 17 adds the legs, which is only valid along a straight line, never across a right angle."
     },
     "sec-qa-m6-q23": {
       "id": "sec-qa-m6-q23",
@@ -75376,22 +75382,22 @@ window.ORBIT_MOCK_DATA = {
       "id": "sec-qa-m6-q24",
       "topic": "Geometry",
       "qtype": "mcq",
-      "prompt": "A tailor is cutting a triangular pennant with a 12 cm base and a 7 cm height, and the fabric is charged by the square centimetre. The cutting list needs the area of one pennant before the order is placed. What is it?",
+      "prompt": "A triangular pennant has base 12 cm and height 7 cm, and the fabric is priced by area. What area of fabric does one pennant need?",
       "options": [
-        "42 cm²",
-        "84 cm²",
         "19 cm²",
-        "21 cm²"
+        "21 cm²",
+        "42 cm²",
+        "84 cm²"
       ],
-      "answer": 0,
-      "explanation": "Key Concept: The area of a triangle is half the base times the height, and the half is there because a triangle fills half its bounding rectangle.\nStep-by-Step Solution: (1/2)(12)(7) = 42 cm². The bounding rectangle would need 12 × 7 = 84 cm², and the pennant is exactly half of it.\nShortcut: Halve one of the two numbers before multiplying, not after: 6 × 7 is easier than 84 ÷ 2.\nExam Trap: 84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides instead of multiplying them.",
+      "answer": 2,
+      "explanation": "Area = ½ × 12 × 7 = 42 cm².",
       "section": "QA",
-      "difficulty": "IIM Indore focus · Advanced",
+      "difficulty": "exam-plus",
       "tags": [
         "Geometry"
       ],
-      "shortcut": "Halve one of the two numbers before multiplying, not after: 6 × 7 is easier than 84 ÷ 2.",
-      "trap": "84 cm² forgets the half and gives the rectangle. 19 cm² adds the sides instead of multiplying them."
+      "shortcut": "Halve the base times the height — the most-used formula in the paper.",
+      "trap": "Answering 84 omits the half, which gives the rectangle of the same base and height."
     },
     "sec-qa-m6-q25": {
       "id": "sec-qa-m6-q25",
@@ -75428,7 +75434,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 0,
       "explanation": "'INDORE' has 6 distinct letters with vowels I, O, E. Treating the three vowels as one block gives 4 units, arranged in 4! = 24 ways, and the vowels inside the block in 3! = 6 ways. The total is 144.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],
@@ -75470,7 +75476,7 @@ window.ORBIT_MOCK_DATA = {
       "answer": 2,
       "explanation": "With six values the median is the mean of the two middle ones: (7 + 9)/2 = 8.",
       "section": "QA",
-      "difficulty": "Easy",
+      "difficulty": "exam-plus",
       "tags": [
         "Modern Maths"
       ],

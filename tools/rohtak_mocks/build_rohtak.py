@@ -227,7 +227,14 @@ def bank_pool(data, taken_ids, taken_prompts, retire_ids=frozenset()):
 
     pools = {}
     seen_prompts = set()
-    for qid, raw_item in data["bank"].items():
+    # Iterate in id order, not file order. The bank is rewritten between runs
+    # (apply_fixes, the sectional injector and this builder all reserialise it),
+    # so a rebuild starting from a reordered file offered the sections the same
+    # items in a different order and produced different papers from the same
+    # inputs -- a fifty-item diff on an otherwise no-op rebuild. Sorting makes
+    # the whole pipeline reproducible.
+    for qid in sorted(data["bank"]):
+        raw_item = data["bank"][qid]
         if qid in taken_ids or qid in retire_ids:
             continue
         # one question, one entry: the bank can hold the same stem under two

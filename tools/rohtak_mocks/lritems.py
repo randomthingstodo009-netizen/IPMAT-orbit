@@ -348,7 +348,14 @@ def analogy_item(paper, k):
                    f"pair whose two words are related in the same way."),
         "options": opts,
         "answer": opts.index(correct),
-        "explanation": f"In the given pair the first {label} the second, and only one option keeps that relation.",
+        "explanation": (
+            f"Put the stem pair into a sentence first: the first {label} the "
+            f"second. Only {correct} keeps that same relation in the same "
+            f"direction. The other three pairs are genuinely related, which is "
+            f"what makes them tempting: one of them reverses the direction of "
+            f"this relation, and the remaining two belong to a different "
+            f"relation altogether. Reading the options before naming the "
+            f"relation is how the reversed pair gets picked."),
         "shortcut": "Say the relationship as a sentence, then test each option against that sentence.",
         "trap": "Every distractor is a real pair with a real relationship; only the relation differs.",
     }
@@ -578,8 +585,11 @@ def blood_relation_item(paper, k):
         "prompt": prompt,
         "options": opts,
         "answer": opts.index("Father"),
-        "explanation": (f"{b} and {c} are siblings, so {a}, who is {b}'s father, "
-                        f"is also {c}'s father."),
+        "explanation": (f"Start from the stated relation and substitute. {b} "
+                        f"and {c} are siblings, so they share a father. {a} is "
+                        f"{b}'s father, therefore {a} is {c}'s father as well. "
+                        f"The trap is treating the relation as running the other "
+                        f"way: a sibling's father is not the sibling."),
         "shortcut": "Draw the family as a tree for two generations before answering.",
         "trap": "The gender of the second sibling is never given, but it does not change the answer.",
     }
@@ -639,10 +649,12 @@ def direction_item(paper, k):
                    f"starting point, measured in a straight line?"),
         "options": opts,
         "answer": opts.index(opts_s[0]),
-        "explanation": (f"Net displacement is {abs(ns)} km "
+        "explanation": (f"Resolve each leg into north-south and east-west. The "
+                        f"net displacement is {abs(ns)} km "
                         f"{'north' if ns>0 else 'south'} and {abs(ew)} km "
-                        f"{'east' if ew>0 else 'west'}, so the straight-line "
-                        f"distance is the square root of "
+                        f"{'east' if ew>0 else 'west'}. Those two are "
+                        f"perpendicular, so the straight-line distance is the "
+                        f"hypotenuse: the square root of "
                         f"{ns*ns} + {ew*ew} = {dist} km."),
         "shortcut": "Add the north-south legs and the east-west legs separately, then use Pythagoras.",
         "trap": "Adding every distance walked gives total distance travelled, not displacement.",
@@ -673,7 +685,11 @@ def ranking_item(paper, k):
         "options": opts,
         "answer": opts.index(str(from_bottom)),
         "explanation": (f"Rank from the bottom = total - rank from the top + 1 = "
-                        f"{n} - {from_top} + 1 = {from_bottom}."),
+                        f"{n} - {from_top} + 1 = {from_bottom}. The +1 is not "
+                        f"decoration: the person occupying the rank from the top "
+                        f"is counted once in {n} - {from_top} and once in the +1. "
+                        f"Dropping it is the usual error and gives "
+                        f"{n - from_top}."),
         "shortcut": "Rank from the bottom is n minus rank from the top, plus one.",
         "trap": "Forgetting the +1 gives the rank of the person just below him.",
     }
@@ -887,7 +903,11 @@ def cube_item(paper, k):
         "options": opts,
         "answer": opts.index(str(painted)),
         "explanation": (f"Cutting an {n} cm cube into 1 cm cubes gives "
-                        f"{n} x {n} x {n} = {painted} small cubes in all."),
+                        f"{n} x {n} x {n} = {painted} small cubes in all. Only "
+                        f"the surface layers are painted, so the unpainted core "
+                        f"is the cube of the interior length {n-2}. Subtracting "
+                        f"that core from the total, rather than counting faces, "
+                        f"is what avoids double-counting the edges."),
         "shortcut": "The total is the cube of the side length; the painted ones are the shell, which is a different count.",
         "trap": "The question asks for all the small cubes, not the ones with paint on them.",
     }

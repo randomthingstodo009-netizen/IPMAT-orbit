@@ -2278,15 +2278,15 @@ def arithmetic_five():
         "half of what is left for administration, and sets aside the remainder as "
         "reserves, which comes to ₹1,50,000. The board wants the total budget "
         "before it approves the plan. What is it?",
-        "₹15,00,000", ["₹10,00,000", "₹12,00,000", "₹20,00,000"], 0,
+        "₹10,00,000", ["₹15,00,000", "₹12,00,000", "₹20,00,000"], 0,
         "The administration share is a percentage of what remains after the first "
         "two heads, so the shares must be carried through in order.",
         f"R&D and marketing take 70%, leaving 30%. Administration takes half of "
         f"that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the "
         f"whole budget is ₹{a:,.0f}.",
         "The last share is 15% of the total, so divide the reserve figure by 0.15.",
-        "₹10,00,000 divides by 15% counted as 15% of the budget after two "
-        "deductions, which double-counts the chain."))
+        "₹15,00,000 treats ₹1,50,000 as 10% of the budget instead of 15%, which "
+        "drops the administration step out of the chain."))
 
     # --- percentage: alligation ------------------------------------------ #
     # 60% and 80% to get 65% -> ratio 15:5 = 3:1

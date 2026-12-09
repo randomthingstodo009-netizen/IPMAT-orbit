@@ -114,12 +114,17 @@ def check_row(bank):
         return [f"roh2 row: {len(sols)} solutions, expected 1"]
     ring, s = sols[0]
     at = lambda i: ring[i - 1]  # noqa: E731
+    # roh2-lr-12..15 were overwritten by critical-reasoning items that kept the
+    # seating question ids but not the seating passage, so this check compared a
+    # seating key against an argument question and reported a mismatch that was
+    # really a missing question. The four are seating questions again, and the
+    # expectations below follow the solved row ('I O K L N J H M').
     expect = {
-        "roh2-lr-11": at(8),
-        "roh2-lr-12": at(2),
-        "roh2-lr-13": str(s["H"] - s["K"] - 1),
-        "roh2-lr-14": at(s["N"] + 1),
-        "roh2-lr-15": "Third to the right" if s["L"] - s["I"] == 3 else f"{s['L'] - s['I']} to the right",
+        "roh2-lr-11": at(8),                              # extreme right
+        "roh2-lr-12": at(4),                              # right of K
+        "roh2-lr-13": str(s["M"] - s["I"] - 1),           # between I and M
+        "roh2-lr-14": at(5),                              # between L and J
+        "roh2-lr-15": f"{at(1)} and {at(8)}",             # the two ends
     }
     return compare(bank, expect, marker='Eight students')
 

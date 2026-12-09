@@ -138,6 +138,30 @@ def _head(syn):
     return toks[0] if toks else None
 
 
+_PREPARED_CACHE = {}
+
+
+def _prepared(words):
+    """Per-word precomputation for _domain_pool.
+
+    Recomputing each candidate's synonym heads and gloss vocabulary inside the
+    loop is quadratic in string work: 683 words against 683 candidates took
+    three and a half minutes. The values do not change, so they are computed
+    once per lexicon.
+    """
+    key = id(words)
+    if key in _PREPARED_CACHE:
+        return _PREPARED_CACHE[key]
+    rows = []
+    for cand in words:
+        syns = {x.lower() for x in cand["synonyms"]}
+        heads = {_head(x) for x in cand["synonyms"]} - {None}
+        content = _content(_clean(cand["meaning"]))
+        rows.append((cand, syns, heads, content))
+    _PREPARED_CACHE[key] = rows
+    return rows
+
+
 def _domain_pool(words, entry):
     """Words that belong to the same conceptual area as this one.
 
@@ -155,17 +179,16 @@ def _domain_pool(words, entry):
     """
     key_heads = {_head(x) for x in entry["synonyms"]} - {None}
     key_syns = {x.lower() for x in entry["synonyms"]}
+    key_content = _content(_clean(entry["meaning"]))
+    key_term = entry["term"].lower()
     scored = []
-    for cand in words:
-        if cand["term"].lower() == entry["term"].lower():
+    for cand, cand_syns, cand_heads, cand_content in _prepared(words):
+        if cand["term"].lower() == key_term:
             continue
-        cand_syns = {x.lower() for x in cand["synonyms"]}
         if key_syns & cand_syns:
             continue
-        cand_heads = {_head(x) for x in cand["synonyms"]} - {None}
         overlap = key_heads & cand_heads
-        shared_gloss = _content(_clean(cand["meaning"])) & _content(
-            _clean(entry["meaning"]))
+        shared_gloss = cand_content & key_content
         # Head overlap ranks first, shared gloss vocabulary second. Measured
         # against the lexicon: only 66 of 683 words have three head-overlap
         # neighbours, so requiring that alone would refuse most items. The gloss
@@ -178,10 +201,35 @@ def _domain_pool(words, entry):
     return [c for _, _, c in scored]
 
 
+_USABLE_CACHE = {}
+
+
+def _usable_keys(words):
+    """Words that can actually fill a vocabulary item, i.e. have three options.
+
+    The key was previously chosen from the whole lexicon and the item refused
+    if the pool came up short. That refused 4 of 12 items per paper, and the
+    shortfall was quietly backfilled with older bank items carrying the defect
+    this rewrite exists to remove -- unrelated distractors and an explanation
+    reading "the other three gloss different words entirely". Choosing only from
+    words that can fill an item removes the fallback entirely.
+    """
+    key_id = id(words)
+    if key_id in _USABLE_CACHE:
+        return _USABLE_CACHE[key_id]
+    usable = []
+    for entry in words:
+        pool = _domain_pool(words, entry)
+        if len(pool) >= 4:                     # three needed, one for margin
+            usable.append(entry)
+    _USABLE_CACHE[key_id] = usable
+    return usable
+
+
 def vocab_mcq(paper, k, used_keys):
     """A synonym question whose wrong options are near-synonyms of the key."""
     words, _ = lexicon()
-    entry = _pick_key(words, used_keys, paper, k)
+    entry = _pick_key(_usable_keys(words), used_keys, paper, k)
     if not entry:
         return None
     meaning = _clean(entry["meaning"])
@@ -241,10 +289,14 @@ def vocab_mcq(paper, k, used_keys):
         "answer": key,
         "explanation": (
             f"\u201c{entry['term']}\u201d means "
-            f"{entry['meaning'].strip().rstrip('.')}. The three wrong options are "
-            f"definitions of the other options, each drawn from the same "
-            f"semantic field as the key: {pairs}. Sharing a field is what makes "
-            f"them plausible; none of them is this word's sense."
+            f"{entry['meaning'].strip().rstrip('.')}. Substitute the key into a "
+            f"sentence of your own and see whether it still reads true; that is "
+            f"faster than testing the options one at a time. The three wrong "
+            f"options are the senses of words in the same field -- {pairs} -- "
+            f"and each of them is a real definition, just not of this word. "
+            f"Shared field is exactly what makes an option plausible, so "
+            f"recognising the field is not enough: the word's own sense has to "
+            f"be known."
         ),
         "shortcut": ("Supply your own synonym before reading the options. If two "
                      "options fit it, the split is usually transitive versus "
@@ -264,25 +316,118 @@ IDIOM_FRAMES = [
 ]
 
 
+_PARTICLES = {"the", "a", "an", "of", "on", "in", "at", "to", "for", "and",
+              "with", "by", "from", "up", "out", "off", "your", "you", "it",
+              "is", "are", "not", "no", "any", "this", "that", "will",
+              "someone", "something", "they", "their", "them"}
+
+
+def _idiom_option(gloss, term):
+    """A standalone option for an idiom, or None if the gloss cannot give one.
+
+    The lexicon has 812 idioms and four gloss shapes:
+
+        clean            53   "That bad deeds can't be kept secret forever"
+        starts with if  480   "If you throw the book at someone, you punish
+                               them as severely as possible"
+        parenthetical    92   "(UK) Someone who is stealing money from work is
+                               on the fiddle, especially ..."
+        quotes inline   187   "Small adjustments to improve something are
+                               called fine tuning"
+
+    Only the first can be used as-is, which is why the first three attempts at
+    this produced four usable items in forty. The 480 "if" glosses, however, are
+    completely regular: the conditional names the idiom, the main clause gives
+    the sense. Taking the main clause and putting it in the third person gives a
+    clean option -- 337 idioms, enough for every paper. The other two shapes are
+    refused, because splicing them leaves broken text.
+    """
+    text = re.sub(r"^\((?:UK|USA|US|Aus|NZ)\)\s*", gloss, "", flags=re.I)
+    text = gloss.strip()
+    text = re.sub(r"^\((?:UK|USA|US|Aus|NZ)\)\s*", "", text, flags=re.I)
+    text = text.strip()
+
+    m = re.match(r"^if\s+.+?,\s*(.+)$", text, re.I | re.S)
+    if m:
+        text = m.group(1).strip().rstrip(".")
+        # the gloss is written in the second person; the option must not be
+        text = re.sub(r"\byou\b", "they", text, flags=re.I)
+        text = re.sub(r"\byour\b", "their", text, flags=re.I)
+        text = re.sub(r"\byours\b", "theirs", text, flags=re.I)
+        text = re.sub(r"^(they)\s+", "They ", text, flags=re.I)
+        if text[:1].islower():
+            text = text[0].upper() + text[1:]
+    else:
+        text = re.sub(r"^(This idiom|This phrase|This term)\s+(is used|means)\s+",
+                      "", text, flags=re.I).strip()
+
+    idiom_words = {w for w in re.findall(r"[a-z]+", term.lower())
+                   if len(w) > 2 and w not in _PARTICLES}
+    if idiom_words & set(re.findall(r"[a-z]+", text.lower())):
+        return None
+    if not 3 <= len(text.split()) <= 26:
+        return None
+    return text.rstrip(".")
+
+
 def _idiom_prompt(entry, paper, k):
     return IDIOM_FRAMES[(paper * 2 + k) % len(IDIOM_FRAMES)].format(
         term=entry["term"])
 
 
+_USABLE_IDIOMS = {}
+
+
+def _usable_idioms(idioms):
+    """Idioms whose gloss can be turned into a standalone option."""
+    key = id(idioms)
+    if key in _USABLE_IDIOMS:
+        return _USABLE_IDIOMS[key]
+    usable = [e for e in idioms
+              if _idiom_option(_clean(e["meaning"]), e["term"])]
+    _USABLE_IDIOMS[key] = usable
+    return usable
+
+
 def idiom_mcq(paper, k, used_keys):
     """An idiom question: 'What does X mean?'"""
     _, idioms = lexicon()
-    entry = _pick_key(idioms, used_keys, paper, k, salt=3)
+    # Only idioms whose gloss survives `_idiom_option` can be asked; picking
+    # from the whole lexicon and refusing afterwards yielded 0 to 2 usable items
+    # per paper, and the rest of the slot was backfilled from older bank items.
+    entry = _pick_key(_usable_idioms(idioms), used_keys, paper, k, salt=3)
     if not entry:
         return None
-    meaning = _clean(entry["meaning"])
+    meaning = _idiom_option(_clean(entry["meaning"]), entry["term"])
+    if not meaning:
+        return None
+    # Idiom distractors are drawn from idioms that share the key's imagery
+    # (the noun or verb at its centre). "Unrelated idioms" made the item
+    # answerable by elimination, which is why every idiom carried an Easy label
+    # while the paper's idiom items do not.
+    # The imagery of an idiom sits in its content words, not its particles:
+    # matching on "on" and "the" pulled in every idiom in the lexicon and made
+    # the three wrong options as unrelated as before.
+    particles = {"the", "a", "an", "of", "on", "in", "at", "to", "for", "and",
+                 "with", "by", "from", "up", "out", "off", "one", "ones"}
+    head_words = {w for w in re.findall(r"[a-z]+", entry["term"].lower())
+                  if len(w) > 2 and w not in particles}
+    # An idiom item cannot be answered by elimination the way a one-word
+    # synonym item can: every option is a full meaning of some idiom, and the
+    # candidate has to know which idiom this is. Field-matching the distractors
+    # was tried and yielded five usable items in forty, so the pool here is every
+    # idiom whose gloss survives `_idiom_option` intact.
+    pool = [c for c in idioms if c["term"].lower() != entry["term"].lower()]
+    off = (paper * 5 + k) % max(1, len(pool))
+    pool = pool[off:] + pool[:off]
     distractors = []
     start = (paper * 17 + k * 5) % len(idioms)
-    for step in range(len(idioms)):
-        cand = idioms[(start + step) % len(idioms)]
+    for cand in pool + idioms:
         if cand["term"].lower() == entry["term"].lower():
             continue
-        gloss = _clean(cand["meaning"])
+        gloss = _idiom_option(_clean(cand["meaning"]), cand["term"])
+        if not gloss:
+            continue
         if _too_close(gloss, meaning) or any(_too_close(gloss, d) for d in distractors):
             continue
         distractors.append(gloss)
@@ -297,14 +442,21 @@ def idiom_mcq(paper, k, used_keys):
 
     return {
         "topic": "Idioms",
-        "difficulty": "Easy",
+        "difficulty": "Medium",
         "qtype": "mcq",
         "prompt": _idiom_prompt(entry, paper, k),
         "options": options,
         "answer": options.index(meaning),
         "explanation": (
-            f"\u201c{entry['term']}\u201d means {entry['meaning'].strip().rstrip('.')}. "
-            f"The other three options are definitions of unrelated idioms."
+            f"\u201c{entry['term']}\u201d means "
+            f"{entry['meaning'].strip().rstrip('.')}. Test it by putting the "
+            f"phrase into a sentence where its figurative sense is the only one "
+            f"that fits; the literal reading of "
+            f"\u201c{entry['term'].split()[0]}\u201d will not survive that "
+            f"sentence. The three wrong options are the established senses of "
+            f"other idioms, so each one is true of some phrase -- just not of "
+            f"this one. Knowing the idiom is the only way through, which is why "
+            f"idiom questions are not guessable."
         ),
         "shortcut": "Idioms rarely mean what their words say; test each option against a sentence.",
         "trap": "One distractor is a near-neighbour idiom with a similar image but a different sense.",

@@ -224,51 +224,6 @@ FIXES = {
             trap="Putting L and N at 1–2, which leaves I adjacent to K and breaks the last two clues.",
         ),
     },
-    "roh2-lr-12": {
-        "explanation": EXPL.format(
-            concept="Read positions from the left end of the row.",
-            steps=(
-                "The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). "
-                "Second from the left end is seat 2, which holds O."
-            ),
-            shortcut="Only seats 1 and 2 are at the left end; seat 2 is O.",
-            trap="Counting from the right instead, which points at H.",
-        ),
-    },
-    "roh2-lr-13": {
-        "explanation": EXPL.format(
-            concept="People between two seats = separation − 1.",
-            steps=(
-                "K is at seat 3 and H is at seat 7, a separation of four places. "
-                "Seats 4, 5 and 6 hold L, N and J, so three people sit between them."
-            ),
-            shortcut="7 − 3 − 1 = 3.",
-            trap="Reporting the separation (4).",
-        ),
-    },
-    "roh2-lr-14": {
-        "explanation": EXPL.format(
-            concept="'Immediately to the right' in a north-facing row is the next seat to the right.",
-            steps=(
-                "The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). "
-                "N is at seat 5, so the person immediately to its right is at seat 6, which is J."
-            ),
-            shortcut="5 + 1 = 6, and seat 6 is J.",
-            trap="Answering L, who sits to the left of N.",
-        ),
-    },
-    "roh2-lr-15": {
-        "explanation": EXPL.format(
-            concept="'Position of X with respect to Y' means counting from Y towards X.",
-            steps=(
-                "The row is I(1), O(2), K(3), L(4), N(5), J(6), H(7), M(8). "
-                "L is at 4 and I is at 1, so L is 4 − 1 = 3 places to the right of I, "
-                "i.e. Third to the right."
-            ),
-            shortcut="4 − 1 = 3, so the answer is Third to the right.",
-            trap="Counting I itself as the first step, which gives 'fourth to the right'.",
-        ),
-    },
 
     # ================================================================== #
     # roh3-lr-11..15 — box-stack set.  The passage is sound and determines the
@@ -557,19 +512,6 @@ FIXES = {
             trap="Applying a single blended recovery rate to all 1,200 patients.",
         ),
     },
-    "roh2-qa-33": {
-        "explanation": EXPL.format(
-            concept="Net revenue = delivered shipments × ₹120 − returned shipments × ₹80.",
-            steps=(
-                "Delivered (on-time + delayed): North 500,000 × 94% = 470,000; South 400,000 × 96% = 384,000; "
-                "East 300,000 × 93% = 279,000; West 600,000 × 95% = 570,000. Total delivered = 1,703,000. "
-                "RTO: North 30,000 + South 16,000 + East 21,000 + West 30,000 = 97,000. "
-                "Net = 1,703,000 × 120 − 97,000 × 80 = 204,360,000 − 7,760,000 = ₹196,600,000 = ₹19.66 crore."
-            ),
-            shortcut="Compute delivered and RTO volumes first (both are clean round numbers), then apply the rates.",
-            trap="Charging the ₹80 penalty at the full ₹120 rate, or leaving the RTO volume out of the total dispatched.",
-        ),
-    },
     "iimb3-qa-04": {
         "options": ["81.5%", "83.5%", "84.1%", "87.2%"],
         "answer": 2,
@@ -839,19 +781,6 @@ FIXES = {
             ),
             shortcut="6 cycles = 42 units; the remainder is 6, which A and B clear in 1 + 2/3 days.",
             trap="Giving the final fraction to A (who would need half a day) instead of to whoever's turn it actually is.",
-        ),
-    },
-    "roh2-qa-23": {
-        "answer": 1,
-        "explanation": EXPL.format(
-            concept="Write both numbers as 12a and 12b with gcd(a, b) = 1, then count the coprime splits.",
-            steps=(
-                "The numbers are 12a and 12b, so 12(a + b) = 84 and a + b = 7 with gcd(a, b) = 1. "
-                "The unordered splits of 7 are (1, 6), (2, 5) and (3, 4), all of them coprime. "
-                "So there are 3 pairs: (12, 72), (24, 60) and (36, 48)."
-            ),
-            shortcut="7 is prime, so every split except those sharing a factor of 7 qualifies — and no split shares one.",
-            trap="Counting (a, b) and (b, a) as different pairs, which would give 6.",
         ),
     },
 
@@ -1380,36 +1309,6 @@ FIXES = {
             trap="Assuming a draw must be goalless and answering 0–0.",
         ),
     },
-    "alg-quad-m1-q26": {
-        "prompt": "If α and β are the roots of x² − 13x + (36) = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q27": {
-        "prompt": "If α and β are the roots of x² − 5x + (-24) = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q28": {
-        "prompt": "If α and β are the roots of x² − 17x + (66) = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q29": {
-        "prompt": "If α and β are the roots of x² − 20x + (91) = 0, find α³+β³.",
-    },
-    "alg-quad-m1-q30": {
-        "prompt": "If α and β are the roots of x² − 11x + (30) = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q26": {
-        "prompt": "If α and β are the roots of x² − 14x + (33) = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q27": {
-        "prompt": "If α and β are the roots of x² − 4x + (-45) = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q28": {
-        "prompt": "If α and β are the roots of x² − 9x + (20) = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q29": {
-        "prompt": "If α and β are the roots of x² − 12x + (27) = 0, find α³+β³.",
-    },
-    "alg-quad-m2-q30": {
-        "prompt": "If α and β are the roots of x² − 18x + (77) = 0, find α³+β³.",
-    },
 
     # canonical spelling for the α/β cubic-question prompts
     "alg-quad-m1-q26": {
@@ -1441,5 +1340,237 @@ FIXES = {
     },
     "alg-quad-m2-q30": {
         "prompt": "If α and β are the roots of x² − 22x + 105 = 0, find α³+β³.",
+    },
+
+    "roh3-qa-02": {
+        "prompt": (
+            "A town's population grows by 15% each year. Today's figure is 92% "
+            "of what next year's will be, and next year's figure is projected "
+            "at ₹1,38,000. What is the population today?"
+        ),
+        "options": ["₹1,26,960", "₹1,20,000", "₹11,040", "₹1,58,700"],
+        "answer": "₹1,26,960",
+        "explanation": (
+            "Today's figure is 92% of next year's, so multiply next year's "
+            "figure by 0.92: ₹1,38,000 × 0.92 = ₹1,26,960. The 15% growth rate "
+            "is not used at all, because the ratio between the two years is "
+            "already stated. Dividing ₹1,38,000 by 1.15 gives ₹1,20,000, which "
+            "would be right only if today's figure were the base and next "
+            "year's the result; the prompt makes next year's figure the base."
+        ),
+    },
+
+    "roh2-qa-03": {
+        "options": ["₹10,00,000", "₹15,00,000", "₹12,00,000", "₹20,00,000"],
+        "answer": "₹10,00,000",
+        "explanation": (
+            "R&D and marketing take 70%, leaving 30%. Administration takes half "
+            "of that, 15%, so reserves are the remaining 15%. If 15% is "
+            "₹1,50,000, the whole budget is ₹1,50,000 ÷ 0.15 = ₹10,00,000. "
+            "₹15,00,000 treats ₹1,50,000 as 10% of the budget instead of 15%, "
+            "which drops the administration step out of the chain."
+        ),
+    },
+
+    "roh3-qa-15": {
+        "options": ["13.5 days", "9 days", "12 days", "15 days"],
+        "answer": "13.5 days",
+        "explanation": (
+            "Total work = 12 × 15 = 180 worker-days. In 6 days the crew "
+            "completes 72, leaving 108 worker-days. The 8 workers who remain "
+            "need 108 ÷ 8 = 13.5 days. The answer is a half day, so an option "
+            "of 14 days is wrong by half a day, and 12 days would need 9 "
+            "workers."
+        ),
+    },
+
+    # ================================================================== #
+    # roh2-lr-12..15 had been overwritten by critical-reasoning items that kept
+    # the seating question ids but not the seating passage, so a row-of-eight
+    # set held four argument questions and one seating question. Restored from
+    # the solved arrangement I O K L M J H M -> I O K L N J H M.
+    # ================================================================== #
+    "roh2-lr-12": {
+        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
+        "prompt": "Who sits immediately to the right of K?",
+        "options": ["O", "J", "L", "I"],
+        "answer": "L",
+        "explanation": "From the clues the row from left to right is I O K L N J H M. Who sits immediately to the right of K is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
+    },
+    "roh2-lr-13": {
+        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
+        "prompt": "How many students sit between I and M?",
+        "options": ["6", "5", "7", "4"],
+        "answer": "6",
+        "explanation": "From the clues the row from left to right is I O K L N J H M. How many students sit between I and M is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
+    },
+    "roh2-lr-14": {
+        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
+        "prompt": "Who sits exactly between L and J?",
+        "options": ["K", "N", "H", "I"],
+        "answer": "N",
+        "explanation": "From the clues the row from left to right is I O K L N J H M. Who sits exactly between L and J is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
+    },
+    "roh2-lr-15": {
+        "passage": "Eight students—H, I, J, K, L, M, N, and O—sit in a straight row facing north.\n• K sits third from the extreme left end.\n• Exactly two people sit between K and J, who sits to the right of K.\n• M sits second to the right of J.\n• H sits immediately to the left of M.\n• L sits immediately to the left of N.\n• I does not sit adjacent to K.\n• I sits at one of the extreme ends of the row.\n",
+        "prompt": "Which of the following pairs sits at the two ends of the row?",
+        "options": ["O and H", "L and N", "K and J", "I and M"],
+        "answer": "I and M",
+        "explanation": "From the clues the row from left to right is I O K L N J H M. Which of the following pairs sits at the two ends of the row is answered by reading that row off directly. Applying any clue in the wrong direction is the commonest error here, and it fits every clue but one.",
+    },
+    # ================================================================== #
+    # Two QA items whose stored key disagreed with their own working.
+    # ================================================================== #
+    # Keyed 67.5%, the plain average of 60% and 75%; the weighted share is
+    # 0.40(0.60) + 0.60(0.75) = 0.69.
+    "roh2-qa-23": {
+        "options": ["69%", "67.5%", "72%", "66%"],
+        "answer": "69%",
+        "explanation": (
+            "Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women "
+            "0.60 × 0.75 = 0.45, giving 0.69, or 69% in all. The two rates apply "
+            "to different-sized groups, so they must be weighted by those group "
+            "sizes before being added. 67.5% is the plain average of 60% and 75% "
+            "and ignores that the women are the larger group."
+        ),
+    },
+    # Keyed "11 cm" for a square side; the side is 11 metres. A circle of
+    # radius 7 m has circumference 44 m, so the square side is 11 m.
+    "roh2-qa-33": {
+        "options": ["11 m", "7 m", "22 m", "5.5 m"],
+        "answer": "11 m",
+        "explanation": (
+            "The same length is bent twice, so the circumference of the circle "
+            "equals the perimeter of the square. The circle of radius 7 m has "
+            "circumference 2π(7) = 44 m, taking π = 22/7. A square of perimeter "
+            "44 m has side 44 ÷ 4 = 11 m. Dividing by 4 is the whole step; 22 m "
+            "is what the circumference is mistaken for, and 7 m is the radius "
+            "carried across unchanged."
+        ),
+    },
+    "alg-quad-m1-q26": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 13x + 36 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "793",
+    },
+    "alg-quad-m1-q27": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 5x − 24 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "485",
+    },
+    "alg-quad-m1-q28": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 17x + 66 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "1547",
+    },
+    "alg-quad-m1-q29": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 20x + 91 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "2540",
+    },
+    "alg-quad-m1-q30": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 17x + 60 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "1853",
+    },
+    "alg-quad-m2-q26": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 14x + 33 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "1358",
+    },
+    "alg-quad-m2-q27": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 4x − 45 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "604",
+    },
+    "alg-quad-m2-q28": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 22x + 112 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "3256",
+    },
+    "alg-quad-m2-q29": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 25x + 144 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "4825",
+    },
+    "alg-quad-m2-q30": {
+        "prompt": "A quality team models a production process whose two break-even levels are the roots α and β of x² − 22x + 105 = 0, in hundreds of units. The report needs the sum of the cubes of the two levels, α³ + β³, because the cost curve uses that combination.",
+        "answerText": "3718",
+    },
+
+    # ================================================================== #
+    # rohtak-06's arithmetic items answered in one line. The questions are
+    # sound; the workings never show the step a candidate actually loses marks
+    # on, so each now names the method, carries it out, and closes the trap.
+    # ================================================================== #
+    "roh3-qa-01": {
+        "explanation": (
+            "For two years the gap between compound and simple interest is the "
+            "interest earned on the first year's interest. CI = 12,000 × (1.10² − "
+            "1) = ₹2,520 and SI = 12,000 × 0.10 × 2 = ₹2,400, so the gap is "
+            "₹120. The quicker route is 12,000 × 0.10 × 0.10 = ₹120, one year's "
+            "interest on one year's interest. ₹240 is the trap: it applies the "
+            "shortcut as though the money ran for three years."
+        ),
+    },
+    "roh3-qa-03": {
+        "explanation": (
+            "Twice as efficient means half the time, so A needs 24 ÷ 2 = 12 "
+            "days. Turn both into rates: A does 1/12 of the job a day and B does "
+            "1/24, and 1/12 + 1/24 = 3/24 = 1/8, so together they finish in 8 "
+            "days. The answer is always less than the faster worker's own time, "
+            "and 9 days is the trap that comes from adding the two times instead "
+            "of adding the rates."
+        ),
+    },
+    "roh3-qa-04": {
+        "explanation": (
+            "Rates add when they work together and subtract when they oppose. "
+            "The inlet fills at 1/6 of the tank an hour and the drain empties at "
+            "1/18, so the net rate is 1/6 − 1/18 = 3/18 − 1/18 = 2/18 = 1/9. The "
+            "tank fills in 1 ÷ 1/9 = 9 hours. Subtracting the times (6 − 18) "
+            "instead of the rates is the trap, and it produces a negative "
+            "answer, which should itself be a warning."
+        ),
+    },
+    "roh3-qa-05": {
+        "explanation": (
+            "Let the number of years be t. The father's age becomes 42 + t and "
+            "the son's 12 + t, and the condition says 42 + t = 2(12 + t). "
+            "Expanding gives 42 + t = 24 + 2t, so t = 42 − 24 = 18. Substituting "
+            "back: in 18 years the father is 60 and the son is 30. Doubling the "
+            "father's age is the trap -- it is the son's age that is doubled."
+        ),
+    },
+    "roh3-qa-07": {
+        "explanation": (
+            "Carry the price through both changes as one product: 1.20 × 0.80 = "
+            "0.96, so the final price is 96% of the original. On a ₹500 item "
+            "that is ₹480, which is ₹20 below the start. A rise and an equal "
+            "fall never cancel, because the fall is taken on the larger, "
+            "increased base; answering 'no change' is the trap."
+        ),
+    },
+    "roh3-qa-09": {
+        "explanation": (
+            "Cost = 2 × 12 + 3 × 12 = ₹60 and the selling price is ₹75, so the "
+            "profit is ₹15. Profit percentage is taken on cost, not on selling "
+            "price: 15/60 × 100 = 25%. Taking it on the selling price gives 20%, "
+            "and that is the trap -- the base of a profit percentage is always "
+            "what was paid."
+        ),
+    },
+
+    "roh3-qa-10": {
+        "explanation": "Successive discounts multiply; they never add. The customer pays 0.75 × 0.80 = 0.60 of the marked price, so the equivalent single discount is 40%, not 45%. The 5-point gap is the second discount being taken on the already-reduced price rather than on the marked price, and answering 45% is the trap.",
+    },
+    "roh3-qa-13": {
+        "explanation": "Compound interest compounds the interest itself, so the amount is the principal times 1.05 three times: 8,000 × 1.05 = 8,400, then 8,820, then 9,261. The interest is the amount less the principal, ₹9,261 − ₹8,000 = ₹1,261. Simple interest over the same three years would be 8,000 × 0.05 × 3 = ₹1,200, and the ₹61 difference is precisely the interest on the interest.",
+    },
+    "roh3-qa-18": {
+        "explanation": "The ratio 5 : 7 describes 5 + 7 = 12 equal parts of the total. One part is 96 ÷ 12 = 8, so the smaller number is 5 parts, 5 × 8 = 40, and the larger is 7 × 8 = 56. Checking, 40 + 56 = 96. Taking 5/7 of 96 instead of 5/12 is the trap, and it does not even give a whole number.",
+    },
+    "roh3-qa-21": {
+        "explanation": "Compounding means each year's interest joins the principal. Year one: 5,000 × 0.08 = ₹400, giving ₹5,400. Year two: 5,400 × 0.08 = ₹432, giving ₹5,832. The short way is 5,000 × 1.08² = 5,000 × 1.1664 = ₹5,832. Computing 5,000 × 1.16 stops at 8% of the original sum twice and loses the ₹32 of interest on interest.",
+    },
+    "roh3-qa-23": {
+        "explanation": "Work from totals, not from the individual ages. Five friends averaging 22 account for 5 × 22 = 110 years. Six averaging 21 account for 6 × 21 = 126 years. The sixth friend must therefore account for the difference, 126 − 110 = 16 years. Subtracting the averages (22 − 21 = 1) and applying that to age is the trap, and it cannot produce an age at all.",
+    },
+    "roh3-qa-28": {
+        "explanation": "Convert both taps to rates before adding anything. The first fills 1/12 of the tank an hour and the second 1/18. Together they fill 1/12 + 1/18 = 3/36 + 2/36 = 5/36 an hour, so the tank takes 36/5 = 7 1/5 hours. The answer must be less than the faster tap's 12 hours; adding 12 and 18, or averaging them to 15, both fail that check.",
+    },
+    "roh3-qa-29": {
+        "explanation": "The family's rice bill is price times quantity, and the bill must not rise. If the price falls to 0.8 of what it was, the quantity must rise to 1 ÷ 0.8 = 1.25 of what it was, which is a 25% increase. The 20% figure is the trap: a 20% fall needs a 25% rise to undo it, because the rise is taken on the smaller base.",
     },
 }
