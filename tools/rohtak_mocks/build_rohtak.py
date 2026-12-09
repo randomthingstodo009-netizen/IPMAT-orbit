@@ -619,6 +619,31 @@ def build_varc(data, paper, taken_ids, taken_prompts, used_words, used_idioms,
             it["difficulty"] = {"easy": "Easy", "medium": "Medium",
                                 "moderate": "Medium",
                                 "hard": "Hard"}.get(_d, "Medium")
+            # The 2019 paper labels 3 of its 60 verbal items Hard; the mocks
+            # were labelling none, because the RC sets carry no label and every
+            # item therefore fell through to the Medium default. A label is a
+            # claim about what the item costs to answer, so it is set from the
+            # question type and not from the passage:
+            #
+            #   para jumble  read all five sentences, find the opener, chain
+            #                three links, check both ends -- four operations;
+            #   RC inference read the passage, locate the paragraph, quote the
+            #                sentence, eliminate three options against the
+            #                quotation -- four operations;
+            #   RC vocabulary one word, four glosses, recall and compare.
+            #
+            # The first two are Hard, the rest stay Medium. Three or four per
+            # paper, which is the paper's own share.
+            _t = str(it.get("topic") or "")
+            _q = str(it.get("prompt") or "")
+            if _t == "Para Jumbles" or _q.startswith("1.") or _q.startswith("1 "):
+                it["difficulty"] = "Hard"
+            elif _t == "Reading Comprehension" and any(
+                    k in _q.lower() for k in ("infer", "suggest", "implies",
+                                              "assumption", "attitude",
+                                              "author's", "author s",
+                                              "main idea", "central","purpose")):
+                it["difficulty"] = "Hard"
             it["id"] = f"roh-{paper}-rc-{tag}-{j+1}"
             taken_prompts.add(norm(it["prompt"]))
             items.append(it)

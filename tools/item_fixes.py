@@ -1635,4 +1635,8 @@ FIXES = {
         "answerText": "20",
         "explanation": "The last clause decides the question: chess does not count as a sport, and the chess players are drawn from the students who already play a sport, so chess adds nobody to the count. The number who play a sport is two-thirds of 60 = 40, and everyone outside that 40 plays no sport at all, chess included. That gives 60 - 40 = 20 students. The quarter clause is there to be read carefully: a quarter of 40 is 10, which is how many sports players also play chess, and it changes nothing. Taking the quarter of the whole class, 15, or subtracting the 10 from the 40, answers a question that was not asked.",
     },
+
+    "roh2-lr-10": {
+        "explanation": "Number the row from the left and put Meera in slot 9. There are 35 - 9 = 26 children to her right, occupying slots 10 to 35. Her rank from the right counts those 26 plus Meera herself, so it is 26 + 1 = 27. Dropping the +1 counts only the children beyond her and answers 26, which is the option most candidates take; adding the two given numbers, 35 + 9, is the other common slip and produces a rank larger than the row.",
+    },
 }
