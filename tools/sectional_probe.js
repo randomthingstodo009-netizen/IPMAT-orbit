@@ -62,9 +62,13 @@ setTimeout(()=>{
   const tiles=[...mbody.querySelectorAll('.mx-area-tile')];
   const areas=tiles.map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   QA areas:', areas);
-  // Six areas. The DI shelf is NOT one of them: data interpretation is an LRDI
-  // topic, so those papers are filed under LRDI where a student looks for them.
-  ok('QA shows its five topic areas plus Sectional Mocks', tiles.length===6, areas);
+  // Seven areas. The DI shelf is NOT one of them: data interpretation is an
+  // LRDI topic, so those papers are filed under LRDI where a student looks for
+  // them. Topic Mocks is the seventh: previous-year arithmetic questions pooled
+  // by topic, which sits alongside the areas rather than inside one. The count
+  // is asserted exactly, so a new area has to be added here deliberately.
+  ok('QA shows its five topic areas, Topic Mocks and Sectional Mocks', tiles.length===7, areas);
+  ok('Topic Mocks is one of the QA areas', areas.includes('Topic Mocks'), areas);
   ok('areas are the named ones',
      ['Arithmetic','Algebra','Geometry','Number System','Modern Maths'].every(a=>areas.includes(a)), areas);
   ok('QA carries no DI shelf', !areas.some(a=>/Data Interpretation/i.test(a)), areas);

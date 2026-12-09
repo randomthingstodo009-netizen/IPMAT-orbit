@@ -87194,6 +87194,470 @@ window.ORBIT_MOCK_DATA = {
       "title": null,
       "groups": [
         {
+          "group": "Topic Mocks",
+          "blurb": "74 real previous-year questions across 10 arithmetic topics. Sources in this bank: IPMAT Indore 2019–2026, IPMAT Rohtak 2019, 2020. No JIPMAT, IIM Bangalore (BBA DBE), IIM Kozhikode (BMS) previous-year papers are held here, so none are claimed.",
+          "items": [
+            {
+              "id": "topic-mock-arith-percentages",
+              "kind": "practice",
+              "title": "Percentages — 7 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Percentages",
+              "durationMin": 10,
+              "questionCount": 7,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (3) · IPMAT Rohtak 2020 (1) · IPMAT Indore 2023 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2026 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
+              "sourceByQuestion": {
+                "roh19-qa-03": "IPMAT Rohtak 2019",
+                "roh19-qa-20": "IPMAT Rohtak 2019",
+                "roh19-qa-22": "IPMAT Rohtak 2019",
+                "roh20-qa-05": "IPMAT Rohtak 2020",
+                "ind23-sa-12": "IPMAT Indore 2023",
+                "ind24-mc-29": "IPMAT Indore 2024",
+                "ind26-sa-13": "IPMAT Indore 2026"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Percentages",
+                  "qtype": "mixed",
+                  "count": 7,
+                  "questionIds": [
+                    "roh19-qa-03",
+                    "roh19-qa-20",
+                    "roh19-qa-22",
+                    "roh20-qa-05",
+                    "ind23-sa-12",
+                    "ind24-mc-29",
+                    "ind26-sa-13"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-profit-loss-discount",
+              "kind": "practice",
+              "title": "Profit, Loss & Discount — 6 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Profit, Loss & Discount",
+              "durationMin": 10,
+              "questionCount": 6,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2) · IPMAT Indore 2019 (1) · IPMAT Indore 2022 (1) · IPMAT Indore 2024 (1) · IPMAT Indore 2026 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019, IPMAT Indore 2019, IPMAT Indore 2022, IPMAT Indore 2024, IPMAT Indore 2026",
+              "sourceByQuestion": {
+                "roh19-qa-05": "IPMAT Rohtak 2019",
+                "roh19-qa-06": "IPMAT Rohtak 2019",
+                "ind19-sa-07": "IPMAT Indore 2019",
+                "ind22-sa-05": "IPMAT Indore 2022",
+                "ind24-sa-14": "IPMAT Indore 2024",
+                "ind26-sa-14": "IPMAT Indore 2026"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Profit, Loss & Discount",
+                  "qtype": "mixed",
+                  "count": 6,
+                  "questionIds": [
+                    "roh19-qa-05",
+                    "roh19-qa-06",
+                    "ind19-sa-07",
+                    "ind22-sa-05",
+                    "ind24-sa-14",
+                    "ind26-sa-14"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-ratio-proportion-variation",
+              "kind": "practice",
+              "title": "Ratio, Proportion & Variation — 16 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Ratio, Proportion & Variation",
+              "durationMin": 24,
+              "questionCount": 16,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (2) · IPMAT Rohtak 2019 (4) · IPMAT Indore 2020 (3) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (2) · IPMAT Indore 2026 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Indore 2019, IPMAT Rohtak 2019, IPMAT Indore 2020, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2026",
+              "sourceByQuestion": {
+                "ind19-sa-06": "IPMAT Indore 2019",
+                "roh19-qa-08": "IPMAT Rohtak 2019",
+                "roh19-qa-18": "IPMAT Rohtak 2019",
+                "roh19-qa-19": "IPMAT Rohtak 2019",
+                "roh19-qa-26": "IPMAT Rohtak 2019",
+                "ind19-mc-53": "IPMAT Indore 2019",
+                "ind20-sa-06": "IPMAT Indore 2020",
+                "ind20-mc-19": "IPMAT Indore 2020",
+                "ind20-mc-24": "IPMAT Indore 2020",
+                "ind22-mc-30": "IPMAT Indore 2022",
+                "ind22-mc-34": "IPMAT Indore 2022",
+                "ind23-sa-09": "IPMAT Indore 2023",
+                "ind23-mc-28": "IPMAT Indore 2023",
+                "ind24-sa-02": "IPMAT Indore 2024",
+                "ind24-mc-40": "IPMAT Indore 2024",
+                "ind26-sa-11": "IPMAT Indore 2026"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Ratio, Proportion & Variation",
+                  "qtype": "mixed",
+                  "count": 16,
+                  "questionIds": [
+                    "ind19-sa-06",
+                    "roh19-qa-08",
+                    "roh19-qa-18",
+                    "roh19-qa-19",
+                    "roh19-qa-26",
+                    "ind19-mc-53",
+                    "ind20-sa-06",
+                    "ind20-mc-19",
+                    "ind20-mc-24",
+                    "ind22-mc-30",
+                    "ind22-mc-34",
+                    "ind23-sa-09",
+                    "ind23-mc-28",
+                    "ind24-sa-02",
+                    "ind24-mc-40",
+                    "ind26-sa-11"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-averages",
+              "kind": "practice",
+              "title": "Averages — 9 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Averages",
+              "durationMin": 14,
+              "questionCount": 9,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Indore 2019 (1) · IPMAT Rohtak 2020 (5) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (2).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Indore 2019, IPMAT Rohtak 2020, IPMAT Indore 2021, IPMAT Indore 2022",
+              "sourceByQuestion": {
+                "ind19-sa-17": "IPMAT Indore 2019",
+                "roh20-qa-14": "IPMAT Rohtak 2020",
+                "roh20-qa-15": "IPMAT Rohtak 2020",
+                "roh20-qa-17": "IPMAT Rohtak 2020",
+                "roh20-qa-18": "IPMAT Rohtak 2020",
+                "roh20-qa-19": "IPMAT Rohtak 2020",
+                "ind21-sa-06": "IPMAT Indore 2021",
+                "ind22-sa-15": "IPMAT Indore 2022",
+                "ind22-mc-23": "IPMAT Indore 2022"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Averages",
+                  "qtype": "mixed",
+                  "count": 9,
+                  "questionIds": [
+                    "ind19-sa-17",
+                    "roh20-qa-14",
+                    "roh20-qa-15",
+                    "roh20-qa-17",
+                    "roh20-qa-18",
+                    "roh20-qa-19",
+                    "ind21-sa-06",
+                    "ind22-sa-15",
+                    "ind22-mc-23"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-simple-compound-interest",
+              "kind": "practice",
+              "title": "Simple & Compound Interest — 10 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Simple & Compound Interest",
+              "durationMin": 15,
+              "questionCount": 10,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Indore 2019 (1) · IPMAT Rohtak 2020 (2) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (2) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019, IPMAT Indore 2019, IPMAT Rohtak 2020, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+              "sourceByQuestion": {
+                "roh19-qa-02": "IPMAT Rohtak 2019",
+                "ind19-mc-21": "IPMAT Indore 2019",
+                "roh20-qa-01": "IPMAT Rohtak 2020",
+                "roh20-qa-02": "IPMAT Rohtak 2020",
+                "ind23-sa-13": "IPMAT Indore 2023",
+                "ind23-mc-23": "IPMAT Indore 2023",
+                "ind24-sa-05": "IPMAT Indore 2024",
+                "ind24-mc-38": "IPMAT Indore 2024",
+                "ind25-mc-28": "IPMAT Indore 2025",
+                "ind26-sa-05": "IPMAT Indore 2026"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Simple & Compound Interest",
+                  "qtype": "mixed",
+                  "count": 10,
+                  "questionIds": [
+                    "roh19-qa-02",
+                    "ind19-mc-21",
+                    "roh20-qa-01",
+                    "roh20-qa-02",
+                    "ind23-sa-13",
+                    "ind23-mc-23",
+                    "ind24-sa-05",
+                    "ind24-mc-38",
+                    "ind25-mc-28",
+                    "ind26-sa-05"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-speed-time-distance",
+              "kind": "practice",
+              "title": "Speed, Time & Distance — 15 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Speed, Time & Distance",
+              "durationMin": 22,
+              "questionCount": 15,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2) · IPMAT Indore 2019 (1) · IPMAT Rohtak 2020 (2) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2022 (2) · IPMAT Indore 2023 (2) · IPMAT Indore 2024 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (2).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019, IPMAT Indore 2019, IPMAT Rohtak 2020, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2022, IPMAT Indore 2023, IPMAT Indore 2024, IPMAT Indore 2025, IPMAT Indore 2026",
+              "sourceByQuestion": {
+                "roh19-qa-04": "IPMAT Rohtak 2019",
+                "roh19-qa-28": "IPMAT Rohtak 2019",
+                "ind19-mc-52": "IPMAT Indore 2019",
+                "roh20-qa-06": "IPMAT Rohtak 2020",
+                "roh20-qa-07": "IPMAT Rohtak 2020",
+                "ind20-sa-09": "IPMAT Indore 2020",
+                "ind21-mc-22": "IPMAT Indore 2021",
+                "ind22-sa-03": "IPMAT Indore 2022",
+                "ind22-mc-29": "IPMAT Indore 2022",
+                "ind23-sa-01": "IPMAT Indore 2023",
+                "ind23-mc-30": "IPMAT Indore 2023",
+                "ind24-mc-30": "IPMAT Indore 2024",
+                "ind25-mc-32": "IPMAT Indore 2025",
+                "ind26-sa-15": "IPMAT Indore 2026",
+                "ind26-mc-23": "IPMAT Indore 2026"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Speed, Time & Distance",
+                  "qtype": "mixed",
+                  "count": 15,
+                  "questionIds": [
+                    "roh19-qa-04",
+                    "roh19-qa-28",
+                    "ind19-mc-52",
+                    "roh20-qa-06",
+                    "roh20-qa-07",
+                    "ind20-sa-09",
+                    "ind21-mc-22",
+                    "ind22-sa-03",
+                    "ind22-mc-29",
+                    "ind23-sa-01",
+                    "ind23-mc-30",
+                    "ind24-mc-30",
+                    "ind25-mc-32",
+                    "ind26-sa-15",
+                    "ind26-mc-23"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-time-work-pipes",
+              "kind": "practice",
+              "title": "Time, Work & Pipes — 7 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Time, Work & Pipes",
+              "durationMin": 10,
+              "questionCount": 7,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2) · IPMAT Indore 2020 (1) · IPMAT Indore 2021 (1) · IPMAT Indore 2023 (1) · IPMAT Indore 2025 (1) · IPMAT Indore 2026 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019, IPMAT Indore 2020, IPMAT Indore 2021, IPMAT Indore 2023, IPMAT Indore 2025, IPMAT Indore 2026",
+              "sourceByQuestion": {
+                "roh19-qa-17": "IPMAT Rohtak 2019",
+                "roh19-qa-27": "IPMAT Rohtak 2019",
+                "ind20-mc-20": "IPMAT Indore 2020",
+                "ind21-sa-05": "IPMAT Indore 2021",
+                "ind23-sa-11": "IPMAT Indore 2023",
+                "ind25-sa-01": "IPMAT Indore 2025",
+                "ind26-mc-26": "IPMAT Indore 2026"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Time, Work & Pipes",
+                  "qtype": "mixed",
+                  "count": 7,
+                  "questionIds": [
+                    "roh19-qa-17",
+                    "roh19-qa-27",
+                    "ind20-mc-20",
+                    "ind21-sa-05",
+                    "ind23-sa-11",
+                    "ind25-sa-01",
+                    "ind26-mc-26"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-mixtures-alligation",
+              "kind": "practice",
+              "title": "Mixtures & Alligation — 1 previous-year question",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Mixtures & Alligation",
+              "durationMin": 10,
+              "questionCount": 1,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019",
+              "sourceByQuestion": {
+                "roh19-qa-01": "IPMAT Rohtak 2019"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Mixtures & Alligation",
+                  "qtype": "mixed",
+                  "count": 1,
+                  "questionIds": [
+                    "roh19-qa-01"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-hcf-lcm-number-properties",
+              "kind": "practice",
+              "title": "HCF, LCM & Number Properties — 1 previous-year question",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "HCF, LCM & Number Properties",
+              "durationMin": 10,
+              "questionCount": 1,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019",
+              "sourceByQuestion": {
+                "roh19-qa-31": "IPMAT Rohtak 2019"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "HCF, LCM & Number Properties",
+                  "qtype": "mixed",
+                  "count": 1,
+                  "questionIds": [
+                    "roh19-qa-31"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "topic-mock-arith-clocks-calendar",
+              "kind": "practice",
+              "title": "Clocks & Calendar — 2 previous-year questions",
+              "subject": "QA",
+              "category": "QA",
+              "subcategory": "Arithmetic",
+              "subtopicGroup": "Clocks & Calendar",
+              "durationMin": 10,
+              "questionCount": 2,
+              "correct": 4,
+              "negative": 0,
+              "negativeSA": 0,
+              "locked": false,
+              "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (2).",
+              "difficulty": "Previous year · as asked",
+              "sources": "IPMAT Rohtak 2019",
+              "sourceByQuestion": {
+                "roh19-lr-11": "IPMAT Rohtak 2019",
+                "roh19-lr-25": "IPMAT Rohtak 2019"
+              },
+              "sections": [
+                {
+                  "key": "main",
+                  "short": "QA",
+                  "label": "Clocks & Calendar",
+                  "qtype": "mixed",
+                  "count": 2,
+                  "questionIds": [
+                    "roh19-lr-11",
+                    "roh19-lr-25"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "group": "Arithmetic",
           "blurb": "Percentages, ratio, averages, interest, time-work and speed",
           "items": [

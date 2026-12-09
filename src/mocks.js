@@ -212,6 +212,10 @@ window.initOrbitMocks = function (deps) {
       kind: 'practice',
       exam: 'Topic practice',
       title: set.title,
+      // Topic mocks are previous-year questions, and a student is entitled to
+      // know which paper each one came from WHILE solving it, not only from the
+      // card. Carried through to the question screen as a small badge.
+      sourceByQuestion: set.sourceByQuestion || null,
       subtitle: set.subtitle || '',
       difficulty: 'Practice',
       durationMin: dur,
@@ -867,6 +871,9 @@ window.initOrbitMocks = function (deps) {
     card.append(top);
     card.append(h('h4', 'mx-pc-title', set.title));
     if (set.subtitle) card.append(h('p', 'mx-sub', set.subtitle));
+    // Topic mocks draw on specific papers; name them on the card so the set can
+    // be judged before it is opened. Other practice sets have no `sources`.
+    if (set.sources) card.append(h('p', 'mx-pc-sources', set.sources));
     const row = h('div', 'mx-row');
     row.append(btn('Start paper', 'solid-button', () => onStart(set)));
     card.append(row);
@@ -1485,6 +1492,13 @@ window.initOrbitMocks = function (deps) {
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
+    // The paper this question was actually asked in. Only topic mocks carry it,
+    // so every other practice paper and every mock is unchanged.
+    // `paper` is the argument (a practice paper is rebuilt by value on resume),
+    // and `item.id` is the bank id -- `q.id` is not guaranteed to be on it.
+    const source = paper && paper.sourceByQuestion
+      ? paper.sourceByQuestion[item.id] : null;
+    if (source) qbox.append(h('p', 'question-source', source));
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a
@@ -2252,6 +2266,11 @@ window.initOrbitMocks = function (deps) {
       }
 
       const qBox = h('div', 'mx-rev-qbox');
+      // Same provenance line as the exam screen, so a student reviewing a topic
+      // mock can still see which paper each question came from.
+      const revSource = paper && paper.sourceByQuestion
+        ? paper.sourceByQuestion[item.id] : null;
+      if (revSource) qBox.append(h('p', 'question-source', revSource));
       qBox.append(h('p', 'mx-rev-prompt', item.q.prompt));
       revScroll.append(qBox);
 

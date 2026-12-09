@@ -504,6 +504,10 @@
     top.append(element('span', 'practice-set-meta', set.questionCount + 'q · ' + set.durationMin + 'm'));
     card.append(top, element('strong', 'practice-set-title', set.title || group.title));
     if (set.group && set.kind === 'sectional') card.append(element('span', 'practice-set-sub', set.group));
+    // For a topic mock, name the papers it draws on directly on the card, so a
+    // student can see the set is Indore 2019-2026 and Rohtak 2019/2020 before
+    // opening it.
+    if (set.sources) card.append(element('span', 'practice-set-sources', set.sources));
     card.addEventListener('click', () => onOpen(group, set));
     return card;
   }
@@ -563,6 +567,13 @@
       const q = questions[index];
       counter.textContent = label + ' · Question ' + (index + 1) + ' of ' + questions.length;
       card.replaceChildren();
+      // Previous-year questions carry the paper they were asked in. It sits
+      // above the question so it reads as provenance, not as question text,
+      // and it is a plain badge -- no motion, because this is a solving screen.
+      if (q.source) {
+        const src = element('p', 'question-source', q.source);
+        card.append(src);
+      }
       if (q.passage) card.append(element('p', '', q.passage));
       card.append(element('h3', '', q.question));
       const feedback = element('div', 'answer-feedback');

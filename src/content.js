@@ -20,10 +20,14 @@
   // Practice sets are the 10-question topic drills. They are timed practice
   // papers in mock-data.js, so hand them to the practice runner in the same
   // question shape it already understands.
-  function toEntry(qid) {
+  // `source` is the paper a previous-year question was asked in ("IPMAT
+  // Indore 2023"). It is looked up from the set, not the bank, because the same
+  // question text could sit in more than one paper and the set is what decides.
+  function toEntry(qid, source) {
     var q = bank[qid];
     if (!q) return null;
     return {
+      source: source || '',
       question: q.prompt,
       options: q.options || [],
       answer: q.answer,
@@ -39,9 +43,10 @@
   // One practice set: a sectional paper or a drill, flattened into the question
   // shape the practice runner already understands.
   function entriesOf(set) {
+    var sources = set.sourceByQuestion || {};
     return (set.sections || []).reduce(function (out, s) {
       (s.questionIds || []).forEach(function (qid) {
-        var entry = toEntry(qid);
+        var entry = toEntry(qid, sources[qid]);
         if (entry) out.push(entry);
       });
       return out;
@@ -70,6 +75,8 @@
             durationMin: set.durationMin,
             note: set.note,
             group: set.subtopicGroup,
+            sources: set.sources || '',
+            sourceByQuestion: set.sourceByQuestion || null,
             entries: entriesOf(set)
           };
         })

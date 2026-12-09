@@ -471,6 +471,13 @@ body.formulas-open { overflow: hidden; }
 .practice-set-meta{font-size:0.5rem;color:#a0a894;font-variant-numeric:tabular-nums}
 .practice-set-title{font-size:0.8125rem;line-height:1.35;font-weight:600;color:#3c4f41}
 .practice-set-sub{font-size:0.5625rem;color:#98a28a}
+/* Topic Mocks: the paper a previous-year question was actually asked in.
+   Sits above the question so it reads as a provenance line, not as part of
+   the question. Sage/lime on paper, matching the rest of the shelf. */
+.question-source{display:inline-flex;align-items:center;gap:0.3125rem;font-size:0.5625rem;font-weight:700;letter-spacing:0.06rem;text-transform:uppercase;color:#5f7350;background:#eef2e2;border:0.0625rem solid #e0e7d5;border-radius:62.4375rem;padding:0.1875rem 0.5rem;margin-bottom:0.5rem;font-variant-numeric:tabular-nums}
+.question-source .icon{width:0.625rem;height:0.625rem;opacity:.65}
+.practice-set-sources{font-size:0.5625rem;color:#98a28a;line-height:1.5}
+.mx-pc-sources{font-size:0.5625rem;line-height:1.5;color:#8e9a80;margin-top:0.25rem}
 
 /* --- Mock: sectional section cards ------------------------------------- */
 .mx-card-section{grid-column:1/-1;background:linear-gradient(150deg,#fbfcf5 60%,#f0f3e4 100%)}
