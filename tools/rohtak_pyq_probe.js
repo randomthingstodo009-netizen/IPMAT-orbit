@@ -142,6 +142,35 @@ for (const p of PAPERS) {
 check(problems.length === 0, 'every Rohtak question is answerable and clean',
   problems.slice(0, 6).join('; ') + (problems.length > 6 ? ' +' + (problems.length - 6) : ''));
 
+console.log('\n4b. No question is asked twice, and the counts agree with the prose');
+for (const p of PAPERS) {
+  const ids = p.sections.flatMap(s => s.questionIds);
+  // The same question twice in one paper is the easiest defect to introduce
+  // while "recovering" a missing item, and the easiest to miss: both copies
+  // work, both are explained, and the paper simply counts one question twice.
+  const stem = q => String(BANK[q].prompt || '').split('\n\n').pop().trim().toLowerCase();
+  const seen = new Map();
+  const dupes = [];
+  for (const q of ids) {
+    const k = stem(q);
+    if (seen.has(k)) dupes.push(seen.get(k) + ' = ' + q);
+    else seen.set(k, q);
+  }
+  check(dupes.length === 0, p.id + ': no question is asked twice', dupes.join('; '));
+
+  // The card's subtitle and the section counts are read by different code, so
+  // a hand edit to one leaves the other saying something else.
+  const total = ids.length;
+  const m = String(p.subtitle || '').match(/(\d+) of (\d+) questions/);
+  if (m) {
+    check(Number(m[1]) === total,
+      p.id + ': the subtitle count matches the questions carried',
+      m[1] + ' vs ' + total);
+  }
+  const sectionSum = p.sections.reduce((n, s) => n + s.questionIds.length, 0);
+  check(sectionSum === total, p.id + ': section sums agree', sectionSum + ' vs ' + total);
+}
+
 console.log('\n5. The shelf renders and the void chip is visible in the runner');
 const vc = new VirtualConsole();
 const pageErrors = [];

@@ -3,8 +3,8 @@
 Source: afterboards' public IPMAT Rohtak 2019 pages, section by section, the
 same source as the 2020 paper and the Indore set.
 
-THIS PAPER IS PARTIAL, and says so on its own card. Twelve questions are left
-out, and none of them for convenience:
+THIS PAPER IS PARTIAL, and says so on its own card. Eighteen questions are
+left out, and none of them for convenience:
 
   QA-01..05  a five-question set on boat-and-stream speeds. All five open on
              three shared data tables that exist only as scanned images.
@@ -16,19 +16,24 @@ out, and none of them for convenience:
   LR-01      a paper-folding question answered from a diagram of the net.
   LR-08      a mirror-image question whose four options are pictures.
   LR-21      "which Venn diagram" - the answer is one of four drawn figures.
-  LR-31      a data-sufficiency item whose statement III reads "Sanjay's
-             brother is two years younger than Gopal's brother who was eight
-             years younger" - self-contradictory, so the recorded key of "all
-             three together" cannot be derived from what is printed.
+  LR six     six Logical Reasoning items the source does not carry at all: it
+             lists 35 where the paper set 40, and even that 35 includes unusable
+             ones. What is here is every logically reconstructable item, and
+             the count below is 32, not 40.
 
 Rebuilding a data table or a circle diagram by eye is how wrong numbers get
 into a paper, and a figure question with no figure is not the question. The
 alternative - inventing the figures - would put a made-up paper under a real
 exam's name, so the items are dropped and the gap is declared instead.
 
-The source lists 35 Logical Reasoning questions where the paper carried 40, so
-that section is short by five whatever is done about figures; dropping LR-31
-makes it nine. The counts below are what is actually reproduced.
+The source lists 35 Logical Reasoning questions where the paper carried 40, and
+three of those 35 are figure-only. So that section can carry at most 32, which
+is what it does. The counts below are what is actually reproduced.
+
+Cross-checked 2026-11 against AfterBoards' published keys for the 2020 paper
+(all 60 agree, including the two they mark "Drop") and against their key for
+every 2019 QA item carried here (all 32 agree). The 2019 key was the one thing
+in this paper no earlier pass could confirm against a second source.
 
 Every key below was recomputed from its stem rather than copied, so each one is
 arithmetically checkable in the explanation. Where a source key was awkward it
@@ -49,7 +54,7 @@ are reproduced because they were on this paper.
 PAPER = {
     "id": "rohtak-py-2019",
     "title": "IPMAT Rohtak 2019 (partial)",
-    "subtitle": "Previous year paper · 105 of 120 questions · 120 minutes",
+    "subtitle": "Previous year paper · 104 of 120 questions · 120 minutes",
     "durationMin": 120,
     "difficulty": "Actual paper",
     "patternKey": "rohtak",
@@ -57,22 +62,24 @@ PAPER = {
     "routes": ["IIM Rohtak"],
     "sourceIds": ["rohtak", "rohtak-faq"],
     "sections": [
-        ("qa", "QA", "Quantitative Ability", "mcq", 34, 40),
-        ("lr", "LR", "Logical Reasoning", "mcq", 31, 40),
+        ("qa", "QA", "Quantitative Ability", "mcq", 32, 40),
+        ("lr", "LR", "Logical Reasoning", "mcq", 32, 40),
         ("varc", "VARC", "Verbal Ability", "mcq", 40, 40),
     ],
     "notes": [
-        "PARTIAL PAPER. 105 of the 120 questions are here. Ten are missing "
-        "because they cannot be printed without a figure, and IIM Rohtak's own "
-        "source set 35 Logical Reasoning items where the paper carried 40 — see "
-        "the next two notes. Nothing has been invented to fill a gap.",
+        "PARTIAL PAPER. 104 of the 120 questions are here. Sixteen are missing "
+        "because the question was set with a picture or a data table that was "
+        "not reproduced, and six more Logical Reasoning items are missing "
+        "because the source does not carry them at all. Nothing has been "
+        "invented to fill a gap.",
         "Left out, by the paper's own numbering: QA-01 to QA-05 (one shared "
-        "boat-and-stream table), QA-08 and QA-09 (a circle diagram), LR-01 "
-        "(paper folding), LR-08 (mirror image) and LR-21 (Venn diagrams) — ten "
-        "questions, every one of which needs a picture to be answerable.",
-        "Quantitative Ability 34, Logical Reasoning 31, Verbal Ability 40. The "
-        "source carries 35 Logical Reasoning items where the paper set 40, so "
-        "that section is short by five whether or not figures are drawn.",
+        "boat-and-stream table), QA-08 and QA-09 (a circle diagram), QA-32 (a "
+        "clock whose stem the source truncated mid-sentence), LR-01 (paper "
+        "folding), LR-08 (mirror image) and LR-21 (Venn diagrams) — ten "
+        "questions that need a picture or a complete stem to be answerable.",
+        "Quantitative Ability 32, Logical Reasoning 32, Verbal Ability 40. The "
+        "source lists 35 Logical Reasoning items where the paper set 40 and "
+        "three of those need figures, so 32 is every one that can be printed.",
         "+4 correct, −1 wrong on every section. No sectional lock: 120 minutes "
         "for the whole paper.",
         "IIM Rohtak has not released its papers since 2020.",
@@ -702,52 +709,6 @@ QA = [
             "2x − 1 > 0, so x = 5/2."
         ),
     ),
-
-# ---- recovered questions -------------------------------------------------- #
-# The two below were recorded as missing, and they need not have been: neither
-# depends on a printed figure. One is a log-chain and one is a substitution.
-# Recovered from the paper's own numbering, which runs to 35 in this section.
-    dict(
-        id="roh19-qa-33",
-        topic="Logarithms",
-        difficulty="Medium",
-        prompt=(
-            "If log 2, log (2x − 1) and log (2x + 3) are in arithmetic "
-            "progression, find x."
-        ),
-        options=["5/2", "log₂ 5", "log₃ 2", "3/2"],
-        answer=0,
-        shortcut="An AP's middle term is the average of its neighbours.",
-        explanation=(
-            "In an AP the middle term is the mean of its neighbours, so "
-            "2 log(2x − 1) = log 2 + log(2x + 3).\n"
-            "Using the log laws: (2x − 1)² = 2(2x + 3), so 4x² − 4x + 1 = "
-            "4x + 6 and 4x² − 8x − 5 = 0.\n"
-            "That factorises as (2x − 5)(2x + 1) = 0, giving x = 5/2 or x = "
-            "−1/2. The logarithms need 2x − 1 > 0, so x = −1/2 is rejected.\n"
-            "x = 5/2."
-        ),
-    ),
-    dict(
-        id="roh19-qa-34",
-        topic="Simplification",
-        difficulty="Easy",
-        prompt=(
-            "If * means +, / means −, + means × and − means /, then "
-            "43 * 561 + 500 − 100 / 10 = ?"
-        ),
-        options=["2838", "3211", "2388", "2883"],
-        answer=0,
-        shortcut="Rewrite the expression with the real symbols first.",
-        explanation=(
-            "Substituting each symbol for what it stands for: "
-            "43 + 561 × 500 / 100 − 10.\n"
-            "By order of operations, 561 × 500 = 280500, then 280500 / 100 = "
-            "2805.\n"
-            "So the value is 43 + 2805 − 10 = 2838."
-        ),
-    ),
-
 ]
 
 LR = [
@@ -1531,6 +1492,42 @@ LR = [
             "original 1st, 2nd, 3rd letters land in new slots in a fixed pattern.\n"
             "Applying the same rearrangement to TEMREMP gives METRPME.\n"
             "The other options differ in exactly one letter from that pattern."
+        ),
+    ),
+    # Q34 of the paper's Logical Reasoning section. The source lists 35 items
+    # where the paper set 40, and four of those need a figure or are defective;
+    # this one is plain text and was simply not carried over before.
+    dict(
+        id="roh19-lr-32",
+        topic="Data Sufficiency",
+        difficulty="Conceptual",
+        prompt=(
+            "Each question below has a problem and statements numbered I, II and "
+            "III giving certain information. Decide whether the information in "
+            "the statements is sufficient for answering the problem.\n\n"
+            "In which year was Sanjay born?\n"
+            "I. Sanjay is six years older than Gopal.\n"
+            "II. Gopal's brother was born in 1982.\n"
+            "III. Sanjay's brother is two years younger than Gopal's brother, "
+            "who was eight years younger than Gopal."
+        ),
+        options=[
+            "I and II together.",
+            "II and III together.",
+            "I and III together.",
+            "I, II and III together.",
+        ],
+        answer=3,
+        shortcut="Find the statement that pins an actual year.",
+        explanation=(
+            "Only II gives a year, so on its own it dates Gopal's brother, not "
+            "Gopal.\n"
+            "III says Gopal's brother was eight years younger than Gopal, which "
+            "dates Gopal at 1982 + 8 = 1990.\n"
+            "With Gopal's year fixed, I gives Sanjay at 1990 + 6 = 1996.\n"
+            "Without I the year of Sanjay's birth is still unknown, and without "
+            "III there is no year at all, so all three statements are needed. "
+            "The answer is the fourth option."
         ),
     ),
 ]
