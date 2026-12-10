@@ -595,6 +595,112 @@ IDIOM_MATCH_SPEC = {
 }
 
 
+# ---- JIPMAT 2025 ---------------------------------------------------------
+# The bar chart behind LR-27 to LR-29. The chart prints two bars per city and
+# no numbers, and its labels name Kolkata, Delhi, Mumbai, Chennai and Bengaluru
+# in that order. The five pairs below are the counts every published solution
+# works from, and they reproduce all three keys: the 73.91% ratio, the 950
+# difference and the 18% share of Delhi.
+STUDENTS_2025 = [
+    ("Kolkata", 3250, 2250),
+    ("Delhi", 2500, 2000),
+    ("Mumbai", 3000, 1750),
+    ("Chennai", 2250, 1250),
+    ("Bengaluru", 3000, 2000),
+]
+STUDENTS_SPEC = {
+    "columns": ["City", "Appeared", "Qualified"],
+    "rows": [[c, a, q] for c, a, q in STUDENTS_2025],
+    "alt": ("Table of students who appeared and qualified at a management "
+            "entrance exam, by city: Kolkata 3250 and 2250, Delhi 2500 and "
+            "2000, Mumbai 3000 and 1750, Chennai 2250 and 1250, and Bengaluru "
+            "3000 and 2000."),
+    "caption": ("Students who appeared and qualified at a management entrance "
+                "exam, by city."),
+}
+
+# The expenditure pie behind LR-30 and LR-31. NTA did not print the chart's
+# degree labels in the response sheet, so the sectors below are read back from
+# the paper's own working: LR-30's 11 : 23 is 39.6° : 82.8°, and LR-31's ₹13,282
+# is 104.4° of the ₹45,800 total, which is 36° + 68.4°, entertainment and
+# shopping. The six degrees close at exactly 360, which is what makes them the
+# chart rather than a fit to one key.
+#
+# LR-31's stem says "loan EMI" where the chart and its own solution read
+# shopping. Loan EMI is 54°, and 54 + 36 would be ₹11,450, which is not offered;
+# the paper's key follows the chart. The question's working says so.
+EXPENDITURE_2025 = [
+    ("Loan EMI", 54.0),
+    ("Shopping", 68.4),
+    ("Groceries", 82.8),
+    ("Commuting", 79.2),
+    ("Entertainment", 36.0),
+    ("Medicines", 39.6),
+]
+EXPENDITURE_SPEC = {
+    "total": 360,
+    "unit": "degrees",
+    "sectors": [{"label": n, "value": v} for n, v in EXPENDITURE_2025],
+    "alt": ("Pie chart of a family's monthly expenditure in degrees: loan EMI "
+            "54, shopping 68.4, groceries 82.8, commuting 79.2, entertainment 36 "
+            "and medicines 39.6, out of 360 degrees."),
+    "caption": ("Degree-wise break-up of the expenditure of a family in a "
+                "month, on a total of 45,800 rupees."),
+}
+
+FIGURES_2025 = {}
+for _qid in ("jip25-lr-27", "jip25-lr-28", "jip25-lr-29"):
+    FIGURES_2025[_qid] = _table(STUDENTS_SPEC)
+for _qid in ("jip25-lr-30", "jip25-lr-31"):
+    FIGURES_2025[_qid] = _pie(EXPENDITURE_SPEC)
+
+# JIPMAT 2026 printed its three data sets as tables the response sheet did not
+# carry; the source rebuilt them from candidates' accounts of the paper. They are
+# drawn here for the same reason the 2025 chart is: a student answering LR-25 to
+# LR-33 needs the numbers in front of them, and the working beside each question
+# re-derives the paper's own key from them.
+STEEL_SPEC = {
+    "columns": ["Year", "Production (million tonnes)"],
+    "rows": [[str(y), str(v)] for y, v in
+             [(2017, 238), (2018, 267), (2019, 301), (2020, 346),
+              (2021, 382), (2022, 393), (2023, 438), (2024, 471)]],
+    "alt": ("Table of steel production by year, 2017 to 2024: 238, 267, 301, "
+            "346, 382, 393, 438 and 471 million tonnes."),
+    "caption": "Steel production, 2017 to 2024.",
+}
+BOWLER_SPEC = {
+    "columns": ["Country", "Test wickets", "Test runs", "ODI wickets", "ODI runs"],
+    "rows": [["P", "17", "523", "18", "594"],
+             ["Q", "22", "704", "20", "392"],
+             ["R", "19", "627", "23", "575"],
+             ["S", "16", "496", "17", "408"],
+             ["T", "21", "693", "17", "560"],
+             ["U", "18", "573", "12", "360"],
+             ["Total", "113", "3616", "107", "2889"]],
+    "alt": ("Table of one bowler's Test and ODI figures against six countries, "
+            "P to U, with wickets and runs conceded and totals of 113 for 3616 "
+            "in Tests and 107 for 2889 in one-day matches."),
+    "caption": "One bowler's figures against six countries, in Tests and ODIs.",
+}
+BUSINESS_SPEC = {
+    "columns": ["Year", "X", "Y", "Z"],
+    "rows": [["2017", "173", "191", "150"],
+             ["2018", "163", "187", "190"],
+             ["2019", "247", "263", "249"]],
+    "alt": ("Table of the expenditure of three businessmen, X, Y and Z, in "
+            "thousands of rupees: 173, 191 and 150 in 2017, 163, 187 and 190 "
+            "in 2018, and 247, 263 and 249 in 2019."),
+    "caption": "Expenditure of three businessmen, in rupees ten thousand.",
+}
+
+FIGURES_2026 = {}
+for _qid in ("jip26-lr-25", "jip26-lr-26", "jip26-lr-27"):
+    FIGURES_2026[_qid] = _table(STEEL_SPEC)
+for _qid in ("jip26-lr-28", "jip26-lr-29", "jip26-lr-30"):
+    FIGURES_2026[_qid] = _table(BOWLER_SPEC)
+for _qid in ("jip26-lr-31", "jip26-lr-32", "jip26-lr-33"):
+    FIGURES_2026[_qid] = _table(BUSINESS_SPEC)
+
 FIGURES_2024 = {}
 for _qid in ("jip24-lr-18", "jip24-lr-19", "jip24-lr-20"):
     FIGURES_2024[_qid] = _table(FAMILY_SPEC)

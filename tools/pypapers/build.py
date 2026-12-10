@@ -71,8 +71,20 @@ def check_text(where: str, text: str, problems: list) -> None:
         problems.append(f"{where}: markup {hit.group(0)!r} would render literally")
 
 
-from figures import FIGURES, FIGURES_2021, FIGURES_2023, FIGURES_2024  # noqa: E402
+from figures import (FIGURES, FIGURES_2021, FIGURES_2023, FIGURES_2024, FIGURES_2026,  # noqa: E402
+                        FIGURES_2025)
 
+
+# A real paper sometimes reuses one of its own earlier questions, and the honest
+# thing is to print the paper as it was set.  JIPMAT 2026 carried its power-of-two
+# divisibility question over from 2025 word for word, so the two papers genuinely
+# share it; the audit reads this map and does not report a declared carry-over as
+# a cross-paper repeat.  Every entry is named by id with the reason.
+CARRIED_OVER = {
+    "jip25-qa-06": "JIPMAT 2026 repeated this question from the 2025 paper, "
+                   "word for word and option for option",
+    "jip26-qa-01": "the same question, printed again in JIPMAT 2026",
+}
 
 # Questions where the paper itself prints the same option twice. Reproducing it
 # is the point: a candidate sitting this paper saw four options with two
@@ -136,7 +148,9 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
     # Each paper keeps its own map, so adding a year means adding a map rather
     # than editing a shared one.
     figure = (FIGURES.get(raw["id"]) or FIGURES_2021.get(raw["id"])
-              or FIGURES_2023.get(raw["id"]) or FIGURES_2024.get(raw["id"]))
+              or FIGURES_2023.get(raw["id"]) or FIGURES_2024.get(raw["id"])
+              or FIGURES_2025.get(raw["id"])
+              or FIGURES_2026.get(raw["id"]))
     if isinstance(figure, list):
         item["figures"] = [{"kind": f["kind"], "spec": f["spec"],
                             "caption": f.get("caption")} for f in figure]

@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,6 +109,19 @@ def main() -> int:
                  "jip24-lr-27", "jip24-lr-28",
                  "jip24-lr-25", "jip24-lr-30"}
     expected |= {"jip24-lr-05", "jip24-va-29", "jip24-va-31", "jip24-va-33"}
+    # JIPMAT 2025 prints two exhibits over five questions: the students-appeared
+    # and -qualified bar chart behind LR-27 to LR-29, drawn as the table of the
+    # five cities' two counts, and the expenditure pie chart behind LR-30 and
+    # LR-31, drawn from its six degrees.
+    expected |= {"jip25-lr-27", "jip25-lr-28", "jip25-lr-29",
+                 "jip25-lr-30", "jip25-lr-31"}
+    # JIPMAT 2026 prints three data sets the response sheet left out: the steel
+    # production series, the bowler's Test and ODI figures, and the three
+    # businessmen's expenditure. They are drawn as tables, and every one of the
+    # nine questions that hangs off them re-derives its key below.
+    expected |= {"jip26-lr-25", "jip26-lr-26", "jip26-lr-27",
+                 "jip26-lr-28", "jip26-lr-29", "jip26-lr-30",
+                 "jip26-lr-31", "jip26-lr-32", "jip26-lr-33"}
     check(set(figures) == expected,
           "exactly the questions that cannot be answered from words carry a figure",
           ", ".join(sorted(set(figures) ^ expected)) or "")
@@ -179,10 +193,21 @@ def main() -> int:
     def at(qid, pct):
         return pct * headcount_of(qid) / 100
 
+    def plain(text):
+        """A key and a re-derivation compared as numbers, not as typography.
+
+        The papers print ₹13,282 with a space and a comma, or 18% with a sign,
+        and the arithmetic here produces 13282 and 18. Stripping the currency
+        sign, the thousands separator, the per-cent sign and the spacing is the
+        whole of the comparison: nothing else about the option is ignored."""
+        return (str(text).replace("₹", "").replace("%", "")
+                .replace(",", "").replace(" ", "").strip())
+
     def same(qid, value, what, tol=0):
         expected = keyed(bank, qid)
-        got = value if isinstance(value, int) else round(value, 6)
-        ok = str(got) == expected or (tol and abs(float(expected) - float(got)) <= tol)
+        got = value if isinstance(value, (int, str)) else round(value, 6)
+        ok = (plain(got) == plain(expected)
+              or (tol and abs(float(plain(expected)) - float(plain(got))) <= tol))
         check(ok, f"{qid}: {what} gives the option the paper keys",
               f"figure {got} vs key {expected}")
 
@@ -344,6 +369,97 @@ def main() -> int:
     check(str(chain[0] // 3) == keyed(bank, "jip22-lr-29"),
           "a third of 66 is the option the paper keys")
 
+    print("\n10. The JIPMAT 2025 exhibits agree with their own keys")
+    # The bar chart behind LR-27 to LR-29, read as the ten counts it prints, and
+    # the pie chart behind LR-30 and LR-31, read from its six degrees.
+    from pypapers.figures import STUDENTS_2025, EXPENDITURE_2025
+
+    appeared = {c: a for c, a, _q in STUDENTS_2025}
+    qualified = {c: q for c, _a, q in STUDENTS_2025}
+    check(sum(appeared.values()) == 14000 and sum(qualified.values()) == 9250,
+          "the five cities hold the chart's 14000 appeared and 9250 qualified",
+          f"{sum(appeared.values())} and {sum(qualified.values())}")
+    kd_q = (qualified["Kolkata"] + qualified["Delhi"]) / 2
+    kd_a = (appeared["Kolkata"] + appeared["Delhi"]) / 2
+    same("jip25-lr-27", round(kd_q / kd_a * 100, 2), "qualified against appeared, Kolkata and Delhi")
+    same("jip25-lr-28",
+         round(sum(appeared.values()) / 5 - sum(qualified.values()) / 5),
+         "the gap between the two five-city averages")
+    same("jip25-lr-29", round(appeared["Delhi"] / sum(appeared.values()) * 100),
+         "Delhi's share of the appeared total")
+
+    degrees = {name: deg for name, deg in EXPENDITURE_2025}
+    check(sum(degrees.values()) == 360, "the six degrees close at 360",
+          str(sum(degrees.values())))
+    total = 45800
+    # Tenths of a degree, so the ratio is exact integer arithmetic.
+    tens = {name: round(deg * 10) for name, deg in degrees.items()}
+    ratio = Fraction(tens["Medicines"], tens["Groceries"])
+    same("jip25-lr-30", f"{ratio.numerator}:{ratio.denominator}",
+         "medicines against groceries, as the chart's ratio")
+    same("jip25-lr-31",
+         round((degrees["Entertainment"] + degrees["Shopping"]) / 360 * total),
+         "entertainment and shopping against the 45800 total")
+    check(round((degrees["Entertainment"] + degrees["Loan EMI"]) / 360 * total)
+          != 13282,
+          "the stem's own pairing would not give the key, which is why the key "
+          "follows the chart")
+
+    print("\n11. The JIPMAT 2026 exhibits agree with their own keys")
+    from pypapers.figures import STEEL_SPEC, BOWLER_SPEC, BUSINESS_SPEC
+
+    steel = {int(year): int(value) for year, value in STEEL_SPEC["rows"]}
+    years = sorted(steel)
+    average = sum(steel.values()) / len(years)
+    # The four options are spelled out in words, so the count is spelled too.
+    WORDS = {2: "Two", 3: "Three", 4: "Four", 5: "Five"}
+    above = sum(1 for y in years if steel[y] > average)
+    same("jip26-lr-25", WORDS.get(above, str(above)),
+         "the years above the eight-year average")
+    changes = [abs((steel[b] - steel[a]) / steel[a]) for a, b in zip(years, years[1:])]
+    small = changes.index(min(changes))
+    # The answer options name pairs, so compare the pair itself.
+    choice = keyed(bank, "jip26-lr-26")
+    check(choice == f"From {years[small]} to {years[small + 1]}",
+          "jip26-lr-26: the smallest change is the pair the paper keys",
+          f"{years[small]}->{years[small + 1]} vs {choice}")
+    same("jip26-lr-27",
+         round((steel[2023] - steel[2022]) / (steel[2021] - steel[2020]), 2),
+         "2023's rise against 2021's rise")
+
+    bowlers = {row[0]: [int(x) for x in row[1:]] for row in BOWLER_SPEC["rows"]}
+    check(bowlers["Total"] == [113, 3616, 107, 2889],
+          "the bowler's two column totals are the sum of the six rows",
+          str(bowlers["Total"]))
+    for country in "PQRSTU":
+        test_w, test_r, odi_w, odi_r = bowlers[country]
+        check(test_r > test_w and odi_r > odi_w,
+              f"{country}: runs conceded exceed wickets taken in both forms")
+    same("jip26-lr-30",
+         round(bowlers["Total"][1] / bowlers["Total"][0]
+               - bowlers["Total"][3] / bowlers["Total"][2]),
+         "the two forms' runs per wicket")
+    best = min("PQRSTU", key=lambda c: bowlers[c][3] / bowlers[c][2])
+    check(keyed(bank, "jip26-lr-29") == best,
+          "jip26-lr-29: the best one-day strike rate is the country the paper keys",
+          f"{best} vs {keyed(bank, 'jip26-lr-29')}")
+    shared = [c for c in "PQRSTU" if bowlers[c][0] == 17] , [c for c in "PQRSTU" if bowlers[c][2] == 17]
+    check(keyed(bank, "jip26-lr-28").startswith(f"{shared[0][0]} (Test)"),
+          "jip26-lr-28: the shared wicket count names the pair the paper keys",
+          f"{shared} vs {keyed(bank, 'jip26-lr-28')}")
+
+    spend = {row[0]: [int(x) for x in row[1:]] for row in BUSINESS_SPEC["rows"]}
+    # The three falls applied and then added, which is not the same as rounding
+    # each one: 234.65, 236.7 and 211.65 come to exactly 683.
+    fell = [spend["2019"][i] * f for i, f in enumerate((0.95, 0.90, 0.85))]
+    same("jip26-lr-31", round(sum(fell)), "the three 2019 expenditures after the falls")
+    same("jip26-lr-32",
+         round((1755000 - spend["2017"][2] * 10000) / (spend["2017"][2] * 10000) * 100),
+         "Z's profit on his 2017 expenditure")
+    same("jip26-lr-33",
+         round(sum(spend["2018"]) * 10000 * 1.37 / 1000),
+         "the three 2018 expenditures grown by the profit")
+
     print("\n5. A figure is never the reason a question is scored")
     # LR-20 is void because the paper cancelled it, not because its chart is
     # missing; every other figure question is scored, and the drawing is the
@@ -355,15 +471,27 @@ def main() -> int:
     # papers are void for reasons the papers themselves give.
     # Every figure question is scored in 2024 -- its four void questions have no
     # figure at all, which is the reason each of them is void.
-    check(len(scored) == 40,
-          "forty of the forty-three figure questions are scored; the three that "
-          "are not say why", str(len(scored)))
+    check(len(scored) == 54,
+          "fifty-four of the fifty-seven figure questions are scored; the three "
+          "that are not say why", str(len(scored)))
     # A void figure question must say, in its own words, what is wrong. The 2022
     # one was cancelled outright; the 2023 one keeps the paper's key on show but
     # cannot score it, because no reading of the printed table produces it.
     VOID_REASONS = {"jip22-lr-20": "cancelled",
                     "jip23-lr-02": "not scored",
-                    "jip23-qa-19": "not scored"}
+                    "jip23-qa-19": "not scored",
+                    # The 2026 data questions are not the paper's own print: the
+                    # response sheet omitted the common data and the tables were
+                    # rebuilt from candidates' accounts of it.
+                    "jip26-lr-25": "rebuilt",
+                    "jip26-lr-26": "rebuilt",
+                    "jip26-lr-27": "rebuilt",
+                    "jip26-lr-28": "rebuilt",
+                    "jip26-lr-29": "rebuilt",
+                    "jip26-lr-30": "rebuilt",
+                    "jip26-lr-31": "rebuilt",
+                    "jip26-lr-32": "rebuilt",
+                    "jip26-lr-33": "rebuilt"}
     for qid in figures:
         if bank[qid].get("void"):
             reason = VOID_REASONS.get(qid, "cancelled")

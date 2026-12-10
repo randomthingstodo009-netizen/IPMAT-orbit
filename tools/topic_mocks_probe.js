@@ -459,7 +459,7 @@ const rohtakFull = [...body.querySelectorAll('.mx-card')]
   .filter(c => /Rohtak/.test(c.textContent));
 check(rohtakFull.length === 2, 'both Rohtak past papers are on the shelf',
   String(rohtakFull.length));
-// One flat list of fourteen cards is why four real JIPMAT papers went unread.
+// One flat list of sixteen cards is why four real JIPMAT papers went unread.
 const heads = [...body.querySelectorAll('.mx-shelf-group .mx-topic-group')]
   .map(n => n.textContent.trim());
 check(heads.length === 3 && /JIPMAT/.test(heads[2]),
@@ -467,22 +467,24 @@ check(heads.length === 3 && /JIPMAT/.test(heads[2]),
 // A student who wants JIPMAT should not have to scroll past eight Indore
 // papers to reach it: the exam filter narrows the shelf to one exam.
 const examChips = [...body.querySelectorAll('.mx-stream-tab')].map(b => b.textContent.trim());
-check(examChips.some(t => /^JIPMAT \(4\)/.test(t)),
+check(examChips.some(t => /^JIPMAT \(6\)/.test(t)),
   'the shelf offers a JIPMAT filter', examChips.join(' | '));
 const jipChip = [...body.querySelectorAll('.mx-stream-tab')].find(b => /^JIPMAT \(/.test(b.textContent));
 if (jipChip) {
   jipChip.click();
   const narrowed = [...body.querySelectorAll('.mx-card')].map(c => (c.querySelector('h3') || {}).textContent);
-  check(narrowed.length === 4 && narrowed.every(t => /JIPMAT/.test(t)),
-    'and it narrows the shelf to the four JIPMAT papers', narrowed.join(', '));
+  check(narrowed.length === 6 && narrowed.every(t => /JIPMAT/.test(t)),
+    'and it narrows the shelf to the six JIPMAT papers', narrowed.join(', '));
   check(!!body.querySelector('.mx-shelf-group .mx-topic-group'),
     'with the JIPMAT heading still above them');
   window.__orbitMocks.openCatalogue('prev-full');
 }
 const jipFull = [...body.querySelectorAll('.mx-card')]
   .filter(c => /JIPMAT/.test(c.textContent));
-check(jipFull.length === 4 && jipFull.some(c => /JIPMAT 2024/.test(c.textContent)),
-  'all four JIPMAT papers are on the shelf, 2024 included',
+check(jipFull.length === 6 && jipFull.some(c => /JIPMAT 2024/.test(c.textContent))
+  && jipFull.some(c => /JIPMAT 2025/.test(c.textContent))
+  && jipFull.some(c => /JIPMAT 2026/.test(c.textContent)),
+  'all six JIPMAT papers are on the shelf, 2021 through 2026',
   String(jipFull.length));
 
 // Leave the dialog where the next section expects it: no step selected.

@@ -896,7 +896,7 @@ window.initOrbitMocks = function (deps) {
         : curCat === 'previous' ? 'IPMAT previous year papers'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
-        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: 8 IIM Indore papers from 2019 to 2026, 2 IIM Rohtak papers from 2019 and 2020, and 4 JIPMAT papers from 2021 to 2024 — every year any of the three exams has published. Nothing on this shelf is a pattern mock.'
+        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: 8 IIM Indore papers from 2019 to 2026, 2 IIM Rohtak papers from 2019 and 2020, and 6 JIPMAT papers from 2021 to 2026 — every year any of the three exams has published. Nothing on this shelf is a pattern mock.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 

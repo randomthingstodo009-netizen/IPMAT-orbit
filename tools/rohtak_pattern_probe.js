@@ -199,7 +199,7 @@ async function openPaper(d, w, match) {
     if (fullRow) { fullRow.dispatchEvent(new w4.MouseEvent('click', { bubbles: true })); await wait(160); }
     const shelfTitles = all('.mx-card')
       .map((c) => (c.querySelector('h3') || {}).textContent || '').filter(Boolean);
-    ok('the Previous Year tab lists all 14 real papers', shelfTitles.length === 14,
+    ok('the Previous Year tab lists all 16 real papers', shelfTitles.length === 16,
       String(shelfTitles.length));
     // A shelf holding four exams in one flat list is how four real JIPMAT
     // papers went unread; each exam now gets its own sub-section.
@@ -210,7 +210,8 @@ async function openPaper(d, w, match) {
       groupHeads.join(' | '));
     const jipCards = shelfTitles.filter((t) => /JIPMAT/.test(t));
     ok('and every JIPMAT paper sits under the JIPMAT heading',
-      jipCards.length === 4 && jipCards.some((t) => /JIPMAT 2024/.test(t)),
+      jipCards.length === 6 && jipCards.some((t) => /JIPMAT 2024/.test(t)) &&
+        jipCards.some((t) => /JIPMAT 2026/.test(t)),
       jipCards.join(', '));
     ok('including both Rohtak papers',
       shelfTitles.some((t) => /Rohtak 2019/.test(t)) && shelfTitles.some((t) => /Rohtak 2020/.test(t)),
@@ -229,8 +230,8 @@ async function openPaper(d, w, match) {
     ok('an Indore card still shows its locked sections', /· 40m/.test(indoreLine), indoreLine);
     void body;
   }
-  ok('the Previous Year shelf holds all 14 real papers',
-    DATA4.papers.filter(isPyp).length === 14,
+  ok('the Previous Year shelf holds all 16 real papers',
+    DATA4.papers.filter(isPyp).length === 16,
     String(DATA4.papers.filter(isPyp).length));
   ok('and holds every Rohtak paper that exists',
     DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'rohtak').length === 2);

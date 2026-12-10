@@ -133,7 +133,7 @@ LRDI_KEY_WORDS = (
 DATA_KEY_WORDS = ("data interpretation", "pie chart", "tabular data",
                   "bar graph", "bar chart")
 
-NUMBER_KEY_WORDS = ("number system", "number theory", "sets")
+NUMBER_KEY_WORDS = ("number system", "number theory", "divisibility", "sets")
 
 MODERN_KEY_WORDS = (
     "permutation", "probability", "matrices", "statistics",
@@ -298,7 +298,9 @@ KEY_FOLDS = {
     "odd one out": "odd one out",       # classification: pick the term that does not fit
     "parts of speech": "parts of speech",
     "active and passive": "active and passive",
+    "active and passive voice": "active and passive",
     "direct and indirect": "direct and indirect",
+    "direct and indirect speech": "direct and indirect",
     "grammatical error": "grammatical error",
     "subject verb agreement": "grammatical error",   # one faulty word in a sentence
     "synonym": "synonyms",
@@ -335,7 +337,12 @@ ARITHMETIC_TOPICS = OrderedDict([
     ("Ratio, Proportion & Variation", {
         "blurb": "Ratios that have to be chained, part-to-whole splits, and "
                  "the proportionality questions.",
-        "keys": ["ratio proportion"],
+        # A 2025 paper files an ascending-order question on what happens to a
+        # set of fractions when the same number is added to each numerator and
+        # denominator under "Fractions". What it is really asking is how a part
+        # compares with its whole, which is this topic, and it is the only place
+        # in these papers that files the label at all.
+        "keys": ["ratio proportion", "fractions"],
     }),
     ("Averages", {
         "blurb": "Average of a group that gains a member, weighted averages, "
@@ -421,7 +428,7 @@ ALGEBRA_TOPICS = OrderedDict([
     }),
     ("Indices & Surds", {
         "blurb": "Powers, roots, and simplifying surds.",
-        "keys": ["indices"],
+        "keys": ["indices", "surds"],
     }),
     ("Factorisation", {
         "blurb": "Splitting an expression, and the identities that do it.",
@@ -444,7 +451,7 @@ GEOMETRY_TOPICS = OrderedDict([
     ("Triangles & Polygons", {
         "blurb": "Angles, sides, congruence, and the median and altitude inside "
                  "them.",
-        "keys": ["geometry", "triangles", "triangles and polygons"],
+        "keys": ["geometry", "triangles", "triangles and polygons", "polygons"],
     }),
     ("Circles", {
         "blurb": "Chords, tangents, and the angles they make.",
@@ -453,7 +460,10 @@ GEOMETRY_TOPICS = OrderedDict([
     ("Mensuration", {
         "blurb": "Solids, surface area, volume, and the room-and-tank questions "
                  "Rohtak asks.",
-        "keys": ["mensuration", "solids"],
+        # A 2025 paper files a folded-box question under "Quadrilaterals", but
+        # what it asks for is the volume of the box that folding makes, which is
+        # mensuration and not the properties of a four-sided figure.
+        "keys": ["mensuration", "solids", "quadrilaterals"],
     }),
     ("Coordinate Geometry", {
         "blurb": "Distance, section formula, and the geometry of a straight "
@@ -473,7 +483,8 @@ NUMBER_TOPICS = OrderedDict([
     ("Number System", {
         "blurb": "Remainders, divisibility, factors, and the prime-factor "
                  "questions built on them.",
-        "keys": ["number system", "number theory"],
+        "keys": ["number system", "number theory", "divisibility rules",
+                 "divisibility"],
     }),
     ("Sets & Venn Diagrams", {
         "blurb": "Two or three overlapping groups, and the region each question "
@@ -577,7 +588,7 @@ VARC_TOPICS = OrderedDict([
         "blurb": "Spelling, connectors, punctuation, tenses and the grammar a "
                  "paper asks in a single sentence.",
         "keys": ["grammar", "spelling", "grammar and usage", "punctuation",
-                 "tenses", "subject verb agreement"],
+                 "punctuations", "tenses", "subject verb agreement"],
     }),
     ("Sentence Completion", {
         "blurb": "One sentence, one blank, and the word the sentence needs.",
