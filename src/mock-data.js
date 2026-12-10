@@ -100804,6 +100804,348 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-arithmetic-other-percentages",
+            "kind": "topicmock",
+            "title": "Percentages — 3 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Percentages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Percentages"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-04": "JIPMAT 2022",
+              "jip22-qa-05": "JIPMAT 2022",
+              "jip22-qa-12": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Percentages",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip22-qa-04",
+                  "jip22-qa-05",
+                  "jip22-qa-12"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-ratio-proportion-variation",
+            "kind": "topicmock",
+            "title": "Ratio, Proportion & Variation — 3 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Ratio, Proportion & Variation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ratio, Proportion & Variation"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-02": "JIPMAT 2022",
+              "jip22-qa-20": "JIPMAT 2022",
+              "jip22-qa-21": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ratio, Proportion & Variation",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip22-qa-02",
+                  "jip22-qa-20",
+                  "jip22-qa-21"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-averages",
+            "kind": "topicmock",
+            "title": "Averages — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Averages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Averages"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-24": "JIPMAT 2022",
+              "jip22-qa-25": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Averages",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-qa-24",
+                  "jip22-qa-25"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-simple-compound-interest",
+            "kind": "topicmock",
+            "title": "Simple & Compound Interest — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Simple & Compound Interest",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Simple & Compound Interest"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-01": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Simple & Compound Interest",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-01"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-speed-time-distance",
+            "kind": "topicmock",
+            "title": "Speed, Time & Distance — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Speed, Time & Distance"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-16": "JIPMAT 2022",
+              "jip22-qa-18": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Speed, Time & Distance",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-qa-16",
+                  "jip22-qa-18"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-time-work-pipes",
+            "kind": "topicmock",
+            "title": "Time, Work & Pipes — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Time, Work & Pipes",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Time, Work & Pipes"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-10": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Time, Work & Pipes",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-mixtures-alligation",
+            "kind": "topicmock",
+            "title": "Mixtures & Alligation — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mixtures & Alligation"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-13": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mixtures & Alligation",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-other-hcf-lcm-number-properties",
+            "kind": "topicmock",
+            "title": "HCF, LCM & Number Properties — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "HCF, LCM & Number Properties",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "HCF, LCM & Number Properties"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-19": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "HCF, LCM & Number Properties",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-19"
+                ]
+              }
+            ]
+          }
         ]
       },
       "algebra": {
@@ -101613,6 +101955,176 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-algebra-other-linear-equations",
+            "kind": "topicmock",
+            "title": "Linear Equations — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Linear Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Linear Equations"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-27": "JIPMAT 2022",
+              "jip22-qa-32": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Linear Equations",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-qa-27",
+                  "jip22-qa-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-other-indices-surds",
+            "kind": "topicmock",
+            "title": "Indices & Surds — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Indices & Surds",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Indices & Surds"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-26": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Indices & Surds",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-26"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-other-quadratic-equations",
+            "kind": "topicmock",
+            "title": "Quadratic Equations — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Quadratic Equations"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-03": "JIPMAT 2022",
+              "jip22-qa-23": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Quadratic Equations",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-qa-03",
+                  "jip22-qa-23"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-other-sequences-series",
+            "kind": "topicmock",
+            "title": "Sequences & Series — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Sequences & Series",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sequences & Series"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-09": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sequences & Series",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-09"
+                ]
+              }
+            ]
+          }
         ]
       },
       "geometry": {
@@ -102100,6 +102612,180 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-geometry-other-triangles-polygons",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-29": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-29"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-other-circles",
+            "kind": "topicmock",
+            "title": "Circles — 3 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Circles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Circles"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-08": "JIPMAT 2022",
+              "jip22-qa-22": "JIPMAT 2022",
+              "jip22-qa-33": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Circles",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip22-qa-08",
+                  "jip22-qa-22",
+                  "jip22-qa-33"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-other-mensuration",
+            "kind": "topicmock",
+            "title": "Mensuration — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Mensuration",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mensuration"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-17": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mensuration",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-other-trigonometry",
+            "kind": "topicmock",
+            "title": "Trigonometry — 3 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Trigonometry",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Trigonometry"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-06": "JIPMAT 2022",
+              "jip22-qa-11": "JIPMAT 2022",
+              "jip22-qa-30": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Trigonometry",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip22-qa-06",
+                  "jip22-qa-11",
+                  "jip22-qa-30"
+                ]
+              }
+            ]
+          }
         ]
       },
       "numbers": {
@@ -102323,6 +103009,49 @@ window.ORBIT_MOCK_DATA = {
                   "ind26-sa-09",
                   "ind26-mc-30",
                   "ind26-mc-37"
+                ]
+              }
+            ]
+          }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-numbers-other-number-system",
+            "kind": "topicmock",
+            "title": "Number System — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Number System",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Number System"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-14": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Number System",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-14"
                 ]
               }
             ]
@@ -102687,6 +103416,49 @@ window.ORBIT_MOCK_DATA = {
                 "count": 1,
                 "questionIds": [
                   "roh19-qa-16"
+                ]
+              }
+            ]
+          }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-modern-other-probability",
+            "kind": "topicmock",
+            "title": "Probability — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Modern Maths",
+            "section": "modern",
+            "subtopicGroup": "Probability",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Probability"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-qa-15": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Probability",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-qa-15"
                 ]
               }
             ]
@@ -104317,6 +105089,139 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-varc-other-reading-comprehension",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — 4 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-va-25": "JIPMAT 2022",
+              "jip22-va-26": "JIPMAT 2022",
+              "jip22-va-27": "JIPMAT 2022",
+              "jip22-va-28": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip22-va-25",
+                  "jip22-va-26",
+                  "jip22-va-27",
+                  "jip22-va-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-other-para-jumbles",
+            "kind": "topicmock",
+            "title": "Para Jumbles — 2 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-va-24": "JIPMAT 2022",
+              "jip22-va-34": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-va-24",
+                  "jip22-va-34"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-other-grammar-usage",
+            "kind": "topicmock",
+            "title": "Grammar & Usage — 1 previous-year question",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Grammar & Usage",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Grammar & Usage"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-va-11": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Grammar & Usage",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-va-11"
+                ]
+              }
+            ]
+          }
         ]
       },
       "lrdi": {
@@ -104983,6 +105888,315 @@ window.ORBIT_MOCK_DATA = {
                 "questionIds": [
                   "roh19-qa-30",
                   "roh19-lr-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "other": [
+          {
+            "id": "topic-mock-lrdi-other-series-sequences",
+            "kind": "topicmock",
+            "title": "Series & Sequences — 5 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Series & Sequences",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Series & Sequences"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-18": "JIPMAT 2022",
+              "jip22-lr-23": "JIPMAT 2022",
+              "jip22-lr-24": "JIPMAT 2022",
+              "jip22-lr-25": "JIPMAT 2022",
+              "jip22-lr-27": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Series & Sequences",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "jip22-lr-18",
+                  "jip22-lr-23",
+                  "jip22-lr-24",
+                  "jip22-lr-25",
+                  "jip22-lr-27"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-other-analogy",
+            "kind": "topicmock",
+            "title": "Analogy — 3 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Analogy",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Analogy"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-31": "JIPMAT 2022",
+              "jip22-lr-33": "JIPMAT 2022",
+              "jip22-va-19": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Analogy",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip22-lr-31",
+                  "jip22-lr-33",
+                  "jip22-va-19"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-other-coding-decoding",
+            "kind": "topicmock",
+            "title": "Coding & Decoding — 3 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Coding & Decoding",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Coding & Decoding"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-10": "JIPMAT 2022",
+              "jip22-lr-26": "JIPMAT 2022",
+              "jip22-lr-32": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Coding & Decoding",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip22-lr-10",
+                  "jip22-lr-26",
+                  "jip22-lr-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-other-blood-relations",
+            "kind": "topicmock",
+            "title": "Blood Relations — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Blood Relations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Blood Relations"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-08": "JIPMAT 2022",
+              "jip22-lr-22": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Blood Relations",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-lr-08",
+                  "jip22-lr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-other-ranking-directions",
+            "kind": "topicmock",
+            "title": "Ranking & Directions — 1 previous-year question",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Ranking & Directions",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ranking & Directions"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-28": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ranking & Directions",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-lr-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-other-arrangements",
+            "kind": "topicmock",
+            "title": "Arrangements — 1 previous-year question",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Arrangements",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Arrangements"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-29": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Arrangements",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip22-lr-29"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-other-syllogism",
+            "kind": "topicmock",
+            "title": "Syllogism — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Syllogism",
+            "negative": 1,
+            "topicMock": {
+              "institute": "other",
+              "part": 1,
+              "parts": 1,
+              "topic": "Syllogism"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip22-lr-09": "JIPMAT 2022",
+              "jip22-lr-11": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Syllogism",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip22-lr-09",
+                  "jip22-lr-11"
                 ]
               }
             ]

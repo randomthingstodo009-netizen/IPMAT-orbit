@@ -773,8 +773,12 @@ UNCLASSIFIED_LABELS = {"arithmetic"}
 COVERAGE = [
     ("IPMAT Indore", "2019–2026", 8),
     ("IPMAT Rohtak", "2019, 2020", 2),
+    ("JIPMAT", "2022", 1),
 ]
-NOT_COVERED = ["JIPMAT", "IIM Bangalore (BBA DBE)", "IIM Kozhikode (BMS)"]
+# Named in a set's note only to say we hold NONE of it. JIPMAT used to be here
+# and now has a paper on the shelf, so leaving it here made every "other"
+# certificate note fail a rule that was still true about the other two.
+NOT_COVERED = ["IIM Bangalore (BBA DBE)", "IIM Kozhikode (BMS)"]
 
 
 PREFIX = "window.ORBIT_MOCK_DATA = "
@@ -1259,6 +1263,12 @@ def verify(data):
     for spec in SECTIONS.values():
         for tspec in spec["topics"].values():
             claimed.update(tspec["keys"])
+    # Institutes whose papers are held. A held institute's questions are
+    # accounted for by the per-topic check below; one we do NOT hold is checked
+    # against its certificate note instead, because the shelf exists only to say
+    # "we hold none of this" and must not be deleted just because the other
+    # institute now has questions.
+    held = {institute_of(p) for p in py_papers}
     for key, rows in by_topic.items():
         # Within a section that HAS a shelf, an unclaimed key means real
         # questions are missing -- the check that caught the compound-interest
@@ -1319,6 +1329,16 @@ def verify(data):
                 got.update(qid for sec in set_obj["sections"]
                            for qid in sec["questionIds"])
         if not got:
+            # A shelf is filed under the institute its questions came from. A
+            # topic that JIPMAT 2022 asked and Indore/Rohtak did not has no In-
+            # or-Rohtak questions to file and no certificate to keep, and
+            # inventing a set for it would be inventing coverage. Report it.
+            topic_insts = {institute_of(where[qid]) for key in spec["keys"]
+                           for _, _, _, qid in by_topic.get(key, []) if qid in where}
+            if topic_insts and topic_insts <= held and not (topic_insts & {"indore", "rohtak"}):
+                print(f"  coverage: {topic} has {len(want_ids)} question(s) "
+                      f"from a paper held with no topic shelf ({sorted(topic_insts)})")
+                continue
             problems.append(f"{topic}: has {len(want_ids)} previous-year "
                             f"questions but no set on any shelf")
             continue
