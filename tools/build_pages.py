@@ -515,9 +515,17 @@ def page_previous_papers(mocks):
         match = re.match(r'IPMAT\s+(\w+)', head)
         return match.group(1) if match else head
 
+    def heading_for(paper):
+        # The user asked for "IIM Indore", "IIM Rohtak", "JIPMAT", so use the
+        # institute's own name where the paper belongs to one: the title says
+        # "Indore", but a reader looking for the shelf needs "IIM Indore".
+        name = institute_of(paper)
+        route = next((r for r in (paper.get('routes') or []) if r == 'IIM ' + name), None)
+        return route or name
+
     by_institute = {}
     for paper in previous:
-        by_institute.setdefault(institute_of(paper), []).append(paper)
+        by_institute.setdefault(heading_for(paper), []).append(paper)
     # Derived, never written in: which institutes actually have papers, and how
     # many. This prose used to hard-code "the eight IPMAT Indore papers", which
     # was wrong the moment a Rohtak paper was added beside them.
