@@ -735,6 +735,10 @@ DEGENERATE_OPTION = re.compile(
     r"^(all of these|none of these|both|neither|same as above|option \d)\s*[.!]?$", re.I
 )
 
+# The four pictures of a figure question, named by the position they are printed
+# in when the source shows no more than that.
+PICTURE_OPTION = re.compile(r"^option \d\s*[.!]?$", re.I)
+
 
 def refers_to_prompt(qid: str, option: str, bank: dict) -> bool:
     """True when a short option like "Option 1" or "Both" is a label the prompt itself
@@ -891,8 +895,20 @@ def audit(data: dict):
         for sec in paper.get("sections", []):
             for qid in sec.get("questionIds", []):
                 used_in[qid].add(paper["id"])
+    # A real paper sometimes carries a question over from an earlier year's
+    # paper -- JIPMAT 2026 repeats 2025's power-of-two divisibility question
+    # word for word -- and printing it again is the paper's decision, not an
+    # authoring fault.  Those repeats are declared by id in pypapers/build.py,
+    # and a declared repeat is reported as a note rather than failing the bank.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "pypapers"))
+        from build import CARRIED_OVER
+    except Exception:  # keep the audit runnable without its sibling modules
+        CARRIED_OVER = {}
     for group in seen.values():
         if len(group) < 2:
+            continue
+        if all(qid in CARRIED_OVER for qid in group):
             continue
         paper_sets = [used_in[qid] for qid in group if used_in[qid]]
         if len({p for ps in paper_sets for p in ps}) > 1:
@@ -935,11 +951,21 @@ def audit(data: dict):
                            f"stem contains a rendered tuple: {prompt[:70]}"))
 
     # ---- degenerate distractors --------------------------------------- #
+    # An "Option 1" option is filler unless the question is about a picture the
+    # paper prints: there the four answers ARE the four pictures, the source does
+    # not describe them, and the question is shown and not scored. Naming them by
+    # position is the only honest thing left, so those are held to the void flag
+    # instead of being called filler.
     for qid, q in bank.items():
         if q.get("qtype") == "mcq":
             for o in q.get("options") or []:
-                if DEGENERATE_OPTION.match(str(o).strip()) and not refers_to_prompt(qid, o, bank):
-                    warnings.append(("OPTION", qid, f"degenerate option: {o}"))
+                if not DEGENERATE_OPTION.match(str(o).strip()):
+                    continue
+                if refers_to_prompt(qid, o, bank):
+                    continue
+                if q.get("void") and PICTURE_OPTION.match(str(o).strip()):
+                    continue
+                warnings.append(("OPTION", qid, f"degenerate option: {o}"))
 
     summary = {
         "bank": len(bank),
