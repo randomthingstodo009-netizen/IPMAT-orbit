@@ -41,8 +41,13 @@ function check(ok, label, detail) {
 // ---- the truth, straight from the bank ------------------------------------
 const SET_SIZE = 30;
 const pyPapers = DATA.papers.filter(p => /previous year/i.test(String(p.exam || '')));
+// JIPMAT is its own exam, not an IIM the other papers can be grouped with: it
+// is set and run separately and publishes its own papers. It used to fall
+// through to 'other' and sit on a shelf beside certificate exams this bank holds
+// nothing from, so the label was checked against the wrong institute.
 function instituteOf(paper) {
   const t = String(paper.title || paper.id).toLowerCase();
+  if (t.includes('jipmat')) return 'jipmat';
   if (t.includes('rohtak')) return 'rohtak';
   if (t.includes('indore')) return 'indore';
   return 'other';
@@ -294,10 +299,9 @@ for (const sec of Object.keys(shelves)) {
 }
 // JIPMAT 2022 arrived with a topic vocabulary of its own -- "Tabular Data",
 // "Pie Chart", "Grammatical Error", "Identities" -- that the shelves, written
-// for the Indore and Rohtak labels, do not map yet. Those questions are honest
-// orphans: they are not misfiled, they are unfiled, and no shelf claims them.
-// Every other paper's questions must all be present, and the JIPMAT ones are
-// counted here so the gap is visible rather than tidied away.
+// for the Indore and Rohtak labels, do not map. The ones that do map are now
+// filed under their own JIPMAT shelf; the rest are counted here rather than
+// tidied away, so a question nobody can reach stays visible.
 const isJipmat = (qid) => /^jip22-/.test(qid);
 const jipmatOrphans = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && isJipmat(qid));
 const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && !isJipmat(qid));

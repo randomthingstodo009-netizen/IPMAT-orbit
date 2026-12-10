@@ -10,22 +10,21 @@ Quantitative Aptitude, Logical Reasoning and Verbal Ability. The paper is
 all-MCQ, +4 correct and −1 wrong, with one shared timer and free movement
 between sections.
 
-What could not be reproduced, and how it is handled:
+What the source prints as a picture, and what is done about it:
 
-  * Six Logical Reasoning questions are void. LR-19 to LR-21 sit under an
-    activity pie chart, LR-25 and LR-29 are number-pattern figures, and LR-30
-    offers four Venn diagrams as its four options. None of those figures is
-    printed as text anywhere in the source, and inventing the numbers, or
-    describing the diagrams in words, would mean setting a different question.
-    They stay in the paper because they were asked, they are excluded from the
-    total, and the reason travels with the working rather than with the prompt.
-  * The shaded-balls block (LR-12 to LR-16) also depends on a pie chart, but
-    its six shares are fixed by the paper's five printed keys together with its
-    printed light/dark ratios. The block is carried with those shares stated in
-    the passage, and the passage says where they came from.
-  * Two other blocks are printed as tables and needed no reconstruction at all:
-    the company expenditure table (LR-01 to LR-03) and the partial grade table
-    (LR-04 to LR-07).
+  * The activity pie chart behind LR-19 to LR-21 is drawn, not skipped. Its five
+    slices are fixed by the paper's own key document, whose solutions are
+    reproduced by two independent sources, and all three questions then fall out
+    of the slices exactly (14, 28 and 10). `pypapers/figures.py` carries them and
+    `src/figures.js` draws the chart.
+  * The two number circles behind LR-25 and LR-29 are drawn the same way. The
+    solutions print each rule in full -- cubes of 2 to 7 clockwise, and a
+    trebling chain 66, 198, 594 anticlockwise -- so the figure is the rule.
+  * LR-30 is the one question that stays void. Its four options *are* four
+    drawings, and the paper's answer document carries them as empty image slots.
+    Two of those questions were void in the first pass; they are answered here,
+    and the third still is not, because drawing four Venn diagrams would mean
+    choosing which diagram each option shows, and the source never says.
 
 Every key was checked against its stem while transcribing, and the working says
 how the figure was reached rather than only naming it. Four items do not quite
@@ -58,12 +57,16 @@ PAPER = {
         "is no sectional lock and no on-screen calculator. The per-section "
         "timings shown add up to the paper's total and are a guide to pace, not "
         "a rule the clock enforces.",
-        "SIX QUESTIONS ARE VOID and are marked as such on screen — LR-19 to "
-        "LR-21 sit under an activity pie chart, LR-25 and LR-29 are "
-        "number-pattern figures and LR-30's four options are Venn diagrams, "
-        "none of which the source prints as text. They stay in the paper "
-        "because they were asked, they earn nothing, and the total is out of 376 "
-        "rather than 400.",
+        "The chart and the two figures the source prints as pictures are drawn "
+        "on screen from the numbers the paper's own solutions give: the "
+        "activity chart behind LR-19 to LR-21, and the two number circles "
+        "behind LR-25 and LR-29. All five are answerable here.",
+        "TWO QUESTIONS ARE NOT SCORED. LR-20 was marked Cancelled by the paper "
+        "itself when the exam's total marks were revised, so it keeps its chart "
+        "and its working but earns nothing. LR-30 offers four Venn diagrams as "
+        "its four options, and the source carries them as empty image slots, so "
+        "the question is shown and not scored. The total is out of 392 rather "
+        "than 400.",
         "The shaded-balls set (LR-12 to LR-16) is printed as a pie chart; its "
         "six shares are stated in the passage and were recovered from the "
         "paper's own printed keys and ratios, not invented.",
@@ -634,29 +637,29 @@ LR = [
          explanation="The first letter of each term steps on by six: C, I, O, U. "
                      "Inside a term the letters climb by 2, 1, 2, so C E F H "
                      "repeats its shape from O as O Q R T."),
-    # --- activities chart: 19-21 (void: the chart is not in the source) --- #
+    # --- activities chart: 19-21, drawn from the printed slices --- #
     dict(id="jip22-lr-19", topic="Pie Chart",
-         prompt="The number of students who participated in both mask-making and "
-                "paper-quilling, from the activity participation chart.",
-         options=["14", "12", "16", "10"], answer=0, void=True,
-         explanation="The share each activity holds is printed only inside a "
-                     "pie chart, and the chart is not reproduced with this "
-                     "paper. Without those percentages the question cannot be "
-                     "worked, so it is shown but not scored."),
+         prompt="How many students participated in mask-making and "
+                "paper-quilling activity?",
+         options=["14", "12", "16", "10"], answer=0,
+         explanation="Mask making is 15% of the 40 students and paper quilling "
+                     "20%, so together they are 35%. Of 40 students, 35% is "
+                     "40 × 35/100 = 14."),
     dict(id="jip22-lr-20", topic="Pie Chart",
-         prompt="The number of students who did not participate in toy-making, "
-                "from the activity participation chart.",
+         prompt="How many students did not participate in toy-making activity?",
          options=["16", "28", "10", "20"], answer=1, void=True,
-         explanation="Depends on the same missing pie chart, so the figure "
-                     "cannot be derived from anything printed and the question is "
-                     "not scored."),
+         explanation="The chart is printed and the arithmetic is clean: toy "
+                     "making is 30% of 40, so 12 students took part and the "
+                     "other 28 did not, which is the option the paper keys. The "
+                     "paper's own answer document marks this question "
+                     "&ldquo;Cancelled&rdquo; because the total marks of the exam "
+                     "were revised, so it is shown with its chart and its "
+                     "working but not scored."),
     dict(id="jip22-lr-21", topic="Pie Chart",
-         prompt="The number of students who participated in flower-making, from "
-                "the activity participation chart.",
-         options=["12", "10", "16", "20"], answer=1, void=True,
-         explanation="Depends on the same missing pie chart, so the figure "
-                     "cannot be derived and the question is not scored."),
-    # --- 22-33 --- #
+         prompt="How many students participated in flower-making activity?",
+         options=["12", "10", "16", "20"], answer=1,
+         explanation="Flower making is 25% of the 40 students, which is 40 × "
+                     "25/100 = 10."),
     dict(id="jip22-lr-22", topic="Blood Relations",
          prompt="Pointing towards a person in a photograph Rani said, 'He is the "
                 "only son of the father of my sister's brother.' How is the "
@@ -685,13 +688,13 @@ LR = [
                      "on the paper's own rule the term must be 4.5, and the "
                      "answer 5/2 for the odd half is the option offered."),
     dict(id="jip22-lr-25", topic="Logical Sequence",
-         prompt="The numbers in a figure have been generated using a pattern. "
+         prompt="The numbers in the figure have been generated using a pattern. "
                 "Using that pattern, find the number in place of the question "
                 "mark.",
-         options=["343", "128", "432", "341"], answer=0, void=True,
-         explanation="The figure that carries the given numbers is not "
-                     "reproduced, so the pattern cannot be read from the stem. "
-                     "The question is shown but not scored."),
+         options=["343", "128", "432", "341"], answer=0,
+         explanation="The cells round the circle are the cubes of 2, 3, 4, 5 "
+                     "and 6 in order — 8, 27, 64, 125, 216 — and the step grows "
+                     "with them. The next cube is 7³ = 343."),
     dict(id="jip22-lr-26", topic="Coding & Decoding",
          prompt="Given the following number codes: 623 = 49, 516 = 62, and "
                 "438 = 89. Then 583 = ?",
@@ -713,25 +716,27 @@ LR = [
          explanation="East 3 then west 6 leaves him 3 km west of the start, and "
                      "south 4 puts him 4 km below it. The distance is the "
                      "hypotenuse of 3 and 4, which is 5 km."),
-    dict(id="jip22-lr-29", topic="Arrangements",
+    dict(id="jip22-lr-29", topic="Logical Sequence",
          prompt="The numbers in the figure have been generated using a pattern. "
                 "Using that pattern, find the number in place of the question "
                 "mark.",
-         options=["33", "22", "18", "30"], answer=1, void=True,
-         explanation="The figure is not reproduced, so the pattern cannot be "
-                     "read from the stem. Shown but not scored."),
+         options=["33", "22", "18", "30"], answer=1,
+         explanation="Anticlockwise from the unknown cell the numbers are 66, "
+                     "then 198, then 594, and 66 × 3 = 198 while 198 × 3 = 594. "
+                     "The step is a trebling, so the cell before 66 is 66 ÷ 3 = "
+                     "22."),
     dict(id="jip22-lr-30", topic="Venn Diagram",
          prompt="Which of the following diagrams best indicates the relationship "
                 "among deer, lion and animals?",
          options=["Diagram A", "Diagram B", "Diagram C", "Diagram D"],
          answer=0, void=True,
-         explanation="All four options are printed as drawings, and the source "
-                     "carries them as images with no text descriptions. The "
-                     "relationship itself is straightforward — deer and lion are "
-                     "both animals and never each other, so the answer is the "
-                     "diagram with two non-overlapping circles inside a third — "
-                     "but the option you would be choosing between is not "
-                     "reproduced here, so the question is shown and not scored."),
+         explanation="All four options are printed as drawings and the paper's "
+                     "answer document carries them as images with no text: it "
+                     "prints the question and then four empty option slots. The "
+                     "relationship is easy — deer and lion are both animals and "
+                     "never each other, so the answer is four labelled diagrams "
+                     "on screen, where the paper prints pictures, would be a "
+                     "different question. Shown, not scored."),
     dict(id="jip22-lr-31", topic="Analogy",
          prompt="Based on the relationship between the first two words, choose "
                 "the word in place of the question mark. Botany : Plants :: "

@@ -57,33 +57,50 @@ for (const s of paper.sections) {
 console.log('\n2. The notes agree with the paper they describe');
 const notes = (paper.notes || []).join(' ');
 const wordNumbers = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9, TEN: 10 };
-const m = notes.match(/\b(ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN)\s+QUESTIONS\s+ARE\s+VOID/);
+// The note shouts the count, and may write it either as a word or as a digit
+// ("TWO ARE NOT SCORED", "2 QUESTIONS ARE NOT SCORED"). Only the number and the
+// negated verb are required, so rewording around them cannot pass by accident.
+const m = notes.match(/\b(ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|\d+)[ -]+QUESTIONS?\s+(?:ARE|IS)\s+(?:NOT\s+SCORED|VOID|NOT\s+COUNTED)\b/i);
 check(!!m, 'the card states how many questions are void');
 if (m) {
-  check(wordNumbers[m[1]] === voided.length,
+  const stated = /^\d+$/.test(m[1]) ? Number(m[1]) : wordNumbers[m[1].toUpperCase()];
+  check(stated === voided.length,
     'the number of void questions the card names is the number void',
-    wordNumbers[m[1]] + ' vs ' + voided.length);
+    stated + ' vs ' + voided.length);
 }
-// The pie-chart activity block and the two figures are the declared voids. If a
-// seventh question ever goes void, or one of these comes back to life, the card
-// is describing a different paper from the one printed.
-const expectedVoid = ['jip22-lr-19', 'jip22-lr-20', 'jip22-lr-21',
-                      'jip22-lr-25', 'jip22-lr-29', 'jip22-lr-30'];
+// Two questions are not scored, and both for the paper's own reasons: LR-20 was
+// cancelled by the paper when the exam's total marks were revised, and LR-30's
+// four options are four drawings the source never prints as text. The other
+// four once-void questions are answered now, so if one of them goes void again
+// the card is describing a different paper from the one on the shelf.
+const expectedVoid = ['jip22-lr-20', 'jip22-lr-30'];
 check(JSON.stringify(voided.slice().sort()) === JSON.stringify(expectedVoid.slice().sort()),
   'the void questions are exactly the ones the page says cannot be reproduced',
   voided.join(', '));
 for (const q of expectedVoid) {
   check(!!(BANK[q] || {}).explanation, q + ': a void question carries a reason');
 }
-const totalNote = (paper.notes || []).find(n => /\bout of \d+ rather than \d+/.test(n));
+// The note may phrase the total either way round; what must hold is that the
+// number the card gives is the scored questions x 4 and the ceiling it compares
+// against is all 100 questions x 4. 392 and 400 are both allowed to be absent as
+// long as whichever numbers it does print are the right ones.
+const totalNote = (paper.notes || []).find(n => /\bout of \d+/.test(n));
 check(!!totalNote, 'the card states the paper total and what it is out of');
 if (totalNote) {
-  const nums = totalNote.match(/out of (\d+) rather than (\d+)/);
   const correct = (DATA.patterns.jipmat || {}).correct || 4;
-  check(Number(nums[2]) === ids.length * correct, 'the "rather than" figure is questions x 4',
-    nums[2] + ' vs ' + ids.length * correct);
-  check(Number(nums[1]) === (ids.length - voided.length) * correct,
-    'the stated total is the scored questions x 4', nums[1] + ' vs ' + (ids.length - voided.length) * correct);
+  const scored = (ids.length - voided.length) * correct;
+  const ceiling = ids.length * correct;
+  const printed = (totalNote.match(/\b(?:out of|rather than)\s+(\d+)/g) || [])
+    .map(t => Number(t.match(/\d+/)[0]));
+  check(printed.includes(scored),
+    'the stated total is the scored questions x 4',
+    printed.join(',') + ' vs ' + scored);
+  // 400 only has to appear if the note chooses to contrast the two figures.
+  const contrasts = /rather than|instead of/i.test(totalNote);
+  if (contrasts) {
+    check(printed.includes(ceiling), 'the "rather than" figure is all questions x 4',
+      printed.join(',') + ' vs ' + ceiling);
+  }
 }
 
 console.log('\n3. Answers are well formed');

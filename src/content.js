@@ -42,7 +42,10 @@
       explanation: q.explanation,
       shortcut: q.shortcut,
       trap: q.trap,
-      passage: q.passage
+      passage: q.passage,
+      // A figure the paper printed. Carried through by value, exactly like the
+      // passage, so a topic mock built from this question draws the same chart.
+      figures: q.figures
     };
   }
 

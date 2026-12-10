@@ -618,6 +618,22 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-passage{border:.0625rem solid var(--line);background:#fbfcf6;border-radius:.75rem;padding:1rem;max-height:28rem;overflow:auto}
 .mx-passage h4{font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#53705a;margin-bottom:.625rem}
 .mx-passage p{font-size:.8125rem;line-height:1.8;white-space:pre-wrap;color:#4d5b45}
+/* A figure the paper prints, drawn from the numbers the question was keyed
+   from. It sits inside the passage panel, so it scrolls with the caselet, and
+   centres itself at every width: on a phone the chart and its key stack, on a
+   laptop they sit side by side. */
+.orbit-figure{margin:0;padding:.25rem 0 .5rem}
+.orbit-figure-art{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem}
+.orbit-figure-svg{display:block;max-width:100%;height:auto;flex:0 1 auto}
+.orbit-figure-legend{list-style:none;margin:0;padding:0;display:grid;gap:.3125rem;font-size:.75rem;line-height:1.5;color:#4d5b45}
+.orbit-figure-legend li{display:flex;align-items:center;gap:.4375rem;white-space:nowrap}
+.orbit-figure-swatch{width:.75rem;height:.75rem;border-radius:.1875rem;flex-shrink:0;border:1px solid #ffffff}
+.orbit-figure-caption{font-size:.6875rem;line-height:1.6;color:#7c8b72;text-align:center;margin-top:.5rem;font-style:italic}
+/* Two number circles carry nine cells each; side by side in the question they
+   would be unreadable on a phone, so the pair stacks below 42rem. */
+.orbit-figure-pair{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start}
+.orbit-figure-pair .orbit-figure{flex:1 1 12rem;min-width:0}
+@media(max-width:42.5rem){.orbit-figure-legend{font-size:.6875rem;justify-content:center;grid-template-columns:1fr 1fr}}
 .mx-question-box{border:.0625rem solid var(--line);background:#fbfcf6;border-radius:.75rem;padding:1.125rem}
 .mx-prompt{font-size:.9375rem;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
 .mx-options{border:0;padding:0;margin:1rem 0 0;display:grid;gap:.5625rem}

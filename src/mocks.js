@@ -1536,6 +1536,36 @@ window.initOrbitMocks = function (deps) {
     return /^data interpretation/i.test(String((q && q.topic) || ''));
   }
 
+  /* A figure the paper printed.
+   *
+   * The bank carries it as {kind, spec, caption} and `src/figures.js` draws it,
+   * so nothing here knows what a pie chart looks like. Two cases exist:
+   *
+   *   - a question's own figure, which sits above the stem and is what the
+   *     question is about (the two number circles);
+   *   - a caselet's figure, which belongs with the passage it introduces (the
+   *     activity chart), because the passage is where the student reads the
+   *     table or chart the four questions hang off.
+   *
+   * A question with no figure, or with one whose kind this build does not know,
+   * renders exactly as it did before: no empty box, no placeholder.
+   */
+  function appendFigures(figures, container, variant) {
+    if (!figures) return false;
+    const list = Array.isArray(figures) ? figures : [figures];
+    const drawn = [];
+    for (const f of list) {
+      if (!f || !window.ORBIT_FIGURES) continue;
+      const node = window.ORBIT_FIGURES.render(f.kind, f.spec, f.caption);
+      if (node) drawn.push(node);
+    }
+    if (!drawn.length) return false;
+    const wrap = h('div', 'orbit-figure-pair' + (variant === 'passage' ? ' orbit-figure-in-passage' : ''));
+    drawn.forEach(node => wrap.append(node));
+    container.append(wrap);
+    return true;
+  }
+
   function renderPassage(passageText, container, isReview, kind) {
     const head = h('div', 'mx-passage-header');
     const headLeft = h('div', 'mx-passage-head-left');
@@ -1883,6 +1913,10 @@ window.initOrbitMocks = function (deps) {
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
       renderPassage(item.q.passage, pass, false, isDataPassage(item.q) ? 'data' : 'text');
+      // A caselet's chart is read with the caselet, not with the question: the
+      // question asks about it and the student needs both on screen at once.
+      // Inside the panel it also inherits the panel's zoom and split controls.
+      appendFigures(item.q.figures, pass, 'passage');
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
@@ -1914,6 +1948,9 @@ window.initOrbitMocks = function (deps) {
       }
       qbox.append(meta);
     }
+    // A figure with no passage is what the question is about, so it sits above
+    // the stem the way the paper prints it.
+    if (!item.q.passage) appendFigures(item.q.figures, qbox, 'question');
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a
@@ -2692,6 +2729,7 @@ window.initOrbitMocks = function (deps) {
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
         renderPassage(item.q.passage, passCard, true, isDataPassage(item.q) ? 'data' : 'text');
+        appendFigures(item.q.figures, passCard, 'passage');
         revScroll.append(passCard);
       }
 
@@ -2701,6 +2739,10 @@ window.initOrbitMocks = function (deps) {
       const revSource = paper && paper.sourceByQuestion
         ? paper.sourceByQuestion[item.id] : null;
       if (revSource) qBox.append(h('p', 'question-source', revSource));
+      // The figure is part of the question, not a decoration on the solution: a
+      // student reviewing why they got it wrong needs it in front of them before
+      // they read the working.
+      if (!item.q.passage) appendFigures(item.q.figures, qBox, 'question');
       qBox.append(h('p', 'mx-rev-prompt', item.q.prompt));
       revScroll.append(qBox);
 

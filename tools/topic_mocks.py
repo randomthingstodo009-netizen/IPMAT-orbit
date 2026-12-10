@@ -889,8 +889,18 @@ SET_SIZE = 30
 
 
 def institute_of(paper):
-    """'indore' or 'rohtak'. The two are never pooled in one set."""
+    """'indore', 'rohtak' or 'jipmat'. The three are never pooled in one set.
+
+    JIPMAT is a different exam from IPMAT, not an IIM you can group with the
+    others: it is set and run separately, it publishes its own papers, and a
+    student preparing for it is not sitting an Indore paper. It used to fall
+    through to 'other' and be shelved under "Other IIMs" beside certificate
+    exams the bank holds nothing from, so every JIPMAT question ever collected
+    was advertised under an institute that did not set it.
+    """
     name = exam_short(paper).lower()
+    if "jipmat" in name:
+        return "jipmat"
     if "rohtak" in name:
         return "rohtak"
     if "indore" in name:
@@ -980,7 +990,8 @@ def build_sets(data, institute=None, section="arithmetic"):
     return sets
 
 
-INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak", "other": "Other IIMs"}
+INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak",
+                   "jipmat": "JIPMAT", "other": "Other IIMs"}
 
 # The stream a section belongs to, so a verbal set is filed as VARC in the
 # runner and its palette and analysis screens say VARC rather than QA.
@@ -1107,10 +1118,10 @@ def apply(data):
                      for k, v in SECTIONS.items()],
         "note": (
             "Every genuine previous-year question this bank holds on one topic, "
-            "with the paper and year printed against each question. Indore and "
-            "Rohtak are kept apart because they are different exams; a topic "
-            "with more than 30 questions is split into numbered sets. A question "
-            "that genuinely needs two topics appears in both. No JIPMAT, IIM "
+            "with the paper and year printed against each question. Indore, "
+            "Rohtak and JIPMAT are kept apart because they are different exams; "
+            "a topic with more than 30 questions is split into numbered sets. A "
+            "question that genuinely needs two topics appears in both. No IIM "
             "Bangalore or IIM Kozhikode previous-year papers are held here, so "
             "none are claimed."
         ),
@@ -1235,6 +1246,10 @@ def verify(data):
                 where[qid] = paper
     for inst, set_obj in all_sets(data):
         tm = set_obj.get("topicMock") or {}
+        if tm.get("institute") not in INSTITUTE_LABEL:
+            problems.append(
+                f"{set_obj['id']}: filed under {tm.get('institute')!r}, which is "
+                f"not one of {sorted(INSTITUTE_LABEL)}")
         for sec in set_obj["sections"]:
             for qid in sec["questionIds"]:
                 if qid not in where:

@@ -360,6 +360,17 @@ jobs:
       - name: JIPMAT previous-year paper is correct and scores correctly
         run: node tools/jipmat_pyq_probe.js
 
+      # The JIPMAT paper is the one paper whose questions depend on pictures:
+      # an activity chart behind LR-19 to LR-21 and two number circles. A wrong
+      # drawing is invisible to every other gate - the chart still looks like a
+      # chart and the student simply gets a different number from the key. This
+      # re-reads the shipped figures, re-does the arithmetic each question asks
+      # for, and fails if the figure and the key disagree. It also checks the
+      # page can actually draw both kinds, so a figure can never reach the bank
+      # as something the renderer does not know.
+      - name: Figures in the JIPMAT paper agree with their own answer keys
+        run: python3 tools/verify_figures.py
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts

@@ -71,6 +71,9 @@ def check_text(where: str, text: str, problems: list) -> None:
         problems.append(f"{where}: markup {hit.group(0)!r} would render literally")
 
 
+from figures import FIGURES  # noqa: E402
+
+
 def to_item(raw: dict, section: str, qtype: str) -> dict:
     note = raw.get("note")
     prompt = raw["prompt"]
@@ -100,6 +103,14 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
         item["void"] = True
     if qtype == "mcq":
         item["options"] = raw["options"]
+    # A printed figure travels with the question. It is declared in
+    # `pypapers/figures.py`, drawn by `src/figures.js` from the numbers the key
+    # was computed from, and never as a picture: the site ships self-contained,
+    # so a remote image would be the one thing on the page that could rot.
+    figure = FIGURES.get(raw["id"])
+    if figure:
+        item["figures"] = {"kind": figure["kind"], "spec": figure["spec"],
+                           "caption": figure.get("caption")}
     return item
 
 

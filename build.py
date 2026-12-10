@@ -272,6 +272,10 @@ def build():
         '/*__TEX__*/': 'src/tex.js',
         '/*__FORMULAS__*/': 'src/formulas.js',
         '/*__CALCULATOR__*/': 'src/calculator.js',
+        # The printed figures (the 2022 activity chart and the two number
+        # circles) are drawn by hand from numbers in the bank, so a drawing can
+        # never disagree with the answer keyed from it.
+        '/*__FIGURES__*/': 'src/figures.js',
         '/*__MOCKS__*/': 'src/mocks.js',
         '/*__DAILY_DATA__*/': 'src/daily-varc-data.js',
         '/*__DAILY__*/': 'src/daily-varc.js',
