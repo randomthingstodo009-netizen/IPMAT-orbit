@@ -127,7 +127,7 @@ LRDI_KEY_WORDS = (
     "miscellaneous", "logical reasoning",
 )
 
-DATA_KEY_WORDS = ("data interpretation",)
+DATA_KEY_WORDS = ("data interpretation", "pie chart", "tabular data")
 
 NUMBER_KEY_WORDS = ("number system", "number theory", "sets")
 
@@ -268,6 +268,37 @@ KEY_FOLDS = {
     "idiom and phrasal verbs": "idioms and phrases",
     "idioms and phrasal verbs": "idioms and phrases",
     "idiom": "idioms and phrases",
+    # JIPMAT 2021 files a handful of questions with "and" where the Indore and
+    # Rohtak papers use an ampersand. Without these six folds the questions sat
+    # on no shelf at all, and the shelves-only gate said so.
+    "triangles and polygons": "triangles and polygons",
+    "hcf lcm and number properties": "hcf lcm",
+    "profit loss and discount": "profit loss",
+    "mixtures and alligation": "mixtures",
+    "ranking and directions": "ranking",
+    "grammar and usage": "grammar and usage",
+    # A JIPMAT 2021 question that turns a symbol into an operator is filed by its
+    # paper under "Mathematical Operations", which is the same BODMAS work the
+    # Rohtak papers call Simplification. The rules of operation are applied in a
+    # fixed order in both.
+    "mathematical operations": "simplification",
+    # JIPMAT 2021/2022 use these names for skills the shelf already has a home
+    # for. Without the folds the questions existed in the bank and on no shelf,
+    # which is the one thing the topic shelves exist to prevent.
+    "identities": "algebra",            # algebraic identities (a^2 - b^2 and the like)
+    "dice and cubes": "dices and cubes",
+    "dices and cubes": "dices and cubes",
+    "puzzles": "puzzles",
+    "venn diagram": "sets",             # "which diagram shows these three sets"
+    "sets and venn diagrams": "sets",
+    "odd one out": "odd one out",       # classification: pick the term that does not fit
+    "parts of speech": "parts of speech",
+    "active and passive": "active and passive",
+    "direct and indirect": "direct and indirect",
+    "grammatical error": "grammatical error",
+    "subject verb agreement": "grammatical error",   # one faulty word in a sentence
+    "synonym": "synonyms",
+    "antonym": "antonyms",
     # Logical reasoning and data interpretation.
     "arrangement": "arrangements",
     "statements and assumptions": "statement and conclusion",
@@ -402,7 +433,7 @@ GEOMETRY_TOPICS = OrderedDict([
     ("Triangles & Polygons", {
         "blurb": "Angles, sides, congruence, and the median and altitude inside "
                  "them.",
-        "keys": ["geometry", "triangles"],
+        "keys": ["geometry", "triangles", "triangles and polygons"],
     }),
     ("Circles", {
         "blurb": "Chords, tangents, and the angles they make.",
@@ -502,10 +533,37 @@ VARC_TOPICS = OrderedDict([
                  "it.",
         "keys": ["sentence correction", "error correction"],
     }),
+    # The grammar questions JIPMAT asks by name. They are four different jobs --
+    # name the part of speech, turn active into passive, turn direct into
+    # indirect, and find the faulty part of a sentence -- so they get four
+    # topics rather than one bucket. The last covers agreement too.
+    ("Parts of Speech", {
+        "blurb": "Name the word class, or the preposition or adverb a sentence "
+                 "needs.",
+        "keys": ["parts of speech"],
+    }),
+    ("Active & Passive", {
+        "blurb": "One sentence in the active voice, and the option that says the "
+                 "same thing in the passive.",
+        "keys": ["active and passive"],
+    }),
+    ("Direct & Indirect", {
+        "blurb": "One sentence in direct speech, and the option that reports it.",
+        "keys": ["direct and indirect"],
+    }),
+    ("Grammatical Error", {
+        "blurb": "One sentence, one faulty part, and the correction that fixes "
+                 "it.",
+        "keys": ["grammatical error"],
+    }),
+    ("Synonyms & Antonyms", {
+        "blurb": "One word, and the option closest to it or furthest from it.",
+        "keys": ["synonyms", "antonyms"],
+    }),
     ("Grammar & Usage", {
         "blurb": "Spelling, connectors, and the grammar the paper asks in a "
                  "single sentence.",
-        "keys": ["grammar", "spelling"],
+        "keys": ["grammar", "spelling", "grammar and usage"],
     }),
     ("Sentence Completion", {
         "blurb": "One sentence, one blank, and the word the sentence needs.",
@@ -572,6 +630,16 @@ LRDI_TOPICS = OrderedDict([
                  "smaller ones.",
         "keys": ["dices and cubes"],
     }),
+    ("Puzzles", {
+        "blurb": "A short set of facts about a group of people, and the one "
+                 "arrangement that satisfies all of them.",
+        "keys": ["puzzles"],
+    }),
+    ("Classification", {
+        "blurb": "Four options, three of a kind: find the term that breaks the "
+                 "rule the other three share.",
+        "keys": ["odd one out"],
+    }),
     ("Mathematical Operations", {
         "blurb": "Questions where a symbol stands for an operator and the "
                  "expression has to be read before it is worked out.",
@@ -595,6 +663,13 @@ DATA_TOPICS = OrderedDict([
     ("Data Interpretation", {
         "blurb": "A table or chart, then the arithmetic questions read off it.",
         "keys": ["data interpretation"],
+    }),
+    # A chart the paper printed and filed inside its reasoning section is still
+    # a data set: the question is read off the figure, which is what puts it on
+    # this shelf rather than in logical reasoning beside the number series.
+    ("Pie Charts & Tables", {
+        "blurb": "One printed chart or table, and the questions read off it.",
+        "keys": ["pie chart", "tabular data"],
     }),
 ])
 
@@ -678,12 +753,14 @@ TOPIC_ORDER = {
     "varc": [
         "Reading Comprehension", "Paragraph Completion",
         "Para Jumbles", "Sentence Correction", "Grammar & Usage",
-        "Sentence Completion", "Vocabulary", "Idioms & Phrases",
-        "Critical Reasoning",
+        "Sentence Completion", "Vocabulary", "Synonyms & Antonyms",
+        "Idioms & Phrases", "Parts of Speech", "Active & Passive",
+        "Direct & Indirect", "Grammatical Error", "Critical Reasoning",
     ],
     "lrdi": [
-        "Series & Sequences", "Analogy", "Coding & Decoding",
+        "Series & Sequences", "Analogy", "Coding & Decoding", "Puzzles",
         "Blood Relations", "Ranking & Directions", "Arrangements",
+        "Classification",
         "Statement & Conclusion", "Syllogism", "Data Sufficiency",
         "Input & Output", "Mathematical Operations", "Dice & Cubes",
         "Logical Reasoning", "Mixed Reasoning",

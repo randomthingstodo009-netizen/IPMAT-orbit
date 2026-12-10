@@ -155,11 +155,19 @@ for (const [secId, order] of Object.entries({
             'General Algebra'],
   geometry: ['Triangles & Polygons', 'Circles', 'Mensuration',
              'Coordinate Geometry', 'Trigonometry'],
+  // The order a student meets the material, not the order the bank happens to
+  // list it: reading first, then the vocabulary it tests, then grammar, then
+  // critical reasoning. The three JIPMAT topics were added at the point they are
+  // actually taught rather than appended, so a new paper's vocabulary lands
+  // beside the vocabulary it belongs with.
   varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
          'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
-         'Vocabulary', 'Idioms & Phrases', 'Critical Reasoning'],
-  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Blood Relations',
-         'Ranking & Directions', 'Arrangements', 'Statement & Conclusion',
+         'Vocabulary', 'Synonyms & Antonyms', 'Idioms & Phrases',
+         'Parts of Speech', 'Active & Passive', 'Direct & Indirect',
+         'Grammatical Error', 'Critical Reasoning'],
+  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Puzzles',
+         'Blood Relations', 'Ranking & Directions', 'Arrangements',
+         'Classification', 'Statement & Conclusion',
          'Syllogism', 'Data Sufficiency', 'Input & Output',
          'Mathematical Operations', 'Dice & Cubes', 'Logical Reasoning',
          'Mixed Reasoning'],
@@ -182,13 +190,15 @@ for (const [secId, order] of Object.entries({
 // map lands in the catch-all and is silently filed away from its neighbours.
 const SHELF_GROUPS = {
   varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
-         'Vocabulary', 'Idioms & Phrases', 'Sentence Correction',
-         'Grammar & Usage', 'Sentence Completion', 'Critical Reasoning'],
-  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Blood Relations',
-         'Ranking & Directions', 'Arrangements', 'Statement & Conclusion',
-         'Syllogism', 'Data Sufficiency', 'Input & Output',
-         'Mathematical Operations', 'Dice & Cubes', 'Logical Reasoning',
-         'Mixed Reasoning'],
+         'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
+         'Vocabulary', 'Synonyms & Antonyms', 'Idioms & Phrases',
+         'Parts of Speech', 'Active & Passive', 'Direct & Indirect',
+         'Grammatical Error', 'Critical Reasoning'],
+  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Puzzles',
+         'Blood Relations', 'Ranking & Directions', 'Arrangements',
+         'Classification', 'Statement & Conclusion', 'Syllogism',
+         'Data Sufficiency', 'Input & Output', 'Mathematical Operations',
+         'Dice & Cubes', 'Logical Reasoning', 'Mixed Reasoning'],
 };
 for (const [secId, topics] of Object.entries(SHELF_GROUPS)) {
   const onShelf = new Set();

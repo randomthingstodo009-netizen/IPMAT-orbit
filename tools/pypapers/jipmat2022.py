@@ -95,20 +95,11 @@ PAPER = {
 # alone, so the block survives without its original chart.
 TI = (
     "The following expenditure was incurred by a company under different "
-    "heads, in lakhs of rupees.\n\n"
-    "Year | Salary | Cost of components | Power | Interest | Taxes\n"
-    "2000 | 288 | 296 | 26.4 | 12.2 | 32.0\n"
-    "2001 | 299 | 332 | 28.4 | 14.2 | 34.6\n"
-    "2002 | 298 | 382 | 26.2 | 14.8 | 38.8\n"
-    "2003 | 305 | 410 | 28.6 | 15.2 | 42.4\n"
-    "2004 | 316 | 428 | 32.0 | 14.3 | 42.6"
+    "heads, in lakhs of rupees. The table is printed with the questions."
 )
 RESULT = (
-    "A teacher has partial data of the student result.\n\n"
-    "Sex | Grade A | Grade B | Grade C | Total\n"
-    "Girls | | | | 40\n"
-    "Boys | 5 | | |\n"
-    "Total | | 30 | |\n\n"
+    "A teacher has partial data of the student result, printed in the table "
+    "with the questions.\n\n"
     "The other information available is:\n"
     "1. Half the students have grade A and B.\n"
     "2. 50% of the students are girls.\n"
@@ -116,14 +107,8 @@ RESULT = (
 )
 SHADES = (
     "In a box there are 1000 balls in six colours, and each colour comes in a "
-    "light and a dark shade in the ratio given below.\n\n"
-    "Red 3:4 | Blue 5:3 | Green 1:3 | Pink 1:7 | Yellow 9:5 | Orange 7:9\n\n"
-    "The pie chart gives each colour's share of the 1000 balls: Red 21%, "
-    "Yellow 21%, Green 18%, Orange 14%, Blue 14%, Pink 12%.\n\n"
-    "This paper prints the chart as a picture and never as text, so the shares "
-    "above are recovered from the paper's own answer options: every one of them "
-    "is fixed by a printed key together with a printed ratio, and all five keys "
-    "in the set come out exact on these figures."
+    "light and a dark shade. The pie chart and the ratio of each colour's two "
+    "shades are printed with the questions."
 )
 PASSAGE_CIV = (
     "Man's growth from barbarism into civilization is supposed to be the theme "

@@ -792,6 +792,14 @@ def audit(data: dict):
                 if q.get("punctuation_options"):
                     if len(set(str(o) for o in opts)) != len(opts):
                         errors.append(("STRUCTURE", qid, "duplicate options"))
+                elif q.get("printed_duplicate_options"):
+                    # A real paper printed the same option twice. The copy
+                    # reproduces it deliberately and says so in its working, and
+                    # the question must still have four options and a key inside
+                    # them -- both checked below. The alternative, silently
+                    # swapping one duplicate for a plausible word, would be
+                    # inventing an option the paper never offered.
+                    pass
                 elif len(set(norm(o) for o in opts)) != len(opts):
                     errors.append(("STRUCTURE", qid, "duplicate options"))
                 ans = q.get("answer")

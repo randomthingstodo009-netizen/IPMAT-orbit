@@ -580,8 +580,13 @@ window.initOrbitMocks = function (deps) {
   // Topic Wise: pick an institute, then a topic. Indore and Rohtak are separate
   // on purpose -- they are different exams, and pooling them would let a
   // student mistake one for the other.
-  const INSTITUTE_ORDER = ['indore', 'rohtak'];
-  const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak' };
+  // The order the shelves are offered in, and how each is named. JIPMAT is its
+  // own exam rather than an IIM shelf: it is set and run separately and its
+  // questions should never sit under an Indore card. Leaving it out of this list
+  // meant its sixteen data questions were stored, reachable by no row at all.
+  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat'];
+  const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak',
+                           jipmat: 'JIPMAT' };
 
   // A shelf this large reads better in groups. The keys are the topic names the
   // generator writes, and every topic on a grouped shelf appears here -- a probe
@@ -699,8 +704,8 @@ window.initOrbitMocks = function (deps) {
     // Step 2: which institute. Indore and Rohtak are never pooled.
     if (!institute || !setsFor(section, institute).length) {
       setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
-        sectionLabel + ' — pick an institute',
-        'Indore and Rohtak are different exams, so they are kept apart.');
+        sectionLabel + ' — pick an exam',
+        'Indore, Rohtak and JIPMAT are different exams, so they are kept apart.');
       menu(available.map(key => {
         const sets = setsFor(section, key);
         return {
@@ -1532,6 +1537,22 @@ window.initOrbitMocks = function (deps) {
   // Interpretation" whatever order came in, so the topic decides -- the paper's
   // own prefix is not reliable, because the 2026 paper files its caselets as
   // "Data Interpretation — ..." while the older ones use the bare label.
+  /* Does the runner show the passage panel beside the question, or collapse it?
+   *
+   * Below 62.5rem the exam grid is one column and a passage sits above the
+   * question with a Show/Hide toggle, so a chart inside it can be off screen
+   * while the question is on. Above that width the two panes are side by side
+   * and the chart is always in view. This reads the same breakpoint as the
+   * stylesheet, so the two cannot drift.
+   */
+  function isNarrowRunner() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(max-width:62.5rem)').matches);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isDataPassage(q) {
     return /^data interpretation/i.test(String((q && q.topic) || ''));
   }
@@ -1550,6 +1571,17 @@ window.initOrbitMocks = function (deps) {
    * A question with no figure, or with one whose kind this build does not know,
    * renders exactly as it did before: no empty box, no placeholder.
    */
+  // Which figure kinds the paper prints as a data exhibit -- a chart or a table
+  // that a student reads before the questions -- rather than as part of the
+  // question itself, like a number ring.
+  const EXHIBIT_KINDS = { 'pie-chart': true, 'data-table': true,
+                          'venn-sets': true };
+  function hasExhibit(figures) {
+    if (!figures) return false;
+    return (Array.isArray(figures) ? figures : [figures])
+      .some(f => f && EXHIBIT_KINDS[f.kind]);
+  }
+
   function appendFigures(figures, container, variant) {
     if (!figures) return false;
     const list = Array.isArray(figures) ? figures : [figures];
@@ -1562,7 +1594,29 @@ window.initOrbitMocks = function (deps) {
     if (!drawn.length) return false;
     const wrap = h('div', 'orbit-figure-pair' + (variant === 'passage' ? ' orbit-figure-in-passage' : ''));
     drawn.forEach(node => wrap.append(node));
-    container.append(wrap);
+    // A passage's exhibits sit in a ruled box with a heading, the way a printed
+    // paper sets a chart off from the prose beside it, so a candidate can find
+    // the chart again three questions later. A question's own figure needs no
+    // box: it is already inside the question and there is nothing to separate
+    // it from.
+    if (variant !== 'passage' && variant !== 'exhibit') {
+      container.append(wrap);
+      return true;
+    }
+    const box = h('section', 'orbit-figure-exhibit');
+    box.append(h('p', 'orbit-figure-exhibit-title', 'Figure on the paper'));
+    box.append(wrap);
+    // Above the passage text when the passage is only the caselet's prose, below
+    // it when the panel is a real reading passage; a data set's chart belongs
+    // with its first line.
+    if (variant === 'exhibit') {
+      container.append(box);
+      return true;
+    }
+    const heading = container.querySelector('.mx-passage-header');
+    const after = heading && heading.nextSibling;
+    if (after) container.insertBefore(box, after);
+    else container.append(box);
     return true;
   }
 
@@ -1913,10 +1967,13 @@ window.initOrbitMocks = function (deps) {
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
       renderPassage(item.q.passage, pass, false, isDataPassage(item.q) ? 'data' : 'text');
-      // A caselet's chart is read with the caselet, not with the question: the
-      // question asks about it and the student needs both on screen at once.
-      // Inside the panel it also inherits the panel's zoom and split controls.
-      appendFigures(item.q.figures, pass, 'passage');
+      // A caselet's chart is read with the caselet, not with the question: on a
+      // wide screen the two panes sit side by side and the student needs both
+      // at once, and inside the panel the chart inherits the panel's zoom and
+      // split controls. On a narrow screen the panel collapses above the
+      // question, so the chart goes with the question instead (below) -- once,
+      // never in both places.
+      if (!isNarrowRunner()) appendFigures(item.q.figures, pass, 'passage');
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
@@ -1948,9 +2005,18 @@ window.initOrbitMocks = function (deps) {
       }
       qbox.append(meta);
     }
-    // A figure with no passage is what the question is about, so it sits above
-    // the stem the way the paper prints it.
-    if (!item.q.passage) appendFigures(item.q.figures, qbox, 'question');
+    // A figure is drawn in the passage panel when the student can see that
+    // panel. On a phone the runner collapses it -- the passage has its own
+    // toggle so the question gets the screen -- and a data set whose chart is
+    // hidden behind a toggle is a question with no chart. So the figure follows
+    // the passage when there is one, and is otherwise drawn with the question.
+    if (!item.q.passage) {
+      // A chart or a table is a data exhibit and is boxed and titled, the way
+      // the paper sets one off; a puzzle figure is part of the question itself.
+      appendFigures(item.q.figures, qbox, hasExhibit(item.q.figures) ? 'exhibit' : 'question');
+    } else if (isNarrowRunner()) {
+      appendFigures(item.q.figures, qbox, 'passage');
+    }
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
       // Short answers in the real exam are typed into a number pad, not a
@@ -2729,7 +2795,7 @@ window.initOrbitMocks = function (deps) {
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
         renderPassage(item.q.passage, passCard, true, isDataPassage(item.q) ? 'data' : 'text');
-        appendFigures(item.q.figures, passCard, 'passage');
+        if (!isNarrowRunner()) appendFigures(item.q.figures, passCard, 'passage');
         revScroll.append(passCard);
       }
 
@@ -2742,7 +2808,11 @@ window.initOrbitMocks = function (deps) {
       // The figure is part of the question, not a decoration on the solution: a
       // student reviewing why they got it wrong needs it in front of them before
       // they read the working.
-      if (!item.q.passage) appendFigures(item.q.figures, qBox, 'question');
+      if (!item.q.passage) {
+        appendFigures(item.q.figures, qBox, hasExhibit(item.q.figures) ? 'exhibit' : 'question');
+      } else if (isNarrowRunner()) {
+        appendFigures(item.q.figures, qBox, 'passage');
+      }
       qBox.append(h('p', 'mx-rev-prompt', item.q.prompt));
       revScroll.append(qBox);
 

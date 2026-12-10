@@ -2,12 +2,12 @@
  *
  *   src/figures.js  ->  window.ORBIT_FIGURES
  *
- * Three JIPMAT 2022 questions are unanswerable without their figure: a
- * percentage pie chart of activity participation, and two number-pattern
- * circles (a ring of shaded sectors, and a cube chain). The bank says *which*
- * figure belongs to a question; this module draws it from the numbers the bank
- * carries, so the drawing can never disagree with the arithmetic the answer was
- * keyed from.
+ * Seventeen JIPMAT 2022 questions and three JIPMAT 2021 questions are
+ * unanswerable without their figure: pie charts, printed tables, number-pattern
+ * circles, a circle construction and a labelled set diagram. The bank says
+ * *which* figure belongs to a question; this module draws it from the numbers
+ * the bank carries, so the drawing can never disagree with the arithmetic the
+ * answer was keyed from.
  *
  * Two rules hold the file together.
  *
@@ -156,9 +156,10 @@
     return svg;
   }
 
-  /* The activity chart, in the shape the paper prints it: five named slices of
-     a pie, total 40 students. Kept as one named kind so the caller does not
-     have to know which primitive a given question needs. */
+  /* A pie chart, in the shape the paper prints it: named slices, each carrying
+     its percentage, and a legend beside the drawing. One kind serves every pie
+     in the bank -- the 2022 activity chart and the 2022 balls chart are the
+     same drawing with different numbers. */
   function activityPie(spec) {
     return { svg: pie(spec, 220), legend: legend(spec) };
   }
@@ -167,9 +168,204 @@
     return { svg: numberRing(spec, 240), legend: null };
   }
 
+
+  /* A table the paper printed. The bank carries the cells as data, so this
+     builds a real <table> rather than a picture of one: a student can select a
+     cell, a screen reader reads the header with each cell, and the numbers stay
+     sharp at any zoom.
+
+     A blank cell is meaningful here -- the 2022 results table is *deliberately*
+     partial, and the question is which blanks can be filled in -- so an empty
+     string prints as an empty cell rather than as a dash or a zero. */
+  function dataTable(spec) {
+    const columns = spec.columns || [];
+    const rows = spec.rows || [];
+    if (!columns.length || !rows.length) return null;
+
+    const table = document.createElement('table');
+    table.className = 'orbit-figure-table';
+    const head = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    columns.forEach((name, i) => {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = String(name);
+      if (i === 0) cell.className = 'orbit-figure-table-rowhead';
+      headRow.append(cell);
+    });
+    head.append(headRow);
+    table.append(head);
+
+    const body = document.createElement('tbody');
+    rows.forEach((row) => {
+      const tr = document.createElement('tr');
+      const cells = Array.isArray(row) ? row : row.cells || [];
+      columns.forEach((_, i) => {
+        const value = cells[i];
+        const td = document.createElement('td');
+        // The row's own name reads as a header, the way the paper rules it.
+        if (i === 0) {
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.className = 'orbit-figure-table-rowhead';
+          th.textContent = value === undefined || value === null ? '' : String(value);
+          tr.append(th);
+          return;
+        }
+        td.textContent = value === undefined || value === null ? '' : String(value);
+        if (String(td.textContent).trim() === '') td.className = 'orbit-figure-table-blank';
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    table.append(body);
+    return table;
+  }
+
+  function tableFigure(spec) {
+    const node = dataTable(spec);
+    return node ? { svg: null, table: node, legend: null } : null;
+  }
+
+
+  /* A circle construction: two concentric circles, a diameter of the larger,
+     and the tangent to the smaller circle from one end of that diameter.
+
+     This is drawn from the two radii and nothing else -- the geometry decides
+     where every line goes, so the figure cannot disagree with the question. The
+     tangent point is found by walking from B towards the inner circle until the
+     distance to the centre equals the inner radius, which is the definition of
+     the tangent point on a circle seen from B. */
+  function circleConstruction(spec, size) {
+    const outer = Number(spec.outer || 0);
+    const inner = Number(spec.inner || 0);
+    if (!outer || !inner || inner >= outer) return null;
+    const cx = size / 2, cy = size / 2;
+    const scale = (size / 2 - Math.max(20, size * 0.09)) / outer;
+    const R = outer * scale, r = inner * scale;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${size} ${size}`, width: size, height: size,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'Circle construction',
+    });
+    svg.append(svgEl('circle', { cx, cy, r: R, fill: '#f6f9f1',
+                                 stroke: '#54789c', 'stroke-width': 1.8 }));
+    svg.append(svgEl('circle', { cx, cy, r, fill: '#ffffff',
+                                 stroke: '#6f9d6b', 'stroke-width': 1.8 }));
+
+    // A is opposite B, both on the larger circle.
+    const A = { x: cx - R, y: cy }, B = { x: cx + R, y: cy };
+    const line = (p, q, attrs) => svg.append(svgEl('line', Object.assign({
+      x1: p.x.toFixed(2), y1: p.y.toFixed(2),
+      x2: q.x.toFixed(2), y2: q.y.toFixed(2),
+    }, attrs)));
+
+    line(A, B, { stroke: '#54789c', 'stroke-width': 1.4 });
+    // The tangent from B: the point D on the inner circle with BD ⟂ OD.
+    const d = inner / outer;             // cos of the angle at the centre
+    const sinT = Math.sqrt(1 - d * d);
+    const D = { x: cx + r * d, y: cy + r * sinT };
+    line(B, D, { stroke: '#b3673c', 'stroke-width': 1.6 });
+    // O to D, which is the radius at the point of contact.
+    line({ x: cx, y: cy }, D, { stroke: '#9fae8f', 'stroke-width': 1.2,
+                                'stroke-dasharray': '4 3' });
+    // The chord AD, which is what the question asks for.
+    line(A, D, { stroke: '#2f4636', 'stroke-width': 2 });
+
+    const dot = (p, fill) => svg.append(svgEl('circle', {
+      cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: 3, fill,
+    }));
+    dot({ x: cx, y: cy }, '#54789c'); dot(A, '#54789c'); dot(B, '#54789c');
+    dot(D, '#b3673c');
+
+    const label = (p, text, fill, dx, dy) => {
+      const t = svgEl('text', {
+        x: (p.x + dx).toFixed(1), y: (p.y + dy).toFixed(1),
+        'font-size': Math.max(11, size * 0.048), 'font-weight': '700',
+        fill, 'text-anchor': 'middle',
+      });
+      t.textContent = text;
+      svg.append(t);
+    };
+    label({ x: cx, y: cy }, 'O', '#54789c', 0, -8);
+    label(A, 'A', '#2f4636', -12, 6);
+    label(B, 'B', '#2f4636', 12, 6);
+    label(D, 'D', '#b3673c', 12, -6);
+    // The two radii, printed where the question states them.
+    label({ x: cx + R / 2, y: cy }, '13', '#54789c', 0, -7);
+    label({ x: cx + r / 2, y: cy }, '8', '#6f9d6b', 0, 13);
+    return svg;
+  }
+
+  /* A labelled set diagram. Each set is a circle carrying its total, which is
+     what the question asks the student to compare.
+
+     The totals are given, not the region counts: the source prints four circle
+     totals and the regions themselves are not recorded anywhere, so this draws
+     exactly what is known and does not pretend to know the overlaps. A figure
+     that invented plausible regions would be a different diagram. */
+  function setDiagram(spec, size) {
+    const sets = spec.sets || [];
+    if (sets.length < 2) return null;
+    const cx = size / 2, cy = size / 2;
+    const radius = size * 0.22;
+    const orbit = size * 0.26;
+    const palette = ['#54789c', '#d98a5f', '#6f9d6b', '#b06a86'];
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${size} ${size}`, width: size, height: size,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'Set diagram',
+    });
+    svg.append(svgEl('rect', { x: 1, y: 1, width: size - 2, height: size - 2,
+                               rx: 8, fill: '#ffffff', stroke: '#dce3cf' }));
+
+    // Four sets sit at the corners of a square; three sit on a triangle. Either
+    // way every circle overlaps every other, which is the arrangement the paper
+    // uses for a "which set is largest" question.
+    sets.forEach((set, i) => {
+      const angle = -Math.PI / 2 + (Math.PI * 2 * i) / sets.length;
+      const x = cx + orbit * Math.cos(angle);
+      const y = cy + orbit * Math.sin(angle);
+      svg.append(svgEl('circle', {
+        cx: x.toFixed(1), cy: y.toFixed(1), r: radius,
+        fill: palette[i % palette.length], 'fill-opacity': 0.16,
+        stroke: palette[i % palette.length], 'stroke-width': 1.8,
+      }));
+      const name = svgEl('text', {
+        x: x.toFixed(1), y: (y - radius * 0.18).toFixed(1),
+        'text-anchor': 'middle', 'font-size': Math.max(10, size * 0.042),
+        'font-weight': '700', fill: '#3f4d38',
+      });
+      name.textContent = set.label;
+      svg.append(name);
+      const total = svgEl('text', {
+        x: x.toFixed(1), y: (y + radius * 0.46).toFixed(1),
+        'text-anchor': 'middle', 'font-size': Math.max(12, size * 0.055),
+        'font-weight': '700', fill: palette[i % palette.length],
+      });
+      total.textContent = String(set.total);
+      svg.append(total);
+    });
+    return svg;
+  }
+
+  function circleFigure(spec) {
+    return { svg: circleConstruction(spec, 260), legend: null };
+  }
+
+  function vennFigure(spec) {
+    return { svg: setDiagram(spec, 300), legend: null };
+  }
+
+
   const KINDS = {
-    'activity-pie': activityPie,
+    'pie-chart': activityPie,
     'number-ring': numberCircle,
+    'data-table': tableFigure,
+    'circle-construction': circleFigure,
+    'venn-sets': vennFigure,
   };
 
   /* The element a caller appends. Returned as a <figure> so the caption belongs
@@ -178,12 +374,13 @@
     const build = KINDS[kind];
     if (!build) return null;
     const made = build(spec || {});
-    if (!made || !made.svg) return null;
+    if (!made || (!made.svg && !made.table)) return null;
     const figure = document.createElement('figure');
     figure.className = 'orbit-figure';
     const art = document.createElement('div');
     art.className = 'orbit-figure-art';
-    art.append(made.svg);
+    if (made.svg) art.append(made.svg);
+    if (made.table) art.append(made.table);
     if (made.legend) art.append(made.legend);
     figure.append(art);
     const caption = captionText || (spec && spec.caption);

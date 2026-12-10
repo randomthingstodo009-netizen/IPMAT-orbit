@@ -360,6 +360,12 @@ jobs:
       - name: JIPMAT previous-year paper is correct and scores correctly
         run: node tools/jipmat_pyq_probe.js
 
+      # The second JIPMAT paper on the shelf. It carries its own probe because
+      # two of its questions are unresolvable for different reasons from 2022's,
+      # and one of them prints the same option twice the way the paper does.
+      - name: JIPMAT 2021 is on the shelf, keyed, and scores correctly
+        run: node tools/jipmat2021_probe.js
+
       # The JIPMAT paper is the one paper whose questions depend on pictures:
       # an activity chart behind LR-19 to LR-21 and two number circles. A wrong
       # drawing is invisible to every other gate - the chart still looks like a
