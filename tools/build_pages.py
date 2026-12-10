@@ -60,8 +60,18 @@ li{margin:4px 0}
 .fact{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
 .fact b{display:block;font-size:22px;letter-spacing:-.02em}
 .fact span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+/* A four-column table of section names does not fit a 412px phone. Without
+   this the page scrolled sideways, which on a small screen hides the first
+   column -- the only one that says which paper a row is about. Scrolling the
+   table itself keeps the page upright and the row identity in view. */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 20px;border-radius:10px}
+/* Let the table size to its content instead of crushing four columns into a
+   phone's width one word per line. The box scrolls; the first column stays
+   pinned so the reader never loses track of which row they are on. */
+.table-wrap table{margin:0;min-width:34rem}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 20px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--paper)}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 td.num{white-space:nowrap}
 .q{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;margin:16px 0}
@@ -99,6 +109,22 @@ def bank_counts(mocks):
         by_section[question['section']] = by_section.get(question['section'], 0) + 1
         by_type[question['qtype']] = by_type.get(question['qtype'], 0) + 1
     return by_section, by_type
+
+
+def void_info(mocks, paper):
+    """How many of a paper's questions cannot be scored, and what it is out of.
+
+    A paper that was set with a question it later dropped, or whose key cannot
+    be derived from the printed stem, cannot mark every question. The runner
+    already excludes those from the total; this lets the static pages say the
+    same thing instead of computing questions x 4 and overstating the paper.
+    """
+    bank = mocks['bank']
+    voided = sum(1 for section in paper['sections']
+                 for qid in section['questionIds'] if (bank.get(qid) or {}).get('void'))
+    correct = (mocks['patterns'].get(paper.get('patternKey')) or {}).get('correct', 4)
+    total = sum(len(section['questionIds']) for section in paper['sections'])
+    return voided, (total - voided) * correct
 
 
 def practice_totals(mocks):
@@ -518,6 +544,24 @@ def page_previous_papers(mocks):
                         + ', which declares on its card exactly which questions could not be '
                           'reproduced and why.')
 
+    # A paper that cannot mark every question is worth less than questions x 4.
+    # Say so here as well as on the card, or a reader works out 240 for a paper
+    # worth 228 and concludes the marking is broken.
+    void_note = ''
+    voided_papers = []
+    for p in previous:
+        count, maximum = void_info(mocks, p)
+        if count:
+            voided_papers.append((p, count, maximum))
+    if voided_papers:
+        bits = ', '.join(
+            f'{esc(p["title"])} is out of {maximum} rather than '
+            f'{p["questionCount"] * 4}, because {count} of its questions '
+            f'cannot be scored'
+            for p, count, maximum in voided_papers)
+        void_note = (' <strong>' + bits + '</strong>. Those questions stay in the paper, '
+                     'because they were asked, and each is marked &ldquo;dropped from '
+                     'scoring&rdquo; on the question itself and excluded from the total.')
     previous_table = (
         '<h2>The papers, year by year</h2>'
         '<p>Each year sits as its own full-length mock, and no two institutes are the same shape: '
@@ -525,7 +569,7 @@ def page_previous_papers(mocks):
         'three locked 40-minute sections, while a Rohtak paper gives the whole 120 minutes for one '
         'paper with no sectional lock. Each paper keeps its own count, section timings and marking '
         'rather than being forced into today&rsquo;s pattern.'
-        + partial_note + '</p>'
+        + partial_note + void_note + '</p>'
         '<table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th><th>Sections</th></tr></thead>'
         f'<tbody>{previous_rows}</tbody></table>'
         '<p><a class="cta" href="../ipmat-mock-tests">Sit a previous year paper</a></p>'
@@ -633,6 +677,19 @@ def page_orbit_daily():
             'Learn how to analyse IPMAT mock tests, identify weak topics, reduce avoidable mistakes and follow a practical seven-day improvement strategy.',
             body)
 
+def wrap_tables(body):
+    """Put every table in its own scrollable box.
+
+    A phone cannot fit four or five columns, and letting the whole page scroll
+    sideways pushes the row label off screen -- on this site the row label is
+    usually the name of the paper or the exam, which is the one thing a reader
+    needs. The wrapper is a plain div, so the markup a crawler sees is
+    unchanged.
+    """
+    return body.replace('<table>', '<div class="table-wrap"><table>') \
+               .replace('</table>', '</table></div>')
+
+
 def build(canonical_url):
     """Write every page and return its path, newest build wins.
 
@@ -659,7 +716,8 @@ def build(canonical_url):
     for slug, make in pages:
         title, description, body = make()
         doc = page_shell(slug=slug, title=title, description=description,
-                         canonical=f'{base}{slug}', body=body, nav_items=nav_items)
+                         canonical=f'{base}{slug}', body=wrap_tables(body),
+                         nav_items=nav_items)
         target = ROOT / OUT_DIR / slug
         target.mkdir(parents=True, exist_ok=True)
         (target / 'index.html').write_text(doc, encoding='utf-8')

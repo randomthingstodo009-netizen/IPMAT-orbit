@@ -90,6 +90,14 @@ for (const p of PAPERS) {
   check(total === p.questionCount * 4 - voided.length * 4,
     p.id + ': the scored maximum excludes every void question',
     total + ' vs ' + p.questionCount * 4);
+  // The card and the instructions table each print a maximum. Both used to be
+  // questions x 4, which advertised 240 marks for a paper worth 228.
+  const perSection = p.sections.map(s =>
+    (s.questionIds.length - s.questionIds.filter(q => BANK[q].void).length) * 4);
+  check(perSection.reduce((a, b) => a + b, 0) === total,
+    p.id + ': the per-section maxima add up to the paper total',
+    perSection.join('+') + ' = ' + perSection.reduce((a, b) => a + b, 0) + ' vs ' + total);
+  check(perSection.every(m => m > 0), p.id + ': no section is left worth zero marks');
 }
 
 console.log('\n4. Every question is answerable and internally consistent');
