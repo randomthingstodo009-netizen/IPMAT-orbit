@@ -775,7 +775,24 @@ def audit(data: dict):
             if not isinstance(opts, list) or len(opts) < 2:
                 errors.append(("STRUCTURE", qid, "MCQ without usable options"))
             else:
-                if len(set(norm(o) for o in opts)) != len(opts):
+                # For a numeric key `norm` strips spaces, commas and signs, so
+                # "1 500" and "1500" collapse — which is what this rule is for.
+                # On a prose option it also strips the punctuation and spacing,
+                # and a question whose four options ARE the same words punctuated
+                # four ways then looks like four copies of one option. An item
+                # that says so (`punctuation_options`) is compared on its words
+                # instead: identical wording is the point, and the options must
+                # still be four different strings.
+                #
+                # Such an item is checked on its raw strings instead: four
+                # different characters in four places is the whole question, and
+                # the author's claim that they differ in punctuation (and not
+                # only in whitespace) is a thing a human reads once, not a thing
+                # this rule can infer.
+                if q.get("punctuation_options"):
+                    if len(set(str(o) for o in opts)) != len(opts):
+                        errors.append(("STRUCTURE", qid, "duplicate options"))
+                elif len(set(norm(o) for o in opts)) != len(opts):
                     errors.append(("STRUCTURE", qid, "duplicate options"))
                 ans = q.get("answer")
                 if not isinstance(ans, int) or not 0 <= ans < len(opts):

@@ -83777,6 +83777,7 @@ window.ORBIT_MOCK_DATA = {
         "The report which was circulated yesterday, has three errors."
       ],
       "answer": 1,
+      "punctuation_options": true,
       "explanation": "The clause 'which was circulated yesterday' adds non-essential information, so it is enclosed in a pair of commas. Options 3 and 4 use only one comma of the pair, and option 1 uses none, which would signal a defining clause and imply there are other reports in view.",
       "trap": "Omitting both commas is not a stray error but a different claim: it says the clause identifies which report, not what is true of it.",
       "shortcut": "A non-defining clause needs its commas in pairs; one comma is never correct.",

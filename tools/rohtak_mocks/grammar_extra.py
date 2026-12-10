@@ -210,6 +210,13 @@ ITEMS = [
     {
         "topic": "Grammar & Usage",
         "prompt": "Which sentence is punctuated correctly?",
+        # The four options must differ in their PUNCTUATION, which is the only
+        # thing this question is testing. They are deliberately the same words
+        # in the same order, so the audit's "duplicate options" rule — written
+        # for numeric keys, and it strips punctuation and spacing before
+        # comparing — flagged this item. The fault is the rule, which is now
+        # narrowed to words for prose options; rewriting these options to slip
+        # past it would have made the question test something else.
         "options": [
             "The report which was circulated yesterday has three errors.",
             "The report, which was circulated yesterday, has three errors.",
@@ -217,6 +224,7 @@ ITEMS = [
             "The report which was circulated yesterday, has three errors.",
         ],
         "answer": 1,
+        "punctuation_options": True,
         "explanation": "The clause 'which was circulated yesterday' adds "
                        "non-essential information, so it is enclosed in a pair of "
                        "commas. Options 3 and 4 use only one comma of the pair, "

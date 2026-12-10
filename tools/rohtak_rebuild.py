@@ -248,6 +248,10 @@ def author_grammar(bank):
         qid = f"roh-gen-gram-{n:02d}"
         it = dict(src)
         it.update({"id": qid, "qtype": "mcq", "section": "varc"})
+        # The flag has to travel with the item, or the audit narrows its rule
+        # and the bank never says which question needed it.
+        if src.get("punctuation_options"):
+            it["punctuation_options"] = True
         bank[qid] = it
         made.append(dict(it, _group="Grammar"))
     print(f"authored grammar items: {len(made)}")

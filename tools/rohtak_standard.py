@@ -727,7 +727,12 @@ def audit(data=None):
                     findings.append(f"{qid}: {len(opts)} options, the paper "
                                     f"gives four")
                     continue
-                if len({re.sub(r'\W+', '', str(o).lower()) for o in opts}) != 4:
+                # `\W+` strips exactly the thing a punctuation question is
+                # about, so that one is checked on its raw strings.
+                if item.get("punctuation_options"):
+                    if len({str(o) for o in opts}) != 4:
+                        findings.append(f"{qid}: duplicate options")
+                elif len({re.sub(r'\W+', '', str(o).lower()) for o in opts}) != 4:
                     findings.append(f"{qid}: duplicate options")
                 if not isinstance(item.get("answer"), int) or not 0 <= item["answer"] < 4:
                     findings.append(f"{qid}: answer index out of range")

@@ -143,10 +143,21 @@ def live_ids(data):
 
 
 def baselines(data):
-    """Per-subject median stem length of the real previous-year QA questions."""
+    """Per-subject median stem length of the real previous-year QA questions.
+
+    The yardstick is the IPMAT Indore papers, and only those. Until this change
+    it was every paper whose exam said "previous year", which quietly took in
+    the Rohtak pair when they arrived and the JIPMAT paper when it did — both
+    set bare drill stems ("When is the mean of a, b, c is M" is 8 words), so a
+    wider yardstick asked Orbit's own questions to be shorter, not to match the
+    exam the practice is for. Practice here is Indore practice: that is the
+    paper the mocks are written to, and it is the one whose stems are prose.
+    """
     by = defaultdict(list)
     for q in sg.real_questions(data):
         if q.get("section") not in ("qa", "qa-mcq", "qa-sa"):
+            continue
+        if not str(q.get("paper") or "").startswith("IPMAT Indore"):
             continue
         by[q.get("subject") or "?"].append(words(q.get("prompt")))
     out = {}
