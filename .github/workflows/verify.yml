@@ -354,6 +354,12 @@ jobs:
       - name: Rohtak previous-year papers are correct and score correctly
         run: node tools/rohtak_pyq_probe.js
 
+      # The JIPMAT 2022 paper is copied from a source that prints its figures as
+      # pictures, so its card must keep saying which questions could not be
+      # reproduced and why, and the scored maximum must keep excluding them.
+      - name: JIPMAT previous-year paper is correct and scores correctly
+        run: node tools/jipmat_pyq_probe.js
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts
