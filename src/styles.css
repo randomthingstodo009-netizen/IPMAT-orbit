@@ -564,6 +564,11 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-topic-group{font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#7c8a70;margin:1.15rem 0 0.1rem;padding-left:0.1rem}
 .mx-topic-group:first-child{margin-top:0}
 .mx-shelf-group .mx-topic-group{margin:0.65rem 0 0.15rem;color:#4d7c0f}
+/* The Previous Year shelf groups its cards by institute. Each group is headed
+   by the institute's name and the years on it, and the chips above the shelf
+   jump to a group rather than filtering, so the whole shelf stays readable. */
+.mx-shelf-group .mx-sub{margin:0 0 0.6rem;font-size:0.8125rem;color:#6b7a60;max-width:60ch}
+.mx-stream-tab.mx-jump{cursor:pointer}
 .mx-card{border:.0625rem solid var(--line);background:#f9fbf2;border-radius:.875rem;padding:1.125rem;display:flex;flex-direction:column;gap:.625rem}
 .mx-card h3{font-size:1.0625rem;line-height:1.35;letter-spacing:-.02em}
 .mx-card-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}

@@ -447,8 +447,9 @@ window.__orbitMocks.openCatalogue('prev-full');
 const cov = body.querySelector('.mx-prev-coverage');
 check(!!cov, 'the full-length shelf explains what it holds');
 if (cov) {
-  check(/Indore/.test(cov.textContent) && /Rohtak/.test(cov.textContent),
-    'it names both institutes', cov.textContent.slice(0, 80));
+  check(/Indore/.test(cov.textContent) && /Rohtak/.test(cov.textContent) &&
+    /JIPMAT/.test(cov.textContent),
+    'it names every exam on the shelf, JIPMAT included', cov.textContent.slice(0, 120));
   check(/not released a paper since 2020/i.test(cov.textContent),
     'it explains why there are only two Rohtak papers');
   check(/pattern practice/.test(cov.textContent),
@@ -458,6 +459,16 @@ const rohtakFull = [...body.querySelectorAll('.mx-card')]
   .filter(c => /Rohtak/.test(c.textContent));
 check(rohtakFull.length === 2, 'both Rohtak past papers are on the shelf',
   String(rohtakFull.length));
+// One flat list of fourteen cards is why four real JIPMAT papers went unread.
+const heads = [...body.querySelectorAll('.mx-shelf-group .mx-topic-group')]
+  .map(n => n.textContent.trim());
+check(heads.length === 3 && /JIPMAT/.test(heads[2]),
+  'the shelf is split into a sub-section per exam', heads.join(' | '));
+const jipFull = [...body.querySelectorAll('.mx-card')]
+  .filter(c => /JIPMAT/.test(c.textContent));
+check(jipFull.length === 4 && jipFull.some(c => /JIPMAT 2024/.test(c.textContent)),
+  'all four JIPMAT papers are on the shelf, 2024 included',
+  String(jipFull.length));
 
 // Leave the dialog where the next section expects it: no step selected.
 window.__orbitMocks.openCatalogue('previous');
