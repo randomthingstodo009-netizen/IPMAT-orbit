@@ -399,13 +399,45 @@ if (window.ORBIT_ACCOUNTS) window.ORBIT_ACCOUNTS.allowAttempt = () => true;
 if (mockRow) mockRow.click();
 
 const body = document.querySelector('#mock-dialog-body');
+// The full-length shelf must say which years it holds and why the Rohtak list
+// is short, rather than leaving a student to guess.
+// Opened by route rather than by clicking through, so this check leaves no
+// navigation state behind for the section below it to trip over.
+window.__orbitMocks.openCatalogue('prev-full');
+const cov = body.querySelector('.mx-prev-coverage');
+check(!!cov, 'the full-length shelf explains what it holds');
+if (cov) {
+  check(/Indore/.test(cov.textContent) && /Rohtak/.test(cov.textContent),
+    'it names both institutes', cov.textContent.slice(0, 80));
+  check(/not released a paper since 2020/i.test(cov.textContent),
+    'it explains why there are only two Rohtak papers');
+  check(/pattern practice/.test(cov.textContent),
+    'it says later Rohtak material is pattern practice, not a past paper');
+}
+const rohtakFull = [...body.querySelectorAll('.mx-card')]
+  .filter(c => /Rohtak/.test(c.textContent));
+check(rohtakFull.length === 2, 'both Rohtak past papers are on the shelf',
+  String(rohtakFull.length));
+
+// Leave the dialog where the next section expects it: no step selected.
+window.__orbitMocks.openCatalogue('previous');
+
 const rows = [...body.querySelectorAll('.mx-menu-row')];
 check(rows.length === 2, 'Previous Year offers two sections', String(rows.length));
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
 check(labels.some(t => /Topic Wise/.test(t)), 'one is Topic Wise', labels.join(' | '));
 
+// A menu row counting sets must count sets. This row once printed "NaN sets"
+// because it summed the section objects and the sections carry no length.
 const topicRow = rows.find(r => /Topic Wise/.test(r.textContent));
+const setCount = ((topicRow.querySelector('.mx-menu-count') || {}).textContent || '').trim();
+check(/^\d+ sets?$/.test(setCount), 'the Topic Wise row prints a real set count', setCount);
+const wantSets = Object.keys(shelves)
+  .reduce((n, sec) => n + Object.values(shelves[sec])
+    .reduce((m, list) => m + list.length, 0), 0);
+check(setCount === wantSets + ' sets', 'that count is the number of sets on the shelves',
+  setCount + ' vs ' + wantSets);
 if (topicRow) topicRow.click();
 
 // Step 1 of Topic Wise: the sections. Every section the data advertises has a

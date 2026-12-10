@@ -546,9 +546,12 @@ window.initOrbitMocks = function (deps) {
       b.append(copy);
       b.append(h('svg', 'icon mx-menu-arrow', ''));
       b.querySelector('svg').innerHTML = '<use href="#i-arrow"/>';
+      // Sum the SETS inside each section's institutes. Summing the sections
+      // themselves counted a handful of objects and divided by nothing, which is
+      // how this row came to print "NaN sets".
       const counts = row.key === 'prev-full'
         ? DATA.papers.filter(p => isPreviousYear(p)).length
-        : Object.values(topicMockShelves()).reduce((n, v) => n + v.length, 0);
+        : Object.keys(topicMockShelves()).reduce((n, sec) => n + SECTIONS_COUNT(topicMockShelves(), sec), 0);
       b.append(h('span', 'mx-menu-count', counts + (counts === 1 ? ' set' : ' sets')));
       b.addEventListener('click', () => row.key === 'prev-full'
         ? renderCatalogue('prev-full') : renderPreviousTopicWise(null, null));
@@ -1053,6 +1056,24 @@ window.initOrbitMocks = function (deps) {
       // place they are listed: they are not repeated in the pattern library.
       if (curCat === 'prev-full') items = DATA.papers.filter(p => isPreviousYear(p))
         .sort((a, b) => b.title.localeCompare(a.title));
+      // Say plainly which years exist and why the list stops where it does.
+      // Without this a student reading two Rohtak papers and eight Indore ones
+      // reasonably concludes the rest are missing, when in fact IIM Rohtak has
+      // not published a paper since 2020.
+      if (curCat === 'prev-full') {
+        const count = (inst) => items.filter(p => new RegExp(inst, 'i').test(p.title)).length;
+        const rohtak = count('Rohtak');
+        const indore = count('Indore');
+        const note = h('p', 'mx-prev-coverage');
+        note.append(h('strong', '', 'What is here: '));
+        note.append(document.createTextNode(
+          indore + ' IIM Indore papers (2019–2026) and ' + rohtak +
+          ' IIM Rohtak papers (2019 and 2020). IIM Rohtak has not released a ' +
+          'paper since 2020, so later Rohtak material on this site is pattern ' +
+          'practice written to the published blueprint, labelled as such — not ' +
+          'a past paper.'));
+        body.append(note);
+      }
       else if (curCat === 'indore') items = mockPapers.filter(p => p.patternKey === 'indore');
       else if (curCat === 'rohtak') items = mockPapers.filter(p => p.patternKey === 'rohtak');
       else if (curCat === 'jipmat') items = mockPapers.filter(p => p.patternKey === 'jipmat');
