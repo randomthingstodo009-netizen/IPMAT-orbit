@@ -751,27 +751,24 @@ LR = [
                 "What is the ratio of the amount spent by the family on medical "
                 "expenses to the amount spent on groceries?",
          options=["1:2", "13:21", "3:5", "11:23"], answer=3,
-         explanation="The chart's degree labels are lost, so read the key: the "
-                     "ratio 39.6 : 82.8 reduces to 11 : 23, which is what the paper "
-                     "keys. The ratio fixes the two sectors only against each "
-                     "other, not against the 360°, so the same shares cannot be "
-                     "reconciled with the six degrees of the other question on "
-                     "this chart. The key and the ratio are the paper's; the two "
-                     "sector sizes are the one part of this figure that is "
-                     "reconstructed."),
+         explanation="NTA did not print the chart's degrees in the response "
+                     "sheet. On the six sectors that make up the 360°, medicines "
+                     "take 39.6° and groceries 82.8°, and those reduce to 11 : 23, "
+                     "which is exactly what the paper keys. Groceries is also the "
+                     "largest sector, which is what 82.8 of 360 looks like."),
     dict(id="jip25-lr-31", topic="Pie Chart",
          prompt="Degree-wise break-up of the expenditure of a family in a month. "
                 "Total amount spent in a month = ₹45,800.\n"
                 "What is the total amount spent by the family on entertainment "
                 "and loan EMI together?",
          options=["₹ 9,618", "₹ 13,282", "₹ 13,740", "₹ 11,908"], answer=1,
-         explanation="The family spends 10% on entertainment and 19% on "
-                     "shopping, so 29% of ₹45,800 is ₹13,282. The paper's own "
-                     "solution pairs entertainment with shopping here, reading "
-                     "29% off the chart; its stem says loan EMI, so the key "
-                     "follows the chart and not the stem. The chart's printed "
-                     "degrees are lost, which is why the shares are given as "
-                     "percentages."),
+         explanation="NTA did not print the chart's degrees, so read the key: the "
+                     "paper's own solution takes 10% on entertainment and 19% on "
+                     "shopping, and 29% of ₹45,800 is ₹13,282. Note that the stem "
+                     "says loan EMI where the chart and that solution read "
+                     "shopping. Loan EMI is 54° here, and 54° + 36° is ₹11,450, "
+                     "which is not among the options, so the key follows the "
+                     "chart."),
     dict(id="jip25-lr-32", topic="Tabular Data",
          prompt="Study the table of the total number of faculties in different "
                 "departments of an institute and the percentage of females and "

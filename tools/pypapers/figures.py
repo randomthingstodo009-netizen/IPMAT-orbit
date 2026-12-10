@@ -168,6 +168,10 @@ def _table(spec):
     return {"kind": "data-table", "spec": spec, "caption": spec["caption"]}
 
 
+def _bars(spec):
+    return {"kind": "bar-chart", "spec": spec, "caption": spec["caption"]}
+
+
 FIGURES = {}
 for _qid in ("jip22-lr-19", "jip22-lr-20", "jip22-lr-21"):
     FIGURES[_qid] = _pie(ACTIVITY_SPEC)
@@ -608,7 +612,17 @@ STUDENTS_2025 = [
     ("Chennai", 2250, 1250),
     ("Bengaluru", 3000, 2000),
 ]
+# The paper prints this as a bar chart -- five cities, a pair of bars each -- so
+# that is what is drawn. The table form is kept for the screen reader and for
+# anyone who wants the ten counts read out one by one.
 STUDENTS_SPEC = {
+    "unit": "students",
+    "axis": "City",
+    "categories": [c for c, _a, _q in STUDENTS_2025],
+    "series": [
+        {"label": "Appeared", "values": [a for _c, a, _q in STUDENTS_2025]},
+        {"label": "Qualified", "values": [q for _c, _a, q in STUDENTS_2025]},
+    ],
     "columns": ["City", "Appeared", "Qualified"],
     "rows": [[c, a, q] for c, a, q in STUDENTS_2025],
     "alt": ("Table of students who appeared and qualified at a management "
@@ -650,7 +664,7 @@ EXPENDITURE_SPEC = {
 
 FIGURES_2025 = {}
 for _qid in ("jip25-lr-27", "jip25-lr-28", "jip25-lr-29"):
-    FIGURES_2025[_qid] = _table(STUDENTS_SPEC)
+    FIGURES_2025[_qid] = _bars(STUDENTS_SPEC)
 for _qid in ("jip25-lr-30", "jip25-lr-31"):
     FIGURES_2025[_qid] = _pie(EXPENDITURE_SPEC)
 
@@ -660,6 +674,11 @@ for _qid in ("jip25-lr-30", "jip25-lr-31"):
 # LR-33 needs the numbers in front of them, and the working beside each question
 # re-derives the paper's own key from them.
 STEEL_SPEC = {
+    "unit": "million tonnes",
+    "axis": "Year",
+    "categories": [str(2017 + i) for i in range(8)],
+    "series": [{"label": "Production",
+                "values": [238, 267, 301, 346, 382, 393, 438, 471]}],
     "columns": ["Year", "Production (million tonnes)"],
     "rows": [[str(y), str(v)] for y, v in
              [(2017, 238), (2018, 267), (2019, 301), (2020, 346),
@@ -683,6 +702,14 @@ BOWLER_SPEC = {
     "caption": "One bowler's figures against six countries, in Tests and ODIs.",
 }
 BUSINESS_SPEC = {
+    "unit": "\u20b9 thousand",
+    "axis": "Year",
+    "categories": ["2017", "2018", "2019"],
+    "series": [
+        {"label": "X", "values": [173, 163, 247]},
+        {"label": "Y", "values": [191, 187, 263]},
+        {"label": "Z", "values": [150, 190, 249]},
+    ],
     "columns": ["Year", "X", "Y", "Z"],
     "rows": [["2017", "173", "191", "150"],
              ["2018", "163", "187", "190"],
@@ -695,11 +722,11 @@ BUSINESS_SPEC = {
 
 FIGURES_2026 = {}
 for _qid in ("jip26-lr-25", "jip26-lr-26", "jip26-lr-27"):
-    FIGURES_2026[_qid] = _table(STEEL_SPEC)
+    FIGURES_2026[_qid] = _bars(STEEL_SPEC)
 for _qid in ("jip26-lr-28", "jip26-lr-29", "jip26-lr-30"):
     FIGURES_2026[_qid] = _table(BOWLER_SPEC)
 for _qid in ("jip26-lr-31", "jip26-lr-32", "jip26-lr-33"):
-    FIGURES_2026[_qid] = _table(BUSINESS_SPEC)
+    FIGURES_2026[_qid] = _bars(BUSINESS_SPEC)
 
 FIGURES_2024 = {}
 for _qid in ("jip24-lr-18", "jip24-lr-19", "jip24-lr-20"):

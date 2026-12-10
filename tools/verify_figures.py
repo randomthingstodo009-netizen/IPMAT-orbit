@@ -126,9 +126,25 @@ def main() -> int:
           "exactly the questions that cannot be answered from words carry a figure",
           ", ".join(sorted(set(figures) ^ expected)) or "")
     kinds = sorted({f["kind"] for figs in figures.values() for f in figs})
-    check(kinds == ["circle-construction", "data-table", "number-ring",
-                    "pie-chart", "polynomial-graph", "venn-sets"],
-          "the figures are the six kinds the three papers print", ", ".join(kinds))
+    check(kinds == ["bar-chart", "circle-construction", "data-table",
+                    "number-ring", "pie-chart", "polynomial-graph", "venn-sets"],
+          "the figures are the seven kinds the papers print", ", ".join(kinds))
+    # A chart drawn as a bar chart must carry the numbers to draw it, or the
+    # renderer falls back to nothing and the student sees a blank exhibit.
+    for qid, figs in figures.items():
+        for f in figs:
+            if f["kind"] != "bar-chart":
+                continue
+            spec = f["spec"]
+            cats = spec.get("categories") or []
+            series = spec.get("series") or []
+            check(bool(cats) and bool(series),
+                  f"{qid}: the bar chart names its categories and its series")
+            check(all(len(s.get("values") or []) == len(cats) for s in series),
+                  f"{qid}: every series has one value per category",
+                  ", ".join(str(len(s.get("values") or [])) for s in series))
+            check(bool(spec.get("rows")),
+                  f"{qid}: the same numbers are kept as rows for the screen reader")
 
     # The site draws figures from these kinds and nothing else; a fourth kind
     # written into the bank would render as nothing at all.

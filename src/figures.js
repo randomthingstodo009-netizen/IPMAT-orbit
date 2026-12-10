@@ -43,6 +43,17 @@
   const PIE_COLOURS = ['#54789c', '#d98a5f', '#6f9d6b', '#b06a86',
                        '#c9a349', '#7c7fa8', '#5e9c9c'];
 
+  /* What a slice's number is measured in. The 2022 charts print percentages and
+     the 2025 one prints the degrees of a whole circle, and printing "54%" on a
+     54-degree slice is simply a false label -- so the unit travels with the
+     spec rather than being assumed. */
+  function pieUnit(spec) {
+    const unit = String((spec && spec.unit) || 'percent').toLowerCase();
+    if (unit === 'degree' || unit === 'degrees') return '\u00b0';
+    if (unit === 'value' || unit === 'number') return '';
+    return '%';
+  }
+
   function pie(spec, size) {
     const sectors = spec.sectors || [];
     if (!sectors.length) return null;
@@ -86,7 +97,7 @@
         'font-weight': '700', fill: '#ffffff', 'paint-order': 'stroke',
         stroke: 'rgba(0,0,0,.18)', 'stroke-width': 0.6,
       });
-      label.textContent = `${s.value}%`;
+      label.textContent = `${s.value}${pieUnit(spec)}`;
       svg.append(label);
       angle = end;
     });
@@ -106,7 +117,7 @@
       swatch.className = 'orbit-figure-swatch';
       swatch.style.background = PIE_COLOURS[i % PIE_COLOURS.length];
       const label = document.createElement('span');
-      label.textContent = `${s.label} — ${s.value}%`;
+      label.textContent = `${s.label} — ${s.value}${pieUnit(spec)}`;
       li.append(swatch, label);
       list.append(li);
     });
@@ -129,9 +140,13 @@
       role: 'img', 'class': 'orbit-figure-svg',
       'aria-label': spec.alt || 'Number pattern figure',
     });
-    svg.append(svgEl('circle', { cx, cy, r: ringR, fill: 'none',
-                                 stroke: '#b9c4ad', 'stroke-width': 1.5,
-                                 'stroke-dasharray': '5 5' }));
+    // The ring is drawn out to the cell boxes and stops there: a dashed circle
+    // running through the middle of the numbers reads as a line of the figure.
+    const cellR = Math.max(cellW, cellH) / 2;
+    svg.append(svgEl('circle', { cx, cy, r: (ringR - cellR * 0.55).toFixed(1),
+                                 fill: 'none',
+                                 stroke: '#cbd5bd', 'stroke-width': 1.2,
+                                 'stroke-dasharray': '4 6' }));
 
     let angle = -Math.PI / 2;
     const step = (Math.PI * 2) / cells.length;
@@ -291,11 +306,152 @@
     label({ x: cx, y: cy }, 'O', '#54789c', 0, -8);
     label(A, 'A', '#2f4636', -12, 6);
     label(B, 'B', '#2f4636', 12, 6);
-    label(D, 'D', '#b3673c', 12, -6);
+    label(D, 'D', '#b3673c', -15, -13);
     // The two radii, printed where the question states them.
-    label({ x: cx + R / 2, y: cy }, '13', '#54789c', 0, -7);
-    label({ x: cx + r / 2, y: cy }, '8', '#6f9d6b', 0, 13);
+    // Each radius is printed on its own circle, not on the shared diameter: the
+    // inner radius label sits along OD, or it reads as a second length of the
+    // outer circle and the student solves the wrong triangle.
+    label({ x: cx + R / 2, y: cy }, '13', '#54789c', 0, -8);
+    label({ x: (cx + D.x) / 2, y: (cy + D.y) / 2 }, '8', '#6f9d6b', -14, 0);
     return svg;
+  }
+
+  /* A grouped bar chart, the way a printed paper draws one: an axis per
+     category along the bottom, a ruled value axis up the side, a legend naming
+     the series, and the value printed over each bar so the student never has to
+     gauge a height off the grid.
+
+     A bar chart is the honest drawing for a grouped count. It carries the same
+     ten numbers a table would, and it carries the shape of them as well -- which
+     is what the paper asks the student to read -- so the numbers are also kept
+     in the spec under `rows` for the screen reader. */
+  const BAR_COLOURS = ['#54789c', '#d98a5f', '#6f9d6b', '#b06a86', '#c9a349'];
+
+  function niceStep(span, ticks) {
+    if (!span) return 1;
+    const rough = span / Math.max(1, ticks);
+    const pow = Math.pow(10, Math.floor(Math.log10(rough)));
+    const norm = rough / pow;
+    const step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
+    return step * pow;
+  }
+
+  function barChart(spec, width) {
+    const categories = spec.categories || [];
+    const series = (spec.series || []).filter(s => (s.values || []).length === categories.length);
+    if (!categories.length || !series.length) return null;
+
+    const all = series.flatMap(s => s.values.map(Number));
+    const peak = Math.max.apply(null, all.concat([0]));
+    if (!peak) return null;
+    const step = niceStep(peak, 4);
+    const top = Math.ceil(peak / step) * step;
+
+    const padL = 58, padR = 18, padT = 30, padB = 54;
+    const h = 300;
+    const plotW = width - padL - padR;
+    const plotH = h - padT - padB;
+    const y = (v) => padT + plotH - (Number(v) / top) * plotH;
+    const band = plotW / categories.length;
+    const gap = Math.min(10, band * 0.16);
+    const barW = Math.max(6, (band - gap) / series.length - 3);
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${width} ${h}`, width, height: h,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'Bar chart',
+    });
+
+    // Gridlines and their values, which is what makes a bar readable rather
+    // than merely tall.
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      const gy = y(v);
+      svg.append(svgEl('line', {
+        x1: padL, y1: gy.toFixed(1), x2: (padL + plotW).toFixed(1), y2: gy.toFixed(1),
+        stroke: v === 0 ? '#2f4636' : '#e4e9da',
+        'stroke-width': v === 0 ? 1.4 : 1,
+      }));
+      const t = svgEl('text', {
+        x: padL - 8, y: (gy + 3.5).toFixed(1), 'text-anchor': 'end',
+        'font-size': 10.5, fill: '#7c8b72',
+      });
+      t.textContent = String(Math.round(v * 10) / 10);
+      svg.append(t);
+    }
+
+    categories.forEach((name, ci) => {
+      const x0 = padL + ci * band + gap / 2;
+      series.forEach((s, si) => {
+        const v = Number(s.values[ci]);
+        const bx = x0 + si * (barW + 3);
+        const by = y(v);
+        const bh = padT + plotH - by;
+        svg.append(svgEl('rect', {
+          x: bx.toFixed(1), y: by.toFixed(1), width: barW.toFixed(1),
+          height: Math.max(0, bh).toFixed(1), rx: 2,
+          fill: BAR_COLOURS[si % BAR_COLOURS.length],
+        }));
+        // The value over the bar, small: a printed paper labels its bars.
+        const vt = svgEl('text', {
+          x: (bx + barW / 2).toFixed(1), y: (by - 4).toFixed(1),
+          'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': '700',
+          fill: '#3f4d38',
+        });
+        vt.textContent = String(v);
+        svg.append(vt);
+      });
+      const cl = svgEl('text', {
+        x: (padL + ci * band + band / 2).toFixed(1), y: (padT + plotH + 17).toFixed(1),
+        'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': '600',
+        fill: '#3f4d38',
+      });
+      cl.textContent = String(name);
+      svg.append(cl);
+    });
+
+    // The axis name, under the categories, and the unit above the plot.
+    if (spec.axis) {
+      const ax = svgEl('text', {
+        x: padL + plotW / 2, y: h - 12, 'text-anchor': 'middle', 'font-size': 10.5,
+        'font-style': 'italic', fill: '#7c8b72',
+      });
+      ax.textContent = String(spec.axis);
+      svg.append(ax);
+    }
+    if (spec.unit) {
+      const u = svgEl('text', {
+        x: padL, y: padT - 12, 'text-anchor': 'start', 'font-size': 10,
+        'font-style': 'italic', fill: '#7c8b72',
+      });
+      u.textContent = String(spec.unit);
+      svg.append(u);
+    }
+    return svg;
+  }
+
+  /* The legend for a bar chart names its series, not its categories. */
+  function seriesLegend(spec) {
+    const series = spec.series || [];
+    if (!series.length) return null;
+    const list = document.createElement('ul');
+    list.className = 'orbit-figure-legend';
+    series.forEach((s, i) => {
+      const li = document.createElement('li');
+      const swatch = document.createElement('span');
+      swatch.className = 'orbit-figure-swatch orbit-figure-swatch-bar';
+      swatch.style.background = BAR_COLOURS[i % BAR_COLOURS.length];
+      const label = document.createElement('span');
+      label.textContent = s.label;
+      li.append(swatch, label);
+      list.append(li);
+    });
+    return list;
+  }
+
+  function barFigure(spec) {
+    const svg = barChart(spec, 460);
+    if (!svg) return null;
+    return { svg, legend: seriesLegend(spec) };
   }
 
   /* A labelled set diagram. Each set is a circle carrying its total, which is
@@ -309,8 +465,12 @@
     const sets = spec.sets || [];
     if (sets.length < 2) return null;
     const cx = size / 2, cy = size / 2;
-    const radius = size * 0.22;
-    const orbit = size * 0.26;
+    // The circles have to sit inside the frame with their labels: the old
+    // geometry put the left and right circles past the edge, so a total was cut
+    // in half by the border. Circle and orbit are chosen together so the widest
+    // arrangement still clears both edges.
+    const orbit = size * 0.235;
+    const radius = size * 0.215;
     const palette = ['#54789c', '#d98a5f', '#6f9d6b', '#b06a86'];
 
     const svg = svgEl('svg', {
@@ -334,16 +494,20 @@
         stroke: palette[i % palette.length], 'stroke-width': 1.8,
       }));
       const name = svgEl('text', {
-        x: x.toFixed(1), y: (y - radius * 0.18).toFixed(1),
-        'text-anchor': 'middle', 'font-size': Math.max(10, size * 0.042),
+        x: x.toFixed(1), y: (y - radius * 0.30).toFixed(1),
+        'text-anchor': 'middle', 'font-size': Math.max(9.5, size * 0.038),
         'font-weight': '700', fill: '#3f4d38',
+        'paint-order': 'stroke', stroke: '#fbfcf6', 'stroke-width': 2.2,
+        'stroke-linejoin': 'round',
       });
       name.textContent = set.label;
       svg.append(name);
       const total = svgEl('text', {
-        x: x.toFixed(1), y: (y + radius * 0.46).toFixed(1),
-        'text-anchor': 'middle', 'font-size': Math.max(12, size * 0.055),
+        x: x.toFixed(1), y: (y + radius * 0.10).toFixed(1),
+        'text-anchor': 'middle', 'font-size': Math.max(12, size * 0.052),
         'font-weight': '700', fill: palette[i % palette.length],
+        'paint-order': 'stroke', stroke: '#fbfcf6', 'stroke-width': 2.2,
+        'stroke-linejoin': 'round',
       });
       total.textContent = String(set.total);
       svg.append(total);
@@ -375,21 +539,54 @@
     const plotW = w - pad * 2, plotH = h - pad * 2;
     const midY = pad + plotH * (spec.zeroAt || 0.5);
 
-    // A product of the roots, scaled so the curve stays inside the frame.
-    const value = (x) => roots.reduce((n, r) => n * (x - r), 1);
+    /* The curve itself, as the paper draws it: a continuous curve that changes
+       direction between crossings, crosses the x-axis at the roots the source
+       names, and does nothing else. It is built as a smooth interpolation
+       through points that alternate sign across each root, so the crossing
+       count is a property of the drawing rather than a hope. Nothing here
+       claims to be the paper's own function -- the source carries that as a
+       picture it never describes -- and the question says so. */
+    const extra = (spec.between || []);
+    const nodes = [];
+    const signed = [];
+    roots.forEach((r, i) => {
+      signed.push([r, 0]);
+      if (i < roots.length - 1) {
+        const mid = (r + roots[i + 1]) / 2;
+        const bump = extra[i] != null ? Number(extra[i]) : (i % 2 === 0 ? 0.85 : -0.85);
+        signed.push([mid, bump]);
+      }
+    });
+    // A tail beyond each end, opposite in sign to the nearest bump, so the curve
+    // arrives and leaves the frame instead of stopping at the last crossing.
+    signed.unshift([xMin + (roots[0] - xMin) * 0.45,
+                    signed[1][1] > 0 ? -1.25 : 1.25]);
+    signed.push([roots[roots.length - 1] + (xMax - roots[roots.length - 1]) * 0.55,
+                 signed[signed.length - 1][1] > 0 ? -1.25 : 1.25]);
+    nodes.push(...signed);
 
-    const samples = [];
-    const steps = 160;
-    let peak = 0;
-    for (let i = 0; i <= steps; i += 1) {
-      const x = xMin + (xMax - xMin) * (i / steps);
-      samples.push([x, value(x)]);
-      peak = Math.max(peak, Math.abs(value(x)));
-    }
-    if (!peak) return null;
-    const scale = (plotH * 0.46) / peak;
+    const peak = Math.max.apply(null, nodes.map(n => Math.abs(n[1]))) || 1;
+    const scale = (plotH * 0.40) / peak;
     const px = (x) => pad + ((x - xMin) / (xMax - xMin)) * plotW;
     const py = (v) => midY - v * scale;
+
+    // A Catmull-Rom spline through the nodes, which passes through every one of
+    // them, so every crossing lands exactly where it was put.
+    const curve = (() => {
+      const pts = nodes.map(([x, v]) => [px(x), py(v)]);
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i += 1) {
+        const p0 = pts[i - 1] || pts[i];
+        const p1 = pts[i], p2 = pts[i + 1];
+        const p3 = pts[i + 2] || p2;
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ` +
+             `${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ` +
+             `${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    })();
 
     const svg = svgEl('svg', {
       viewBox: `0 0 ${w} ${h}`, width: w, height: h,
@@ -415,10 +612,8 @@
       fill: '#2f4636',
     }));
 
-    // The curve itself, as one continuous polyline through the sampled values.
-    const d = samples.map(([x, v], i) => `${i ? 'L' : 'M'} ${px(x).toFixed(1)} ${py(v).toFixed(1)}`).join(' ');
     svg.append(svgEl('path', {
-      d, fill: 'none', stroke: '#54789c', 'stroke-width': 2.4,
+      d: curve, fill: 'none', stroke: '#54789c', 'stroke-width': 2.4,
       'stroke-linejoin': 'round', 'stroke-linecap': 'round',
     }));
 
@@ -458,6 +653,7 @@
 
   const KINDS = {
     'pie-chart': activityPie,
+    'bar-chart': barFigure,
     'number-ring': numberCircle,
     'data-table': tableFigure,
     'circle-construction': circleFigure,
