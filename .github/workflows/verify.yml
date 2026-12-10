@@ -101,6 +101,32 @@ jobs:
       - name: The Rohtak mocks have no content faults
         run: python3 tools/rohtak_content.py
 
+      # The five year-labelled Rohtak papers (2021-2025) are built by
+      # tools/rohtak_rebuild.py from the same bank. Nothing above looks at the
+      # five of them as a group: rohtak_standard checks each paper's shape,
+      # which is why a section could lose its hard end and still pass. This runs
+      # the allocator in dry mode and fails if it refuses to write, which is how
+      # a paper short of stock now reports itself instead of shipping short.
+      - name: The five year papers can still be allocated in full
+        run: python3 tools/rohtak_rebuild.py --check
+
+      - name: The five year papers match the published paper
+        run: python3 tools/rohtak_standard.py
+
+      # The authored devices (quant, grammar, critical reasoning) are the stock
+      # the five papers draw on, and they were the only inputs with no gate of
+      # their own. A keyed answer that contradicts its own working reached a
+      # paper this way, and every gate stayed green.
+      - name: The authored Rohtak devices are internally consistent
+        run: python3 tools/rohtak_devices.py
+
+      # The previous-year papers describe themselves in a notes list, and that
+      # list is what a candidate reads before sitting one. It said the 2019 paper
+      # left out eight questions that it in fact printed, and gave the wrong
+      # reason for a void question in 2020. No gate read a note.
+      - name: The previous-year notes agree with the papers they describe
+        run: python3 tools/rohtak_pyq_notes.py
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.
@@ -327,6 +353,52 @@ jobs:
       # and that every question is answerable as printed.
       - name: Rohtak previous-year papers are correct and score correctly
         run: node tools/rohtak_pyq_probe.js
+
+      # Rohtak and Indore keep their own rules, and the Previous Year shelf is
+      # split into one sub-section per exam. Both drift silently: this probe
+      # went stale for two stretches because nothing ran it.
+      - name: Rohtak and Indore keep their own rules
+        run: node tools/rohtak_pattern_probe.js
+
+      # The JIPMAT 2022 paper is copied from a source that prints its figures as
+      # pictures, so its card must keep saying which questions could not be
+      # reproduced and why, and the scored maximum must keep excluding them.
+      - name: JIPMAT previous-year paper is correct and scores correctly
+        run: node tools/jipmat_pyq_probe.js
+
+      # The second JIPMAT paper on the shelf. It carries its own probe because
+      # two of its questions are unresolvable for different reasons from 2022's,
+      # and one of them prints the same option twice the way the paper does.
+      - name: JIPMAT 2021 is on the shelf, keyed, and scores correctly
+        run: node tools/jipmat2021_probe.js
+
+      # The third JIPMAT paper, and the first that prints data. Its probe checks
+      # that every exhibit -- the students table, the brand chart, the toll
+      # table, the numbered chain, the matching table and the polynomial graph --
+      # travels with every question that reads it, and that the three questions
+      # it cannot score are named and excluded from the maximum.
+      - name: JIPMAT 2023 is on the shelf, charted, and scores correctly
+        run: node tools/jipmat2023_probe.js
+
+      # The fourth JIPMAT paper, and the largest. Its probe checks that the four
+      # data exhibits and the four matching tables each travel with every
+      # question that reads them, that the four questions whose subject is a
+      # picture the source never describes are the only ones not scored, and that
+      # the two keys where the reproductions disagree are the ones the working
+      # derives rather than the loudest source's.
+      - name: JIPMAT 2024 is on the shelf, charted, and scores correctly
+        run: node tools/jipmat2024_probe.js
+
+      # The JIPMAT paper is the one paper whose questions depend on pictures:
+      # an activity chart behind LR-19 to LR-21 and two number circles. A wrong
+      # drawing is invisible to every other gate - the chart still looks like a
+      # chart and the student simply gets a different number from the key. This
+      # re-reads the shipped figures, re-does the arithmetic each question asks
+      # for, and fails if the figure and the key disagree. It also checks the
+      # page can actually draw both kinds, so a figure can never reach the bank
+      # as something the renderer does not know.
+      - name: Figures in the JIPMAT paper agree with their own answer keys
+        run: python3 tools/verify_figures.py
 
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier

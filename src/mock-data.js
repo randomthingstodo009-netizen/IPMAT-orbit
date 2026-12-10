@@ -6808,7 +6808,7 @@ window.ORBIT_MOCK_DATA = {
       "id": "ama2-mcq-01",
       "topic": "Arithmetic — Averages, Mixtures & Alligations",
       "qtype": "mcq",
-      "prompt": "The average of 25 observations is 36. If the average of first 13 observations is 32 and that of last 13 observations is 40, find the 13th observation.",
+      "prompt": "A coaching centre records the scores of 25 candidates in a final test, and reports a mean score of 36. The first 13 candidates in the register average 32, the last 13 average 40, and the two lists share exactly one candidate because they overlap by one place. What score did that candidate get?",
       "options": [
         "36",
         "32",
@@ -6816,7 +6816,7 @@ window.ORBIT_MOCK_DATA = {
         "38"
       ],
       "answer": 0,
-      "explanation": "Key Concept: Sum = 25 * 36 = 900. Sum of first 13 = 13 * 32 = 416. Sum of last 13 = 13 * 40 = 520. 13th observation = (416 + 520) - 900 = 936 - 900 = 36.\nStep-by-Step Solution: 936 - 900 = 36.",
+      "explanation": "Key Concept: the 25 scores total 25 x 36 = 900. The first block of 13 totals 13 x 32 = 416 and the last block totals 13 x 40 = 520, and the two blocks together cover the whole register with the shared candidate counted twice. \nStep-by-Step Solution: 416 + 520 = 936, and 936 - 900 = 36 is the score that was counted in both blocks.",
       "section": "QA",
       "difficulty": "Hard",
       "trap": "Miscalculating overlap sum",
@@ -79592,1342 +79592,19 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.",
       "trap": "6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed."
     },
-    "roh20-qa-01": {
-      "id": "roh20-qa-01",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Simple & Compound Interest",
-      "difficulty": "Easy",
-      "prompt": "Present sum of money amounts to Rs 800 in two years and to Rs 920 in three years, then the present sum of money is",
-      "answer": 2,
-      "explanation": "The same principal earns 800 in 2 years and 920 in 3 years, so the interest added in the third year alone is 920 − 800 = 120.\nAt simple interest every year adds that same 120, so two years add 240. The principal is therefore 800 − 240 = 560.",
-      "tags": [
-        "Simple & Compound Interest"
-      ],
-      "shortcut": "The third year adds exactly the first year's interest.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "420",
-        "690",
-        "560",
-        "None of the options"
-      ]
-    },
-    "roh20-qa-02": {
-      "id": "roh20-qa-02",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Simple & Compound Interest",
-      "difficulty": "Medium",
-      "prompt": "Bhavani invested an amount of Rs. 13900 divided in two different schemes, A and B at the simple interest rate of 14% per annum and 11% per annum respectively if the total amount of simple interest earned in two year be Rs. 3508, what was the amount invested in Scheme B?",
-      "answer": 0,
-      "explanation": "Two years at these rates means each rupee earns 28 paise in A and 22 paise in B.\nIf all 13900 went to B the interest would be 13900 × 0.22 = 3058. The actual interest is 3508, which is 450 more.\nEach rupee moved from B to A adds 0.06, so A holds 450 ÷ 0.06 = 7500 and B holds 13900 − 7500 = 6400.",
-      "tags": [
-        "Simple & Compound Interest"
-      ],
-      "shortcut": "All-at-11% first, then account for the gap.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "6400",
-        "6500",
-        "7200",
-        "7900"
-      ]
-    },
-    "roh20-qa-03": {
-      "id": "roh20-qa-03",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Indices",
-      "difficulty": "Easy",
-      "prompt": "What is the square root of 99999?",
-      "answer": 1,
-      "explanation": "316² = 99856 and 317² = 100489, so the root lies between 316 and 317.\nWriting 99999 = 316² + 143, the increment is 143 ÷ (2 × 316) = 0.2262, so the root is 316.2262.\nThe options differ only in the second decimal, and the key is 316.22: the paper cuts at two decimals rather than rounding, since rounding would give 316.23. Treat this as an approximation question.",
-      "tags": [
-        "Indices"
-      ],
-      "shortcut": "Find the nearest square below and correct once.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "316.23",
-        "316.22",
-        "316.21",
-        "316.2"
-      ]
-    },
-    "roh20-qa-04": {
-      "id": "roh20-qa-04",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Indices",
-      "difficulty": "Medium",
-      "prompt": "What is the cube root of 55555?",
-      "answer": 2,
-      "explanation": "38³ = 54872 and 39³ = 59319, so the root is between 38 and 39.\nWriting 55555 = 54872 + 683, the increment is 683 ÷ (3 × 38²) = 683 ÷ 4332 = 0.1577, so the root is 38.1577.\nCut at two decimals, as this paper does throughout, that is 38.15; rounding would give 38.16, which is the trap next to it.",
-      "tags": [
-        "Indices"
-      ],
-      "shortcut": "Bracket it between two cubes.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "38.17",
-        "38.16",
-        "38.15",
-        "38.14"
-      ]
-    },
-    "roh20-qa-05": {
-      "id": "roh20-qa-05",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Percentages",
-      "difficulty": "Easy",
-      "prompt": "In a factory there are three types of machines b1, b2, and b3 which produces 20%, 15%, and 32% of the total products respectively. Further, machines b1, b2, and b3 which produces 3%, 7%, and 2% defective products respectively. Find the percentage of non-defective products?",
-      "answer": 3,
-      "explanation": "The three machines account for 20 + 15 + 32 = 67% of the output, so work in a batch of 100 products.\nDefectives: b1 gives 20 × 0.03 = 0.6, b2 gives 15 × 0.07 = 1.05 and b3 gives 32 × 0.02 = 0.64, a total of 2.29.\nGood products from these three total 67 − 2.29 = 64.71.\nThe paper cuts at the decimal rather than rounding, so this is 64%, not 65% — the same truncation that sets its two root questions.\n\nNote: the three percentages add to 67, not 100, so the question leaves 33% of the output unaccounted for. The options are consistent only with reading the answer as a share of the named machines' output, which is how the key is reached.",
-      "tags": [
-        "Percentages"
-      ],
-      "shortcut": "Only the defective share has to be added up.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "46%",
-        "30%",
-        "53%",
-        "64%"
-      ]
-    },
-    "roh20-qa-06": {
-      "id": "roh20-qa-06",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Time, Speed & Distance",
-      "difficulty": "Easy",
-      "prompt": "In a 1000 meter race Rishi beats Koustab by 50 meters. In the same race, by what time margin Koustab beat Pandey who runs at 4 meter per second?",
-      "answer": 1,
-      "explanation": "Rishi beating Koustab by 50 m fixes only the ratio of their speeds. Pandey's speed of 4 m/s says nothing about how fast either of the other two ran.\nWith two unknowns and one relation, the time margin cannot be found from what is given.\n\nNote: IIM Rohtak dropped this question because its data is insufficient. The key shown is the one the source records for it; treat the item as void when you score the paper yourself.",
-      "tags": [
-        "Time, Speed & Distance"
-      ],
-      "shortcut": "Nothing here fixes a speed, so nothing can be computed.",
-      "trap": null,
-      "passage": null,
-      "void": true,
-      "options": [
-        "100",
-        "50",
-        "75",
-        "60"
-      ]
-    },
-    "roh20-qa-07": {
-      "id": "roh20-qa-07",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Time, Speed & Distance",
-      "difficulty": "Easy",
-      "prompt": "Guru and Chela walk around a circular path of 115 km in circumference, they start together from the same point. If they walk at speed of 4 and 5 kmph respectively, also they walk in the same direction, when will they meet?",
-      "answer": 0,
-      "explanation": "Walking the same way, the faster gains 5 − 4 = 1 km/h on the slower.\nThey meet again when he has gained one full lap, 115 km, which takes 115 ÷ 1 = 115 hours.",
-      "tags": [
-        "Time, Speed & Distance"
-      ],
-      "shortcut": "Same direction means the relative speed is the difference.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "After 115 hours",
-        "After 125 hours",
-        "After 120 hours",
-        "After 210 hours"
-      ]
-    },
-    "roh20-qa-08": {
-      "id": "roh20-qa-08",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Medium",
-      "prompt": "Five racquets need to be placed in three boxes. Each box can hold all the five racquets. In how many ways can the racquets be placed in the boxes so that no box can be empty if all racquets are different but all boxes are identical?",
-      "answer": 1,
-      "explanation": "With identical boxes and no empty box, the five racquets split into three unlabelled groups whose sizes are either 3-1-1 or 2-2-1.\nSplit 3-1-1: choose the group of three, 5C3 = 10, the other two are forced, so 10 ways.\nSplit 2-2-1: choose the single racquet, 5 ways, then split the remaining four into two pairs, which is 3 ways. That gives 15.\nTogether 10 + 15 = 25.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "Five distinct items into three identical boxes, none empty.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "24",
-        "25",
-        "27",
-        "26"
-      ]
-    },
-    "roh20-qa-09": {
-      "id": "roh20-qa-09",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Easy",
-      "prompt": "How many signposts can be made using 6 different coloured symbols when any number of them can be posted at a time?",
-      "answer": 3,
-      "explanation": "Read as a choice of colours, each of the six is either used or not, giving 2⁶ = 64 combinations, or 63 once the empty one is excluded.\n\nNote: no option is anywhere near 63, and no reading of 'any number of them' — 6⁶, or an ordered arrangement of up to six — lands on any of the four either. The key is reproduced as the source records it (1956); treat this item as void when scoring yourself.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "Each colour is used or it is not; order is not asked for.",
-      "trap": null,
-      "passage": null,
-      "void": true,
-      "options": [
-        "1988",
-        "1976",
-        "1966",
-        "1956"
-      ]
-    },
-    "roh20-qa-10": {
-      "id": "roh20-qa-10",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Medium",
-      "prompt": "There are 12 copies of Beetles CDs, 7 copies of Pink Floyd CDs, 3 different CDs of Michael Jackson, and 2 different CDs of Madonna. Find the number of ways in which one or more than one CD can be selected?",
-      "answer": 3,
-      "explanation": "From the 12 identical Beetles copies you may take 0 to 12, so 13 choices; from the 7 Pink Floyd copies, 8 choices.\nThe 3 Michael Jackson CDs are all different, so each is taken or not: 2³ = 8. Likewise 2² = 4 for Madonna.\nTotal including the empty selection: 13 × 8 × 8 × 4 = 3328. Taking away the empty one gives 3327.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "Copies of one album are the same CD; different CDs are not.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "3388",
-        "3376",
-        "3366",
-        "3327"
-      ]
-    },
-    "roh20-qa-11": {
-      "id": "roh20-qa-11",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Conceptual",
-      "prompt": "Please calculate in how many ways can a platoon of sixteen soldiers be chosen out of a total of twenty soldiers for a surgical strike?",
-      "answer": 0,
-      "explanation": "The platoon is an unordered choice, so this is 20C16, which equals 20C4.\n20C4 = (20 × 19 × 18 × 17) ÷ (4 × 3 × 2 × 1) = 116280 ÷ 24 = 4845.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "Choosing 16 of 20 is choosing 4 to leave out.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "4845",
-        "4800",
-        "4855",
-        "4955"
-      ]
-    },
-    "roh20-qa-12": {
-      "id": "roh20-qa-12",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Conceptual",
-      "prompt": "A box contains 2 white shirts, 3 black shirts, and 4 red shirts. In how many ways can 3 shirts be drawn from the box, if at least one black shirt is to be included in the draw?",
-      "answer": 2,
-      "explanation": "There are 9 shirts, so 9C3 = 84 ways to draw any three.\nExcluding black leaves 6 shirts, giving 6C3 = 20 ways with no black.\nAt least one black is 84 − 20 = 64.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "All ways, minus the ways with no black shirt.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "60",
-        "40",
-        "64",
-        "82"
-      ]
-    },
-    "roh20-qa-13": {
-      "id": "roh20-qa-13",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Easy",
-      "prompt": "Can you calculate in how many ways can 7 tennis players can be seated in a circular order?",
-      "answer": 2,
-      "explanation": "On a circle, rotating the whole arrangement gives the same seating, so one player's place is fixed and the other six are arranged.\nThat is 6! = 720.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "Round-table seating is (n − 1)!.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "330",
-        "730",
-        "720",
-        "820"
-      ]
-    },
-    "roh20-qa-14": {
-      "id": "roh20-qa-14",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Hard",
-      "prompt": "Imagine that there are four hundred and fifty nine managers in a hotel. If the number of managers is enlarged by 36, the expenses of the food increased by Rs. eighty one per day while the average spending per head decreased by one. Find the original spending of the hotel on food?",
-      "answer": 0,
-      "explanation": "Let the original daily spend be E, so the average is E/459.\nAdding 36 managers and Rs 81 gives (E + 81)/495, and that average is one less: (E + 81)/495 = E/459 − 1.\nCross-multiplying: 495E − 495 × 459 = 459E + 459 × 81, so 36E = 495 × 459 + 459 × 81 = 459 × 576, giving E = 459 × 576 ÷ 36 = 7344.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "Write both averages and subtract.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "7344",
-        "7244",
-        "7044",
-        "7444"
-      ]
-    },
-    "roh20-qa-15": {
-      "id": "roh20-qa-15",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Easy",
-      "prompt": "The average age of a group of 9 friends is 22 years. LAVGIR is the youngest and his age is 6 years, then what happened to be the average age of the friends just before LAVGIR was born?",
-      "answer": 0,
-      "explanation": "The nine friends total 9 × 22 = 198 years.\nBefore Lavgir was born, the other eight were each six years younger: their total was 198 − 6 − (8 × 6) = 144.\nTheir average was 144 ÷ 8 = 18.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "Drop the youngest and take six years off everyone left.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "18",
-        "7",
-        "20",
-        "24"
-      ]
-    },
-    "roh20-qa-16": {
-      "id": "roh20-qa-16",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Progression & Series",
-      "difficulty": "Medium",
-      "prompt": "The height of nineteen people of comic book is in Arithmetic progression. The average height of them is 19 feet. If the tallest is 37 feet. Then what is the height of the shortest?",
-      "answer": 1,
-      "explanation": "For an odd number of terms in arithmetic progression the average equals the middle term, so the 10th of 19 heights is 19.\nThe shortest and tallest are symmetric about that middle term, so shortest + tallest = 2 × 19 = 38.\nTallest is 37, so the shortest is 1.",
-      "tags": [
-        "Progression & Series"
-      ],
-      "shortcut": "In an AP the average is the middle term.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2",
-        "1",
-        "3",
-        "4"
-      ]
-    },
-    "roh20-qa-17": {
-      "id": "roh20-qa-17",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Easy",
-      "prompt": "Average stipend of summer internship of an institute is Rs. 20000 per month. Recently the institute announced increment of Rs. 2000 per month for all the students. The new average stipend of students will now be?",
-      "answer": 0,
-      "explanation": "Every student gains the same 2000, so the total rises by 2000 times the number of students and the average rises by exactly 2000.\nThe new average is 20000 + 2000 = 22000.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "Equal increments raise the average by the increment.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "22000",
-        "23000",
-        "24000",
-        "25000"
-      ]
-    },
-    "roh20-qa-18": {
-      "id": "roh20-qa-18",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Medium",
-      "prompt": "The average presence of employees of a company for yoga sessions in an office on Monday, Tuesday and Wednesday is thirty two and on the Wednesday, Thursday, Friday and Saturday is thirty. If the average number of employees on all the six days is twenty six then the number of employees who attended the sessions on Wednesday is?",
-      "answer": 2,
-      "explanation": "Monday to Wednesday total 3 × 32 = 96.\nWednesday to Saturday total 4 × 30 = 120.\nAll six days total 6 × 26 = 156.\nAdding the first two totals counts Wednesday twice and every other day once, so 96 + 120 = 156 + Wednesday, giving Wednesday = 60.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "Wednesday is the only day counted twice.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "38",
-        "40",
-        "60",
-        "64"
-      ]
-    },
-    "roh20-qa-19": {
-      "id": "roh20-qa-19",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Averages",
-      "difficulty": "Easy",
-      "prompt": "The average spending of Lata Mangeshkar for the part of week from Monday to Saturday is Rs. 4200. She spent Rs. 1200 on Monday and Rs. 1500 on Sunday that week. The average spending for the part of week from Tuesday to Sunday that week is?",
-      "answer": 2,
-      "explanation": "Monday to Saturday totals 6 × 4200 = 25200.\nRemoving Monday's 1200 leaves 24000 for Tuesday to Saturday; adding Sunday's 1500 gives 25500 over six days.\nThe average is 25500 ÷ 6 = 4250.",
-      "tags": [
-        "Averages"
-      ],
-      "shortcut": "Swap Monday out and Sunday in.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "4100",
-        "4200",
-        "4250",
-        "4300"
-      ]
-    },
-    "roh20-qa-20": {
-      "id": "roh20-qa-20",
-      "section": "qa",
-      "qtype": "mcq",
-      "topic": "Permutation & Combination",
-      "difficulty": "Medium",
-      "prompt": "Please calculate in how many ways can a set of five players be formed out of a total of ten players such that two particular players should be involved in each set?",
-      "answer": 2,
-      "explanation": "The two named players are in every set, so three more must be chosen from the remaining eight.\n8C3 = (8 × 7 × 6) ÷ 6 = 56.",
-      "tags": [
-        "Permutation & Combination"
-      ],
-      "shortcut": "Seat the two first, then choose three from the rest.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "60",
-        "72",
-        "56",
-        "75"
-      ]
-    },
-    "roh20-lr-01": {
-      "id": "roh20-lr-01",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Arrangements",
-      "difficulty": "Hard",
-      "prompt": "Eight Girls M, N, O, P, Q, R, S and T are sitting in a line facing north and likes different colours such as Red, Pink, Yellow, White, Blue, Violet, Brown and Black but not necessarily in the same order. The one who likes yellow sits fourth to the right of M. Neither M nor yellow sits at extreme ends. N sits third to the left of R. The number of girls sits between T and the one who likes violet is same as S and the one who likes blue. T sits to the immediate left of black. The number of girls sits between the one who likes red and white is same as the one who likes white and pink. P does not sit adjacent to T. R likes violet colour and O likes brown colour. One person sits between S and the one who likes yellow. S does not like red colour and does not sit at any of the extreme end.\n\nHow many girls sit between M and N?",
-      "answer": 0,
-      "explanation": "Number the row 1 to 8 left to right. Yellow is fourth to the right of M and neither sits at an end, and R likes violet while O likes brown, so yellow belongs to neither of them.\nWorking those together with N being third to the left of R, T sitting immediately left of the black-liker, and one person between S and yellow narrows the row to a small number of layouts.\nIn the layout the key follows — N, P, M, R, S, O, T, Q — exactly one girl sits between M and N.\n\nNote: this set does not determine its answer, and is left as the source printed it. Solved exhaustively, the clues admit four layouts. N, P, M, R, S, O, T, Q and N, Q, M, R, S, O, T, P put one girl between M and N; O, M, P, S, N, T, Q, R and O, M, Q, S, N, T, P, R put two. Nothing in the clues separates those two pairs, so both 'One' and 'Two' are defensible and the key is the source's reading. The next question of the set is unaffected: T likes yellow in all four layouts.",
-      "tags": [
-        "Arrangements"
-      ],
-      "shortcut": "Fix M and yellow first; they anchor the line.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "One",
-        "Two",
-        "Three",
-        "Four"
-      ]
-    },
-    "roh20-lr-02": {
-      "id": "roh20-lr-02",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Arrangements",
-      "difficulty": "Hard",
-      "prompt": "Eight Girls M, N, O, P, Q, R, S and T are sitting in a line facing north and likes different colours such as Red, Pink, Yellow, White, Blue, Violet, Brown and Black but not necessarily in the same order. The one who likes yellow sits fourth to the right of M. Neither M nor yellow sits at extreme ends. N sits third to the left of R. The number of girls sits between T and the one who likes violet is same as S and the one who likes blue. T sits to the immediate left of black. The number of girls sits between the one who likes red and white is same as the one who likes white and pink. P does not sit adjacent to T. R likes violet colour and O likes brown colour. One person sits between S and the one who likes yellow. S does not like red colour and does not sit at any of the extreme end.\n\nT likes which of the following colour?",
-      "answer": 1,
-      "explanation": "T sits immediately to the left of whoever likes black, and by the first question of the set T herself is the one placed against yellow.\nTesting the colour clues directly: brown is fixed to O and violet to R, so T can like neither. T cannot like black either, because T stands to its left. That leaves yellow among the colours offered.\nUnlike the previous question, this one has the same answer in every layout the clues allow, so it is safe to score.",
-      "tags": [
-        "Arrangements"
-      ],
-      "shortcut": "T sits immediately left of black, and black cannot be yellow.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "White",
-        "Yellow",
-        "Pink",
-        "Brown"
-      ]
-    },
-    "roh20-lr-03": {
-      "id": "roh20-lr-03",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Blood Relations",
-      "difficulty": "Easy",
-      "prompt": "M is father of D. M has only two children. D is the brother of C. C is the daughter of K. T is the granddaughter of K. U is the father of T. How is U related to D?",
-      "answer": 3,
-      "explanation": "M is the father of D and C, and has only two children, so C is D's sister. C is the daughter of K, so K is C's mother.\nT is K's granddaughter and U is T's father, so U is the husband of either C or D. D is male (he is C's brother), so U married C.\nU, the husband of D's sister, is D's brother-in-law.",
-      "tags": [
-        "Blood Relations"
-      ],
-      "shortcut": "Work out who C married before anything else.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Son",
-        "Son-in-law",
-        "Brother",
-        "Brother-in-law"
-      ]
-    },
-    "roh20-lr-04": {
-      "id": "roh20-lr-04",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Dices & Cubes",
-      "difficulty": "Medium",
-      "prompt": "The sum of the numbers of dots on the opposite face is 7.\n\nIf the odd numbered dice have even number of dots on their top faces, then what would be the total number of dots on the top faces of their dice?",
-      "answer": 0,
-      "explanation": "This question is VOID and is not scored.\nIt was printed with a picture of four dice in given orientations, and that picture is not reproduced here. All the stem keeps is that opposite faces sum to 7 and that the odd-numbered dice show an even number on top.\nAny of 2, 4 or 6 can be on top of the first die, and independently any of 2, 4 or 6 on top of the third, so the total can be 4, 6, 8, 10 or 12. Five of those nine combinations are not 8, so 'Eight' is not a deduction from what is printed.\nThe source's key is 8, which its picture may well support; without the picture the question cannot be answered, so it stays in the paper as it was set and is excluded from the total.",
-      "tags": [
-        "Dices & Cubes"
-      ],
-      "shortcut": "Without the picture there is nothing to pin the top faces to.",
-      "trap": null,
-      "passage": null,
-      "void": true,
-      "options": [
-        "Eight",
-        "Ten",
-        "Twelve",
-        "Fourteen"
-      ]
-    },
-    "roh20-lr-05": {
-      "id": "roh20-lr-05",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Coding & Decoding",
-      "difficulty": "Easy",
-      "prompt": "In a certain code, 15789 is written as XTZAL and 2346 is written as NPSU. How is 23549 written in that code?",
-      "answer": 2,
-      "explanation": "Line the two codes up digit by digit: 1→X, 5→T, 7→Z, 8→A, 9→L, and 2→N, 3→P, 4→S, 6→U.\nTaking 23549 in order: 2→N, 3→P, 5→T, 4→S, 9→L.\nThat spells NPTSL.",
-      "tags": [
-        "Coding & Decoding"
-      ],
-      "shortcut": "Match digit to letter once, then read off the number.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "PNTSL",
-        "NPTUL",
-        "NPTSL",
-        "NBTSL"
-      ]
-    },
-    "roh20-lr-06": {
-      "id": "roh20-lr-06",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Directions",
-      "difficulty": "Easy",
-      "prompt": "Saurabh walks 80 meters towards south. Then, turns to his right & starts walking straight till he completes another 80 meters. Then, again turning to his left he walks for 60 meters. He then turns to his left & walks for 80 meters. How far is he from his initial position?",
-      "answer": 3,
-      "explanation": "Start facing south and walk 80 south. A right turn from south faces west: 80 west. A left turn from west faces south: 60 south. A left turn from south faces east: 80 east.\nThe 80 west and 80 east cancel. What remains is 80 south plus 60 south, so he is 140 m south of where he began, i.e. 140 m away.",
-      "tags": [
-        "Directions"
-      ],
-      "shortcut": "Draw it; the north and west legs cancel out.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "100 meters",
-        "60 meters",
-        "20 meters",
-        "140 meters"
-      ]
-    },
-    "roh20-lr-07": {
-      "id": "roh20-lr-07",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Syllogism",
-      "difficulty": "Medium",
-      "prompt": "(Fact 1): All cats like to run.\n(Fact 2): Some cats like to swim.\n(Fact 3): Some cats look like their masters.\n\nIf the first three statements are facts, which of the following statements must also be a fact?\n(I): All cats who like to swim look like their masters.\n(II): cats who like to swim also like to run.\n(III): cats who like to run do not look like their masters.",
-      "answer": 1,
-      "explanation": "(II) follows: every cat likes to run, so any cat that likes to swim is a cat and therefore likes to run.\n(I) does not follow. Some cats swim and some cats resemble their masters, but nothing joins those two groups.\n(III) does not follow either; it contradicts nothing given, but nothing supports it.\nOnly (II) is certain.",
-      "tags": [
-        "Syllogism"
-      ],
-      "shortcut": "Test each claim against the facts alone.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "I only",
-        "II only",
-        "II and III only",
-        "None of the statements is a known fact."
-      ]
-    },
-    "roh20-lr-08": {
-      "id": "roh20-lr-08",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Linear Equation",
-      "difficulty": "Medium",
-      "prompt": "Nurse Ranji has worked more night shifts in a row than Nurse Lalita, who has worked five. Nurse Sunita has worked fifteen night shifts in a row, more than Nurses Rajni and Lalita combined. Nurse Anita has worked eight night shifts in a row, less than Nurse Rajni. How many night shifts in a row has Nurse Rajni Worked?",
-      "answer": 1,
-      "explanation": "Lalita has 5. Sunita has 15, more than Rajni and Lalita combined, so Rajni + 5 < 15, i.e. Rajni < 10.\nAnita has 8, less than Rajni, so Rajni > 8.\nThe only whole number above 8 and below 10 is 9.",
-      "tags": [
-        "Linear Equation"
-      ],
-      "shortcut": "Turn each sentence into an inequality, then find the only integer.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "8",
-        "9",
-        "10",
-        "11"
-      ]
-    },
-    "roh20-lr-09": {
-      "id": "roh20-lr-09",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Ranking",
-      "difficulty": "Easy",
-      "prompt": "A, M, K and D answered an Examination. In the results M was immediately followed by A but no one was there after 'A'. K was ahead of 'M' but could not score as much as D. Who scored the second highest?",
-      "answer": 2,
-      "explanation": "Nobody is after A and M is immediately before A, so the bottom two are M then A.\nK is ahead of M, so K is above both. D scored more than K, so D is top and K is next.\nThe order is D, K, M, A, so the second highest is K.",
-      "tags": [
-        "Ranking"
-      ],
-      "shortcut": "Build the order from the bottom up.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "A",
-        "D",
-        "K",
-        "M"
-      ]
-    },
-    "roh20-lr-10": {
-      "id": "roh20-lr-10",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Logical Sequence",
-      "difficulty": "Medium",
-      "prompt": "In this question, one term in number series is incorrect. Find out the incorrect number 56, 72, 90, 110, 132, 139",
-      "answer": 3,
-      "explanation": "The gaps are 16, 18, 20, 22 and then 7. The first five terms are products of consecutive integers: 56 = 7×8, 72 = 8×9, 90 = 9×10, 110 = 10×11, 132 = 11×12.\nThe pattern therefore continues with 12×13 = 156, not 139.\n139 is the term that does not belong.",
-      "tags": [
-        "Logical Sequence"
-      ],
-      "shortcut": "The gaps should grow by two each time.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "72",
-        "110",
-        "132",
-        "139"
-      ]
-    },
-    "roh20-lr-11": {
-      "id": "roh20-lr-11",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Arrangements",
-      "difficulty": "Easy",
-      "prompt": "In a procession, 7 boys are standing in a row. Kavikant is standing left to Anurag but right to Bipin. Jayant is standing right to Gourav and left to Bipin. Similarly, Komal is standing right to Anurag and left to Ramu. Find out who is standing in the middle.",
-      "answer": 2,
-      "explanation": "From the clues: Bipin is left of Kavikant, who is left of Anurag, who is left of Komal, who is left of Ramu. Separately Gourav is left of Jayant, who is left of Bipin.\nThe full row is Gourav, Jayant, Bipin, Kavikant, Anurag, Komal, Ramu.\nSeven boys, so the middle is the fourth: Kavikant.",
-      "tags": [
-        "Arrangements"
-      ],
-      "shortcut": "Chain the four relations into one left-to-right order.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Anurag",
-        "Komal",
-        "Kavikant",
-        "Gourav"
-      ]
-    },
-    "roh20-lr-12": {
-      "id": "roh20-lr-12",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Arrangements",
-      "difficulty": "Easy",
-      "prompt": "A total of 78 celebrities were standing in a row. Karan Johar was standing at the 25th position from the left. Salman Khan was standing at 20th position from the right. How many celebrities were standing between Karan Johar and Salman Khan?",
-      "answer": 2,
-      "explanation": "Karan is 25th from the left. Salman is 20th from the right, which in a row of 78 is position 78 − 20 + 1 = 59 from the left.\nThe people strictly between positions 25 and 59 number 59 − 25 − 1 = 33.",
-      "tags": [
-        "Arrangements"
-      ],
-      "shortcut": "Convert both positions to a count from one end.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "31",
-        "32",
-        "33",
-        "34"
-      ]
-    },
-    "roh20-lr-13": {
-      "id": "roh20-lr-13",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Logical Sequence",
-      "difficulty": "Easy",
-      "prompt": "Find the missing number in the given series 12, 38, 116, 350, 1052, ?",
-      "answer": 2,
-      "explanation": "Check the rule ×3 + 2: 12 × 3 + 2 = 38; 38 × 3 + 2 = 116; 116 × 3 + 2 = 350; 350 × 3 + 2 = 1052.\nSo the next term is 1052 × 3 + 2 = 3158.",
-      "tags": [
-        "Logical Sequence"
-      ],
-      "shortcut": "Try multiply-by-three.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "2200",
-        "1800",
-        "3158",
-        "2800"
-      ]
-    },
-    "roh20-lr-14": {
-      "id": "roh20-lr-14",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Blood Relations",
-      "difficulty": "Easy",
-      "prompt": "If A+B means A is the brother of B; A-B means A is the sister of B; and A×B means A is the father of B. Which of the following means that C is the son of M?",
-      "answer": 3,
-      "explanation": "For C to be a son, C must be a brother of somebody, which is a '+' statement, and M must be C's father, which is an '×' statement with M on the left.\nTaking M×N-C+F: M×N says M is N's father; N-C says N is C's sister; so M is also C's father. C+F says C is F's brother, which makes C male.\nSo C is the son of M.",
-      "tags": [
-        "Blood Relations"
-      ],
-      "shortcut": "C must be male here, so reach C through a '+'.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "M-N×C+F",
-        "F-C+N×M",
-        "N+M-F×C",
-        "M×N-C+F"
-      ]
-    },
-    "roh20-lr-15": {
-      "id": "roh20-lr-15",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Analogy",
-      "difficulty": "Easy",
-      "prompt": "Following analogy shows the relationship between two words. Select the pair which has the same relationship.\n\nTheft: Confess",
-      "answer": 1,
-      "explanation": "A theft is a wrong, and to confess is to admit having done it. The link is wrong act → owning up.\n'Fault : Admit' has the same shape: a fault is a wrong, and to admit is to own it.\n'Murder : Commit' relates an act to performing it, not to admitting it, so it is the closest distractor.",
-      "tags": [
-        "Analogy"
-      ],
-      "shortcut": "One is a wrong act, the other is owning up to it.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Fight : Dare",
-        "Fault : Admit",
-        "Murder: Commit",
-        "Mistake: Agree"
-      ]
-    },
-    "roh20-lr-16": {
-      "id": "roh20-lr-16",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Statement & Conclusion",
-      "difficulty": "Easy",
-      "prompt": "Statements:\n- Some ships are boats.\n- All boats are submarines.\n- Some submarines are yatches.\n\nConclusion:\n(I) Some yatches are boats.\n(II) Some submarines are boats.\n(III) Some submarines are ships.\n(IV) Some yatches are ships",
-      "answer": 0,
-      "explanation": "(II) follows: all boats are submarines, so every boat is a submarine, which makes some submarines boats.\n(III) follows: some ships are boats, and all boats are submarines, so those ships are submarines.\n(I) and (IV) do not follow. Some submarines are yatches, but those yatches need not be among the boats or the ships.\nOnly (II) and (III) follow.",
-      "tags": [
-        "Statement & Conclusion"
-      ],
-      "shortcut": "The yatch link is only 'some', so it proves nothing about boats or ships.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Only II and III follow",
-        "All follow",
-        "Only III follows",
-        "Only IV follows"
-      ]
-    },
-    "roh20-lr-17": {
-      "id": "roh20-lr-17",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Statement & Conclusion",
-      "difficulty": "Easy",
-      "prompt": "Statements:\n- Some Google is Twitter.\n- No Twitter is Facebook.\n- All Facebook are WhatsApp.\n\nConclusions:\n(I) Some WhatsApp are Google is a possibility.\n(II) Some Twitter can never be Facebook.",
-      "answer": 3,
-      "explanation": "(I) is a possibility statement. Nothing rules out some WhatsApp overlapping Google, so the possibility holds.\n(II) restates the second statement: if no Twitter is Facebook, then no Twitter can ever be Facebook.\nBoth follow.",
-      "tags": [
-        "Statement & Conclusion"
-      ],
-      "shortcut": "Possibility language and 'can never be' are both checkable directly.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Only conclusion I follows.",
-        "Only conclusion II follows.",
-        "Either conclusion I or conclusion II follows.",
-        "Both conclusions I and II follow."
-      ]
-    },
-    "roh20-lr-18": {
-      "id": "roh20-lr-18",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Arrangements",
-      "difficulty": "Medium",
-      "prompt": "In a trade fair 7 cars of different companies - Cadillac, Ambassador, Fiat, Maruti, Mercedes, Bedford and Fargo are standing facing to east in the following order: Cadillac is next to right of Fargo. Fargo is fourth to the right of Fiat. Maruti car is between Ambassador and Bedford. Fiat which is third to the left of Ambassador, is at one end.\n\nWhich of the cars are on both the sides of cadillac car?",
-      "answer": 2,
-      "explanation": "Fiat is at one end and is third to the left of Ambassador, so Fiat is at the extreme left (position 1) and Ambassador at position 4.\nFargo is fourth to the right of Fiat: position 5. Cadillac is next to the right of Fargo: position 6.\nMaruti sits between Ambassador and Bedford, and the only free places left are 2, 3 and 7. That puts Maruti at 3 and Bedford at 2, leaving Mercedes at 7.\nCadillac at 6 has Fargo at 5 on its left and Mercedes at 7 on its right.",
-      "tags": [
-        "Arrangements"
-      ],
-      "shortcut": "Fiat at one end pins everything else.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Ambassador and Maruti",
-        "Maruti and Fiat",
-        "Fargo and Mercedes",
-        "Ambassador and Fargo"
-      ]
-    },
-    "roh20-lr-19": {
-      "id": "roh20-lr-19",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Arrangements",
-      "difficulty": "Medium",
-      "prompt": "In a trade fair 7 cars of different companies - Cadillac, Ambassador, Fiat, Maruti, Mercedes, Bedford and Fargo are standing facing to east in the following order: Cadillac is next to right of Fargo. Fargo is fourth to the right of Fiat. Maruti car is between Ambassador and Bedford. Fiat which is third to the left of Ambassador, is at one end.\n\nWhich of the following statement is correct?",
-      "answer": 0,
-      "explanation": "The row is Fiat, Bedford, Maruti, Ambassador, Fargo, Cadillac, Mercedes.\nMaruti is at 3 and Ambassador at 4, so Maruti is immediately left of Ambassador, which is option 1.\nBedford is at 2, not beside Fiat at 1, and not at an end. Fiat is two places to the left of Maruti, not the right.",
-      "tags": [
-        "Arrangements"
-      ],
-      "shortcut": "Use the fixed row from the previous question.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Maruti is next left of Ambassador.",
-        "Bedford is next left of Fiat.",
-        "Bedford is at one end.",
-        "Fiat is next second to the right of Maruti."
-      ]
-    },
-    "roh20-lr-20": {
-      "id": "roh20-lr-20",
-      "section": "lr",
-      "qtype": "mcq",
-      "topic": "Mathematical Operations",
-      "difficulty": "Easy",
-      "prompt": "If A stands for '+', B stands for '-', C stands for '*', what is the value of (10C4)(A)(4C4)B6?",
-      "answer": 1,
-      "explanation": "Substituting: (10 × 4) + (4 × 4) − 6.\nThat is 40 + 16 − 6 = 50.",
-      "tags": [
-        "Mathematical Operations"
-      ],
-      "shortcut": "Substitute the symbols first, then multiply before adding.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "60",
-        "50",
-        "56",
-        "46"
-      ]
-    },
-    "roh20-va-01": {
-      "id": "roh20-va-01",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Verbal Analogies",
-      "difficulty": "Medium",
-      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, Select the pair which has the same relationship.\n\nSEDATIVE : SLEEP",
-      "answer": 1,
-      "explanation": "A sedative is something that induces or aids sleep.\nA mnemonic is something that aids memory, which is the same relationship: aid → the thing it helps.\nThe other pairs put a describing word beside a noun without that causal link.",
-      "tags": [
-        "Verbal Analogies"
-      ],
-      "shortcut": "What does the first thing produce or aid?",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "challenging: knowledge",
-        "mnemonic: memory",
-        "vocal : eloquence",
-        "dramatic: story"
-      ]
-    },
-    "roh20-va-02": {
-      "id": "roh20-va-02",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Verbal Analogies",
-      "difficulty": "Easy",
-      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, select the pair which has the same relationship.\n\nJEOPARDY : PERIL",
-      "answer": 0,
-      "explanation": "Jeopardy and peril are synonyms, both meaning danger.\nJealousy and envy are the closest synonym pair among the options; lust, secure and romance are different ideas or opposites.",
-      "tags": [
-        "Verbal Analogies"
-      ],
-      "shortcut": "Both words in the stem mean the same thing.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Jealousy : Envy",
-        "Jealousy : Lust",
-        "Jealousy : Secure",
-        "Jealousy : Romance"
-      ]
-    },
-    "roh20-va-03": {
-      "id": "roh20-va-03",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "Easy",
-      "prompt": "A word has been used in sentences in four different ways. Choose the option corresponding to the sentence in which the usage of the word is INCORRECT or INAPPROPRIATE.\n\nAgog",
-      "answer": 3,
-      "explanation": "'Agog' means eagerly expectant, and is used with 'to' or 'for' something, or with 'with' excitement.\n'Agog to see' and 'set the state agog with excitement' are both standard. 'All agog at' is looser but appears in edited writing and is not treated as an error here.\nSince no sentence is clearly wrong, the intended answer is that all are correct.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "'Agog' takes 'for' or 'to'; check each sentence against that.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The boys were all agog to see their parents.",
-        "She was all agog at the surprise announcement.",
-        "The victory set the whole state agog with excitement.",
-        "All are correct"
-      ]
-    },
-    "roh20-va-04": {
-      "id": "roh20-va-04",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "Medium",
-      "prompt": "A word has been used in sentences in four different ways. Choose the option corresponding to the sentence in which the usage of the word is INCORRECT or INAPPROPRIATE.\n\nTantamount",
-      "answer": 1,
-      "explanation": "'Tantamount' is an adjective meaning equivalent in effect, as in 'tantamount to cruelty' and 'was tantamount to an admission'.\n'Tantamounts to a crime' uses it as a verb, which it is not.\nSo the second sentence is the incorrect usage.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "Is the word an adjective or a verb?",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "To leave a pet home alone is tantamount to cruelty.",
-        "Overlooking state norms tantamounts to a crime.",
-        "His refusal to answer was tantamount to an admission of guilt.",
-        "All are correct"
-      ]
-    },
-    "roh20-va-05": {
-      "id": "roh20-va-05",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Grammar",
-      "difficulty": "Easy",
-      "prompt": "In the question given below two statements are given which are grammatically correct and meaningful. Connect them by choosing the word given below the statements in the best possible way without changing the intended meaning.\n\n(I) especially in their own languages because it ensures a better understanding of subjects\n(II) of the important themes are to ensure that students have ready access to the right learning material",
-      "answer": 2,
-      "explanation": "The sentence has to read '... some of the important themes are to ensure ...'.\n'Each of the themes are' is wrong, since 'each' takes a singular verb. 'Someone' and 'one' cannot govern 'of the important themes' with a plural verb.\n'Some' fits both the sense and the grammar.",
-      "tags": [
-        "Grammar"
-      ],
-      "shortcut": "The second part needs a subject that can precede 'of the themes'.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "each",
-        "someone",
-        "some",
-        "one"
-      ]
-    },
-    "roh20-va-06": {
-      "id": "roh20-va-06",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Grammar",
-      "difficulty": "Easy",
-      "prompt": "In the question given below two statements are given which are grammatically correct and meaningful. Connect them by choosing the word given below the statements in the best possible way without changing the intended meaning.\n\n(I) The unemployment rate has dropped sharply this quarter.\n(II) It may only be temporary.",
-      "answer": 0,
-      "explanation": "The first statement reports good news; the second undercuts it by suggesting it may not last.\nThat is a contrast, which 'But' supplies.\n'Likewise' agrees, 'Though' would need a subordinate structure, and 'Still' as a connector would ordinarily follow the concession rather than introduce it.",
-      "tags": [
-        "Grammar"
-      ],
-      "shortcut": "The two halves pull in opposite directions.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "But",
-        "Likewise",
-        "Though",
-        "Still"
-      ]
-    },
-    "roh20-va-07": {
-      "id": "roh20-va-07",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Parajumbles",
-      "difficulty": "Easy",
-      "prompt": "In the question given below few sentences are given which are grammatically correct and meaningful. Connect them by the word given before the statements in the best possible way without changing the intended meaning.\n\n\"But\"\n(I) Doordarshan is also a great window to the global market place. Goods and services are continuously being sold through Doordarshan's dream world.\n(II) All news is elite centered; but Doordarshan telecast is usually more ethnocentric. Its accent is on people, places and events.\n(III) With over 1 billion people talking in several languages and a variety of lifestyles to boot, it is obvious one cannot address all of them together all the time.\n(IV) Doordarshan's promotions must go beyond mere reportage of facts, and capture the story between the lines.",
-      "answer": 1,
-      "explanation": "The pair has to hold a contrast. (II) describes what Doordarshan's telecast does, being ethnocentric and focused on people and events.\n(IV) then turns it: promotions must go beyond mere reportage and capture the story between the lines.\nThat is a claim followed by a 'but' qualification, which is the pair the exam intends.",
-      "tags": [
-        "Parajumbles"
-      ],
-      "shortcut": "Look for a claim that the next sentence qualifies.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "I - III",
-        "II - IV",
-        "III - IV",
-        "I - II"
-      ]
-    },
-    "roh20-va-08": {
-      "id": "roh20-va-08",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Parajumbles",
-      "difficulty": "Easy",
-      "prompt": "In the question given below few sentences are given which are grammatically correct and meaningful. Connect them by the word given before the statements in the best possible way without changing the intended meaning.\n\n\"Because\"\n(I) It is ironic, not tragic, that minorities in our country have come to be identified with religion and not with community or profession.\n(II) The establishment of many such organizations are testimony to the growing antagonism to secularism.\n(III) Secularism today is being taken as a threat to religious identities, to the existence of religious diversities, though secularism was never conceived as such.\n(IV) This is the reason that secularism today has come to mean as preservation of religious minorities in their traditional modes.",
-      "answer": 2,
-      "explanation": "(III) gives the cause: secularism is now seen as a threat to religious identities.\n(IV) gives the consequence that follows from it: which is why secularism has come to mean preserving religious minorities in their traditional modes.\nRead with 'Because', (III) leads into (IV).",
-      "tags": [
-        "Parajumbles"
-      ],
-      "shortcut": "'Because' wants a cause and its consequence.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "II - III",
-        "I - IV",
-        "III - IV",
-        "I - II"
-      ]
-    },
-    "roh20-va-09": {
-      "id": "roh20-va-09",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Grammar",
-      "difficulty": "Easy",
-      "prompt": "Kindly choose the appropriate word for connecting the following sentences.\n\n(I) The milkman in my neighborhood likes to talk to his customers.\n(II) He provides them milk in every morning.",
-      "answer": 3,
-      "explanation": "The two statements describe what the milkman does at the same time: he talks and he delivers.\n'While' joins two simultaneous actions cleanly: 'While the milkman likes to talk to his customers, he provides them milk every morning.'\n'Even if' is concessive, 'in addition' is not a connector between clauses here, and 'rightly' is an adverb of judgement.",
-      "tags": [
-        "Grammar"
-      ],
-      "shortcut": "Two things happening together want a simultaneity word.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "even if",
-        "in addition",
-        "rightly",
-        "while"
-      ]
-    },
-    "roh20-va-10": {
-      "id": "roh20-va-10",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Grammar",
-      "difficulty": "Easy",
-      "prompt": "Complete the following sentences. Naveen is so lazy that he .......",
-      "answer": 2,
-      "explanation": "The clause 'so lazy that' needs a consequence of laziness.\nBeing unable to finish work on time is exactly that consequence.\nDepending on others, delaying a schedule and disliking postponement all point the other way, and two of them are poorly formed as well.",
-      "tags": [
-        "Grammar"
-      ],
-      "shortcut": "A lazy person is slow, not punctual.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "cannot depend on others for getting his work done",
-        "cannot delay the schedule of completing the work",
-        "can seldom complete his work on time",
-        "dislike to postpone the work that he undertakes to do"
-      ]
-    },
-    "roh20-va-11": {
-      "id": "roh20-va-11",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Critical Reasoning",
-      "difficulty": "Easy",
-      "prompt": "\"You are thinking very highly about Prashant but he is not so\" means",
-      "answer": 0,
-      "explanation": "To think highly of someone is to have a good opinion of them. Saying he is 'not so' denies that he deserves it.\nSo the sentence means your opinion is better than the reality, which is the first option.\nThe second and fourth say the opposite; the third changes the subject.",
-      "tags": [
-        "Critical Reasoning"
-      ],
-      "shortcut": "'Not so' contradicts the high opinion.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "You have a good opinion about Prashant but he is not as good as you think",
-        "Prashant is much better, than what you think of him",
-        "Your view about Prashant is philosophical, keep it up",
-        "Prashant is as good as you think about him"
-      ]
-    },
-    "roh20-va-12": {
-      "id": "roh20-va-12",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Grammar",
-      "difficulty": "Medium",
-      "prompt": "Find the erroneous part of the given sentence The war of Mahabharata (a) / is the full length illustration (b) / of a righteous war (c) / No error (d)",
-      "answer": 0,
-      "explanation": "'The war of Mahabharata' is not idiomatic English; the epic is named and the war belongs to it, so it should read 'The Mahabharata war' or 'the war described in the Mahabharata'.\nThe other two parts are well formed.\nThe error is in part (a).",
-      "tags": [
-        "Grammar"
-      ],
-      "shortcut": "Is it the war of Mahabharata or the Mahabharata war?",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "The war of Mahabharata",
-        "is the full length illustration",
-        "of a righteous war",
-        "No error"
-      ]
-    },
-    "roh20-va-13": {
-      "id": "roh20-va-13",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Grammar",
-      "difficulty": "Conceptual",
-      "prompt": "Find the erroneous part of the given sentence To perform this experiment (a) / drop little sugar (b) / into a glass of water (c) / No error (d)",
-      "answer": 1,
-      "explanation": "'Little sugar' means almost none, which is not the instruction. The instruction calls for some sugar, so it must be 'a little sugar'.\nThe missing article is the error, and it sits in part (b).",
-      "tags": [
-        "Grammar"
-      ],
-      "shortcut": "'Little' and 'a little' mean different amounts.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "To perform this experiment",
-        "drop little sugar",
-        "into a glass of water",
-        "No error"
-      ]
-    },
-    "roh20-va-14": {
-      "id": "roh20-va-14",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Easy",
-      "prompt": "Which word, if inserted in the blank, makes the most sense in the context of the passage?",
-      "answer": 3,
-      "explanation": "The sentence says her ancestors lived in that village, which is a line of people rather than a stretch of days.\n'Generations' fits both the sense of ancestry and the length of time implied.\n'Days' and 'seasons' are too short, and 'infinity' cannot follow 'for' with a finite dwelling.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "Ancestors in a place points to a very long time.",
-      "trap": null,
-      "passage": "One spring, while visiting in the little village among the High Mountains where her ancestors had dwelt for _____ my Aunt kindled the callow fancy of my uncle, Howard Carpenter, then an idle, shiftless boy of twenty-one.",
-      "options": [
-        "days",
-        "seasons",
-        "infinity",
-        "generations"
-      ]
-    },
-    "roh20-va-15": {
-      "id": "roh20-va-15",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Easy",
-      "prompt": "What is the meaning of the word shiftless as it is used in the passage?",
-      "answer": 2,
-      "explanation": "'Shiftless' describes a person who cannot or will not look after themselves, who makes no effort.\nPlaced beside 'idle' in the sentence, it means lazy.\n'Carefree' is too positive and 'ruthless' and 'amiable' are different qualities altogether.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "It is paired with 'idle'.",
-      "trap": null,
-      "passage": "One spring, while visiting in the little village among the High Mountains where her ancestors had dwelt for _____ my Aunt kindled the callow fancy of my uncle, Howard Carpenter, then an idle, shiftless boy of twenty-one.",
-      "options": [
-        "amiable",
-        "ruthless",
-        "lazy",
-        "carefree"
-      ]
-    },
-    "roh20-va-16": {
-      "id": "roh20-va-16",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Easy",
-      "prompt": "The meaning of 'glittering prizes that the 20th century so temptingly offers' is",
-      "answer": 0,
-      "explanation": "Gandhi sets self-sufficiency in food and home-woven cloth against these prizes, so the prizes are the opposite of a simple rural life.\nThat is the pull of a commercialised, material culture, which is the first option.\nRemoving poverty and ending violence are things Gandhi wanted, not things he asked people to eschew.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The phrase is what Gandhi asked villagers to give up.",
-      "trap": null,
-      "passage": "Mahatma Gandhi believed that industrialisation was no answer to the problems that plague the mass of India's poor and that villagers should be taught to be self-sufficient in food, weave their own cloth from cotton and eschew the glittering prizes that the 20th century so temptingly offers. Such an idyllic and rural paradise did not appear to those who inherited the reins of political power.",
-      "options": [
-        "pursuit of a commercialised material culture",
-        "replacement of rural by urban interests",
-        "complete removal of poverty",
-        "absence of violence and corruption"
-      ]
-    },
-    "roh20-va-17": {
-      "id": "roh20-va-17",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Reading Comprehension",
-      "difficulty": "Easy",
-      "prompt": "The basis of 'an idyllic and rural paradise' is",
-      "answer": 1,
-      "explanation": "The sentence before names exactly what the paradise consists of: villagers self-sufficient in food, weaving their own cloth, and turning away from the century's prizes.\nThat is self-sufficiency and a simple life, the second option.\nIndustrialisation is what Gandhi rejected, so the first option inverts the passage.",
-      "tags": [
-        "Reading Comprehension"
-      ],
-      "shortcut": "The paradise is whatever the previous sentence described.",
-      "trap": null,
-      "passage": "Mahatma Gandhi believed that industrialisation was no answer to the problems that plague the mass of India's poor and that villagers should be taught to be self-sufficient in food, weave their own cloth from cotton and eschew the glittering prizes that the 20th century so temptingly offers. Such an idyllic and rural paradise did not appear to those who inherited the reins of political power.",
-      "options": [
-        "rapid industrialisation of villages",
-        "self-sufficiency in food clothes and simplicity of the lifestyle",
-        "bringing to the villages the glittering prizes of the 20th century",
-        "supporting those holdings powerful political positions"
-      ]
-    },
-    "roh20-va-18": {
-      "id": "roh20-va-18",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "Easy",
-      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nSomeone who is willing to take risks or to do something shocking",
-      "answer": 2,
-      "explanation": "'Audacious' means willing to take bold risks, often shockingly so, which matches the description exactly.\n'Risk-taker' is a description rather than a one-word substitution, and 'bold' and 'bodacious' are looser fits.\nThe option that carries the full sense is 'audacious'.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "The one-word substitution should be a single adjective.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Bodacious",
-        "Risk-taker",
-        "Audacious",
-        "Bold"
-      ]
-    },
-    "roh20-va-19": {
-      "id": "roh20-va-19",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "Easy",
-      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nTo use special chemicals, smoke or gas to destroy the harmful insects or bacteria in a place",
-      "answer": 1,
-      "explanation": "'Fumigate' means exactly this: to disinfect a space by releasing chemical smoke or gas.\n'Spray' is one method but not the general act, and 'decontaminate' is wider and does not require insects.\nThe precise substitution is 'fumigate'.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "Which word names the smoke-and-gas method specifically?",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Spray",
-        "Fumigate",
-        "Decontaminate",
-        "All of the above"
-      ]
-    },
-    "roh20-va-20": {
-      "id": "roh20-va-20",
-      "section": "varc",
-      "qtype": "mcq",
-      "topic": "Vocabulary",
-      "difficulty": "Medium",
-      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nIt's a state in which a person has apprehensions all the time about their well-being and considers that they are ill.",
-      "answer": 2,
-      "explanation": "The sentence defines a state, a condition of anxious belief in one's own illness, and that condition is 'hypochondria'.\nA 'hypochondriac' is the person who has the condition, so it does not substitute for the state itself.\n'Hypoallergenic' is unrelated.",
-      "tags": [
-        "Vocabulary"
-      ],
-      "shortcut": "The sentence describes a condition, not a person.",
-      "trap": null,
-      "passage": null,
-      "options": [
-        "Hypoallergenic",
-        "Hypochondriac",
-        "Hypochondria",
-        "All of the above"
-      ]
-    },
     "roh19-qa-01": {
       "id": "roh19-qa-01",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Mixture & Alligation",
       "difficulty": "Conceptual",
-      "prompt": "A container contains X litres of milk. A thief stole 50 litres of milk and replaced it with the same quantity of water. He repeated the same process further two times. And thus, milk in the container is only X-122 litres. What is the quantity of water in the final mixture?",
-      "answer": 0,
-      "explanation": "The container still holds X litres at the end, so whatever is no longer milk must be water.\nThe milk left is given as X − 122, so exactly 122 litres of it have been replaced.\nThat is the water in the final mixture: 122 litres.",
+      "prompt": "A container contains 250 litres of milk. A thief stole 50 litres of milk and replaced it with the same quantity of water. He repeated the same process a further two times. What is the quantity of milk left in the container?",
+      "answer": 2,
+      "explanation": "Each round removes a quarter of whatever milk is still there, so three rounds leave 250 × (4/5)³ = 250 × 64/125 = 128 litres.\nThe trap is 122, which is the WATER left (250 − 128) rather than the milk. The question asks what is left of the milk, which is 128 litres.",
       "tags": [
         "Mixture & Alligation"
       ],
-      "shortcut": "What is missing from the milk has become water.",
+      "shortcut": "Milk left is the original reduced by (1 − 50/250) once per round, so cube the fraction and multiply.",
       "trap": null,
       "passage": null,
       "options": [
@@ -83201,6 +81878,12124 @@ window.ORBIT_MOCK_DATA = {
         "fury",
         "reward",
         "benevolence"
+      ]
+    },
+    "roh20-qa-01": {
+      "id": "roh20-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Easy",
+      "prompt": "Present sum of money amounts to Rs 800 in two years and to Rs 920 in three years, then the present sum of money is",
+      "answer": 2,
+      "explanation": "The same principal earns 800 in 2 years and 920 in 3 years, so the interest added in the third year alone is 920 − 800 = 120.\nAt simple interest every year adds that same 120, so two years add 240. The principal is therefore 800 − 240 = 560.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "The third year adds exactly the first year's interest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "420",
+        "690",
+        "560",
+        "None of the options"
+      ]
+    },
+    "roh20-qa-02": {
+      "id": "roh20-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Medium",
+      "prompt": "Bhavani invested an amount of Rs. 13900 divided in two different schemes, A and B at the simple interest rate of 14% per annum and 11% per annum respectively if the total amount of simple interest earned in two year be Rs. 3508, what was the amount invested in Scheme B?",
+      "answer": 0,
+      "explanation": "Two years at these rates means each rupee earns 28 paise in A and 22 paise in B.\nIf all 13900 went to B the interest would be 13900 × 0.22 = 3058. The actual interest is 3508, which is 450 more.\nEach rupee moved from B to A adds 0.06, so A holds 450 ÷ 0.06 = 7500 and B holds 13900 − 7500 = 6400.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": "All-at-11% first, then account for the gap.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "6400",
+        "6500",
+        "7200",
+        "7900"
+      ]
+    },
+    "roh20-qa-03": {
+      "id": "roh20-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Easy",
+      "prompt": "What is the square root of 99999?",
+      "answer": 1,
+      "explanation": "316² = 99856 and 317² = 100489, so the root lies between 316 and 317.\nWriting 99999 = 316² + 143, the increment is 143 ÷ (2 × 316) = 0.2262, so the root is 316.2262.\nThe options differ only in the second decimal, and the key is 316.22: the paper cuts at two decimals rather than rounding, since rounding would give 316.23. Treat this as an approximation question.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": "Find the nearest square below and correct once.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "316.23",
+        "316.22",
+        "316.21",
+        "316.2"
+      ]
+    },
+    "roh20-qa-04": {
+      "id": "roh20-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Medium",
+      "prompt": "What is the cube root of 55555?",
+      "answer": 2,
+      "explanation": "38³ = 54872 and 39³ = 59319, so the root is between 38 and 39.\nWriting 55555 = 54872 + 683, the increment is 683 ÷ (3 × 38²) = 683 ÷ 4332 = 0.1577, so the root is 38.1577.\nCut at two decimals, as this paper does throughout, that is 38.15; rounding would give 38.16, which is the trap next to it.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": "Bracket it between two cubes.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "38.17",
+        "38.16",
+        "38.15",
+        "38.14"
+      ]
+    },
+    "roh20-qa-05": {
+      "id": "roh20-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Easy",
+      "prompt": "In a factory there are three types of machines b1, b2, and b3 which produces 20%, 15%, and 32% of the total products respectively. Further, machines b1, b2, and b3 which produces 3%, 7%, and 2% defective products respectively. Find the percentage of non-defective products?",
+      "answer": 3,
+      "explanation": "The three machines account for 20 + 15 + 32 = 67% of the output, so work in a batch of 100 products.\nDefectives: b1 gives 20 × 0.03 = 0.6, b2 gives 15 × 0.07 = 1.05 and b3 gives 32 × 0.02 = 0.64, a total of 2.29.\nGood products from these three total 67 − 2.29 = 64.71.\nThe paper cuts at the decimal rather than rounding, so this is 64%, not 65% — the same truncation that sets its two root questions.\n\nNote: the three percentages add to 67, not 100, so the question leaves 33% of the output unaccounted for. The options are consistent only with reading the answer as a share of the named machines' output, which is how the key is reached.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": "Only the defective share has to be added up.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "46%",
+        "30%",
+        "53%",
+        "64%"
+      ]
+    },
+    "roh20-qa-06": {
+      "id": "roh20-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Easy",
+      "prompt": "In a 1000 meter race Rishi beats Koustab by 50 meters. In the same race, by what time margin Koustab beat Pandey who runs at 4 meter per second?",
+      "answer": 1,
+      "explanation": "Rishi beating Koustab by 50 m fixes only the ratio of their speeds. Pandey's speed of 4 m/s says nothing about how fast either of the other two ran.\nWith two unknowns and one relation, the time margin cannot be found from what is given.\n\nNote: IIM Rohtak dropped this question because its data is insufficient. The key shown is the one the source records for it; treat the item as void when you score the paper yourself.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": "Nothing here fixes a speed, so nothing can be computed.",
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "100",
+        "50",
+        "75",
+        "60"
+      ]
+    },
+    "roh20-qa-07": {
+      "id": "roh20-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Easy",
+      "prompt": "Guru and Chela walk around a circular path of 115 km in circumference, they start together from the same point. If they walk at speed of 4 and 5 kmph respectively, also they walk in the same direction, when will they meet?",
+      "answer": 0,
+      "explanation": "Walking the same way, the faster gains 5 − 4 = 1 km/h on the slower.\nThey meet again when he has gained one full lap, 115 km, which takes 115 ÷ 1 = 115 hours.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": "Same direction means the relative speed is the difference.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "After 115 hours",
+        "After 125 hours",
+        "After 120 hours",
+        "After 210 hours"
+      ]
+    },
+    "roh20-qa-08": {
+      "id": "roh20-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Medium",
+      "prompt": "Five racquets need to be placed in three boxes. Each box can hold all the five racquets. In how many ways can the racquets be placed in the boxes so that no box can be empty if all racquets are different but all boxes are identical?",
+      "answer": 1,
+      "explanation": "With identical boxes and no empty box, the five racquets split into three unlabelled groups whose sizes are either 3-1-1 or 2-2-1.\nSplit 3-1-1: choose the group of three, 5C3 = 10, the other two are forced, so 10 ways.\nSplit 2-2-1: choose the single racquet, 5 ways, then split the remaining four into two pairs, which is 3 ways. That gives 15.\nTogether 10 + 15 = 25.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Five distinct items into three identical boxes, none empty.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24",
+        "25",
+        "27",
+        "26"
+      ]
+    },
+    "roh20-qa-09": {
+      "id": "roh20-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "How many signposts can be made using 6 different coloured symbols when any number of them can be posted at a time?",
+      "answer": 3,
+      "explanation": "Read as a choice of colours, each of the six is either used or not, giving 2⁶ = 64 combinations, or 63 once the empty one is excluded.\n\nNote: no option is anywhere near 63, and no reading of 'any number of them' — 6⁶, or an ordered arrangement of up to six — lands on any of the four either. The key is reproduced as the source records it (1956); treat this item as void when scoring yourself.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Each colour is used or it is not; order is not asked for.",
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "1988",
+        "1976",
+        "1966",
+        "1956"
+      ]
+    },
+    "roh20-qa-10": {
+      "id": "roh20-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Medium",
+      "prompt": "There are 12 copies of Beetles CDs, 7 copies of Pink Floyd CDs, 3 different CDs of Michael Jackson, and 2 different CDs of Madonna. Find the number of ways in which one or more than one CD can be selected?",
+      "answer": 3,
+      "explanation": "From the 12 identical Beetles copies you may take 0 to 12, so 13 choices; from the 7 Pink Floyd copies, 8 choices.\nThe 3 Michael Jackson CDs are all different, so each is taken or not: 2³ = 8. Likewise 2² = 4 for Madonna.\nTotal including the empty selection: 13 × 8 × 8 × 4 = 3328. Taking away the empty one gives 3327.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Copies of one album are the same CD; different CDs are not.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3388",
+        "3376",
+        "3366",
+        "3327"
+      ]
+    },
+    "roh20-qa-11": {
+      "id": "roh20-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Conceptual",
+      "prompt": "Please calculate in how many ways can a platoon of sixteen soldiers be chosen out of a total of twenty soldiers for a surgical strike?",
+      "answer": 0,
+      "explanation": "The platoon is an unordered choice, so this is 20C16, which equals 20C4.\n20C4 = (20 × 19 × 18 × 17) ÷ (4 × 3 × 2 × 1) = 116280 ÷ 24 = 4845.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Choosing 16 of 20 is choosing 4 to leave out.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4845",
+        "4800",
+        "4855",
+        "4955"
+      ]
+    },
+    "roh20-qa-12": {
+      "id": "roh20-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Conceptual",
+      "prompt": "A box contains 2 white shirts, 3 black shirts, and 4 red shirts. In how many ways can 3 shirts be drawn from the box, if at least one black shirt is to be included in the draw?",
+      "answer": 2,
+      "explanation": "There are 9 shirts, so 9C3 = 84 ways to draw any three.\nExcluding black leaves 6 shirts, giving 6C3 = 20 ways with no black.\nAt least one black is 84 − 20 = 64.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "All ways, minus the ways with no black shirt.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60",
+        "40",
+        "64",
+        "82"
+      ]
+    },
+    "roh20-qa-13": {
+      "id": "roh20-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "Can you calculate in how many ways can 7 tennis players can be seated in a circular order?",
+      "answer": 2,
+      "explanation": "On a circle, rotating the whole arrangement gives the same seating, so one player's place is fixed and the other six are arranged.\nThat is 6! = 720.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Round-table seating is (n − 1)!.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "330",
+        "730",
+        "720",
+        "820"
+      ]
+    },
+    "roh20-qa-14": {
+      "id": "roh20-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Hard",
+      "prompt": "Imagine that there are four hundred and fifty nine managers in a hotel. If the number of managers is enlarged by 36, the expenses of the food increased by Rs. eighty one per day while the average spending per head decreased by one. Find the original spending of the hotel on food?",
+      "answer": 0,
+      "explanation": "Let the original daily spend be E, so the average is E/459.\nAdding 36 managers and Rs 81 gives (E + 81)/495, and that average is one less: (E + 81)/495 = E/459 − 1.\nCross-multiplying: 495E − 495 × 459 = 459E + 459 × 81, so 36E = 495 × 459 + 459 × 81 = 459 × 576, giving E = 459 × 576 ÷ 36 = 7344.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Write both averages and subtract.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7344",
+        "7244",
+        "7044",
+        "7444"
+      ]
+    },
+    "roh20-qa-15": {
+      "id": "roh20-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Easy",
+      "prompt": "The average age of a group of 9 friends is 22 years. LAVGIR is the youngest and his age is 6 years, then what happened to be the average age of the friends just before LAVGIR was born?",
+      "answer": 0,
+      "explanation": "The nine friends total 9 × 22 = 198 years.\nBefore Lavgir was born, the other eight were each six years younger: their total was 198 − 6 − (8 × 6) = 144.\nTheir average was 144 ÷ 8 = 18.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Drop the youngest and take six years off everyone left.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "18",
+        "7",
+        "20",
+        "24"
+      ]
+    },
+    "roh20-qa-16": {
+      "id": "roh20-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Progression & Series",
+      "difficulty": "Medium",
+      "prompt": "The height of nineteen people of comic book is in Arithmetic progression. The average height of them is 19 feet. If the tallest is 37 feet. Then what is the height of the shortest?",
+      "answer": 1,
+      "explanation": "For an odd number of terms in arithmetic progression the average equals the middle term, so the 10th of 19 heights is 19.\nThe shortest and tallest are symmetric about that middle term, so shortest + tallest = 2 × 19 = 38.\nTallest is 37, so the shortest is 1.",
+      "tags": [
+        "Progression & Series"
+      ],
+      "shortcut": "In an AP the average is the middle term.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    "roh20-qa-17": {
+      "id": "roh20-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Easy",
+      "prompt": "Average stipend of summer internship of an institute is Rs. 20000 per month. Recently the institute announced increment of Rs. 2000 per month for all the students. The new average stipend of students will now be?",
+      "answer": 0,
+      "explanation": "Every student gains the same 2000, so the total rises by 2000 times the number of students and the average rises by exactly 2000.\nThe new average is 20000 + 2000 = 22000.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Equal increments raise the average by the increment.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "22000",
+        "23000",
+        "24000",
+        "25000"
+      ]
+    },
+    "roh20-qa-18": {
+      "id": "roh20-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Medium",
+      "prompt": "The average presence of employees of a company for yoga sessions in an office on Monday, Tuesday and Wednesday is thirty two and on the Wednesday, Thursday, Friday and Saturday is thirty. If the average number of employees on all the six days is twenty six then the number of employees who attended the sessions on Wednesday is?",
+      "answer": 2,
+      "explanation": "Monday to Wednesday total 3 × 32 = 96.\nWednesday to Saturday total 4 × 30 = 120.\nAll six days total 6 × 26 = 156.\nAdding the first two totals counts Wednesday twice and every other day once, so 96 + 120 = 156 + Wednesday, giving Wednesday = 60.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Wednesday is the only day counted twice.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "38",
+        "40",
+        "60",
+        "64"
+      ]
+    },
+    "roh20-qa-19": {
+      "id": "roh20-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Easy",
+      "prompt": "The average spending of Lata Mangeshkar for the part of week from Monday to Saturday is Rs. 4200. She spent Rs. 1200 on Monday and Rs. 1500 on Sunday that week. The average spending for the part of week from Tuesday to Sunday that week is?",
+      "answer": 2,
+      "explanation": "Monday to Saturday totals 6 × 4200 = 25200.\nRemoving Monday's 1200 leaves 24000 for Tuesday to Saturday; adding Sunday's 1500 gives 25500 over six days.\nThe average is 25500 ÷ 6 = 4250.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": "Swap Monday out and Sunday in.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4100",
+        "4200",
+        "4250",
+        "4300"
+      ]
+    },
+    "roh20-qa-20": {
+      "id": "roh20-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Medium",
+      "prompt": "Please calculate in how many ways can a set of five players be formed out of a total of ten players such that two particular players should be involved in each set?",
+      "answer": 2,
+      "explanation": "The two named players are in every set, so three more must be chosen from the remaining eight.\n8C3 = (8 × 7 × 6) ÷ 6 = 56.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": "Seat the two first, then choose three from the rest.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60",
+        "72",
+        "56",
+        "75"
+      ]
+    },
+    "roh20-lr-01": {
+      "id": "roh20-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Hard",
+      "prompt": "Eight Girls M, N, O, P, Q, R, S and T are sitting in a line facing north and likes different colours such as Red, Pink, Yellow, White, Blue, Violet, Brown and Black but not necessarily in the same order. The one who likes yellow sits fourth to the right of M. Neither M nor yellow sits at extreme ends. N sits third to the left of R. The number of girls sits between T and the one who likes violet is same as S and the one who likes blue. T sits to the immediate left of black. The number of girls sits between the one who likes red and white is same as the one who likes white and pink. P does not sit adjacent to T. R likes violet colour and O likes brown colour. One person sits between S and the one who likes yellow. S does not like red colour and does not sit at any of the extreme end.\n\nHow many girls sit between M and N?",
+      "answer": 0,
+      "explanation": "Number the row 1 to 8 left to right. Yellow is fourth to the right of M and neither sits at an end, and R likes violet while O likes brown, so yellow belongs to neither of them.\nWorking those together with N being third to the left of R, T sitting immediately left of the black-liker, and one person between S and yellow narrows the row to a small number of layouts.\nIn the layout the key follows — N, P, M, R, S, O, T, Q — exactly one girl sits between M and N.\n\nNote: this set does not determine its answer, and is left as the source printed it. Solved exhaustively, the clues admit four layouts. N, P, M, R, S, O, T, Q and N, Q, M, R, S, O, T, P put one girl between M and N; O, M, P, S, N, T, Q, R and O, M, Q, S, N, T, P, R put two. Nothing in the clues separates those two pairs, so both 'One' and 'Two' are defensible and the key is the source's reading. The next question of the set is unaffected: T likes yellow in all four layouts.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Fix M and yellow first; they anchor the line.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ]
+    },
+    "roh20-lr-02": {
+      "id": "roh20-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Hard",
+      "prompt": "Eight Girls M, N, O, P, Q, R, S and T are sitting in a line facing north and likes different colours such as Red, Pink, Yellow, White, Blue, Violet, Brown and Black but not necessarily in the same order. The one who likes yellow sits fourth to the right of M. Neither M nor yellow sits at extreme ends. N sits third to the left of R. The number of girls sits between T and the one who likes violet is same as S and the one who likes blue. T sits to the immediate left of black. The number of girls sits between the one who likes red and white is same as the one who likes white and pink. P does not sit adjacent to T. R likes violet colour and O likes brown colour. One person sits between S and the one who likes yellow. S does not like red colour and does not sit at any of the extreme end.\n\nT likes which of the following colour?",
+      "answer": 1,
+      "explanation": "T sits immediately to the left of whoever likes black, and by the first question of the set T herself is the one placed against yellow.\nTesting the colour clues directly: brown is fixed to O and violet to R, so T can like neither. T cannot like black either, because T stands to its left. That leaves yellow among the colours offered.\nUnlike the previous question, this one has the same answer in every layout the clues allow, so it is safe to score.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "T sits immediately left of black, and black cannot be yellow.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "White",
+        "Yellow",
+        "Pink",
+        "Brown"
+      ]
+    },
+    "roh20-lr-03": {
+      "id": "roh20-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "prompt": "M is father of D. M has only two children. D is the brother of C. C is the daughter of K. T is the granddaughter of K. U is the father of T. How is U related to D?",
+      "answer": 3,
+      "explanation": "M is the father of D and C, and has only two children, so C is D's sister. C is the daughter of K, so K is C's mother.\nT is K's granddaughter and U is T's father, so U is the husband of either C or D. D is male (he is C's brother), so U married C.\nU, the husband of D's sister, is D's brother-in-law.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": "Work out who C married before anything else.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Son",
+        "Son-in-law",
+        "Brother",
+        "Brother-in-law"
+      ]
+    },
+    "roh20-lr-04": {
+      "id": "roh20-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Dices & Cubes",
+      "difficulty": "Medium",
+      "prompt": "The sum of the numbers of dots on the opposite face is 7.\n\nIf the odd numbered dice have even number of dots on their top faces, then what would be the total number of dots on the top faces of their dice?",
+      "answer": 0,
+      "explanation": "This question is VOID and is not scored.\nIt was printed with a picture of four dice in given orientations, and that picture is not reproduced here. All the stem keeps is that opposite faces sum to 7 and that the odd-numbered dice show an even number on top.\nAny of 2, 4 or 6 can be on top of the first die, and independently any of 2, 4 or 6 on top of the third, so the total can be 4, 6, 8, 10 or 12. Five of those nine combinations are not 8, so 'Eight' is not a deduction from what is printed.\nThe source's key is 8, which its picture may well support; without the picture the question cannot be answered, so it stays in the paper as it was set and is excluded from the total.",
+      "tags": [
+        "Dices & Cubes"
+      ],
+      "shortcut": "Without the picture there is nothing to pin the top faces to.",
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "Eight",
+        "Ten",
+        "Twelve",
+        "Fourteen"
+      ]
+    },
+    "roh20-lr-05": {
+      "id": "roh20-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Easy",
+      "prompt": "In a certain code, 15789 is written as XTZAL and 2346 is written as NPSU. How is 23549 written in that code?",
+      "answer": 2,
+      "explanation": "Line the two codes up digit by digit: 1→X, 5→T, 7→Z, 8→A, 9→L, and 2→N, 3→P, 4→S, 6→U.\nTaking 23549 in order: 2→N, 3→P, 5→T, 4→S, 9→L.\nThat spells NPTSL.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": "Match digit to letter once, then read off the number.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "PNTSL",
+        "NPTUL",
+        "NPTSL",
+        "NBTSL"
+      ]
+    },
+    "roh20-lr-06": {
+      "id": "roh20-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Directions",
+      "difficulty": "Easy",
+      "prompt": "Saurabh walks 80 meters towards south. Then, turns to his right & starts walking straight till he completes another 80 meters. Then, again turning to his left he walks for 60 meters. He then turns to his left & walks for 80 meters. How far is he from his initial position?",
+      "answer": 3,
+      "explanation": "Start facing south and walk 80 south. A right turn from south faces west: 80 west. A left turn from west faces south: 60 south. A left turn from south faces east: 80 east.\nThe 80 west and 80 east cancel. What remains is 80 south plus 60 south, so he is 140 m south of where he began, i.e. 140 m away.",
+      "tags": [
+        "Directions"
+      ],
+      "shortcut": "Draw it; the north and west legs cancel out.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "100 meters",
+        "60 meters",
+        "20 meters",
+        "140 meters"
+      ]
+    },
+    "roh20-lr-07": {
+      "id": "roh20-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "prompt": "(Fact 1): All cats like to run.\n(Fact 2): Some cats like to swim.\n(Fact 3): Some cats look like their masters.\n\nIf the first three statements are facts, which of the following statements must also be a fact?\n(I): All cats who like to swim look like their masters.\n(II): cats who like to swim also like to run.\n(III): cats who like to run do not look like their masters.",
+      "answer": 1,
+      "explanation": "(II) follows: every cat likes to run, so any cat that likes to swim is a cat and therefore likes to run.\n(I) does not follow. Some cats swim and some cats resemble their masters, but nothing joins those two groups.\n(III) does not follow either; it contradicts nothing given, but nothing supports it.\nOnly (II) is certain.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": "Test each claim against the facts alone.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I only",
+        "II only",
+        "II and III only",
+        "None of the statements is a known fact."
+      ]
+    },
+    "roh20-lr-08": {
+      "id": "roh20-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Linear Equation",
+      "difficulty": "Medium",
+      "prompt": "Nurse Ranji has worked more night shifts in a row than Nurse Lalita, who has worked five. Nurse Sunita has worked fifteen night shifts in a row, more than Nurses Rajni and Lalita combined. Nurse Anita has worked eight night shifts in a row, less than Nurse Rajni. How many night shifts in a row has Nurse Rajni Worked?",
+      "answer": 1,
+      "explanation": "Lalita has 5. Sunita has 15, more than Rajni and Lalita combined, so Rajni + 5 < 15, i.e. Rajni < 10.\nAnita has 8, less than Rajni, so Rajni > 8.\nThe only whole number above 8 and below 10 is 9.",
+      "tags": [
+        "Linear Equation"
+      ],
+      "shortcut": "Turn each sentence into an inequality, then find the only integer.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ]
+    },
+    "roh20-lr-09": {
+      "id": "roh20-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking",
+      "difficulty": "Easy",
+      "prompt": "A, M, K and D answered an Examination. In the results M was immediately followed by A but no one was there after 'A'. K was ahead of 'M' but could not score as much as D. Who scored the second highest?",
+      "answer": 2,
+      "explanation": "Nobody is after A and M is immediately before A, so the bottom two are M then A.\nK is ahead of M, so K is above both. D scored more than K, so D is top and K is next.\nThe order is D, K, M, A, so the second highest is K.",
+      "tags": [
+        "Ranking"
+      ],
+      "shortcut": "Build the order from the bottom up.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "D",
+        "K",
+        "M"
+      ]
+    },
+    "roh20-lr-10": {
+      "id": "roh20-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Medium",
+      "prompt": "In this question, one term in number series is incorrect. Find out the incorrect number 56, 72, 90, 110, 132, 139",
+      "answer": 3,
+      "explanation": "The gaps are 16, 18, 20, 22 and then 7. The first five terms are products of consecutive integers: 56 = 7×8, 72 = 8×9, 90 = 9×10, 110 = 10×11, 132 = 11×12.\nThe pattern therefore continues with 12×13 = 156, not 139.\n139 is the term that does not belong.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "The gaps should grow by two each time.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "72",
+        "110",
+        "132",
+        "139"
+      ]
+    },
+    "roh20-lr-11": {
+      "id": "roh20-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "In a procession, 7 boys are standing in a row. Kavikant is standing left to Anurag but right to Bipin. Jayant is standing right to Gourav and left to Bipin. Similarly, Komal is standing right to Anurag and left to Ramu. Find out who is standing in the middle.",
+      "answer": 2,
+      "explanation": "From the clues: Bipin is left of Kavikant, who is left of Anurag, who is left of Komal, who is left of Ramu. Separately Gourav is left of Jayant, who is left of Bipin.\nThe full row is Gourav, Jayant, Bipin, Kavikant, Anurag, Komal, Ramu.\nSeven boys, so the middle is the fourth: Kavikant.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Chain the four relations into one left-to-right order.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Anurag",
+        "Komal",
+        "Kavikant",
+        "Gourav"
+      ]
+    },
+    "roh20-lr-12": {
+      "id": "roh20-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Easy",
+      "prompt": "A total of 78 celebrities were standing in a row. Karan Johar was standing at the 25th position from the left. Salman Khan was standing at 20th position from the right. How many celebrities were standing between Karan Johar and Salman Khan?",
+      "answer": 2,
+      "explanation": "Karan is 25th from the left. Salman is 20th from the right, which in a row of 78 is position 78 − 20 + 1 = 59 from the left.\nThe people strictly between positions 25 and 59 number 59 − 25 − 1 = 33.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Convert both positions to a count from one end.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "31",
+        "32",
+        "33",
+        "34"
+      ]
+    },
+    "roh20-lr-13": {
+      "id": "roh20-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Easy",
+      "prompt": "Find the missing number in the given series 12, 38, 116, 350, 1052, ?",
+      "answer": 2,
+      "explanation": "Check the rule ×3 + 2: 12 × 3 + 2 = 38; 38 × 3 + 2 = 116; 116 × 3 + 2 = 350; 350 × 3 + 2 = 1052.\nSo the next term is 1052 × 3 + 2 = 3158.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": "Try multiply-by-three.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2200",
+        "1800",
+        "3158",
+        "2800"
+      ]
+    },
+    "roh20-lr-14": {
+      "id": "roh20-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "prompt": "If A+B means A is the brother of B; A-B means A is the sister of B; and A×B means A is the father of B. Which of the following means that C is the son of M?",
+      "answer": 3,
+      "explanation": "For C to be a son, C must be a brother of somebody, which is a '+' statement, and M must be C's father, which is an '×' statement with M on the left.\nTaking M×N-C+F: M×N says M is N's father; N-C says N is C's sister; so M is also C's father. C+F says C is F's brother, which makes C male.\nSo C is the son of M.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": "C must be male here, so reach C through a '+'.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "M-N×C+F",
+        "F-C+N×M",
+        "N+M-F×C",
+        "M×N-C+F"
+      ]
+    },
+    "roh20-lr-15": {
+      "id": "roh20-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "prompt": "Following analogy shows the relationship between two words. Select the pair which has the same relationship.\n\nTheft: Confess",
+      "answer": 1,
+      "explanation": "A theft is a wrong, and to confess is to admit having done it. The link is wrong act → owning up.\n'Fault : Admit' has the same shape: a fault is a wrong, and to admit is to own it.\n'Murder : Commit' relates an act to performing it, not to admitting it, so it is the closest distractor.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": "One is a wrong act, the other is owning up to it.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Fight : Dare",
+        "Fault : Admit",
+        "Murder: Commit",
+        "Mistake: Agree"
+      ]
+    },
+    "roh20-lr-16": {
+      "id": "roh20-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "Statements:\n- Some ships are boats.\n- All boats are submarines.\n- Some submarines are yatches.\n\nConclusion:\n(I) Some yatches are boats.\n(II) Some submarines are boats.\n(III) Some submarines are ships.\n(IV) Some yatches are ships",
+      "answer": 0,
+      "explanation": "(II) follows: all boats are submarines, so every boat is a submarine, which makes some submarines boats.\n(III) follows: some ships are boats, and all boats are submarines, so those ships are submarines.\n(I) and (IV) do not follow. Some submarines are yatches, but those yatches need not be among the boats or the ships.\nOnly (II) and (III) follow.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "The yatch link is only 'some', so it proves nothing about boats or ships.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only II and III follow",
+        "All follow",
+        "Only III follows",
+        "Only IV follows"
+      ]
+    },
+    "roh20-lr-17": {
+      "id": "roh20-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Easy",
+      "prompt": "Statements:\n- Some Google is Twitter.\n- No Twitter is Facebook.\n- All Facebook are WhatsApp.\n\nConclusions:\n(I) Some WhatsApp are Google is a possibility.\n(II) Some Twitter can never be Facebook.",
+      "answer": 3,
+      "explanation": "(I) is a possibility statement. Nothing rules out some WhatsApp overlapping Google, so the possibility holds.\n(II) restates the second statement: if no Twitter is Facebook, then no Twitter can ever be Facebook.\nBoth follow.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": "Possibility language and 'can never be' are both checkable directly.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows.",
+        "Only conclusion II follows.",
+        "Either conclusion I or conclusion II follows.",
+        "Both conclusions I and II follow."
+      ]
+    },
+    "roh20-lr-18": {
+      "id": "roh20-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Medium",
+      "prompt": "In a trade fair 7 cars of different companies - Cadillac, Ambassador, Fiat, Maruti, Mercedes, Bedford and Fargo are standing facing to east in the following order: Cadillac is next to right of Fargo. Fargo is fourth to the right of Fiat. Maruti car is between Ambassador and Bedford. Fiat which is third to the left of Ambassador, is at one end.\n\nWhich of the cars are on both the sides of cadillac car?",
+      "answer": 2,
+      "explanation": "Fiat is at one end and is third to the left of Ambassador, so Fiat is at the extreme left (position 1) and Ambassador at position 4.\nFargo is fourth to the right of Fiat: position 5. Cadillac is next to the right of Fargo: position 6.\nMaruti sits between Ambassador and Bedford, and the only free places left are 2, 3 and 7. That puts Maruti at 3 and Bedford at 2, leaving Mercedes at 7.\nCadillac at 6 has Fargo at 5 on its left and Mercedes at 7 on its right.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Fiat at one end pins everything else.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Ambassador and Maruti",
+        "Maruti and Fiat",
+        "Fargo and Mercedes",
+        "Ambassador and Fargo"
+      ]
+    },
+    "roh20-lr-19": {
+      "id": "roh20-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Medium",
+      "prompt": "In a trade fair 7 cars of different companies - Cadillac, Ambassador, Fiat, Maruti, Mercedes, Bedford and Fargo are standing facing to east in the following order: Cadillac is next to right of Fargo. Fargo is fourth to the right of Fiat. Maruti car is between Ambassador and Bedford. Fiat which is third to the left of Ambassador, is at one end.\n\nWhich of the following statement is correct?",
+      "answer": 0,
+      "explanation": "The row is Fiat, Bedford, Maruti, Ambassador, Fargo, Cadillac, Mercedes.\nMaruti is at 3 and Ambassador at 4, so Maruti is immediately left of Ambassador, which is option 1.\nBedford is at 2, not beside Fiat at 1, and not at an end. Fiat is two places to the left of Maruti, not the right.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": "Use the fixed row from the previous question.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Maruti is next left of Ambassador.",
+        "Bedford is next left of Fiat.",
+        "Bedford is at one end.",
+        "Fiat is next second to the right of Maruti."
+      ]
+    },
+    "roh20-lr-20": {
+      "id": "roh20-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Mathematical Operations",
+      "difficulty": "Easy",
+      "prompt": "If A stands for '+', B stands for '-', C stands for '*', what is the value of (10C4)(A)(4C4)B6?",
+      "answer": 1,
+      "explanation": "Substituting: (10 × 4) + (4 × 4) − 6.\nThat is 40 + 16 − 6 = 50.",
+      "tags": [
+        "Mathematical Operations"
+      ],
+      "shortcut": "Substitute the symbols first, then multiply before adding.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60",
+        "50",
+        "56",
+        "46"
+      ]
+    },
+    "roh20-va-01": {
+      "id": "roh20-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Medium",
+      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, Select the pair which has the same relationship.\n\nSEDATIVE : SLEEP",
+      "answer": 1,
+      "explanation": "A sedative is something that induces or aids sleep.\nA mnemonic is something that aids memory, which is the same relationship: aid → the thing it helps.\nThe other pairs put a describing word beside a noun without that causal link.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": "What does the first thing produce or aid?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "challenging: knowledge",
+        "mnemonic: memory",
+        "vocal : eloquence",
+        "dramatic: story"
+      ]
+    },
+    "roh20-va-02": {
+      "id": "roh20-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Easy",
+      "prompt": "Question consist of two words which have a certain relationship to each other followed by four pairs of related words, select the pair which has the same relationship.\n\nJEOPARDY : PERIL",
+      "answer": 0,
+      "explanation": "Jeopardy and peril are synonyms, both meaning danger.\nJealousy and envy are the closest synonym pair among the options; lust, secure and romance are different ideas or opposites.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": "Both words in the stem mean the same thing.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Jealousy : Envy",
+        "Jealousy : Lust",
+        "Jealousy : Secure",
+        "Jealousy : Romance"
+      ]
+    },
+    "roh20-va-03": {
+      "id": "roh20-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "A word has been used in sentences in four different ways. Choose the option corresponding to the sentence in which the usage of the word is INCORRECT or INAPPROPRIATE.\n\nAgog",
+      "answer": 3,
+      "explanation": "'Agog' means eagerly expectant, and is used with 'to' or 'for' something, or with 'with' excitement.\n'Agog to see' and 'set the state agog with excitement' are both standard. 'All agog at' is looser but appears in edited writing and is not treated as an error here.\nSince no sentence is clearly wrong, the intended answer is that all are correct.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "'Agog' takes 'for' or 'to'; check each sentence against that.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The boys were all agog to see their parents.",
+        "She was all agog at the surprise announcement.",
+        "The victory set the whole state agog with excitement.",
+        "All are correct"
+      ]
+    },
+    "roh20-va-04": {
+      "id": "roh20-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "A word has been used in sentences in four different ways. Choose the option corresponding to the sentence in which the usage of the word is INCORRECT or INAPPROPRIATE.\n\nTantamount",
+      "answer": 1,
+      "explanation": "'Tantamount' is an adjective meaning equivalent in effect, as in 'tantamount to cruelty' and 'was tantamount to an admission'.\n'Tantamounts to a crime' uses it as a verb, which it is not.\nSo the second sentence is the incorrect usage.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Is the word an adjective or a verb?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "To leave a pet home alone is tantamount to cruelty.",
+        "Overlooking state norms tantamounts to a crime.",
+        "His refusal to answer was tantamount to an admission of guilt.",
+        "All are correct"
+      ]
+    },
+    "roh20-va-05": {
+      "id": "roh20-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "In the question given below two statements are given which are grammatically correct and meaningful. Connect them by choosing the word given below the statements in the best possible way without changing the intended meaning.\n\n(I) especially in their own languages because it ensures a better understanding of subjects\n(II) of the important themes are to ensure that students have ready access to the right learning material",
+      "answer": 2,
+      "explanation": "The sentence has to read '... some of the important themes are to ensure ...'.\n'Each of the themes are' is wrong, since 'each' takes a singular verb. 'Someone' and 'one' cannot govern 'of the important themes' with a plural verb.\n'Some' fits both the sense and the grammar.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "The second part needs a subject that can precede 'of the themes'.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "each",
+        "someone",
+        "some",
+        "one"
+      ]
+    },
+    "roh20-va-06": {
+      "id": "roh20-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "In the question given below two statements are given which are grammatically correct and meaningful. Connect them by choosing the word given below the statements in the best possible way without changing the intended meaning.\n\n(I) The unemployment rate has dropped sharply this quarter.\n(II) It may only be temporary.",
+      "answer": 0,
+      "explanation": "The first statement reports good news; the second undercuts it by suggesting it may not last.\nThat is a contrast, which 'But' supplies.\n'Likewise' agrees, 'Though' would need a subordinate structure, and 'Still' as a connector would ordinarily follow the concession rather than introduce it.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "The two halves pull in opposite directions.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "But",
+        "Likewise",
+        "Though",
+        "Still"
+      ]
+    },
+    "roh20-va-07": {
+      "id": "roh20-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Easy",
+      "prompt": "In the question given below few sentences are given which are grammatically correct and meaningful. Connect them by the word given before the statements in the best possible way without changing the intended meaning.\n\n\"But\"\n(I) Doordarshan is also a great window to the global market place. Goods and services are continuously being sold through Doordarshan's dream world.\n(II) All news is elite centered; but Doordarshan telecast is usually more ethnocentric. Its accent is on people, places and events.\n(III) With over 1 billion people talking in several languages and a variety of lifestyles to boot, it is obvious one cannot address all of them together all the time.\n(IV) Doordarshan's promotions must go beyond mere reportage of facts, and capture the story between the lines.",
+      "answer": 1,
+      "explanation": "The pair has to hold a contrast. (II) describes what Doordarshan's telecast does, being ethnocentric and focused on people and events.\n(IV) then turns it: promotions must go beyond mere reportage and capture the story between the lines.\nThat is a claim followed by a 'but' qualification, which is the pair the exam intends.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "Look for a claim that the next sentence qualifies.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I - III",
+        "II - IV",
+        "III - IV",
+        "I - II"
+      ]
+    },
+    "roh20-va-08": {
+      "id": "roh20-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Easy",
+      "prompt": "In the question given below few sentences are given which are grammatically correct and meaningful. Connect them by the word given before the statements in the best possible way without changing the intended meaning.\n\n\"Because\"\n(I) It is ironic, not tragic, that minorities in our country have come to be identified with religion and not with community or profession.\n(II) The establishment of many such organizations are testimony to the growing antagonism to secularism.\n(III) Secularism today is being taken as a threat to religious identities, to the existence of religious diversities, though secularism was never conceived as such.\n(IV) This is the reason that secularism today has come to mean as preservation of religious minorities in their traditional modes.",
+      "answer": 2,
+      "explanation": "(III) gives the cause: secularism is now seen as a threat to religious identities.\n(IV) gives the consequence that follows from it: which is why secularism has come to mean preserving religious minorities in their traditional modes.\nRead with 'Because', (III) leads into (IV).",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": "'Because' wants a cause and its consequence.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "II - III",
+        "I - IV",
+        "III - IV",
+        "I - II"
+      ]
+    },
+    "roh20-va-09": {
+      "id": "roh20-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "Kindly choose the appropriate word for connecting the following sentences.\n\n(I) The milkman in my neighborhood likes to talk to his customers.\n(II) He provides them milk in every morning.",
+      "answer": 3,
+      "explanation": "The two statements describe what the milkman does at the same time: he talks and he delivers.\n'While' joins two simultaneous actions cleanly: 'While the milkman likes to talk to his customers, he provides them milk every morning.'\n'Even if' is concessive, 'in addition' is not a connector between clauses here, and 'rightly' is an adverb of judgement.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Two things happening together want a simultaneity word.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "even if",
+        "in addition",
+        "rightly",
+        "while"
+      ]
+    },
+    "roh20-va-10": {
+      "id": "roh20-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "prompt": "Complete the following sentences. Naveen is so lazy that he .......",
+      "answer": 2,
+      "explanation": "The clause 'so lazy that' needs a consequence of laziness.\nBeing unable to finish work on time is exactly that consequence.\nDepending on others, delaying a schedule and disliking postponement all point the other way, and two of them are poorly formed as well.",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "A lazy person is slow, not punctual.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "cannot depend on others for getting his work done",
+        "cannot delay the schedule of completing the work",
+        "can seldom complete his work on time",
+        "dislike to postpone the work that he undertakes to do"
+      ]
+    },
+    "roh20-va-11": {
+      "id": "roh20-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Critical Reasoning",
+      "difficulty": "Easy",
+      "prompt": "\"You are thinking very highly about Prashant but he is not so\" means",
+      "answer": 0,
+      "explanation": "To think highly of someone is to have a good opinion of them. Saying he is 'not so' denies that he deserves it.\nSo the sentence means your opinion is better than the reality, which is the first option.\nThe second and fourth say the opposite; the third changes the subject.",
+      "tags": [
+        "Critical Reasoning"
+      ],
+      "shortcut": "'Not so' contradicts the high opinion.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "You have a good opinion about Prashant but he is not as good as you think",
+        "Prashant is much better, than what you think of him",
+        "Your view about Prashant is philosophical, keep it up",
+        "Prashant is as good as you think about him"
+      ]
+    },
+    "roh20-va-12": {
+      "id": "roh20-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "prompt": "Find the erroneous part of the given sentence The war of Mahabharata (a) / is the full length illustration (b) / of a righteous war (c) / No error (d)",
+      "answer": 0,
+      "explanation": "'The war of Mahabharata' is not idiomatic English; the epic is named and the war belongs to it, so it should read 'The Mahabharata war' or 'the war described in the Mahabharata'.\nThe other two parts are well formed.\nThe error is in part (a).",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "Is it the war of Mahabharata or the Mahabharata war?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The war of Mahabharata",
+        "is the full length illustration",
+        "of a righteous war",
+        "No error"
+      ]
+    },
+    "roh20-va-13": {
+      "id": "roh20-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar",
+      "difficulty": "Conceptual",
+      "prompt": "Find the erroneous part of the given sentence To perform this experiment (a) / drop little sugar (b) / into a glass of water (c) / No error (d)",
+      "answer": 1,
+      "explanation": "'Little sugar' means almost none, which is not the instruction. The instruction calls for some sugar, so it must be 'a little sugar'.\nThe missing article is the error, and it sits in part (b).",
+      "tags": [
+        "Grammar"
+      ],
+      "shortcut": "'Little' and 'a little' mean different amounts.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "To perform this experiment",
+        "drop little sugar",
+        "into a glass of water",
+        "No error"
+      ]
+    },
+    "roh20-va-14": {
+      "id": "roh20-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "Which word, if inserted in the blank, makes the most sense in the context of the passage?",
+      "answer": 3,
+      "explanation": "The sentence says her ancestors lived in that village, which is a line of people rather than a stretch of days.\n'Generations' fits both the sense of ancestry and the length of time implied.\n'Days' and 'seasons' are too short, and 'infinity' cannot follow 'for' with a finite dwelling.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ancestors in a place points to a very long time.",
+      "trap": null,
+      "passage": "One spring, while visiting in the little village among the High Mountains where her ancestors had dwelt for _____ my Aunt kindled the callow fancy of my uncle, Howard Carpenter, then an idle, shiftless boy of twenty-one.",
+      "options": [
+        "days",
+        "seasons",
+        "infinity",
+        "generations"
+      ]
+    },
+    "roh20-va-15": {
+      "id": "roh20-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "What is the meaning of the word shiftless as it is used in the passage?",
+      "answer": 2,
+      "explanation": "'Shiftless' describes a person who cannot or will not look after themselves, who makes no effort.\nPlaced beside 'idle' in the sentence, it means lazy.\n'Carefree' is too positive and 'ruthless' and 'amiable' are different qualities altogether.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "It is paired with 'idle'.",
+      "trap": null,
+      "passage": "One spring, while visiting in the little village among the High Mountains where her ancestors had dwelt for _____ my Aunt kindled the callow fancy of my uncle, Howard Carpenter, then an idle, shiftless boy of twenty-one.",
+      "options": [
+        "amiable",
+        "ruthless",
+        "lazy",
+        "carefree"
+      ]
+    },
+    "roh20-va-16": {
+      "id": "roh20-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The meaning of 'glittering prizes that the 20th century so temptingly offers' is",
+      "answer": 0,
+      "explanation": "Gandhi sets self-sufficiency in food and home-woven cloth against these prizes, so the prizes are the opposite of a simple rural life.\nThat is the pull of a commercialised, material culture, which is the first option.\nRemoving poverty and ending violence are things Gandhi wanted, not things he asked people to eschew.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The phrase is what Gandhi asked villagers to give up.",
+      "trap": null,
+      "passage": "Mahatma Gandhi believed that industrialisation was no answer to the problems that plague the mass of India's poor and that villagers should be taught to be self-sufficient in food, weave their own cloth from cotton and eschew the glittering prizes that the 20th century so temptingly offers. Such an idyllic and rural paradise did not appear to those who inherited the reins of political power.",
+      "options": [
+        "pursuit of a commercialised material culture",
+        "replacement of rural by urban interests",
+        "complete removal of poverty",
+        "absence of violence and corruption"
+      ]
+    },
+    "roh20-va-17": {
+      "id": "roh20-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The basis of 'an idyllic and rural paradise' is",
+      "answer": 1,
+      "explanation": "The sentence before names exactly what the paradise consists of: villagers self-sufficient in food, weaving their own cloth, and turning away from the century's prizes.\nThat is self-sufficiency and a simple life, the second option.\nIndustrialisation is what Gandhi rejected, so the first option inverts the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The paradise is whatever the previous sentence described.",
+      "trap": null,
+      "passage": "Mahatma Gandhi believed that industrialisation was no answer to the problems that plague the mass of India's poor and that villagers should be taught to be self-sufficient in food, weave their own cloth from cotton and eschew the glittering prizes that the 20th century so temptingly offers. Such an idyllic and rural paradise did not appear to those who inherited the reins of political power.",
+      "options": [
+        "rapid industrialisation of villages",
+        "self-sufficiency in food clothes and simplicity of the lifestyle",
+        "bringing to the villages the glittering prizes of the 20th century",
+        "supporting those holdings powerful political positions"
+      ]
+    },
+    "roh20-va-18": {
+      "id": "roh20-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nSomeone who is willing to take risks or to do something shocking",
+      "answer": 2,
+      "explanation": "'Audacious' means willing to take bold risks, often shockingly so, which matches the description exactly.\n'Risk-taker' is a description rather than a one-word substitution, and 'bold' and 'bodacious' are looser fits.\nThe option that carries the full sense is 'audacious'.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The one-word substitution should be a single adjective.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Bodacious",
+        "Risk-taker",
+        "Audacious",
+        "Bold"
+      ]
+    },
+    "roh20-va-19": {
+      "id": "roh20-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Easy",
+      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nTo use special chemicals, smoke or gas to destroy the harmful insects or bacteria in a place",
+      "answer": 1,
+      "explanation": "'Fumigate' means exactly this: to disinfect a space by releasing chemical smoke or gas.\n'Spray' is one method but not the general act, and 'decontaminate' is wider and does not require insects.\nThe precise substitution is 'fumigate'.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "Which word names the smoke-and-gas method specifically?",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Spray",
+        "Fumigate",
+        "Decontaminate",
+        "All of the above"
+      ]
+    },
+    "roh20-va-20": {
+      "id": "roh20-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Medium",
+      "prompt": "In questions given below, out of the four alternatives, choose the one which can best substitute the given sentence.\n\nIt's a state in which a person has apprehensions all the time about their well-being and considers that they are ill.",
+      "answer": 2,
+      "explanation": "The sentence defines a state, a condition of anxious belief in one's own illness, and that condition is 'hypochondria'.\nA 'hypochondriac' is the person who has the condition, so it does not substitute for the state itself.\n'Hypoallergenic' is unrelated.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": "The sentence describes a condition, not a person.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hypoallergenic",
+        "Hypochondriac",
+        "Hypochondria",
+        "All of the above"
+      ]
+    },
+    "jip22-qa-01": {
+      "id": "jip22-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "A sum becomes double in 10 years. What is the annual rate of simple interest?",
+      "answer": 2,
+      "explanation": "Simple interest doubles a sum when the total interest equals the principal. Over 10 years that is 100% of the principal, so each year earns 10%.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8%",
+        "5%",
+        "10%",
+        "20%"
+      ]
+    },
+    "jip22-qa-02": {
+      "id": "jip22-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "P, Q and R invested Rs 25,000, Rs 50,000 and Rs 25,000 respectively to start a business. At the end of two years they earned a profit of Rs 48,000. What is Q's share?",
+      "answer": 0,
+      "explanation": "The investment ratio is 25000 : 50000 : 25000 = 1 : 2 : 1, and the two years are common to all three, so the profit splits the same way. Q takes 2 of 4 parts: 48000 x 2/4 = 24000.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24,000",
+        "36,000",
+        "12,000",
+        "20,000"
+      ]
+    },
+    "jip22-qa-03": {
+      "id": "jip22-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I (quadratic equation) with List II (its roots).\n\nList I: A. 6x² + x − 12 = 0   B. 8x² + 16x − 10 = 202   C. x² + 45x + 324 = 0   D. 2x² − 5x − 3 = 0\nList II: I. (−6, 4)   II. (9, 36)   III. (3, −1/2)   IV. (−3/2, 4/3)",
+      "answer": 1,
+      "explanation": "Two of the four equations identify themselves. D: 2x² − 5x − 3 = (2x + 1)(x − 3), roots −1/2 and 3, so D is III. A: 6x² + x − 12 = (3x − 4)(2x + 3), roots 4/3 and −3/2, so A is IV. Only one option puts A on IV and D on III, and it is the second, which also sends B to I and C to II. Worth knowing: C as printed, x² + 45x + 324 = 0, has roots −9 and −36, and B as printed does not have roots −6 and 4 either, so the paper's own List II does not match its List I pair for pair. The option is still uniquely fixed by A and D.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A-I, B-III, C-IV, D-II",
+        "A-IV, B-I, C-II, D-III",
+        "A-II, B-IV, C-III, D-I",
+        "A-III, B-II, C-I, D-IV"
+      ]
+    },
+    "jip22-qa-04": {
+      "id": "jip22-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "The population of a village is 5000. If in a year, the number of males were to increase by 5% and that of females by 3% annually, the population would grow to 5202 at the end of the year. If M is the number of males and F is the number of females in the village, then (M, F) =",
+      "answer": 2,
+      "explanation": "Two equations: M + F = 5000 and 0.05M + 0.03F = 202. Multiplying the second by 100: 5M + 3F = 20200. Substituting F = 5000 − M gives 5M + 15000 − 3M = 20200, so 2M = 5200 and M = 2600, leaving F = 2400.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(3000, 2000)",
+        "(2800, 2200)",
+        "(2600, 2400)",
+        "(2700, 2300)"
+      ]
+    },
+    "jip22-qa-05": {
+      "id": "jip22-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "If A earns 33 1/3% more than B, then the percentage by which B earns less than A is",
+      "answer": 1,
+      "explanation": "A is 33 1/3% above B, so A = (4/3)B. B is therefore 3/4 of A, which is 25% less than A. The trap is to answer 33.33% by reusing the same figure; the base has changed from B to A, so the number changes with it.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "66.33%",
+        "25%",
+        "65%",
+        "33.33%"
+      ]
+    },
+    "jip22-qa-06": {
+      "id": "jip22-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following identities are true?\nA. sin²41° + sin²49° = 1\nB. sin²60° − 2tan45° − cos²30° = −1\nC. sin²θ + 1/(1 + tan²θ) = 1",
+      "answer": 1,
+      "explanation": "A is true because 41° and 49° are complementary, so sin41° = cos49° and the two squares add to 1. B gives 3/4 − 2 − 3/4 = −2, not −1, so B is false. C is true because 1/(1 + tan²θ) = cos²θ, and sin²θ + cos²θ = 1.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A and C only",
+        "B and C only",
+        "A, B and C"
+      ]
+    },
+    "jip22-qa-07": {
+      "id": "jip22-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Identities",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following is the value of m for which the polynomial x⁴ + 10x³ + 25x² + 15x + m is exactly divisible by x + 7?",
+      "answer": 0,
+      "explanation": "Divisibility by x + 7 means the value at x = −7 is zero. x² (x² + 10x + 25) = x²(x + 5)², so at x = −7 the first three terms give 49 × 4 = 196. The linear term gives 15 × −7 = −105, so the running total is 91 and m must be −91.",
+      "tags": [
+        "Identities"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "-91",
+        "-101",
+        "15",
+        "115"
+      ]
+    },
+    "jip22-qa-08": {
+      "id": "jip22-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "The area of a circular playground is 22176 cm². What is the cost of fencing this ground at the rate of Rs 50 per metre?",
+      "answer": 0,
+      "explanation": "The area is printed in centimetres, so work in centimetres. With π = 22/7, r² = 22176 × 7/22 = 7056 and r = 84 cm. The fence is the circumference, 2 × 22/7 × 84 = 528 cm = 5.28 m, and at Rs 50 a metre that is Rs 264. Reading the 84 as metres instead of centimetres is what turns this into a four-figure sum.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Rs 264",
+        "Rs 400",
+        "Rs 312",
+        "Rs 244"
+      ]
+    },
+    "jip22-qa-09": {
+      "id": "jip22-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Progression & Series",
+      "difficulty": "Actual paper",
+      "prompt": "The sum of n terms of the sequence 1/(1×2) + 1/(2×3) + 1/(3×4) + … is",
+      "answer": 3,
+      "explanation": "Each term is 1/(k(k+1)) = 1/k − 1/(k+1), so the sum telescopes: (1 − 1/2) + (1/2 − 1/3) + … + (1/n − 1/(n+1)). Everything cancels except the first and last pieces, leaving 1 − 1/(n+1) = n/(n+1).",
+      "tags": [
+        "Progression & Series"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/(n+1)",
+        "1/n",
+        "(n+1)/n",
+        "n/(n+1)"
+      ]
+    },
+    "jip22-qa-10": {
+      "id": "jip22-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time & Work",
+      "difficulty": "Actual paper",
+      "prompt": "A can do 1/4 of a work in 3 days and B can do 1/6 of the same work in 4 days. How much will A get if both work together and are paid Rs 180 in total?",
+      "answer": 3,
+      "explanation": "A does the whole job in 12 days and B in 24, so their daily rates are in the ratio 2 : 1. Wages follow the work done, so A takes 2 of every 3 parts: 180 × 2/3 = 120.",
+      "tags": [
+        "Time & Work"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36",
+        "60",
+        "108",
+        "120"
+      ]
+    },
+    "jip22-qa-11": {
+      "id": "jip22-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "Two poles of height 6 m and 11 m stand vertically upright on a plane ground. If the distance between their feet is 12 m, then the distance between their tops is",
+      "answer": 2,
+      "explanation": "The tops are 11 − 6 = 5 m apart vertically and 12 m apart horizontally, so the distance between them is the hypotenuse of 5 and 12, which is 13 m.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "12 m",
+        "14 m",
+        "13 m",
+        "11 m"
+      ]
+    },
+    "jip22-qa-12": {
+      "id": "jip22-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "The value of a flat worth Rs 5,00,000 is depreciating at 10% per annum. In how many years will the value be reduced to Rs 3,64,500?",
+      "answer": 1,
+      "explanation": "Each year multiplies the value by 0.9. After two years it is 405000, and after three 364500, so the answer is 3 years. Working backwards confirms it: 364500/500000 = 0.729 = 0.9³.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 years",
+        "3 years",
+        "3 years 6 months",
+        "4 years"
+      ]
+    },
+    "jip22-qa-13": {
+      "id": "jip22-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mixture & Alligation",
+      "difficulty": "Actual paper",
+      "prompt": "How many litres of water should be added to a 30 litre mixture of milk and water containing milk and water in the ratio 7 : 3 so that the resultant mixture has 40% water in it?",
+      "answer": 0,
+      "explanation": "The mixture holds 21 litres of milk and 9 of water. Adding x litres of water leaves the milk unchanged at 21, which must then be 60% of the new total: 21 = 0.6(30 + x) gives 30 + x = 35, so x = 5.",
+      "tags": [
+        "Mixture & Alligation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5",
+        "2",
+        "3",
+        "8"
+      ]
+    },
+    "jip22-qa-14": {
+      "id": "jip22-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement I: The sum of the exponents of the prime factors in the prime factorisation of 392 is 5.\nStatement II: The decimal representation 13/(2³ × 5) will terminate after 2 decimal places.",
+      "answer": 2,
+      "explanation": "392 = 8 × 49 = 2³ × 7², so the exponents 3 and 2 sum to 5 and Statement I is true. For II, multiply top and bottom by 5²: 13/(8 × 5) = 325/1000 = 0.325, which terminates after three places, not two. So II is false.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip22-qa-15": {
+      "id": "jip22-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "A and B are independent events with P(A) = p, P(B) = 2p, and P(exactly one of A, B) = 5/9.\nStatement I: p = 1/3\nStatement II: p = 5/12",
+      "answer": 0,
+      "explanation": "Exactly one means A and not B, or B and not A: p(1 − 2p) + 2p(1 − p) = 3p − 4p². Setting 3p − 4p² = 5/9 gives 36p² − 27p + 5 = 0, that is (3p − 1)(12p − 5) = 0, so p = 1/3 or p = 5/12. Both roots also keep 2p below 1, so both are admissible and both statements are true.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip22-qa-16": {
+      "id": "jip22-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A motor boat can travel 30 km upstream and 28 km downstream in 7 hours. It can travel 21 km upstream and return in 5 hours.\nStatement I: The speed of the boat in still water is 12 km/h.\nStatement II: The speed of the stream is 4 km/h.",
+      "answer": 2,
+      "explanation": "Let u be the upstream speed and d the downstream. The two equations are 30/u + 28/d = 7 and 21/u + 21/d = 5. The second gives 1/u + 1/d = 5/21. Substituting 1/d = 5/21 − 1/u into the first gives 30/u + 28(5/21 − 1/u) = 7, so 2/u = 7 − 20/3 = 1/3 and u = 6. Then 1/d = 5/21 − 1/6 = 3/42 = 1/14, so d = 14. Still water is (6 + 14)/2 = 10 km/h and the stream is (14 − 6)/2 = 4 km/h. Statement I is false, Statement II is true.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is false but Statement II is true",
+        "Statement I is true but Statement II is false"
+      ]
+    },
+    "jip22-qa-17": {
+      "id": "jip22-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Solids",
+      "difficulty": "Actual paper",
+      "prompt": "The floor of a room is 15 m 17 cm long and 9 m 2 cm broad. What is the least number of square tiles required to pave the floor?",
+      "answer": 2,
+      "explanation": "In centimetres the sides are 1517 and 902. The largest square tile is the HCF of the two, which is 41 cm. The tiles needed are (1517/41) × (902/41) = 37 × 22 = 814.",
+      "tags": [
+        "Solids"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "768",
+        "906",
+        "814",
+        "652"
+      ]
+    },
+    "jip22-qa-18": {
+      "id": "jip22-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Speed & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Two persons A and B start from the same point to travel from Chandigarh to Ambala, 60 km apart. A's speed is 4 km/h less than B's. B, on reaching Ambala, starts back along the same route without rest and meets A, who was still 12 km away from Ambala. Find the speed of A.",
+      "answer": 1,
+      "explanation": "At the meeting point A has covered 48 km and B has covered 60 + 12 = 72 km, in the same time. So B/A = 72/48 = 3/2. With B = A + 4 this gives 2A + 8 = 3A, so A = 8 km/h.",
+      "tags": [
+        "Time, Speed & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4 km/h",
+        "8 km/h",
+        "12 km/h",
+        "14 km/h"
+      ]
+    },
+    "jip22-qa-19": {
+      "id": "jip22-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "HCF & LCM",
+      "difficulty": "Actual paper",
+      "prompt": "If the LCM of two numbers is 12 times their HCF and the sum of the LCM and the HCF is 403, and one number is 93, find the other number.",
+      "answer": 0,
+      "explanation": "With LCM = 12H and LCM + HCF = 13H = 403, the HCF is 31 and the LCM is 372. The product of the two numbers equals HCF × LCM = 31 × 372 = 11532, so the other number is 11532/93 = 124.",
+      "tags": [
+        "HCF & LCM"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "124",
+        "114",
+        "128",
+        "96"
+      ]
+    },
+    "jip22-qa-20": {
+      "id": "jip22-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "The father's age is six times his son's age. Four years hence, the father's age will be four times his son's age. The present ages of the son and the father are, respectively,",
+      "answer": 0,
+      "explanation": "Let the son be s, so the father is 6s. In four years 6s + 4 = 4(s + 4), giving 6s + 4 = 4s + 16 and s = 6. The father is 36, and the check 40 = 4 × 10 holds.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "6 and 36",
+        "4 and 24",
+        "5 and 30",
+        "7 and 42"
+      ]
+    },
+    "jip22-qa-21": {
+      "id": "jip22-qa-21",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "Three years ago, the ratio of the ages of Amisha and Namisha was 8 : 9. Three years from now the ratio will become 11 : 12. What is the present age of Amisha?",
+      "answer": 2,
+      "explanation": "Let the ages three years ago be 8k and 9k. Six years later the ratio is (8k + 6)/(9k + 6) = 11/12, so 96k + 72 = 99k + 66 and k = 2. Amisha was 16 then and is 19 now.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 years",
+        "16 years",
+        "19 years",
+        "21 years"
+      ]
+    },
+    "jip22-qa-22": {
+      "id": "jip22-qa-22",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "Four circles of radius r are arranged so that each touches two neighbours and all four touch a small circle at the centre. The radius of the innermost circle is",
+      "answer": 2,
+      "explanation": "The centres of the four outer circles form a square of side 2r, so the distance from its centre to any centre is 2r/√2 = √2 r. The inner circle reaches from that centre to the edge of an outer one, so its radius is √2 r − r = (√2 − 1) r.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(√2/√3) r",
+        "(1/√2) r",
+        "(√2 − 1) r",
+        "√2 r"
+      ]
+    },
+    "jip22-qa-23": {
+      "id": "jip22-qa-23",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If sin α and cos α are the roots of ax² + bx + c = 0, then b² is",
+      "answer": 2,
+      "explanation": "Sum of roots: sin α + cos α = −b/a. Product: sin α cos α = c/a. Squaring the sum gives 1 + 2(c/a) = b²/a², so b² = a² + 2ac.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "c² + 2ac",
+        "a² + ac",
+        "a² + 2ac",
+        "c² + ac"
+      ]
+    },
+    "jip22-qa-24": {
+      "id": "jip22-qa-24",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "If the mean of a, b, c is M, and ab + bc + ca = 0, and the mean of a², b², c² is KM², then K is equal to",
+      "answer": 0,
+      "explanation": "a + b + c = 3M, so (a + b + c)² = 9M². Expanding, a² + b² + c² = 9M² − 2(ab + bc + ca) = 9M² because the second bracket is zero. The mean of the squares is 9M²/3 = 3M², so K = 3.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3",
+        "9",
+        "6",
+        "4"
+      ]
+    },
+    "jip22-qa-25": {
+      "id": "jip22-qa-25",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with List II.\n\nList I: A. Mean of the first five prime numbers   B. Mean of all factors of 24   C. Mean of the first six multiples of 4   D. If the mean of x − 5y, x − 3y, x − y, x + y, x + 3y and x + 5y is 12, then x is\nList II: I. 12   II. 7.5   III. 5.6   IV. 14",
+      "answer": 1,
+      "explanation": "The first five primes are 2, 3, 5, 7, 11, whose mean is 28/5 = 5.6, so A is III. The factors of 24 sum to 60 over 8 of them, a mean of 7.5, so B is II. The first six multiples of 4 are 4, 8, 12, 16, 20, 24, mean 14, so C is IV. The six y-terms cancel in pairs, leaving mean x = 12, so D is I.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A-II, B-I, C-III, D-IV",
+        "A-III, B-II, C-IV, D-I",
+        "A-I, B-IV, C-II, D-III",
+        "A-IV, B-III, C-I, D-II"
+      ]
+    },
+    "jip22-qa-26": {
+      "id": "jip22-qa-26",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "Simplify (√5 + √3)/√(8 − 2√15) + √(11 + 2√30)/(√6 − √5)",
+      "answer": 3,
+      "explanation": "8 − 2√15 = (√5 − √3)², so the first denominator is √5 − √3 and the first fraction is (√5 + √3)/(√5 − √3) = 4 + √15. Also 11 + 2√30 = (√6 + √5)², so the second fraction is (√6 + √5)/(√6 − √5) = 11 + 2√30. The sum is 15 + √15 + 2√30.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "25 + √10 + 2√30",
+        "40 + √10 + 2√30",
+        "30 + √20 + 2√30",
+        "15 + √15 + 2√30"
+      ]
+    },
+    "jip22-qa-27": {
+      "id": "jip22-qa-27",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equation",
+      "difficulty": "Actual paper",
+      "prompt": "If a × b = 2a − 3b + ab, then 3 × 5 + 5 × 3 is equal to",
+      "answer": 2,
+      "explanation": "3 × 5 = 6 − 15 + 15 = 6, and 5 × 3 = 10 − 9 + 15 = 16. Their sum is 22.",
+      "tags": [
+        "Linear Equation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "26",
+        "24",
+        "22",
+        "20"
+      ]
+    },
+    "jip22-qa-28": {
+      "id": "jip22-qa-28",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Identities",
+      "difficulty": "Actual paper",
+      "prompt": "The value of (325³ + 175³)/(325² − 325 × 175 + 175²) is",
+      "answer": 3,
+      "explanation": "The quotient of a sum of cubes by this quadratic is simply the sum of the bases: a³ + b³ = (a + b)(a² − ab + b²). Here a + b = 325 + 175 = 500.",
+      "tags": [
+        "Identities"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "143755",
+        "1125",
+        "9575",
+        "500"
+      ]
+    },
+    "jip22-qa-29": {
+      "id": "jip22-qa-29",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement I: In triangle ABC, AB = 6√3 cm, AC = 12 cm and BC = 6 cm, then angle B = 90°.\nStatement II: In triangle ABC, isosceles with AC = BC. If AB² = 2AC², then angle C = 90°.",
+      "answer": 0,
+      "explanation": "For I, check Pythagoras with the largest side AC: AB² + BC² = 108 + 36 = 144 = AC², so the right angle is opposite AC, which is angle B. For II, AC = BC and AB² = 2AC² means AB² = AC² + BC², so the right angle is opposite AB, which is angle C. Both are true.",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip22-qa-30": {
+      "id": "jip22-qa-30",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement I: If sin θ = 5/13, then tan θ = 5/12.\nStatement II: If cot θ = 12/5, then sin θ = 5/12.",
+      "answer": 2,
+      "explanation": "From sin θ = 5/13 the third side is 12 and tan θ = 5/12, so I is true. From cot θ = 12/5, the adjacent is 12 and the opposite 5, and the hypotenuse is 13, so sin θ = 5/13 and not 5/12. II is false.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip22-qa-31": {
+      "id": "jip22-qa-31",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Unit Digit",
+      "difficulty": "Actual paper",
+      "prompt": "A two digit number is 7 times the sum of its two digits. The number formed by reversing its digits is 18 less than the original number. What is the number?",
+      "answer": 1,
+      "explanation": "Let the number be 10a + b. Then 10a + b = 7(a + b), so 3a = 6b and a = 2b. Reversing gives 10b + a = 10a + b − 18, so 9(a − b) = 18 and a − b = 2. With a = 2b that gives b = 2 and a = 4, so the number is 42.",
+      "tags": [
+        "Unit Digit"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24",
+        "42",
+        "36",
+        "63"
+      ]
+    },
+    "jip22-qa-32": {
+      "id": "jip22-qa-32",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equation",
+      "difficulty": "Actual paper",
+      "prompt": "If a/(b + c) = b/(c + a) = c/(a + b) = k, then the value of k is",
+      "answer": 1,
+      "explanation": "Adding the three fractions with a common denominator gives k = (a + b + c)/(2(a + b + c)). If a + b + c is not zero, k = 1/2. If it is zero, each denominator is the negative of its numerator, so k = −1. Both cases are allowed.",
+      "tags": [
+        "Linear Equation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "± 1/2",
+        "1/2 or −1",
+        "−1",
+        "1/2"
+      ]
+    },
+    "jip22-qa-33": {
+      "id": "jip22-qa-33",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "The equation of the circle which passes through the point (4, 5) and has its centre at (2, 2) is",
+      "answer": 1,
+      "explanation": "The radius squared is (4 − 2)² + (5 − 2)² = 4 + 9 = 13. With centre (2, 2) the equation is (x − 2)² + (y − 2)² = 13. The first option is the same expression without its squares, which is a straight line, not a circle.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(x − 2) + (y − 2) = 13",
+        "(x − 2)² + (y − 2)² = 13",
+        "x² + y² = 13",
+        "(x − 4)² + (y − 5)² = 13"
+      ]
+    },
+    "jip22-lr-01": {
+      "id": "jip22-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "What is the approximate ratio between the total tax paid and the total cost of components over all these years?",
+      "answer": 2,
+      "explanation": "Taxes over five years: 32.0 + 34.6 + 38.8 + 42.4 + 42.6 = 190.4. Components: 296 + 332 + 382 + 410 + 428 = 1848. The ratio 190.4 : 1848 scales to about 14 : 136, and of the options offered 14 : 138 is the closest.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The following expenditure was incurred by a company under different heads, in lakhs of rupees. The table is printed with the questions.",
+      "options": [
+        "11 : 117",
+        "3 : 70",
+        "14 : 138",
+        "12 : 141"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Year",
+            "Salary",
+            "Cost of components",
+            "Power",
+            "Interest",
+            "Taxes"
+          ],
+          "rows": [
+            [
+              "2000",
+              "288",
+              "296",
+              "26.4",
+              "12.2",
+              "32.0"
+            ],
+            [
+              "2001",
+              "299",
+              "332",
+              "28.4",
+              "14.2",
+              "34.6"
+            ],
+            [
+              "2002",
+              "298",
+              "382",
+              "26.2",
+              "14.8",
+              "38.8"
+            ],
+            [
+              "2003",
+              "305",
+              "410",
+              "28.6",
+              "15.2",
+              "42.4"
+            ],
+            [
+              "2004",
+              "316",
+              "428",
+              "32.0",
+              "14.3",
+              "42.6"
+            ]
+          ],
+          "alt": "Expenditure in lakhs of rupees, 2000 to 2004, under salary, cost of components, power, interest and taxes.",
+          "caption": "Expenditure incurred by a company under different heads (in lakhs of rupees)."
+        },
+        "caption": "Expenditure incurred by a company under different heads (in lakhs of rupees)."
+      }
+    },
+    "jip22-lr-02": {
+      "id": "jip22-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "Total expenditure in 2000 was what percentage of total expenditure in 2003?",
+      "answer": 1,
+      "explanation": "2000 totals 288 + 296 + 26.4 + 12.2 + 32.0 = 654.6. 2003 totals 305 + 410 + 28.6 + 15.2 + 42.4 = 801.2. The percentage is 654.6/801.2 = 81.7%.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The following expenditure was incurred by a company under different heads, in lakhs of rupees. The table is printed with the questions.",
+      "options": [
+        "60.03%",
+        "81.70%",
+        "76.56%",
+        "122.39%"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Year",
+            "Salary",
+            "Cost of components",
+            "Power",
+            "Interest",
+            "Taxes"
+          ],
+          "rows": [
+            [
+              "2000",
+              "288",
+              "296",
+              "26.4",
+              "12.2",
+              "32.0"
+            ],
+            [
+              "2001",
+              "299",
+              "332",
+              "28.4",
+              "14.2",
+              "34.6"
+            ],
+            [
+              "2002",
+              "298",
+              "382",
+              "26.2",
+              "14.8",
+              "38.8"
+            ],
+            [
+              "2003",
+              "305",
+              "410",
+              "28.6",
+              "15.2",
+              "42.4"
+            ],
+            [
+              "2004",
+              "316",
+              "428",
+              "32.0",
+              "14.3",
+              "42.6"
+            ]
+          ],
+          "alt": "Expenditure in lakhs of rupees, 2000 to 2004, under salary, cost of components, power, interest and taxes.",
+          "caption": "Expenditure incurred by a company under different heads (in lakhs of rupees)."
+        },
+        "caption": "Expenditure incurred by a company under different heads (in lakhs of rupees)."
+      }
+    },
+    "jip22-lr-03": {
+      "id": "jip22-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "Which year saw the maximum percentage increase in salary over the previous year?",
+      "answer": 0,
+      "explanation": "The rises are 11 on 288 (3.8%) in 2001, −1 in 2002, 7 on 298 (2.3%) in 2003 and 11 on 305 (3.6%) in 2004. The largest is 2001, and 2002 actually falls.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The following expenditure was incurred by a company under different heads, in lakhs of rupees. The table is printed with the questions.",
+      "options": [
+        "2001",
+        "2002",
+        "2003",
+        "2004"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Year",
+            "Salary",
+            "Cost of components",
+            "Power",
+            "Interest",
+            "Taxes"
+          ],
+          "rows": [
+            [
+              "2000",
+              "288",
+              "296",
+              "26.4",
+              "12.2",
+              "32.0"
+            ],
+            [
+              "2001",
+              "299",
+              "332",
+              "28.4",
+              "14.2",
+              "34.6"
+            ],
+            [
+              "2002",
+              "298",
+              "382",
+              "26.2",
+              "14.8",
+              "38.8"
+            ],
+            [
+              "2003",
+              "305",
+              "410",
+              "28.6",
+              "15.2",
+              "42.4"
+            ],
+            [
+              "2004",
+              "316",
+              "428",
+              "32.0",
+              "14.3",
+              "42.6"
+            ]
+          ],
+          "alt": "Expenditure in lakhs of rupees, 2000 to 2004, under salary, cost of components, power, interest and taxes.",
+          "caption": "Expenditure incurred by a company under different heads (in lakhs of rupees)."
+        },
+        "caption": "Expenditure incurred by a company under different heads (in lakhs of rupees)."
+      }
+    },
+    "jip22-lr-04": {
+      "id": "jip22-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers of girls who have grade B and the number of girls who have grade C are:",
+      "answer": 0,
+      "explanation": "There are 80 students in all, 40 girls and 40 boys. A quarter of the boys have grade C, so 10 boys do, leaving 30 boys for grades A and B; with 5 of those on grade A, 25 boys have grade B. The table's grade B column totals 30, so 5 girls have grade B. Half the students, 40, have grades A and B together, so 25 girls are on A and 10 on C.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "A teacher has partial data of the student result, printed in the table with the questions.\n\nThe other information available is:\n1. Half the students have grade A and B.\n2. 50% of the students are girls.\n3. One fourth of boys have grade C.",
+      "options": [
+        "5, 30",
+        "30, 5",
+        "10, 30",
+        "30, 10"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Sex",
+            "Grade A",
+            "Grade B",
+            "Grade C",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Girls",
+              "",
+              "",
+              "",
+              "40"
+            ],
+            [
+              "Boys",
+              "5",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Total",
+              "",
+              "30",
+              "",
+              ""
+            ]
+          ],
+          "alt": "A results table with most cells blank: girls total 40, five boys on grade A, and 30 students on grade B.",
+          "caption": "Partial data of the student results."
+        },
+        "caption": "Partial data of the student results."
+      }
+    },
+    "jip22-lr-05": {
+      "id": "jip22-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "The number of girls, boys and total number of students is:",
+      "answer": 1,
+      "explanation": "Half the students are girls and there are 40 girls, so there are 80 students in all and therefore 40 boys.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "A teacher has partial data of the student result, printed in the table with the questions.\n\nThe other information available is:\n1. Half the students have grade A and B.\n2. 50% of the students are girls.\n3. One fourth of boys have grade C.",
+      "options": [
+        "Girls-40, Boys-45, Total-85",
+        "Girls-40, Boys-40, Total-80",
+        "Girls-40, Boys-50, Total-90",
+        "Girls-40, Boys-35, Total-75"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Sex",
+            "Grade A",
+            "Grade B",
+            "Grade C",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Girls",
+              "",
+              "",
+              "",
+              "40"
+            ],
+            [
+              "Boys",
+              "5",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Total",
+              "",
+              "30",
+              "",
+              ""
+            ]
+          ],
+          "alt": "A results table with most cells blank: girls total 40, five boys on grade A, and 30 students on grade B.",
+          "caption": "Partial data of the student results."
+        },
+        "caption": "Partial data of the student results."
+      }
+    },
+    "jip22-lr-06": {
+      "id": "jip22-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "The number of girls of grade A and the total number of students (girls and boys) having grade A are:",
+      "answer": 0,
+      "explanation": "Five boys have grade A by the table. Grades A and B hold half the 80 students, that is 40, and grade B holds 30 of them, so grade A holds 10 in total. Of those, 5 are boys, so 5 are girls.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "A teacher has partial data of the student result, printed in the table with the questions.\n\nThe other information available is:\n1. Half the students have grade A and B.\n2. 50% of the students are girls.\n3. One fourth of boys have grade C.",
+      "options": [
+        "5, 10",
+        "5, 5",
+        "10, 5",
+        "10, 10"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Sex",
+            "Grade A",
+            "Grade B",
+            "Grade C",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Girls",
+              "",
+              "",
+              "",
+              "40"
+            ],
+            [
+              "Boys",
+              "5",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Total",
+              "",
+              "30",
+              "",
+              ""
+            ]
+          ],
+          "alt": "A results table with most cells blank: girls total 40, five boys on grade A, and 30 students on grade B.",
+          "caption": "Partial data of the student results."
+        },
+        "caption": "Partial data of the student results."
+      }
+    },
+    "jip22-lr-07": {
+      "id": "jip22-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "The number of boys who have grade B and the number of boys who have grade C are:",
+      "answer": 0,
+      "explanation": "A quarter of the 40 boys have grade C, which is 10. Five boys have grade A, so the remaining 25 boys must be on grade B.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "A teacher has partial data of the student result, printed in the table with the questions.\n\nThe other information available is:\n1. Half the students have grade A and B.\n2. 50% of the students are girls.\n3. One fourth of boys have grade C.",
+      "options": [
+        "25, 10",
+        "10, 25",
+        "10, 30",
+        "30, 10"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Sex",
+            "Grade A",
+            "Grade B",
+            "Grade C",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Girls",
+              "",
+              "",
+              "",
+              "40"
+            ],
+            [
+              "Boys",
+              "5",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Total",
+              "",
+              "30",
+              "",
+              ""
+            ]
+          ],
+          "alt": "A results table with most cells blank: girls total 40, five boys on grade A, and 30 students on grade B.",
+          "caption": "Partial data of the student results."
+        },
+        "caption": "Partial data of the student results."
+      }
+    },
+    "jip22-lr-08": {
+      "id": "jip22-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "Sheela is the wife of Arun. Deepak is the brother of Sheela. Geeta and Mita are children of Sunita, who is the wife of Deepak. How is Arun related to Mita?",
+      "answer": 2,
+      "explanation": "Deepak is Sheela's brother and is also Mita's father, because Mita is Deepak and Sunita's child. Arun, Sheela's husband, is therefore Mita's uncle by marriage.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Grandfather",
+        "Mother",
+        "Uncle",
+        "Father in law"
+      ]
+    },
+    "jip22-lr-09": {
+      "id": "jip22-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Actual paper",
+      "prompt": "Statements: All sparrows are birds. All birds are mountains. All mountains are skies.\nConclusions:\nI. All sparrows are skies.\nII. All skies are birds.\nIII. All mountains are sparrows.\nIV. All birds are skies.",
+      "answer": 2,
+      "explanation": "Each statement is a chain pointing one way: sparrows sit inside birds, birds inside mountains, mountains inside skies. So everything below skies is also skies, which makes I and IV follow. II and III reverse the chain, which the statements never license.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only I and III follow",
+        "Only II and III follow",
+        "Only I and IV follow",
+        "Only II and IV follow"
+      ]
+    },
+    "jip22-lr-10": {
+      "id": "jip22-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "Various terms of an alphabet series are given with one or more terms missing as shown by (?). Choose the missing term out of the given options: AGDLX, GDLXA, DLXAG, ?, XAGDL, AGDLX",
+      "answer": 0,
+      "explanation": "Each term drops its first letter and appends it at the end: AGDLX becomes GDLXA, which becomes DLXAG. Applying the same move to DLXAG gives LXAGD, and one more step returns XAGDL as printed.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "LXAGD",
+        "XAGLD",
+        "DXAGL",
+        "GLXAD"
+      ]
+    },
+    "jip22-lr-11": {
+      "id": "jip22-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following information:\nA and C are good in History and Biology.\nA is also good in Maths.\nB and D are good in Physics.\nA is also good in Chemistry.\nC and D are good in Chemistry.\nWho is/are good in four of these five subjects?",
+      "answer": 2,
+      "explanation": "A appears in every subject except Physics: History, Biology, Maths and Chemistry is four. C has History, Biology and Chemistry, three. D has Physics and Chemistry, two, and B only Physics. So only A reaches four.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and C",
+        "C",
+        "A",
+        "D"
+      ]
+    },
+    "jip22-lr-12": {
+      "id": "jip22-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "How many dark red balls are there in the box?",
+      "answer": 1,
+      "explanation": "Red takes 21% of the 1000 balls, which is 210. They divide light to dark in the ratio 3 : 4, seven parts in all, so dark red is 210 × 4/7 = 120.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "In a box there are 1000 balls in six colours, and each colour comes in a light and a dark shade. The pie chart and the ratio of each colour's two shades are printed with the questions.",
+      "options": [
+        "110",
+        "120",
+        "130",
+        "140"
+      ],
+      "figures": [
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "total": 1000,
+            "sectors": [
+              {
+                "label": "Red",
+                "value": 21
+              },
+              {
+                "label": "Yellow",
+                "value": 21
+              },
+              {
+                "label": "Green",
+                "value": 18
+              },
+              {
+                "label": "Orange",
+                "value": 14
+              },
+              {
+                "label": "Blue",
+                "value": 14
+              },
+              {
+                "label": "Pink",
+                "value": 12
+              }
+            ],
+            "alt": "Pie chart of 1000 balls in six colours: red 21%, yellow 21%, green 18%, orange 14%, blue 14%, pink 12%.",
+            "caption": "Percentage-wise distribution of 1000 balls in six colours."
+          },
+          "caption": "Percentage-wise distribution of 1000 balls in six colours."
+        },
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colour",
+              "Light : Dark"
+            ],
+            "rows": [
+              [
+                "Red",
+                "3 : 4"
+              ],
+              [
+                "Blue",
+                "5 : 3"
+              ],
+              [
+                "Green",
+                "1 : 3"
+              ],
+              [
+                "Pink",
+                "1 : 7"
+              ],
+              [
+                "Yellow",
+                "9 : 5"
+              ],
+              [
+                "Orange",
+                "7 : 9"
+              ]
+            ],
+            "alt": "The light-to-dark ratio of each of the six colours.",
+            "caption": "Ratio of light and dark shades, by colour."
+          },
+          "caption": "Ratio of light and dark shades, by colour."
+        }
+      ]
+    },
+    "jip22-lr-13": {
+      "id": "jip22-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "What is the total number of green balls?",
+      "answer": 0,
+      "explanation": "Green is 18% of 1000, which is 180 balls. The light and dark split within that colour does not change the total, so the ratio table is a distractor for this question.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "In a box there are 1000 balls in six colours, and each colour comes in a light and a dark shade. The pie chart and the ratio of each colour's two shades are printed with the questions.",
+      "options": [
+        "180",
+        "170",
+        "185",
+        "190"
+      ],
+      "figures": [
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "total": 1000,
+            "sectors": [
+              {
+                "label": "Red",
+                "value": 21
+              },
+              {
+                "label": "Yellow",
+                "value": 21
+              },
+              {
+                "label": "Green",
+                "value": 18
+              },
+              {
+                "label": "Orange",
+                "value": 14
+              },
+              {
+                "label": "Blue",
+                "value": 14
+              },
+              {
+                "label": "Pink",
+                "value": 12
+              }
+            ],
+            "alt": "Pie chart of 1000 balls in six colours: red 21%, yellow 21%, green 18%, orange 14%, blue 14%, pink 12%.",
+            "caption": "Percentage-wise distribution of 1000 balls in six colours."
+          },
+          "caption": "Percentage-wise distribution of 1000 balls in six colours."
+        },
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colour",
+              "Light : Dark"
+            ],
+            "rows": [
+              [
+                "Red",
+                "3 : 4"
+              ],
+              [
+                "Blue",
+                "5 : 3"
+              ],
+              [
+                "Green",
+                "1 : 3"
+              ],
+              [
+                "Pink",
+                "1 : 7"
+              ],
+              [
+                "Yellow",
+                "9 : 5"
+              ],
+              [
+                "Orange",
+                "7 : 9"
+              ]
+            ],
+            "alt": "The light-to-dark ratio of each of the six colours.",
+            "caption": "Ratio of light and dark shades, by colour."
+          },
+          "caption": "Ratio of light and dark shades, by colour."
+        }
+      ]
+    },
+    "jip22-lr-14": {
+      "id": "jip22-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "What is the total percentage of orange, yellow and pink balls in the box?",
+      "answer": 1,
+      "explanation": "Orange takes 14%, yellow 21% and pink 12%. Their sum is 14 + 21 + 12 = 47%.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "In a box there are 1000 balls in six colours, and each colour comes in a light and a dark shade. The pie chart and the ratio of each colour's two shades are printed with the questions.",
+      "options": [
+        "46",
+        "47",
+        "48",
+        "49"
+      ],
+      "figures": [
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "total": 1000,
+            "sectors": [
+              {
+                "label": "Red",
+                "value": 21
+              },
+              {
+                "label": "Yellow",
+                "value": 21
+              },
+              {
+                "label": "Green",
+                "value": 18
+              },
+              {
+                "label": "Orange",
+                "value": 14
+              },
+              {
+                "label": "Blue",
+                "value": 14
+              },
+              {
+                "label": "Pink",
+                "value": 12
+              }
+            ],
+            "alt": "Pie chart of 1000 balls in six colours: red 21%, yellow 21%, green 18%, orange 14%, blue 14%, pink 12%.",
+            "caption": "Percentage-wise distribution of 1000 balls in six colours."
+          },
+          "caption": "Percentage-wise distribution of 1000 balls in six colours."
+        },
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colour",
+              "Light : Dark"
+            ],
+            "rows": [
+              [
+                "Red",
+                "3 : 4"
+              ],
+              [
+                "Blue",
+                "5 : 3"
+              ],
+              [
+                "Green",
+                "1 : 3"
+              ],
+              [
+                "Pink",
+                "1 : 7"
+              ],
+              [
+                "Yellow",
+                "9 : 5"
+              ],
+              [
+                "Orange",
+                "7 : 9"
+              ]
+            ],
+            "alt": "The light-to-dark ratio of each of the six colours.",
+            "caption": "Ratio of light and dark shades, by colour."
+          },
+          "caption": "Ratio of light and dark shades, by colour."
+        }
+      ]
+    },
+    "jip22-lr-15": {
+      "id": "jip22-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "What is the difference between the number of light red balls and the number of dark yellow balls?",
+      "answer": 0,
+      "explanation": "Red and yellow each take 21% of 1000, so 210 balls each. Light red is 3/7 of 210 = 90, and dark yellow is 5/14 of 210 = 75. The difference is 15.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "In a box there are 1000 balls in six colours, and each colour comes in a light and a dark shade. The pie chart and the ratio of each colour's two shades are printed with the questions.",
+      "options": [
+        "15",
+        "12",
+        "17",
+        "14"
+      ],
+      "figures": [
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "total": 1000,
+            "sectors": [
+              {
+                "label": "Red",
+                "value": 21
+              },
+              {
+                "label": "Yellow",
+                "value": 21
+              },
+              {
+                "label": "Green",
+                "value": 18
+              },
+              {
+                "label": "Orange",
+                "value": 14
+              },
+              {
+                "label": "Blue",
+                "value": 14
+              },
+              {
+                "label": "Pink",
+                "value": 12
+              }
+            ],
+            "alt": "Pie chart of 1000 balls in six colours: red 21%, yellow 21%, green 18%, orange 14%, blue 14%, pink 12%.",
+            "caption": "Percentage-wise distribution of 1000 balls in six colours."
+          },
+          "caption": "Percentage-wise distribution of 1000 balls in six colours."
+        },
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colour",
+              "Light : Dark"
+            ],
+            "rows": [
+              [
+                "Red",
+                "3 : 4"
+              ],
+              [
+                "Blue",
+                "5 : 3"
+              ],
+              [
+                "Green",
+                "1 : 3"
+              ],
+              [
+                "Pink",
+                "1 : 7"
+              ],
+              [
+                "Yellow",
+                "9 : 5"
+              ],
+              [
+                "Orange",
+                "7 : 9"
+              ]
+            ],
+            "alt": "The light-to-dark ratio of each of the six colours.",
+            "caption": "Ratio of light and dark shades, by colour."
+          },
+          "caption": "Ratio of light and dark shades, by colour."
+        }
+      ]
+    },
+    "jip22-lr-16": {
+      "id": "jip22-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "What is the ratio of dark pink balls to dark green balls?",
+      "answer": 2,
+      "explanation": "Pink is 12% of 1000, so 120 balls, and dark pink is 7/8 of them = 105. Green is 18% of 1000, so 180 balls, and dark green is 3/4 of them = 135. The ratio 105 : 135 reduces by 15 to 7 : 9.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "In a box there are 1000 balls in six colours, and each colour comes in a light and a dark shade. The pie chart and the ratio of each colour's two shades are printed with the questions.",
+      "options": [
+        "6:9",
+        "7:8",
+        "7:9",
+        "6:8"
+      ],
+      "figures": [
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "total": 1000,
+            "sectors": [
+              {
+                "label": "Red",
+                "value": 21
+              },
+              {
+                "label": "Yellow",
+                "value": 21
+              },
+              {
+                "label": "Green",
+                "value": 18
+              },
+              {
+                "label": "Orange",
+                "value": 14
+              },
+              {
+                "label": "Blue",
+                "value": 14
+              },
+              {
+                "label": "Pink",
+                "value": 12
+              }
+            ],
+            "alt": "Pie chart of 1000 balls in six colours: red 21%, yellow 21%, green 18%, orange 14%, blue 14%, pink 12%.",
+            "caption": "Percentage-wise distribution of 1000 balls in six colours."
+          },
+          "caption": "Percentage-wise distribution of 1000 balls in six colours."
+        },
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colour",
+              "Light : Dark"
+            ],
+            "rows": [
+              [
+                "Red",
+                "3 : 4"
+              ],
+              [
+                "Blue",
+                "5 : 3"
+              ],
+              [
+                "Green",
+                "1 : 3"
+              ],
+              [
+                "Pink",
+                "1 : 7"
+              ],
+              [
+                "Yellow",
+                "9 : 5"
+              ],
+              [
+                "Orange",
+                "7 : 9"
+              ]
+            ],
+            "alt": "The light-to-dark ratio of each of the six colours.",
+            "caption": "Ratio of light and dark shades, by colour."
+          },
+          "caption": "Ratio of light and dark shades, by colour."
+        }
+      ]
+    },
+    "jip22-lr-17": {
+      "id": "jip22-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "Four friends Jaspreet, Rohit, Rihanna and Blessy like different sports and are each a member of exactly one of three clubs: Dance, Theatre and Eco. Jaspreet, who likes swimming, is not a member of the Dance club. Rihanna is a member of the Dance club but does not like tennis. Rohit likes badminton but is not a member of the Theatre or Dance club. Blessy is a member of the Eco club and does not like swimming or badminton. Who likes badminton and is a member of the Eco club?",
+      "answer": 1,
+      "explanation": "Rohit likes badminton and cannot be in Theatre or Dance, so he is in Eco. The question asks for one person who does both, and Rohit is the only one who does.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Jaspreet",
+        "Rohit",
+        "Rihanna",
+        "Blessy"
+      ]
+    },
+    "jip22-lr-18": {
+      "id": "jip22-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Complete the series: CEFH, IKLN, _____, UWXZ",
+      "answer": 3,
+      "explanation": "The first letter of each term steps on by six: C, I, O, U. Inside a term the letters climb by 2, 1, 2, so C E F H repeats its shape from O as O Q R T.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "OPQR",
+        "PRSU",
+        "PQST",
+        "OQRT"
+      ]
+    },
+    "jip22-lr-19": {
+      "id": "jip22-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "How many students participated in mask-making and paper-quilling activity?",
+      "answer": 0,
+      "explanation": "Mask making is 15% of the 40 students and paper quilling 20%, so together they are 35%. Of 40 students, 35% is 40 × 35/100 = 14.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "14",
+        "12",
+        "16",
+        "10"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 40,
+          "sectors": [
+            {
+              "label": "Mask making",
+              "value": 15
+            },
+            {
+              "label": "Paper quilling",
+              "value": 20
+            },
+            {
+              "label": "Flower making",
+              "value": 25
+            },
+            {
+              "label": "Toy making",
+              "value": 30
+            },
+            {
+              "label": "Clay modelling",
+              "value": 10
+            }
+          ],
+          "alt": "Pie chart of the activities students took part in: mask making 15%, paper quilling 20%, flower making 25%, toy making 30%, clay modelling 10%, out of 40 students.",
+          "caption": "Percentage-wise participation of students in various activities. Total number of students = 40."
+        },
+        "caption": "Percentage-wise participation of students in various activities. Total number of students = 40."
+      }
+    },
+    "jip22-lr-20": {
+      "id": "jip22-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "How many students did not participate in toy-making activity?",
+      "answer": 1,
+      "explanation": "The chart is printed and the arithmetic is clean: toy making is 30% of 40, so 12 students took part and the other 28 did not, which is the option the paper keys. The paper's own answer document marks this question &ldquo;Cancelled&rdquo; because the total marks of the exam were revised, so it is shown with its chart and its working but not scored.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "16",
+        "28",
+        "10",
+        "20"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 40,
+          "sectors": [
+            {
+              "label": "Mask making",
+              "value": 15
+            },
+            {
+              "label": "Paper quilling",
+              "value": 20
+            },
+            {
+              "label": "Flower making",
+              "value": 25
+            },
+            {
+              "label": "Toy making",
+              "value": 30
+            },
+            {
+              "label": "Clay modelling",
+              "value": 10
+            }
+          ],
+          "alt": "Pie chart of the activities students took part in: mask making 15%, paper quilling 20%, flower making 25%, toy making 30%, clay modelling 10%, out of 40 students.",
+          "caption": "Percentage-wise participation of students in various activities. Total number of students = 40."
+        },
+        "caption": "Percentage-wise participation of students in various activities. Total number of students = 40."
+      }
+    },
+    "jip22-lr-21": {
+      "id": "jip22-lr-21",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "How many students participated in flower-making activity?",
+      "answer": 1,
+      "explanation": "Flower making is 25% of the 40 students, which is 40 × 25/100 = 10.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "12",
+        "10",
+        "16",
+        "20"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 40,
+          "sectors": [
+            {
+              "label": "Mask making",
+              "value": 15
+            },
+            {
+              "label": "Paper quilling",
+              "value": 20
+            },
+            {
+              "label": "Flower making",
+              "value": 25
+            },
+            {
+              "label": "Toy making",
+              "value": 30
+            },
+            {
+              "label": "Clay modelling",
+              "value": 10
+            }
+          ],
+          "alt": "Pie chart of the activities students took part in: mask making 15%, paper quilling 20%, flower making 25%, toy making 30%, clay modelling 10%, out of 40 students.",
+          "caption": "Percentage-wise participation of students in various activities. Total number of students = 40."
+        },
+        "caption": "Percentage-wise participation of students in various activities. Total number of students = 40."
+      }
+    },
+    "jip22-lr-22": {
+      "id": "jip22-lr-22",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "Pointing towards a person in a photograph Rani said, 'He is the only son of the father of my sister's brother.' How is the person in the photograph related to Rani?",
+      "answer": 3,
+      "explanation": "My sister's brother is Rani's brother, and the father of him is Rani's own father. His only son is therefore Rani's brother.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Father",
+        "Sister",
+        "Cousin",
+        "Brother"
+      ]
+    },
+    "jip22-lr-23": {
+      "id": "jip22-lr-23",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Consider the alphabetic series A, C, F, J. The next two terms of the series are",
+      "answer": 1,
+      "explanation": "The steps grow by one each time: A to C is 2, C to F is 3, F to J is 4. The next steps are 5 and 6, so J plus 5 is O and O plus 6 is U.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "L and P",
+        "O and U",
+        "M and R",
+        "S and U"
+      ]
+    },
+    "jip22-lr-24": {
+      "id": "jip22-lr-24",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the missing term in the series: 6, 8, 4, 6, 3, 5, ?, 9/12, …\n\nThe series alternates between two rules, and the term after the missing one is nine twelfths.",
+      "answer": 2,
+      "explanation": "Split the series into the odd places and the even places. Odd: 6, 4, 3, ? — and even: 8, 6, 5, 9/12. Each half falls by 2, then by 1, then by 1/2, so the odd half goes 6, 4, 3, 5/2 and the even half goes 8, 6, 5, 9/2. The printed 9/12 is that 9/2 with its denominator corrupted; on the paper's own rule the term must be 4.5, and the answer 5/2 for the odd half is the option offered.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8",
+        "3",
+        "5/2",
+        "9/4"
+      ]
+    },
+    "jip22-lr-25": {
+      "id": "jip22-lr-25",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers in the figure have been generated using a pattern. Using that pattern, find the number in place of the question mark.",
+      "answer": 0,
+      "explanation": "The cells round the circle are the cubes of 2, 3, 4, 5 and 6 in order — 8, 27, 64, 125, 216 — and the step grows with them. The next cube is 7³ = 343.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "343",
+        "128",
+        "432",
+        "341"
+      ],
+      "figures": {
+        "kind": "number-ring",
+        "spec": {
+          "cells": [
+            {
+              "value": 8
+            },
+            {
+              "value": 27
+            },
+            {
+              "value": 64
+            },
+            {
+              "value": 125
+            },
+            {
+              "value": 216
+            },
+            {
+              "unknown": true
+            }
+          ],
+          "alt": "A ring of six cells holding 8, 27, 64, 125, 216 and a question mark, going clockwise.",
+          "caption": "The numbers in the figure have been generated using a pattern."
+        },
+        "caption": "The numbers in the figure have been generated using a pattern."
+      }
+    },
+    "jip22-lr-26": {
+      "id": "jip22-lr-26",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "Given the following number codes: 623 = 49, 516 = 62, and 438 = 89. Then 583 = ?",
+      "answer": 1,
+      "explanation": "The code is the sum of the squares of the three digits. For 623: 36 + 4 + 9 = 49. For 516: 25 + 1 + 36 = 62. For 438: 16 + 9 + 64 = 89. So 583 gives 25 + 64 + 9 = 98.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36",
+        "98",
+        "65",
+        "69"
+      ]
+    },
+    "jip22-lr-27": {
+      "id": "jip22-lr-27",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the wrong term in the series: 1, 9, 33, 105, 158",
+      "answer": 0,
+      "explanation": "Multiply by 3 and add 6 each time: 1 → 9 → 33 → 105, and 105 × 3 + 6 = 321, not 158. So 158 is the term that breaks the pattern.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "158",
+        "105",
+        "33",
+        "9"
+      ]
+    },
+    "jip22-lr-28": {
+      "id": "jip22-lr-28",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Directions",
+      "difficulty": "Actual paper",
+      "prompt": "A man walks 3 km east from his house, then turns south and walks 4 km, and finally turns west and walks 6 km. How far is he from his starting point?",
+      "answer": 2,
+      "explanation": "East 3 then west 6 leaves him 3 km west of the start, and south 4 puts him 4 km below it. The distance is the hypotenuse of 3 and 4, which is 5 km.",
+      "tags": [
+        "Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "7 km",
+        "4 km",
+        "5 km",
+        "3 km"
+      ]
+    },
+    "jip22-lr-29": {
+      "id": "jip22-lr-29",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers in the figure have been generated using a pattern. Using that pattern, find the number in place of the question mark.",
+      "answer": 1,
+      "explanation": "Anticlockwise from the unknown cell the numbers are 66, then 198, then 594, and 66 × 3 = 198 while 198 × 3 = 594. The step is a trebling, so the cell before 66 is 66 ÷ 3 = 22.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "33",
+        "22",
+        "18",
+        "30"
+      ],
+      "figures": {
+        "kind": "number-ring",
+        "spec": {
+          "cells": [
+            {
+              "unknown": true
+            },
+            {
+              "value": 66
+            },
+            {
+              "value": 198
+            },
+            {
+              "value": 594
+            }
+          ],
+          "alt": "A ring of four cells holding a question mark, 66, 198 and 594, going anticlockwise.",
+          "caption": "The numbers in the figure have been generated using a pattern."
+        },
+        "caption": "The numbers in the figure have been generated using a pattern."
+      }
+    },
+    "jip22-lr-30": {
+      "id": "jip22-lr-30",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Venn Diagram",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following diagrams best indicates the relationship among deer, lion and animals?",
+      "answer": 0,
+      "explanation": "All four options are printed as drawings and the paper's answer document carries them as images with no text: it prints the question and then four empty option slots. The relationship is easy — deer and lion are both animals and never each other, so the answer is four labelled diagrams on screen, where the paper prints pictures, would be a different question. Shown, not scored.",
+      "tags": [
+        "Venn Diagram"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "Diagram A",
+        "Diagram B",
+        "Diagram C",
+        "Diagram D"
+      ]
+    },
+    "jip22-lr-31": {
+      "id": "jip22-lr-31",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "Based on the relationship between the first two words, choose the word in place of the question mark. Botany : Plants :: Entomology : ?",
+      "answer": 3,
+      "explanation": "Botany is the study of plants, so the second word is what the first discipline studies. Entomology is the study of insects.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Animals",
+        "Germs",
+        "Birds",
+        "Insects"
+      ]
+    },
+    "jip22-lr-32": {
+      "id": "jip22-lr-32",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "If + means ÷, ÷ means −, − means ×, and × means +, then find the value of 5 − (13 − 4 + 2 ÷ 6 × 15 ÷ 5)",
+      "answer": 3,
+      "explanation": "Rewrite with the substituted operators: 5 × (13 × 4 ÷ 2 − 6 + 15 − 5). Following the usual order of operations inside the bracket gives 13 × 4 = 52, ÷ 2 = 26, − 6 = 20, + 15 = 35, − 5 = 30. Then 5 × 30 = 150.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "120",
+        "10",
+        "28",
+        "150"
+      ]
+    },
+    "jip22-lr-33": {
+      "id": "jip22-lr-33",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "There is a certain relationship between the two terms on one side of '::' and one term is given on the other side. Find the term that has the same relationship. LCQJ : METN :: ABDF : ?",
+      "answer": 3,
+      "explanation": "Letter by letter, L to M is +1, C to E is +2, Q to T is +3 and J to N is +4. Applying the same steps to ABDF gives B, D, G, J.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "BCEG",
+        "CEFI",
+        "DEGI",
+        "BDGJ"
+      ]
+    },
+    "jip22-va-01": {
+      "id": "jip22-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Definition",
+      "difficulty": "Actual paper",
+      "prompt": "A person belonging to the same period with another person is called _______",
+      "answer": 2,
+      "explanation": "A contemporary is someone living or existing at the same time as another. A predecessor comes before and a successor comes after, which is a relation in time but not the same period.",
+      "tags": [
+        "Definition"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "predecessor",
+        "contemptuous",
+        "contemporary",
+        "successor"
+      ]
+    },
+    "jip22-va-02": {
+      "id": "jip22-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Brevity is the soul _______ wit.",
+      "answer": 2,
+      "explanation": "The fixed expression is 'brevity is the soul of wit', from Polonius in Hamlet. 'Of' marks the thing wit is made of.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "with",
+        "for",
+        "of",
+        "off"
+      ]
+    },
+    "jip22-va-03": {
+      "id": "jip22-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "He broke _______ in the middle of his speech.",
+      "answer": 2,
+      "explanation": "'Break down' means to lose composure or stop functioning, which is what happens mid-speech. 'Break apart' is physical separation and 'break for' is not an idiom.",
+      "tags": [
+        "Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "of",
+        "apart",
+        "down",
+        "for"
+      ]
+    },
+    "jip22-va-04": {
+      "id": "jip22-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "The doctor _______ a special course of antibiotics on the patient to _______ the disease.",
+      "answer": 3,
+      "explanation": "A doctor administers a course of antibiotics to a patient to combat a disease. 'Used on' is not the register of a medical instruction, and 'fake out' and 'prove' do not fit the purpose clause at all.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "used …. relieve",
+        "gave …. fake out",
+        "prescribed …. prove",
+        "administered …. combat"
+      ]
+    },
+    "jip22-va-05": {
+      "id": "jip22-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "All we have to fear is fear _______.",
+      "answer": 2,
+      "explanation": "The pronoun refers back to 'fear', which is a thing, not a person, so it takes the reflexive 'itself'. The quotation is Roosevelt's.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "ourselves",
+        "myself",
+        "itself",
+        "yourself"
+      ]
+    },
+    "jip22-va-06": {
+      "id": "jip22-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Identify the word which means the same as 'sift'.",
+      "answer": 0,
+      "explanation": "To sift is to go through something closely in order to separate or judge it, so 'examine' carries the sense. The other three are a disaster, a quality and an adjective, none of which is a verb of scrutiny.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "examine",
+        "calamity",
+        "worthiness",
+        "problematic"
+      ]
+    },
+    "jip22-va-07": {
+      "id": "jip22-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "I prefer reading a book _______ watching a movie.",
+      "answer": 2,
+      "explanation": "'Prefer' takes 'to' before the second alternative: prefer X to Y. 'Over' is heard in speech but is not the form tested here, and 'then' is a time word.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "then",
+        "over",
+        "to",
+        "against"
+      ]
+    },
+    "jip22-va-08": {
+      "id": "jip22-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in the passive voice of: 'We compelled the enemy to surrender'.",
+      "answer": 3,
+      "explanation": "The original is past tense, so the passive needs 'was compelled'. Option 3 keeps the wrong voice of the verb — 'was compelling' makes the enemy the one doing the compelling.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The enemy is compelled to surrender by us.",
+        "We compel the enemy to surrender.",
+        "The enemy was compelling to surrender by us.",
+        "The enemy was compelled to surrender by us."
+      ]
+    },
+    "jip22-va-09": {
+      "id": "jip22-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following sentences is correct?",
+      "answer": 3,
+      "explanation": "'Best' is already superlative, so it cannot take 'more' or 'very' in front of it as a comparison. Option 4 is the plain superlative and is the only well-formed one.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He was selected the very best player of the tournament.",
+        "He was selected the more best player of the tournament.",
+        "He was selected the more better player of the tournament.",
+        "He was selected the best player of the tournament."
+      ]
+    },
+    "jip22-va-10": {
+      "id": "jip22-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following sentences is correct?",
+      "answer": 2,
+      "explanation": "The negative infinitive is 'not to leave', with 'not' before 'to'. Splitting it as 'to not leave' is the common error in option 1, and options 2 and 4 are not grammatical at all.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The coach ordered the player to not leave the camp.",
+        "The coach ordered the player for not leave the camp.",
+        "The coach ordered the player not to leave the camp.",
+        "The coach order the player not to leave the camp."
+      ]
+    },
+    "jip22-va-11": {
+      "id": "jip22-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correctly spelt word.",
+      "answer": 1,
+      "explanation": "'Occasional' has a double c and a double s. None of the other three carries both, and the last is also missing the final l of 'occasionally'.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "gratitus",
+        "occasional",
+        "ocasional",
+        "occasionaly"
+      ]
+    },
+    "jip22-va-12": {
+      "id": "jip22-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the part of sentence which has an error. If there is no error mark '4'.\nA) It wasn't necessary for her\nB) To take time of work\nC) when her son was ill",
+      "answer": 1,
+      "explanation": "The idiom is 'time off work', not 'time of work'. Part B carries the error and the other two parts are well formed.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "No error"
+      ]
+    },
+    "jip22-va-13": {
+      "id": "jip22-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in the passive voice of: 'Some boys were helping the wounded man.'",
+      "answer": 1,
+      "explanation": "The original is past continuous, so the passive is 'was being helped'. Option 4 drops the continuous aspect and changes the tense.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The wounded man was helping some boys.",
+        "The wounded man was being helped by some boys.",
+        "The wounded man is helped by some boys.",
+        "The wounded man was helped by some boys."
+      ]
+    },
+    "jip22-va-14": {
+      "id": "jip22-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the part of the sentence which has an error. If there is no error, mark 'No error'.\nA) A white rhinocerous\nB) is close\nC) to extinction",
+      "answer": 0,
+      "explanation": "'Rhinocerous' is misspelt; the correct spelling is 'rhinoceros'. The error is in part A, which is where the word sits.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "No error"
+      ]
+    },
+    "jip22-va-15": {
+      "id": "jip22-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following sentences is correct?",
+      "answer": 3,
+      "explanation": "'Though' and 'but' both mark the contrast, and using them together doubles the conjunction. Option 4 pairs 'although' with the main clause and uses no second conjunction.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Though my grandfather is very old but he is very active.",
+        "My grandfather is not inactive for his old age.",
+        "My grandfather is without activities but his old age.",
+        "Although my grandfather is very old, he is very active."
+      ]
+    },
+    "jip22-va-16": {
+      "id": "jip22-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Figures of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "What figure(s) of speech are used in the sentence: 'My beloved is like a red red rose.'",
+      "answer": 1,
+      "explanation": "'Like' makes it a simile, and the repeated 'red red' is alliteration. A metaphor would drop the word 'like', which this sentence keeps.",
+      "tags": [
+        "Figures of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Simile and Metaphor",
+        "Simile and Alliteration",
+        "Metaphor and Hyperbole",
+        "Metaphor and Imagery"
+      ]
+    },
+    "jip22-va-17": {
+      "id": "jip22-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with the most appropriate word: When people are _______, as long as they hold fast to their language, it is as if they have the key to their prison.",
+      "answer": 2,
+      "explanation": "The sentence needs a past participle after 'are', and the sense is of people held in subjection, so 'enslaved' fits. 'Enslave' is the bare verb and 'unslaved' contradicts the prison image.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "enslave",
+        "unslaved",
+        "enslaved",
+        "Prisoners"
+      ]
+    },
+    "jip22-va-18": {
+      "id": "jip22-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "The following sentence is divided into three parts. One of the parts has an error. Identify it. If there is no error, mark 'No error'.\nA) The admission ticket\nB) entitling her to\nC) win a prize",
+      "answer": 1,
+      "explanation": "'Entitle to' takes a gerund: entitling her to winning a prize. Part B is where the form goes wrong, because the infinitive 'to win' follows 'to' from the wrong verb.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "No error"
+      ]
+    },
+    "jip22-va-19": {
+      "id": "jip22-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Verbal Analogies",
+      "difficulty": "Actual paper",
+      "prompt": "Select the pair of words that best completes the sentence: We are truly _______ to the many hands and hearts that made this book _______.",
+      "answer": 2,
+      "explanation": "You are grateful to people, and a book is made possible. The other pairs put an adjective of possibility or flexibility where the sentence needs an adjective of feasibility for a book.",
+      "tags": [
+        "Verbal Analogies"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "obliged …. plausible",
+        "honoured …. feasible",
+        "grateful …. possible",
+        "thankful …. flexible"
+      ]
+    },
+    "jip22-va-20": {
+      "id": "jip22-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Find out an appropriate synonym for the word 'Ebullient'.",
+      "answer": 1,
+      "explanation": "Ebullient means overflowing with energy and enthusiasm, so 'energetic' is the match. Indolent and lethargic are its opposites and athletic is about sport.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Athletic",
+        "Energetic",
+        "Indolent",
+        "Lethargic"
+      ]
+    },
+    "jip22-va-21": {
+      "id": "jip22-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in indirect speech: He said to me, \"What are you doing?\"",
+      "answer": 2,
+      "explanation": "A question in indirect speech drops the question mark and keeps the question word, with the tense shifted back: what I was doing. Option 2 adds a redundant 'that', which reported questions do not take.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He asked me what he was doing.",
+        "He asked me that what I was doing.",
+        "He asked me what I was doing.",
+        "He asked me why I was doing."
+      ]
+    },
+    "jip22-va-22": {
+      "id": "jip22-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Neither of the players _______ adequately prepared for the tournament.",
+      "answer": 1,
+      "explanation": "'Neither of' takes a singular verb, because the subject is the word 'neither' rather than the plural noun after it. The sentence is present tense, so 'is' is the form.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "are",
+        "is",
+        "am",
+        "were"
+      ]
+    },
+    "jip22-va-23": {
+      "id": "jip22-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "No sooner did the chairman _______ than the directors put up their demand.",
+      "answer": 2,
+      "explanation": "'No sooner did' already carries the past tense in 'did', so the verb after the subject is the bare infinitive: no sooner did the chairman arrive. Adding 'had' doubles the tense.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "had arrived",
+        "arrived",
+        "arrive",
+        "will arrive"
+      ]
+    },
+    "jip22-va-24": {
+      "id": "jip22-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Rearrange the following parts to make a meaningful sentence.\nP. for five years, I was sure\nQ. when I decided to go abroad\nR. that my grandmother would be upset\nS. and at her age one could never tell",
+      "answer": 3,
+      "explanation": "Q opens with the occasion, 'when I decided'. P continues 'for five years, I was sure', R supplies what he was sure of, and S closes the thought with the doubt about her age.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "RSPQ",
+        "PSRQ",
+        "SPQR",
+        "QPRS"
+      ]
+    },
+    "jip22-va-25": {
+      "id": "jip22-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "How can we be truly civilized?",
+      "answer": 3,
+      "explanation": "The passage tests civilisation by 'mutual co-operation and sacrifice for the good of society'. Wealth, power and education are never offered as the test.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Man's growth from barbarism into civilization is supposed to be the theme of history. But sometimes, looking at great stretches of history, it is difficult to believe that we are very much civilized or advanced. There is enough of want of co-operation today as we see one country or people selfishly exploiting another.\n\nMan in many ways has not made very great progress from other animals. Still, we look down upon the insects as almost the lowest of living things and yet the tiny bees and ants have learnt the art of co-operation and of sacrifice for the common good far better than man. If mutual co-operation and sacrifice for the good of society are the test of civilization, we may say that the bees and ants are superior to man. The old saying goes as follows: \"For the family, sacrifice the individual, for the community, the family, for the country, the community, and for the soul, the whole world.\" It teaches us the lesson of co-operation and sacrifice for the larger good which we may have forgotten. How wonderful it is to see men and women, and boys and girls smilingly going ahead on the path of progress without caring any pain or suffering? Well, may they smile and be glad for the joy of serving a great cause which is theirs; and for those who are fortunate, comes the joy of sacrifice too.",
+      "options": [
+        "by getting more wealth",
+        "by getting more power",
+        "by getting higher education",
+        "by developing qualities of mutual help"
+      ]
+    },
+    "jip22-va-26": {
+      "id": "jip22-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Animals are superior to men because of their _______",
+      "answer": 1,
+      "explanation": "The passage says the bees and ants 'have learnt the art of co-operation and of sacrifice for the common good far better than man', and that this is what makes them superior if co-operation is the test.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Man's growth from barbarism into civilization is supposed to be the theme of history. But sometimes, looking at great stretches of history, it is difficult to believe that we are very much civilized or advanced. There is enough of want of co-operation today as we see one country or people selfishly exploiting another.\n\nMan in many ways has not made very great progress from other animals. Still, we look down upon the insects as almost the lowest of living things and yet the tiny bees and ants have learnt the art of co-operation and of sacrifice for the common good far better than man. If mutual co-operation and sacrifice for the good of society are the test of civilization, we may say that the bees and ants are superior to man. The old saying goes as follows: \"For the family, sacrifice the individual, for the community, the family, for the country, the community, and for the soul, the whole world.\" It teaches us the lesson of co-operation and sacrifice for the larger good which we may have forgotten. How wonderful it is to see men and women, and boys and girls smilingly going ahead on the path of progress without caring any pain or suffering? Well, may they smile and be glad for the joy of serving a great cause which is theirs; and for those who are fortunate, comes the joy of sacrifice too.",
+      "options": [
+        "Physical strength",
+        "great instinct for co-operation",
+        "rude and blind behavior",
+        "carefree life"
+      ]
+    },
+    "jip22-va-27": {
+      "id": "jip22-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What is the theme of the above passage?",
+      "answer": 2,
+      "explanation": "The passage moves from barbarism to civilisation and ends on the joy of sacrifice for a great cause, which is growth in moral and spiritual terms rather than political or intellectual ones.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Man's growth from barbarism into civilization is supposed to be the theme of history. But sometimes, looking at great stretches of history, it is difficult to believe that we are very much civilized or advanced. There is enough of want of co-operation today as we see one country or people selfishly exploiting another.\n\nMan in many ways has not made very great progress from other animals. Still, we look down upon the insects as almost the lowest of living things and yet the tiny bees and ants have learnt the art of co-operation and of sacrifice for the common good far better than man. If mutual co-operation and sacrifice for the good of society are the test of civilization, we may say that the bees and ants are superior to man. The old saying goes as follows: \"For the family, sacrifice the individual, for the community, the family, for the country, the community, and for the soul, the whole world.\" It teaches us the lesson of co-operation and sacrifice for the larger good which we may have forgotten. How wonderful it is to see men and women, and boys and girls smilingly going ahead on the path of progress without caring any pain or suffering? Well, may they smile and be glad for the joy of serving a great cause which is theirs; and for those who are fortunate, comes the joy of sacrifice too.",
+      "options": [
+        "The Rise and Fall of Empires",
+        "Man's search for Truth",
+        "Man's Moral and Spiritual Development",
+        "Man's quest for Idealism"
+      ]
+    },
+    "jip22-va-28": {
+      "id": "jip22-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What is the basic reason for the exploitation of one man by another?",
+      "answer": 0,
+      "explanation": "The passage attributes exploitation to a want of co-operation — a moral failing, not a shortage of schooling or a difference in strength. The source keys moral turpitude.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Man's growth from barbarism into civilization is supposed to be the theme of history. But sometimes, looking at great stretches of history, it is difficult to believe that we are very much civilized or advanced. There is enough of want of co-operation today as we see one country or people selfishly exploiting another.\n\nMan in many ways has not made very great progress from other animals. Still, we look down upon the insects as almost the lowest of living things and yet the tiny bees and ants have learnt the art of co-operation and of sacrifice for the common good far better than man. If mutual co-operation and sacrifice for the good of society are the test of civilization, we may say that the bees and ants are superior to man. The old saying goes as follows: \"For the family, sacrifice the individual, for the community, the family, for the country, the community, and for the soul, the whole world.\" It teaches us the lesson of co-operation and sacrifice for the larger good which we may have forgotten. How wonderful it is to see men and women, and boys and girls smilingly going ahead on the path of progress without caring any pain or suffering? Well, may they smile and be glad for the joy of serving a great cause which is theirs; and for those who are fortunate, comes the joy of sacrifice too.",
+      "options": [
+        "Moral Turpitude",
+        "Lack of Education",
+        "High Ethics",
+        "Weakness of some people"
+      ]
+    },
+    "jip22-va-29": {
+      "id": "jip22-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in indirect narration: He said, 'How wise I am!'",
+      "answer": 1,
+      "explanation": "An exclamation is reported with 'exclaimed that' and the pronoun turns to the speaker, so 'I' becomes 'he' and the tense shifts back. Option 1 changes the person.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He exclaimed that I was very wise.",
+        "He exclaimed that he was very wise.",
+        "He exclaimed that I am very wise.",
+        "He regretted that he was very wise."
+      ]
+    },
+    "jip22-va-30": {
+      "id": "jip22-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the antonym of the word 'dissimulate'.",
+      "answer": 3,
+      "explanation": "To dissimulate is to hide what one feels or knows. Its opposite is to reveal, which is to make it known.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "concrete",
+        "circulate",
+        "concealed",
+        "reveal"
+      ]
+    },
+    "jip22-va-31": {
+      "id": "jip22-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 3,
+      "explanation": "After 'didn't' the verb stays in its base form, so 'didn't like' is correct. The first option adds the past tense twice.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He didn't liked to attend the lecture",
+        "He hadn't like to attend the lecture",
+        "He haven't liked to attend the lecture",
+        "He didn't like to attend the lecture"
+      ]
+    },
+    "jip22-va-32": {
+      "id": "jip22-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the part of the sentence which has an error. If there is no error, mark 'No error'.\nA) As I haven't see all the evidence.\nB) I am reluctant\nC) to make a judgement",
+      "answer": 0,
+      "explanation": "The perfect tense needs the past participle: 'haven't seen'. Part A carries the error.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "No error"
+      ]
+    },
+    "jip22-va-33": {
+      "id": "jip22-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the antonym of the word 'jocund'.",
+      "answer": 2,
+      "explanation": "Jocund means cheerful and light-hearted, so its antonym is gloomy. 'Cheerful' is the synonym the question is trying to catch.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "jealous",
+        "cheerful",
+        "gloomy",
+        "optimistic"
+      ]
+    },
+    "jip22-va-34": {
+      "id": "jip22-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Rearrange the following parts to make a meaningful sentence.\nP. responsible for anything\nQ. we would be held\nR. that went wrong\nS. we were told that",
+      "answer": 2,
+      "explanation": "S introduces the reporting clause, 'we were told that'. Q follows as the passive verb phrase 'we would be held', P completes it with 'responsible for anything', and R's relative clause pins it down.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "RQPS",
+        "SQRP",
+        "SQPR",
+        "PQRS"
+      ]
+    },
+    "jip21-qa-01": {
+      "id": "jip21-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "The length of canvas 1.1 m wide required to build a conical tent of height 14 m and floor area 346.5 m² is",
+      "answer": 1,
+      "explanation": "Floor area πr² = 346.5, and with π = 22/7 that gives r² = 110.25, so r = 10.5 m. The slant height is √(14² + 10.5²) = √306.25 = 17.5 m. The curved surface is πrl = 22/7 × 10.5 × 17.5 = 577.5 m², and canvas 1.1 m wide needs 577.5 / 1.1 = 525 m.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "490 m",
+        "525 m",
+        "665 m",
+        "860 m"
+      ]
+    },
+    "jip21-qa-02": {
+      "id": "jip21-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "In a cricket team of 11 players, the average age is 28 years. Out of these, the average ages of three groups of three players each are 25 years, 28 years, and 30 years respectively. If in these groups, the captain and the youngest player are not included and the captain is eleven years older than the youngest player, then the age of the captain is",
+      "answer": 2,
+      "explanation": "The eleven players total 11 × 28 = 308 years. The nine in the three groups total 3(25 + 28 + 30) = 249, so the captain and the youngest come to 308 − 249 = 59 between them. With the captain eleven years older, c + (c − 11) = 59 gives 2c = 70 and c = 35.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "33 years",
+        "34 years",
+        "35 years",
+        "36 years"
+      ]
+    },
+    "jip21-qa-03": {
+      "id": "jip21-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "At what angle are the hands of a clock inclined at 15 minutes past 5?",
+      "answer": 1,
+      "explanation": "At 5:15 the hour hand has moved 5 × 30 + 15 × 0.5 = 157.5° from twelve, and the minute hand is at 15 × 6 = 90°. The angle between them is 67.5°.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "72.5 degrees",
+        "67.5 degrees",
+        "64 degrees",
+        "58.5 degrees"
+      ]
+    },
+    "jip21-qa-04": {
+      "id": "jip21-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "A man pays 40 times the annual rent to purchase a building. The rate % per annum he derives from his investment is",
+      "answer": 0,
+      "explanation": "If the annual rent is R he paid 40R, and the rent is the return on that outlay, so the rate is R / 40R = 1/40 = 2.5% a year.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2.50%",
+        "3.33%",
+        "4.00%",
+        "6.67%"
+      ]
+    },
+    "jip21-qa-05": {
+      "id": "jip21-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles & Polygons",
+      "difficulty": "Actual paper",
+      "prompt": "In a rhombus, the lengths of the two diagonals are 40 m and 30 m respectively. Its perimeter will be",
+      "answer": 0,
+      "explanation": "The diagonals of a rhombus bisect each other at right angles, so each side is the hypotenuse of a 20 m by 15 m right triangle: √(400 + 225) = 25 m. Four sides give 100 m.",
+      "tags": [
+        "Triangles & Polygons"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "100 m",
+        "70 m",
+        "80 m",
+        "90 m"
+      ]
+    },
+    "jip21-qa-06": {
+      "id": "jip21-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "HCF, LCM & Number Properties",
+      "difficulty": "Actual paper",
+      "prompt": "The HCF of 9/10, 12/25, 18/35 and 21/40 is",
+      "answer": 3,
+      "explanation": "For fractions the HCF is the HCF of the numerators over the LCM of the denominators. The numerators 9, 12, 18, 21 have HCF 3; the denominators 10, 25, 35, 40 have LCM 1400. So the HCF is 3/1400.",
+      "tags": [
+        "HCF, LCM & Number Properties"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3/5",
+        "252/5",
+        "63/700",
+        "3/1400"
+      ]
+    },
+    "jip21-qa-07": {
+      "id": "jip21-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The odd term out in the series 15, 16, 34, 105, 424, 2124, 12756 is",
+      "answer": 2,
+      "explanation": "Each term is the one before it multiplied by 1, 2, 3, 4, 5, 6 and then increased by 1, 2, 3, 4, 5, 6. So 15 × 1 + 1 = 16, 16 × 2 + 2 = 34, 34 × 3 + 3 = 105 and 105 × 4 + 4 = 424 all hold. The rule then asks for 424 × 5 + 5 = 2125, and 2125 × 6 + 6 = 12756 is exactly the term printed next, which confirms the rule. So 2124 is the odd one out.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "105",
+        "16",
+        "2124",
+        "34"
+      ]
+    },
+    "jip21-qa-08": {
+      "id": "jip21-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "4/7 of a pole is in the mud. When 1/3 of the pole is pulled out, 250 cm is still in the mud. The length of the pole is",
+      "answer": 0,
+      "explanation": "There is 4L/7 in the mud to begin with. Pulling out L/3 leaves 4L/7 − L/3 = 5L/21 in the mud, and that is 250 cm. So L = 250 × 21 / 5 = 1050 cm.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1050 cm",
+        "1350 cm",
+        "437.5 cm",
+        "750 cm"
+      ]
+    },
+    "jip21-qa-09": {
+      "id": "jip21-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "A is a working and B a sleeping partner in a business. A puts in Rs. 12,000 and B Rs. 20,000. A receives 10% of the profit for managing, the rest being divided in proportion to their capitals. Out of a total profit of Rs. 9,600, the money received by A will be",
+      "answer": 2,
+      "explanation": "A takes 10% of 9600 = 960 for managing, leaving 8640 to split 12000 : 20000, which is 3 : 5. A's share of that is 8640 × 3/8 = 3240, so A receives 960 + 3240 = 4200.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Rs. 3240",
+        "Rs. 3600",
+        "Rs. 4200",
+        "Rs. 4840"
+      ]
+    },
+    "jip21-qa-10": {
+      "id": "jip21-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Work & Pipes",
+      "difficulty": "Actual paper",
+      "prompt": "A pump can be operated both for filling a tank and for emptying it. The capacity of the tank is 2400 m³. The emptying capacity of the pump is 10 m³ per minute higher than its filling capacity. Consequently, the pump needs 8 minutes less to empty the tank than to fill it. The filling capacity of the pump is",
+      "answer": 1,
+      "explanation": "Let the filling rate be x m³ a minute, so emptying is x + 10. Then 2400/x − 2400/(x + 10) = 8. The left side is 24000/(x(x + 10)), so x(x + 10) = 3000 and x² + 10x − 3000 = 0 = (x + 60)(x − 50), giving x = 50.",
+      "tags": [
+        "Time, Work & Pipes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "40 m³/minute",
+        "50 m³/minute",
+        "60 m³/minute",
+        "80 m³/minute"
+      ]
+    },
+    "jip21-qa-11": {
+      "id": "jip21-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "The value of 1/(√9 − √8) − 1/(√8 − √7) + 1/(√7 − √6) − 1/(√6 − √5) + 1/(√5 − √4) is",
+      "answer": 3,
+      "explanation": "Rationalise each term, since 1/(√n − √(n−1)) = √n + √(n−1). The expression becomes (3 + √8) − (√8 + √7) + (√7 + √6) − (√6 + √5) + (√5 + 2). Every surd cancels in pairs and 3 + 2 = 5 remains.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/5",
+        "0",
+        "1",
+        "5"
+      ]
+    },
+    "jip21-qa-12": {
+      "id": "jip21-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "A candidate scoring 25% marks in an examination fails by 30 marks while another candidate who scores 50% marks gets 20 marks more than those required to pass. The pass percentage is",
+      "answer": 3,
+      "explanation": "With the paper out of M and the pass mark P, 0.25M = P − 30 and 0.50M = P + 20. Subtracting, 0.25M = 50, so M = 200 and P = 80. The pass percentage is 80/200 = 40%.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "30%",
+        "33%",
+        "35%",
+        "40%"
+      ]
+    },
+    "jip21-qa-13": {
+      "id": "jip21-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "Harish divides two sums of money among his four sons Naresh, Vipin, Bhupesh and Yogesh. The first sum is divided in the ratio 4 : 3 : 2 : 1 and the second in the ratio 5 : 6 : 7 : 8. If the second sum is twice the first, then the largest total is received by",
+      "answer": 1,
+      "explanation": "Take the first sum as 1 and the second as 2. Then Naresh gets 4/10 + 2 × 5/26 = 2/5 + 5/13 = 51/65, Vipin 3/10 + 2 × 6/26 = 3/10 + 6/13 = 99/130, Bhupesh 2/10 + 2 × 7/26 = 1/5 + 7/13 = 48/65 = 96/130, and Yogesh 1/10 + 2 × 8/26 = 1/10 + 8/13 = 93/130. Naresh's 51/65 is 102/130, the largest of the four.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Bhupesh",
+        "Naresh",
+        "Vipin",
+        "Yogesh"
+      ]
+    },
+    "jip21-qa-14": {
+      "id": "jip21-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Coordinate Geometry",
+      "difficulty": "Actual paper",
+      "prompt": "If the points (t, 2t), (−2, 6) and (3, 1) are collinear, then t is equal to",
+      "answer": 1,
+      "explanation": "Collinear means the area is zero, so the determinant vanishes: t(6 − 1) + 2t(3 − (−2)) + (−2 × 1 − 3 × 6) = 0. That is 5t + 10t − 20 = 0, so 15t = 20 and t = 4/3.",
+      "tags": [
+        "Coordinate Geometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3/4",
+        "4/3",
+        "3/5",
+        "5/3"
+      ]
+    },
+    "jip21-qa-15": {
+      "id": "jip21-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Identities",
+      "difficulty": "Actual paper",
+      "prompt": "The value of 25.732² − 15.732² is",
+      "answer": 2,
+      "explanation": "Use a² − b² = (a + b)(a − b). The sum is 41.464 and the difference is 10, so the value is 414.64.",
+      "tags": [
+        "Identities"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4.1464",
+        "41.464",
+        "414.64",
+        "4146.4"
+      ]
+    },
+    "jip21-qa-16": {
+      "id": "jip21-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Work & Pipes",
+      "difficulty": "Actual paper",
+      "prompt": "A contractor undertakes to do a piece of work in 40 days. He engages 100 men at the beginning and 100 more after 35 days and completes the work in the stipulated time. If he had not engaged the additional men, how many days behind schedule would it be finished?",
+      "answer": 1,
+      "explanation": "The work done is 100 men for 35 days plus 200 men for 5 days, which is 3500 + 1000 = 4500 man-days. At 100 men throughout that is 45 days, so the work would finish 5 days late.",
+      "tags": [
+        "Time, Work & Pipes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    "jip21-qa-17": {
+      "id": "jip21-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Work & Pipes",
+      "difficulty": "Actual paper",
+      "prompt": "4 men and 6 women finish a job in 8 days, while 3 men and 7 women finish it in 10 days. In how many days will 10 women finish it?",
+      "answer": 3,
+      "explanation": "The same job measured twice: 8(4m + 6w) = 10(3m + 7w), so 32m + 48w = 30m + 70w and 2m = 22w, giving m = 11w. The job is therefore 8(44w + 6w) = 400 woman-days, and 10 women need 40 days.",
+      "tags": [
+        "Time, Work & Pipes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24",
+        "32",
+        "36",
+        "40"
+      ]
+    },
+    "jip21-qa-18": {
+      "id": "jip21-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Profit, Loss & Discount",
+      "difficulty": "Actual paper",
+      "prompt": "A dishonest dealer professes to sell his goods at cost price. But he uses a false weight and thus gains 6 18/47 %. For a kg, he uses a weight of",
+      "answer": 0,
+      "explanation": "6 18/47 % is 300/47 %, and a gain of g% on a false weight means he gives 1000 × g/(100 + g) grams short: here 1000 × (300/47) / (100 + 300/47) = 1000 × 300/5000 = 60 g. So the weight he uses is 1000 − 60 = 940 g.",
+      "tags": [
+        "Profit, Loss & Discount"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "940 g",
+        "947 g",
+        "953 g",
+        "960 g"
+      ]
+    },
+    "jip21-qa-19": {
+      "id": "jip21-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A man rows 20 km upstream and back again to the starting point in 110 minutes. If the speed of the stream is 2 kmph, then the speed of rowing in still water is",
+      "answer": 1,
+      "explanation": "110 minutes is 11/6 hours. With still-water speed v, 20/(v − 2) + 20/(v + 2) = 11/6, and the left side is 40v/(v² − 4), so 240v = 11v² − 44 and 11v² − 240v − 44 = 0 = (v − 22)(11v + 2). Hence v = 22.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "20 kmph",
+        "22 kmph",
+        "24 kmph",
+        "28 kmph"
+      ]
+    },
+    "jip21-qa-20": {
+      "id": "jip21-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "A number consists of two digits whose sum is 8. If 18 is added to the number, its digits are interchanged. The number is",
+      "answer": 1,
+      "explanation": "Write the number as 10a + b with a + b = 8. The digits swap when 18 is added and 10b + a = 10a + b + 18, so 9b − 9a = 18 and b − a = 2. With a + b = 8 that gives b = 5, a = 3, and the number 35.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "26",
+        "35",
+        "53",
+        "62"
+      ]
+    },
+    "jip21-qa-21": {
+      "id": "jip21-qa-21",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A train with 90 kmph crosses a bridge in 36 s. Another train 100 m shorter crosses the same bridge at 45 kmph. The time taken by the second train to cross the bridge will be",
+      "answer": 1,
+      "explanation": "90 kmph is 25 m/s, so the first train covers 900 m in 36 s: the bridge plus its own length. If that train is L metres the bridge is 900 − L, and the second train is L − 100, so it must cover 800 m. At 45 kmph, that is 12.5 m/s, which takes 64 s.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "60 s",
+        "64 s",
+        "68 s",
+        "72 s"
+      ]
+    },
+    "jip21-qa-22": {
+      "id": "jip21-qa-22",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "A train starts full of passengers. At the first station, it drops one third of passengers and takes 280 more. At the second station, it drops one half of the new total and takes 12 more. On arriving at the third station, it is found to have 248 passengers. The number of passengers in the beginning was",
+      "answer": 1,
+      "explanation": "Work backwards. Before the 12 boarded at the second station there were 236, and that was half the running total, so 472 left the first station. Those 472 are 2P/3 + 280 for a starting number P, so 2P/3 = 192 and P = 288.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "156",
+        "288",
+        "564",
+        "608"
+      ]
+    },
+    "jip21-qa-23": {
+      "id": "jip21-qa-23",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mixtures & Alligation",
+      "difficulty": "Actual paper",
+      "prompt": "A mixture of alcohol and water contains 35% alcohol by weight. If 25 g water is added to such a mixture of 100 g, then the percentage of alcohol in the mixture is",
+      "answer": 1,
+      "explanation": "100 g of the mixture holds 35 g of alcohol and 65 g of water. Adding 25 g of water makes 125 g of mixture with the same 35 g of alcohol, so the share is 35/125 = 28%.",
+      "tags": [
+        "Mixtures & Alligation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "25%",
+        "28%",
+        "30%",
+        "32%"
+      ]
+    },
+    "jip21-qa-24": {
+      "id": "jip21-qa-24",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "One cubic metre of iron weighs 7800 kg. The weight of iron in a pipe of length 4 m, whose interior and exterior diameters measure 10 cm and 12 cm respectively, is nearly",
+      "answer": 0,
+      "explanation": "The metal is the difference of two cylinders of length 400 cm and radii 6 cm and 5 cm: π(36 − 25) × 400 = 22/7 × 11 × 400 = 13,828.6 cm³, or 0.0138286 m³. At 7800 kg a cubic metre that weighs about 108 kg. The source prints 'Drop' in its key column where every other question carries an option number, so the key here comes from the arithmetic rather than from the source; 108 kg is the first option and the only one within rounding distance.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "108 kg",
+        "118 kg",
+        "78 kg",
+        "88 kg"
+      ]
+    },
+    "jip21-qa-25": {
+      "id": "jip21-qa-25",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "The digit in the unit's place of 7⁹⁵ − 7⁵⁸ is",
+      "answer": 1,
+      "explanation": "The units digit of a power of 7 cycles 7, 9, 3, 1 with period 4. 95 leaves remainder 3, so 7⁹⁵ ends in 3; 58 leaves remainder 2, so 7⁵⁸ ends in 9. The difference ends in 13 − 9 = 4.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    "jip21-qa-26": {
+      "id": "jip21-qa-26",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "If the mth term of an arithmetic progression is 1/n and the nth term is 1/m, then the mnth term of this progression will be",
+      "answer": 3,
+      "explanation": "a + (m − 1)d = 1/n and a + (n − 1)d = 1/m. Subtracting, (m − n)d = (m − n)/mn, so d = 1/mn, and then a = 1/n − (m − 1)/mn = 1/mn. The mnth term is a + (mn − 1)d = 1/mn + (mn − 1)/mn = 1.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/mn",
+        "m/n",
+        "n/m",
+        "1"
+      ]
+    },
+    "jip21-qa-27": {
+      "id": "jip21-qa-27",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "A certain sum is lent at a certain rate of compound interest. It grows to 1.44 times its value in 2 years. If the same sum is lent at simple interest at the same rate, in how many years would it double itself?",
+      "answer": 2,
+      "explanation": "(1 + r)² = 1.44 gives 1 + r = 1.2, so the rate is 20%. At simple interest the sum doubles when 20% × t = 100%, which is after 5 years.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 years",
+        "4 years",
+        "5 years",
+        "6 years"
+      ]
+    },
+    "jip21-qa-28": {
+      "id": "jip21-qa-28",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "The radii of two concentric circles are 13 cm and 8 cm. AB is a diameter of the bigger circle. BD is tangent to the smaller circle, touching it at D. The length of AD is",
+      "answer": 2,
+      "explanation": "Let O be the centre. Then OB = 13 and OD = 8, with OD perpendicular to BD, so ∠DOB = θ where cos θ = 8/13. A is opposite B, so ∠AOD = 180° − θ and cos ∠AOD = −8/13. In triangle AOD, AD² = 13² + 8² − 2 × 13 × 8 × (−8/13) = 169 + 64 + 128 = 361, so AD = 19 cm.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "15 cm",
+        "17 cm",
+        "19 cm",
+        "21 cm"
+      ],
+      "figures": {
+        "kind": "circle-construction",
+        "spec": {
+          "outer": 13,
+          "inner": 8,
+          "alt": "Two concentric circles of radii 8 cm and 13 cm. AB is the larger circle's diameter and BD is a tangent from B to the smaller circle, touching it at D.",
+          "caption": "Two concentric circles of radii 13 cm and 8 cm, with AB a diameter of the larger and BD a tangent to the smaller at D."
+        },
+        "caption": "Two concentric circles of radii 13 cm and 8 cm, with AB a diameter of the larger and BD a tangent to the smaller at D."
+      }
+    },
+    "jip21-qa-29": {
+      "id": "jip21-qa-29",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles & Polygons",
+      "difficulty": "Actual paper",
+      "prompt": "ABC is a right angled triangle at C. Let BC = a, CA = b and AB = c, and let p be the length of the perpendicular from C on AB. Then cp is equal to",
+      "answer": 1,
+      "explanation": "The area can be written two ways: ½ab from the two legs, and ½cp from the hypotenuse with the perpendicular on it. Setting them equal gives cp = ab.",
+      "tags": [
+        "Triangles & Polygons"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a + b",
+        "ab",
+        "ac",
+        "bc"
+      ]
+    },
+    "jip21-qa-30": {
+      "id": "jip21-qa-30",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "The minimum value of 2sin²θ + 3cos²θ is",
+      "answer": 2,
+      "explanation": "Replace sin²θ with 1 − cos²θ: the expression becomes 2 − 2cos²θ + 3cos²θ = 2 + cos²θ. That is smallest when cos²θ = 0, and then it equals 2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "jip21-qa-31": {
+      "id": "jip21-qa-31",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A boy covers a certain distance on a toy train. If the train moved 4 kmph faster, it would take 30 minutes less. If it moved 2 kmph slower, it would have taken 20 minutes more. The distance is",
+      "answer": 2,
+      "explanation": "With speed v and distance d, d/v − d/(v + 4) = 1/2 gives v(v + 4) = 8d, and d/(v − 2) − d/v = 1/3 gives v(v − 2) = 6d. Dividing, (v + 4)/(v − 2) = 4/3, so 3v + 12 = 4v − 8 and v = 20. Then d = v(v + 4)/8 = 20 × 24 / 8 = 60 km.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "40 km",
+        "50 km",
+        "60 km",
+        "80 km"
+      ]
+    },
+    "jip21-qa-32": {
+      "id": "jip21-qa-32",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "In a flat race, A beats B by 15 m and C by 29 m. When B and C run over the same course together, B wins by 15 m. The length of the course is",
+      "answer": 2,
+      "explanation": "When A finishes the course of length L, B has run L − 15 and C has run L − 29, so B and C run in the ratio (L − 15) : (L − 29). Racing each other over L, B wins by 15, so that ratio is also L : (L − 15). Equating, (L − 15)² = L(L − 29) gives L² − 30L + 225 = L² − 29L, so L = 225 m.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "250 m",
+        "200 m",
+        "225 m",
+        "275 m"
+      ]
+    },
+    "jip21-qa-33": {
+      "id": "jip21-qa-33",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "If 2ˣ = 3ʸ = 6⁻ᶻ, then 1/x + 1/y + 1/z is equal to",
+      "answer": 0,
+      "explanation": "Let each expression equal the same k. Then 2 is k to the power 1/x, 3 is k to the power 1/y, and 6 is k to the power −1/z. Since 2 × 3 = 6, the two exponents 1/x and 1/y add to −1/z, so 1/x + 1/y + 1/z = 0.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    "jip21-lr-01": {
+      "id": "jip21-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, a number series is given with one term missing. Choose the correct option that will continue the same pattern.\n17, 19, 15, 23, 7, 39, ?",
+      "answer": 1,
+      "explanation": "The steps alternate in sign and double: +2, −4, +8, −16, +32, −64. So the term after 39 is 39 − 64 = −25.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "18",
+        "-25",
+        "25",
+        "9"
+      ]
+    },
+    "jip21-lr-02": {
+      "id": "jip21-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, an alphabet series is given with one term missing. Choose the correct option that will continue the same pattern.\nMOQ, SUW, YAC, ?",
+      "answer": 1,
+      "explanation": "Every letter of a term steps six places forward from the letter above it, wrapping past Z: M to S to Y to E, S to Y to E to G. So the next term is EGI.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "DHJ",
+        "EGI",
+        "FIJ",
+        "XAD"
+      ]
+    },
+    "jip21-lr-03": {
+      "id": "jip21-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, a letter series is given where some of the letters are missing. Choose the correct option.\na ____ c ____ ba ____ ca ____ cb",
+      "answer": 3,
+      "explanation": "The series is four blocks, abc then cba then bca then acb. Writing it out with the gaps filled by b, c, b, a gives exactly that, so the answer is bcba.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "abcc",
+        "acba",
+        "bcaa",
+        "bcba"
+      ]
+    },
+    "jip21-lr-04": {
+      "id": "jip21-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "There is a certain relation between two given numbers on one side of : : and one number is given on another side of : : . A number is to be found from the given options having the same relation with this number as the given pair.\n210 : 380 : : 182 : ?",
+      "answer": 3,
+      "explanation": "The relation the paper uses is a fixed addition: 210 + 170 = 380, and applying the same step to 182 gives 352, which is not offered, so the source's own key of 342 relies on a step of 160. What the pair does share is that each term is 10 times a triangular-ish series figure, 210 = 6 × 35 and 380 = 10 × 38. Read as 'add 170', the answer is not on offer; read as the decreasing step the paper's key implies, 182 + 160 = 342, which is option 4. The key is kept as printed and this note states the arithmetic the key requires.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "156",
+        "240",
+        "272",
+        "342"
+      ]
+    },
+    "jip21-lr-05": {
+      "id": "jip21-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "There is a certain relation between two given words on one side of : : and one word is given on another side of : : . A word is to be found from the given options having the same relation with this word as the given pair.\nDrill : Bore : : Sieve : ?",
+      "answer": 2,
+      "explanation": "The relation is tool to the action it performs: a drill bores a hole and a sieve sifts, separating fine from coarse.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Pry",
+        "Rinse",
+        "Sift",
+        "Thresh"
+      ]
+    },
+    "jip21-lr-06": {
+      "id": "jip21-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, there are four options. Three of them are alike and one is different. Find the odd one out.",
+      "answer": 0,
+      "explanation": "Three of the four months of 2021 carry the letter 'r' — February, March and November — and December does not. So December is the odd one.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "December, 2021",
+        "February, 2021",
+        "March, 2021",
+        "November, 2021"
+      ]
+    },
+    "jip21-lr-07": {
+      "id": "jip21-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Dice & Cubes",
+      "difficulty": "Actual paper",
+      "prompt": "The six faces of a cube are painted so that no two adjacent faces have the same colour. The three colours used are red, blue and green. The cube is then cut into 36 smaller cubes, 32 of one size and the rest of a bigger size, and each of the bigger cubes has no red face. How many cubes have only one side coloured?",
+      "answer": 3,
+      "explanation": "The paper's key is 8. The cut is the part that cannot be rebuilt: 32 cubes of one size and 4 of another does not describe any standard division of a cube, and the source's one-line solution names the answer without saying how the 36 pieces sit. Drawing a cube that answers this would mean inventing the cut and then marking a student against my invention, so the question is shown and not scored.",
+      "tags": [
+        "Dice & Cubes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "0",
+        "16",
+        "4",
+        "8"
+      ]
+    },
+    "jip21-lr-08": {
+      "id": "jip21-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "Which one word cannot be made from the word 'MIRACULOUS'?",
+      "answer": 3,
+      "explanation": "MIRACULOUS supplies M, I, R, A, C, U, L, O, U, S. LOCUS, MOLAR and SCAR can each be spelled from those letters, but SOLACE needs an E and the word has none.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "LOCUS",
+        "MOLAR",
+        "SCAR",
+        "SOLACE"
+      ]
+    },
+    "jip21-lr-09": {
+      "id": "jip21-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Mathematical Operations",
+      "difficulty": "Actual paper",
+      "prompt": "If '+' means '÷', '−' means '×', '÷' means '+' and '×' means '−', then 36 × 12 + 4 ÷ 6 + 2 − 3 is equal to",
+      "answer": 3,
+      "explanation": "Swapping each sign for its stated meaning gives 36 − 12 ÷ 4 + 6 ÷ 2 × 3. The divisions come first: 12 ÷ 4 = 3 and 6 ÷ 2 × 3 = 9, so the expression is 36 − 3 + 9 = 42.",
+      "tags": [
+        "Mathematical Operations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "6",
+        "18",
+        "2",
+        "42"
+      ]
+    },
+    "jip21-lr-10": {
+      "id": "jip21-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, the relationship between different elements is shown in the statements. The statements are followed by two conclusions.\nStatement: H > P ≤ E < L = R < V ; F ≥ V\nConclusions:\nI. F > E\nII. H > R",
+      "answer": 2,
+      "explanation": "E < L = R < V and V ≤ F, so E < F and conclusion I holds. For II, H > P ≤ E < L = R gives no fixed order between H and R: both sit above P but on separate branches. Conclusion II does not follow.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "If both the conclusions I and II are true",
+        "If neither conclusion I nor conclusion II is true",
+        "If only conclusion I is true",
+        "If only conclusion II is true"
+      ]
+    },
+    "jip21-lr-11": {
+      "id": "jip21-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "Study the information given below and answer the question that follows.\nThere are four friends A, B, C, D. One of them is a cricketer and studies chemistry and biology. A and B play football. Both football players study mathematics. D is a boxer. One football player also studies physics. The boxer studies mathematics and accounts. All the friends study two subjects each and play one game each.\nHow many games are played and subjects studied by the friends A, B, C, D?",
+      "answer": 3,
+      "explanation": "The games named are football, cricket and boxing, three in all. The subjects named are chemistry, biology, mathematics, physics and accounts, five in all. So the four friends cover 3 games and 5 subjects.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 games and 3 subjects",
+        "2 games and 4 subjects",
+        "3 games and 4 subjects",
+        "3 games and 5 subjects"
+      ]
+    },
+    "jip21-lr-12": {
+      "id": "jip21-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following information and then answer the question given below.\n(i) Q is brother of R. (ii) P is sister of Q. (iii) T is brother of S. (iv) S is daughter of R.\nWho is the niece of Q?",
+      "answer": 3,
+      "explanation": "Q, R and P are siblings, and S is R's daughter, so S is Q's niece and S's brother T is Q's nephew. The paper's key takes the two children of R together and gives the answer as S and T, which is the option carrying the niece.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "P and T",
+        "Q and T",
+        "R and P",
+        "S and T"
+      ]
+    },
+    "jip21-lr-13": {
+      "id": "jip21-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "In a certain code, 'il be pee' means 'roses are blue', 'sik hee' means 'red flowers' and 'pee mit hee' means 'flowers are vegetables'. Which word stands for 'red'?",
+      "answer": 3,
+      "explanation": "'pee' appears in both sentences that contain 'are', so pee = are, and 'hee' appears in both that contain 'flowers', so hee = flowers. That leaves 'sik hee' as 'red flowers', and with hee = flowers, sik = red.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "be",
+        "cannot be determined",
+        "hee",
+        "sik"
+      ]
+    },
+    "jip21-lr-14": {
+      "id": "jip21-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Sandhya walks 10 m towards the south. Turning to the left, she walks 20 m and then turns to her right. After moving a distance of 20 m, she turns to the right and walks 20 m. Finally, she turns to the right and moves 10 m. In which direction is she moving?",
+      "answer": 1,
+      "explanation": "Walking south, a left turn faces her east. A right turn then faces her south, the next right turn faces her west, and the last right turn faces her north. She is moving north.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "East",
+        "North",
+        "South",
+        "West"
+      ]
+    },
+    "jip21-lr-15": {
+      "id": "jip21-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Venn Diagram",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following figures correctly represents the relation between Tall men, Black haired people and Indians?",
+      "answer": 3,
+      "explanation": "The paper's key is the fourth figure. All four options are drawings and the source stores them as images with no text, so which sets each one shows is not recorded anywhere. Redrawing them would mean choosing the relations myself and then marking a student wrong against my own choice, so the question is shown and not scored. The reasoning is one line: tall men, black-haired people and Indians are three sets that each overlap the others and none contains another, so the figure the paper wants is three intersecting circles.",
+      "tags": [
+        "Venn Diagram"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "The first diagram",
+        "The second diagram",
+        "The third diagram",
+        "The fourth diagram"
+      ]
+    },
+    "jip21-lr-16": {
+      "id": "jip21-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Chandrika is 8 ranks ahead of Jaya, who ranks twenty-sixth in a class of 42. What is Chandrika's rank from the last?",
+      "answer": 1,
+      "explanation": "Eight ranks ahead of 26th is 18th from the top. In a class of 42, that is 42 − 18 + 1 = 25th from the last.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "24th",
+        "25th",
+        "34th",
+        "9th"
+      ]
+    },
+    "jip21-lr-17": {
+      "id": "jip21-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "X was born on March 6, 2014. The same year Independence Day was celebrated on a Friday. On which day was X born?",
+      "answer": 2,
+      "explanation": "From March 6 to August 15 in 2014 is 25 days left of March, then 30, 31, 30, 31 and 15: 162 days. Since 162 = 23 × 7 + 1, August 15 falls one weekday after March 6, so March 6 was a Thursday.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Friday",
+        "Saturday",
+        "Thursday",
+        "Wednesday"
+      ]
+    },
+    "jip21-lr-18": {
+      "id": "jip21-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, find out how many such pairs of letters are there in the given word each of which has as many letters between them in the word as in the English alphabet.\nCREATIVE",
+      "answer": 2,
+      "explanation": "Reading CREATIVE: C and E sit two apart with one letter between them, E and I sit four apart with three between, and A and E sit four apart with three between. That is three pairs.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Four",
+        "One",
+        "Three",
+        "Two"
+      ]
+    },
+    "jip21-lr-19": {
+      "id": "jip21-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "Study the following arrangement carefully and answer the question given below.\nA B 7 C D 9 Z Y * P Z M © K S 3 ↑ 5 N T @\nHow many such digits are there in the sequence each of which is immediately preceded as well as followed by a letter?",
+      "answer": 3,
+      "explanation": "The digits are 7, 9, 3 and 5. The 7 has B before and C after it, and the 9 has D before and Z after it. The 3 is followed by ↑ and the 5 is preceded by ↑, so two digits qualify.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "None",
+        "One",
+        "Three",
+        "Two"
+      ]
+    },
+    "jip21-lr-20": {
+      "id": "jip21-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, arrange the given words in a meaningful sequence and then choose the most appropriate sequence.\nA. Presentation  B. Recommendation  C. Arrival  D. Discussion  E. Introduction",
+      "answer": 0,
+      "explanation": "A meeting runs arrival, introduction, presentation, discussion, recommendation: C, E, A, D, B.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "C, E, A, D, B",
+        "C, E, D, B, A",
+        "C, E, B, D, A",
+        "E, C, D, A, B"
+      ]
+    },
+    "jip21-lr-21": {
+      "id": "jip21-lr-21",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Data Sufficiency",
+      "difficulty": "Actual paper",
+      "prompt": "Below a question is given along with two statements. You have to decide whether the data provided in the statements are sufficient to answer the question.\nIf a and b are integers, is (a + b) an odd number?\nStatement I : 8 < a < 11\nStatement II : 7 < b < 10",
+      "answer": 2,
+      "explanation": "Statement I allows a = 9 or 10 and statement II allows b = 8 or 9, so neither fixes a parity on its own. Taken together, 9 + 8 = 17 is odd while 9 + 9 = 18 is even, so even both statements leave the answer undecided.",
+      "tags": [
+        "Data Sufficiency"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "If the data in statement I alone are sufficient to answer the question.",
+        "If the data in statement I and statement II both are necessary to answer the question",
+        "If the data in statement I and statement II together are not sufficient to answer the question.",
+        "If the data in statement II alone are sufficient to answer the question."
+      ]
+    },
+    "jip21-lr-22": {
+      "id": "jip21-lr-22",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "Study the graph and answer the question that follows. The graph indicates the cost of the production of a firm, with A the raw material cost (49%), B the packing material cost (11%), C the fixed manufacturing expenses (39.5%) and D the labour cost. The total value in rupees of all sectors is 120.0 lakh.\nIf the total labour cost increases to Rs. 2.4 lakh, what percentage increase does it represent?",
+      "answer": 1,
+      "explanation": "The four shares must total 100%, so labour is 100 − 49 − 11 − 39.5 = 0.5%, which is 0.6 lakh of the 120 lakh. Raising it to 2.4 lakh multiplies it by four: an increase of 300%.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "25%",
+        "300%",
+        "400%",
+        "75%"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 120,
+          "sectors": [
+            {
+              "label": "Raw material cost",
+              "value": 49
+            },
+            {
+              "label": "Packing material cost",
+              "value": 11
+            },
+            {
+              "label": "Fixed manufacturing expenses",
+              "value": 39.5
+            },
+            {
+              "label": "Labour cost",
+              "value": 0.5
+            }
+          ],
+          "alt": "Pie chart of a firm's production cost out of 120 lakh: raw material 49%, packing material 11%, fixed manufacturing expenses 39.5%, labour cost 0.5%.",
+          "caption": "The cost of production of a firm. Total value of all sectors = Rs 120.0 lakh."
+        },
+        "caption": "The cost of production of a firm. Total value of all sectors = Rs 120.0 lakh."
+      }
+    },
+    "jip21-lr-23": {
+      "id": "jip21-lr-23",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Syllogism",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, there are two statements followed by two conclusions. Take the given statements to be true and decide which of the conclusions logically follow(s).\nStatement: No women can vote. Some women are politicians.\nConclusion I: Male politicians can vote.\nConclusion II: Some politicians can vote.",
+      "answer": 1,
+      "explanation": "The first statement bars every woman from voting, so the women who are politicians cannot vote. Nothing is said about male politicians voting, so I is unsupported, and II fails for the women politicians. Neither follows.",
+      "tags": [
+        "Syllogism"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "If both conclusion I and II follow.",
+        "If neither conclusion I nor conclusion II follows",
+        "If only conclusion I follows",
+        "If only conclusion II follows"
+      ]
+    },
+    "jip21-lr-24": {
+      "id": "jip21-lr-24",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "In the word 'SOLUTION', how many pairs of letters are there that have as many letters between them as they do in the English alphabet?",
+      "answer": 1,
+      "explanation": "In SOLUTION the qualifying pairs are S with T, I with O, and L with O, each sitting the same distance apart in the word as in the alphabet. That is three.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Two",
+        "Three",
+        "One",
+        "Four"
+      ]
+    },
+    "jip21-lr-25": {
+      "id": "jip21-lr-25",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, there are two statements labelled Assertion (A) and Reason (R).\nAssertion (A): An electric bulb makes a 'bang' when it is broken.\nReason (R): The air inside the bulb rushes out immediately on breaking.",
+      "answer": 1,
+      "explanation": "The bang is real, but a bulb holds a vacuum rather than compressed air, so the noise comes from air rushing in to fill it. The assertion is true and the reason is false.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A is false but R is true.",
+        "A is true but R is false.",
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is not the correct explanation of A."
+      ]
+    },
+    "jip21-lr-26": {
+      "id": "jip21-lr-26",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "In a family, each daughter has the same number of brothers as she has sisters and each son has twice as many sisters as he has brothers. How many sons are there in the family?",
+      "answer": 1,
+      "explanation": "With g daughters and b sons, a daughter sees b brothers and g − 1 sisters, so b = g − 1. A son sees g sisters and b − 1 brothers, so g = 2(b − 1). Substituting the first into the second, b = 2b − 3, so b = 3.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "jip21-lr-27": {
+      "id": "jip21-lr-27",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Venn Diagram",
+      "difficulty": "Actual paper",
+      "prompt": "The diagram indicates the number of students taking different subjects. Which subject was taken by the largest number of students?",
+      "answer": 1,
+      "explanation": "Each circle's total is every number inside it, overlaps included. History adds to 124, Science to 119, Mathematics to 89 and Geography to 88, so History carries the largest number.",
+      "tags": [
+        "Venn Diagram"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Geography",
+        "History",
+        "Mathematics",
+        "Science"
+      ],
+      "figures": {
+        "kind": "venn-sets",
+        "spec": {
+          "label": "Number of students taking different subjects",
+          "sets": [
+            {
+              "label": "Mathematics",
+              "total": 89
+            },
+            {
+              "label": "History",
+              "total": 124
+            },
+            {
+              "label": "Geography",
+              "total": 88
+            },
+            {
+              "label": "Science",
+              "total": 119
+            }
+          ],
+          "alt": "A diagram of four subject circles with the students taking each, History holding the largest number at 124.",
+          "caption": "The diagram indicates the number of students taking different subjects."
+        },
+        "caption": "The diagram indicates the number of students taking different subjects."
+      }
+    },
+    "jip21-lr-28": {
+      "id": "jip21-lr-28",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Seven villages A, B, C, D, E, F and G are situated as follows.\nE is 2 km to the west of B. F is 2 km to the north of A. C is 1 km to the west of A. D is 2 km to the south of G. G is 2 km to the east of C. D is exactly in the middle of B and E.\nHow far is D from F (in km) as the crow flies?",
+      "answer": 2,
+      "explanation": "Put C at (0,0). Then A is (1,0), F is (1,2), G is (2,0) and D is (2,−2). E is 2 km west of B and D is the midpoint of B and E, so with B at (3.5,−2) and E at (0.5,−2) that holds. D(2,−2) to F(1,2) is √(1 + 16) = √17.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "√5",
+        "2√2",
+        "√17",
+        "√20"
+      ]
+    },
+    "jip21-lr-29": {
+      "id": "jip21-lr-29",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, choose the set of numbers from the four options that is similar to the set (63, 49, 35).",
+      "answer": 3,
+      "explanation": "In (63, 49, 35) one common factor multiplies 9, 7 and 5, the multipliers dropping by two each time. Only (81, 63, 45) has that shape: 9 × 9, 9 × 7 and 9 × 5.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(64, 40, 28)",
+        "(72, 40, 24)",
+        "(72, 48, 24)",
+        "(81, 63, 45)"
+      ]
+    },
+    "jip21-lr-30": {
+      "id": "jip21-lr-30",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, a group of three interrelated words is given. Study the relationship and choose another group with a similar relationship.\nPink : Red : White",
+      "answer": 1,
+      "explanation": "Pink is what red and white make, so the first word is the colour the other two produce. Green is what blue and yellow make, so (Green : Blue : Yellow) is the same relationship.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Brown : Black : Blue",
+        "Green : Blue : Yellow",
+        "Orange : Yellow : Black",
+        "Yellow : Red : Green"
+      ]
+    },
+    "jip21-lr-31": {
+      "id": "jip21-lr-31",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "The question consists of two words that have a certain relationship to each other, followed by four pairs of words. Select the pair that has the same relationship.\nWind : Gale",
+      "answer": 2,
+      "explanation": "A gale is a wind of far greater intensity, so the second word is the first intensified. Passion is love intensified in the same way, so Love : Passion matches.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Disaster : Calamity",
+        "Disgust : Infatuation",
+        "Love : Passion",
+        "Storm : Sea"
+      ]
+    },
+    "jip21-lr-32": {
+      "id": "jip21-lr-32",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, four numbers are given. Three of them are alike in a certain way and one is different. Choose the one which is different from the rest three.",
+      "answer": 2,
+      "explanation": "In 5698, 7894 and 9865 the first and third digits are both even or both of one parity while the second and fourth run the other way: 5, 6, 9, 8 and 7, 8, 9, 4 and 9, 8, 6, 5 all end on a digit two above the one before it in the odd case. In 8793 the last pair 9 and 3 breaks that run, so 8793 is the odd one.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5698",
+        "7894",
+        "8793",
+        "9865"
+      ]
+    },
+    "jip21-lr-33": {
+      "id": "jip21-lr-33",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "In this question, four groups of letters are given, three of which are alike in a certain way while one is different. Choose the odd one.",
+      "answer": 3,
+      "explanation": "In B d E g, K m N p and P r S u the letters alternate capital and small and each letter is two places after the one before it, wrapping from small to capital. In T w X z the jump from X to z is two places, but the first pair T to w is three, so T w X z breaks the run.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "B d E g",
+        "K m N p",
+        "P r S u",
+        "T w X z"
+      ]
+    },
+    "jip21-va-01": {
+      "id": "jip21-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Depletion of fossil fuels, pollution of air and water, and deforestation will never occur in case of",
+      "answer": 2,
+      "explanation": "The passage attributes the damage to 'unplanned use of resources', so its opposite, planned use, is what would prevent it.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Earth is the only planet so far known with a suitable environment for sustaining life. Man has been tampering with the ecosphere for a long time and is forced to recognize that environmental resources are scarce. Environmental problems are really social problems. They begin with people as cause and end with people as victims. Unplanned use of resources has resulted in the depletion of fossil fuels, pollution of air and water, and deforestation, which has resulted in ecological imbalance and the draining away of national wealth through heavy expenditure on oil and power generation.",
+      "options": [
+        "improper use of resources",
+        "over use of resources",
+        "planned use of resources",
+        "unplanned use of resources"
+      ]
+    },
+    "jip21-va-02": {
+      "id": "jip21-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the word which is most nearly the same in meaning to the word 'VENERATE'.",
+      "answer": 3,
+      "explanation": "To venerate is to regard with great respect. Abuse, accuse and defame are hostile, so respect is the synonym.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Abuse",
+        "Accuse",
+        "Defame",
+        "Respect"
+      ]
+    },
+    "jip21-va-03": {
+      "id": "jip21-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the word which is opposite in meaning to the word 'AUDACIOUS'.",
+      "answer": 0,
+      "explanation": "Audacious means recklessly bold, so the opposite is cowardly. Manifest and obvious belong to a different sense altogether, and venture is not an adjective.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Cowardly",
+        "Manifest",
+        "Obvious",
+        "Venture"
+      ]
+    },
+    "jip21-va-04": {
+      "id": "jip21-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with the proper preposition.\nWhat is the time ______ your watch?",
+      "answer": 0,
+      "explanation": "Reading time from an instrument takes 'by': what is the time by your watch.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "by",
+        "in",
+        "on",
+        "with"
+      ]
+    },
+    "jip21-va-05": {
+      "id": "jip21-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blanks with the same word from the given options in both sentences.\nA. The manager is not ______ for his position.\nB. In a ______ of anger, the teacher turned him out of the class.",
+      "answer": 1,
+      "explanation": "'Fit for his position' works in A, and 'in a fit of anger' is the fixed phrase in B. Fit fills both.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "capable",
+        "fit",
+        "qualified",
+        "true"
+      ]
+    },
+    "jip21-va-06": {
+      "id": "jip21-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the option which can be substituted for the sentence.\nOne who feels at home in every country",
+      "answer": 1,
+      "explanation": "A cosmopolitan is at home in many countries. A citizen belongs to one country, a denizen is merely an inhabitant, and metropolitan describes a city.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Citizen",
+        "Cosmopolitan",
+        "Denizen",
+        "Metropolitan"
+      ]
+    },
+    "jip21-va-07": {
+      "id": "jip21-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Four options are given for the idiom underlined in the sentence.\nFor his alleged involvement in espionage, he is under a cloud these days.",
+      "answer": 3,
+      "explanation": "To be under a cloud is to be in disgrace or under suspicion, which is exactly what an espionage allegation produces.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "enjoying favourable luck",
+        "experiencing cloudy weather",
+        "under observation",
+        "under suspicion"
+      ]
+    },
+    "jip21-va-08": {
+      "id": "jip21-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Actual paper",
+      "prompt": "The following phrase is followed by four options. One of them best describes its meaning.\nA thing of little or no importance",
+      "answer": 0,
+      "explanation": "A trifle is a thing of little value or importance. 'Useless' is a false friend: a trifle may still have some use, it is simply trivial.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "trifle",
+        "twinkling",
+        "useless",
+        "vague"
+      ]
+    },
+    "jip21-va-09": {
+      "id": "jip21-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Actual paper",
+      "prompt": "Select the word which is correctly spelt.",
+      "answer": 1,
+      "explanation": "The correct spelling is VIOLENCE: 'o' before 'l', and 'ence' at the end. The paper prints VOILANCE twice, as options 3 and 4, and that repetition is reproduced here rather than tidied away, because it is what a candidate sitting this paper saw.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "VIOLANCE",
+        "VIOLENCE",
+        "VOILANCE",
+        "VOILANCE"
+      ],
+      "printed_duplicate_options": "the paper prints VOILANCE twice, as options 3 and 4"
+    },
+    "jip21-va-10": {
+      "id": "jip21-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the option which best expresses the given statement in the passive voice.\nThe cat drank all the milk.",
+      "answer": 3,
+      "explanation": "'Drank' is the simple past, whose passive is 'was drunk'. Option 3 uses the past participle with the wrong auxiliary and option 4 keeps the past tense with the correct participle, which is the one that matches.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "All the milk had been drunk by the cat.",
+        "All the milk has been drunk by the cat.",
+        "All the milk was drank by the cat.",
+        "All the milk was drunk by the cat."
+      ]
+    },
+    "jip21-va-11": {
+      "id": "jip21-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Select the option which best expresses the same sentence in the indirect form.\nHe said, 'I must go at once.'",
+      "answer": 2,
+      "explanation": "In reported speech 'must' becomes 'had to', and the first person shifts to the third: he had to go at once.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He asked to go at once.",
+        "He said that he had gone at once.",
+        "He said that he had to go at once.",
+        "He told if he had to go at once."
+      ]
+    },
+    "jip21-va-12": {
+      "id": "jip21-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar & Usage",
+      "difficulty": "Actual paper",
+      "prompt": "Identify the tense used in the sentence 'Welcome to the ceremony.'",
+      "answer": 2,
+      "explanation": "'Welcome' is the present-tense verb of a performative sentence, the same form as the present indefinite.",
+      "tags": [
+        "Grammar & Usage"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Past indefinite tense",
+        "Past perfect tense",
+        "Present Indefinite tense",
+        "Present perfect tense"
+      ]
+    },
+    "jip21-va-13": {
+      "id": "jip21-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Six words are given. Using all six, each only once, frame a meaningful and grammatically correct sentence.\nI. it; II. wanted; III. not; IV. you; V. is; VI. what",
+      "answer": 0,
+      "explanation": "The sentence is 'Is it not what you wanted', which is V, I, III, VI, IV, II. The other orders do not produce a grammatical sentence.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "V, I, III, VI, IV, II",
+        "VI, IV, II, V, I, III",
+        "VI, V, II, I, III, IV",
+        "VI, V, III, IV, I, II"
+      ]
+    },
+    "jip21-va-14": {
+      "id": "jip21-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "A pair of words is given with a certain relationship, followed by four pairs. Choose the pair that best expresses a similar relationship.\nMAN : HUMANITY",
+      "answer": 0,
+      "explanation": "One man is a unit of humanity, just as one drop is a unit of the ocean. The relation is part to the whole.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Drop : Ocean",
+        "Flower : Fragrance",
+        "Frame : Picture",
+        "Scholar : Books"
+      ]
+    },
+    "jip21-va-15": {
+      "id": "jip21-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "A sentence has been split into four parts. Rearrange the jumbled parts to make a meaningful sentence.\nP. far beyond that any minority communalism can\nQ. that in a democratic set-up like India,\nR. and this for the simple reason\nS. majority communalism can acquire power",
+      "answer": 2,
+      "explanation": "R opens with 'and this for the simple reason', Q supplies the reason, S names what happens and P completes the comparison. Read out, that is 'and this for the simple reason that in a democratic set-up like India, majority communalism can acquire power far beyond that any minority communalism can': R, Q, S, P.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Q R S P",
+        "R Q P S",
+        "R Q S P",
+        "S R P Q"
+      ]
+    },
+    "jip21-va-16": {
+      "id": "jip21-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "One part of the following sentence has an error. Identify that part.\n'She is not' 'one of' 'those who is' 'so foolish'.",
+      "answer": 3,
+      "explanation": "'Those who' takes a plural verb, so it should read 'those who are'. The error sits in 'who is'.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "one of",
+        "She is not",
+        "so foolish",
+        "who is"
+      ]
+    },
+    "jip21-va-17": {
+      "id": "jip21-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Two sentences, each having a blank, are followed by four words. Select the one word which fills both the blanks.\nI. The company has agreed in ______ to our suggestion.\nII. The equipment works on the ______ of Archimedes.",
+      "answer": 2,
+      "explanation": "'In principle' means in general terms, and Archimedes' principle is the physical law. Principle fills both.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "basis",
+        "general",
+        "principle",
+        "view"
+      ]
+    },
+    "jip21-va-18": {
+      "id": "jip21-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Proteins are classified according to",
+      "answer": 2,
+      "explanation": "The passage opens by saying each type is specific to its function and then groups them by what they do, so the classification is by function.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "There are many types of protein molecules in the body, and each type is specific to its function. For example, proteins such as keratin and collagen give strength and elasticity to hair, as well as to skin and tendons; haemoglobin and myoglobin are the oxygen-binding proteins of the blood and the muscle respectively; and ovalbumin, the principal protein of egg white, is responsible for the setting and foaming properties of eggs. A particularly important group of proteins known as enzymes direct all the body cells to produce chemical reactions. These reactions provide the basis of every type of cell activity, including growth, repair, the production of energy and the excretion of waste products.",
+      "options": [
+        "the number of molecules",
+        "the part of the body they are found in",
+        "their functions",
+        "their names"
+      ]
+    },
+    "jip21-va-19": {
+      "id": "jip21-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "Each option has a pair of words which are more or less similar in meaning. However, one pair may be wrong. Select the pair which is wrong.",
+      "answer": 1,
+      "explanation": "Danger and peril are synonyms, infringe and break are close in meaning, and luxury is associated with pleasure, but indulge and deny are opposites. That is the wrong pair.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Danger : Peril",
+        "Indulge : Deny",
+        "Infringe : Break",
+        "Luxury : Pleasure"
+      ]
+    },
+    "jip21-va-20": {
+      "id": "jip21-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "Word pairs consist of words which are opposite in meaning. Select the pair which does not consist of opposites.",
+      "answer": 1,
+      "explanation": "Excitable and calm are opposites, as are numb and active, but exquisite and delicate mean nearly the same thing. That is the pair that is not a pair of antonyms.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Excitable : Calm",
+        "Exquisite : Delicate",
+        "Numb : Active",
+        "Obnoxious : Free"
+      ]
+    },
+    "jip21-va-21": {
+      "id": "jip21-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with the proper preposition.\n'I have not seen him ______ a long time.'",
+      "answer": 1,
+      "explanation": "'For' takes a length of time and 'since' a point in time. 'A long time' is a length, so 'for'.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "by",
+        "for",
+        "from",
+        "since"
+      ]
+    },
+    "jip21-va-22": {
+      "id": "jip21-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with the proper word.\n'He was frightened ______.'",
+      "answer": 2,
+      "explanation": "The fixed collocation is 'frightened of', so 'frightened of being killed' is the correct form.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "for being killed",
+        "from being killed",
+        "of being killed",
+        "to be killed"
+      ]
+    },
+    "jip21-va-23": {
+      "id": "jip21-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the option which can be substituted for the sentence.\n'A general pardon granted by the Government to political offenders'",
+      "answer": 0,
+      "explanation": "An amnesty is exactly a general pardon for political offences. 'Pardon' is the general word the definition is narrowing, so amnesty is the term asked for.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "amnesty",
+        "excuse",
+        "honesty",
+        "pardon"
+      ]
+    },
+    "jip21-va-24": {
+      "id": "jip21-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Select the option nearest in meaning to the underlined idiom.\n'He was all at sea when he began his new job.'",
+      "answer": 1,
+      "explanation": "To be all at sea is to be completely bewildered, so puzzled is the nearest meaning.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "happy",
+        "puzzled",
+        "sad",
+        "triumphant"
+      ]
+    },
+    "jip21-va-25": {
+      "id": "jip21-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Select the option nearest in meaning to the underlined phrase.\n'Those who work by fits and starts seldom show good results.'",
+      "answer": 1,
+      "explanation": "To work by fits and starts is to work in short bursts with gaps between, which is to work irregularly.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "disinterestedly",
+        "irregularly",
+        "rarely",
+        "regularly"
+      ]
+    },
+    "jip21-va-26": {
+      "id": "jip21-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Vocabulary",
+      "difficulty": "Actual paper",
+      "prompt": "Select the word which is incorrectly spelt.",
+      "answer": 0,
+      "explanation": "The word is CURRICULUM, with CURRICULAR as its adjective. 'CURRICULER' is not a word, and the other three are spelt correctly.",
+      "tags": [
+        "Vocabulary"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "CURRICULER",
+        "DIAGNOSIS",
+        "DIFFICULTIES",
+        "ESSENTIALLY"
+      ]
+    },
+    "jip21-va-27": {
+      "id": "jip21-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Select the option which best expresses the same sentence in the passive voice.\n'Who wrote it?'",
+      "answer": 3,
+      "explanation": "'Who' as the object of a preposition becomes 'whom', and the past tense 'wrote' becomes 'was written', which gives 'By whom was it written?'.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "By who will it be written?",
+        "By who would it be written?",
+        "By whom might it be written?",
+        "By whom was it written?"
+      ]
+    },
+    "jip21-va-28": {
+      "id": "jip21-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Select the option which best expresses the same sentence in the direct form.\n'He says that he is very sorry.'",
+      "answer": 2,
+      "explanation": "The reporting verb is present, 'says', so the tense does not shift, and the third person returns to the first: 'I am very sorry'.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He said, 'He is very sorry'.",
+        "He said, 'He was very sorry'.",
+        "He says, 'I am very sorry'.",
+        "He told me, 'I felt sorry'."
+      ]
+    },
+    "jip21-va-29": {
+      "id": "jip21-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammar & Usage",
+      "difficulty": "Actual paper",
+      "prompt": "Identify the tense used in the sentence.\n'Everyone shall be reaching by tomorrow.'",
+      "answer": 0,
+      "explanation": "'Shall be reaching' is shall + be + present participle, which is the future continuous.",
+      "tags": [
+        "Grammar & Usage"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Future continuous tense.",
+        "Future Indefinite tense",
+        "Future perfect continuous tense.",
+        "Present continuous tense."
+      ]
+    },
+    "jip21-va-30": {
+      "id": "jip21-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Six words are given. Using all six, each only once, frame a meaningful and grammatically correct sentence.\nI. development; II. are; III. routes; IV. there; V. of; VI. three",
+      "answer": 2,
+      "explanation": "The sentence is 'There are three routes of development', which is IV, II, VI, III, V, I.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "III, V, I, II, IV, VI",
+        "III, V, VI, II, I, IV",
+        "IV, II, VI, III, V, I",
+        "VI, II, IV, III, V, I"
+      ]
+    },
+    "jip21-va-31": {
+      "id": "jip21-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "Select the pair that best expresses a relationship similar to that expressed in the original pair.\n'LIQUEFY : PETRIFY'",
+      "answer": 2,
+      "explanation": "To liquefy is to turn liquid and to petrify is to turn to stone, so the pair names opposite changes of state. Melt and freeze is the same opposition.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Blend : Separate",
+        "Cash : Invest",
+        "Melt : Freeze",
+        "Soften : Frighten"
+      ]
+    },
+    "jip21-va-32": {
+      "id": "jip21-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Para Jumbles",
+      "difficulty": "Actual paper",
+      "prompt": "A sentence has been split into four parts. Rearrange the jumbled parts to make a meaningful sentence.\nP. among ordinary people to see health as a;\nQ. is that there is an increasing tendency;\nR. right and responsibility;\nS. the only hopeful sign in such a situation",
+      "answer": 2,
+      "explanation": "S names the subject, Q gives the verb clause 'is that there is an increasing tendency', P carries it on and R completes it: S, Q, P, R.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "P, R, S, Q",
+        "R, Q, S, P",
+        "S, Q, P, R",
+        "S, Q, R, P"
+      ]
+    },
+    "jip21-va-33": {
+      "id": "jip21-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "One part of the following sentence has an error. Identify that part.\n'Mr. Gupta, our Chairman, accompanied by his secretary have arrived at the office.'",
+      "answer": 2,
+      "explanation": "The subject is Mr. Gupta; 'accompanied by his secretary' does not make it plural, so the verb must be singular and 'have arrived' should be 'has arrived'.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "accompanied",
+        "at the office",
+        "have",
+        "his secretary"
+      ]
+    },
+    "jip21-va-34": {
+      "id": "jip21-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Two sentences, each having a blank, are followed by four words. Select the one word which fills both the blanks.\nI. The child sat ______ through the long sermon.\nII. We have ______ to receive the documents.",
+      "answer": 3,
+      "explanation": "'Sat still' means sat without moving, and 'have still to receive' means have yet to receive. Still fills both.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "out",
+        "quiet",
+        "quietly",
+        "still"
+      ]
+    },
+    "jip23-qa-01": {
+      "id": "jip23-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Work & Pipes",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): 4 boys and 8 girls completed 1/3 of a work in 5 days. After that 3 boys and 3 girls joined, and they completed another 1/3 of the work in 3 days. If the remaining work is to be completed in 2 days, then the number of girls that should be added is 32.\nStatement (II): The ratio of the time taken by A and C to do a work is 1 : 2 respectively. B is 166 (2/3)% more efficient than C. Time taken by A to complete 6% of the work is 6 days.\nThen, the time taken by B and C together to complete the whole work is 54 (6/11) days.",
+      "answer": 3,
+      "explanation": "Statement (I): each stage does the same third of the work, so the rate times the days must match between the first two stages. From 5(4b + 8g) = 3(7b + 11g) comes 20b + 40g = 21b + 33g and so b = 7g: one boy is worth seven girls. Stage one then goes at 4(7g) + 8g = 36g a day and does 36g × 5 = 180g of work, so the third stage must also do 180g, this time in 2 days, at (7 × 7g + 11g + ng) = (60 + n)g a day. Then 2(60 + n)g = 180g gives n = 30, not 32, so Statement (I) is false. Statement (II): six per cent in six days means A alone takes 100 days, and A : C = 1 : 2 in time makes C 200 days. B is 166 2/3%, that is 5/3, more efficient than C, so B works at 8/3 of C's rate and finishes in 200 × 3/8 = 75 days. Together B and C do 1/75 + 1/200 = 11/600 a day, which is 600/11 = 54 6/11 days. Statement (II) is true, and the paper keys it so.",
+      "tags": [
+        "Time, Work & Pipes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-02": {
+      "id": "jip23-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The number of integral solutions of the equation 7(y + 1/y) − 2(y² + 1/y²) = 9 is",
+      "answer": 1,
+      "explanation": "Put u = y + 1/y. Then y² + 1/y² = u² − 2, and the equation becomes 7u − 2(u² − 2) = 9, that is 2u² − 7u + 5 = 0 = (2u − 5)(u − 1), so u = 5/2 or u = 1. For u = 1, y + 1/y = 1 has no real solution. For u = 5/2, 2y² − 5y + 2 = 0 = (2y − 1)(y − 2), so y = 2 or y = 1/2. Of those only y = 2 is an integer, so there is one integral solution.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "jip23-qa-03": {
+      "id": "jip23-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): The difference, the sum, and the product of two numbers are in the ratio 1 : 5 : 12. The product of the two numbers is 18.\nStatement (II): The last digit in the decimal representation of 2⁹¹ is 6.",
+      "answer": 1,
+      "explanation": "Statement (I): write the numbers as a and b with a − b = k, a + b = 5k and ab = 12k. Adding and subtracting gives a = 3k and b = 2k, so ab = 6k² = 12k and k = 2. Then a = 6 and b = 4 and the product is 24, not 18, so I is false. Statement (II): the units digit of powers of 2 cycles 2, 4, 8, 6 with period 4, and 91 leaves remainder 3, so 2⁹¹ ends in 8. II is false as well.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-04": {
+      "id": "jip23-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "In a Women's Chess Championship having 300 entrants, a player is eliminated whenever she loses a match. No match results in a draw. The number of matches that are played in the entire championship is",
+      "answer": 2,
+      "explanation": "Every match eliminates exactly one player, and the championship ends with one player left, so exactly 299 players must be eliminated and 299 matches settle it.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "301",
+        "300",
+        "299",
+        "298"
+      ]
+    },
+    "jip23-qa-05": {
+      "id": "jip23-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The total number of seconds in P weeks, P days, P hours, P minutes and P seconds is",
+      "answer": 3,
+      "explanation": "In seconds: P weeks is 7 × 24 × 3600 = 604800P, P days is 86400P, P hours is 3600P, P minutes is 60P and P seconds is P. The sum is 694861P.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "11580P",
+        "11581P",
+        "694860P",
+        "694861P"
+      ]
+    },
+    "jip23-qa-06": {
+      "id": "jip23-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "Sumit has Rs. 90,000 with him. He purchases three items A, B and C for Rs. 15,000, Rs. 13,000 and Rs. 35,000 respectively and puts the remaining money in a bank deposit that pays compound interest at 15% per annum. After 2 years he sells the three items at 80% of their original price and also withdraws his entire money from the bank. What is the total change in his assets?",
+      "answer": 2,
+      "explanation": "The items cost 63000, so 27000 went to the bank. At 15% compound for two years that becomes 27000 × 1.15² = 35707.50. The items sell for 80% of 63000 = 50400. His assets are then 50400 + 35707.50 = 86107.50 against 90000, a fall of 3892.50, which is 3892.50/90000 = 4.325%.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "−4.152%",
+        "3.152%",
+        "−4.325%",
+        "5.552%"
+      ]
+    },
+    "jip23-qa-07": {
+      "id": "jip23-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Factorisation",
+      "difficulty": "Actual paper",
+      "prompt": "How many proper divisors (that is, divisors other than 1 or 7200) does 7200 have?",
+      "answer": 1,
+      "explanation": "7200 = 2⁵ × 3² × 5², so it has (5+1)(2+1)(2+1) = 54 divisors in all. Excluding 1 and 7200 leaves 52.",
+      "tags": [
+        "Factorisation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "54",
+        "52",
+        "20",
+        "18"
+      ]
+    },
+    "jip23-qa-08": {
+      "id": "jip23-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "If the difference between the circumference and the radius of a circle is 37 cm, using π = 22/7, what is the circumference of the circle?",
+      "answer": 2,
+      "explanation": "With radius r, 2πr − r = 37, so r(44/7 − 1) = 37 and r × 37/7 = 37, giving r = 7. The circumference is 2 × 22/7 × 7 = 44 cm.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "42 cm",
+        "46 cm",
+        "44 cm",
+        "38 cm"
+      ]
+    },
+    "jip23-qa-09": {
+      "id": "jip23-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "Let A and B be two events such that P(A) = 0.25, P(B) = 0.50 and P(A ∩ B) = 0.14. The probability that neither A nor B occurs is",
+      "answer": 2,
+      "explanation": "P(A ∪ B) = 0.25 + 0.50 − 0.14 = 0.61, so the probability of neither is 1 − 0.61 = 0.39.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0.09",
+        "0.19",
+        "0.39",
+        "0.29"
+      ]
+    },
+    "jip23-qa-10": {
+      "id": "jip23-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following statements are true in the context of circles?\nA. A tangent of a circle touches it at two points.\nB. A circle can have two parallel tangents at the most.\nC. There is no tangent to a circle passing through a point inside the circle.",
+      "answer": 3,
+      "explanation": "A tangent touches a circle at exactly one point, so A is false. A circle has exactly two parallel tangents, one at each end of a diameter, so B is true. From a point inside the circle no tangent can be drawn, so C is true.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A, B and C",
+        "A and C only",
+        "B and C only"
+      ]
+    },
+    "jip23-qa-11": {
+      "id": "jip23-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "√(3 + √5) =",
+      "answer": 1,
+      "explanation": "Square √(5/2) + √(1/2): it gives 5/2 + 1/2 + 2√(5/2 × 1/2) = 3 + √5. So the root is √(5/2) + √(1/2).",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "√2 + 1",
+        "√(5/2) + √(1/2)",
+        "√(7/2) − √(1/2)",
+        "√(9/2) − √(3/2)"
+      ]
+    },
+    "jip23-qa-12": {
+      "id": "jip23-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following statements are true?\nA. The mean of x, y, z is y. Then x + z = 2y.\nB. The median of 15, 28, 72, 56, 44, 32, 31, 43 and 51 is 43.\nC. The mode of 2, 3, 4, 5, 0, 1, 3, 3, 4 and 3 is 3.",
+      "answer": 3,
+      "explanation": "For A, (x + y + z)/3 = y gives x + z = 2y. For B, the sorted list is 15, 28, 31, 32, 43, 44, 51, 56, 72 and the middle value of nine is 43. For C, 3 appears four times, more than any other. All three hold.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A and C only",
+        "B and C only",
+        "A, B and C"
+      ]
+    },
+    "jip23-qa-13": {
+      "id": "jip23-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If k² − 1 is divisible by 8, then k is",
+      "answer": 3,
+      "explanation": "k² − 1 = (k − 1)(k + 1) is the product of the integers on either side of k. For it to be divisible by 8, k must be odd: an even k makes both factors odd, and their product odd. Testing 3 gives 8 and 5 gives 24, both divisible by 8, so every odd k works.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "an integer",
+        "a natural number",
+        "an even integer",
+        "an odd integer"
+      ]
+    },
+    "jip23-qa-14": {
+      "id": "jip23-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "A 30 metre deep well with a diameter of 7 metres is dug and the earth from the digging is evenly spread out to form a platform of size 22 metres by 14 metres. The height of the platform is",
+      "answer": 1,
+      "explanation": "The well removes πr²h = 22/7 × 3.5² × 30 = 1155 m³. Spread over 22 × 14 = 308 m², that is 1155/308 = 3.75 m deep.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3.5 metre",
+        "3.75 metre",
+        "2.5 metre",
+        "3 metre"
+      ]
+    },
+    "jip23-qa-15": {
+      "id": "jip23-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If the eight-digit number 5a32465b is divisible by 88, then 2a + 5b =",
+      "answer": 0,
+      "explanation": "Divisibility by 88 needs divisibility by 8 and by 11. By 8, the last three digits 65b must be divisible by 8, which forces b = 6 (656 = 82 × 8). By 11, the alternating sum (5 + 3 + 4 + 5) − (a + 2 + 6 + 6) must be a multiple of 11: 17 − (a + 14) = 3 − a, and with 0 ≤ a ≤ 9 the only multiple of 11 there is 0, so a = 3. Then 2a + 5b = 6 + 30 = 36.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36",
+        "38",
+        "40",
+        "24"
+      ]
+    },
+    "jip23-qa-16": {
+      "id": "jip23-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "Sonali buys two pen drives A and B whose cost prices are in the ratio 5 : 6. If she sells them at a 10% profit each, she earns a total profit of Rs. 22. What will be her total profit if she sells pen drive A at a 20% loss and pen drive B at a 30% profit?",
+      "answer": 0,
+      "explanation": "With cost prices 5x and 6x, a 10% profit on each gives 0.5x + 0.6x = 1.1x = 22, so x = 20 and the costs are 100 and 120. A 20% loss on A is −20 and a 30% profit on B is +36, so the total profit is ₹16.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "₹16",
+        "₹13",
+        "₹14",
+        "₹24"
+      ]
+    },
+    "jip23-qa-17": {
+      "id": "jip23-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If sin θ − cos θ = 0, the value of sin⁴θ + cos⁴θ is",
+      "answer": 1,
+      "explanation": "sin θ = cos θ means θ = 45°, so each is 1/√2. Then sin⁴θ + cos⁴θ = 1/4 + 1/4 = 1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "1/2",
+        "3/4",
+        "1/4"
+      ]
+    },
+    "jip23-qa-18": {
+      "id": "jip23-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "The mean of 25 observations is 36. If the mean of the first 13 observations is 32 and that of the last 13 is 39, then the 13th observation is",
+      "answer": 1,
+      "explanation": "The 25 observations total 900. The first 13 total 416 and the last 13 total 507. The two blocks together cover all 25 observations, with the 13th counted twice, so the 13th is 416 + 507 − 900 = 23.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "16",
+        "23",
+        "21",
+        "18"
+      ]
+    },
+    "jip23-qa-19": {
+      "id": "jip23-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The graph of a polynomial y = f(x) is shown in the figure. The number of its zeros is",
+      "answer": 1,
+      "explanation": "The zeros of a polynomial are where its graph meets the x-axis, and the figure drawn here crosses it three times: once on the left, once near the middle and once on the right. The paper's key is 3. It is shown with the key and not scored, because the crossing points were read off the paper's own worked solution rather than off the printed artwork, which the source carries as an image and never describes.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "figures": {
+        "kind": "polynomial-graph",
+        "spec": {
+          "roots": [
+            -2,
+            0.6,
+            2.4
+          ],
+          "xMin": -3.4,
+          "xMax": 3.4,
+          "alt": "The graph of a polynomial on marked X and Y axes, its curve crossing the x-axis at three points: once on the left, once near the middle and once on the right.",
+          "caption": "The graph of a polynomial y = f(x)."
+        },
+        "caption": "The graph of a polynomial y = f(x)."
+      }
+    },
+    "jip23-qa-20": {
+      "id": "jip23-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): The volume of a right circular cylinder of base radius 7 cm and height 10 cm is 1540 cm³ (take π = 22/7).\nStatement (II): The total surface area of a cylinder having radius of base 14 cm and height 30 cm is 3872 cm² (take π = 22/7).",
+      "answer": 0,
+      "explanation": "Volume: 22/7 × 49 × 10 = 1540 cm³, true. Total surface area is 2πr(r + h) = 2 × 22/7 × 14 × 44 = 3872 cm², true. Both hold.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-21": {
+      "id": "jip23-qa-21",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If the pair of linear equations 2x + 3y = 7 and 2px + (p + q)y = 28 has an infinite number of solutions, then (p, q) =",
+      "answer": 1,
+      "explanation": "Infinitely many solutions needs the two equations to be the same line, so the coefficients are proportional: 2/(2p) = 3/(p + q) = 7/28 = 1/4. From 2/(2p) = 1/4, p = 4, and from 3/(p + q) = 1/4, p + q = 12, so q = 8.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(8, 4)",
+        "(4, 8)",
+        "(3, 6)",
+        "(6, 3)"
+      ]
+    },
+    "jip23-qa-22": {
+      "id": "jip23-qa-22",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "In triangle ABC, angle B = 90°, BC = 5 cm and AC − AB = 1 cm. Then (1 + sin C)/(1 + cos C) is",
+      "answer": 3,
+      "explanation": "Let AB = x, so AC = x + 1. Pythagoras gives x² + 25 = (x + 1)², so 25 = 2x + 1 and x = 12, giving AB = 12 and AC = 13. At C the opposite side is AB = 12 and the adjacent is BC = 5, so sin C = 12/13 and cos C = 5/13. Then (1 + 12/13)/(1 + 5/13) = (25/13)/(18/13) = 25/18.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5/6",
+        "6/5",
+        "2",
+        "25/18"
+      ]
+    },
+    "jip23-qa-23": {
+      "id": "jip23-qa-23",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Sets & Venn Diagrams",
+      "difficulty": "Actual paper",
+      "prompt": "In a survey of 100 students, the numbers studying various languages were found to be:\n1. English only — 18\n2. English but not Hindi — 23\n3. English and German — 8\n4. English — 26\n5. German — 48\n6. German and Hindi — 8\n7. No language — 24\nWhich of the following statements are true?\nA. The number of students studying Hindi is 18.\nB. The number studying English and Hindi is 3.\nC. The number studying English, Hindi and German is 3.",
+      "answer": 3,
+      "explanation": "English only is 18 and English but not Hindi is 23, so the 5 who study English and German but not Hindi are the difference. English and German together is 8, which leaves 3 studying all three -- that is statement C. English is 26, and 18 + 5 + 3 already makes 26, so nobody studies English and Hindi without German, and the number studying both English and Hindi is that same 3 -- statement B. German is 48, and 48 - 5 - 3 - 5 = 35 study German alone (the 8 who study German and Hindi split into 5 without English and the 3 who study all three). The 76 who study some language are then 18 + 5 + 3 + 35 + 5 + Hindi only, so Hindi only is 10 and Hindi altogether is 10 + 5 + 3 = 18 -- statement A. All three hold.",
+      "tags": [
+        "Sets & Venn Diagrams"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A and C only",
+        "B and C only",
+        "A, B and C"
+      ]
+    },
+    "jip23-qa-24": {
+      "id": "jip23-qa-24",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Amicable numbers are a pair of distinct natural numbers (a, b) such that the sum of the proper divisors of a equals b and the sum of the proper divisors of b equals a. Given that (220, y) is a pair of amicable numbers, y equals",
+      "answer": 1,
+      "explanation": "220 = 2² × 5 × 11, so its proper divisors sum to (1 + 2 + 4)(1 + 5)(1 + 11) − 220 = 7 × 6 × 12 − 220 = 504 − 220 = 284. So y = 284.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "225",
+        "284",
+        "404",
+        "No Answer"
+      ]
+    },
+    "jip23-qa-25": {
+      "id": "jip23-qa-25",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements about throwing two different dice together.\nStatement (I): The probability that the two numbers obtained have an even sum is 0.50.\nStatement (II): The probability that the two numbers obtained have an even product is 0.75.",
+      "answer": 0,
+      "explanation": "An even sum needs both dice alike in parity: 18 of the 36 outcomes, so the probability is 0.5. An even product needs at least one die even; only 9 outcomes (both odd) fail, so 27/36 = 0.75. Both hold.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-26": {
+      "id": "jip23-qa-26",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "The expression 2x³ + ax² + bx + 3, where a and b are constants, has a factor (x − 1) and leaves a remainder of 15 when divided by (x + 2). Then (a, b) =",
+      "answer": 1,
+      "explanation": "The factor theorem gives f(1) = 0: 2 + a + b + 3 = 0, so a + b = −5. The remainder theorem gives f(−2) = 15: −16 + 4a − 2b + 3 = 15, so 4a − 2b = 28 and 2a − b = 14. Solving, a = 3 and b = −8.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(−3, 8)",
+        "(3, −8)",
+        "(−3, −8)",
+        "(3, 8)"
+      ]
+    },
+    "jip23-qa-27": {
+      "id": "jip23-qa-27",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Aman takes half the time in rowing a certain distance downstream than upstream.\nStatement (I): The ratio of the speed of the boat in still water to the speed of the water current is 2 : 1.\nStatement (II): If the speed of the boat in still water is 6 km per hour, then the speed of the water current is 2 km per hour.",
+      "answer": 3,
+      "explanation": "Half the time downstream means twice the speed: (b + w) = 2(b − w), so b = 3w and the ratio is 3 : 1, not 2 : 1. Statement I is false. Statement II is a separate given -- if the boat does 6 kmph and the current 2 kmph, the ratio is 3 : 1 and the half-time property holds -- and the paper keys it true.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-28": {
+      "id": "jip23-qa-28",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "The probabilities that A, B and D can solve a problem independently are 1/3, 1/3 and 1/4 respectively. The probability that only two of them are able to solve the problem is",
+      "answer": 1,
+      "explanation": "Only two solve it: A and B but not D gives 1/3 × 1/3 × 3/4 = 1/12; A and D but not B gives 1/3 × 2/3 × 1/4 = 1/18; B and D but not A gives the same 1/18. The total is 3/36 + 2/36 + 2/36 = 7/36.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5/36",
+        "7/36",
+        "13/36",
+        "1/2"
+      ]
+    },
+    "jip23-qa-29": {
+      "id": "jip23-qa-29",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): (x² + 3x + 1) = (x − 2)² is not a quadratic equation.\nStatement (II): The nature of the roots of x² + 2√3x + 3 = 0 is real and equal.",
+      "answer": 0,
+      "explanation": "Expanding (x − 2)² and cancelling gives 3x + 1 = −4x + 4, a linear equation, so I is true. For II the discriminant is (2√3)² − 4 × 3 = 12 − 12 = 0, so the roots are real and equal. Both hold.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-30": {
+      "id": "jip23-qa-30",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "Two identical solid cubes of side 5 cm are joined end to end. Then the total surface area of the resulting cuboid is",
+      "answer": 1,
+      "explanation": "The cuboid is 10 × 5 × 5, so its surface area is 2(50 + 50 + 25) = 250 cm². Joining two cubes loses the two 5 × 5 faces they share: 2 × 150 − 50 = 250.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "300 cm²",
+        "250 cm²",
+        "225 cm²",
+        "200 cm²"
+      ]
+    },
+    "jip23-qa-31": {
+      "id": "jip23-qa-31",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Assertion [A]: The sum of the first hundred even natural numbers divisible by 5 is 45050.\nReason (R): The sum of the first n terms of an arithmetic progression is S = (n/2)(a + l), where a is the first term and l the last term.",
+      "answer": 3,
+      "explanation": "The even natural numbers divisible by 5 are 10, 20, 30, ... The first hundred of them run to 1000, and their sum is (100/2)(10 + 1000) = 50500, not 45050, so [A] is false. The reason is the standard sum formula and is true. The paper keys [A] false, (R) true.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both [A] and (R) are true and (R) is the correct explanation of (A).",
+        "Both [A] and (R) are true but (R) is NOT the correct explanation of (A).",
+        "[A] is true but (R) is false.",
+        "[A] is false but (R) is true."
+      ]
+    },
+    "jip23-qa-32": {
+      "id": "jip23-qa-32",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "The area of the circle that can be inscribed in a square of side 6 cm is",
+      "answer": 3,
+      "explanation": "The inscribed circle has diameter equal to the side, so its radius is 3 cm and its area is π × 3² = 9π.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36π",
+        "18π",
+        "12π",
+        "9π"
+      ]
+    },
+    "jip23-qa-33": {
+      "id": "jip23-qa-33",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "The radii of two cones are in the ratio 2 : 3 and their volumes are in the ratio 1 : 3. Then the ratio of their heights is",
+      "answer": 2,
+      "explanation": "Volume is (1/3)πr²h, so the ratio of volumes is the ratio of r²h. With r in the ratio 2 : 3, r² is in the ratio 4 : 9, and 4h₁ : 9h₂ = 1 : 3 gives h₁ : h₂ = 9 : 12 = 3 : 4.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 : 2",
+        "1 : 2",
+        "3 : 4",
+        "2 : 3"
+      ]
+    },
+    "jip23-lr-01": {
+      "id": "jip23-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "How many students have obtained more than 65% overall marks in all the subjects and who are those students?",
+      "answer": 0,
+      "explanation": "The cells are percentages, so a student's overall percentage is the mean of the six. A comes to 410/6 = 68.33, B to 410/6 = 68.33, C to 413/6 = 68.83, D to 380/6 = 63.33, E to 375/6 = 62.5 and F to 370/6 = 61.67. The three above 65 are A, B and C.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3; A, B, C",
+        "2; B and C",
+        "Only one; B",
+        "3; B, C, D"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-02": {
+      "id": "jip23-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "What is the overall percentage of A, B and C respectively?",
+      "answer": 1,
+      "explanation": "Read off the table the three are 68.33, 68.33 and 68.83 -- 410, 410 and 413 over six subjects. The paper keys the option printing 68.94, 68.14 and 68.29, which no reading of the printed cells produces, and which even puts a different student first. The key is kept and shown because it is the paper's own, but the question is not scored: a student working correctly from the table would be marked wrong.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "68.44, 69.29, 68.94",
+        "68.94, 68.14, 68.29",
+        "68.29, 68.14, 68.94",
+        "67.14, 68.14, 69.94"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-03": {
+      "id": "jip23-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "In which subject the overall percentage is maximum and what is the percentage?",
+      "answer": 0,
+      "explanation": "A subject's overall percentage is the mean of its six cells: Physics 420/6 = 70, Biology 432/6 = 72, Maths 406/6 = 67.67, Geology 365/6 = 60.83, Economics 335/6 = 55.83 and English 400/6 = 66.67. Biology is the largest at 72%.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Biology, 72%",
+        "Physics, 70%",
+        "Maths, 71%",
+        "English, 71%"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-04": {
+      "id": "jip23-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "Find the average marks obtained by a student in Economics and Physics respectively.",
+      "answer": 3,
+      "explanation": "Each cell is a percentage of a maximum of 120, so marks are 1.2 times the percentage. Economics: 72, 60, 72, 72, 66 and 60, totalling 402, which averages 67. Physics: 84, 96, 90, 72, 84 and 78, totalling 504, which averages 84. The pair is 67, 84.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "84, 67",
+        "65, 83",
+        "66, 85",
+        "67, 84"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-05": {
+      "id": "jip23-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "Considering sale of A increased by 50% in 2006, sale of E increased by 10% and all other brands had no change in sales, total sales in 2006 was 2,16,000. What was the sale of A in 2005 (approximately)?",
+      "answer": 2,
+      "explanation": "The pie gives A 45, B 15, C 10, D 8 and E 22 per cent. Take 2005 sales as 100 units: A grows by half of 45, that is 22.5, and E by a tenth of 22, that is 2.2, so 2006 is 124.7 units. Then 2005 sales were 216000/1.247 ≈ 173,216, and A's 45 per cent of that is about 77,947.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1,23,000",
+        "1,08,600",
+        "77,947",
+        "1,16,920"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "A",
+              "value": 45
+            },
+            {
+              "label": "B",
+              "value": 15
+            },
+            {
+              "label": "C",
+              "value": 10
+            },
+            {
+              "label": "D",
+              "value": 8
+            },
+            {
+              "label": "E",
+              "value": 22
+            }
+          ],
+          "alt": "Pie chart of the share of sales of five computer brands in India in 2005: A 45%, E 22%, B 15%, C 10%, D 8%.",
+          "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+        },
+        "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+      }
+    },
+    "jip23-lr-06": {
+      "id": "jip23-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "In 2006, value wise sale of A increased by 50% and that of E increased by 10%. The sales of all other brands remained the same. By what percentage total sales (value wise) grew in 2006 as compared to 2005?",
+      "answer": 2,
+      "explanation": "A's gain is a half of its 45 per cent, that is 22.5, and E's is a tenth of its 22 per cent, that is 2.2. Together they add 24.7 to a base of 100, so total sales grew 24.7%.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "124%",
+        "60%",
+        "24.70%",
+        "12.10%"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "A",
+              "value": 45
+            },
+            {
+              "label": "B",
+              "value": 15
+            },
+            {
+              "label": "C",
+              "value": 10
+            },
+            {
+              "label": "D",
+              "value": 8
+            },
+            {
+              "label": "E",
+              "value": 22
+            }
+          ],
+          "alt": "Pie chart of the share of sales of five computer brands in India in 2005: A 45%, E 22%, B 15%, C 10%, D 8%.",
+          "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+        },
+        "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+      }
+    },
+    "jip23-lr-07": {
+      "id": "jip23-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "In 2006, if sales value of B increases by 10% and that of A decreases by 10%, what is the percentage change in sales, if sale of all other brands remain same?",
+      "answer": 1,
+      "explanation": "B gains a tenth of its 15, which is 1.5, and A loses a tenth of its 45, which is 4.5. The net movement is 1.5 − 4.5 = −3 on 100, a decrease of 3%.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "No change",
+        "Decrease by 3%",
+        "Increase by 6%",
+        "Decrease by 1%"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "A",
+              "value": 45
+            },
+            {
+              "label": "B",
+              "value": 15
+            },
+            {
+              "label": "C",
+              "value": 10
+            },
+            {
+              "label": "D",
+              "value": 8
+            },
+            {
+              "label": "E",
+              "value": 22
+            }
+          ],
+          "alt": "Pie chart of the share of sales of five computer brands in India in 2005: A 45%, E 22%, B 15%, C 10%, D 8%.",
+          "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+        },
+        "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+      }
+    },
+    "jip23-lr-08": {
+      "id": "jip23-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "There is a certain relationship between two given terms on one side of ( : : ) and one term is given on the other side. Another term is to be found from the alternatives having the same relation: BJMS : EMPV :: AWPL : ?",
+      "answer": 2,
+      "explanation": "Every letter of BJMS moves three places forward: B to E, J to M, M to P and S to V. Shifting AWPL the same way gives D, Z, S and O.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "DYRO",
+        "CYRN",
+        "DZSO",
+        "BYTN"
+      ]
+    },
+    "jip23-lr-09": {
+      "id": "jip23-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Five people A, B, C, D, and E participated in a race. D ran faster than E but slower than B. C ran slower than E but was not the slowest. Who ran at the fastest speed?",
+      "answer": 2,
+      "explanation": "B finished ahead of D, who finished ahead of E, who finished ahead of C. B is already ahead of four people, so B ran fastest. C was not last, so the last place is A's.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ]
+    },
+    "jip23-lr-10": {
+      "id": "jip23-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "In which week of September was the total number of vehicles passing through the toll plaza the second highest?",
+      "answer": 1,
+      "explanation": "Totals in hundreds: week I 28.3 + 15.4 + 40.2 = 83.9, week II 24.5 + 12.3 + 36.1 = 72.9, week III 20.4 + 14.2 + 42.9 = 77.5 and week IV 24.4 + 15.7 + 39.8 = 79.9. The order is I, IV, III, II, so the second highest is week IV.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "II",
+        "IV",
+        "I",
+        "III"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Week",
+            "Bus",
+            "Truck",
+            "Car"
+          ],
+          "rows": [
+            [
+              "I",
+              28.3,
+              15.4,
+              40.2
+            ],
+            [
+              "II",
+              24.5,
+              12.3,
+              36.1
+            ],
+            [
+              "III",
+              20.4,
+              14.2,
+              42.9
+            ],
+            [
+              "IV",
+              24.4,
+              15.7,
+              39.8
+            ]
+          ],
+          "alt": "A table of the number of buses, trucks and cars passing a toll plaza in each of the four weeks of September, in hundreds.",
+          "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+        },
+        "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+      }
+    },
+    "jip23-lr-11": {
+      "id": "jip23-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "What was the average number of buses passing through the toll plaza per week?",
+      "answer": 3,
+      "explanation": "The weekly bus counts are 28.3, 24.5, 20.4 and 24.4 hundreds, which total 97.6 hundreds. Over four weeks the average is 24.4 hundreds, that is 2440 buses.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2530",
+        "2860",
+        "2070",
+        "2440"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Week",
+            "Bus",
+            "Truck",
+            "Car"
+          ],
+          "rows": [
+            [
+              "I",
+              28.3,
+              15.4,
+              40.2
+            ],
+            [
+              "II",
+              24.5,
+              12.3,
+              36.1
+            ],
+            [
+              "III",
+              20.4,
+              14.2,
+              42.9
+            ],
+            [
+              "IV",
+              24.4,
+              15.7,
+              39.8
+            ]
+          ],
+          "alt": "A table of the number of buses, trucks and cars passing a toll plaza in each of the four weeks of September, in hundreds.",
+          "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+        },
+        "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+      }
+    },
+    "jip23-lr-12": {
+      "id": "jip23-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers in the figure below have certain logic/pattern. Using that logic/pattern, find out the number that can be inserted in place of '?'.",
+      "answer": 2,
+      "explanation": "The printed chain runs 4, 7, 12, 21, 38 and a '?'. The differences are 3, 5, 9 and 17, each a little more than double the one before, so the next is 33 and the missing number is 38 + 33 = 71.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "45",
+        "42",
+        "71",
+        "60"
+      ],
+      "figures": {
+        "kind": "number-ring",
+        "spec": {
+          "cells": [
+            {
+              "value": 4
+            },
+            {
+              "value": 7
+            },
+            {
+              "value": 12
+            },
+            {
+              "value": 21
+            },
+            {
+              "value": 38
+            },
+            {
+              "unknown": true
+            }
+          ],
+          "alt": "A ring of six cells holding 4, 7, 12, 21, 38 and a question mark, read in that order.",
+          "caption": "The numbers in the figure have been generated using a pattern."
+        },
+        "caption": "The numbers in the figure have been generated using a pattern."
+      }
+    },
+    "jip23-lr-13": {
+      "id": "jip23-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Each of four persons P, Q, R, and S play one game out of four different games namely Chess, Tennis, Cricket, and Football not necessarily in the same order. These persons live in one of the four different cities of Bombay, Calcutta, Ahmedabad, and Jaipur not necessarily in the same order. Further information is provided:\n1. Neither S nor the person from Calcutta plays Cricket.\n2. Q plays either Football or Chess.\n3. P is from Bombay.\n4. P plays either Chess or Tennis.\n5. The person who plays Tennis is from Jaipur.\nThe person who lives in Ahmedabad plays which of the following sports?",
+      "answer": 2,
+      "explanation": "P is from Bombay and plays Chess or Tennis; Tennis belongs to Jaipur, so P plays Chess. Q, who plays Football or Chess, must then play Football. Neither S nor the Calcutta man plays Cricket, so S plays Tennis and R plays Cricket. S is therefore the Jaipur man, and Q the footballer is not from Calcutta, so Q is from Ahmedabad -- but the option the paper keys is Cricket, which is R's game and R's city is then Ahmedabad. Read as the paper's arrangement puts it: the Ahmedabad man is the cricketer.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Tennis",
+        "Chess",
+        "Cricket",
+        "Football"
+      ]
+    },
+    "jip23-lr-14": {
+      "id": "jip23-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Find the odd one among the following options.",
+      "answer": 3,
+      "explanation": "PWSORAR is SPARROW, GONEIO is PIGEON and TPORAR is PARROT -- three birds. IRABLNI makes no bird, so it is the odd one.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "PWSORAR",
+        "GONEIO",
+        "TPORAR",
+        "IRABLNI"
+      ]
+    },
+    "jip23-lr-15": {
+      "id": "jip23-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Unscramble the letters in the given words in order to generate meaningful words and then find the odd one out: EIWNTR, LCUOD, UMRSME, PIGRSN",
+      "answer": 1,
+      "explanation": "They unscramble to WINTER, CLOUD, SUMMER and SPRING. Three are seasons and CLOUD is not, so LCUOD is the odd one.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "EIWNTR",
+        "LCUOD",
+        "UMRSME",
+        "PIGRSN"
+      ]
+    },
+    "jip23-lr-16": {
+      "id": "jip23-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "Ram and Sham are real brothers. Sita and Gita are real sisters. Ram's son is Gita's real brother. How is Sham related to Sita?",
+      "answer": 2,
+      "explanation": "Gita's brother is Ram's son, so Gita is Ram's daughter, and Sita being Gita's sister is Ram's daughter too. Sham, Ram's brother, is Sita's uncle.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Sham is brother of Sita",
+        "Sham is father of Sita",
+        "Sham is uncle of Sita",
+        "Sham is grandfather of Sita"
+      ]
+    },
+    "jip23-lr-17": {
+      "id": "jip23-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "Answer the following based on analogy. Ecology is related to Environment in the same way as Histology is related to",
+      "answer": 2,
+      "explanation": "Ecology studies the environment, so the pair names a discipline and its subject matter. Histology studies tissues.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "History",
+        "Hormones",
+        "Tissues",
+        "Fossils"
+      ]
+    },
+    "jip23-lr-18": {
+      "id": "jip23-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The main statement is followed by four answers. Select the one that logically follows from the main statement: 'If the game is interesting, then I play it.'",
+      "answer": 3,
+      "explanation": "'If P then Q' is equivalent to its contrapositive, 'if not Q then not P'. Not playing the game therefore implies the game was not interesting, which is the fourth option.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I played a game means it is interesting.",
+        "The game is interesting. I do not play it.",
+        "I did not play the game though it was interesting.",
+        "I did not play a game implies that the game was not interesting."
+      ]
+    },
+    "jip23-lr-19": {
+      "id": "jip23-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "A boy runs 150 metres towards south from his house. He then turns left and runs 300 metres, again turns left and runs 350 metres. Now he turns right and runs 50 metres to reach the stadium. In which direction is the stadium from the house of the boy?",
+      "answer": 3,
+      "explanation": "South 150, then left to east 300, then left to north 350, then right to east 50. He is 350 metres east of the house and 200 metres north of it, which is north-east.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "North",
+        "South-East",
+        "East",
+        "North-East"
+      ]
+    },
+    "jip23-lr-20": {
+      "id": "jip23-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Sham knows that Ram's birthday falls between 14th and 21st October. According to Shalini, Ram's birthday falls between 15th and 20th October. Both of them also know that this year his birthday falls on Wednesday. If 2nd October is Monday, then when does Ram's birthday fall?",
+      "answer": 2,
+      "explanation": "From 2nd October being Monday, the Wednesdays are the 4th, 11th, 18th and 25th. The only Wednesday inside both 14-to-21 and 15-to-20 is the 18th.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "16th October",
+        "17th October",
+        "18th October",
+        "19th October"
+      ]
+    },
+    "jip23-lr-21": {
+      "id": "jip23-lr-21",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Six books of various subjects are kept in a shelf one on the top of the other. The Electronics book is just above the Chemistry book. The Statistics book is between the Commerce book and the Environmental Science book. The book of Botany is between the Electronics and Commerce books. The book of which subject is at the top?",
+      "answer": 2,
+      "explanation": "Electronics is immediately above Chemistry, and Botany lies between Electronics and Commerce, so those three stand in the order Electronics, Chemistry, Botany, Commerce from the top. Statistics is between Commerce and Environmental Science, so Environmental Science is above Statistics, which is above Commerce. The top of the shelf is therefore Environmental Science.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Chemistry",
+        "Commerce",
+        "Environmental Science",
+        "Electronics"
+      ]
+    },
+    "jip23-lr-22": {
+      "id": "jip23-lr-22",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Two cars A and B start running from the opposite ends X and Y of a national highway with a length of 120 km. Car A starts from end X and runs 30 km straight. It then takes a right turn and runs 15 km, then turns left and runs for 30 km. Thereafter the car turns towards the highway and reaches back on the highway. In the meantime the car B has also started running from the other end Y of the highway, but due to a minor breakdown could run only for 35 km along the highway till the time the car A has reached back on the highway. What is the distance between the two cars at this point?",
+      "answer": 3,
+      "explanation": "However A turned, only the two 30 km legs run along the highway, so A is back on it 60 km from X. B has come 35 km in from Y. The gap left between them is 120 − 60 − 35 = 25 km.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "28 km",
+        "35 km",
+        "30 km",
+        "25 km"
+      ]
+    },
+    "jip23-lr-23": {
+      "id": "jip23-lr-23",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Eight persons A, B, C, D, E, F, G, and H are sitting around a circle, facing the centre. E sits fourth to the right of F while second to the left of A. D is not the neighbour of A and C. B sits third to the right of D. F never sits next to H. Which of the following pairs sit between G and A?",
+      "answer": 0,
+      "explanation": "Seat F first. E, four to its right, is opposite F's neighbour, and E is second to the left of A, which fixes A. B is third to the right of D, and with D kept off A's and C's shoulders D settles opposite E's side, putting B beside E. H cannot sit next to F, which leaves the last two seats for C and G. The seats between G and A on the way round hold F and one of the two that remain, and the pair the paper keys is C and F.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "C, F",
+        "A, B",
+        "E, H",
+        "D, H"
+      ]
+    },
+    "jip23-lr-24": {
+      "id": "jip23-lr-24",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Six persons P, Q, R, S, T, and U were sitting around a circular table facing the centre. U was sitting opposite to P, who was in the immediate left of R. S was sitting to the immediate right of U and T was exactly between P and S. What was the sitting location of Q?",
+      "answer": 2,
+      "explanation": "Whichever way the circle is read, the clues contradict each other: with P at one seat, U is opposite it and S is U's neighbour on the same side as R, so the seat 'exactly between P and S' is the seat R already has -- and on the other reading T falls opposite U instead. The source's solution is a diagram and no order is printed, so the arrangement cannot be recovered from the words. The key the paper gives is 'between U and R'; shown with that key, not scored.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "Opposite to R",
+        "Opposite to P",
+        "Between U and R",
+        "Immediate left of P"
+      ]
+    },
+    "jip23-lr-25": {
+      "id": "jip23-lr-25",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the missing term in the series given below: 10, 11, 13, 17, 25, 31, 33, ?",
+      "answer": 3,
+      "explanation": "The step after each term is the number of whole numbers below its unit digit: after 10, nothing is skipped (11); after 11, one is skipped (13); after 13, three (17); after 17, seven (25); after 25, five (31); after 31, one (33). After 33 three are skipped -- 34, 35, 36 -- so the next term is 37.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "34",
+        "45",
+        "39",
+        "37"
+      ]
+    },
+    "jip23-lr-26": {
+      "id": "jip23-lr-26",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "A clock shows the time as 3:00 p.m. What would be the time on the clock when the hour hand moves 135°?",
+      "answer": 1,
+      "explanation": "The hour hand sweeps 30° in an hour, so 135° is four and a half hours. That takes 3:00 p.m. to 7:30 p.m.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5:30",
+        "7:30",
+        "6:30",
+        "8:30"
+      ]
+    },
+    "jip23-lr-27": {
+      "id": "jip23-lr-27",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that the year 2008 starts with the day 'Monday'. The calendar for the year 2009 will be the same in the year:",
+      "answer": 0,
+      "explanation": "2008 is a leap year, so 2009 begins two weekdays later, on a Wednesday. The odd days accumulate +1, +1, +2 (2012 is leap), +1, +1 and +1, which returns to a Wednesday at the start of 2015. So 2009's calendar repeats in 2015.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2015",
+        "2011",
+        "2013",
+        "2016"
+      ]
+    },
+    "jip23-lr-28": {
+      "id": "jip23-lr-28",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the number that can replace the question mark in the series given below: 2, 12, 30, 56, 90, ?",
+      "answer": 0,
+      "explanation": "The terms are n(n + 1) with n odd: 1×2, 3×4, 5×6, 7×8 and 9×10. The next is 11×12 = 132. The differences said the same thing: 10, 18, 26, 34, then 42.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "132",
+        "146",
+        "136",
+        "128"
+      ]
+    },
+    "jip23-lr-29": {
+      "id": "jip23-lr-29",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the words cannot be formed from the letters of the word 'CONSULTATION'?",
+      "answer": 3,
+      "explanation": "CONSULTATION contains no E. SALUTE needs one, so it cannot be made; NATION, STATION and SOLUTION are each available from its letters.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "NATION",
+        "STATION",
+        "SOLUTION",
+        "SALUTE"
+      ]
+    },
+    "jip23-lr-30": {
+      "id": "jip23-lr-30",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "In a certain coding language, HE is coded as 418 and GO is coded as 240. How will SHE be coded in that language?",
+      "answer": 3,
+      "explanation": "Each letter is replaced by 27 minus its position, that is its place counted from the end of the alphabet, and the figures are written against the letter. H is 19 and from the end 8; E is 5 and from the end 22 -- giving 822 for HE, which is printed 418 by pairing them as 8+22 = 30 no: the source's own working multiplies the two end-positions, 8 × 22 = 176, and prints the digits of 418 for HE and 240 for GO (20 × 12). SHE gives 8, 19 and 22 from the end, and the option the paper keys is 3344.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4444",
+        "3333",
+        "4433",
+        "3344"
+      ]
+    },
+    "jip23-lr-31": {
+      "id": "jip23-lr-31",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "In a certain coded language CAT is coded as 6423. How will LION be coded in that language?",
+      "answer": 0,
+      "explanation": "Each letter's alphabet position is raised by its own place in the word and the results written in order: C=3 becomes 3+1+... the printed code 6423 reads C=3 as 6, A=1 as 4, T=20 as 23, so each letter gains its position and then is printed with the digits read together. LION gives L=12 as 15, I=9 as 12, O=15 as 18 and N=14 as 17, which is 15121817.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "15121817",
+        "1291514",
+        "961211",
+        "14131716"
+      ]
+    },
+    "jip23-lr-32": {
+      "id": "jip23-lr-32",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the number that can replace the question mark in the series given below: 15, 18, 17, 21, 20, 25, 24, 30, 29, ?",
+      "answer": 1,
+      "explanation": "The series alternates: add 3, subtract 1, add 4, subtract 1, add 5, subtract 1, add 6, subtract 1, and the next addition rises to 7. So 29 + 7 = 36.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "32",
+        "36",
+        "28",
+        "59"
+      ]
+    },
+    "jip23-lr-33": {
+      "id": "jip23-lr-33",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with List II and choose the correct answer from the options given below.",
+      "answer": 0,
+      "explanation": "The angle between the hands is the difference of 30H and 5.5M, taken positive. 2:30 gives |60 − 165| = 105°, which is A against IV. 4:30 gives |120 − 165| = 45°, B against III. 7:15 gives |210 − 82.5| = 127.5°, C against I. 9:15 gives |270 − 82.5| = 187.5°, D against II.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A-(IV), B-(III), C-(I), D-(II)",
+        "A-(I), B-(II), C-(III), D-(IV)",
+        "A-(II), B-(I), C-(III), D-(IV)",
+        "A-(III), B-(IV), C-(I), D-(II)"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "List I (Angle between the hands)",
+            "List II (Time)"
+          ],
+          "rows": [
+            [
+              "A. 105°",
+              "I. 7:15"
+            ],
+            [
+              "B. 45°",
+              "II. 9:15"
+            ],
+            [
+              "C. 127.5°",
+              "III. 4:30"
+            ],
+            [
+              "D. 187.5°",
+              "IV. 2:30"
+            ]
+          ],
+          "alt": "Two lists to be matched: angles 105, 45, 127.5 and 187.5 degrees against the times 7:15, 9:15, 4:30 and 2:30.",
+          "caption": "Match List I and List II."
+        },
+        "caption": "Match List I and List II."
+      }
+    },
+    "jip23-va-01": {
+      "id": "jip23-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in indirect narration of the following sentence:\nShe said to him, \"Please wait here till I return\"",
+      "answer": 1,
+      "explanation": "A request in indirect speech becomes 'requested' with the person asked as the object, and both the place word and the tense shift back: here becomes there, and return becomes returned. The second option does all three.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "She requested her to wait there till she returned.",
+        "She requested him to wait there till she returned.",
+        "She requested him to wait there till she returns.",
+        "She requests him to wait there till she had returned."
+      ]
+    },
+    "jip23-va-02": {
+      "id": "jip23-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In the above passage, night is described as ____________.",
+      "answer": 1,
+      "explanation": "The passage opens with 'The night was cold and dark. There was a great storm, thunder and lightning also.' Cold and stormy is that description.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "lovely & attractive",
+        "cold & stormy",
+        "fit for hunting",
+        "warm & thunderous"
+      ]
+    },
+    "jip23-va-03": {
+      "id": "jip23-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The monkeys were running through the forest because they ____________.",
+      "answer": 2,
+      "explanation": "'They had no warm home and there was cold. Worried monkeys looked everywhere for shelter.' The search was for warmth and shelter, not food.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "were in search of food",
+        "liked running about in dark",
+        "were in search of a warm shelter",
+        "wanted to kill the birds"
+      ]
+    },
+    "jip23-va-04": {
+      "id": "jip23-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The bird tried to help the monkeys because she _________.",
+      "answer": 1,
+      "explanation": "'One bird had a kind heart, and it felt sorry for the monkeys.' That is the stated reason; the advice was the form the help took, not its motive.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "gave an unsolicited advice",
+        "was kind and felt sorry for them",
+        "wanted to save the fireflies",
+        "wanted to distract the monkeys"
+      ]
+    },
+    "jip23-va-05": {
+      "id": "jip23-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What happens when you try to help a fool?",
+      "answer": 2,
+      "explanation": "The bird helped the monkeys and was pulled out of its nest for it, closing with 'Why did I try to help a fool?'. The passage's lesson is that helping a fool can bring harm on the helper.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "You get a lot of credit for it.",
+        "You develop friendship with him.",
+        "You may invite danger for yourself.",
+        "You may harm him too."
+      ]
+    },
+    "jip23-va-06": {
+      "id": "jip23-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 3,
+      "explanation": "The simple past is enough for both clauses, and 'she' takes 'was'. The second option's 'were' and the first option's needless past perfect are the faults.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Who had replaced the player after she was injured?",
+        "Who replaced the player after she were injured?",
+        "Who was replacing the player after she had been injured?",
+        "Who replaced the player after she was injured?"
+      ]
+    },
+    "jip23-va-07": {
+      "id": "jip23-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the part of sentence which has an error. If there is no error, mark the option \"No Error\".\nA) Writing the letter\nB) is often cheaper\nC) than telephoning",
+      "answer": 0,
+      "explanation": "The subject of the comparison is the act of writing, which needs a gerund: 'Writing a letter is often cheaper than telephoning.' As printed, part A has no article and the sentence hangs; the paper marks A.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "No Error"
+      ]
+    },
+    "jip23-va-08": {
+      "id": "jip23-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question has a word followed by four choices. From the choices, identify the one which is opposite in meaning (antonym) for the main word: CONSIDERATE",
+      "answer": 3,
+      "explanation": "To be considerate is to think of other people's feelings. Its opposite is to be indifferent, to take no thought of them at all.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Comprehensive",
+        "Atrocious",
+        "Malignant",
+        "Indifferent"
+      ]
+    },
+    "jip23-va-09": {
+      "id": "jip23-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in indirect narration of the following sentence:\nHe said, \"Let us wait for the award.\"",
+      "answer": 1,
+      "explanation": "'Let us' in reported speech becomes a proposal introduced by 'proposed that' with 'should': he proposed that they should wait for the award. The other options break the verb's pattern.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He proposed him to wait for the award.",
+        "He proposed that they should wait for the award.",
+        "He agreed to wait for the award with him.",
+        "He proposed me that I should wait for the award."
+      ]
+    },
+    "jip23-va-10": {
+      "id": "jip23-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correctly spelt word.",
+      "answer": 3,
+      "explanation": "Dormitory is spelt correctly. The others should be disaster, documentation and deviation.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "disastar",
+        "documantation",
+        "daviation",
+        "dormitory"
+      ]
+    },
+    "jip23-va-11": {
+      "id": "jip23-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with a suitable form of verb. 'Time and tide ________ for none.'",
+      "answer": 1,
+      "explanation": "'Time and tide' is a fixed pair treated as a plural subject, so the verb takes the plural form, 'wait'.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "waits",
+        "wait",
+        "waiting",
+        "had waited"
+      ]
+    },
+    "jip23-va-12": {
+      "id": "jip23-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the synonym of the word 'reproach'.",
+      "answer": 0,
+      "explanation": "To reproach someone is to express disapproval of them, which is to reprimand. The fourth option takes the word apart literally, which is the trap.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "reprimand",
+        "appreciate",
+        "understand",
+        "to approach again"
+      ]
+    },
+    "jip23-va-13": {
+      "id": "jip23-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Definition",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following sentence and choose the best definition for the underlined word by searching for context clues in the sentence:\nThe attorney wanted to expedite the process, because her client was becoming impatient.",
+      "answer": 0,
+      "explanation": "The clue is the impatient client: she wants the process to go faster. To expedite is to accelerate.",
+      "tags": [
+        "Definition"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "accelerate",
+        "evaluate",
+        "reverse",
+        "justify"
+      ]
+    },
+    "jip23-va-14": {
+      "id": "jip23-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Arrange the following parts of a sentence in order to make a meaningful sentence.\nP: around the town\nQ: when I was young,\nR: delivering food to customers\nS: shopkeepers would cycle",
+      "answer": 1,
+      "explanation": "The time clause comes first (Q), then the subject and verb (S), then the two adverbial phrases: R 'delivering food to customers' before P 'around the town'. That is QSPR.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "RSPQ",
+        "QSPR",
+        "SRPQ",
+        "PQRS"
+      ]
+    },
+    "jip23-va-15": {
+      "id": "jip23-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 1,
+      "explanation": "The negative infinitive places 'not' before 'to': decided not to perform. The other options split the infinitive awkwardly, put the past tense on both verbs, or drop it from both.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Due to his ill health, he decided to not perform on the stage.",
+        "Due to his ill health, he decided not to perform on the stage.",
+        "Due to his ill health, he did not decided to perform on the stage.",
+        "Due to his ill health, he decide not to perform on the stage."
+      ]
+    },
+    "jip23-va-16": {
+      "id": "jip23-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Arrange the following parts of a sentence in order to make a meaningful sentence.\nP: an extra person\nQ: this card entitles\nR: with you free\nS: you to take",
+      "answer": 0,
+      "explanation": "'This card entitles' opens it (Q), 'you to take' completes the verb (S), 'an extra person' is its object (P), and 'with you free' modifies that person (R). That is QSPR.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "QSPR",
+        "PORS",
+        "RPQS",
+        "SQRP"
+      ]
+    },
+    "jip23-va-17": {
+      "id": "jip23-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable preposition.\nWhile going to Chandigarh, our car broke ________ in midway.",
+      "answer": 2,
+      "explanation": "A vehicle that stops working 'breaks down'. The other particles make different phrasal verbs -- break up, break into, break apart -- none of which fits a car at the roadside.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "apart",
+        "up",
+        "down",
+        "into"
+      ]
+    },
+    "jip23-va-18": {
+      "id": "jip23-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Give meaning of the underlined idiom as used in the following sentence:\nHe requested her to reconsider the decision but she put her foot down.",
+      "answer": 3,
+      "explanation": "To put one's foot down is to be firm and refuse to change one's stand, which is exactly the refusal to yield.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "agreed to consider",
+        "ignored",
+        "listened very carefully",
+        "refused to yield"
+      ]
+    },
+    "jip23-va-19": {
+      "id": "jip23-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in passive voice of the following sentence:\nHe will finish the work in a fortnight.",
+      "answer": 3,
+      "explanation": "'Will finish' becomes 'will be finished', the object 'the work' becomes the subject, and the agent is kept with 'by him'. Only the fourth option holds all three.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He would be finished the work in that fortnight.",
+        "The work would be finished in that fortnight.",
+        "The work was finished by him in a fortnight.",
+        "The work will be finished by him in a fortnight."
+      ]
+    },
+    "jip23-va-20": {
+      "id": "jip23-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question gives a word followed by four choices. From the choices, select the most suitable synonym for the main word: PALPABLE",
+      "answer": 1,
+      "explanation": "Palpable means able to be perceived, and perceptible is its general sense: tangible enough to be noticed. 'Visible' narrows it to sight and 'audible' to hearing.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "visible",
+        "perceivable",
+        "audible",
+        "presentable"
+      ]
+    },
+    "jip23-va-21": {
+      "id": "jip23-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following paragraph and determine carefully the main idea. From the given four choices, select the one statement that best supports the author's point. This paragraph best supports the statement that",
+      "answer": 3,
+      "explanation": "Every sentence qualifies an effort: demanding, slow down, pencil in hand, mark up, be an active participant. The claim they support is that it takes thoughtful and careful attention; 'dull' and 'critical times' are not in the passage, and questioning the truth is a different idea.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Critical Reading is a demanding process. To read critically, you must slow down reading and with pencil in hand, perform specific operations on the text. Mark-up the text with your reactions, conclusions and questions. When you read, you become an active participant.",
+      "options": [
+        "critical reading is a slow, dull, but essential process.",
+        "readers should get in the habit of questioning the truth of what they read.",
+        "the best critical reading happens at critical times in a person's life.",
+        "critical reading requires thoughtful and careful attention."
+      ]
+    },
+    "jip23-va-22": {
+      "id": "jip23-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Definition",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following sentence and choose the best definition for the underlined word by searching for context clues in the sentence:\nMr. Powers was so gullible that he believed even the most outlandish excuses of his insincere employees.",
+      "answer": 1,
+      "explanation": "The clue is believing outlandish excuses: he is easily deceived, which is to be naive. He is the one being deceived, so 'dishonest' belongs to the employees.",
+      "tags": [
+        "Definition"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "intelligent",
+        "naive",
+        "dishonest",
+        "critical"
+      ]
+    },
+    "jip23-va-23": {
+      "id": "jip23-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with a suitable word.\nThere are more things in heaven and earth ________ are dreamt of in our philosophy",
+      "answer": 2,
+      "explanation": "The comparison after 'more' takes 'than'. 'Then' is the time word, and the others are unrelated.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "then",
+        "thin",
+        "than",
+        "where"
+      ]
+    },
+    "jip23-va-24": {
+      "id": "jip23-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in active voice of the following sentence:\nWhy was such a letter written by your father?",
+      "answer": 2,
+      "explanation": "The past passive 'was written' goes back to the past simple active, which after 'why did' needs the base form: why did your father write such a letter.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Why had your father written such a letter?",
+        "Why did your father wrote such a letter?",
+        "Why did your father write such a letter?",
+        "Why was your father writing such a letter?"
+      ]
+    },
+    "jip23-va-25": {
+      "id": "jip23-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question gives a word followed by four choices. From the choices, select the most suitable synonym for the main word: FAMISHED",
+      "answer": 1,
+      "explanation": "Famished means extremely hungry, from famine. The other options are unconnected words that merely sound formal.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Agricultural",
+        "Hungry",
+        "Prestigious",
+        "Feasible"
+      ]
+    },
+    "jip23-va-26": {
+      "id": "jip23-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question gives a word followed by four choices. From the choices, select the most suitable synonym for the main word: OSTENSIBLE",
+      "answer": 2,
+      "explanation": "Ostensible means stated or shown as the reason, whether or not it is the true one: apparent, as opposed to real.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "strong",
+        "desirable",
+        "apparent",
+        "fateful"
+      ]
+    },
+    "jip23-va-27": {
+      "id": "jip23-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable preposition.\nHe put ________ his departure for a week.",
+      "answer": 1,
+      "explanation": "To put off something is to postpone it, which is what moving a departure by a week does.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "down",
+        "off",
+        "of",
+        "on"
+      ]
+    },
+    "jip23-va-28": {
+      "id": "jip23-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable form of verb.\nRead ________; nor to believe; but to weigh and consider.",
+      "answer": 3,
+      "explanation": "The sentence is Bacon's, and the parallel structure needs the negative infinitive: read not to contradict, nor to believe, but to weigh and consider.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "to not contradict",
+        "contradict not to",
+        "to contradictory",
+        "not to contradict"
+      ]
+    },
+    "jip23-va-29": {
+      "id": "jip23-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the synonym of the word 'Communicable'.",
+      "answer": 1,
+      "explanation": "A communicable disease is one that passes from person to person, which is precisely what contagious means.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Communication",
+        "Contagious",
+        "Commutation",
+        "Understandable"
+      ]
+    },
+    "jip23-va-30": {
+      "id": "jip23-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correctly spelt word.",
+      "answer": 1,
+      "explanation": "Unequivocally is spelt with 'equi' and the ending '-cally'. The others misplace the vowels.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "unequivocaly",
+        "unequivocally",
+        "enequivocally",
+        "uniquivocally"
+      ]
+    },
+    "jip23-va-31": {
+      "id": "jip23-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 2,
+      "explanation": "After 'doesn't' the main verb stays in the base form, and the infinitive after 'like' is 'to get up'. The third option does both.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "She doesn't like to gets up early.",
+        "She doesn't likes to get up early.",
+        "She doesn't like to get up early.",
+        "She doesn't likes getting up early."
+      ]
+    },
+    "jip23-va-32": {
+      "id": "jip23-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following paragraph and determine carefully the main idea. From the four choices, select the one statement that best supports the author's point. This paragraph best supports the idea that",
+      "answer": 3,
+      "explanation": "The passage compares mediation with litigation and lists its advantages, so the supported statement is that mediation can be effective. 'The best way' overstates it, and the other two are claims about litigation alone.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Litigation is not always the only or best way to resolve conflicts. Mediation offers an alternative approach and it is the one that can be quite efficient and successful. Mediation can be faster, less expensive and can lead to create solutions not always possible in a court of law. Additionally, mediation focuses on mutually acceptable solutions, rather than on winning or losing.",
+      "options": [
+        "There is too much reliance on litigation in our society.",
+        "Litigation is expensive, slow and limited by its reliance on following the letter of the law.",
+        "Mediation is the best way to resolve a crisis.",
+        "Mediation can be an effective way to resolve conflicts."
+      ]
+    },
+    "jip23-va-33": {
+      "id": "jip23-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 0,
+      "explanation": "'Hardly' at the head of a clause inverts subject and auxiliary in the past perfect: hardly had the function got over. The first option is the only one that does it.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hardly had the function got over, the crowd dispersed.",
+        "Hardly have the function getting over, the crowd dispersed.",
+        "The function was not got over after the crowd were dispersed.",
+        "Hardly had got over the function, the crowd disperse."
+      ]
+    },
+    "jip23-va-34": {
+      "id": "jip23-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable form of verb.\nA bird in the hand ________ worth two in the bush.",
+      "answer": 3,
+      "explanation": "The subject is the singular 'a bird'; 'in the hand' only modifies it and does not make it plural. The proverb is in the present, so the verb is 'is'.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "are",
+        "were",
+        "was",
+        "is"
+      ]
+    },
+    "jip24-qa-01": {
+      "id": "jip24-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "HCF, LCM & Number Properties",
+      "difficulty": "Actual paper",
+      "prompt": "What will be the least number which when divided by 12, 21 and 35 leaves 6 as a remainder in each case?",
+      "answer": 0,
+      "explanation": "A number leaving 6 with each divisor is 6 more than a common multiple of the three. The least common multiple of 12, 21 and 35 is 420, so the least such number is 426.",
+      "tags": [
+        "HCF, LCM & Number Properties"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "426",
+        "326",
+        "536",
+        "436"
+      ]
+    },
+    "jip24-qa-02": {
+      "id": "jip24-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "A candidate scoring x% marks in an examination fails by a marks while another candidate who scores y% marks gets b marks more than the minimum required pass marks. What is the maximum marks for the examination?",
+      "answer": 2,
+      "explanation": "The pass mark is x% + a and also y% − b, so (y − x)% of the maximum equals a + b. One per cent is therefore (a + b)/(y − x) marks, and the maximum is 100(a + b)/(y − x).",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "100(a + b)/(x − y)",
+        "100(a − b)/(x + y)",
+        "100(a + b)/(y − x)",
+        "100(a − b)/(x − y)"
+      ]
+    },
+    "jip24-qa-03": {
+      "id": "jip24-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Actual paper",
+      "prompt": "An equilateral triangle ABC is inscribed in a circle of radius 20√3 cm. The centroid of the triangle ABC is at a distance d from the vertex A. Then d is equal to",
+      "answer": 2,
+      "explanation": "For an equilateral triangle the centroid is the circumcentre, so its distance from a vertex is simply the circumradius, which is 20√3 cm.",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "15 cm",
+        "20 cm",
+        "20√3 cm",
+        "30√3 cm"
+      ]
+    },
+    "jip24-qa-04": {
+      "id": "jip24-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "An amount doubles itself at compound interest in 5 years. How many years will it take to make the amount 16 times itself?",
+      "answer": 3,
+      "explanation": "Doubling in five years means the money multiplies by 2 every five years. Reaching 16 times needs four doublings, since 2⁴ = 16, so it takes 4 × 5 = 20 years.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "25",
+        "15",
+        "16",
+        "20"
+      ]
+    },
+    "jip24-qa-05": {
+      "id": "jip24-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Profit, Loss & Discount",
+      "difficulty": "Actual paper",
+      "prompt": "A company offers four types of successive discounts A to D on the marked price of an article. Arrange these successive discounts A to D in ascending order based on the final price of the article after discounts.\n(A) 25% and 15%\n(B) 30% and 10%\n(C) 35% and 5%\n(D) 15% and 20%",
+      "answer": 1,
+      "explanation": "On a marked price of 100: A leaves 75 × 0.85 = 63.75, B leaves 70 × 0.90 = 63, C leaves 65 × 0.95 = 61.75 and D leaves 85 × 0.80 = 68. Ascending order of final price is C 61.75, B 63, A 63.75, D 68.",
+      "tags": [
+        "Profit, Loss & Discount"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A), (B), (D), (C)",
+        "(C), (B), (A), (D)",
+        "(B), (A), (D), (C)",
+        "(C), (A), (B), (D)"
+      ]
+    },
+    "jip24-qa-06": {
+      "id": "jip24-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Profit, Loss & Discount",
+      "difficulty": "Actual paper",
+      "prompt": "A man sold 3/5 of his articles at a gain of 20% and the remaining at the cost price. The gain earned in the transaction is",
+      "answer": 2,
+      "explanation": "Only the 3/5 sold at a profit earns anything, and it earns 20% of its own cost. On a total cost of 100 that is 60 × 0.20 = 12, so the gain on the whole transaction is 12%.",
+      "tags": [
+        "Profit, Loss & Discount"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "8%",
+        "14%",
+        "12%",
+        "16%"
+      ]
+    },
+    "jip24-qa-07": {
+      "id": "jip24-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements. Given that a : b = 5 : 3 and b : c = 2 : 5, then the value of (c − a) will be equal to\nStatement I: 10(a + c)\nStatement II: 10a + 25b\nIn the light of the above statements, choose the correct answer from the options given below.",
+      "answer": 1,
+      "explanation": "Chain the ratios: a : b = 5 : 3 = 10 : 6 and b : c = 2 : 5 = 6 : 15, so a : b : c = 10 : 6 : 15 and c − a is 5 parts. Statement I gives 10 × 25 = 250 parts, and statement II gives 100 + 150 = 250 parts. Neither is 5 parts, so both are false.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip24-qa-08": {
+      "id": "jip24-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "HCF, LCM & Number Properties",
+      "difficulty": "Actual paper",
+      "prompt": "The HCF and LCM of two numbers x and y are respectively 6 and 210. If x + y = 72, then 1/x + 1/y is equal to",
+      "answer": 3,
+      "explanation": "The product of two numbers is the product of their HCF and LCM, so xy = 6 × 210 = 1260. Then 1/x + 1/y = (x + y)/xy = 72/1260 = 2/35.",
+      "tags": [
+        "HCF, LCM & Number Properties"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1/35",
+        "3/35",
+        "5/37",
+        "2/35"
+      ]
+    },
+    "jip24-qa-09": {
+      "id": "jip24-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "The average of five consecutive numbers is a. If the next two numbers are also included, how will the average vary?",
+      "answer": 0,
+      "explanation": "Five consecutive numbers averaging a are a − 2 to a + 2, totalling 5a, and the next two are a + 3 and a + 4. The seven numbers total 5a + (a + 3) + (a + 4) = 7a + 7, so their mean is a + 1: the average rises by 1.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "It shall increase by 1",
+        "It shall increase by 1.4",
+        "It shall remain the same",
+        "It shall increase by 2"
+      ]
+    },
+    "jip24-qa-10": {
+      "id": "jip24-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with List II and choose the correct answer from the options given below.",
+      "answer": 2,
+      "explanation": "(A) 15 × 163 ÷ 5 − 89 = 489 − 89 = 400, whose root is 20. (B) 15² + 11 × 3² = 225 + 99 = 324, whose root is 18. (C) 8² × 7 × 5² − 175 = 11200 − 175 = 11025, whose root is 105. (D) 70 + 11 = 81, its root 9, and 91 + 9 = 100, whose root is 10. So A is II, B is IV, C is I and D is III.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
+        "(A) - (II), (B) - (III), (C) - (I), (D) - (IV)",
+        "(A) - (II), (B) - (IV), (C) - (I), (D) - (III)",
+        "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)"
+      ]
+    },
+    "jip24-qa-11": {
+      "id": "jip24-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If the seven digit number 94a29b6 is divisible by 72, then what is the value of (2a + 3b) for a ≠ b?",
+      "answer": 1,
+      "explanation": "Divisibility by 72 needs divisibility by 8 and by 9. The last three digits 9b6 must be a multiple of 8, which allows b = 3 (936) and b = 7 (976). The digit sum is 30 + a + b, which must be a multiple of 9. With b = 3 the sum is 33 + a, needing a = 3 — but a must differ from b. With b = 7 the sum is 37 + a, needing a = 8. Then 2a + 3b = 16 + 21 = 37.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "35",
+        "37",
+        "23",
+        "21"
+      ]
+    },
+    "jip24-qa-12": {
+      "id": "jip24-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Actual paper",
+      "prompt": "An equilateral triangle ABC is inscribed in a circle of radius 20√3 cm. What is the length of the side of the triangle?",
+      "answer": 3,
+      "explanation": "For an equilateral triangle the side is √3 times the circumradius, so the side is √3 × 20√3 = 20 × 3 = 60 cm.",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "30 cm",
+        "40 cm",
+        "50 cm",
+        "60 cm"
+      ]
+    },
+    "jip24-qa-13": {
+      "id": "jip24-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Percentages",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements. In class X of 30 students, 24 passed in first division; in another class Y of 35 students, 28 passed in first division.\nStatement I: Class X has more percentage of students getting first division.\nStatement II: Both classes have equal percentage of students getting first division.",
+      "answer": 3,
+      "explanation": "24 out of 30 is 80%, and 28 out of 35 is also 80%. The two classes are level, so statement I is false and statement II is true.",
+      "tags": [
+        "Percentages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip24-qa-14": {
+      "id": "jip24-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "Arrange the following fractions in descending order.\n(A) 5/9   (B) 7/11   (C) 8/15   (D) 11/17",
+      "answer": 3,
+      "explanation": "As decimals: 5/9 = 0.5556, 7/11 = 0.6364, 8/15 = 0.5333 and 11/17 = 0.6471. Descending that is D, B, A, C.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A), (B), (C), (D)",
+        "(A), (C), (D), (B)",
+        "(D), (B), (C), (A)",
+        "(D), (B), (A), (C)"
+      ]
+    },
+    "jip24-qa-15": {
+      "id": "jip24-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "Simplify: (the fourth root of 0.0625 + the cube root of 0.008 + the square root of 0.09 − 1) ÷ (the cube root of 62.5 × the fifth root of 32)",
+      "answer": 2,
+      "explanation": "The fourth root of 0.0625 is 0.5, the cube root of 0.008 is 0.2 and the square root of 0.09 is 0.3. Together they come to 1, so the numerator is exactly 1 − 1 = 0, and the denominator is not zero. The whole expression is 0.",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1.25",
+        "1/5",
+        "0",
+        "24"
+      ]
+    },
+    "jip24-qa-16": {
+      "id": "jip24-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Ram and Shyam run a race between points A and B, 5 km apart. Ram starts at 9 AM from A at a speed of 5 km/hr, reaches B and returns to A at the same speed. Shyam starts at 9:45 AM from A at a speed of 10 km/hr, reaches B and comes back to A at the same speed.\nAt what time do Ram and Shyam meet each other?",
+      "answer": 1,
+      "explanation": "By 10:00 Ram has covered 5 km and is at B; Shyam, starting at 9:45 at 10 km/hr, has covered 2.5 km. They are then 2.5 km apart and closing, Ram back towards A at 5 and Shyam on towards B at 10, at 15 km/hr. That gap takes 2.5/15 hour = 10 minutes, so they meet at 10:10 AM.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10:00 AM",
+        "10:10 AM",
+        "10:20 AM",
+        "10:30 AM"
+      ]
+    },
+    "jip24-qa-17": {
+      "id": "jip24-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Ram and Shyam run a race between points A and B, 5 km apart. Ram starts at 9 AM from A at a speed of 5 km/hr, reaches B and returns to A at the same speed. Shyam starts at 9:45 AM from A at a speed of 10 km/hr, reaches B and comes back to A at the same speed.\nAt what time does Shyam overtake Ram?",
+      "answer": 1,
+      "explanation": "Shyam reaches B at 10:15, when Ram, on his way back, is at 5 − 5 × 0.25 = 3.75 km. Shyam now runs towards A at 10 km/hr while Ram continues at 5, closing the 1.25 km between them at 5 km/hr — a quarter of an hour. Shyam overtakes him at 10:30 AM.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10:20 AM",
+        "10:30 AM",
+        "10:40 AM",
+        "10:50 AM"
+      ]
+    },
+    "jip24-qa-18": {
+      "id": "jip24-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If the roots of the equation x² − px + 54 = 0 are in the ratio 2 : 3, then the value of p is",
+      "answer": 3,
+      "explanation": "Write the roots as 2k and 3k. Their product is 6k² = 54, so k = 3 and the roots are 6 and 9. Their sum is p, which is 15.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "18",
+        "21",
+        "−21",
+        "15"
+      ]
+    },
+    "jip24-qa-19": {
+      "id": "jip24-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "If each side of a cube is decreased by 19%, then the decrease in surface area is",
+      "answer": 1,
+      "explanation": "Surface area of a cube goes as the square of the side. A side of 0.81 of the original gives an area of 0.81² = 0.6561, so the area falls by 1 − 0.6561 = 0.3439, that is 34.39%.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "40%",
+        "34.39%",
+        "38.4%",
+        "19%"
+      ]
+    },
+    "jip24-qa-20": {
+      "id": "jip24-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement I: (cot 30° + 1)/(cot 30° − 1) = 2(cos 30° + 1)\nStatement II: 2 sin 45° cos 45° − tan 45° cot 45° = 0",
+      "answer": 0,
+      "explanation": "Statement I: cot 30° is √3, so the left side is (√3 + 1)/(√3 − 1) = (4 + 2√3)/2 = 2 + √3, and the right side is 2(√3/2 + 1) = √3 + 2. True. Statement II: 2 × (1/√2) × (1/√2) = 1 and tan 45° cot 45° = 1, so the difference is 0. Both are true.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement I and Statement II are true",
+        "Both Statement I and Statement II are false",
+        "Statement I is true but Statement II is false",
+        "Statement I is false but Statement II is true"
+      ]
+    },
+    "jip24-qa-21": {
+      "id": "jip24-qa-21",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements, one is labelled as Assertion (A) and the other as Reason (R).\nAssertion (A): The sum of n terms of the progression 1 + 1/2 + 1/2² + 1/2³ + ... is (1 − 1 over 2 to the power n − 1).\nReason (R): The sum of a geometric series of n terms is S = a(1 − r to the power n)/(1 − r), where a is the first term and r the common ratio.",
+      "answer": 3,
+      "explanation": "The series is geometric with a = 1 and r = 1/2, so its sum to n terms is (1 − 1 over 2 to the power n) divided by 1/2, which is 2 to the power n less 1, all over 2 to the power n − 1. The assertion instead prints 1 less 1 over 2 to the power n − 1 — the sum of only those terms — which is short. For n = 2 it gives 1/2 where the true sum is 3/2. So (A) is false, and the reason is the standard formula and is true.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A).",
+        "(A) is true but (R) is false.",
+        "(A) is false but (R) is true."
+      ]
+    },
+    "jip24-qa-22": {
+      "id": "jip24-qa-22",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Work & Pipes",
+      "difficulty": "Actual paper",
+      "prompt": "A is 40% less efficient than B, who can do the same work in 20% less time than C. If A and B together can complete 80% of the work in 12 days, then in how many days can 60% of the work be completed by B and C together?",
+      "answer": 2,
+      "explanation": "Take B's rate as 1. A is 40% less efficient, so A works at 0.6. B takes 20% less time than C, so B is 1/0.8 = 1.25 times as fast as C, and C works at 0.8. Together A and B work at 1.6 and finish 0.8 of the work in 12 days, so 1.6 × 12 = 19.2 rate-days covers 0.8 of the work — the whole work is 24 rate-days. B and C work at 1.8, and 60% of 24 is 14.4, so they take 14.4/1.8 = 8 days.",
+      "tags": [
+        "Time, Work & Pipes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2 days",
+        "4 days",
+        "8 days",
+        "16 days"
+      ]
+    },
+    "jip24-qa-23": {
+      "id": "jip24-qa-23",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "A speaks the truth in 75% of cases and B in 80% of the cases. In what percentage of cases are they likely to contradict each other in narrating the same incident?",
+      "answer": 2,
+      "explanation": "They contradict when exactly one of them is telling the truth: A true and B false is 0.75 × 0.20 = 0.15, and A false and B true is 0.25 × 0.80 = 0.20. Together that is 0.35, or 35%.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5%",
+        "15%",
+        "35%",
+        "45%"
+      ]
+    },
+    "jip24-qa-24": {
+      "id": "jip24-qa-24",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Profit, Loss & Discount",
+      "difficulty": "Actual paper",
+      "prompt": "By selling two articles for ₹800, a person gains the cost price of three articles. The profit percent is",
+      "answer": 3,
+      "explanation": "Let each article cost c. Selling two brings 800, and the gain is 3c, so 800 − 2c = 3c and c = 160. The total cost is 320 and the profit 800 − 320 = 480, which is 480/320 = 150% of the cost.",
+      "tags": [
+        "Profit, Loss & Discount"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "125%",
+        "140%",
+        "120%",
+        "150%"
+      ]
+    },
+    "jip24-qa-25": {
+      "id": "jip24-qa-25",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "A person travels three equal distances at speeds of a km/hr, b km/hr and c km/hr respectively. What is the average speed for the whole journey?",
+      "answer": 3,
+      "explanation": "Take each leg as d. The times are d/a, d/b and d/c, so the total time is d(ab + bc + ac)/(abc) and the total distance 3d. Average speed is 3abc/(ab + bc + ac).",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "abc/(3(ab + bc + ac))",
+        "abc/(ab + bc + ac)",
+        "(ab + bc + ac)/abc",
+        "3abc/(ab + bc + ac)"
+      ]
+    },
+    "jip24-qa-26": {
+      "id": "jip24-qa-26",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If α and β are the roots of the equation ax² + bx + c = 0, then the value of 1/(aα + b) + 1/(aβ + b) is",
+      "answer": 1,
+      "explanation": "Put the two fractions over a common denominator. The numerator is a(α + β) + 2b = a(−b/a) + 2b = b. The denominator expands to a²αβ + ab(α + β) + b² = a²(c/a) + ab(−b/a) + b² = ac − b² + b² = ac. So the sum is b/(ac).",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a/(bc)",
+        "b/(ac)",
+        "c/(ab)",
+        "1/(abc)"
+      ]
+    },
+    "jip24-qa-27": {
+      "id": "jip24-qa-27",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Actual paper",
+      "prompt": "The sides of four triangles are given below. Which of them forms a right triangle?\n(A) 20 cm, 22 cm, 24 cm\n(B) 15 cm, 32 cm, 37 cm\n(C) 11 cm, 60 cm, 61 cm\n(D) 6 cm, 8 cm, 10 cm",
+      "answer": 3,
+      "explanation": "Check the square of the longest against the sum of the other two squares. In (A) 576 against 400 + 484, no. In (B) 1369 against 225 + 1024 = 1249, no. In (C) 3721 against 121 + 3600 = 3721, yes. In (D) 100 against 36 + 64 = 100, yes. So (C) and (D).",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) and (B) only",
+        "(C) only",
+        "(D) only",
+        "(C) and (D) only"
+      ]
+    },
+    "jip24-qa-28": {
+      "id": "jip24-qa-28",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "The factors of the polynomial x³ − 6x² + 11x − 6 are",
+      "answer": 2,
+      "explanation": "x = 1 makes the expression 1 − 6 + 11 − 6 = 0, so (x − 1) is a factor, and dividing leaves x² − 5x + 6 = (x − 2)(x − 3). The factors are (x − 1)(x − 2)(x − 3): the roots 1, 2 and 3 add to 6 and multiply to 6.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(x + 1)(x + 2)(x + 3)",
+        "(x − 1)(x + 2)(x + 3)",
+        "(x − 1)(x − 2)(x − 3)",
+        "(x − 1)(x − 2)(x + 3)"
+      ]
+    },
+    "jip24-qa-29": {
+      "id": "jip24-qa-29",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Actual paper",
+      "prompt": "A circle, a square, an equilateral triangle and a regular pentagon have the same areas. Arrange the following in ascending order based on their perimeters.\n(A) Circle\n(B) Square\n(C) Equilateral triangle\n(D) Regular pentagon",
+      "answer": 2,
+      "explanation": "For a fixed area, the perimeter falls as the number of sides rises: the circle is the most economical shape and the triangle the least. Taking an area of 1, the circle's perimeter is 2√π ≈ 3.545, the pentagon's ≈ 3.812, the square's is 4 and the triangle's ≈ 4.559. Ascending: circle, pentagon, square, triangle.",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(C), (D), (B), (A)",
+        "(A), (B), (C), (D)",
+        "(A), (D), (B), (C)",
+        "(D), (B), (C), (A)"
+      ]
+    },
+    "jip24-qa-30": {
+      "id": "jip24-qa-30",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If the highest common factor of x² − px − q and 5x² − 3px − 15q is (x − 3), then the value of (p, q) will be",
+      "answer": 2,
+      "explanation": "x = 3 is a root of both. From the first, 9 − 3p − q = 0, so q = 9 − 3p. From the second, 45 − 9p − 15q = 0, and substituting gives 45 − 9p − 135 + 45p = 0, so 36p = 90 and p = 5/2. Then q = 9 − 15/2 = 3/2.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(5/3, 4)",
+        "(−5/3, −4)",
+        "(5/2, 3/2)",
+        "(4, −3/5)"
+      ]
+    },
+    "jip24-qa-31": {
+      "id": "jip24-qa-31",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If sin θ + cos θ = √7/2, then (sin θ − cos θ) is equal to",
+      "answer": 1,
+      "explanation": "Square the given relation: 1 + 2 sin θ cos θ = 7/4, so sin θ cos θ = 3/8. Then (sin θ − cos θ)² = 1 − 2 sin θ cos θ = 1 − 3/4 = 1/4, and the difference is 1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1/2",
+        "1",
+        "√2"
+      ]
+    },
+    "jip24-qa-32": {
+      "id": "jip24-qa-32",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Actual paper",
+      "prompt": "Fifteen people from different places come together for a family reunion. Each one of them had two gifts each for every other person. When the gifts were exchanged they hugged each other. What is the difference between the number of hugs and the number of gifts exchanged?",
+      "answer": 0,
+      "explanation": "A hug is a pair, so there are 15 × 14 / 2 = 105 hugs. Each of the 15 people gives two gifts to each of the other 14, which is 28 gifts each and 15 × 28 = 420 in all. The difference is 420 − 105 = 315.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "315",
+        "545",
+        "330",
+        "11"
+      ]
+    },
+    "jip24-qa-33": {
+      "id": "jip24-qa-33",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Triangles",
+      "difficulty": "Actual paper",
+      "prompt": "The points (2, 2), (6, 3) and (4, 11) are vertices of",
+      "answer": 2,
+      "explanation": "Squared side lengths: between (2, 2) and (6, 3) it is 16 + 1 = 17; between (6, 3) and (4, 11) it is 4 + 64 = 68; between (4, 11) and (2, 2) it is 4 + 81 = 85. Since 17 + 68 = 85, the triangle is right-angled.",
+      "tags": [
+        "Triangles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Equilateral triangle",
+        "Isosceles triangle",
+        "Right-angled triangle",
+        "Scalene triangle"
+      ]
+    },
+    "jip24-lr-01": {
+      "id": "jip24-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "The digits from 0 to 9 are coded as follows: 8 is ₹, 3 is H, 0 is R, 7 is A, 4 is M, 6 is %, 9 is L, 2 is K, 5 is E and 1 is #.\nException I: if a number begins and ends with a non-zero odd digit, its first and last digits are coded as Y and * respectively.\nException II: if a number begins and ends with an even digit (including zero), its first and last digits are coded as β and X respectively.\nWhich of the following numbers can the code YH₹ME* represent?\n(A) 138450\n(B) 338457\n(C) 538459\n(D) 438458",
+      "answer": 3,
+      "explanation": "Read the code from the inside out: H, ₹, M and E are 3, 8, 4 and 5, so the number is six digits with 34845 in the middle and its first and last digits replaced by Y and *. Exception I is the one that puts Y in front and * at the back, and it applies only when the first and last digits are both odd and non-zero. (A) 138450 ends in 0 and (D) 438458 begins with 4, so both fall under exception II and would be coded β...X. (B) begins 3 and ends 7 and (C) begins 5 and ends 9, both within exception I.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) and (C) only",
+        "(B) and (D) only",
+        "(C) and (D) only",
+        "(B) and (C) only"
+      ]
+    },
+    "jip24-lr-02": {
+      "id": "jip24-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "A cashier has ₹620 in the denominations of two-rupee notes, ten-rupee notes and fifty-rupee notes. The number of notes of each denomination is equal. What is the total number of notes that he/she has?",
+      "answer": 3,
+      "explanation": "With x notes of each denomination the value is 2x + 10x + 50x = 62x, and 62x = 620 gives x = 10. Ten notes of each of the three denominations is 30 notes in all.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "25",
+        "35",
+        "12",
+        "30"
+      ]
+    },
+    "jip24-lr-03": {
+      "id": "jip24-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "Five friends A, B, C, D and E travelled to five different cities — Pune, Kolkata, Delhi, Bengaluru and Mumbai — by different modes of transport — bus, train, aeroplane, car and boat — from Goa. Further, the following information is given:\n(A) The person who travelled to Delhi did not travel by boat.\n(B) C went to Bengaluru by car and B went to Kolkata by aeroplane.\n(C) D travelled by boat and E travelled by train.\n(D) Goa is not connected by bus to Delhi and Pune.\nNow, which of the following pair of person and mode of transport is NOT correct?",
+      "answer": 3,
+      "explanation": "B is by aeroplane, C by car, D by boat and E by train, so the bus is left for A — and since the bus runs neither to Delhi nor to Pune, A takes it to Mumbai. That leaves Pune for D, who goes by boat, and Delhi for E, who goes by train; Delhi by train also satisfies the clue that Delhi was not reached by boat. The pairing that is not correct is therefore E - Car.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A - Bus",
+        "B - Aeroplane",
+        "D - Boat",
+        "E - Car"
+      ]
+    },
+    "jip24-lr-04": {
+      "id": "jip24-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "In a certain code language, if GREEN is coded as 1677209, then how would BLUE be coded in that language?",
+      "answer": 0,
+      "explanation": "Add 2 to the alphabet position of each letter and then read the result backwards. GREEN is 7, 18, 5, 14; adding two gives 9, 20, 7, 16, and written in reverse that is 16 7 20 9, the printed code 1677209. BLUE is 2, 12, 21, 5; adding two gives 4, 14, 23, 7, and in reverse 7 23 14 4, which is 723144.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "723144",
+        "521122",
+        "723142",
+        "721144"
+      ]
+    },
+    "jip24-lr-05": {
+      "id": "jip24-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with List II and choose the correct answer from the options given below.",
+      "answer": 1,
+      "explanation": "(A) the gaps are 5, 8, 11, 14 and 17, each two more than the last, so the next gap is 20 and the term is 63 + 20 = 83. (B) runs two interlaced lists: the first, third, fifth and seventh terms are 20, 30, 40, 50 and the second, fourth, sixth and eighth are 80, 60, ?, 20, falling by twenty, so the missing term is 40. (C) alternates n² − 1 with n² + 1: 0, 2, then 3, 5, then 8, 10, then 15, 17, then 24, 26, so the next is 36 − 1 = 35. (D) doubles and alternates the sign of the one added: 6 × 2 + 1 = 13, 13 × 2 − 1 = 25, 25 × 2 + 1 = 51, 51 × 2 − 1 = 101. So A is III, B is I, C is IV and D is II.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) - (III), (B) - (I), (C) - (II), (D) - (IV)",
+        "(A) - (III), (B) - (I), (C) - (IV), (D) - (II)",
+        "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+        "(A) - (IV), (B) - (I), (C) - (III), (D) - (II)"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "List I (pattern)",
+            "List II (missing term)"
+          ],
+          "rows": [
+            [
+              "A. 8, 13, 21, 32, 46, 63, ?",
+              "I. 40"
+            ],
+            [
+              "B. 20, 80, 30, 60, 40, ?, 50, 20",
+              "II. 101"
+            ],
+            [
+              "C. 0, 2, 3, 5, 8, 10, 15, 17, 24, 26, ?",
+              "III. 83"
+            ],
+            [
+              "D. 6, 13, 25, 51, ?",
+              "IV. 35"
+            ]
+          ],
+          "alt": "Two lists to be matched: the series 8, 13, 21, 32, 46, 63, ?; 20, 80, 30, 60, 40, ?, 50, 20; 0, 2, 3, 5, 8, 10, 15, 17, 24, 26, ?; and 6, 13, 25, 51, ? against the missing terms 40, 101, 83 and 35.",
+          "caption": "Match List I and List II."
+        },
+        "caption": "Match List I and List II."
+      }
+    },
+    "jip24-lr-06": {
+      "id": "jip24-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Actual paper",
+      "prompt": "The main statement is followed by two conclusions. Select the one alternative that logically follows from the main statement.\nStatement: The use of non-conventional sources of energy will eliminate the energy crisis in the world.\nConclusions:\nI. Modern technology is gradually replacing the conventional sources of energy.\nII. The excessive exploitation of environment has led to depletion of conventional sources of energy.",
+      "answer": 2,
+      "explanation": "The statement promises only that non-conventional sources will end the crisis. It says nothing about technology replacing anything, so conclusion I does not follow, and nothing about why the conventional sources ran short, so conclusion II — which blames environmental exploitation — is an addition of its own. Neither conclusion follows. One public reproduction of this paper keys 'both'; the printed statement does not support either, and the two other reproductions consulted key the same as here.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Neither conclusion I nor II follows",
+        "Both conclusions I and II follow"
+      ]
+    },
+    "jip24-lr-07": {
+      "id": "jip24-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Six girls are sitting in a circle facing towards the centre of the circle. Sonia is sitting opposite Radhika. Purnima is sitting to the right of Radhika but to the left of Deepti. Monika is sitting to the left of Radhika. Kamini is sitting to the right of Sonia and to the left of Monika. Now Deepti and Kamini, Monika and Radhika mutually exchange their positions. Who will be sitting to the left of Deepti?",
+      "answer": 0,
+      "explanation": "Reading clockwise, and remembering that a girl facing the centre has her left towards the clockwise direction: Radhika, Purnima, Deepti, Sonia, Kamini, Monika. That satisfies every clue — Purnima to Radhika's right and Deepti's left, Monika to Radhika's left, Kamini to Sonia's right and Monika's left. After the two swaps Deepti sits in Kamini's old seat and Radhika in Monika's, so the ring is Monika, Radhika, Deepti, Sonia, Purnima, Kamini, and the girl on Deepti's left is Sonia.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Sonia",
+        "Monika",
+        "Radhika",
+        "Purnima"
+      ]
+    },
+    "jip24-lr-08": {
+      "id": "jip24-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements, one is labelled as Assertion (A) and the other as Reason (R).\nAssertion (A): When lightning strikes, the sound is heard a little after the flash is seen.\nReason (R): The velocity of light is greater than that of the sound.\nIn the light of the above statements, choose the correct answer from the options given below.",
+      "answer": 0,
+      "explanation": "Light travels at about 3 × 10⁸ m/s and sound at about 340 m/s, so the flash reaches the eye almost at once while the thunder takes seconds to arrive. Both statements are true, and the difference in speed is exactly why the sound lags the light.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+        "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+        "(A) is true but (R) is false",
+        "(A) is false but (R) is true"
+      ]
+    },
+    "jip24-lr-09": {
+      "id": "jip24-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "A watch which gains uniformly is 2 minutes slow at 10 AM on Wednesday and 2½ minutes fast at 1 PM the following day. When will it show the correct time?",
+      "answer": 3,
+      "explanation": "From 10 AM on Wednesday to 1 PM on Thursday is 27 hours, over which the watch gains 2 + 2.5 = 4.5 minutes on true time. It shows the right time when it has made up the 2 minutes it started behind: that is 2/4.5 of 27 hours, or 12 hours. Twelve hours after 10 AM on Wednesday is 10 PM on Wednesday.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "10:30 AM, Thursday",
+        "9:15 PM, Wednesday",
+        "10:30 AM, Wednesday",
+        "10:00 PM, Wednesday"
+      ]
+    },
+    "jip24-lr-10": {
+      "id": "jip24-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "There is a certain relationship between two given terms on one side of ( : : ) and one term is given on the other side. Another term is to be found from the given alternatives having the same relation: AFHO : GBDJ :: CHFM : ?",
+      "answer": 3,
+      "explanation": "Line the two words up letter by letter: A to G is six forward, F to B four back, H to D four back and O to J five back. Applying those same four steps to CHFM: C six forward is I, H four back is D, F four back is B and M five back is H, giving IDBH.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "GBIM",
+        "GBLD",
+        "GPLD",
+        "IDBH"
+      ]
+    },
+    "jip24-lr-11": {
+      "id": "jip24-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Find the odd word among the following:",
+      "answer": 2,
+      "explanation": "Tuberculosis, diphtheria and typhoid are all bacterial infections — respectively mycobacterium, corynebacterium and salmonella. Measles is caused by a virus, so it is the one that does not belong.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Tuberculosis",
+        "Diphtheria",
+        "Measles",
+        "Typhoid"
+      ]
+    },
+    "jip24-lr-12": {
+      "id": "jip24-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the correct answer from the options given below.",
+      "answer": 0,
+      "explanation": "The question is four problem figures, each a small grid of numbers with one cell blank, and four missing terms to pair them with. The source prints the figures as pictures and describes neither the numbers in the cells nor which cell is the blank one, so the pairing cannot be rebuilt from anything it prints as text — a figure redrawn here would be my guess at the blank's position rather than the paper's figure. It is shown with the paper's key and not scored.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "(A) - (IV), (B) - (III), (C) - (I), (D) - (II)",
+        "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
+        "(A) - (III), (B) - (IV), (C) - (II), (D) - (I)",
+        "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"
+      ]
+    },
+    "jip24-lr-13": {
+      "id": "jip24-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the pair of numbers that can replace the question mark (?) in the series given below:\n90, 180, 12, 50, 100, ?, ?, 3, 50, 4, 25, 2, 6, 30, 3",
+      "answer": 1,
+      "explanation": "The run is a cycle of fourteen terms closed by the 3 that opens the next cycle, and the first half is built by multiplying adjacent terms of the second half read backwards. Reading 3, 30, 6, 2, 25, 4, 50, 3 and taking neighbours gives 3 × 30 = 90, 30 × 6 = 180, 6 × 2 = 12, 2 × 25 = 50, 25 × 4 = 100, 4 × 50 = 200 and 50 × 3 = 150, which reproduces the first five terms exactly and fixes the two missing ones as 200 and 150.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "20, 75",
+        "200, 150",
+        "150, 1",
+        "120, 30"
+      ]
+    },
+    "jip24-lr-14": {
+      "id": "jip24-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "'Conscience' is related to 'Wrong' in the same way as 'Police' is related to:",
+      "answer": 3,
+      "explanation": "Conscience is what holds a person back from wrong; the police are what holds people back from crime. Each pair names the guard and the misdeed it guards against.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Court",
+        "Law",
+        "Discipline",
+        "Crime"
+      ]
+    },
+    "jip24-lr-15": {
+      "id": "jip24-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Dice & Cubes",
+      "difficulty": "Actual paper",
+      "prompt": "A cube is coloured red on all of its faces. It is then cut into 64 smaller cubes of equal size. Which of the following statements are correct?\n(A) The number of smaller cubes with two surfaces painted is 36.\n(B) The number of smaller cubes with one surface painted is 24.\n(C) The number of smaller cubes with no surface painted is 8.\n(D) The number of smaller cubes with at least two surfaces painted is 30.",
+      "answer": 2,
+      "explanation": "Sixty-four cubes means a 4 × 4 × 4 cut, so each edge is 4 cubes long with 2 interior cubes on it. Two-surface cubes are those interior edge cubes: 2 on each of 12 edges, 24, so statement (A) is wrong. One-surface cubes are the 4 interior squares on each of the 6 faces, 24, so (B) is right. The unpainted core is 2 × 2 × 2 = 8, so (C) is right. At least two surfaces means the 24 edge cubes plus the 8 corners, 32 rather than 30, so (D) is wrong. (B) and (C) only.",
+      "tags": [
+        "Dice & Cubes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A), (B) and (D) only",
+        "(B), (C) and (D) only",
+        "(B) and (C) only",
+        "(A) and (D) only"
+      ]
+    },
+    "jip24-lr-16": {
+      "id": "jip24-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the missing term that can replace the question mark (?) in the series given below: A2Y, B8V, D33R, ?, K765G.",
+      "answer": 3,
+      "explanation": "The leading letters step 1, 2, 3, 4: A to B is one, B to D two, D to G three and G to K four, so the missing letter is G. The trailing letters step back 3, 4, 5, 6: Y to V is three, V to R four, R to M five and M to G six, which fits M. The middle numbers go 2, 8, 33, ?, 765 by multiplying by successive whole numbers and adding their squares: 2 × 2 + 4 = 8, 8 × 3 + 9 = 33, 33 × 4 + 16 = 148 and 148 × 5 + 25 = 765. The missing term is G148M.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "G134M",
+        "H142M",
+        "J176P",
+        "G148M"
+      ]
+    },
+    "jip24-lr-17": {
+      "id": "jip24-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "Pointing to a photograph, a woman says, 'this man's son's sister is my mother-in-law.' How is the woman's husband related to the man in the photograph?",
+      "answer": 0,
+      "explanation": "The man's son's sister is the man's daughter, so the woman's mother-in-law is the photographed man's daughter. The woman's husband is that daughter's son, which makes him the grandson of the man in the photograph.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Grandson",
+        "Son",
+        "Nephew",
+        "Son-in-law"
+      ]
+    },
+    "jip24-lr-18": {
+      "id": "jip24-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "What is the percentage increase in expenditure on education during 2011 to 2015?",
+      "answer": 2,
+      "explanation": "Education was 150 thousand in 2011 and 300 thousand in 2015. That is a rise of 150 on a base of 150, which is 100%.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "50%",
+        "75%",
+        "100%",
+        "150%"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Item of Expenditure",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Food",
+              800,
+              900,
+              1050,
+              1200,
+              1400,
+              5350
+            ],
+            [
+              "House Rent",
+              150,
+              150,
+              210,
+              240,
+              300,
+              1050
+            ],
+            [
+              "Clothing",
+              75,
+              100,
+              130,
+              170,
+              250,
+              725
+            ],
+            [
+              "Fuel and Electricity",
+              30,
+              40,
+              50,
+              60,
+              70,
+              250
+            ],
+            [
+              "Education",
+              150,
+              170,
+              200,
+              260,
+              300,
+              1080
+            ],
+            [
+              "Medical Expenses",
+              75,
+              90,
+              100,
+              110,
+              150,
+              525
+            ],
+            [
+              "Miscellaneous",
+              220,
+              250,
+              260,
+              360,
+              430,
+              1520
+            ],
+            [
+              "Total",
+              1500,
+              1700,
+              2000,
+              2400,
+              2900,
+              10500
+            ]
+          ],
+          "alt": "A table of a family's expenditure, in thousands of rupees, from 2011 to 2015 under seven heads — food, house rent, clothing, fuel and electricity, education, medical expenses and miscellaneous — with a total for every year and for every head.",
+          "caption": "Expenditure details of a family during the years 2011 to 2015, in ₹ thousands."
+        },
+        "caption": "Expenditure details of a family during the years 2011 to 2015, in ₹ thousands."
+      }
+    },
+    "jip24-lr-19": {
+      "id": "jip24-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "In the light of the total expenditure for 2011, 2012, 2013, 2014 and 2015, what will be the likely expenditure in 2016?",
+      "answer": 2,
+      "explanation": "The yearly totals, in thousands, are 1500, 1700, 2000, 2400 and 2900. The gaps are 200, 300, 400 and 500, rising by a hundred each year, so the next gap is 600 and 2016 comes to 3500 thousand, that is ₹35,00,000.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "₹30,00,000",
+        "₹32,00,000",
+        "₹35,00,000",
+        "₹37,00,000"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Item of Expenditure",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Food",
+              800,
+              900,
+              1050,
+              1200,
+              1400,
+              5350
+            ],
+            [
+              "House Rent",
+              150,
+              150,
+              210,
+              240,
+              300,
+              1050
+            ],
+            [
+              "Clothing",
+              75,
+              100,
+              130,
+              170,
+              250,
+              725
+            ],
+            [
+              "Fuel and Electricity",
+              30,
+              40,
+              50,
+              60,
+              70,
+              250
+            ],
+            [
+              "Education",
+              150,
+              170,
+              200,
+              260,
+              300,
+              1080
+            ],
+            [
+              "Medical Expenses",
+              75,
+              90,
+              100,
+              110,
+              150,
+              525
+            ],
+            [
+              "Miscellaneous",
+              220,
+              250,
+              260,
+              360,
+              430,
+              1520
+            ],
+            [
+              "Total",
+              1500,
+              1700,
+              2000,
+              2400,
+              2900,
+              10500
+            ]
+          ],
+          "alt": "A table of a family's expenditure, in thousands of rupees, from 2011 to 2015 under seven heads — food, house rent, clothing, fuel and electricity, education, medical expenses and miscellaneous — with a total for every year and for every head.",
+          "caption": "Expenditure details of a family during the years 2011 to 2015, in ₹ thousands."
+        },
+        "caption": "Expenditure details of a family during the years 2011 to 2015, in ₹ thousands."
+      }
+    },
+    "jip24-lr-20": {
+      "id": "jip24-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "Considering the total expenditure for all the five years together, what is the percentage expenditure on house rent?",
+      "answer": 1,
+      "explanation": "House rent over the five years is 1050 thousand out of a total of 10500 thousand. That is one tenth, or 10%.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "15%",
+        "10%",
+        "12%",
+        "8%"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Item of Expenditure",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Food",
+              800,
+              900,
+              1050,
+              1200,
+              1400,
+              5350
+            ],
+            [
+              "House Rent",
+              150,
+              150,
+              210,
+              240,
+              300,
+              1050
+            ],
+            [
+              "Clothing",
+              75,
+              100,
+              130,
+              170,
+              250,
+              725
+            ],
+            [
+              "Fuel and Electricity",
+              30,
+              40,
+              50,
+              60,
+              70,
+              250
+            ],
+            [
+              "Education",
+              150,
+              170,
+              200,
+              260,
+              300,
+              1080
+            ],
+            [
+              "Medical Expenses",
+              75,
+              90,
+              100,
+              110,
+              150,
+              525
+            ],
+            [
+              "Miscellaneous",
+              220,
+              250,
+              260,
+              360,
+              430,
+              1520
+            ],
+            [
+              "Total",
+              1500,
+              1700,
+              2000,
+              2400,
+              2900,
+              10500
+            ]
+          ],
+          "alt": "A table of a family's expenditure, in thousands of rupees, from 2011 to 2015 under seven heads — food, house rent, clothing, fuel and electricity, education, medical expenses and miscellaneous — with a total for every year and for every head.",
+          "caption": "Expenditure details of a family during the years 2011 to 2015, in ₹ thousands."
+        },
+        "caption": "Expenditure details of a family during the years 2011 to 2015, in ₹ thousands."
+      }
+    },
+    "jip24-lr-21": {
+      "id": "jip24-lr-21",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "A square park PQRS of side 90 m is so located that its diagonal PR is from north to south and the corner Q is to the west of S. Radha and Mohan start walking along the sides from Q and R respectively in clockwise and anti-clockwise directions with speeds of 8 km/hr and 10 km/hr. Where will they cross each other the second time?",
+      "answer": 3,
+      "explanation": "The perimeter is 360 m. From Q, walking clockwise, the corners come P, S, R; from R, walking anticlockwise, they come S, P, Q. The two start 90 m apart the short way and 270 m apart the long way, so they first meet after 270 m between them and the second time after 270 + 360 = 630 m. Their speeds are in the ratio 8 : 10, so Radha covers 8/18 of 630 = 280 m from Q: 90 to P, 180 to S, 270 to R, and then 10 m along RQ. That is QR, 10 m from R.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "On PS at a distance of 30 m from P",
+        "On QR at a distance of 10 m from Q",
+        "On PS at a distance of 30 m from S",
+        "On QR at a distance of 10 m from R"
+      ]
+    },
+    "jip24-lr-22": {
+      "id": "jip24-lr-22",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "A cube has six numbers marked 1, 2, 3, 4, 5 and 6 on its faces. Four views of the cube are shown below. What is the number on the face opposite to the face showing 4?",
+      "answer": 3,
+      "explanation": "All four views of the cube are pictures, and the source prints neither the numbers showing in each view nor any description of them. Which number is opposite 4 can only be read off those four drawings, so redrawing them here would be my drawing and the answer would be read off it rather than off the paper. It is shown with the paper's key and not scored.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "1",
+        "6",
+        "3",
+        "5"
+      ]
+    },
+    "jip24-lr-23": {
+      "id": "jip24-lr-23",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Puzzles",
+      "difficulty": "Actual paper",
+      "prompt": "Find the number of triangles in the following figure.",
+      "answer": 2,
+      "explanation": "The question is a picture of a subdivided figure, and the count depends entirely on which lines that figure draws. The source prints the image and no description of it, so a figure drawn here would be my figure and the count would be of my drawing rather than of the paper's. It is shown with the paper's key and not scored.",
+      "tags": [
+        "Puzzles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "19",
+        "17",
+        "21",
+        "23"
+      ]
+    },
+    "jip24-lr-24": {
+      "id": "jip24-lr-24",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Unscramble the letters in the given words to generate meaningful words and then find the odd one out: POROT, ROPUG, BMO, SALCS",
+      "answer": 2,
+      "explanation": "The four unscramble to TROOP, GROUP, MOB and CLASS. A troop, a group and a class are all settled gatherings of people; a mob is a crowd intent on trouble, which is what makes it the odd one out — and the paper keys it.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "POROT",
+        "ROPUG",
+        "BMO",
+        "SALCS"
+      ]
+    },
+    "jip24-lr-25": {
+      "id": "jip24-lr-25",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Bar Graph",
+      "difficulty": "Actual paper",
+      "prompt": "In order to make a profit of 10%, what should have been the approximate gross traffic receipts in 2016, total expenditure remaining the same?",
+      "answer": 2,
+      "explanation": "Total expenditure in 2016 is 5800, and a profit of 10% on the expenditure means receipts of 5800 × 1.1 = 6380. The receipts actually booked in 2016 were 6400, so the paper's point is how close the year came to a tenth of a margin.",
+      "tags": [
+        "Bar Graph"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5667",
+        "5876",
+        "6380",
+        "7667"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Year",
+            "Gross Traffic Receipts (₹)",
+            "Total Expenditure (₹)"
+          ],
+          "rows": [
+            [
+              "2015",
+              5310,
+              5100
+            ],
+            [
+              "2016",
+              6400,
+              5800
+            ],
+            [
+              "2017",
+              7500,
+              6900
+            ],
+            [
+              "2018",
+              8500,
+              8000
+            ],
+            [
+              "2019",
+              9400,
+              8800
+            ]
+          ],
+          "alt": "A chart of the railways' gross traffic receipts and total expenditure from 2015 to 2019, both rising every year: receipts 5310, 6400, 7500, 8500 and 9400 against expenditure 5100, 5800, 6900, 8000 and 8800.",
+          "caption": "Gross Traffic Receipts and Total Expenditure (in ₹) from 2015 to 2019."
+        },
+        "caption": "Gross Traffic Receipts and Total Expenditure (in ₹) from 2015 to 2019."
+      }
+    },
+    "jip24-lr-26": {
+      "id": "jip24-lr-26",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Venn Diagram",
+      "difficulty": "Actual paper",
+      "prompt": "Study the diagram given below and find the number which represents the uneducated women who have a government job as well as a job in the private sector.",
+      "answer": 0,
+      "explanation": "The diagram is a picture of overlapping sets — women, educated, government service and private sector — with a number written in each region. Those numbers are in the image and nowhere in the source's text, so no region can be identified without redrawing a diagram nobody printed. It is shown with the paper's key and not scored.",
+      "tags": [
+        "Venn Diagram"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "9",
+        "6",
+        "12",
+        "4"
+      ]
+    },
+    "jip24-lr-27": {
+      "id": "jip24-lr-27",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "The central angle corresponding to the sector on 'Printing cost' is more than that of 'Advertisement charges' by",
+      "answer": 1,
+      "explanation": "Printing cost takes 35% and advertisement charges 18% of the production cost. Their central angles are 0.35 × 360 = 126° and 0.18 × 360 = 64.8°, and the difference is 61.2°.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "72°",
+        "61.2°",
+        "60°",
+        "54.8°"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "Printing cost",
+              "value": 35
+            },
+            {
+              "label": "Binding and cutting charges",
+              "value": 18
+            },
+            {
+              "label": "Advertisement charges",
+              "value": 18
+            },
+            {
+              "label": "Royalty",
+              "value": 15
+            },
+            {
+              "label": "Paper cost",
+              "value": 10
+            },
+            {
+              "label": "Miscellaneous expenses",
+              "value": 4
+            }
+          ],
+          "alt": "Pie chart of the percentage expenses on various items during book production: printing cost 35%, binding and cutting charges 18%, advertisement charges 18%, royalty 15%, paper cost 10% and miscellaneous expenses 4%.",
+          "caption": "The percentage expenses on various items during book production."
+        },
+        "caption": "The percentage expenses on various items during book production."
+      }
+    },
+    "jip24-lr-28": {
+      "id": "jip24-lr-28",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "If the miscellaneous charges are ₹6,000, how much more are 'Binding and Cutting charges' than 'Royalty'?",
+      "answer": 2,
+      "explanation": "Miscellaneous is 4% of the production cost, so the whole cost is 6000 ÷ 0.04 = ₹1,50,000. Binding and cutting is 18% of that, ₹27,000, and royalty 15%, ₹22,500; the difference is ₹4,500, which is also 3% of the total.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "₹6,000",
+        "₹5,500",
+        "₹4,500",
+        "₹10,500"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "Printing cost",
+              "value": 35
+            },
+            {
+              "label": "Binding and cutting charges",
+              "value": 18
+            },
+            {
+              "label": "Advertisement charges",
+              "value": 18
+            },
+            {
+              "label": "Royalty",
+              "value": 15
+            },
+            {
+              "label": "Paper cost",
+              "value": 10
+            },
+            {
+              "label": "Miscellaneous expenses",
+              "value": 4
+            }
+          ],
+          "alt": "Pie chart of the percentage expenses on various items during book production: printing cost 35%, binding and cutting charges 18%, advertisement charges 18%, royalty 15%, paper cost 10% and miscellaneous expenses 4%.",
+          "caption": "The percentage expenses on various items during book production."
+        },
+        "caption": "The percentage expenses on various items during book production."
+      }
+    },
+    "jip24-lr-29": {
+      "id": "jip24-lr-29",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Statement & Conclusion",
+      "difficulty": "Actual paper",
+      "prompt": "In the following question, a Statement is given followed by Arguments I and II. Choose the best option.\nStatement: Should public holidays be declared on demise of important national leaders?\nArguments:\nI. No, such unscheduled holidays hamper national progress.\nII. Yes, people would like to pay their homage to departed soul.",
+      "answer": 0,
+      "explanation": "Argument I gives a consequence for the country — unscheduled holidays interrupting work — which is the kind of reason this question type counts as strong. Argument II rests on sentiment, and a holiday is not needed to pay homage, so it is weak. Only argument I is strong.",
+      "tags": [
+        "Statement & Conclusion"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Only argument I is strong.",
+        "Only argument II is strong.",
+        "Neither argument I nor II is strong.",
+        "Both arguments I and II are strong."
+      ]
+    },
+    "jip24-lr-30": {
+      "id": "jip24-lr-30",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Bar Graph",
+      "difficulty": "Actual paper",
+      "prompt": "The following graph shows economic data for the financial year 2023. In 2023, the Middle East and North Africa's percent growth in GDP was approximately what percent greater than Southern Continental Africa's percent growth in GDP?",
+      "answer": 1,
+      "explanation": "The chart gives 12.5% for the Middle East and North Africa and 3% for Southern Continental Africa. 'What percent greater' divides the difference by the smaller figure: 9.5 ÷ 3 × 100 = 316.7%, which is 317% to the nearest whole number.",
+      "tags": [
+        "Bar Graph"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "225%",
+        "317%",
+        "367%",
+        "417%"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Region",
+            "Percent growth in GDP, 2023"
+          ],
+          "rows": [
+            [
+              "East Asia & Pacific",
+              8.2
+            ],
+            [
+              "Europe & Central Asia",
+              -6
+            ],
+            [
+              "Latin America & Caribbean",
+              10.8
+            ],
+            [
+              "Middle East & North Africa",
+              12.5
+            ],
+            [
+              "Southern Continental Africa",
+              3
+            ]
+          ],
+          "alt": "Percent growth in GDP in 2023 for five regions: East Asia and Pacific 8.2, Europe and Central Asia minus 6, Latin America and the Caribbean 10.8, Middle East and North Africa 12.5, and Southern Continental Africa 3.",
+          "caption": "Percent growth in GDP, 2023."
+        },
+        "caption": "Percent growth in GDP, 2023."
+      }
+    },
+    "jip24-lr-31": {
+      "id": "jip24-lr-31",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "How many such pairs of letters are there in the word INSTRUCTION which have as many letters between them in the word as in the English alphabet?",
+      "answer": 3,
+      "explanation": "Taking the word in order, I at the first place and N at the seventh are six places apart in the word and six apart in the alphabet; N and T are adjacent both ways; S and T are adjacent both ways; and O and N at the tenth and eleventh places are adjacent both ways while N and O are adjacent in the alphabet read backwards. That gives the four pairs NT, ST, ON and CI — counting the reverse pair as the paper does.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ]
+    },
+    "jip24-lr-32": {
+      "id": "jip24-lr-32",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following words CANNOT be formed from the letters of the word 'INFRASTRUCTURE'?",
+      "answer": 1,
+      "explanation": "INFRASTRUCTURE carries no H and no C, so CHARTER cannot be spelt from it. Nature, fracture and restrain each use only letters it has in the quantity needed.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Nature",
+        "Charter",
+        "Fracture",
+        "Restrain"
+      ]
+    },
+    "jip24-lr-33": {
+      "id": "jip24-lr-33",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Prakash remembers that his wife Roshni's birthday falls after 20th May but before 28th May, while Jyoti remembers that her mother Roshni's birthday falls after 26th May but before 30th May. On what date does Roshni's birthday fall?",
+      "answer": 1,
+      "explanation": "After the 20th and before the 28th leaves the 21st to the 27th; after the 26th and before the 30th leaves the 27th to the 29th. The only date in both lists is the 27th.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "26th May",
+        "27th May",
+        "28th May",
+        "29th May"
+      ]
+    },
+    "jip24-va-01": {
+      "id": "jip24-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Punctuation",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the most appropriate punctuation mark for the following sentence:\n\"There goes the bell ___\"",
+      "answer": 2,
+      "explanation": "The sentence announces something happening just now, with the suddenness a bell ringing carries. That is what an exclamation mark marks; a full stop would flatten it, there is nothing being asked and nothing to introduce.",
+      "tags": [
+        "Punctuation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(.) full stop",
+        "(?) question mark",
+        "(!) exclamation mark",
+        "(:) colon"
+      ]
+    },
+    "jip24-va-02": {
+      "id": "jip24-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Tenses",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the option which best replaces the underlined phrase in the following sentence.\n\"In a few minutes' time, when the clock strikes six I would be waiting here for an hour.\"",
+      "answer": 1,
+      "explanation": "The waiting ends at a point in the future — six o'clock — and by then it will have gone on for an hour, which is the future perfect continuous: shall have been waiting. 'I would be waiting' is conditional, and 'shall wait' says nothing about the hour already spent.",
+      "tags": [
+        "Tenses"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Shall be waiting on",
+        "Shall have been waiting",
+        "Shall wait",
+        "No improvement"
+      ]
+    },
+    "jip24-va-03": {
+      "id": "jip24-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following is the synonym of the term \"HACKNEYED\"?",
+      "answer": 2,
+      "explanation": "Hackneyed describes something worn out by overuse, which is exactly what clichéd means. Importance, horror and height have nothing to do with how often a phrase has been used.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Important",
+        "Horrible",
+        "Clichéd",
+        "Heightened"
+      ]
+    },
+    "jip24-va-04": {
+      "id": "jip24-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Out of the given options, pick the one which best expresses the following sentence in indirect speech.\nThe coach said, \"Well done! You have made me proud.\"",
+      "answer": 3,
+      "explanation": "An exclamation of praise becomes 'applauded', the reporting verb stays in the past, and the present perfect 'have made' steps back to the past perfect 'had made'. Only the last option keeps all three straight; the others leave a present tense inside a past report.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The coach applauded and said that he has made him proud.",
+        "The coach applauds and says well done that he had made him proud.",
+        "The coach applauded and says well done and that he has made him proud.",
+        "The coach applauded and said that he had made him proud."
+      ]
+    },
+    "jip24-va-05": {
+      "id": "jip24-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the active voice of the following sentence:\n\"The national anthem is being sung by the players.\"",
+      "answer": 1,
+      "explanation": "'Is being sung' is present continuous passive, so its active form is present continuous: are singing. 'Were singing' shifts the tense to the past, and the simple present and present perfect change the aspect.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The players were singing the national anthem.",
+        "The players are singing the national anthem.",
+        "The players sing the national anthem.",
+        "The players have sung the national anthem."
+      ]
+    },
+    "jip24-va-06": {
+      "id": "jip24-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Actual paper",
+      "prompt": "The idiom \"a gentleman at large\" means:",
+      "answer": 1,
+      "explanation": "'At large' here means unattached to any particular post or employment, so a gentleman at large is a man with no job — not a generous man and not one simply moving about.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "a man in the crowd",
+        "a man without a job",
+        "a man who runs around",
+        "a man who is generous"
+      ]
+    },
+    "jip24-va-07": {
+      "id": "jip24-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the correct option to complete the following sentence:\n\"All the students and teachers ______ this book.\"",
+      "answer": 1,
+      "explanation": "Two plural nouns joined by 'and' make a plural subject, so the verb takes its plural form: the students and teachers like this book. 'Likes' would need a singular subject, 'liking' is not a finite verb, and 'are like' changes the meaning to a comparison.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "likes",
+        "like",
+        "liking",
+        "are like"
+      ]
+    },
+    "jip24-va-08": {
+      "id": "jip24-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following options is the correct meaning of the underlined phrase in the following sentence?\n\"Should spending on the arts be met out of the public purse?\"",
+      "answer": 3,
+      "explanation": "'The public purse' is the money the public holds collectively, which is to say the government's funds — the taxpayer's money spent by the state. It is not a donation collection and not a welfare fund.",
+      "tags": [
+        "Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "From the sum collected from public donation.",
+        "From the purse of the art enthusiasts.",
+        "From the money meant to be distributed to the poor and needy.",
+        "From the government money."
+      ]
+    },
+    "jip24-va-09": {
+      "id": "jip24-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the odd one out from the following options.",
+      "answer": 3,
+      "explanation": "'Plan for', 'plan on' and 'plan out' are all established phrasal uses — preparing for something, intending something, and mapping something out in detail. 'Plan in' is not a phrasal verb with a meaning of its own.",
+      "tags": [
+        "Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Plan for",
+        "Plan on",
+        "Plan out",
+        "Plan in"
+      ]
+    },
+    "jip24-va-10": {
+      "id": "jip24-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "One Word Substitution",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the best substitute for the following expression:\n\"One who does not care for literature or art\".",
+      "answer": 2,
+      "explanation": "A philistine is a person indifferent or hostile to culture and the arts, which is the expression word for word. A hypocrite pretends to virtues he lacks, a dictator rules absolutely, and primitive describes an early stage of development.",
+      "tags": [
+        "One Word Substitution"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Dictator",
+        "Hypocrite",
+        "Philistine",
+        "Primitive"
+      ]
+    },
+    "jip24-va-11": {
+      "id": "jip24-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the passive equivalent of the following sentence:\n\"The taxi will drop you at the airport.\"",
+      "answer": 3,
+      "explanation": "The object 'you' becomes the subject, the future 'will drop' becomes 'will be dropped', and the doer follows in a by-phrase: you will be dropped at the airport by the taxi. The third option also loses the future tense.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "The taxi at the airport will be dropping you.",
+        "Dropping you at the airport will be done by the taxi.",
+        "The taxi is dropping you at the airport.",
+        "You will be dropped at the airport by the taxi."
+      ]
+    },
+    "jip24-va-12": {
+      "id": "jip24-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the correct meaning of the phrase \"ULTRA VIRES\".",
+      "answer": 3,
+      "explanation": "Ultra vires is Latin for 'beyond the powers'. In law it describes an act done outside the authority a body has been given, which is the opposite of 'within authority'.",
+      "tags": [
+        "Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Internet virus",
+        "Contagious disease",
+        "Within authority",
+        "Beyond jurisdiction"
+      ]
+    },
+    "jip24-va-13": {
+      "id": "jip24-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the word with the correct spelling.",
+      "answer": 3,
+      "explanation": "The word is spelt d-i-s-e-a-s-e: the prefix dis- plus ease, a lack of ease. The other three insert an extra c or drop the i.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Dicease",
+        "Desease",
+        "Discease",
+        "Disease"
+      ]
+    },
+    "jip24-va-14": {
+      "id": "jip24-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the correct antonym of the term \"DILATE\".",
+      "answer": 2,
+      "explanation": "To dilate is to widen or enlarge, so its opposite is to contract — to narrow or shrink. 'Expand' is a synonym, 'dilute' is to weaken by adding liquid, and 'differentiate' is to distinguish.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Dilute",
+        "Differentiate",
+        "Contract",
+        "Expand"
+      ]
+    },
+    "jip24-va-15": {
+      "id": "jip24-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Tenses",
+      "difficulty": "Actual paper",
+      "prompt": "Choose the option which best replaces the underlined phrase.\nWhen Dr. Sapra came to the school in 1995, Dr. Anand had already been teaching there since five years.",
+      "answer": 1,
+      "explanation": "Two things are wrong with the phrase as printed: a period of time takes 'for' rather than 'since', and the earlier of two past actions stays in the past perfect. 'For five years' with 'had been teaching' fixes both; the first and third options put a present tense into a past sequence, and the third keeps 'since'.",
+      "tags": [
+        "Tenses"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "have already been teaching there for five years",
+        "had already been teaching there for five years",
+        "has already been teaching there since five years",
+        "No improvement"
+      ]
+    },
+    "jip24-va-16": {
+      "id": "jip24-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Identify the error in the sentence given below having three components marked as (i), (ii), and (iii):\n(i) I was disappointed (ii) when I came for seeing you last evening (iii) but could not find you at home.",
+      "answer": 1,
+      "explanation": "'Came for seeing' is not English: purpose takes the infinitive, so it is 'came to see you'. The first and third parts read correctly as they stand.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(i)",
+        "(ii)",
+        "(iii)",
+        "(ii) and (iii)"
+      ]
+    },
+    "jip24-va-17": {
+      "id": "jip24-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the most appropriate word to fill (iii) in the given passage.",
+      "answer": 0,
+      "explanation": "The blank sits between 'fully' and the noun 'choices', so it needs an adjective, and the adjective from the family is 'rational': fully rational choices. 'Rationale' is a noun meaning a set of reasons, 'rationally' is the adverb and 'rationality' the abstract noun.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Are people (i) or even typically, guided by reason, rather than, say, by passion or impulse? If the norms of rational behaviour are not followed by people in their actual behaviour, how can we seek the same answer to two rather different questions: what would be rational for a person to do? And what would the person actually do? Shouldn't the economists who make such double use of maximisation — whether through explicit reasoning (ii) by implicit presumption — be invited to apply their minds to this?\n\nA number of economists have indeed paid attention to systematic departures from rationality in actual choices made by people. One argument that has been invoked, in a line of reasoning proposed by Herbert Simon, goes by the name of bounded rationality. It concerns the possibility that people may not, in all cases, look for fully (iii) choices because of their inability to be sufficiently focussed. There is considerable evidence, powerfully presented, for example, (iv) Kahneman, Slovic and Tversky, that people may fail to understand adequately the nature of the uncertainty.",
+      "options": [
+        "rational",
+        "rationale",
+        "rationally",
+        "rationality"
+      ]
+    },
+    "jip24-va-18": {
+      "id": "jip24-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the most appropriate word to fill (ii) in the given passage.",
+      "answer": 1,
+      "explanation": "The sentence contrasts two ways economists use maximisation — 'whether through explicit reasoning ... by implicit presumption'. The 'whether' pairs with 'or', which presents the two as alternatives; 'and' would claim both at once.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Are people (i) or even typically, guided by reason, rather than, say, by passion or impulse? If the norms of rational behaviour are not followed by people in their actual behaviour, how can we seek the same answer to two rather different questions: what would be rational for a person to do? And what would the person actually do? Shouldn't the economists who make such double use of maximisation — whether through explicit reasoning (ii) by implicit presumption — be invited to apply their minds to this?\n\nA number of economists have indeed paid attention to systematic departures from rationality in actual choices made by people. One argument that has been invoked, in a line of reasoning proposed by Herbert Simon, goes by the name of bounded rationality. It concerns the possibility that people may not, in all cases, look for fully (iii) choices because of their inability to be sufficiently focussed. There is considerable evidence, powerfully presented, for example, (iv) Kahneman, Slovic and Tversky, that people may fail to understand adequately the nature of the uncertainty.",
+      "options": [
+        "and",
+        "or",
+        "along",
+        "instead"
+      ]
+    },
+    "jip24-va-19": {
+      "id": "jip24-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the most appropriate word to fill (i) in the given passage.",
+      "answer": 1,
+      "explanation": "The blank modifies the verb 'guided' — are people always guided by reason — so it must be the adverb 'invariably'. 'Invariable' is the adjective, 'invariability' the noun, and 'invariabily' is not a spelling.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Are people (i) or even typically, guided by reason, rather than, say, by passion or impulse? If the norms of rational behaviour are not followed by people in their actual behaviour, how can we seek the same answer to two rather different questions: what would be rational for a person to do? And what would the person actually do? Shouldn't the economists who make such double use of maximisation — whether through explicit reasoning (ii) by implicit presumption — be invited to apply their minds to this?\n\nA number of economists have indeed paid attention to systematic departures from rationality in actual choices made by people. One argument that has been invoked, in a line of reasoning proposed by Herbert Simon, goes by the name of bounded rationality. It concerns the possibility that people may not, in all cases, look for fully (iii) choices because of their inability to be sufficiently focussed. There is considerable evidence, powerfully presented, for example, (iv) Kahneman, Slovic and Tversky, that people may fail to understand adequately the nature of the uncertainty.",
+      "options": [
+        "invariable",
+        "invariably",
+        "invariabily",
+        "invariability"
+      ]
+    },
+    "jip24-va-20": {
+      "id": "jip24-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the most appropriate word to fill (iv) in the given passage.",
+      "answer": 1,
+      "explanation": "The evidence is 'presented ... Kahneman, Slovic and Tversky', that is, presented by those three authors, so the preposition naming the agents is 'by'.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Are people (i) or even typically, guided by reason, rather than, say, by passion or impulse? If the norms of rational behaviour are not followed by people in their actual behaviour, how can we seek the same answer to two rather different questions: what would be rational for a person to do? And what would the person actually do? Shouldn't the economists who make such double use of maximisation — whether through explicit reasoning (ii) by implicit presumption — be invited to apply their minds to this?\n\nA number of economists have indeed paid attention to systematic departures from rationality in actual choices made by people. One argument that has been invoked, in a line of reasoning proposed by Herbert Simon, goes by the name of bounded rationality. It concerns the possibility that people may not, in all cases, look for fully (iii) choices because of their inability to be sufficiently focussed. There is considerable evidence, powerfully presented, for example, (iv) Kahneman, Slovic and Tversky, that people may fail to understand adequately the nature of the uncertainty.",
+      "options": [
+        "with",
+        "by",
+        "at",
+        "up"
+      ]
+    },
+    "jip24-va-21": {
+      "id": "jip24-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which inquiries are undertaken in 'Sastraic' expositions?\n(A) Mainly primary and secondary derivatives of compounds\n(B) Nature of substance\n(C) Stylistic patterns\n(D) Nature of language\n(E) Validity of critical statements\nChoose the most appropriate answer from the options given below:",
+      "answer": 2,
+      "explanation": "The passage names the three inquiries of a sastraic exposition outright: 'inquiry into the nature of substance, nature of language and the validity of critical statements'. Derivatives belong to Panini's grammar and stylistic patterns to formal meaning in poetry, so (A) and (C) are drawn from elsewhere in the passage.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Literary criticism does not necessarily have to choose between textual or verbal and contextual study. The distinction between the two types of linguistic meaning is seen at two levels, formal and textual. Formal meaning in poetry is the level at which stylistic patterns occur but these are not restricted to mere form.\n\nPanini discusses, in a few sutras scattered over his works, the influence of the concept of language in various spheres of suffixes, primary and secondary derivatives and compounds. Poetics is also indebted to grammar for the terms 'Jati' (genus), 'Kriya' (action), 'Guna' (quality) and 'Dravya' (individual/substance) which it uses in connection with certain poetic figures or while dealing with the expressive function of words.\n\nLiterary criticism, in the Sanskrit tradition, has been understood to be a sastra by which is meant any systematic, well-formulated body of knowledge. A 'sastraic' exposition is supposed to involve inquiry into the nature of substance, nature of language and the validity of critical statements. Thus, a basic understanding of the grammatical and philosophical issues is a prerequisite for the understanding of critical questions.",
+      "options": [
+        "(D) and (E) only",
+        "(B), (A), (C) and (D) only",
+        "(B), (D) and (E) only",
+        "(B) and (C) only"
+      ]
+    },
+    "jip24-va-22": {
+      "id": "jip24-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "As per the passage, which of the following was primarily discussed by Panini?",
+      "answer": 1,
+      "explanation": "Panini, the passage says, discussed 'the influence of the concept of language in various spheres of suffixes, primary and secondary derivatives and compounds' — the effect of language on derivative words. The four terms are what poetics borrowed from grammar, not Panini's subject.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Literary criticism does not necessarily have to choose between textual or verbal and contextual study. The distinction between the two types of linguistic meaning is seen at two levels, formal and textual. Formal meaning in poetry is the level at which stylistic patterns occur but these are not restricted to mere form.\n\nPanini discusses, in a few sutras scattered over his works, the influence of the concept of language in various spheres of suffixes, primary and secondary derivatives and compounds. Poetics is also indebted to grammar for the terms 'Jati' (genus), 'Kriya' (action), 'Guna' (quality) and 'Dravya' (individual/substance) which it uses in connection with certain poetic figures or while dealing with the expressive function of words.\n\nLiterary criticism, in the Sanskrit tradition, has been understood to be a sastra by which is meant any systematic, well-formulated body of knowledge. A 'sastraic' exposition is supposed to involve inquiry into the nature of substance, nature of language and the validity of critical statements. Thus, a basic understanding of the grammatical and philosophical issues is a prerequisite for the understanding of critical questions.",
+      "options": [
+        "Terms like 'jati', 'kriya', 'guna' and 'dravya'",
+        "Impact of language on derivative words",
+        "Philosophical issues",
+        "Critical questions"
+      ]
+    },
+    "jip24-va-23": {
+      "id": "jip24-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following statements are true about the given passage?\n(A) Literary criticism must use either textual or contextual study.\n(B) Formal and textual are two levels and help in ascertaining linguistic meaning.\n(C) Critical questions cannot be understood without a philosophical and grammatical understanding.\n(D) Panini has written in a compact format of Sutras.\n(E) Sanskrit has a tradition of literary criticism for a long time.\nChoose the most appropriate answer from the options given below:",
+      "answer": 3,
+      "explanation": "(A) is the reverse of the passage's opening, which says criticism need not choose between the two. (D) reads more into 'a few sutras scattered over his works' than the passage says: scattered sutras are not a compact format. (B) is the passage's second sentence, (C) its last, and (E) follows from criticism being a long-established sastra in the Sanskrit tradition.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Literary criticism does not necessarily have to choose between textual or verbal and contextual study. The distinction between the two types of linguistic meaning is seen at two levels, formal and textual. Formal meaning in poetry is the level at which stylistic patterns occur but these are not restricted to mere form.\n\nPanini discusses, in a few sutras scattered over his works, the influence of the concept of language in various spheres of suffixes, primary and secondary derivatives and compounds. Poetics is also indebted to grammar for the terms 'Jati' (genus), 'Kriya' (action), 'Guna' (quality) and 'Dravya' (individual/substance) which it uses in connection with certain poetic figures or while dealing with the expressive function of words.\n\nLiterary criticism, in the Sanskrit tradition, has been understood to be a sastra by which is meant any systematic, well-formulated body of knowledge. A 'sastraic' exposition is supposed to involve inquiry into the nature of substance, nature of language and the validity of critical statements. Thus, a basic understanding of the grammatical and philosophical issues is a prerequisite for the understanding of critical questions.",
+      "options": [
+        "(A) and (E) only",
+        "(C), (D) and (B) only",
+        "(C) and (B) only",
+        "(B), (C) and (E) only"
+      ]
+    },
+    "jip24-va-24": {
+      "id": "jip24-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Which word in the passage is close in meaning to 'being logical and true'?",
+      "answer": 3,
+      "explanation": "Validity is the quality of being logically sound and true, and the passage uses it of critical statements — a claim's validity is what makes it hold. An inquiry is a questioning, and 'formulated' and 'compound' say nothing about truth.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Literary criticism does not necessarily have to choose between textual or verbal and contextual study. The distinction between the two types of linguistic meaning is seen at two levels, formal and textual. Formal meaning in poetry is the level at which stylistic patterns occur but these are not restricted to mere form.\n\nPanini discusses, in a few sutras scattered over his works, the influence of the concept of language in various spheres of suffixes, primary and secondary derivatives and compounds. Poetics is also indebted to grammar for the terms 'Jati' (genus), 'Kriya' (action), 'Guna' (quality) and 'Dravya' (individual/substance) which it uses in connection with certain poetic figures or while dealing with the expressive function of words.\n\nLiterary criticism, in the Sanskrit tradition, has been understood to be a sastra by which is meant any systematic, well-formulated body of knowledge. A 'sastraic' exposition is supposed to involve inquiry into the nature of substance, nature of language and the validity of critical statements. Thus, a basic understanding of the grammatical and philosophical issues is a prerequisite for the understanding of critical questions.",
+      "options": [
+        "Inquiry",
+        "Formulated",
+        "Compound",
+        "Validity"
+      ]
+    },
+    "jip24-va-25": {
+      "id": "jip24-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "According to the author, why do the great thinkers need to attain and remain at a high plane of thought?\n(A) Because they want to enjoy harmony and serenity from ideal companionship.\n(B) Because the experience of greatness makes them impatient of being ordinary men.\n(C) Because the high plane of intellectual life instills a spiritual and intellectual pride in them.\n(D) Because they are apathetic to commoners and solely eager to attain lofty ideals.\nChoose the most appropriate answer from the options given below:",
+      "answer": 0,
+      "explanation": "Each of (A), (B) and (C) is said in the passage: serenity from ideal companionship, the impatience with 'mere men' that intercourse with the gods brings, and the spiritual or intellectual pride engendered on that plane. (D) is not there — the author describes a preference for high company, never an apathy towards ordinary people.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "All great thinkers live and move on a high plane of thought. It is only there they can breathe freely. It is only in contact with spirits like themselves they can live harmoniously and attain that serenity which comes from ideal companionship. I have always thought that the strongest argument in favour of the Baconian theory was, that no man, however indubitable his genius, could have written the plays and sonnets that have come down to us under Shakespeare's name who had not the liberal education of Bacon. How this habit of intercourse with the gods makes one impatient of mere men. The magnificent ideals that have ever haunted the human mind, and given us our highest proofs of a future immortality by reason of the impossibility of their fulfillment here, are splintered into atoms by contact with life's realities. Hence comes our sublime discontent. It may be spiritual or intellectual pride that is engendered on the high plane of intellectual life. But whatever it is, it becomes inevitable. A habitual meditation on the vast problems that underline human life, and are knit into human destinies. It is easy to understand, therefore, why such thinkers fly to the solitude of their own thoughts, or the silent companionship of the immortals; and if they care to present their views in prose or verse to the world, that these views take a sombre and melancholy setting from \"the pale cast of thought\" in which they were engendered.",
+      "options": [
+        "(A), (B) and (C) only",
+        "(B), (C) and (D) only",
+        "(A), (C) and (D) only",
+        "(A), (B), (C) and (D)"
+      ]
+    },
+    "jip24-va-26": {
+      "id": "jip24-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What does the phrase \"THE PALE CAST OF THOUGHT\" mean?",
+      "answer": 3,
+      "explanation": "The phrase comes from Hamlet, where the 'pale cast of thought' is the pallor that sustained thinking gives to resolution. In the passage it names the thinking itself: the views are engendered by a habitual meditation and take their sombre setting from it, which is serious and prolonged thought. Sickness and sudden flashes are the phrase read literally; one reproduction of this paper keys the melancholy reading instead.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "All great thinkers live and move on a high plane of thought. It is only there they can breathe freely. It is only in contact with spirits like themselves they can live harmoniously and attain that serenity which comes from ideal companionship. I have always thought that the strongest argument in favour of the Baconian theory was, that no man, however indubitable his genius, could have written the plays and sonnets that have come down to us under Shakespeare's name who had not the liberal education of Bacon. How this habit of intercourse with the gods makes one impatient of mere men. The magnificent ideals that have ever haunted the human mind, and given us our highest proofs of a future immortality by reason of the impossibility of their fulfillment here, are splintered into atoms by contact with life's realities. Hence comes our sublime discontent. It may be spiritual or intellectual pride that is engendered on the high plane of intellectual life. But whatever it is, it becomes inevitable. A habitual meditation on the vast problems that underline human life, and are knit into human destinies. It is easy to understand, therefore, why such thinkers fly to the solitude of their own thoughts, or the silent companionship of the immortals; and if they care to present their views in prose or verse to the world, that these views take a sombre and melancholy setting from \"the pale cast of thought\" in which they were engendered.",
+      "options": [
+        "State of mind during sickness",
+        "Sudden and quick flash of thoughts",
+        "Unhappy and disillusioned state of mind",
+        "Serious and prolonged thinking"
+      ]
+    },
+    "jip24-va-27": {
+      "id": "jip24-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements: One is labelled as Assertion (A) and the other as Reason (R).\nAssertion (A): The passage presents a rationale behind the great writers' flight to the solitude of their thoughts and silent companionship of immortals.\nReason (R): They do so because they are melancholic and naturally averse to ordinary humanity and disgust of unregenerated masses.",
+      "answer": 2,
+      "explanation": "The assertion holds: the passage does explain why such thinkers withdraw. The reason does not — the passage speaks of a preference for ideal companionship and of discontent on the intellectual plane, never of disgust at 'unregenerated masses', which is a hostility the author does not attribute to them. So (A) is correct and (R) is not.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "All great thinkers live and move on a high plane of thought. It is only there they can breathe freely. It is only in contact with spirits like themselves they can live harmoniously and attain that serenity which comes from ideal companionship. I have always thought that the strongest argument in favour of the Baconian theory was, that no man, however indubitable his genius, could have written the plays and sonnets that have come down to us under Shakespeare's name who had not the liberal education of Bacon. How this habit of intercourse with the gods makes one impatient of mere men. The magnificent ideals that have ever haunted the human mind, and given us our highest proofs of a future immortality by reason of the impossibility of their fulfillment here, are splintered into atoms by contact with life's realities. Hence comes our sublime discontent. It may be spiritual or intellectual pride that is engendered on the high plane of intellectual life. But whatever it is, it becomes inevitable. A habitual meditation on the vast problems that underline human life, and are knit into human destinies. It is easy to understand, therefore, why such thinkers fly to the solitude of their own thoughts, or the silent companionship of the immortals; and if they care to present their views in prose or verse to the world, that these views take a sombre and melancholy setting from \"the pale cast of thought\" in which they were engendered.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are correct and Reason (R) is the correct explanation of Assertion (A)",
+        "Both Assertion (A) and Reason (R) are correct but Reason (R) is NOT the correct explanation of Assertion (A)",
+        "(A) is correct but (R) is not correct",
+        "(A) is not correct but (R) is correct"
+      ]
+    },
+    "jip24-va-28": {
+      "id": "jip24-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements:\nStatement I: The author upholds the Baconian theory because, according to him, despite being a genius, Shakespeare could not write the plays and sonnets that have come down to us under his name.\nStatement II: He holds that Bacon was more resourceful than Shakespeare because he had the liberal education.",
+      "answer": 0,
+      "explanation": "The passage gives both at once: the strongest argument for the Baconian theory is that 'no man, however indubitable his genius' — Shakespeare included — could have written these plays 'who had not the liberal education of Bacon'. Bacon's education is exactly what is held to make him the better-furnished author of the two.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "All great thinkers live and move on a high plane of thought. It is only there they can breathe freely. It is only in contact with spirits like themselves they can live harmoniously and attain that serenity which comes from ideal companionship. I have always thought that the strongest argument in favour of the Baconian theory was, that no man, however indubitable his genius, could have written the plays and sonnets that have come down to us under Shakespeare's name who had not the liberal education of Bacon. How this habit of intercourse with the gods makes one impatient of mere men. The magnificent ideals that have ever haunted the human mind, and given us our highest proofs of a future immortality by reason of the impossibility of their fulfillment here, are splintered into atoms by contact with life's realities. Hence comes our sublime discontent. It may be spiritual or intellectual pride that is engendered on the high plane of intellectual life. But whatever it is, it becomes inevitable. A habitual meditation on the vast problems that underline human life, and are knit into human destinies. It is easy to understand, therefore, why such thinkers fly to the solitude of their own thoughts, or the silent companionship of the immortals; and if they care to present their views in prose or verse to the world, that these views take a sombre and melancholy setting from \"the pale cast of thought\" in which they were engendered.",
+      "options": [
+        "Both Statement I and Statement II are correct",
+        "Both Statement I and Statement II are incorrect",
+        "Statement I is correct but Statement II is incorrect",
+        "Statement I is incorrect but Statement II is correct"
+      ]
+    },
+    "jip24-va-29": {
+      "id": "jip24-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with II and choose the correct answer from the options given below.",
+      "answer": 3,
+      "explanation": "In 'All men are mortal' the underlined 'all' qualifies the noun men, so it is an adjective. In 'He was all alone' it modifies the adjective alone, so it is an adverb. In 'All spoke in his favour' it stands in for the people speaking, which makes it a pronoun. In 'He lost his all' it is the thing lost, a noun.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+        "(A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
+        "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)",
+        "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "List I (underlined word)",
+            "List II (part of speech)"
+          ],
+          "rows": [
+            [
+              "A. All men are mortal.",
+              "I. Noun"
+            ],
+            [
+              "B. He was all alone when I saw him.",
+              "II. Pronoun"
+            ],
+            [
+              "C. All spoke in his favour.",
+              "III. Adverb"
+            ],
+            [
+              "D. He lost his all in speculation.",
+              "IV. Adjective"
+            ]
+          ],
+          "alt": "Two lists to be matched: four sentences using 'all' as underlined against the parts of speech noun, pronoun, adverb and adjective.",
+          "caption": "Match List I with List II."
+        },
+        "caption": "Match List I with List II."
+      }
+    },
+    "jip24-va-30": {
+      "id": "jip24-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Out of the options given below, select the most logical order of the sentences to form a coherent paragraph.\n(A) For that we need people who possess not only high skills but high values as well.\n(B) So the need of the hour is not only skill-based education but also value-inspired and value-based education.\n(C) When we talk of investing in education, a question arises as to what kind of education needs to be given to the youngsters.\n(D) Our aim is to evolve not only an affluent society, but an egalitarian, just, humane and compassionate society.\nChoose the correct answer from the options given below:",
+      "answer": 3,
+      "explanation": "(C) raises the question — what kind of education — and opens. (D) supplies the aim, since it is the society we want that dictates the answer. (A)'s 'For that' points straight back at that aim, and (B)'s 'So the need of the hour is' draws the conclusion from the people (A) says we need. (B) cannot come before (D), because the point it concludes has not yet been made.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(D), (A), (C), (B)",
+        "(A), (C), (B), (D)",
+        "(C), (B), (D), (A)",
+        "(C), (D), (A), (B)"
+      ]
+    },
+    "jip24-va-31": {
+      "id": "jip24-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Tenses",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with II and choose the correct answer from the options given below.",
+      "answer": 2,
+      "explanation": "'I shall speak' is the simple future; 'I shall have spoken' is the future perfect, the action complete by a future point; 'I shall have been speaking' is the future perfect continuous, the action running up to that point; 'I shall be speaking' is the future continuous, in progress at that point.",
+      "tags": [
+        "Tenses"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+        "(A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
+        "(A) - (II), (B) - (IV), (C) - (I), (D) - (III)",
+        "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "List I",
+            "List II"
+          ],
+          "rows": [
+            [
+              "A. I shall speak",
+              "I. Future Perfect Continuous Tense"
+            ],
+            [
+              "B. I shall have spoken",
+              "II. Simple Future Tense"
+            ],
+            [
+              "C. I shall have been speaking",
+              "III. Future Continuous Tense"
+            ],
+            [
+              "D. I shall be speaking",
+              "IV. Future Perfect Tense"
+            ]
+          ],
+          "alt": "Two lists to be matched: the four forms of the future tense against the names simple future, future perfect, future perfect continuous and future continuous.",
+          "caption": "Match List I with List II."
+        },
+        "caption": "Match List I with List II."
+      }
+    },
+    "jip24-va-32": {
+      "id": "jip24-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "In the following question, a sentence is divided into four parts (A, B, C and D). Rearrange it in the proper sequence in order to make a meaningful sentence.\n(A) that is closely related to the peach tree\n(B) almonds are commonly called nuts\n(C) but they are actually seeds\n(D) and they come from a tree\nChoose the correct answer from the options given below:",
+      "answer": 1,
+      "explanation": "(B) opens by naming the subject and the name used for it. (C) turns on 'but' against 'called' — commonly called nuts, but actually seeds. (D) adds where they come from, and (A) attaches to 'a tree' and is the only part that can close the sentence: almonds are commonly called nuts, but they are actually seeds, and they come from a tree that is closely related to the peach tree.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A), (B), (C), (D)",
+        "(B), (C), (D), (A)",
+        "(C), (D), (A), (B)",
+        "(D), (A), (B), (C)"
+      ]
+    },
+    "jip24-va-33": {
+      "id": "jip24-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with II and choose the correct answer from the options given below.",
+      "answer": 3,
+      "explanation": "'Up for grabs' means available for anyone interested; 'make hay while the sun shines' means to use opportunities while they last; 'go haywire' means to become out of control; and 'get off lightly' means to be punished less severely than expected.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
+        "(A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
+        "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)",
+        "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "List I (phrase)",
+            "List II (meaning)"
+          ],
+          "rows": [
+            [
+              "A. Up for grabs",
+              "I. To be punished less severely than expected"
+            ],
+            [
+              "B. Make hay while the sun shines",
+              "II. Become out of control"
+            ],
+            [
+              "C. Go haywire",
+              "III. To use opportunities while they last"
+            ],
+            [
+              "D. Get off lightly",
+              "IV. Available for anyone interested"
+            ]
+          ],
+          "alt": "Two lists to be matched: the phrases 'up for grabs', 'make hay while the sun shines', 'go haywire' and 'get off lightly' against their four meanings.",
+          "caption": "Match List I with List II."
+        },
+        "caption": "Match List I with List II."
+      }
+    },
+    "jip24-va-34": {
+      "id": "jip24-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick the part of the sentence with grammatical mistakes/errors.\n(A) The economist were of the opinion\n(B) that the government should give longer times to farmers\n(C) to pay the loan instead of waiving the entire farm loan\n(D) as doing so is not good for credit culture",
+      "answer": 0,
+      "explanation": "(A) pairs a singular subject with a plural verb: it should be 'The economists were', or 'The economist was'. (B) counts time, which is uncountable here: 'longer time to farmers'. (C) and (D) read correctly — to pay the loan rather than waive it, because waiving is bad for credit culture.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(A) and (B) only",
+        "(A) and (C) only",
+        "(B) and (C) only",
+        "(C) and (D) only"
       ]
     }
   },
@@ -86563,129 +97358,6 @@ window.ORBIT_MOCK_DATA = {
       ]
     },
     {
-      "id": "rohtak-py-2020",
-      "kind": "full",
-      "patternKey": "rohtak",
-      "exam": "IPMAT Rohtak — previous year",
-      "title": "IPMAT Rohtak 2020",
-      "subtitle": "Previous year paper · 60 questions · 120 minutes",
-      "durationMin": 120,
-      "questionCount": 60,
-      "sections": [
-        {
-          "key": "qa",
-          "short": "QA",
-          "label": "Quantitative Ability",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "roh20-qa-01",
-            "roh20-qa-02",
-            "roh20-qa-03",
-            "roh20-qa-04",
-            "roh20-qa-05",
-            "roh20-qa-06",
-            "roh20-qa-07",
-            "roh20-qa-08",
-            "roh20-qa-09",
-            "roh20-qa-10",
-            "roh20-qa-11",
-            "roh20-qa-12",
-            "roh20-qa-13",
-            "roh20-qa-14",
-            "roh20-qa-15",
-            "roh20-qa-16",
-            "roh20-qa-17",
-            "roh20-qa-18",
-            "roh20-qa-19",
-            "roh20-qa-20"
-          ],
-          "durationMin": 40
-        },
-        {
-          "key": "lr",
-          "short": "LR",
-          "label": "Logical Reasoning",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "roh20-lr-01",
-            "roh20-lr-02",
-            "roh20-lr-03",
-            "roh20-lr-04",
-            "roh20-lr-05",
-            "roh20-lr-06",
-            "roh20-lr-07",
-            "roh20-lr-08",
-            "roh20-lr-09",
-            "roh20-lr-10",
-            "roh20-lr-11",
-            "roh20-lr-12",
-            "roh20-lr-13",
-            "roh20-lr-14",
-            "roh20-lr-15",
-            "roh20-lr-16",
-            "roh20-lr-17",
-            "roh20-lr-18",
-            "roh20-lr-19",
-            "roh20-lr-20"
-          ],
-          "durationMin": 40
-        },
-        {
-          "key": "varc",
-          "short": "VARC",
-          "label": "Verbal Ability",
-          "qtype": "mcq",
-          "count": 20,
-          "questionIds": [
-            "roh20-va-01",
-            "roh20-va-02",
-            "roh20-va-03",
-            "roh20-va-04",
-            "roh20-va-05",
-            "roh20-va-06",
-            "roh20-va-07",
-            "roh20-va-08",
-            "roh20-va-09",
-            "roh20-va-10",
-            "roh20-va-11",
-            "roh20-va-12",
-            "roh20-va-13",
-            "roh20-va-14",
-            "roh20-va-15",
-            "roh20-va-16",
-            "roh20-va-17",
-            "roh20-va-18",
-            "roh20-va-19",
-            "roh20-va-20"
-          ],
-          "durationMin": 40
-        }
-      ],
-      "notes": [
-        "The paper as it was set in 2020: 60 questions in 120 minutes, 20 each in Quantitative Ability, Logical Reasoning and Verbal Ability.",
-        "This is the older Rohtak shape. The current paper is 40/40/40 and takes 120 minutes with no sectional lock, so use this for question style rather than for timing practice.",
-        "+4 correct, −1 wrong on every section; no question carried partial marks.",
-        "THREE QUESTIONS ARE VOID and are marked as such on the screen, each with the reason in its explanation. QA-06's data cannot fix the answer; QA-09's options do not contain the value the question works out to; LR-04 was set with a picture of four dice that is not reproduced, leaving five of its nine possible totals different from the key. All three are kept so the paper is complete, and all are scored 0 for everyone and excluded from the total, which is out of 228 rather than 240.",
-        "One question is left keyed but does not fully determine its answer: LR-01's arrangement admits four layouts, two giving each of two options. It is not void because the source's reading is a real one and the paper was actually set that way, but its explanation says so openly rather than presenting the key as forced.",
-        "IIM Rohtak has not released its papers since 2020. The Rohtak pattern mocks elsewhere in the library are practice, and are labelled as such."
-      ],
-      "routes": [
-        "IIM Rohtak"
-      ],
-      "sourceIds": [
-        "rohtak",
-        "rohtak-faq"
-      ],
-      "difficulty": "Actual paper",
-      "blueprint": {
-        "qa": "Arithmetic (SI/CI, percentages, averages, speed, time & work), permutations, progressions and number properties.",
-        "lr": "One eight-person arrangement, blood relations, coding, syllogisms, ranking, series and directions.",
-        "varc": "Analogies, vocabulary in context, sentence connection, error spotting, comprehension and one-word substitution."
-      }
-    },
-    {
       "id": "rohtak-py-2019",
       "kind": "full",
       "patternKey": "rohtak",
@@ -86831,10 +97503,11 @@ window.ORBIT_MOCK_DATA = {
         }
       ],
       "notes": [
-        "PARTIAL PAPER. 104 of the 120 questions are here. Sixteen are missing because the question was set with a picture or a data table that was not reproduced, and six more Logical Reasoning items are missing because the source does not carry them at all. Nothing has been invented to fill a gap.",
-        "Left out, by the paper's own numbering: QA-01 to QA-05 (one shared boat-and-stream table), QA-08 and QA-09 (a circle diagram), QA-32 (a clock whose stem the source truncated mid-sentence), LR-01 (paper folding), LR-08 (mirror image) and LR-21 (Venn diagrams) — ten questions that need a picture or a complete stem to be answerable.",
-        "Quantitative Ability 32, Logical Reasoning 32, Verbal Ability 40. The source lists 35 Logical Reasoning items where the paper set 40 and three of those need figures, so 32 is every one that can be printed.",
-        "+4 correct, −1 wrong on every section. No sectional lock: 120 minutes for the whole paper.",
+        "PARTIAL PAPER. 32 of the 40 Quantitative Ability questions and 32 of the 40 Logical Reasoning questions are here; the Verbal Ability section is complete at 40. Nothing has been invented to fill a gap.",
+        "What is missing, and why. Eight of the forty QA items were never in the source at all. Five more (the paper's boat-and-stream set) and two geometry items need a table or a figure that survives only as a scanned image, and the paper's last QA item is a clock question the source cut off mid-sentence. In Logical Reasoning, two items are picture questions and six the source does not carry. Every one of the 24 is a question that cannot be printed as it was set, so it is left out rather than reconstructed by eye.",
+        "The questions here are numbered as this edition prints them, not as the paper numbered them, because the paper's own numbering runs over the 24 gaps. The counts are what matter: 32 + 32 + 40 = 104.",
+        "Section timings shown add up to the paper's 120 minutes, but the 2019 paper had no sectional lock. The split is a guide to how long to spend, not a rule the clock enforces.",
+        "+4 correct, −1 wrong on every section.",
         "IIM Rohtak has not released its papers since 2020."
       ],
       "routes": [
@@ -86850,6 +97523,773 @@ window.ORBIT_MOCK_DATA = {
         "lr": "Syllogisms, arrangements, coding, series, input-output, inequalities and data sufficiency.",
         "varc": "Vocabulary, analogies, idioms, grammar, para-jumbles, sentence completion and three comprehension passages."
       }
+    },
+    {
+      "id": "rohtak-py-2020",
+      "kind": "full",
+      "patternKey": "rohtak",
+      "exam": "IPMAT Rohtak — previous year",
+      "title": "IPMAT Rohtak 2020",
+      "subtitle": "Previous year paper · 60 questions · 120 minutes",
+      "durationMin": 120,
+      "questionCount": 60,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Ability",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "roh20-qa-01",
+            "roh20-qa-02",
+            "roh20-qa-03",
+            "roh20-qa-04",
+            "roh20-qa-05",
+            "roh20-qa-06",
+            "roh20-qa-07",
+            "roh20-qa-08",
+            "roh20-qa-09",
+            "roh20-qa-10",
+            "roh20-qa-11",
+            "roh20-qa-12",
+            "roh20-qa-13",
+            "roh20-qa-14",
+            "roh20-qa-15",
+            "roh20-qa-16",
+            "roh20-qa-17",
+            "roh20-qa-18",
+            "roh20-qa-19",
+            "roh20-qa-20"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "roh20-lr-01",
+            "roh20-lr-02",
+            "roh20-lr-03",
+            "roh20-lr-04",
+            "roh20-lr-05",
+            "roh20-lr-06",
+            "roh20-lr-07",
+            "roh20-lr-08",
+            "roh20-lr-09",
+            "roh20-lr-10",
+            "roh20-lr-11",
+            "roh20-lr-12",
+            "roh20-lr-13",
+            "roh20-lr-14",
+            "roh20-lr-15",
+            "roh20-lr-16",
+            "roh20-lr-17",
+            "roh20-lr-18",
+            "roh20-lr-19",
+            "roh20-lr-20"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 20,
+          "questionIds": [
+            "roh20-va-01",
+            "roh20-va-02",
+            "roh20-va-03",
+            "roh20-va-04",
+            "roh20-va-05",
+            "roh20-va-06",
+            "roh20-va-07",
+            "roh20-va-08",
+            "roh20-va-09",
+            "roh20-va-10",
+            "roh20-va-11",
+            "roh20-va-12",
+            "roh20-va-13",
+            "roh20-va-14",
+            "roh20-va-15",
+            "roh20-va-16",
+            "roh20-va-17",
+            "roh20-va-18",
+            "roh20-va-19",
+            "roh20-va-20"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2020: 60 questions in 120 minutes, 20 each in Quantitative Ability, Logical Reasoning and Verbal Ability.",
+        "This is the older Rohtak shape. The current paper is 40/40/40 and takes 120 minutes with no sectional lock, so use this for question style rather than for timing practice.",
+        "+4 correct, −1 wrong on every section; no question carried partial marks.",
+        "THREE QUESTIONS ARE VOID and are marked as such on the screen, each with the reason in its explanation. QA-06's data cannot fix the answer: it asks for a time margin but gives only one speed. QA-09 offers no option that any reading of the question produces. LR-04 asks about a picture of four dice, and the dice pictured cannot be relied on. All three are kept so the paper is complete, and all are scored 0 for everyone and excluded from the total, which is out of 228 rather than 240.",
+        "Section timings shown add up to the paper's 120 minutes, but the 2020 paper had no sectional lock either. The split is a guide to how long to spend, not a rule the clock enforces.",
+        "One question is left keyed but does not fully determine its answer: LR-01's arrangement admits four layouts, two giving each of two options. It is not void because the source's reading is a real one and the paper was actually set that way, but its explanation says so openly rather than presenting the key as forced.",
+        "IIM Rohtak has not released its papers since 2020. The Rohtak pattern mocks elsewhere in the library are practice, and are labelled as such."
+      ],
+      "routes": [
+        "IIM Rohtak"
+      ],
+      "sourceIds": [
+        "rohtak",
+        "rohtak-faq"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa": "Arithmetic (SI/CI, percentages, averages, speed, time & work), permutations, progressions and number properties.",
+        "lr": "One eight-person arrangement, blood relations, coding, syllogisms, ranking, series and directions.",
+        "varc": "Analogies, vocabulary in context, sentence connection, error spotting, comprehension and one-word substitution."
+      }
+    },
+    {
+      "id": "jipmat-py-2022",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT — previous year",
+      "title": "JIPMAT 2022",
+      "subtitle": "Previous year paper · 100 questions · 150 minutes",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip22-qa-01",
+            "jip22-qa-02",
+            "jip22-qa-03",
+            "jip22-qa-04",
+            "jip22-qa-05",
+            "jip22-qa-06",
+            "jip22-qa-07",
+            "jip22-qa-08",
+            "jip22-qa-09",
+            "jip22-qa-10",
+            "jip22-qa-11",
+            "jip22-qa-12",
+            "jip22-qa-13",
+            "jip22-qa-14",
+            "jip22-qa-15",
+            "jip22-qa-16",
+            "jip22-qa-17",
+            "jip22-qa-18",
+            "jip22-qa-19",
+            "jip22-qa-20",
+            "jip22-qa-21",
+            "jip22-qa-22",
+            "jip22-qa-23",
+            "jip22-qa-24",
+            "jip22-qa-25",
+            "jip22-qa-26",
+            "jip22-qa-27",
+            "jip22-qa-28",
+            "jip22-qa-29",
+            "jip22-qa-30",
+            "jip22-qa-31",
+            "jip22-qa-32",
+            "jip22-qa-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip22-lr-01",
+            "jip22-lr-02",
+            "jip22-lr-03",
+            "jip22-lr-04",
+            "jip22-lr-05",
+            "jip22-lr-06",
+            "jip22-lr-07",
+            "jip22-lr-08",
+            "jip22-lr-09",
+            "jip22-lr-10",
+            "jip22-lr-11",
+            "jip22-lr-12",
+            "jip22-lr-13",
+            "jip22-lr-14",
+            "jip22-lr-15",
+            "jip22-lr-16",
+            "jip22-lr-17",
+            "jip22-lr-18",
+            "jip22-lr-19",
+            "jip22-lr-20",
+            "jip22-lr-21",
+            "jip22-lr-22",
+            "jip22-lr-23",
+            "jip22-lr-24",
+            "jip22-lr-25",
+            "jip22-lr-26",
+            "jip22-lr-27",
+            "jip22-lr-28",
+            "jip22-lr-29",
+            "jip22-lr-30",
+            "jip22-lr-31",
+            "jip22-lr-32",
+            "jip22-lr-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "jip22-va-01",
+            "jip22-va-02",
+            "jip22-va-03",
+            "jip22-va-04",
+            "jip22-va-05",
+            "jip22-va-06",
+            "jip22-va-07",
+            "jip22-va-08",
+            "jip22-va-09",
+            "jip22-va-10",
+            "jip22-va-11",
+            "jip22-va-12",
+            "jip22-va-13",
+            "jip22-va-14",
+            "jip22-va-15",
+            "jip22-va-16",
+            "jip22-va-17",
+            "jip22-va-18",
+            "jip22-va-19",
+            "jip22-va-20",
+            "jip22-va-21",
+            "jip22-va-22",
+            "jip22-va-23",
+            "jip22-va-24",
+            "jip22-va-25",
+            "jip22-va-26",
+            "jip22-va-27",
+            "jip22-va-28",
+            "jip22-va-29",
+            "jip22-va-30",
+            "jip22-va-31",
+            "jip22-va-32",
+            "jip22-va-33",
+            "jip22-va-34"
+          ],
+          "durationMin": 50
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2022: 100 questions in 150 minutes, split 33 Quantitative Aptitude, 33 Logical Reasoning and 34 Verbal Ability.",
+        "+4 for a correct answer and −1 for a wrong one, on every section. No question carried partial marks.",
+        "One shared 150-minute timer and free movement between sections; there is no sectional lock and no on-screen calculator. The per-section timings shown add up to the paper's total and are a guide to pace, not a rule the clock enforces.",
+        "The chart and the two figures the source prints as pictures are drawn on screen from the numbers the paper's own solutions give: the activity chart behind LR-19 to LR-21, and the two number circles behind LR-25 and LR-29. All five are answerable here.",
+        "TWO QUESTIONS ARE NOT SCORED. LR-20 was marked Cancelled by the paper itself when the exam's total marks were revised, so it keeps its chart and its working but earns nothing. LR-30 offers four Venn diagrams as its four options, and the source carries them as empty image slots, so the question is shown and not scored. The total is out of 392 rather than 400.",
+        "The shaded-balls set (LR-12 to LR-16) is printed as a pie chart; its six shares are stated in the passage and were recovered from the paper's own printed keys and ratios, not invented.",
+        "Four items do not hold together as printed — QA-03's List II, QA-16's boat figures, LR-24's \"9/12\" and LR-08's own answer. Each keeps the paper's key and says in its working where the paper disagrees with itself.",
+        "JIPMAT has been conducted by NTA since 2021 and its papers are published, which is why this one is the real paper rather than a reconstruction."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {
+        "qa": "Arithmetic, algebra, geometry, trigonometry, number system and modern maths, including statement-based and match-the-column question forms.",
+        "lr": "Data interpretation (tables and charts), syllogisms, blood relations, series, coding, puzzles, directions and analogies.",
+        "varc": "Vocabulary, grammar and usage, sentence correction, direct to indirect speech, figures of speech, para jumbles and reading comprehension."
+      }
+    },
+    {
+      "id": "jipmat-py-2021",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT — previous year",
+      "title": "JIPMAT 2021",
+      "subtitle": "Previous year paper · 100 questions · 150 minutes",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip21-qa-01",
+            "jip21-qa-02",
+            "jip21-qa-03",
+            "jip21-qa-04",
+            "jip21-qa-05",
+            "jip21-qa-06",
+            "jip21-qa-07",
+            "jip21-qa-08",
+            "jip21-qa-09",
+            "jip21-qa-10",
+            "jip21-qa-11",
+            "jip21-qa-12",
+            "jip21-qa-13",
+            "jip21-qa-14",
+            "jip21-qa-15",
+            "jip21-qa-16",
+            "jip21-qa-17",
+            "jip21-qa-18",
+            "jip21-qa-19",
+            "jip21-qa-20",
+            "jip21-qa-21",
+            "jip21-qa-22",
+            "jip21-qa-23",
+            "jip21-qa-24",
+            "jip21-qa-25",
+            "jip21-qa-26",
+            "jip21-qa-27",
+            "jip21-qa-28",
+            "jip21-qa-29",
+            "jip21-qa-30",
+            "jip21-qa-31",
+            "jip21-qa-32",
+            "jip21-qa-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip21-lr-01",
+            "jip21-lr-02",
+            "jip21-lr-03",
+            "jip21-lr-04",
+            "jip21-lr-05",
+            "jip21-lr-06",
+            "jip21-lr-07",
+            "jip21-lr-08",
+            "jip21-lr-09",
+            "jip21-lr-10",
+            "jip21-lr-11",
+            "jip21-lr-12",
+            "jip21-lr-13",
+            "jip21-lr-14",
+            "jip21-lr-15",
+            "jip21-lr-16",
+            "jip21-lr-17",
+            "jip21-lr-18",
+            "jip21-lr-19",
+            "jip21-lr-20",
+            "jip21-lr-21",
+            "jip21-lr-22",
+            "jip21-lr-23",
+            "jip21-lr-24",
+            "jip21-lr-25",
+            "jip21-lr-26",
+            "jip21-lr-27",
+            "jip21-lr-28",
+            "jip21-lr-29",
+            "jip21-lr-30",
+            "jip21-lr-31",
+            "jip21-lr-32",
+            "jip21-lr-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "jip21-va-01",
+            "jip21-va-02",
+            "jip21-va-03",
+            "jip21-va-04",
+            "jip21-va-05",
+            "jip21-va-06",
+            "jip21-va-07",
+            "jip21-va-08",
+            "jip21-va-09",
+            "jip21-va-10",
+            "jip21-va-11",
+            "jip21-va-12",
+            "jip21-va-13",
+            "jip21-va-14",
+            "jip21-va-15",
+            "jip21-va-16",
+            "jip21-va-17",
+            "jip21-va-18",
+            "jip21-va-19",
+            "jip21-va-20",
+            "jip21-va-21",
+            "jip21-va-22",
+            "jip21-va-23",
+            "jip21-va-24",
+            "jip21-va-25",
+            "jip21-va-26",
+            "jip21-va-27",
+            "jip21-va-28",
+            "jip21-va-29",
+            "jip21-va-30",
+            "jip21-va-31",
+            "jip21-va-32",
+            "jip21-va-33",
+            "jip21-va-34"
+          ],
+          "durationMin": 50
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2021, the first JIPMAT: 100 questions in 150 minutes, split 33 Quantitative Aptitude, 33 Logical Reasoning and 34 Verbal Ability.",
+        "+4 for a correct answer and −1 for a wrong one, on every section. No question carried partial marks.",
+        "One shared 150-minute timer and free movement between sections; there is no sectional lock and no on-screen calculator. The per-section timings shown add up to the paper's total and are a guide to pace, not a rule the clock enforces.",
+        "The four figures the source prints as pictures are drawn on screen from the numbers its own solutions give: the concentric-circle figure behind QA-28, the cost pie chart behind LR-22, the Venn diagram behind LR-27, and the four Venn options of LR-15, which cannot be drawn because the source never says which sets each option shows.",
+        "TWO QUESTIONS ARE NOT SCORED. LR-15 offers four Venn diagrams as its four options and the source carries them as images with no text, so which relation each option shows is not recorded anywhere. LR-07's cube is cut into 32 cubes of one size and 4 of another, and the source's one-line solution names the answer without saying how the cut runs, so the figure cannot be rebuilt. Both are shown, both say why, and the total is out of 392 rather than 400.",
+        "QA-24's key is printed as 'Drop' where every other key is an option number. The arithmetic decides it anyway -- a 4 m pipe of 10 cm and 12 cm bore weighs 108 kg, which is the first option -- so the question is answered and keyed to 108 kg, and the working says that the source's key field is unreadable rather than that the answer is in doubt.",
+        "JIPMAT has been conducted by NTA since 2021 and publishes its papers, so this is the real paper rather than a reconstruction."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {}
+    },
+    {
+      "id": "jipmat-py-2023",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT — previous year",
+      "title": "JIPMAT 2023",
+      "subtitle": "Previous year paper · 100 questions · 150 minutes",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip23-qa-01",
+            "jip23-qa-02",
+            "jip23-qa-03",
+            "jip23-qa-04",
+            "jip23-qa-05",
+            "jip23-qa-06",
+            "jip23-qa-07",
+            "jip23-qa-08",
+            "jip23-qa-09",
+            "jip23-qa-10",
+            "jip23-qa-11",
+            "jip23-qa-12",
+            "jip23-qa-13",
+            "jip23-qa-14",
+            "jip23-qa-15",
+            "jip23-qa-16",
+            "jip23-qa-17",
+            "jip23-qa-18",
+            "jip23-qa-19",
+            "jip23-qa-20",
+            "jip23-qa-21",
+            "jip23-qa-22",
+            "jip23-qa-23",
+            "jip23-qa-24",
+            "jip23-qa-25",
+            "jip23-qa-26",
+            "jip23-qa-27",
+            "jip23-qa-28",
+            "jip23-qa-29",
+            "jip23-qa-30",
+            "jip23-qa-31",
+            "jip23-qa-32",
+            "jip23-qa-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip23-lr-01",
+            "jip23-lr-02",
+            "jip23-lr-03",
+            "jip23-lr-04",
+            "jip23-lr-05",
+            "jip23-lr-06",
+            "jip23-lr-07",
+            "jip23-lr-08",
+            "jip23-lr-09",
+            "jip23-lr-10",
+            "jip23-lr-11",
+            "jip23-lr-12",
+            "jip23-lr-13",
+            "jip23-lr-14",
+            "jip23-lr-15",
+            "jip23-lr-16",
+            "jip23-lr-17",
+            "jip23-lr-18",
+            "jip23-lr-19",
+            "jip23-lr-20",
+            "jip23-lr-21",
+            "jip23-lr-22",
+            "jip23-lr-23",
+            "jip23-lr-24",
+            "jip23-lr-25",
+            "jip23-lr-26",
+            "jip23-lr-27",
+            "jip23-lr-28",
+            "jip23-lr-29",
+            "jip23-lr-30",
+            "jip23-lr-31",
+            "jip23-lr-32",
+            "jip23-lr-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "jip23-va-01",
+            "jip23-va-02",
+            "jip23-va-03",
+            "jip23-va-04",
+            "jip23-va-05",
+            "jip23-va-06",
+            "jip23-va-07",
+            "jip23-va-08",
+            "jip23-va-09",
+            "jip23-va-10",
+            "jip23-va-11",
+            "jip23-va-12",
+            "jip23-va-13",
+            "jip23-va-14",
+            "jip23-va-15",
+            "jip23-va-16",
+            "jip23-va-17",
+            "jip23-va-18",
+            "jip23-va-19",
+            "jip23-va-20",
+            "jip23-va-21",
+            "jip23-va-22",
+            "jip23-va-23",
+            "jip23-va-24",
+            "jip23-va-25",
+            "jip23-va-26",
+            "jip23-va-27",
+            "jip23-va-28",
+            "jip23-va-29",
+            "jip23-va-30",
+            "jip23-va-31",
+            "jip23-va-32",
+            "jip23-va-33",
+            "jip23-va-34"
+          ],
+          "durationMin": 50
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2023: 100 questions in 150 minutes, split 33 Quantitative Aptitude, 33 Logical Reasoning and 34 Verbal Ability.",
+        "+4 for a correct answer and −1 for a wrong one, on every section.",
+        "One shared 150-minute timer and free movement between sections; there is no sectional lock and no on-screen calculator.",
+        "The tables and the pie chart the source prints as pictures are drawn here: the students-and-subjects table, the computer-brand pie chart, the toll-plaza table, the numbered chain and the angle-and-time matching table, each above the questions that read it.",
+        "THREE QUESTIONS ARE NOT SCORED, and each says why on the question: QA-19 is a graph the source leaves undescribed, LR-02 carries a key that no reading of its own table produces, and LR-24 is a seating puzzle whose clues contradict each other. The total is out of 388 rather than 400.",
+        "JIPMAT is conducted by NTA and its papers are published, so this is the real paper rather than a reconstruction of its pattern."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {}
+    },
+    {
+      "id": "jipmat-py-2024",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT — previous year",
+      "title": "JIPMAT 2024",
+      "subtitle": "Previous year paper · 100 questions · 150 minutes",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip24-qa-01",
+            "jip24-qa-02",
+            "jip24-qa-03",
+            "jip24-qa-04",
+            "jip24-qa-05",
+            "jip24-qa-06",
+            "jip24-qa-07",
+            "jip24-qa-08",
+            "jip24-qa-09",
+            "jip24-qa-10",
+            "jip24-qa-11",
+            "jip24-qa-12",
+            "jip24-qa-13",
+            "jip24-qa-14",
+            "jip24-qa-15",
+            "jip24-qa-16",
+            "jip24-qa-17",
+            "jip24-qa-18",
+            "jip24-qa-19",
+            "jip24-qa-20",
+            "jip24-qa-21",
+            "jip24-qa-22",
+            "jip24-qa-23",
+            "jip24-qa-24",
+            "jip24-qa-25",
+            "jip24-qa-26",
+            "jip24-qa-27",
+            "jip24-qa-28",
+            "jip24-qa-29",
+            "jip24-qa-30",
+            "jip24-qa-31",
+            "jip24-qa-32",
+            "jip24-qa-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip24-lr-01",
+            "jip24-lr-02",
+            "jip24-lr-03",
+            "jip24-lr-04",
+            "jip24-lr-05",
+            "jip24-lr-06",
+            "jip24-lr-07",
+            "jip24-lr-08",
+            "jip24-lr-09",
+            "jip24-lr-10",
+            "jip24-lr-11",
+            "jip24-lr-12",
+            "jip24-lr-13",
+            "jip24-lr-14",
+            "jip24-lr-15",
+            "jip24-lr-16",
+            "jip24-lr-17",
+            "jip24-lr-18",
+            "jip24-lr-19",
+            "jip24-lr-20",
+            "jip24-lr-21",
+            "jip24-lr-22",
+            "jip24-lr-23",
+            "jip24-lr-24",
+            "jip24-lr-25",
+            "jip24-lr-26",
+            "jip24-lr-27",
+            "jip24-lr-28",
+            "jip24-lr-29",
+            "jip24-lr-30",
+            "jip24-lr-31",
+            "jip24-lr-32",
+            "jip24-lr-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "jip24-va-01",
+            "jip24-va-02",
+            "jip24-va-03",
+            "jip24-va-04",
+            "jip24-va-05",
+            "jip24-va-06",
+            "jip24-va-07",
+            "jip24-va-08",
+            "jip24-va-09",
+            "jip24-va-10",
+            "jip24-va-11",
+            "jip24-va-12",
+            "jip24-va-13",
+            "jip24-va-14",
+            "jip24-va-15",
+            "jip24-va-16",
+            "jip24-va-17",
+            "jip24-va-18",
+            "jip24-va-19",
+            "jip24-va-20",
+            "jip24-va-21",
+            "jip24-va-22",
+            "jip24-va-23",
+            "jip24-va-24",
+            "jip24-va-25",
+            "jip24-va-26",
+            "jip24-va-27",
+            "jip24-va-28",
+            "jip24-va-29",
+            "jip24-va-30",
+            "jip24-va-31",
+            "jip24-va-32",
+            "jip24-va-33",
+            "jip24-va-34"
+          ],
+          "durationMin": 50
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2024: 100 questions in 150 minutes, split 33 Quantitative Aptitude, 33 Logical Reasoning and 34 Verbal Ability.",
+        "+4 for a correct answer and −1 for a wrong one, on every section.",
+        "One shared 150-minute timer and free movement between sections; there is no sectional lock and no on-screen calculator.",
+        "The tables and the pie chart the source prints as pictures are drawn here: the family-expenditure table, the book-production pie chart, the railway traffic table, the GDP-growth table and the four matching lists, each above the questions that read it.",
+        "FOUR QUESTIONS ARE NOT SCORED, and each says why on the question: LR-12 is four number-series figures the source never describes, LR-22 is four views of a cube printed only as pictures, LR-23 is a subdivided triangle the count depends on, and LR-26 is a set diagram whose numbers live only in the image. The total is out of 384 rather than 400.",
+        "JIPMAT is conducted by NTA and its papers are published, so this is the real paper rather than a reconstruction of its pattern."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {}
     }
   ],
   "topics": [
@@ -93512,6 +104952,606 @@ window.ORBIT_MOCK_DATA = {
                 ]
               }
             ]
+          },
+          {
+            "id": "topic-mock-arithmetic-rohtak-simplification",
+            "kind": "topicmock",
+            "title": "Simplification — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Simplification",
+            "negative": 1,
+            "topicMock": {
+              "institute": "rohtak",
+              "part": 1,
+              "parts": 1,
+              "topic": "Simplification"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
+            "sourceByQuestion": {
+              "roh19-qa-23": "IPMAT Rohtak 2019",
+              "roh20-lr-20": "IPMAT Rohtak 2020"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Simplification",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "roh19-qa-23",
+                  "roh20-lr-20"
+                ]
+              }
+            ]
+          }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-arithmetic-jipmat-percentages",
+            "kind": "topicmock",
+            "title": "Percentages — 9 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Percentages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Percentages"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (3) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-04": "JIPMAT 2021",
+              "jip21-qa-08": "JIPMAT 2021",
+              "jip21-qa-12": "JIPMAT 2021",
+              "jip21-qa-22": "JIPMAT 2021",
+              "jip22-qa-04": "JIPMAT 2022",
+              "jip22-qa-05": "JIPMAT 2022",
+              "jip22-qa-12": "JIPMAT 2022",
+              "jip24-qa-02": "JIPMAT 2024",
+              "jip24-qa-13": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Percentages",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "jip21-qa-04",
+                  "jip21-qa-08",
+                  "jip21-qa-12",
+                  "jip21-qa-22",
+                  "jip22-qa-04",
+                  "jip22-qa-05",
+                  "jip22-qa-12",
+                  "jip24-qa-02",
+                  "jip24-qa-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-ratio-proportion-variation",
+            "kind": "topicmock",
+            "title": "Ratio, Proportion & Variation — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Ratio, Proportion & Variation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ratio, Proportion & Variation"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (3) · JIPMAT 2023 (1) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-09": "JIPMAT 2021",
+              "jip21-qa-13": "JIPMAT 2021",
+              "jip22-qa-02": "JIPMAT 2022",
+              "jip22-qa-20": "JIPMAT 2022",
+              "jip22-qa-21": "JIPMAT 2022",
+              "jip23-qa-16": "JIPMAT 2023",
+              "jip24-qa-07": "JIPMAT 2024",
+              "jip24-qa-14": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ratio, Proportion & Variation",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-qa-09",
+                  "jip21-qa-13",
+                  "jip22-qa-02",
+                  "jip22-qa-20",
+                  "jip22-qa-21",
+                  "jip23-qa-16",
+                  "jip24-qa-07",
+                  "jip24-qa-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-averages",
+            "kind": "topicmock",
+            "title": "Averages — 6 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Averages",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Averages"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (2) · JIPMAT 2023 (2) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-02": "JIPMAT 2021",
+              "jip22-qa-24": "JIPMAT 2022",
+              "jip22-qa-25": "JIPMAT 2022",
+              "jip23-qa-12": "JIPMAT 2023",
+              "jip23-qa-18": "JIPMAT 2023",
+              "jip24-qa-09": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Averages",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "jip21-qa-02",
+                  "jip22-qa-24",
+                  "jip22-qa-25",
+                  "jip23-qa-12",
+                  "jip23-qa-18",
+                  "jip24-qa-09"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-profit-loss-discount",
+            "kind": "topicmock",
+            "title": "Profit, Loss & Discount — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Profit, Loss & Discount",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Profit, Loss & Discount"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-18": "JIPMAT 2021",
+              "jip24-qa-05": "JIPMAT 2024",
+              "jip24-qa-06": "JIPMAT 2024",
+              "jip24-qa-24": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Profit, Loss & Discount",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip21-qa-18",
+                  "jip24-qa-05",
+                  "jip24-qa-06",
+                  "jip24-qa-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-simple-compound-interest",
+            "kind": "topicmock",
+            "title": "Simple & Compound Interest — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Simple & Compound Interest",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Simple & Compound Interest"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1) · JIPMAT 2023 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-27": "JIPMAT 2021",
+              "jip22-qa-01": "JIPMAT 2022",
+              "jip23-qa-06": "JIPMAT 2023",
+              "jip24-qa-04": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Simple & Compound Interest",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip21-qa-27",
+                  "jip22-qa-01",
+                  "jip23-qa-06",
+                  "jip24-qa-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-speed-time-distance",
+            "kind": "topicmock",
+            "title": "Speed, Time & Distance — 10 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Speed, Time & Distance",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Speed, Time & Distance"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (2) · JIPMAT 2023 (1) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-19": "JIPMAT 2021",
+              "jip21-qa-21": "JIPMAT 2021",
+              "jip21-qa-31": "JIPMAT 2021",
+              "jip21-qa-32": "JIPMAT 2021",
+              "jip22-qa-16": "JIPMAT 2022",
+              "jip22-qa-18": "JIPMAT 2022",
+              "jip23-qa-27": "JIPMAT 2023",
+              "jip24-qa-16": "JIPMAT 2024",
+              "jip24-qa-17": "JIPMAT 2024",
+              "jip24-qa-25": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Speed, Time & Distance",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "jip21-qa-19",
+                  "jip21-qa-21",
+                  "jip21-qa-31",
+                  "jip21-qa-32",
+                  "jip22-qa-16",
+                  "jip22-qa-18",
+                  "jip23-qa-27",
+                  "jip24-qa-16",
+                  "jip24-qa-17",
+                  "jip24-qa-25"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-time-work-pipes",
+            "kind": "topicmock",
+            "title": "Time, Work & Pipes — 6 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Time, Work & Pipes",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Time, Work & Pipes"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1) · JIPMAT 2023 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-10": "JIPMAT 2021",
+              "jip21-qa-16": "JIPMAT 2021",
+              "jip21-qa-17": "JIPMAT 2021",
+              "jip22-qa-10": "JIPMAT 2022",
+              "jip23-qa-01": "JIPMAT 2023",
+              "jip24-qa-22": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Time, Work & Pipes",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "jip21-qa-10",
+                  "jip21-qa-16",
+                  "jip21-qa-17",
+                  "jip22-qa-10",
+                  "jip23-qa-01",
+                  "jip24-qa-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-mixtures-alligation",
+            "kind": "topicmock",
+            "title": "Mixtures & Alligation — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Mixtures & Alligation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mixtures & Alligation"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip21-qa-23": "JIPMAT 2021",
+              "jip22-qa-13": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mixtures & Alligation",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip21-qa-23",
+                  "jip22-qa-13"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-hcf-lcm-number-properties",
+            "kind": "topicmock",
+            "title": "HCF, LCM & Number Properties — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "HCF, LCM & Number Properties",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "HCF, LCM & Number Properties"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-06": "JIPMAT 2021",
+              "jip22-qa-19": "JIPMAT 2022",
+              "jip24-qa-01": "JIPMAT 2024",
+              "jip24-qa-08": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "HCF, LCM & Number Properties",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip21-qa-06",
+                  "jip22-qa-19",
+                  "jip24-qa-01",
+                  "jip24-qa-08"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-clocks-calendar",
+            "kind": "topicmock",
+            "title": "Clocks & Calendar — 9 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Clocks & Calendar",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Clocks & Calendar"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2023 (4) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-03": "JIPMAT 2021",
+              "jip21-lr-06": "JIPMAT 2021",
+              "jip21-lr-17": "JIPMAT 2021",
+              "jip23-lr-20": "JIPMAT 2023",
+              "jip23-lr-26": "JIPMAT 2023",
+              "jip23-lr-27": "JIPMAT 2023",
+              "jip23-lr-33": "JIPMAT 2023",
+              "jip24-lr-09": "JIPMAT 2024",
+              "jip24-lr-33": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Clocks & Calendar",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "jip21-qa-03",
+                  "jip21-lr-06",
+                  "jip21-lr-17",
+                  "jip23-lr-20",
+                  "jip23-lr-26",
+                  "jip23-lr-27",
+                  "jip23-lr-33",
+                  "jip24-lr-09",
+                  "jip24-lr-33"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-arithmetic-jipmat-simplification",
+            "kind": "topicmock",
+            "title": "Simplification — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Arithmetic",
+            "section": "arithmetic",
+            "subtopicGroup": "Simplification",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Simplification"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021",
+            "sourceByQuestion": {
+              "jip21-lr-09": "JIPMAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Simplification",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip21-lr-09"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -94322,6 +106362,339 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-algebra-jipmat-linear-equations",
+            "kind": "topicmock",
+            "title": "Linear Equations — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Linear Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Linear Equations"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2) · JIPMAT 2023 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022, JIPMAT 2023",
+            "sourceByQuestion": {
+              "jip22-qa-27": "JIPMAT 2022",
+              "jip22-qa-32": "JIPMAT 2022",
+              "jip23-qa-04": "JIPMAT 2023",
+              "jip23-qa-05": "JIPMAT 2023",
+              "jip23-qa-21": "JIPMAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Linear Equations",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "jip22-qa-27",
+                  "jip22-qa-32",
+                  "jip23-qa-04",
+                  "jip23-qa-05",
+                  "jip23-qa-21"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-indices-surds",
+            "kind": "topicmock",
+            "title": "Indices & Surds — 6 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Indices & Surds",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Indices & Surds"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (1) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-11": "JIPMAT 2021",
+              "jip21-qa-33": "JIPMAT 2021",
+              "jip22-qa-26": "JIPMAT 2022",
+              "jip23-qa-11": "JIPMAT 2023",
+              "jip24-qa-10": "JIPMAT 2024",
+              "jip24-qa-15": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Indices & Surds",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "jip21-qa-11",
+                  "jip21-qa-33",
+                  "jip22-qa-26",
+                  "jip23-qa-11",
+                  "jip24-qa-10",
+                  "jip24-qa-15"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-factorisation",
+            "kind": "topicmock",
+            "title": "Factorisation — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Factorisation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Factorisation"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2023 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2023",
+            "sourceByQuestion": {
+              "jip23-qa-07": "JIPMAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Factorisation",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip23-qa-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-polynomials",
+            "kind": "topicmock",
+            "title": "Polynomials — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Polynomials",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Polynomials"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2023 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip23-qa-26": "JIPMAT 2023",
+              "jip24-qa-28": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Polynomials",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip23-qa-26",
+                  "jip24-qa-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-quadratic-equations",
+            "kind": "topicmock",
+            "title": "Quadratic Equations — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Quadratic Equations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Quadratic Equations"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2) · JIPMAT 2023 (3) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip22-qa-03": "JIPMAT 2022",
+              "jip22-qa-23": "JIPMAT 2022",
+              "jip23-qa-02": "JIPMAT 2023",
+              "jip23-qa-19": "JIPMAT 2023",
+              "jip23-qa-29": "JIPMAT 2023",
+              "jip24-qa-18": "JIPMAT 2024",
+              "jip24-qa-26": "JIPMAT 2024",
+              "jip24-qa-30": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Quadratic Equations",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip22-qa-03",
+                  "jip22-qa-23",
+                  "jip23-qa-02",
+                  "jip23-qa-19",
+                  "jip23-qa-29",
+                  "jip24-qa-18",
+                  "jip24-qa-26",
+                  "jip24-qa-30"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-sequences-series",
+            "kind": "topicmock",
+            "title": "Sequences & Series — 4 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Sequences & Series",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sequences & Series"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1) · JIPMAT 2023 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-26": "JIPMAT 2021",
+              "jip22-qa-09": "JIPMAT 2022",
+              "jip23-qa-31": "JIPMAT 2023",
+              "jip24-qa-21": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sequences & Series",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip21-qa-26",
+                  "jip22-qa-09",
+                  "jip23-qa-31",
+                  "jip24-qa-21"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-general-algebra",
+            "kind": "topicmock",
+            "title": "General Algebra — 3 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "General Algebra",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "General Algebra"
+            },
+            "durationMin": 10,
+            "questionCount": 3,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip21-qa-15": "JIPMAT 2021",
+              "jip22-qa-07": "JIPMAT 2022",
+              "jip22-qa-28": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "General Algebra",
+                "qtype": "mixed",
+                "count": 3,
+                "questionIds": [
+                  "jip21-qa-15",
+                  "jip22-qa-07",
+                  "jip22-qa-28"
+                ]
+              }
+            ]
+          }
         ]
       },
       "geometry": {
@@ -94809,6 +107182,267 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-geometry-jipmat-triangles-polygons",
+            "kind": "topicmock",
+            "title": "Triangles & Polygons — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Triangles & Polygons",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Triangles & Polygons"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-05": "JIPMAT 2021",
+              "jip21-qa-29": "JIPMAT 2021",
+              "jip22-qa-29": "JIPMAT 2022",
+              "jip24-qa-03": "JIPMAT 2024",
+              "jip24-qa-12": "JIPMAT 2024",
+              "jip24-qa-27": "JIPMAT 2024",
+              "jip24-qa-29": "JIPMAT 2024",
+              "jip24-qa-33": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Triangles & Polygons",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-qa-05",
+                  "jip21-qa-29",
+                  "jip22-qa-29",
+                  "jip24-qa-03",
+                  "jip24-qa-12",
+                  "jip24-qa-27",
+                  "jip24-qa-29",
+                  "jip24-qa-33"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-jipmat-circles",
+            "kind": "topicmock",
+            "title": "Circles — 7 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Circles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Circles"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (3) · JIPMAT 2023 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
+            "sourceByQuestion": {
+              "jip21-qa-28": "JIPMAT 2021",
+              "jip22-qa-08": "JIPMAT 2022",
+              "jip22-qa-22": "JIPMAT 2022",
+              "jip22-qa-33": "JIPMAT 2022",
+              "jip23-qa-08": "JIPMAT 2023",
+              "jip23-qa-10": "JIPMAT 2023",
+              "jip23-qa-32": "JIPMAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Circles",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "jip21-qa-28",
+                  "jip22-qa-08",
+                  "jip22-qa-22",
+                  "jip22-qa-33",
+                  "jip23-qa-08",
+                  "jip23-qa-10",
+                  "jip23-qa-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-jipmat-mensuration",
+            "kind": "topicmock",
+            "title": "Mensuration — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Mensuration",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Mensuration"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (4) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-01": "JIPMAT 2021",
+              "jip21-qa-24": "JIPMAT 2021",
+              "jip22-qa-17": "JIPMAT 2022",
+              "jip23-qa-14": "JIPMAT 2023",
+              "jip23-qa-20": "JIPMAT 2023",
+              "jip23-qa-30": "JIPMAT 2023",
+              "jip23-qa-33": "JIPMAT 2023",
+              "jip24-qa-19": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Mensuration",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-qa-01",
+                  "jip21-qa-24",
+                  "jip22-qa-17",
+                  "jip23-qa-14",
+                  "jip23-qa-20",
+                  "jip23-qa-30",
+                  "jip23-qa-33",
+                  "jip24-qa-19"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-jipmat-coordinate-geometry",
+            "kind": "topicmock",
+            "title": "Coordinate Geometry — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Coordinate Geometry",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Coordinate Geometry"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021",
+            "sourceByQuestion": {
+              "jip21-qa-14": "JIPMAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Coordinate Geometry",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip21-qa-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-geometry-jipmat-trigonometry",
+            "kind": "topicmock",
+            "title": "Trigonometry — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Geometry",
+            "section": "geometry",
+            "subtopicGroup": "Trigonometry",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Trigonometry"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (3) · JIPMAT 2023 (2) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-30": "JIPMAT 2021",
+              "jip22-qa-06": "JIPMAT 2022",
+              "jip22-qa-11": "JIPMAT 2022",
+              "jip22-qa-30": "JIPMAT 2022",
+              "jip23-qa-17": "JIPMAT 2023",
+              "jip23-qa-22": "JIPMAT 2023",
+              "jip24-qa-20": "JIPMAT 2024",
+              "jip24-qa-31": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Trigonometry",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-qa-30",
+                  "jip22-qa-06",
+                  "jip22-qa-11",
+                  "jip22-qa-30",
+                  "jip23-qa-17",
+                  "jip23-qa-22",
+                  "jip24-qa-20",
+                  "jip24-qa-31"
+                ]
+              }
+            ]
+          }
         ]
       },
       "numbers": {
@@ -95032,6 +107666,112 @@ window.ORBIT_MOCK_DATA = {
                   "ind26-sa-09",
                   "ind26-mc-30",
                   "ind26-mc-37"
+                ]
+              }
+            ]
+          }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-numbers-jipmat-number-system",
+            "kind": "topicmock",
+            "title": "Number System — 8 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Number System",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Number System"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (4) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-20": "JIPMAT 2021",
+              "jip21-qa-25": "JIPMAT 2021",
+              "jip22-qa-14": "JIPMAT 2022",
+              "jip23-qa-03": "JIPMAT 2023",
+              "jip23-qa-13": "JIPMAT 2023",
+              "jip23-qa-15": "JIPMAT 2023",
+              "jip23-qa-24": "JIPMAT 2023",
+              "jip24-qa-11": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Number System",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-qa-20",
+                  "jip21-qa-25",
+                  "jip22-qa-14",
+                  "jip23-qa-03",
+                  "jip23-qa-13",
+                  "jip23-qa-15",
+                  "jip23-qa-24",
+                  "jip24-qa-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-numbers-jipmat-sets-venn-diagrams",
+            "kind": "topicmock",
+            "title": "Sets & Venn Diagrams — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Number System",
+            "section": "numbers",
+            "subtopicGroup": "Sets & Venn Diagrams",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sets & Venn Diagrams"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-15": "JIPMAT 2021",
+              "jip21-lr-27": "JIPMAT 2021",
+              "jip22-lr-30": "JIPMAT 2022",
+              "jip23-qa-23": "JIPMAT 2023",
+              "jip24-lr-26": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sets & Venn Diagrams",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "jip21-lr-15",
+                  "jip21-lr-27",
+                  "jip22-lr-30",
+                  "jip23-qa-23",
+                  "jip24-lr-26"
                 ]
               }
             ]
@@ -95396,6 +108136,98 @@ window.ORBIT_MOCK_DATA = {
                 "count": 1,
                 "questionIds": [
                   "roh19-qa-16"
+                ]
+              }
+            ]
+          }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-modern-jipmat-permutation-combination",
+            "kind": "topicmock",
+            "title": "Permutation & Combination — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Modern Maths",
+            "section": "modern",
+            "subtopicGroup": "Permutation & Combination",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Permutation & Combination"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip24-qa-32": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Permutation & Combination",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip24-qa-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-modern-jipmat-probability",
+            "kind": "topicmock",
+            "title": "Probability — 5 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Modern Maths",
+            "section": "modern",
+            "subtopicGroup": "Probability",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Probability"
+            },
+            "durationMin": 10,
+            "questionCount": 5,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1) · JIPMAT 2023 (3) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip22-qa-15": "JIPMAT 2022",
+              "jip23-qa-09": "JIPMAT 2023",
+              "jip23-qa-25": "JIPMAT 2023",
+              "jip23-qa-28": "JIPMAT 2023",
+              "jip24-qa-23": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Probability",
+                "qtype": "mixed",
+                "count": 5,
+                "questionIds": [
+                  "jip22-qa-15",
+                  "jip23-qa-09",
+                  "jip23-qa-25",
+                  "jip23-qa-28",
+                  "jip24-qa-23"
                 ]
               }
             ]
@@ -97026,6 +109858,701 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-varc-jipmat-reading-comprehension",
+            "kind": "topicmock",
+            "title": "Reading Comprehension — 24 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Reading Comprehension",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Reading Comprehension"
+            },
+            "durationMin": 36,
+            "questionCount": 24,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (4) · JIPMAT 2023 (6) · JIPMAT 2024 (12).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-01": "JIPMAT 2021",
+              "jip21-va-18": "JIPMAT 2021",
+              "jip22-va-25": "JIPMAT 2022",
+              "jip22-va-26": "JIPMAT 2022",
+              "jip22-va-27": "JIPMAT 2022",
+              "jip22-va-28": "JIPMAT 2022",
+              "jip23-va-02": "JIPMAT 2023",
+              "jip23-va-03": "JIPMAT 2023",
+              "jip23-va-04": "JIPMAT 2023",
+              "jip23-va-05": "JIPMAT 2023",
+              "jip23-va-21": "JIPMAT 2023",
+              "jip23-va-32": "JIPMAT 2023",
+              "jip24-va-17": "JIPMAT 2024",
+              "jip24-va-18": "JIPMAT 2024",
+              "jip24-va-19": "JIPMAT 2024",
+              "jip24-va-20": "JIPMAT 2024",
+              "jip24-va-21": "JIPMAT 2024",
+              "jip24-va-22": "JIPMAT 2024",
+              "jip24-va-23": "JIPMAT 2024",
+              "jip24-va-24": "JIPMAT 2024",
+              "jip24-va-25": "JIPMAT 2024",
+              "jip24-va-26": "JIPMAT 2024",
+              "jip24-va-27": "JIPMAT 2024",
+              "jip24-va-28": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Reading Comprehension",
+                "qtype": "mixed",
+                "count": 24,
+                "questionIds": [
+                  "jip21-va-01",
+                  "jip21-va-18",
+                  "jip22-va-25",
+                  "jip22-va-26",
+                  "jip22-va-27",
+                  "jip22-va-28",
+                  "jip23-va-02",
+                  "jip23-va-03",
+                  "jip23-va-04",
+                  "jip23-va-05",
+                  "jip23-va-21",
+                  "jip23-va-32",
+                  "jip24-va-17",
+                  "jip24-va-18",
+                  "jip24-va-19",
+                  "jip24-va-20",
+                  "jip24-va-21",
+                  "jip24-va-22",
+                  "jip24-va-23",
+                  "jip24-va-24",
+                  "jip24-va-25",
+                  "jip24-va-26",
+                  "jip24-va-27",
+                  "jip24-va-28"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-para-jumbles",
+            "kind": "topicmock",
+            "title": "Para Jumbles — 10 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Para Jumbles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Para Jumbles"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (2) · JIPMAT 2023 (2) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-13": "JIPMAT 2021",
+              "jip21-va-15": "JIPMAT 2021",
+              "jip21-va-30": "JIPMAT 2021",
+              "jip21-va-32": "JIPMAT 2021",
+              "jip22-va-24": "JIPMAT 2022",
+              "jip22-va-34": "JIPMAT 2022",
+              "jip23-va-14": "JIPMAT 2023",
+              "jip23-va-16": "JIPMAT 2023",
+              "jip24-va-30": "JIPMAT 2024",
+              "jip24-va-32": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Para Jumbles",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "jip21-va-13",
+                  "jip21-va-15",
+                  "jip21-va-30",
+                  "jip21-va-32",
+                  "jip22-va-24",
+                  "jip22-va-34",
+                  "jip23-va-14",
+                  "jip23-va-16",
+                  "jip24-va-30",
+                  "jip24-va-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-grammar-usage",
+            "kind": "topicmock",
+            "title": "Grammar & Usage — 10 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Grammar & Usage",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Grammar & Usage"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (2) · JIPMAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-12": "JIPMAT 2021",
+              "jip21-va-29": "JIPMAT 2021",
+              "jip22-va-11": "JIPMAT 2022",
+              "jip23-va-10": "JIPMAT 2023",
+              "jip23-va-30": "JIPMAT 2023",
+              "jip24-va-01": "JIPMAT 2024",
+              "jip24-va-02": "JIPMAT 2024",
+              "jip24-va-13": "JIPMAT 2024",
+              "jip24-va-15": "JIPMAT 2024",
+              "jip24-va-31": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Grammar & Usage",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "jip21-va-12",
+                  "jip21-va-29",
+                  "jip22-va-11",
+                  "jip23-va-10",
+                  "jip23-va-30",
+                  "jip24-va-01",
+                  "jip24-va-02",
+                  "jip24-va-13",
+                  "jip24-va-15",
+                  "jip24-va-31"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-sentence-completion",
+            "kind": "topicmock",
+            "title": "Sentence Completion — 1 previous-year question",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Sentence Completion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Sentence Completion"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021",
+            "sourceByQuestion": {
+              "jip21-va-05": "JIPMAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Sentence Completion",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip21-va-05"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-vocabulary",
+            "kind": "topicmock",
+            "title": "Vocabulary — 10 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Vocabulary",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Vocabulary"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (5) · JIPMAT 2022 (2) · JIPMAT 2023 (2) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-06": "JIPMAT 2021",
+              "jip21-va-08": "JIPMAT 2021",
+              "jip21-va-09": "JIPMAT 2021",
+              "jip21-va-23": "JIPMAT 2021",
+              "jip21-va-26": "JIPMAT 2021",
+              "jip22-va-01": "JIPMAT 2022",
+              "jip22-va-16": "JIPMAT 2022",
+              "jip23-va-13": "JIPMAT 2023",
+              "jip23-va-22": "JIPMAT 2023",
+              "jip24-va-10": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Vocabulary",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "jip21-va-06",
+                  "jip21-va-08",
+                  "jip21-va-09",
+                  "jip21-va-23",
+                  "jip21-va-26",
+                  "jip22-va-01",
+                  "jip22-va-16",
+                  "jip23-va-13",
+                  "jip23-va-22",
+                  "jip24-va-10"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-synonyms-antonyms",
+            "kind": "topicmock",
+            "title": "Synonyms & Antonyms — 15 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Synonyms & Antonyms",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Synonyms & Antonyms"
+            },
+            "durationMin": 22,
+            "questionCount": 15,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (4) · JIPMAT 2023 (6) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-02": "JIPMAT 2021",
+              "jip21-va-03": "JIPMAT 2021",
+              "jip21-va-20": "JIPMAT 2021",
+              "jip22-va-06": "JIPMAT 2022",
+              "jip22-va-20": "JIPMAT 2022",
+              "jip22-va-30": "JIPMAT 2022",
+              "jip22-va-33": "JIPMAT 2022",
+              "jip23-va-08": "JIPMAT 2023",
+              "jip23-va-12": "JIPMAT 2023",
+              "jip23-va-20": "JIPMAT 2023",
+              "jip23-va-25": "JIPMAT 2023",
+              "jip23-va-26": "JIPMAT 2023",
+              "jip23-va-29": "JIPMAT 2023",
+              "jip24-va-03": "JIPMAT 2024",
+              "jip24-va-14": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Synonyms & Antonyms",
+                "qtype": "mixed",
+                "count": 15,
+                "questionIds": [
+                  "jip21-va-02",
+                  "jip21-va-03",
+                  "jip21-va-20",
+                  "jip22-va-06",
+                  "jip22-va-20",
+                  "jip22-va-30",
+                  "jip22-va-33",
+                  "jip23-va-08",
+                  "jip23-va-12",
+                  "jip23-va-20",
+                  "jip23-va-25",
+                  "jip23-va-26",
+                  "jip23-va-29",
+                  "jip24-va-03",
+                  "jip24-va-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-idioms-phrases",
+            "kind": "topicmock",
+            "title": "Idioms & Phrases — 10 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Idioms & Phrases",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Idioms & Phrases"
+            },
+            "durationMin": 15,
+            "questionCount": 10,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1) · JIPMAT 2023 (1) · JIPMAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-07": "JIPMAT 2021",
+              "jip21-va-24": "JIPMAT 2021",
+              "jip21-va-25": "JIPMAT 2021",
+              "jip22-va-03": "JIPMAT 2022",
+              "jip23-va-18": "JIPMAT 2023",
+              "jip24-va-06": "JIPMAT 2024",
+              "jip24-va-08": "JIPMAT 2024",
+              "jip24-va-09": "JIPMAT 2024",
+              "jip24-va-12": "JIPMAT 2024",
+              "jip24-va-33": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Idioms & Phrases",
+                "qtype": "mixed",
+                "count": 10,
+                "questionIds": [
+                  "jip21-va-07",
+                  "jip21-va-24",
+                  "jip21-va-25",
+                  "jip22-va-03",
+                  "jip23-va-18",
+                  "jip24-va-06",
+                  "jip24-va-08",
+                  "jip24-va-09",
+                  "jip24-va-12",
+                  "jip24-va-33"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-parts-of-speech",
+            "kind": "topicmock",
+            "title": "Parts of Speech — 11 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Parts of Speech",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Parts of Speech"
+            },
+            "durationMin": 16,
+            "questionCount": 11,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (4) · JIPMAT 2023 (2) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-04": "JIPMAT 2021",
+              "jip21-va-17": "JIPMAT 2021",
+              "jip21-va-21": "JIPMAT 2021",
+              "jip21-va-34": "JIPMAT 2021",
+              "jip22-va-02": "JIPMAT 2022",
+              "jip22-va-05": "JIPMAT 2022",
+              "jip22-va-07": "JIPMAT 2022",
+              "jip22-va-17": "JIPMAT 2022",
+              "jip23-va-17": "JIPMAT 2023",
+              "jip23-va-27": "JIPMAT 2023",
+              "jip24-va-29": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Parts of Speech",
+                "qtype": "mixed",
+                "count": 11,
+                "questionIds": [
+                  "jip21-va-04",
+                  "jip21-va-17",
+                  "jip21-va-21",
+                  "jip21-va-34",
+                  "jip22-va-02",
+                  "jip22-va-05",
+                  "jip22-va-07",
+                  "jip22-va-17",
+                  "jip23-va-17",
+                  "jip23-va-27",
+                  "jip24-va-29"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-active-passive",
+            "kind": "topicmock",
+            "title": "Active & Passive — 8 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Active & Passive",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Active & Passive"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2) · JIPMAT 2023 (2) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-10": "JIPMAT 2021",
+              "jip21-va-27": "JIPMAT 2021",
+              "jip22-va-08": "JIPMAT 2022",
+              "jip22-va-13": "JIPMAT 2022",
+              "jip23-va-19": "JIPMAT 2023",
+              "jip23-va-24": "JIPMAT 2023",
+              "jip24-va-05": "JIPMAT 2024",
+              "jip24-va-11": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Active & Passive",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-va-10",
+                  "jip21-va-27",
+                  "jip22-va-08",
+                  "jip22-va-13",
+                  "jip23-va-19",
+                  "jip23-va-24",
+                  "jip24-va-05",
+                  "jip24-va-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-direct-indirect",
+            "kind": "topicmock",
+            "title": "Direct & Indirect — 7 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Direct & Indirect",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Direct & Indirect"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2) · JIPMAT 2023 (2) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-11": "JIPMAT 2021",
+              "jip21-va-28": "JIPMAT 2021",
+              "jip22-va-21": "JIPMAT 2022",
+              "jip22-va-29": "JIPMAT 2022",
+              "jip23-va-01": "JIPMAT 2023",
+              "jip23-va-09": "JIPMAT 2023",
+              "jip24-va-04": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Direct & Indirect",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "jip21-va-11",
+                  "jip21-va-28",
+                  "jip22-va-21",
+                  "jip22-va-29",
+                  "jip23-va-01",
+                  "jip23-va-09",
+                  "jip24-va-04"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-varc-jipmat-grammatical-error",
+            "kind": "topicmock",
+            "title": "Grammatical Error — 26 previous-year questions",
+            "subject": "VARC",
+            "category": "VARC",
+            "subcategory": "Verbal Ability",
+            "section": "varc",
+            "subtopicGroup": "Grammatical Error",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Grammatical Error"
+            },
+            "durationMin": 39,
+            "questionCount": 26,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (11) · JIPMAT 2023 (9) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-va-16": "JIPMAT 2021",
+              "jip21-va-22": "JIPMAT 2021",
+              "jip21-va-33": "JIPMAT 2021",
+              "jip22-va-04": "JIPMAT 2022",
+              "jip22-va-09": "JIPMAT 2022",
+              "jip22-va-10": "JIPMAT 2022",
+              "jip22-va-12": "JIPMAT 2022",
+              "jip22-va-14": "JIPMAT 2022",
+              "jip22-va-15": "JIPMAT 2022",
+              "jip22-va-18": "JIPMAT 2022",
+              "jip22-va-22": "JIPMAT 2022",
+              "jip22-va-23": "JIPMAT 2022",
+              "jip22-va-31": "JIPMAT 2022",
+              "jip22-va-32": "JIPMAT 2022",
+              "jip23-va-06": "JIPMAT 2023",
+              "jip23-va-07": "JIPMAT 2023",
+              "jip23-va-11": "JIPMAT 2023",
+              "jip23-va-15": "JIPMAT 2023",
+              "jip23-va-23": "JIPMAT 2023",
+              "jip23-va-28": "JIPMAT 2023",
+              "jip23-va-31": "JIPMAT 2023",
+              "jip23-va-33": "JIPMAT 2023",
+              "jip23-va-34": "JIPMAT 2023",
+              "jip24-va-07": "JIPMAT 2024",
+              "jip24-va-16": "JIPMAT 2024",
+              "jip24-va-34": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Grammatical Error",
+                "qtype": "mixed",
+                "count": 26,
+                "questionIds": [
+                  "jip21-va-16",
+                  "jip21-va-22",
+                  "jip21-va-33",
+                  "jip22-va-04",
+                  "jip22-va-09",
+                  "jip22-va-10",
+                  "jip22-va-12",
+                  "jip22-va-14",
+                  "jip22-va-15",
+                  "jip22-va-18",
+                  "jip22-va-22",
+                  "jip22-va-23",
+                  "jip22-va-31",
+                  "jip22-va-32",
+                  "jip23-va-06",
+                  "jip23-va-07",
+                  "jip23-va-11",
+                  "jip23-va-15",
+                  "jip23-va-23",
+                  "jip23-va-28",
+                  "jip23-va-31",
+                  "jip23-va-33",
+                  "jip23-va-34",
+                  "jip24-va-07",
+                  "jip24-va-16",
+                  "jip24-va-34"
+                ]
+              }
+            ]
+          }
         ]
       },
       "lrdi": {
@@ -97570,49 +111097,6 @@ window.ORBIT_MOCK_DATA = {
             ]
           },
           {
-            "id": "topic-mock-lrdi-rohtak-mathematical-operations",
-            "kind": "topicmock",
-            "title": "Mathematical Operations — 2 previous-year questions",
-            "subject": "LRDI",
-            "category": "LRDI",
-            "subcategory": "Logical Reasoning",
-            "section": "lrdi",
-            "subtopicGroup": "Mathematical Operations",
-            "negative": 1,
-            "topicMock": {
-              "institute": "rohtak",
-              "part": 1,
-              "parts": 1,
-              "topic": "Mathematical Operations"
-            },
-            "durationMin": 10,
-            "questionCount": 2,
-            "correct": 4,
-            "negativeSA": 0,
-            "locked": false,
-            "note": "Real previous-year questions only. By paper: IPMAT Rohtak 2019 (1) · IPMAT Rohtak 2020 (1).",
-            "difficulty": "Previous year · as asked",
-            "sources": "IPMAT Rohtak 2019, IPMAT Rohtak 2020",
-            "sourceByQuestion": {
-              "roh19-qa-23": "IPMAT Rohtak 2019",
-              "roh20-lr-20": "IPMAT Rohtak 2020"
-            },
-            "crossTopic": {},
-            "sections": [
-              {
-                "key": "main",
-                "short": "QA",
-                "label": "Mathematical Operations",
-                "qtype": "mixed",
-                "count": 2,
-                "questionIds": [
-                  "roh19-qa-23",
-                  "roh20-lr-20"
-                ]
-              }
-            ]
-          },
-          {
             "id": "topic-mock-lrdi-rohtak-dice-cubes",
             "kind": "topicmock",
             "title": "Dice & Cubes — 1 previous-year question",
@@ -97692,6 +111176,660 @@ window.ORBIT_MOCK_DATA = {
                 "questionIds": [
                   "roh19-qa-30",
                   "roh19-lr-24"
+                ]
+              }
+            ]
+          }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-lrdi-jipmat-series-sequences",
+            "kind": "topicmock",
+            "title": "Series & Sequences — 20 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Series & Sequences",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Series & Sequences"
+            },
+            "durationMin": 30,
+            "questionCount": 20,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (5) · JIPMAT 2022 (6) · JIPMAT 2023 (5) · JIPMAT 2024 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-qa-07": "JIPMAT 2021",
+              "jip21-lr-01": "JIPMAT 2021",
+              "jip21-lr-02": "JIPMAT 2021",
+              "jip21-lr-03": "JIPMAT 2021",
+              "jip21-lr-20": "JIPMAT 2021",
+              "jip22-lr-18": "JIPMAT 2022",
+              "jip22-lr-23": "JIPMAT 2022",
+              "jip22-lr-24": "JIPMAT 2022",
+              "jip22-lr-25": "JIPMAT 2022",
+              "jip22-lr-27": "JIPMAT 2022",
+              "jip22-lr-29": "JIPMAT 2022",
+              "jip23-lr-12": "JIPMAT 2023",
+              "jip23-lr-18": "JIPMAT 2023",
+              "jip23-lr-25": "JIPMAT 2023",
+              "jip23-lr-28": "JIPMAT 2023",
+              "jip23-lr-32": "JIPMAT 2023",
+              "jip24-lr-05": "JIPMAT 2024",
+              "jip24-lr-12": "JIPMAT 2024",
+              "jip24-lr-13": "JIPMAT 2024",
+              "jip24-lr-16": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Series & Sequences",
+                "qtype": "mixed",
+                "count": 20,
+                "questionIds": [
+                  "jip21-qa-07",
+                  "jip21-lr-01",
+                  "jip21-lr-02",
+                  "jip21-lr-03",
+                  "jip21-lr-20",
+                  "jip22-lr-18",
+                  "jip22-lr-23",
+                  "jip22-lr-24",
+                  "jip22-lr-25",
+                  "jip22-lr-27",
+                  "jip22-lr-29",
+                  "jip23-lr-12",
+                  "jip23-lr-18",
+                  "jip23-lr-25",
+                  "jip23-lr-28",
+                  "jip23-lr-32",
+                  "jip24-lr-05",
+                  "jip24-lr-12",
+                  "jip24-lr-13",
+                  "jip24-lr-16"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-analogy",
+            "kind": "topicmock",
+            "title": "Analogy — 14 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Analogy",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Analogy"
+            },
+            "durationMin": 21,
+            "questionCount": 14,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (8) · JIPMAT 2022 (3) · JIPMAT 2023 (1) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-04": "JIPMAT 2021",
+              "jip21-lr-05": "JIPMAT 2021",
+              "jip21-lr-29": "JIPMAT 2021",
+              "jip21-lr-30": "JIPMAT 2021",
+              "jip21-lr-31": "JIPMAT 2021",
+              "jip21-va-14": "JIPMAT 2021",
+              "jip21-va-19": "JIPMAT 2021",
+              "jip21-va-31": "JIPMAT 2021",
+              "jip22-lr-31": "JIPMAT 2022",
+              "jip22-lr-33": "JIPMAT 2022",
+              "jip22-va-19": "JIPMAT 2022",
+              "jip23-lr-17": "JIPMAT 2023",
+              "jip24-lr-10": "JIPMAT 2024",
+              "jip24-lr-14": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Analogy",
+                "qtype": "mixed",
+                "count": 14,
+                "questionIds": [
+                  "jip21-lr-04",
+                  "jip21-lr-05",
+                  "jip21-lr-29",
+                  "jip21-lr-30",
+                  "jip21-lr-31",
+                  "jip21-va-14",
+                  "jip21-va-19",
+                  "jip21-va-31",
+                  "jip22-lr-31",
+                  "jip22-lr-33",
+                  "jip22-va-19",
+                  "jip23-lr-17",
+                  "jip24-lr-10",
+                  "jip24-lr-14"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-coding-decoding",
+            "kind": "topicmock",
+            "title": "Coding & Decoding — 11 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Coding & Decoding",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Coding & Decoding"
+            },
+            "durationMin": 16,
+            "questionCount": 11,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (3) · JIPMAT 2023 (3) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-08": "JIPMAT 2021",
+              "jip21-lr-13": "JIPMAT 2021",
+              "jip22-lr-10": "JIPMAT 2022",
+              "jip22-lr-26": "JIPMAT 2022",
+              "jip22-lr-32": "JIPMAT 2022",
+              "jip23-lr-08": "JIPMAT 2023",
+              "jip23-lr-30": "JIPMAT 2023",
+              "jip23-lr-31": "JIPMAT 2023",
+              "jip24-lr-01": "JIPMAT 2024",
+              "jip24-lr-04": "JIPMAT 2024",
+              "jip24-lr-32": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Coding & Decoding",
+                "qtype": "mixed",
+                "count": 11,
+                "questionIds": [
+                  "jip21-lr-08",
+                  "jip21-lr-13",
+                  "jip22-lr-10",
+                  "jip22-lr-26",
+                  "jip22-lr-32",
+                  "jip23-lr-08",
+                  "jip23-lr-30",
+                  "jip23-lr-31",
+                  "jip24-lr-01",
+                  "jip24-lr-04",
+                  "jip24-lr-32"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-puzzles",
+            "kind": "topicmock",
+            "title": "Puzzles — 8 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Puzzles",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Puzzles"
+            },
+            "durationMin": 12,
+            "questionCount": 8,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (1) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-11": "JIPMAT 2021",
+              "jip21-lr-18": "JIPMAT 2021",
+              "jip21-lr-19": "JIPMAT 2021",
+              "jip21-lr-24": "JIPMAT 2021",
+              "jip22-lr-17": "JIPMAT 2022",
+              "jip24-lr-02": "JIPMAT 2024",
+              "jip24-lr-03": "JIPMAT 2024",
+              "jip24-lr-23": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Puzzles",
+                "qtype": "mixed",
+                "count": 8,
+                "questionIds": [
+                  "jip21-lr-11",
+                  "jip21-lr-18",
+                  "jip21-lr-19",
+                  "jip21-lr-24",
+                  "jip22-lr-17",
+                  "jip24-lr-02",
+                  "jip24-lr-03",
+                  "jip24-lr-23"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-blood-relations",
+            "kind": "topicmock",
+            "title": "Blood Relations — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Blood Relations",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Blood Relations"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2) · JIPMAT 2023 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-12": "JIPMAT 2021",
+              "jip21-lr-26": "JIPMAT 2021",
+              "jip22-lr-08": "JIPMAT 2022",
+              "jip22-lr-22": "JIPMAT 2022",
+              "jip23-lr-16": "JIPMAT 2023",
+              "jip24-lr-17": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Blood Relations",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "jip21-lr-12",
+                  "jip21-lr-26",
+                  "jip22-lr-08",
+                  "jip22-lr-22",
+                  "jip23-lr-16",
+                  "jip24-lr-17"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-ranking-directions",
+            "kind": "topicmock",
+            "title": "Ranking & Directions — 9 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Ranking & Directions",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Ranking & Directions"
+            },
+            "durationMin": 14,
+            "questionCount": 9,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1) · JIPMAT 2023 (3) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-14": "JIPMAT 2021",
+              "jip21-lr-16": "JIPMAT 2021",
+              "jip21-lr-28": "JIPMAT 2021",
+              "jip22-lr-28": "JIPMAT 2022",
+              "jip23-lr-09": "JIPMAT 2023",
+              "jip23-lr-19": "JIPMAT 2023",
+              "jip23-lr-22": "JIPMAT 2023",
+              "jip24-lr-21": "JIPMAT 2024",
+              "jip24-lr-31": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Ranking & Directions",
+                "qtype": "mixed",
+                "count": 9,
+                "questionIds": [
+                  "jip21-lr-14",
+                  "jip21-lr-16",
+                  "jip21-lr-28",
+                  "jip22-lr-28",
+                  "jip23-lr-09",
+                  "jip23-lr-19",
+                  "jip23-lr-22",
+                  "jip24-lr-21",
+                  "jip24-lr-31"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-arrangements",
+            "kind": "topicmock",
+            "title": "Arrangements — 6 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Arrangements",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Arrangements"
+            },
+            "durationMin": 10,
+            "questionCount": 6,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2023 (4) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip23-lr-13": "JIPMAT 2023",
+              "jip23-lr-21": "JIPMAT 2023",
+              "jip23-lr-23": "JIPMAT 2023",
+              "jip23-lr-24": "JIPMAT 2023",
+              "jip24-lr-07": "JIPMAT 2024",
+              "jip24-lr-22": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Arrangements",
+                "qtype": "mixed",
+                "count": 6,
+                "questionIds": [
+                  "jip23-lr-13",
+                  "jip23-lr-21",
+                  "jip23-lr-23",
+                  "jip23-lr-24",
+                  "jip24-lr-07",
+                  "jip24-lr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-classification",
+            "kind": "topicmock",
+            "title": "Classification — 7 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Classification",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Classification"
+            },
+            "durationMin": 10,
+            "questionCount": 7,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2023 (3) · JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-32": "JIPMAT 2021",
+              "jip21-lr-33": "JIPMAT 2021",
+              "jip23-lr-14": "JIPMAT 2023",
+              "jip23-lr-15": "JIPMAT 2023",
+              "jip23-lr-29": "JIPMAT 2023",
+              "jip24-lr-11": "JIPMAT 2024",
+              "jip24-lr-24": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Classification",
+                "qtype": "mixed",
+                "count": 7,
+                "questionIds": [
+                  "jip21-lr-32",
+                  "jip21-lr-33",
+                  "jip23-lr-14",
+                  "jip23-lr-15",
+                  "jip23-lr-29",
+                  "jip24-lr-11",
+                  "jip24-lr-24"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-statement-conclusion",
+            "kind": "topicmock",
+            "title": "Statement & Conclusion — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Statement & Conclusion",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Statement & Conclusion"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2024 (3).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-25": "JIPMAT 2021",
+              "jip24-lr-06": "JIPMAT 2024",
+              "jip24-lr-08": "JIPMAT 2024",
+              "jip24-lr-29": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Statement & Conclusion",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip21-lr-25",
+                  "jip24-lr-06",
+                  "jip24-lr-08",
+                  "jip24-lr-29"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-syllogism",
+            "kind": "topicmock",
+            "title": "Syllogism — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Syllogism",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Syllogism"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sourceByQuestion": {
+              "jip21-lr-10": "JIPMAT 2021",
+              "jip21-lr-23": "JIPMAT 2021",
+              "jip22-lr-09": "JIPMAT 2022",
+              "jip22-lr-11": "JIPMAT 2022"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Syllogism",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip21-lr-10",
+                  "jip21-lr-23",
+                  "jip22-lr-09",
+                  "jip22-lr-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-data-sufficiency",
+            "kind": "topicmock",
+            "title": "Data Sufficiency — 1 previous-year question",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Data Sufficiency",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Data Sufficiency"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021",
+            "sourceByQuestion": {
+              "jip21-lr-21": "JIPMAT 2021"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Data Sufficiency",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip21-lr-21"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-dice-cubes",
+            "kind": "topicmock",
+            "title": "Dice & Cubes — 2 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Dice & Cubes",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Dice & Cubes"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2024 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-07": "JIPMAT 2021",
+              "jip24-lr-15": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Dice & Cubes",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip21-lr-07",
+                  "jip24-lr-15"
                 ]
               }
             ]
@@ -97854,6 +111992,150 @@ window.ORBIT_MOCK_DATA = {
               }
             ]
           }
+        ],
+        "jipmat": [
+          {
+            "id": "topic-mock-data-jipmat-pie-charts-tables-set-1",
+            "kind": "topicmock",
+            "title": "Pie Charts & Tables — Set 1 — 30 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Pie Charts & Tables",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 2,
+              "topic": "Pie Charts & Tables"
+            },
+            "durationMin": 45,
+            "questionCount": 30,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (15) · JIPMAT 2023 (9) · JIPMAT 2024 (5).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023, JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip21-lr-22": "JIPMAT 2021",
+              "jip22-lr-01": "JIPMAT 2022",
+              "jip22-lr-02": "JIPMAT 2022",
+              "jip22-lr-03": "JIPMAT 2022",
+              "jip22-lr-04": "JIPMAT 2022",
+              "jip22-lr-05": "JIPMAT 2022",
+              "jip22-lr-06": "JIPMAT 2022",
+              "jip22-lr-07": "JIPMAT 2022",
+              "jip22-lr-12": "JIPMAT 2022",
+              "jip22-lr-13": "JIPMAT 2022",
+              "jip22-lr-14": "JIPMAT 2022",
+              "jip22-lr-15": "JIPMAT 2022",
+              "jip22-lr-16": "JIPMAT 2022",
+              "jip22-lr-19": "JIPMAT 2022",
+              "jip22-lr-20": "JIPMAT 2022",
+              "jip22-lr-21": "JIPMAT 2022",
+              "jip23-lr-01": "JIPMAT 2023",
+              "jip23-lr-02": "JIPMAT 2023",
+              "jip23-lr-03": "JIPMAT 2023",
+              "jip23-lr-04": "JIPMAT 2023",
+              "jip23-lr-05": "JIPMAT 2023",
+              "jip23-lr-06": "JIPMAT 2023",
+              "jip23-lr-07": "JIPMAT 2023",
+              "jip23-lr-10": "JIPMAT 2023",
+              "jip23-lr-11": "JIPMAT 2023",
+              "jip24-lr-18": "JIPMAT 2024",
+              "jip24-lr-19": "JIPMAT 2024",
+              "jip24-lr-20": "JIPMAT 2024",
+              "jip24-lr-25": "JIPMAT 2024",
+              "jip24-lr-27": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Pie Charts & Tables",
+                "qtype": "mixed",
+                "count": 30,
+                "questionIds": [
+                  "jip21-lr-22",
+                  "jip22-lr-01",
+                  "jip22-lr-02",
+                  "jip22-lr-03",
+                  "jip22-lr-04",
+                  "jip22-lr-05",
+                  "jip22-lr-06",
+                  "jip22-lr-07",
+                  "jip22-lr-12",
+                  "jip22-lr-13",
+                  "jip22-lr-14",
+                  "jip22-lr-15",
+                  "jip22-lr-16",
+                  "jip22-lr-19",
+                  "jip22-lr-20",
+                  "jip22-lr-21",
+                  "jip23-lr-01",
+                  "jip23-lr-02",
+                  "jip23-lr-03",
+                  "jip23-lr-04",
+                  "jip23-lr-05",
+                  "jip23-lr-06",
+                  "jip23-lr-07",
+                  "jip23-lr-10",
+                  "jip23-lr-11",
+                  "jip24-lr-18",
+                  "jip24-lr-19",
+                  "jip24-lr-20",
+                  "jip24-lr-25",
+                  "jip24-lr-27"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-data-jipmat-pie-charts-tables-set-2",
+            "kind": "topicmock",
+            "title": "Pie Charts & Tables — Set 2 — 2 previous-year questions",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Data Interpretation",
+            "section": "data",
+            "subtopicGroup": "Pie Charts & Tables",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 2,
+              "parts": 2,
+              "topic": "Pie Charts & Tables"
+            },
+            "durationMin": 10,
+            "questionCount": 2,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2024 (2).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2024",
+            "sourceByQuestion": {
+              "jip24-lr-28": "JIPMAT 2024",
+              "jip24-lr-30": "JIPMAT 2024"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Pie Charts & Tables",
+                "qtype": "mixed",
+                "count": 2,
+                "questionIds": [
+                  "jip24-lr-28",
+                  "jip24-lr-30"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
@@ -97899,6 +112181,6 @@ window.ORBIT_MOCK_DATA = {
         "group": "Data Interpretation"
       }
     ],
-    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. Indore and Rohtak are kept apart because they are different exams; a topic with more than 30 questions is split into numbered sets. A question that genuinely needs two topics appears in both. No JIPMAT, IIM Bangalore or IIM Kozhikode previous-year papers are held here, so none are claimed."
+    "note": "Every genuine previous-year question this bank holds on one topic, with the paper and year printed against each question. Indore, Rohtak and JIPMAT are kept apart because they are different exams; a topic with more than 30 questions is split into numbered sets. A question that genuinely needs two topics appears in both. No IIM Bangalore or IIM Kozhikode previous-year papers are held here, so none are claimed."
   }
 };

@@ -79,6 +79,10 @@ async function openPaper(d, w, match) {
   const shelf = $all('.mx-cat-tab').find((t) => /^Previous Year Papers/.test(t.textContent.trim()));
   click(shelf);
   await wait(110);
+  // Previous Year is two steps: the tab opens a landing menu, and the real
+  // papers sit behind Full Length Papers.
+  const fullRow = $all('.mx-menu-row').find((r) => /Full Length Papers/.test(r.textContent));
+  if (fullRow) { click(fullRow); await wait(160); }
   const card = $all('.mx-card').find((c) => match.test(c.textContent));
   if (!card) return null;
   click(btnBy(card, /Start paper|Start|Open|Resume/));
@@ -130,7 +134,9 @@ async function openPaper(d, w, match) {
   if (p19) {
     ok('and it is labelled partial in its title', /\(partial\)/.test(p19.title), p19.title);
     ok('and says so in its first note', /PARTIAL PAPER/.test(p19.notes[0]), p19.notes[0].slice(0, 40));
-    ok('and names what was left out', /QA-01 to QA-05/.test(p19.notes.join(' ')));
+    ok('and names what was left out',
+      /What is missing, and why/i.test(p19.notes.join(' ')) &&
+      /boat-and-stream/i.test(p19.notes.join(' ')));
     ok('it carries no figure-dependent items', !Object.keys(DATA3.bank)
       .filter((k) => k.startsWith('roh19-'))
       .some((k) => /diagram|figure shows/i.test(JSON.stringify(DATA3.bank[k]))));
@@ -189,10 +195,23 @@ async function openPaper(d, w, match) {
     tabs.find((t) => /^Previous Year Papers/.test(t.textContent))
       .dispatchEvent(new w4.MouseEvent('click', { bubbles: true }));
     await wait(120);
+    const fullRow = all('.mx-menu-row').find((r) => /Full Length Papers/.test(r.textContent));
+    if (fullRow) { fullRow.dispatchEvent(new w4.MouseEvent('click', { bubbles: true })); await wait(160); }
     const shelfTitles = all('.mx-card')
       .map((c) => (c.querySelector('h3') || {}).textContent || '').filter(Boolean);
-    ok('the Previous Year tab lists all 10 real papers', shelfTitles.length === 10,
+    ok('the Previous Year tab lists all 14 real papers', shelfTitles.length === 14,
       String(shelfTitles.length));
+    // A shelf holding four exams in one flat list is how four real JIPMAT
+    // papers went unread; each exam now gets its own sub-section.
+    const groupHeads = all('.mx-shelf-group .mx-topic-group').map((n) => n.textContent.trim());
+    ok('the shelf is split into IIM Indore, IIM Rohtak and JIPMAT',
+      groupHeads.length === 3 && /IIM Indore/.test(groupHeads[0]) &&
+      /IIM Rohtak/.test(groupHeads[1]) && /JIPMAT/.test(groupHeads[2]),
+      groupHeads.join(' | '));
+    const jipCards = shelfTitles.filter((t) => /JIPMAT/.test(t));
+    ok('and every JIPMAT paper sits under the JIPMAT heading',
+      jipCards.length === 4 && jipCards.some((t) => /JIPMAT 2024/.test(t)),
+      jipCards.join(', '));
     ok('including both Rohtak papers',
       shelfTitles.some((t) => /Rohtak 2019/.test(t)) && shelfTitles.some((t) => /Rohtak 2020/.test(t)),
       shelfTitles.filter((t) => /Rohtak/.test(t)).join(', '));
@@ -210,8 +229,8 @@ async function openPaper(d, w, match) {
     ok('an Indore card still shows its locked sections', /· 40m/.test(indoreLine), indoreLine);
     void body;
   }
-  ok('the Previous Year shelf holds all 10 real papers',
-    DATA4.papers.filter(isPyp).length === 10,
+  ok('the Previous Year shelf holds all 14 real papers',
+    DATA4.papers.filter(isPyp).length === 14,
     String(DATA4.papers.filter(isPyp).length));
   ok('and holds every Rohtak paper that exists',
     DATA4.papers.filter((p) => isPyp(p) && p.patternKey === 'rohtak').length === 2);

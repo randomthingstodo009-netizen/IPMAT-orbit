@@ -283,10 +283,10 @@ def page_mock_tests(mocks, by_section, by_type):
 <table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <h2>IPMAT previous year papers, 2019 to 2026</h2>
-<p>The actual papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year &rarr; Full Length Papers</strong> and kept apart from the pattern mocks. Each runs as a full-length mock with its own sections, timings and marking, and the review screen shows the real key with a worked solution. IIM Indore has published every year from 2019 to 2026; IIM Rohtak published 2019 and 2020 and has published nothing since.</p>
+<p>The actual papers are here too, one per year and named by year, sitting under <strong>Mock &rarr; Previous Year &rarr; Full Length Papers</strong> and kept apart from the pattern mocks. Each runs as a full-length mock with its own sections, timings and marking, and the review screen shows the real key with a worked solution. The shelf is grouped by the exam that set each paper &mdash; <strong>IIM Indore</strong>, <strong>IIM Rohtak</strong> and <strong>JIPMAT</strong> &mdash; so a JIPMAT paper is found under JIPMAT, not buried in a list of Indore ones. IIM Indore has published every year from 2019 to 2026; IIM Rohtak published 2019 and 2020 and has published nothing since; and JIPMAT, set by NTA for IIM Jammu and IIM Bodh Gaya, is here from 2021 to 2024.</p>
 <table><thead><tr><th>Year</th><th>Questions</th><th>Duration</th><th>Sections</th></tr></thead><tbody>{previous_rows}</tbody></table>
 <h2>Previous year questions by topic</h2>
-<p>The same real questions are also pooled by topic under <strong>Mock &rarr; Previous Year &rarr; Topic Wise</strong>: every previous-year question on one topic in one set, with the paper and year printed above each question, so you can see exactly which exam asked it. Indore and Rohtak are kept apart, because they are different exams. A topic with more than thirty questions is split into numbered sets. {topic_totals}</p>
+<p>The same real questions are also pooled by topic under <strong>Mock &rarr; Previous Year &rarr; Topic Wise</strong>: every previous-year question on one topic in one set, with the paper and year printed above each question, so you can see exactly which exam asked it. Indore, Rohtak and JIPMAT are kept apart, because they are different exams. A topic with more than thirty questions is split into numbered sets. {topic_totals}</p>
 <p class="note">The previous year papers are the real papers. The other full mocks on this page are curated pattern practice written to each institute&rsquo;s published blueprint, not official papers. The Indore pattern mocks are held to the standard of the real papers, measured section by section &mdash; anything that could not meet it has been withdrawn rather than left on the shelf. Always confirm the latest notification before exam day.</p>
 <h2>What a paper actually contains</h2>
 <p>From 2021 on, an IPMAT Indore paper here is 90 questions in 120 minutes across three locked 40-minute sections: 15 numeric short answers (including a three-question arrangement set), then 30 quantitative MCQs ending in a data-interpretation caselet, then 45 verbal-ability items (three passages of six, twelve word items, five error-correction, five completion, five typed jumbles). The short-answer section is answered on an on-screen number pad &mdash; no options, no negative marking &mdash; exactly like the real thing, and it is graded Easy to Moderate, because in the real paper it is the easiest of the three sections.</p>
@@ -499,41 +499,49 @@ def page_previous_papers(mocks):
     source_rows = ''.join(
         f'<tr><td>{esc(s["label"])}</td><td><a href="{esc(s["url"])}" rel="nofollow noopener">'
         f'official document</a></td></tr>' for s in mocks['sources'])
-    # One row per distinct exam pattern. Taking the first six papers instead
-    # printed IPMAT Indore four times and omitted JIPMAT and Rohtak entirely —
-    # which the prose below then referred to anyway.
     previous = sorted((p for p in mocks['papers'] if 'previous year' in (p.get('exam') or '').lower()),
                       key=lambda p: p['title'])
     pattern_count = len(mocks['papers']) - len(previous)
-    previous_rows = ''.join(
-        f'<tr><td>{esc(p["title"])}</td><td class="num">{p["questionCount"]}</td>'
-        f'<td class="num">{p["durationMin"]} min</td>'
-        f'<td>{esc(section_list(p))}</td></tr>'
-        for p in previous
-    )
-    # Derived, never written in: which institutes actually have papers, and how
-    # many. This prose used to hard-code "the eight IPMAT Indore papers", which
-    # was wrong the moment a Rohtak paper was added beside them.
+
+    # Papers are grouped under the institute that set them, not listed flat:
+    # eight Indore rows in a row buried the Rohtak pair and left JIPMAT with no
+    # heading at all. The heading is derived from the title ("IPMAT Indore 2019"
+    # -> Indore, "JIPMAT 2022" -> JIPMAT), never written in, so a new paper
+    # cannot land under the wrong heading. The shelf order is the title order,
+    # which puts Indore first, Rohtak second and JIPMAT third.
     def institute_of(paper):
-        return re.split(r'\s+20\d{2}', paper['title'])[0].strip()
+        head = re.split(r'\s+(?:19|20)\d{2}', paper['title'])[0].strip()
+        match = re.match(r'IPMAT\s+(\w+)', head)
+        return match.group(1) if match else head
+
+    def heading_for(paper):
+        # The user asked for "IIM Indore", "IIM Rohtak", "JIPMAT", so use the
+        # institute's own name where the paper belongs to one: the title says
+        # "Indore", but a reader looking for the shelf needs "IIM Indore".
+        name = institute_of(paper)
+        route = next((r for r in (paper.get('routes') or []) if r == 'IIM ' + name), None)
+        return route or name
 
     by_institute = {}
     for paper in previous:
-        by_institute.setdefault(institute_of(paper), []).append(paper)
+        by_institute.setdefault(heading_for(paper), []).append(paper)
+    # Derived, never written in: which institutes actually have papers, and how
+    # many. This prose used to hard-code "the eight IPMAT Indore papers", which
+    # was wrong the moment a Rohtak paper was added beside them.
     parts = []
     for name, papers in by_institute.items():
         years = sorted({y for p in papers for y in re.findall(r'\b(?:19|20)\d{2}\b', p['title'])})
-        span = years[0] if len(years) == 1 else f'{years[0]} to {years[-1]}'
         # "here in full" is false for a declared partial, so count only the
         # complete papers in that clause and name the partials separately.
         complete = [p for p in papers if 'partial' not in p['title'].lower()]
         if complete:
             cyears = sorted({y for p in complete for y in re.findall(r'\b(?:19|20)\d{2}\b', p['title'])})
             if len(complete) == 1:
-                # "the 1 ... papers" is not English.
                 parts.append(f'the {cyears[0]} {name} paper')
             else:
                 parts.append(f'the {len(complete)} {name} papers from {cyears[0]} to {cyears[-1]}')
+        elif years:
+            parts.append(f'a partial {name} paper from {years[0]}')
     previous_note = ' and '.join(parts) if len(parts) <= 2 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
 
     partials = [p['title'] for p in previous if 'partial' in p['title'].lower()]
@@ -545,34 +553,103 @@ def page_previous_papers(mocks):
                           'reproduced and why.')
 
     # A paper that cannot mark every question is worth less than questions x 4.
-    # Say so here as well as on the card, or a reader works out 240 for a paper
-    # worth 228 and concludes the marking is broken.
-    void_note = ''
-    voided_papers = []
-    for p in previous:
-        count, maximum = void_info(mocks, p)
-        if count:
-            voided_papers.append((p, count, maximum))
-    if voided_papers:
-        bits = ', '.join(
-            f'{esc(p["title"])} is out of {maximum} rather than '
-            f'{p["questionCount"] * 4}, because {count} of its questions '
-            f'cannot be scored'
-            for p, count, maximum in voided_papers)
-        void_note = (' <strong>' + bits + '</strong>. Those questions stay in the paper, '
-                     'because they were asked, and each is marked &ldquo;dropped from '
-                     'scoring&rdquo; on the question itself and excluded from the total.')
+    # Say so here as well as on the card, or a reader works out 400 for a paper
+    # worth 376 and concludes the marking is broken.
+    def void_note_for(papers):
+        bits = []
+        for p in papers:
+            count, maximum = void_info(mocks, p)
+            if count:
+                bits.append(f'{esc(p["title"])} is out of {maximum} rather than '
+                            f'{p["questionCount"] * 4}, because {count} of its questions '
+                            f'cannot be scored')
+        if not bits:
+            return ''
+        return (' <strong>' + ', '.join(bits) + '</strong>. Those questions stay in the '
+                'paper, because they were asked, and each is marked &ldquo;dropped from '
+                'scoring&rdquo; on the question itself and excluded from the total.')
+
+    # One block per institute: heading, what is on that shelf, then its rows.
+    group_blocks = []
+    for name, papers in by_institute.items():
+        years = sorted({y for p in papers for y in re.findall(r'\b(?:19|20)\d{2}\b', p['title'])})
+        span = years[0] if len(years) == 1 else f'{years[0]} to {years[-1]}'
+        shelf = (f'{len(papers)} paper' + ('' if len(papers) == 1 else 's')
+                 + f', {span}.')
+        if any('partial' in p['title'].lower() for p in papers):
+            shelf += ' One declares itself partial and says which questions are missing.'
+        rows = ''.join(
+            f'<tr><td>{esc(p["title"])}</td><td class="num">{p["questionCount"]}</td>'
+            f'<td class="num">{p["durationMin"]} min</td>'
+            f'<td>{esc(section_list(p))}</td></tr>'
+            for p in papers)
+        group_blocks.append(
+            f'<h3>{esc(name)}</h3>'
+            f'<p>{esc(shelf)}{void_note_for(papers)}</p>'
+            '<table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th>'
+            f'<th>Sections</th></tr></thead><tbody>{rows}</tbody></table>')
+
+    # What is corrected, stated where a reader will see it. The card notes
+    # describe what is missing; this says what was fixed, because a reader who
+    # sat a paper before the fix deserves to know what changed, and a reader
+    # meeting the JIPMAT paper should know where the paper disagrees with itself
+    # before they conclude their own working is wrong.
+    corrected_bits = []
+    rohtak_fixed = [p for p in previous
+                    if 'rohtak' in (p.get('patternKey') or '').lower()]
+    if rohtak_fixed:
+        corrected_bits.append(
+            '<h3>IIM Rohtak</h3>'
+            '<p>Three faults were found in the Rohtak previous-year papers and are now '
+            'fixed. The notes on each paper used to describe a different paper from the '
+            'one printed: the 2019 card said eight questions were left out for want of a '
+            'figure, and all eight were in fact printed, numbered as the paper numbers '
+            'them. Those notes now state the real omissions and say that this edition '
+            'numbers the questions as it prints them, because the paper&rsquo;s own '
+            'numbering runs over its gaps. In the 2020 paper one void question was '
+            'explained as having no correct option, when the correct value was among '
+            'the four; the reason given now is the true one, that the question does not '
+            'determine the value at all. And one 2019 mixture question carried a working '
+            'that contradicted its own answer; it has been re-set from its own numbers '
+            'and its key checked arithmetically. Both cards also now say that the '
+            'section timings add up to the paper&rsquo;s total but no sectional lock was '
+            'enforced, which the old cards left a reader to infer wrongly.</p>')
+    jipmat_fixed = [p for p in previous if 'jipmat' in (p.get('patternKey') or '').lower()]
+    if jipmat_fixed:
+        corrected_bits.append(
+            '<h3>JIPMAT</h3>'
+            '<p>JIPMAT 2022 is copied from a paper that is not complete in the source. '
+            'Six of its Logical Reasoning questions cannot be reproduced: three sit under '
+            'an activity pie chart, two are number-pattern figures, and one offers four '
+            'Venn diagrams as its four options. They are now marked &ldquo;dropped from '
+            'scoring&rdquo; instead of being left to look answerable, and the total is '
+            'stated as 376 rather than 400. The shaded-balls set in the same section also '
+            'runs off a pie chart, but its six shares are fixed by the paper&rsquo;s own '
+            'keys and ratios, so those shares are stated in the passage rather than '
+            'assumed. And four questions do not hold together as printed &mdash; '
+            'QA-03&rsquo;s List II does not contain the roots of its own List I, QA-16&rsquo;s '
+            'boat figures do not produce its own answers, LR-24 prints &ldquo;9/12&rdquo; '
+            'where its pattern needs a half, and LR-08 keys &ldquo;Uncle&rdquo; for a man '
+            'the same stem makes the brother. Each keeps the paper&rsquo;s key and says in '
+            'its working where the paper contradicts itself, so the reader knows the '
+            'confusion is in the source and not in their method.</p>')
+    corrected = ''
+    if corrected_bits:
+        corrected = ('<h2>What was corrected, and what cannot be reproduced</h2>'
+                     + ''.join(corrected_bits))
+
     previous_table = (
-        '<h2>The papers, year by year</h2>'
-        '<p>Each year sits as its own full-length mock, and no two institutes are the same shape: '
-        'an Indore paper runs 100 questions in 2019, 60 in 2020 and 2021, and 90 from 2022 across '
-        'three locked 40-minute sections, while a Rohtak paper gives the whole 120 minutes for one '
-        'paper with no sectional lock. Each paper keeps its own count, section timings and marking '
-        'rather than being forced into today&rsquo;s pattern.'
-        + partial_note + void_note + '</p>'
-        '<table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th><th>Sections</th></tr></thead>'
-        f'<tbody>{previous_rows}</tbody></table>'
-        '<p><a class="cta" href="../ipmat-mock-tests">Sit a previous year paper</a></p>'
+        '<h2>The papers, institute by institute</h2>'
+        '<p>Each year sits as its own full-length mock, and no two institutes set the '
+        'same shape: an Indore paper runs 100 questions in 2019, 60 in 2020 and 2021, and '
+        '90 from 2022 across three locked 40-minute sections; a Rohtak paper gives the '
+        'whole 120 minutes for one paper with no sectional lock; and JIPMAT runs 100 '
+        'questions in 150 minutes with free movement between its three sections. Each '
+        'paper keeps its own count, timings and marking rather than being forced into '
+        'today&rsquo;s pattern.'
+        + partial_note + '</p>'
+        + corrected + ''.join(group_blocks)
+        + '<p><a class="cta" href="../ipmat-mock-tests">Sit a previous year paper</a></p>'
     ) if previous else ''
     seen_patterns, pattern_papers = set(), []
     for paper in mocks['papers']:
@@ -689,6 +766,16 @@ def wrap_tables(body):
     return body.replace('<table>', '<div class="table-wrap"><table>') \
                .replace('</table>', '</table></div>')
 
+
+# `page_rohtak_years` used to publish the measured difficulty of the five
+# year-labelled Rohtak papers. Those papers were retired: a shelf where three of
+# eight mocks are uncalibrated demos is worse than a shelf of the ones that hold
+# up, and the year-by-year shelf was five papers built to a year's blueprint
+# rather than that year's paper. With the papers gone the function had no rows
+# left and indexed an empty list, so it is removed with them rather than left to
+# crash the build. What the page said that is still true -- that Orbit has no
+# published Rohtak paper after 2020 -- is said on the previous-year page, next to
+# the two Rohtak papers that do exist.
 
 def build(canonical_url):
     """Write every page and return its path, newest build wins.

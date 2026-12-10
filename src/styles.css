@@ -564,6 +564,11 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-topic-group{font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#7c8a70;margin:1.15rem 0 0.1rem;padding-left:0.1rem}
 .mx-topic-group:first-child{margin-top:0}
 .mx-shelf-group .mx-topic-group{margin:0.65rem 0 0.15rem;color:#4d7c0f}
+/* The Previous Year shelf groups its cards by institute. Each group is headed
+   by the institute's name and the years on it, and the chips above the shelf
+   jump to a group rather than filtering, so the whole shelf stays readable. */
+.mx-shelf-group .mx-sub{margin:0 0 0.6rem;font-size:0.8125rem;color:#6b7a60;max-width:60ch}
+.mx-stream-tab.mx-jump{cursor:pointer}
 .mx-card{border:.0625rem solid var(--line);background:#f9fbf2;border-radius:.875rem;padding:1.125rem;display:flex;flex-direction:column;gap:.625rem}
 .mx-card h3{font-size:1.0625rem;line-height:1.35;letter-spacing:-.02em}
 .mx-card-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
@@ -618,6 +623,38 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .mx-passage{border:.0625rem solid var(--line);background:#fbfcf6;border-radius:.75rem;padding:1rem;max-height:28rem;overflow:auto}
 .mx-passage h4{font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#53705a;margin-bottom:.625rem}
 .mx-passage p{font-size:.8125rem;line-height:1.8;white-space:pre-wrap;color:#4d5b45}
+/* A figure the paper prints, drawn from the numbers the question was keyed
+   from. It sits inside the passage panel, so it scrolls with the caselet, and
+   centres itself at every width: on a phone the chart and its key stack, on a
+   laptop they sit side by side. */
+.orbit-figure{margin:0;padding:.25rem 0 .5rem}
+.orbit-figure-art{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem}
+.orbit-figure-svg{display:block;max-width:100%;height:auto;flex:0 1 auto}
+.orbit-figure-legend{list-style:none;margin:0;padding:0;display:grid;gap:.3125rem;font-size:.75rem;line-height:1.5;color:#4d5b45}
+.orbit-figure-legend li{display:flex;align-items:center;gap:.4375rem;white-space:nowrap}
+.orbit-figure-swatch{width:.75rem;height:.75rem;border-radius:.1875rem;flex-shrink:0;border:1px solid #ffffff}
+.orbit-figure-caption{font-size:.6875rem;line-height:1.6;color:#7c8b72;text-align:center;margin-top:.5rem;font-style:italic}
+/* Two number circles carry nine cells each; side by side in the question they
+   would be unreadable on a phone, so the pair stacks below 42rem. */
+.orbit-figure-pair{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start}
+.orbit-figure-pair .orbit-figure{flex:1 1 12rem;min-width:0}
+/* An exhibit that opens a data set. The paper sets these apart from the prose
+   with a ruled box and a heading, and the point of doing it here is the same:
+   a candidate should be able to find the chart again three questions later
+   without hunting through a paragraph. */
+.orbit-figure-exhibit{border:.0625rem solid #dce3cf;border-radius:.625rem;background:#fff;padding:.875rem 1rem 1rem;margin:.75rem 0}
+.orbit-figure-exhibit > .orbit-figure-exhibit-title{font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:#53705a;font-weight:700;margin:0 0 .625rem}
+.orbit-figure-exhibit .orbit-figure-pair{gap:1.25rem}
+.orbit-figure-exhibit .orbit-figure-caption{font-style:normal}
+/* The tables the paper prints. Ruled and right-aligned the way a printed table
+   is, so a row of figures can be read down a column. */
+.orbit-figure-table{border-collapse:collapse;font-size:.75rem;line-height:1.5;color:#3f4d38;width:100%}
+.orbit-figure-table th,.orbit-figure-table td{border:.0625rem solid #d8e0cc;padding:.3125rem .5rem;text-align:right}
+.orbit-figure-table th{background:#f2f6ec;font-weight:700;color:#3f5236;white-space:nowrap}
+.orbit-figure-table .orbit-figure-table-rowhead{text-align:left;white-space:nowrap}
+.orbit-figure-table tbody th{background:#fafcf6;font-weight:600}
+.orbit-figure-table .orbit-figure-table-blank{background:#fbfbf8}
+@media(max-width:42.5rem){.orbit-figure-legend{font-size:.6875rem;justify-content:center;grid-template-columns:1fr 1fr}.orbit-figure-exhibit{padding:.625rem .5rem .75rem}.orbit-figure-table{font-size:.6875rem}.orbit-figure-table th,.orbit-figure-table td{padding:.25rem .3125rem}}
 .mx-question-box{border:.0625rem solid var(--line);background:#fbfcf6;border-radius:.75rem;padding:1.125rem}
 .mx-prompt{font-size:.9375rem;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
 .mx-options{border:0;padding:0;margin:1rem 0 0;display:grid;gap:.5625rem}

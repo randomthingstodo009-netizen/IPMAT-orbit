@@ -127,7 +127,11 @@ LRDI_KEY_WORDS = (
     "miscellaneous", "logical reasoning",
 )
 
-DATA_KEY_WORDS = ("data interpretation",)
+# A bar chart is as much a printed data set as a pie chart, and JIPMAT 2023 and
+# 2024 both file one inside the reasoning section; without this the chart's
+# questions belong to no shelf at all.
+DATA_KEY_WORDS = ("data interpretation", "pie chart", "tabular data",
+                  "bar graph", "bar chart")
 
 NUMBER_KEY_WORDS = ("number system", "number theory", "sets")
 
@@ -268,6 +272,44 @@ KEY_FOLDS = {
     "idiom and phrasal verbs": "idioms and phrases",
     "idioms and phrasal verbs": "idioms and phrases",
     "idiom": "idioms and phrases",
+    # JIPMAT 2021 files a handful of questions with "and" where the Indore and
+    # Rohtak papers use an ampersand. Without these six folds the questions sat
+    # on no shelf at all, and the shelves-only gate said so.
+    "triangles and polygons": "triangles and polygons",
+    "hcf lcm and number properties": "hcf lcm",
+    "profit loss and discount": "profit loss",
+    "mixtures and alligation": "mixtures",
+    "ranking and directions": "ranking",
+    "grammar and usage": "grammar and usage",
+    # A JIPMAT 2021 question that turns a symbol into an operator is filed by its
+    # paper under "Mathematical Operations", which is the same BODMAS work the
+    # Rohtak papers call Simplification. The rules of operation are applied in a
+    # fixed order in both.
+    "mathematical operations": "simplification",
+    # JIPMAT 2021/2022 use these names for skills the shelf already has a home
+    # for. Without the folds the questions existed in the bank and on no shelf,
+    # which is the one thing the topic shelves exist to prevent.
+    "identities": "algebra",            # algebraic identities (a^2 - b^2 and the like)
+    "dice and cubes": "dices and cubes",
+    "dices and cubes": "dices and cubes",
+    "puzzles": "puzzles",
+    "venn diagram": "sets",             # "which diagram shows these three sets"
+    "sets and venn diagrams": "sets",
+    "odd one out": "odd one out",       # classification: pick the term that does not fit
+    "parts of speech": "parts of speech",
+    "active and passive": "active and passive",
+    "direct and indirect": "direct and indirect",
+    "grammatical error": "grammatical error",
+    "subject verb agreement": "grammatical error",   # one faulty word in a sentence
+    "synonym": "synonyms",
+    "antonym": "antonyms",
+    # "Definition" is the papers' name for a word-in-context item: a sentence
+    # with an underlined word and four meanings to choose from. That is
+    # vocabulary, and filing it anywhere else left the question on no shelf at
+    # all -- which is the one thing a shelf must not do.
+    "definition": "vocabulary",
+    "phrases": "idioms and phrases",
+    "figures of speech": "vocabulary",
     # Logical reasoning and data interpretation.
     "arrangement": "arrangements",
     "statements and assumptions": "statement and conclusion",
@@ -402,7 +444,7 @@ GEOMETRY_TOPICS = OrderedDict([
     ("Triangles & Polygons", {
         "blurb": "Angles, sides, congruence, and the median and altitude inside "
                  "them.",
-        "keys": ["geometry", "triangles"],
+        "keys": ["geometry", "triangles", "triangles and polygons"],
     }),
     ("Circles", {
         "blurb": "Chords, tangents, and the angles they make.",
@@ -483,9 +525,11 @@ VARC_TOPICS = OrderedDict([
         "keys": ["reading comprehension", "conversation analysis"],
     }),
     ("Vocabulary", {
-        "blurb": "Synonyms, antonyms, and the word-in-context items where a "
-                 "familiar word is used precisely.",
-        "keys": ["vocabulary", "vocabulary in context", "word usage"],
+        "blurb": "Synonyms, antonyms, one-word substitutions, and the "
+                 "word-in-context items where a familiar word is used "
+                 "precisely.",
+        "keys": ["vocabulary", "vocabulary in context", "word usage",
+                 "one word substitution"],
     }),
     ("Idioms & Phrases", {
         "blurb": "Idioms and phrasal verbs, asked as a meaning or as a fill in "
@@ -502,10 +546,38 @@ VARC_TOPICS = OrderedDict([
                  "it.",
         "keys": ["sentence correction", "error correction"],
     }),
+    # The grammar questions JIPMAT asks by name. They are four different jobs --
+    # name the part of speech, turn active into passive, turn direct into
+    # indirect, and find the faulty part of a sentence -- so they get four
+    # topics rather than one bucket. The last covers agreement too.
+    ("Parts of Speech", {
+        "blurb": "Name the word class, or the preposition or adverb a sentence "
+                 "needs.",
+        "keys": ["parts of speech"],
+    }),
+    ("Active & Passive", {
+        "blurb": "One sentence in the active voice, and the option that says the "
+                 "same thing in the passive.",
+        "keys": ["active and passive"],
+    }),
+    ("Direct & Indirect", {
+        "blurb": "One sentence in direct speech, and the option that reports it.",
+        "keys": ["direct and indirect"],
+    }),
+    ("Grammatical Error", {
+        "blurb": "One sentence, one faulty part, and the correction that fixes "
+                 "it.",
+        "keys": ["grammatical error"],
+    }),
+    ("Synonyms & Antonyms", {
+        "blurb": "One word, and the option closest to it or furthest from it.",
+        "keys": ["synonyms", "antonyms"],
+    }),
     ("Grammar & Usage", {
-        "blurb": "Spelling, connectors, and the grammar the paper asks in a "
-                 "single sentence.",
-        "keys": ["grammar", "spelling"],
+        "blurb": "Spelling, connectors, punctuation, tenses and the grammar a "
+                 "paper asks in a single sentence.",
+        "keys": ["grammar", "spelling", "grammar and usage", "punctuation",
+                 "tenses", "subject verb agreement"],
     }),
     ("Sentence Completion", {
         "blurb": "One sentence, one blank, and the word the sentence needs.",
@@ -572,6 +644,16 @@ LRDI_TOPICS = OrderedDict([
                  "smaller ones.",
         "keys": ["dices and cubes"],
     }),
+    ("Puzzles", {
+        "blurb": "A short set of facts about a group of people, and the one "
+                 "arrangement that satisfies all of them.",
+        "keys": ["puzzles"],
+    }),
+    ("Classification", {
+        "blurb": "Four options, three of a kind: find the term that breaks the "
+                 "rule the other three share.",
+        "keys": ["odd one out"],
+    }),
     ("Mathematical Operations", {
         "blurb": "Questions where a symbol stands for an operator and the "
                  "expression has to be read before it is worked out.",
@@ -595,6 +677,13 @@ DATA_TOPICS = OrderedDict([
     ("Data Interpretation", {
         "blurb": "A table or chart, then the arithmetic questions read off it.",
         "keys": ["data interpretation"],
+    }),
+    # A chart the paper printed and filed inside its reasoning section is still
+    # a data set: the question is read off the figure, which is what puts it on
+    # this shelf rather than in logical reasoning beside the number series.
+    ("Pie Charts & Tables", {
+        "blurb": "One printed chart or table, and the questions read off it.",
+        "keys": ["pie chart", "tabular data", "bar graph", "bar chart"],
     }),
 ])
 
@@ -678,12 +767,14 @@ TOPIC_ORDER = {
     "varc": [
         "Reading Comprehension", "Paragraph Completion",
         "Para Jumbles", "Sentence Correction", "Grammar & Usage",
-        "Sentence Completion", "Vocabulary", "Idioms & Phrases",
-        "Critical Reasoning",
+        "Sentence Completion", "Vocabulary", "Synonyms & Antonyms",
+        "Idioms & Phrases", "Parts of Speech", "Active & Passive",
+        "Direct & Indirect", "Grammatical Error", "Critical Reasoning",
     ],
     "lrdi": [
-        "Series & Sequences", "Analogy", "Coding & Decoding",
+        "Series & Sequences", "Analogy", "Coding & Decoding", "Puzzles",
         "Blood Relations", "Ranking & Directions", "Arrangements",
+        "Classification",
         "Statement & Conclusion", "Syllogism", "Data Sufficiency",
         "Input & Output", "Mathematical Operations", "Dice & Cubes",
         "Logical Reasoning", "Mixed Reasoning",
@@ -773,8 +864,12 @@ UNCLASSIFIED_LABELS = {"arithmetic"}
 COVERAGE = [
     ("IPMAT Indore", "2019–2026", 8),
     ("IPMAT Rohtak", "2019, 2020", 2),
+    ("JIPMAT", "2022", 1),
 ]
-NOT_COVERED = ["JIPMAT", "IIM Bangalore (BBA DBE)", "IIM Kozhikode (BMS)"]
+# Named in a set's note only to say we hold NONE of it. JIPMAT used to be here
+# and now has a paper on the shelf, so leaving it here made every "other"
+# certificate note fail a rule that was still true about the other two.
+NOT_COVERED = ["IIM Bangalore (BBA DBE)", "IIM Kozhikode (BMS)"]
 
 
 PREFIX = "window.ORBIT_MOCK_DATA = "
@@ -885,8 +980,18 @@ SET_SIZE = 30
 
 
 def institute_of(paper):
-    """'indore' or 'rohtak'. The two are never pooled in one set."""
+    """'indore', 'rohtak' or 'jipmat'. The three are never pooled in one set.
+
+    JIPMAT is a different exam from IPMAT, not an IIM you can group with the
+    others: it is set and run separately, it publishes its own papers, and a
+    student preparing for it is not sitting an Indore paper. It used to fall
+    through to 'other' and be shelved under "Other IIMs" beside certificate
+    exams the bank holds nothing from, so every JIPMAT question ever collected
+    was advertised under an institute that did not set it.
+    """
     name = exam_short(paper).lower()
+    if "jipmat" in name:
+        return "jipmat"
     if "rohtak" in name:
         return "rohtak"
     if "indore" in name:
@@ -976,7 +1081,8 @@ def build_sets(data, institute=None, section="arithmetic"):
     return sets
 
 
-INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak", "other": "Other IIMs"}
+INSTITUTE_LABEL = {"indore": "IIM Indore", "rohtak": "IIM Rohtak",
+                   "jipmat": "JIPMAT", "other": "Other IIMs"}
 
 # The stream a section belongs to, so a verbal set is filed as VARC in the
 # runner and its palette and analysis screens say VARC rather than QA.
@@ -1103,10 +1209,10 @@ def apply(data):
                      for k, v in SECTIONS.items()],
         "note": (
             "Every genuine previous-year question this bank holds on one topic, "
-            "with the paper and year printed against each question. Indore and "
-            "Rohtak are kept apart because they are different exams; a topic "
-            "with more than 30 questions is split into numbered sets. A question "
-            "that genuinely needs two topics appears in both. No JIPMAT, IIM "
+            "with the paper and year printed against each question. Indore, "
+            "Rohtak and JIPMAT are kept apart because they are different exams; "
+            "a topic with more than 30 questions is split into numbered sets. A "
+            "question that genuinely needs two topics appears in both. No IIM "
             "Bangalore or IIM Kozhikode previous-year papers are held here, so "
             "none are claimed."
         ),
@@ -1231,6 +1337,10 @@ def verify(data):
                 where[qid] = paper
     for inst, set_obj in all_sets(data):
         tm = set_obj.get("topicMock") or {}
+        if tm.get("institute") not in INSTITUTE_LABEL:
+            problems.append(
+                f"{set_obj['id']}: filed under {tm.get('institute')!r}, which is "
+                f"not one of {sorted(INSTITUTE_LABEL)}")
         for sec in set_obj["sections"]:
             for qid in sec["questionIds"]:
                 if qid not in where:
@@ -1259,6 +1369,12 @@ def verify(data):
     for spec in SECTIONS.values():
         for tspec in spec["topics"].values():
             claimed.update(tspec["keys"])
+    # Institutes whose papers are held. A held institute's questions are
+    # accounted for by the per-topic check below; one we do NOT hold is checked
+    # against its certificate note instead, because the shelf exists only to say
+    # "we hold none of this" and must not be deleted just because the other
+    # institute now has questions.
+    held = {institute_of(p) for p in py_papers}
     for key, rows in by_topic.items():
         # Within a section that HAS a shelf, an unclaimed key means real
         # questions are missing -- the check that caught the compound-interest
@@ -1319,6 +1435,16 @@ def verify(data):
                 got.update(qid for sec in set_obj["sections"]
                            for qid in sec["questionIds"])
         if not got:
+            # A shelf is filed under the institute its questions came from. A
+            # topic that JIPMAT 2022 asked and Indore/Rohtak did not has no In-
+            # or-Rohtak questions to file and no certificate to keep, and
+            # inventing a set for it would be inventing coverage. Report it.
+            topic_insts = {institute_of(where[qid]) for key in spec["keys"]
+                           for _, _, _, qid in by_topic.get(key, []) if qid in where}
+            if topic_insts and topic_insts <= held and not (topic_insts & {"indore", "rohtak"}):
+                print(f"  coverage: {topic} has {len(want_ids)} question(s) "
+                      f"from a paper held with no topic shelf ({sorted(topic_insts)})")
+                continue
             problems.append(f"{topic}: has {len(want_ids)} previous-year "
                             f"questions but no set on any shelf")
             continue

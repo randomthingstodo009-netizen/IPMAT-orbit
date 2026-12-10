@@ -71,6 +71,32 @@ def check_text(where: str, text: str, problems: list) -> None:
         problems.append(f"{where}: markup {hit.group(0)!r} would render literally")
 
 
+from figures import FIGURES, FIGURES_2021, FIGURES_2023, FIGURES_2024  # noqa: E402
+
+
+# Questions where the paper itself prints the same option twice. Reproducing it
+# is the point: a candidate sitting this paper saw four options with two
+# identical, and the copy should show what was shown. Anything not listed here
+# still fails, so this cannot become a hiding place for a typo.
+PRINTED_DUPLICATES = {
+    # JIPMAT 2021 VA-09 asks which word is correctly spelt and offers VOILANCE
+    # as both the third and the fourth option.
+    "jip21-va-09": "the paper prints VOILANCE twice, as options 3 and 4",
+}
+
+
+def declare_printed_duplicates(item):
+    """Carry the decision into the bank, so every later check can see it.
+
+    An item that reproduces a paper's repeated option says so on itself rather
+    than only here. Otherwise the audit -- which reads the bank, not this file --
+    reports it as an authoring fault every time the bank is checked.
+    """
+    if item.get("id") in PRINTED_DUPLICATES:
+        item["printed_duplicate_options"] = PRINTED_DUPLICATES[item["id"]]
+    return item
+
+
 def to_item(raw: dict, section: str, qtype: str) -> dict:
     note = raw.get("note")
     prompt = raw["prompt"]
@@ -100,7 +126,24 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
         item["void"] = True
     if qtype == "mcq":
         item["options"] = raw["options"]
-    return item
+    # A printed figure travels with the question. It is declared in
+    # `pypapers/figures.py`, drawn by `src/figures.js` from the numbers the key
+    # was computed from, and never as a picture: the site ships self-contained,
+    # so a remote image would be the one thing on the page that could rot.
+    # A question may need more than one exhibit -- the 2022 balls set prints a
+    # pie chart *and* the light/dark ratio table beside it -- so the value is a
+    # single figure or a list of them, and the renderer shows them in order.
+    # Each paper keeps its own map, so adding a year means adding a map rather
+    # than editing a shared one.
+    figure = (FIGURES.get(raw["id"]) or FIGURES_2021.get(raw["id"])
+              or FIGURES_2023.get(raw["id"]) or FIGURES_2024.get(raw["id"]))
+    if isinstance(figure, list):
+        item["figures"] = [{"kind": f["kind"], "spec": f["spec"],
+                            "caption": f.get("caption")} for f in figure]
+    elif figure:
+        item["figures"] = {"kind": figure["kind"], "spec": figure["spec"],
+                           "caption": figure.get("caption")}
+    return declare_printed_duplicates(item)
 
 
 def validate(paper_id, items, existing_ids, problems, spec):
@@ -133,7 +176,11 @@ def validate(paper_id, items, existing_ids, problems, spec):
             opts = it["options"]
             if len(opts) != 4:
                 problems.append(f"{qid}: {len(opts)} options, expected 4")
-            elif len({norm(o) for o in opts}) != 4:
+            elif len({norm(o) for o in opts}) != 4 and qid not in PRINTED_DUPLICATES:
+                # A real paper sometimes prints the same option twice, and the
+                # honest thing is to reproduce it and say so. Every such question
+                # is named here, by id, with its reason -- a wildcard would let a
+                # genuine authoring slip through.
                 problems.append(f"{qid}: duplicate options")
             if not isinstance(it.get("answer"), int) or not 0 <= it["answer"] < 4:
                 problems.append(f"{qid}: answer index out of range")

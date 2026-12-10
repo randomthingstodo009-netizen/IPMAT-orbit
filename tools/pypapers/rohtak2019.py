@@ -67,21 +67,24 @@ PAPER = {
         ("varc", "VARC", "Verbal Ability", "mcq", 40, 40),
     ],
     "notes": [
-        "PARTIAL PAPER. 104 of the 120 questions are here. Sixteen are missing "
-        "because the question was set with a picture or a data table that was "
-        "not reproduced, and six more Logical Reasoning items are missing "
-        "because the source does not carry them at all. Nothing has been "
-        "invented to fill a gap.",
-        "Left out, by the paper's own numbering: QA-01 to QA-05 (one shared "
-        "boat-and-stream table), QA-08 and QA-09 (a circle diagram), QA-32 (a "
-        "clock whose stem the source truncated mid-sentence), LR-01 (paper "
-        "folding), LR-08 (mirror image) and LR-21 (Venn diagrams) — ten "
-        "questions that need a picture or a complete stem to be answerable.",
-        "Quantitative Ability 32, Logical Reasoning 32, Verbal Ability 40. The "
-        "source lists 35 Logical Reasoning items where the paper set 40 and "
-        "three of those need figures, so 32 is every one that can be printed.",
-        "+4 correct, −1 wrong on every section. No sectional lock: 120 minutes "
-        "for the whole paper.",
+        "PARTIAL PAPER. 32 of the 40 Quantitative Ability questions and 32 of "
+        "the 40 Logical Reasoning questions are here; the Verbal Ability "
+        "section is complete at 40. Nothing has been invented to fill a gap.",
+        "What is missing, and why. Eight of the forty QA items were never in "
+        "the source at all. Five more (the paper's boat-and-stream set) and two "
+        "geometry items need a table or a figure that survives only as a "
+        "scanned image, and the paper's last QA item is a clock question the "
+        "source cut off mid-sentence. In Logical Reasoning, two items are "
+        "picture questions and six the source does not carry. Every one of the "
+        "24 is a question that cannot be printed as it was set, so it is left "
+        "out rather than reconstructed by eye.",
+        "The questions here are numbered as this edition prints them, not as "
+        "the paper numbered them, because the paper's own numbering runs over "
+        "the 24 gaps. The counts are what matter: 32 + 32 + 40 = 104.",
+        "Section timings shown add up to the paper's 120 minutes, but the 2019 "
+        "paper had no sectional lock. The split is a guide to how long to "
+        "spend, not a rule the clock enforces.",
+        "+4 correct, \u22121 wrong on every section.",
         "IIM Rohtak has not released its papers since 2020.",
     ],
     "blueprint": {
@@ -99,21 +102,21 @@ QA = [
         topic="Mixture & Alligation",
         difficulty="Conceptual",
         prompt=(
-            "A container contains X litres of milk. A thief stole 50 litres of "
+            "A container contains 250 litres of milk. A thief stole 50 litres of "
             "milk and replaced it with the same quantity of water. He repeated "
-            "the same process further two times. And thus, milk in the container "
-            "is only X-122 litres. What is the quantity of water in the final "
-            "mixture?"
+            "the same process a further two times. What is the quantity of "
+            "milk left in the container?"
         ),
         options=["122 Litre", "124 Litre", "128 Litre", "250 Litre"],
-        answer=0,
-        shortcut="What is missing from the milk has become water.",
+        answer=2,
+        shortcut="Milk left is the original reduced by (1 − 50/250) once per "
+                 "round, so cube the fraction and multiply.",
         explanation=(
-            "The container still holds X litres at the end, so whatever is no "
-            "longer milk must be water.\n"
-            "The milk left is given as X − 122, so exactly 122 litres of it have "
-            "been replaced.\n"
-            "That is the water in the final mixture: 122 litres."
+            "Each round removes a quarter of whatever milk is still there, so "
+            "three rounds leave 250 × (4/5)³ = 250 × 64/125 = 128 litres.\n"
+            "The trap is 122, which is the WATER left (250 − 128) rather than "
+            "the milk. The question asks what is left of the milk, which is "
+            "128 litres."
         ),
     ),
     dict(

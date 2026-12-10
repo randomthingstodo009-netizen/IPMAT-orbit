@@ -169,6 +169,55 @@ window.initOrbitMocks = function (deps) {
     return /previous year/i.test(paper.exam || '');
   }
 
+  // Which exam set a previous-year paper, and what to call that exam. Read off
+  // patternKey, which the paper itself declares, rather than off the title: a
+  // title is prose that can be reworded, and a shelf that sorted on it would
+  // quietly drop a paper into the wrong group the day somebody renames one.
+  const PREVIOUS_EXAMS = [
+    { key: 'indore', name: 'IIM Indore',
+      note: 'the paper IPMAT Indore set that year' },
+    { key: 'rohtak', name: 'IIM Rohtak',
+      note: 'the paper IPMAT Rohtak set that year' },
+    { key: 'jipmat', name: 'JIPMAT',
+      note: 'set by NTA for IIM Jammu and IIM Bodh Gaya' }
+  ];
+
+  // The papers on the Previous Year shelf, grouped by exam, in the order a
+  // student looks for them, newest year first inside each group. An exam this
+  // list does not name still gets a group, headed by its own pattern key, so a
+  // newly added paper can never become invisible again.
+  function previousByInstitute(papers) {
+    const groups = [];
+    const order = PREVIOUS_EXAMS.map(e => e.key);
+    const keys = [...new Set(papers.map(p => p.patternKey || 'other'))]
+      .sort((a, b) => {
+        const ia = order.indexOf(a), ib = order.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+      });
+    keys.forEach(key => {
+      const own = papers.filter(p => (p.patternKey || 'other') === key)
+        .sort((a, b) => b.title.localeCompare(a.title));
+      if (!own.length) return;
+      const meta = PREVIOUS_EXAMS.find(e => e.key === key);
+      groups.push({
+        key,
+        name: meta ? meta.name : key,
+        note: meta ? meta.note : 'a real paper',
+        papers: own
+      });
+    });
+    return groups;
+  }
+
+  // "2019 to 2026", or the single year when there is one. Read from the titles,
+  // so the range cannot drift from the papers beneath it.
+  function yearSpan(papers) {
+    const years = [...new Set(papers.flatMap(p =>
+      String(p.title || '').match(/\b(?:19|20)\d{2}\b/g) || []))].sort();
+    if (!years.length) return 'undated';
+    return years.length === 1 ? years[0] : years[0] + ' to ' + years[years.length - 1];
+  }
+
   // A practice set, converted into the shape the exam engine already runs.
   // Nothing about the questions changes: same ids, same bank entries.
   function practiceAsPaper(set) {
@@ -580,8 +629,13 @@ window.initOrbitMocks = function (deps) {
   // Topic Wise: pick an institute, then a topic. Indore and Rohtak are separate
   // on purpose -- they are different exams, and pooling them would let a
   // student mistake one for the other.
-  const INSTITUTE_ORDER = ['indore', 'rohtak'];
-  const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak' };
+  // The order the shelves are offered in, and how each is named. JIPMAT is its
+  // own exam rather than an IIM shelf: it is set and run separately and its
+  // questions should never sit under an Indore card. Leaving it out of this list
+  // meant its sixteen data questions were stored, reachable by no row at all.
+  const INSTITUTE_ORDER = ['indore', 'rohtak', 'jipmat'];
+  const INSTITUTE_NAME = { indore: 'IIM Indore', rohtak: 'IIM Rohtak',
+                           jipmat: 'JIPMAT' };
 
   // A shelf this large reads better in groups. The keys are the topic names the
   // generator writes, and every topic on a grouped shelf appears here -- a probe
@@ -699,8 +753,8 @@ window.initOrbitMocks = function (deps) {
     // Step 2: which institute. Indore and Rohtak are never pooled.
     if (!institute || !setsFor(section, institute).length) {
       setHeader('MOCK / PREVIOUS YEAR / TOPIC WISE',
-        sectionLabel + ' — pick an institute',
-        'Indore and Rohtak are different exams, so they are kept apart.');
+        sectionLabel + ' — pick an exam',
+        'Indore, Rohtak and JIPMAT are different exams, so they are kept apart.');
       menu(available.map(key => {
         const sets = setsFor(section, key);
         return {
@@ -838,7 +892,7 @@ window.initOrbitMocks = function (deps) {
         : curCat === 'previous' ? 'IPMAT previous year papers'
         : 'Full-length mock library',
       curCat === 'section' ? 'One section, one stream, one block — exactly like sitting a real exam section. Pick the section, then the block, then a paper.'
-        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: IIM Indore 2019 to 2026, and IIM Rohtak 2019 and 2020, every year either institute has published. Nothing on this shelf is a pattern mock.'
+        : curCat === 'previous' ? 'The actual papers, each sitting as a full-length mock with its own sections, timings and marking: 8 IIM Indore papers from 2019 to 2026, 2 IIM Rohtak papers from 2019 and 2020, and 4 JIPMAT papers from 2021 to 2024 — every year any of the three exams has published. Nothing on this shelf is a pattern mock.'
         : 'Pattern mocks written to each exam’s published blueprint, plus the real IPMAT Indore papers under Previous Year. Fixed blueprints, multi-step questions, no random easy-template sampling.');
     body.replaceChildren();
 
@@ -1072,17 +1126,20 @@ window.initOrbitMocks = function (deps) {
       // reasonably concludes the rest are missing, when in fact IIM Rohtak has
       // not published a paper since 2020.
       if (curCat === 'prev-full') {
-        const count = (inst) => items.filter(p => new RegExp(inst, 'i').test(p.title)).length;
-        const rohtak = count('Rohtak');
-        const indore = count('Indore');
+        // Every count and every year range here is read off the papers on the
+        // shelf. The sentence used to name Indore and Rohtak only, which is how
+        // four real JIPMAT papers came to be sitting on a shelf whose own
+        // summary did not mention them: a student looking for JIPMAT 2024 read
+        // the note, did not see it, and concluded it was not there.
+        const byInst = previousByInstitute(items);
+        const named = byInst.map(g => g.papers.length + ' ' + g.name +
+          (g.papers.length === 1 ? ' paper' : ' papers') + ' (' + yearSpan(g.papers) + ')');
         const note = h('p', 'mx-prev-coverage');
         note.append(h('strong', '', 'What is here: '));
-        note.append(document.createTextNode(
-          indore + ' IIM Indore papers (2019–2026) and ' + rohtak +
-          ' IIM Rohtak papers (2019 and 2020). IIM Rohtak has not released a ' +
-          'paper since 2020, so later Rohtak material on this site is pattern ' +
-          'practice written to the published blueprint, labelled as such — not ' +
-          'a past paper.'));
+        note.append(document.createTextNode(named.join(', ') + '. IIM Rohtak has ' +
+          'not released a paper since 2020, so later Rohtak material on this ' +
+          'site is pattern practice written to the published blueprint, ' +
+          'labelled as such — not a past paper.'));
         body.append(note);
       }
       else if (curCat === 'indore') items = mockPapers.filter(p => p.patternKey === 'indore');
@@ -1091,7 +1148,28 @@ window.initOrbitMocks = function (deps) {
       else if (curCat === 'iimb-ug') items = mockPapers.filter(p => p.patternKey === 'iimb-ug');
       else if (curCat === 'other') items = mockPapers.filter(p => p.patternKey !== 'indore' && p.patternKey !== 'rohtak' && p.patternKey !== 'jipmat' && p.patternKey !== 'iimb-ug');
 
-      items.forEach(paper => {
+      // A shelf holding four exams in one column is one long ribbon of cards,
+      // and a student cannot tell where Indore ends and JIPMAT begins -- which
+      // is exactly how JIPMAT 2024 went unread on the shelf beside it. On the
+      // Previous Year shelf the cards are grouped by the exam that set them,
+      // each group headed by the institute's own name and the years on it.
+      const groups = curCat === 'prev-full' ? previousByInstitute(items) : null;
+      if (groups) {
+        const shelfNav = h('div', 'mx-topic-nav');
+        const row = h('div', 'mx-stream-tabs');
+        row.append(h('span', 'mx-tab-label', 'Institute:'));
+        groups.forEach(g => {
+          const chip = btn(g.name + ' (' + g.papers.length + ')', 'mx-stream-tab mx-jump',
+            () => {
+              const target = document.getElementById('prev-group-' + g.key);
+              if (target) target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            });
+          row.append(chip);
+        });
+        shelfNav.append(row);
+        body.append(shelfNav);
+      }
+      function paperCard(paper) {
         const pat = patternFor(paper);
         const card = h('article', 'mx-card');
         const top = h('div', 'mx-card-top');
@@ -1134,8 +1212,25 @@ window.initOrbitMocks = function (deps) {
         const last = getAttempts().find(a => a.paperId === paper.id);
         if (last) actions.append(btn('Review last result', 'secondary-button', () => renderResult(last, paper)));
         card.append(actions);
-        grid.append(card);
-      });
+        return card;
+      }
+
+      if (groups) {
+        groups.forEach(group => {
+          const head = h('div', 'mx-shelf-group');
+          head.id = 'prev-group-' + group.key;
+          head.append(h('p', 'mx-topic-group', group.name));
+          head.append(h('p', 'mx-group-sub', group.papers.length +
+            (group.papers.length === 1 ? ' paper' : ' papers') + ', ' +
+            yearSpan(group.papers) + ' — ' + group.note));
+          body.append(head);
+          const groupGrid = h('div', 'mx-grid');
+          group.papers.forEach(p => groupGrid.append(paperCard(p)));
+          body.append(groupGrid);
+        });
+      } else {
+        items.forEach(paper => grid.append(paperCard(paper)));
+      }
     }
 
     body.append(grid);
@@ -1532,8 +1627,87 @@ window.initOrbitMocks = function (deps) {
   // Interpretation" whatever order came in, so the topic decides -- the paper's
   // own prefix is not reliable, because the 2026 paper files its caselets as
   // "Data Interpretation — ..." while the older ones use the bare label.
+  /* Does the runner show the passage panel beside the question, or collapse it?
+   *
+   * Below 62.5rem the exam grid is one column and a passage sits above the
+   * question with a Show/Hide toggle, so a chart inside it can be off screen
+   * while the question is on. Above that width the two panes are side by side
+   * and the chart is always in view. This reads the same breakpoint as the
+   * stylesheet, so the two cannot drift.
+   */
+  function isNarrowRunner() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(max-width:62.5rem)').matches);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isDataPassage(q) {
     return /^data interpretation/i.test(String((q && q.topic) || ''));
+  }
+
+  /* A figure the paper printed.
+   *
+   * The bank carries it as {kind, spec, caption} and `src/figures.js` draws it,
+   * so nothing here knows what a pie chart looks like. Two cases exist:
+   *
+   *   - a question's own figure, which sits above the stem and is what the
+   *     question is about (the two number circles);
+   *   - a caselet's figure, which belongs with the passage it introduces (the
+   *     activity chart), because the passage is where the student reads the
+   *     table or chart the four questions hang off.
+   *
+   * A question with no figure, or with one whose kind this build does not know,
+   * renders exactly as it did before: no empty box, no placeholder.
+   */
+  // Which figure kinds the paper prints as a data exhibit -- a chart or a table
+  // that a student reads before the questions -- rather than as part of the
+  // question itself, like a number ring.
+  const EXHIBIT_KINDS = { 'pie-chart': true, 'data-table': true,
+                          'venn-sets': true };
+  function hasExhibit(figures) {
+    if (!figures) return false;
+    return (Array.isArray(figures) ? figures : [figures])
+      .some(f => f && EXHIBIT_KINDS[f.kind]);
+  }
+
+  function appendFigures(figures, container, variant) {
+    if (!figures) return false;
+    const list = Array.isArray(figures) ? figures : [figures];
+    const drawn = [];
+    for (const f of list) {
+      if (!f || !window.ORBIT_FIGURES) continue;
+      const node = window.ORBIT_FIGURES.render(f.kind, f.spec, f.caption);
+      if (node) drawn.push(node);
+    }
+    if (!drawn.length) return false;
+    const wrap = h('div', 'orbit-figure-pair' + (variant === 'passage' ? ' orbit-figure-in-passage' : ''));
+    drawn.forEach(node => wrap.append(node));
+    // A passage's exhibits sit in a ruled box with a heading, the way a printed
+    // paper sets a chart off from the prose beside it, so a candidate can find
+    // the chart again three questions later. A question's own figure needs no
+    // box: it is already inside the question and there is nothing to separate
+    // it from.
+    if (variant !== 'passage' && variant !== 'exhibit') {
+      container.append(wrap);
+      return true;
+    }
+    const box = h('section', 'orbit-figure-exhibit');
+    box.append(h('p', 'orbit-figure-exhibit-title', 'Figure on the paper'));
+    box.append(wrap);
+    // Above the passage text when the passage is only the caselet's prose, below
+    // it when the panel is a real reading passage; a data set's chart belongs
+    // with its first line.
+    if (variant === 'exhibit') {
+      container.append(box);
+      return true;
+    }
+    const heading = container.querySelector('.mx-passage-header');
+    const after = heading && heading.nextSibling;
+    if (after) container.insertBefore(box, after);
+    else container.append(box);
+    return true;
   }
 
   function renderPassage(passageText, container, isReview, kind) {
@@ -1883,6 +2057,13 @@ window.initOrbitMocks = function (deps) {
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
       renderPassage(item.q.passage, pass, false, isDataPassage(item.q) ? 'data' : 'text');
+      // A caselet's chart is read with the caselet, not with the question: on a
+      // wide screen the two panes sit side by side and the student needs both
+      // at once, and inside the panel the chart inherits the panel's zoom and
+      // split controls. On a narrow screen the panel collapses above the
+      // question, so the chart goes with the question instead (below) -- once,
+      // never in both places.
+      if (!isNarrowRunner()) appendFigures(item.q.figures, pass, 'passage');
       area.append(pass);
     }
     const qbox = h('section', 'mx-question-box');
@@ -1913,6 +2094,18 @@ window.initOrbitMocks = function (deps) {
         meta.append(h('span', 'question-void', 'dropped from scoring'));
       }
       qbox.append(meta);
+    }
+    // A figure is drawn in the passage panel when the student can see that
+    // panel. On a phone the runner collapses it -- the passage has its own
+    // toggle so the question gets the screen -- and a data set whose chart is
+    // hidden behind a toggle is a question with no chart. So the figure follows
+    // the passage when there is one, and is otherwise drawn with the question.
+    if (!item.q.passage) {
+      // A chart or a table is a data exhibit and is boxed and titled, the way
+      // the paper sets one off; a puzzle figure is part of the question itself.
+      appendFigures(item.q.figures, qbox, hasExhibit(item.q.figures) ? 'exhibit' : 'question');
+    } else if (isNarrowRunner()) {
+      appendFigures(item.q.figures, qbox, 'passage');
     }
     qbox.append(h('p', 'mx-prompt', item.q.prompt));
     if (item.q.qtype === 'sa' || item.q.qtype === 'pj') {
@@ -2692,6 +2885,7 @@ window.initOrbitMocks = function (deps) {
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
         renderPassage(item.q.passage, passCard, true, isDataPassage(item.q) ? 'data' : 'text');
+        if (!isNarrowRunner()) appendFigures(item.q.figures, passCard, 'passage');
         revScroll.append(passCard);
       }
 
@@ -2701,6 +2895,14 @@ window.initOrbitMocks = function (deps) {
       const revSource = paper && paper.sourceByQuestion
         ? paper.sourceByQuestion[item.id] : null;
       if (revSource) qBox.append(h('p', 'question-source', revSource));
+      // The figure is part of the question, not a decoration on the solution: a
+      // student reviewing why they got it wrong needs it in front of them before
+      // they read the working.
+      if (!item.q.passage) {
+        appendFigures(item.q.figures, qBox, hasExhibit(item.q.figures) ? 'exhibit' : 'question');
+      } else if (isNarrowRunner()) {
+        appendFigures(item.q.figures, qBox, 'passage');
+      }
       qBox.append(h('p', 'mx-rev-prompt', item.q.prompt));
       revScroll.append(qBox);
 

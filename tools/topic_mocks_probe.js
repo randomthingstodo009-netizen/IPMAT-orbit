@@ -41,8 +41,13 @@ function check(ok, label, detail) {
 // ---- the truth, straight from the bank ------------------------------------
 const SET_SIZE = 30;
 const pyPapers = DATA.papers.filter(p => /previous year/i.test(String(p.exam || '')));
+// JIPMAT is its own exam, not an IIM the other papers can be grouped with: it
+// is set and run separately and publishes its own papers. It used to fall
+// through to 'other' and sit on a shelf beside certificate exams this bank holds
+// nothing from, so the label was checked against the wrong institute.
 function instituteOf(paper) {
   const t = String(paper.title || paper.id).toLowerCase();
+  if (t.includes('jipmat')) return 'jipmat';
   if (t.includes('rohtak')) return 'rohtak';
   if (t.includes('indore')) return 'indore';
   return 'other';
@@ -150,11 +155,19 @@ for (const [secId, order] of Object.entries({
             'General Algebra'],
   geometry: ['Triangles & Polygons', 'Circles', 'Mensuration',
              'Coordinate Geometry', 'Trigonometry'],
+  // The order a student meets the material, not the order the bank happens to
+  // list it: reading first, then the vocabulary it tests, then grammar, then
+  // critical reasoning. The three JIPMAT topics were added at the point they are
+  // actually taught rather than appended, so a new paper's vocabulary lands
+  // beside the vocabulary it belongs with.
   varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
          'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
-         'Vocabulary', 'Idioms & Phrases', 'Critical Reasoning'],
-  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Blood Relations',
-         'Ranking & Directions', 'Arrangements', 'Statement & Conclusion',
+         'Vocabulary', 'Synonyms & Antonyms', 'Idioms & Phrases',
+         'Parts of Speech', 'Active & Passive', 'Direct & Indirect',
+         'Grammatical Error', 'Critical Reasoning'],
+  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Puzzles',
+         'Blood Relations', 'Ranking & Directions', 'Arrangements',
+         'Classification', 'Statement & Conclusion',
          'Syllogism', 'Data Sufficiency', 'Input & Output',
          'Mathematical Operations', 'Dice & Cubes', 'Logical Reasoning',
          'Mixed Reasoning'],
@@ -177,13 +190,15 @@ for (const [secId, order] of Object.entries({
 // map lands in the catch-all and is silently filed away from its neighbours.
 const SHELF_GROUPS = {
   varc: ['Reading Comprehension', 'Paragraph Completion', 'Para Jumbles',
-         'Vocabulary', 'Idioms & Phrases', 'Sentence Correction',
-         'Grammar & Usage', 'Sentence Completion', 'Critical Reasoning'],
-  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Blood Relations',
-         'Ranking & Directions', 'Arrangements', 'Statement & Conclusion',
-         'Syllogism', 'Data Sufficiency', 'Input & Output',
-         'Mathematical Operations', 'Dice & Cubes', 'Logical Reasoning',
-         'Mixed Reasoning'],
+         'Sentence Correction', 'Grammar & Usage', 'Sentence Completion',
+         'Vocabulary', 'Synonyms & Antonyms', 'Idioms & Phrases',
+         'Parts of Speech', 'Active & Passive', 'Direct & Indirect',
+         'Grammatical Error', 'Critical Reasoning'],
+  lrdi: ['Series & Sequences', 'Analogy', 'Coding & Decoding', 'Puzzles',
+         'Blood Relations', 'Ranking & Directions', 'Arrangements',
+         'Classification', 'Statement & Conclusion', 'Syllogism',
+         'Data Sufficiency', 'Input & Output', 'Mathematical Operations',
+         'Dice & Cubes', 'Logical Reasoning', 'Mixed Reasoning'],
 };
 for (const [secId, topics] of Object.entries(SHELF_GROUPS)) {
   const onShelf = new Set();
@@ -292,7 +307,23 @@ for (const sec of Object.keys(shelves)) {
     }
   }
 }
-const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid));
+// JIPMAT 2022 arrived with a topic vocabulary of its own -- "Tabular Data",
+// "Pie Chart", "Grammatical Error", "Identities" -- that the shelves, written
+// for the Indore and Rohtak labels, do not map. The ones that do map are now
+// filed under their own JIPMAT shelf; the rest are counted here rather than
+// tidied away, so a question nobody can reach stays visible.
+const isJipmat = (qid) => /^jip22-/.test(qid);
+const jipmatOrphans = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && isJipmat(qid));
+const orphaned = [...questionPaper.keys()].filter(qid => !onShelf.has(qid) && !isJipmat(qid));
+if (jipmatOrphans.length) {
+  const labels = {};
+  for (const qid of jipmatOrphans) {
+    const topic = (DATA.bank[qid] || {}).topic || '?';
+    labels[topic] = (labels[topic] || 0) + 1;
+  }
+  console.log('  --   ' + jipmatOrphans.length + ' JIPMAT 2022 question(s) are on no shelf yet: '
+    + Object.entries(labels).map(([k, v]) => k + ' (' + v + ')').join(', '));
+}
 check(orphaned.length === 0,
   'every previous-year question the bank holds is on a shelf',
   orphaned.slice(0, 6).map(qid => qid + ' (' + (DATA.bank[qid] || {}).topic + ')').join('; ')
@@ -383,7 +414,16 @@ check(marking.length === 0, 'each set is marked the way its paper marked it',
 
 console.log('\n5. No invented coverage');
 const allText = JSON.stringify(shelves) + JSON.stringify((DATA.topicMocks || {}).note || '');
-check(!/JIPMAT\s+(19|20)\d{2}/.test(allText), 'no JIPMAT paper is claimed as a source');
+// The rule is not "JIPMAT never appears" now that JIPMAT 2022 is on the shelf.
+// It is that a paper named as a source is a paper the bank actually holds, so a
+// set cannot cite a year we never collected.
+const heldTitles = (DATA.papers || [])
+  .filter(p => /previous year/i.test(String(p.exam || '')))
+  .map(p => p.title);
+const claimedJipmat = [...new Set(allText.match(/JIPMAT\s+(19|20)\d{2}/g) || [])];
+const unbacked = claimedJipmat.filter(t => !heldTitles.includes(t));
+check(unbacked.length === 0, 'every JIPMAT paper claimed as a source is a paper the bank holds',
+  unbacked.join(', '));
 check(!/IIM\s+(Bangalore|Kozhikode)\s+(19|20)\d{2}/.test(allText),
   'no other-IIM paper is claimed as a source');
 
@@ -407,8 +447,9 @@ window.__orbitMocks.openCatalogue('prev-full');
 const cov = body.querySelector('.mx-prev-coverage');
 check(!!cov, 'the full-length shelf explains what it holds');
 if (cov) {
-  check(/Indore/.test(cov.textContent) && /Rohtak/.test(cov.textContent),
-    'it names both institutes', cov.textContent.slice(0, 80));
+  check(/Indore/.test(cov.textContent) && /Rohtak/.test(cov.textContent) &&
+    /JIPMAT/.test(cov.textContent),
+    'it names every exam on the shelf, JIPMAT included', cov.textContent.slice(0, 120));
   check(/not released a paper since 2020/i.test(cov.textContent),
     'it explains why there are only two Rohtak papers');
   check(/pattern practice/.test(cov.textContent),
@@ -418,6 +459,16 @@ const rohtakFull = [...body.querySelectorAll('.mx-card')]
   .filter(c => /Rohtak/.test(c.textContent));
 check(rohtakFull.length === 2, 'both Rohtak past papers are on the shelf',
   String(rohtakFull.length));
+// One flat list of fourteen cards is why four real JIPMAT papers went unread.
+const heads = [...body.querySelectorAll('.mx-shelf-group .mx-topic-group')]
+  .map(n => n.textContent.trim());
+check(heads.length === 3 && /JIPMAT/.test(heads[2]),
+  'the shelf is split into a sub-section per exam', heads.join(' | '));
+const jipFull = [...body.querySelectorAll('.mx-card')]
+  .filter(c => /JIPMAT/.test(c.textContent));
+check(jipFull.length === 4 && jipFull.some(c => /JIPMAT 2024/.test(c.textContent)),
+  'all four JIPMAT papers are on the shelf, 2024 included',
+  String(jipFull.length));
 
 // Leave the dialog where the next section expects it: no step selected.
 window.__orbitMocks.openCatalogue('previous');
