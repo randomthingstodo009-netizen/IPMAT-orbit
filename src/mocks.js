@@ -1676,8 +1676,8 @@ window.initOrbitMocks = function (deps) {
   // Which figure kinds the paper prints as a data exhibit -- a chart or a table
   // that a student reads before the questions -- rather than as part of the
   // question itself, like a number ring.
-  const EXHIBIT_KINDS = { 'pie-chart': true, 'data-table': true,
-                          'venn-sets': true };
+  const EXHIBIT_KINDS = { 'pie-chart': true, 'bar-chart': true,
+                          'data-table': true, 'venn-sets': true };
   function hasExhibit(figures) {
     if (!figures) return false;
     return (Array.isArray(figures) ? figures : [figures])

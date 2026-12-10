@@ -400,6 +400,15 @@ jobs:
       - name: Figures in the JIPMAT paper agree with their own answer keys
         run: python3 tools/verify_figures.py
 
+      # verify_figures.py checks the numbers behind a drawing; this checks the
+      # drawing. It renders every figure in the bank and reads the SVG back --
+      # that every chart carries the right unit (a pie of degrees must not print
+      # a per-cent sign), that no label is clipped by the frame, that a bar chart
+      # is proportional to its own numbers, and that a chart the paper prints as
+      # bars is not shipped as a bare table.
+      - name: Every figure renders, and says what its numbers say
+        run: node tools/figure_render_probe.js
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts
