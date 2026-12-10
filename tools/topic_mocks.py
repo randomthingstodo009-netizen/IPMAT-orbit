@@ -299,6 +299,13 @@ KEY_FOLDS = {
     "subject verb agreement": "grammatical error",   # one faulty word in a sentence
     "synonym": "synonyms",
     "antonym": "antonyms",
+    # "Definition" is the papers' name for a word-in-context item: a sentence
+    # with an underlined word and four meanings to choose from. That is
+    # vocabulary, and filing it anywhere else left the question on no shelf at
+    # all -- which is the one thing a shelf must not do.
+    "definition": "vocabulary",
+    "phrases": "idioms and phrases",
+    "figures of speech": "vocabulary",
     # Logical reasoning and data interpretation.
     "arrangement": "arrangements",
     "statements and assumptions": "statement and conclusion",

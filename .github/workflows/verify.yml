@@ -366,6 +366,14 @@ jobs:
       - name: JIPMAT 2021 is on the shelf, keyed, and scores correctly
         run: node tools/jipmat2021_probe.js
 
+      # The third JIPMAT paper, and the first that prints data. Its probe checks
+      # that every exhibit -- the students table, the brand chart, the toll
+      # table, the numbered chain, the matching table and the polynomial graph --
+      # travels with every question that reads it, and that the three questions
+      # it cannot score are named and excluded from the maximum.
+      - name: JIPMAT 2023 is on the shelf, charted, and scores correctly
+        run: node tools/jipmat2023_probe.js
+
       # The JIPMAT paper is the one paper whose questions depend on pictures:
       # an activity chart behind LR-19 to LR-21 and two number circles. A wrong
       # drawing is invisible to every other gate - the chart still looks like a

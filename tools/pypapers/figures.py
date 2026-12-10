@@ -281,3 +281,164 @@ def answer_check():
         ("jip22-lr-20", 28, of_total(100 - share["Toy making"])),
         ("jip22-lr-21", 10, of_total(share["Flower making"])),
     ]
+
+
+# --------------------------------------------------------------------------- #
+# JIPMAT 2023
+# --------------------------------------------------------------------------- #
+
+# The students-and-subjects table behind Q34-Q37. The paper prints percentages,
+# with each subject's maximum of 120 in the column head.
+STUDENTS_SPEC = {
+    "columns": ["Students", "Physics (120)", "Biology (120)", "Maths (120)",
+                "Geology (120)", "Economics (120)", "English (120)"],
+    "rows": [
+        ["A", 70, 75, 70, 65, 60, 70],
+        ["B", 80, 70, 75, 60, 50, 75],
+        ["C", 75, 72, 71, 70, 60, 65],
+        ["D", 60, 70, 65, 55, 60, 70],
+        ["E", 70, 75, 65, 50, 55, 60],
+        ["F", 65, 70, 60, 65, 50, 60],
+    ],
+    "alt": ("A table of the percentage of marks obtained by six students, A to "
+            "F, in Physics, Biology, Maths, Geology, Economics and English, each "
+            "subject out of 120."),
+    "caption": ("Percentage of marks obtained by 6 students in 6 subjects. The "
+                "numbers in brackets are the maximum marks in each subject."),
+}
+
+# The computer-brand pie chart behind Q38-Q40. The paper prints the shares as
+# numbers in the sectors; the source's own solutions reproduce all five and they
+# total 100.
+BRAND_SLICES = [("A", 45), ("B", 15), ("C", 10), ("D", 8), ("E", 22)]
+
+BRAND_SPEC = {
+    "total": 100,
+    "sectors": [{"label": name, "value": pct} for name, pct in BRAND_SLICES],
+    "alt": ("Pie chart of the share of sales of five computer brands in India in "
+            "2005: A 45%, E 22%, B 15%, C 10%, D 8%."),
+    "caption": ("The following pie chart shows the share of sales of five "
+                "computer brands (A-E) in India in 2005."),
+}
+
+# The toll-plaza table behind Q43 and Q44, in hundreds of vehicles.
+TOLL_SPEC = {
+    "columns": ["Week", "Bus", "Truck", "Car"],
+    "rows": [
+        ["I", 28.3, 15.4, 40.2],
+        ["II", 24.5, 12.3, 36.1],
+        ["III", 20.4, 14.2, 42.9],
+        ["IV", 24.4, 15.7, 39.8],
+    ],
+    "alt": ("A table of the number of buses, trucks and cars passing a toll plaza "
+            "in each of the four weeks of September, in hundreds."),
+    "caption": ("Number of vehicles (in hundreds) passing through a toll plaza in "
+                "different weeks of September."),
+}
+
+# The printed chain behind Q45: the figure gives 4, 7, 12, 21, 38 and a
+# question mark, and the rule is that each gap is a little more than double the
+# one before (3, 5, 9, 17, then 33), so the missing number is 71.
+CHAIN_2023_SPEC = {
+    "cells": [
+        {"value": 4}, {"value": 7}, {"value": 12}, {"value": 21},
+        {"value": 38}, {"unknown": True},
+    ],
+    "alt": ("A ring of six cells holding 4, 7, 12, 21, 38 and a question mark, "
+            "read in that order."),
+    "caption": "The numbers in the figure have been generated using a pattern.",
+}
+
+
+FIGURES_2023 = {}
+for _qid in ("jip23-lr-01", "jip23-lr-02", "jip23-lr-03", "jip23-lr-04"):
+    FIGURES_2023[_qid] = _table(STUDENTS_SPEC)
+for _qid in ("jip23-lr-05", "jip23-lr-06", "jip23-lr-07"):
+    FIGURES_2023[_qid] = _pie(BRAND_SPEC)
+for _qid in ("jip23-lr-10", "jip23-lr-11"):
+    FIGURES_2023[_qid] = _table(TOLL_SPEC)
+FIGURES_2023["jip23-lr-12"] = _ring(CHAIN_2023_SPEC)
+
+# The angle-and-time matching table behind Q33 of the reasoning section. The
+# question is to pair the columns, so the paper prints it as a table.
+CLOCK_MATCH_SPEC = {
+    "columns": ["List I (Angle between the hands)", "List II (Time)"],
+    "rows": [
+        ["A. 105°", "I. 7:15"],
+        ["B. 45°", "II. 9:15"],
+        ["C. 127.5°", "III. 4:30"],
+        ["D. 187.5°", "IV. 2:30"],
+    ],
+    "alt": ("Two lists to be matched: angles 105, 45, 127.5 and 187.5 degrees "
+            "against the times 7:15, 9:15, 4:30 and 2:30."),
+    "caption": "Match List I and List II.",
+}
+FIGURES_2023["jip23-lr-33"] = _table(CLOCK_MATCH_SPEC)
+
+
+def answer_check_2023():
+    """The 2023 keys that depend on a printed exhibit, re-derived from it."""
+    out = []
+    share = {name: pct for name, pct in BRAND_SLICES}
+    # Q38 (LR-06): the total grew by half of A's share plus a tenth of E's.
+    out.append(("jip23-lr-06",
+                round(share["A"] * 0.5 + share["E"] * 0.1, 1),
+                "half of A's share plus a tenth of E's"))
+    # Q39 (LR-05): 2006 total 124.7 on a base of 100, so 2005 sales are
+    # 216000/1.247 and A's 45% of that.
+    growth = 1 + (share["A"] * 0.5 + share["E"] * 0.1) / 100
+    out.append(("jip23-lr-05",
+                round(216000 / growth * share["A"] / 100),
+                "A's share of the 2005 total implied by the 2006 figure"))
+    # Q40 (LR-07): B gains a tenth of 15, A loses a tenth of 45.
+    out.append(("jip23-lr-07",
+                round(share["B"] * 0.1 - share["A"] * 0.1, 1),
+                "a tenth of B's share less a tenth of A's"))
+    # Q43 (LR-10): the weeks' totals, with the second highest picked out.
+    rows = TOLL_SPEC["rows"]
+    totals = {row[0]: round(sum(row[1:]), 1) for row in rows}
+    ranked = sorted(totals, key=totals.get, reverse=True)
+    out.append(("jip23-lr-10", ranked[1], "the week with the second highest total"))
+    # Q44 (LR-11): the mean of the bus column, in hundreds of vehicles.
+    buses = [row[1] for row in rows]
+    out.append(("jip23-lr-11", round(sum(buses) / len(buses) * 100),
+                "the mean of the bus column"))
+    # Q45 (LR-12): the chain's gaps double, then the next gap is added on.
+    cells = [c["value"] for c in CHAIN_2023_SPEC["cells"] if "value" in c]
+    gaps = [b - a for a, b in zip(cells, cells[1:])]
+    next_gap = 2 * gaps[-1] - 1
+    out.append(("jip23-lr-12", cells[-1] + next_gap,
+                "the next gap, doubling the last one, added to 38"))
+    # Q33 (LR-33): each angle against the time that makes it.
+    def angle(h, m):
+        # The paper lists the raw difference, not the smaller of the two
+        # angles, so 9:15 is 187.5 rather than its 172.5 reflex partner.
+        return abs(30 * h - 5.5 * m)
+    times = {"I": (7, 15), "II": (9, 15), "III": (4, 30), "IV": (2, 30)}
+    listed = {"A": 105, "B": 45, "C": 127.5, "D": 187.5}
+    for letter, want in listed.items():
+        match = [k for k, (h, m) in times.items() if angle(h, m) == want][0]
+        out.append((f"jip23-lr-33 ({letter})", match,
+                    f"{want} degrees at the matching time"))
+    return out
+
+
+# The graph behind QA-19. The paper prints a curve crossing the x-axis at three
+# points and keys 3 zeros; the source's own solution says so in words ("One
+# intersection on the left side, one at the middle, one on the right side"). The
+# figure is therefore drawn from those three crossings and nothing else -- the
+# shape between them is the curve's, so the drawing cannot disagree with the
+# count.
+POLYNOMIAL_SPEC = {
+    "roots": [-2, 0.6, 2.4],
+    "xMin": -3.4,
+    "xMax": 3.4,
+    "alt": ("The graph of a polynomial on marked X and Y axes, its curve crossing "
+            "the x-axis at three points: once on the left, once near the middle "
+            "and once on the right."),
+    "caption": "The graph of a polynomial y = f(x).",
+}
+FIGURES_2023["jip23-qa-19"] = {
+    "kind": "polynomial-graph", "spec": POLYNOMIAL_SPEC,
+    "caption": POLYNOMIAL_SPEC["caption"],
+}

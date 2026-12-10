@@ -71,7 +71,7 @@ def check_text(where: str, text: str, problems: list) -> None:
         problems.append(f"{where}: markup {hit.group(0)!r} would render literally")
 
 
-from figures import FIGURES, FIGURES_2021  # noqa: E402
+from figures import FIGURES, FIGURES_2021, FIGURES_2023  # noqa: E402
 
 
 # Questions where the paper itself prints the same option twice. Reproducing it
@@ -133,9 +133,10 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
     # A question may need more than one exhibit -- the 2022 balls set prints a
     # pie chart *and* the light/dark ratio table beside it -- so the value is a
     # single figure or a list of them, and the renderer shows them in order.
-    # Two papers have drawn figures so far, each in its own map, so adding a
-    # year means adding a map rather than editing a shared one.
-    figure = FIGURES.get(raw["id"]) or FIGURES_2021.get(raw["id"])
+    # Each paper keeps its own map, so adding a year means adding a map rather
+    # than editing a shared one.
+    figure = (FIGURES.get(raw["id"]) or FIGURES_2021.get(raw["id"])
+              or FIGURES_2023.get(raw["id"]))
     if isinstance(figure, list):
         item["figures"] = [{"kind": f["kind"], "spec": f["spec"],
                             "caption": f.get("caption")} for f in figure]

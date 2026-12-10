@@ -360,12 +360,109 @@
   }
 
 
+  /* The graph of a polynomial: two axes and a curve, drawn from the roots it
+     crosses the x-axis at. The question asks how many zeros the graph shows, so
+     the only thing the drawing may decide is where the curve meets the axis --
+     the shape between the crossings is the curve's own, computed here rather
+     than sketched, and it can never disagree with the count. */
+  function polynomialGraph(spec, size) {
+    const roots = (spec.roots || []).slice().sort((a, b) => a - b);
+    if (!roots.length) return null;
+    const pad = 26;
+    const xMin = Number(spec.xMin != null ? spec.xMin : roots[0] - 1.6);
+    const xMax = Number(spec.xMax != null ? spec.xMax : roots[roots.length - 1] + 1.6);
+    const w = size, h = Math.round(size * 0.72);
+    const plotW = w - pad * 2, plotH = h - pad * 2;
+    const midY = pad + plotH * (spec.zeroAt || 0.5);
+
+    // A product of the roots, scaled so the curve stays inside the frame.
+    const value = (x) => roots.reduce((n, r) => n * (x - r), 1);
+
+    const samples = [];
+    const steps = 160;
+    let peak = 0;
+    for (let i = 0; i <= steps; i += 1) {
+      const x = xMin + (xMax - xMin) * (i / steps);
+      samples.push([x, value(x)]);
+      peak = Math.max(peak, Math.abs(value(x)));
+    }
+    if (!peak) return null;
+    const scale = (plotH * 0.46) / peak;
+    const px = (x) => pad + ((x - xMin) / (xMax - xMin)) * plotW;
+    const py = (v) => midY - v * scale;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${w} ${h}`, width: w, height: h,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'The graph of a polynomial',
+    });
+
+    // The axes, with the arrow heads a printed graph carries.
+    svg.append(svgEl('line', {
+      x1: pad, y1: midY.toFixed(1), x2: w - pad + 8, y2: midY.toFixed(1),
+      stroke: '#2f4636', 'stroke-width': 1.4,
+    }));
+    svg.append(svgEl('polygon', {
+      points: `${w - pad + 8},${midY.toFixed(1)} ${w - pad},${(midY - 4).toFixed(1)} ${w - pad},${(midY + 4).toFixed(1)}`,
+      fill: '#2f4636',
+    }));
+    svg.append(svgEl('line', {
+      x1: pad, y1: h - pad + 8, x2: pad, y2: pad - 8,
+      stroke: '#2f4636', 'stroke-width': 1.4,
+    }));
+    svg.append(svgEl('polygon', {
+      points: `${pad},${pad - 8} ${pad - 4},${pad} ${pad + 4},${pad}`,
+      fill: '#2f4636',
+    }));
+
+    // The curve itself, as one continuous polyline through the sampled values.
+    const d = samples.map(([x, v], i) => `${i ? 'L' : 'M'} ${px(x).toFixed(1)} ${py(v).toFixed(1)}`).join(' ');
+    svg.append(svgEl('path', {
+      d, fill: 'none', stroke: '#54789c', 'stroke-width': 2.4,
+      'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+    }));
+
+    // Where it meets the axis, marked, because that is what a zero is.
+    roots.forEach((r) => {
+      svg.append(svgEl('circle', {
+        cx: px(r).toFixed(1), cy: midY.toFixed(1), r: 4.5,
+        fill: '#d98a5f', stroke: '#ffffff', 'stroke-width': 1.5,
+      }));
+    });
+
+    // The axis labels, placed as a printed paper places them.
+    const yLabel = svgEl('text', {
+      x: pad - 8, y: pad - 4, 'text-anchor': 'end', 'font-size': 13,
+      'font-weight': '700', fill: '#2f4636',
+    });
+    yLabel.textContent = 'Y';
+    svg.append(yLabel);
+    const xLabel = svgEl('text', {
+      x: w - pad + 8, y: midY + 18, 'text-anchor': 'middle', 'font-size': 13,
+      'font-weight': '700', fill: '#2f4636',
+    });
+    xLabel.textContent = 'X';
+    svg.append(xLabel);
+    const oLabel = svgEl('text', {
+      x: pad - 8, y: midY + 16, 'text-anchor': 'end', 'font-size': 12,
+      fill: '#2f4636',
+    });
+    oLabel.textContent = 'O';
+    svg.append(oLabel);
+    return svg;
+  }
+
+  function polynomialFigure(spec) {
+    return { svg: polynomialGraph(spec, 300), legend: null };
+  }
+
   const KINDS = {
     'pie-chart': activityPie,
     'number-ring': numberCircle,
     'data-table': tableFigure,
     'circle-construction': circleFigure,
     'venn-sets': vennFigure,
+    'polynomial-graph': polynomialFigure,
   };
 
   /* The element a caller appends. Returned as a <figure> so the caption belongs

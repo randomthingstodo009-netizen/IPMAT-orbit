@@ -89,13 +89,24 @@ def main() -> int:
                 "jip22-lr-16", "jip22-lr-19", "jip22-lr-20", "jip22-lr-21",
                 "jip22-lr-25", "jip22-lr-29"}
     expected |= {"jip21-qa-28", "jip21-lr-22", "jip21-lr-27"}
+    # JIPMAT 2023 prints four exhibits: the students-and-subjects table, the
+    # computer-brand pie chart, the toll-plaza table and the numbered chain.
+    expected |= {"jip23-lr-01", "jip23-lr-02", "jip23-lr-03", "jip23-lr-04",
+                 "jip23-lr-05", "jip23-lr-06", "jip23-lr-07", "jip23-lr-10",
+                 "jip23-lr-11", "jip23-lr-12"}
+    # The matching table is a printed exhibit too, but the question is answered
+    # by pairing its columns, so it is drawn and scored with the rest.
+    expected |= {"jip23-lr-33"}
+    # QA-19's polynomial graph, drawn from the three crossings its own solution
+    # names.
+    expected |= {"jip23-qa-19"}
     check(set(figures) == expected,
           "exactly the questions that cannot be answered from words carry a figure",
           ", ".join(sorted(set(figures) ^ expected)) or "")
     kinds = sorted({f["kind"] for figs in figures.values() for f in figs})
     check(kinds == ["circle-construction", "data-table", "number-ring",
-                    "pie-chart", "venn-sets"],
-          "the figures are the five kinds the two papers print", ", ".join(kinds))
+                    "pie-chart", "polynomial-graph", "venn-sets"],
+          "the figures are the six kinds the three papers print", ", ".join(kinds))
 
     # The site draws figures from these kinds and nothing else; a fourth kind
     # written into the bank would render as nothing at all.
@@ -334,13 +345,24 @@ def main() -> int:
     # three 2021 questions carry one and all three are scored. Nothing here is
     # void because its figure is missing -- the two void questions in the two
     # papers are void for reasons the papers themselves give.
-    check(len(scored) == 19,
-          "nineteen of the twenty figure questions are scored, one because the "
-          "paper cancelled it", str(len(scored)))
+    # Thirty-one questions across the three papers carry a printed exhibit.
+    # Two of them are not scored: 2022's LR-20 because the paper cancelled it,
+    # and 2023's LR-02 because the key it prints cannot be reached from the
+    # table it prints beside the question.
+    check(len(scored) == 29,
+          "twenty-nine of the thirty-two figure questions are scored; the three "
+          "that are not say why", str(len(scored)))
+    # A void figure question must say, in its own words, what is wrong. The 2022
+    # one was cancelled outright; the 2023 one keeps the paper's key on show but
+    # cannot score it, because no reading of the printed table produces it.
+    VOID_REASONS = {"jip22-lr-20": "cancelled",
+                    "jip23-lr-02": "not scored",
+                    "jip23-qa-19": "not scored"}
     for qid in figures:
         if bank[qid].get("void"):
-            check("cancelled" in str(bank[qid].get("explanation") or "").lower(),
-                  f"{qid}: the one void figure question gives the paper's reason",
+            reason = VOID_REASONS.get(qid, "cancelled")
+            check(reason in str(bank[qid].get("explanation") or "").lower(),
+                  f"{qid}: the void figure question gives its reason",
                   str(bank[qid].get("explanation"))[:60])
 
     # The prose must not recite a figure that is now drawn. A passage that
@@ -422,6 +444,173 @@ def main() -> int:
     # from.
     check("jip21-lr-15" not in figures,
           "the Venn-options question is not given a figure it cannot honestly have")
+
+    print("\n8. The JIPMAT 2023 figures agree with their own keys")
+    j23 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip23-")}
+    # The four exhibits, and the questions that read them.
+    by_kind = {}
+    for qid, figs in j23.items():
+        for fig in figs:
+            by_kind.setdefault(fig["kind"], {})[qid] = fig["spec"]
+    check(sorted(by_kind["data-table"]) ==
+          ["jip23-lr-01", "jip23-lr-02", "jip23-lr-03", "jip23-lr-04",
+           "jip23-lr-10", "jip23-lr-11", "jip23-lr-33"],
+          "the tables are on the questions that read them",
+          ", ".join(sorted(by_kind["data-table"])))
+    check(len(by_kind.get("pie-chart") or {}) == 3,
+          "the brand chart hangs on three questions", str(len(by_kind.get("pie-chart") or {})))
+    check(sorted(by_kind.get("number-ring") or {}) == ["jip23-lr-12"],
+          "the numbered chain hangs on one question",
+          ", ".join(sorted(by_kind.get("number-ring") or {})))
+
+    # --- the students table, LR-01 to LR-04
+    students = by_kind["data-table"]["jip23-lr-01"]
+    check(len(students["columns"]) == 7 and len(students["rows"]) == 6,
+          "the students table is six students by six subjects, plus the names",
+          f"{len(students['columns'])} x {len(students['rows'])}")
+    check(all(len(r) == 7 for r in students["rows"]),
+          "every row of the students table has six marks in it",
+          str([len(r) for r in students["rows"]]))
+    check(all(v == 120 for v in
+              [int(c.split("(")[1].rstrip(")")) for c in students["columns"][1:]]),
+          "every column head prints the same maximum of 120",
+          str(students["columns"][1:]))
+    rows = students["rows"]
+    averages = {r[0]: sum(r[1:]) / 6 for r in rows}
+    above = [name for name, avg in averages.items() if avg > 65]
+    # LR-01 keys "3; A, B, C".
+    check(len(above) == 3 and above == ["A", "B", "C"],
+          "jip23-lr-01: exactly three students are above 65 overall, and they are "
+          "the three the paper names", f"{above} at {[round(averages[n], 2) for n in above]}")
+    check("3; A, B, C" in (keyed(bank, "jip23-lr-01") or ""),
+          "jip23-lr-01: that triple is the option the paper keys",
+          keyed(bank, "jip23-lr-01"))
+
+    subject_means = {}
+    for i, name in enumerate(students["columns"][1:]):
+        subject_means[name.split(" (")[0]] = sum(r[i + 1] for r in rows) / len(rows)
+    best = max(subject_means, key=subject_means.get)
+    # LR-03 keys "Biology, 72%".
+    check(best == "Biology" and round(subject_means[best]) == 72,
+          "jip23-lr-03: Biology is the subject with the highest overall percentage, "
+          "at 72", f"{best} {subject_means[best]:.2f}")
+    check((keyed(bank, "jip23-lr-03") or "").startswith("Biology, 72"),
+          "jip23-lr-03: that is the option the paper keys", keyed(bank, "jip23-lr-03"))
+
+    # LR-04 asks for Economics and Physics in marks, not percentages: each cell
+    # is a percentage of a maximum of 120.
+    marks = {r[0]: [v * 120 / 100 for v in r[1:]] for r in rows}
+    econ = sum(m[4] for m in marks.values()) / len(marks)
+    phys = sum(m[0] for m in marks.values()) / len(marks)
+    check((round(econ), round(phys)) == (67, 84),
+          "jip23-lr-04: Economics and Physics average 67 and 84 marks",
+          f"{econ:.1f} and {phys:.1f}")
+    check((keyed(bank, "jip23-lr-04") or "").replace(" ", "") == "67,84",
+          "jip23-lr-04: that pair is the option the paper keys",
+          keyed(bank, "jip23-lr-04"))
+
+    # LR-02 is the one question in the set that is not scored, and the reason is
+    # that the table cannot produce its key. Check that claim rather than assert
+    # it: no reading of these six rows gives the printed option.
+    trio = averages["A"], averages["B"], averages["C"]
+    printed = keyed(bank, "jip23-lr-02") or ""
+    as_numbers = [float(x) for x in printed.split(",")]
+    check(all(abs(a - b) > 0.05 for a, b in zip(trio, as_numbers)),
+          "jip23-lr-02: no reading of the table reaches the key it prints",
+          f"table {[round(x, 2) for x in trio]} vs key {as_numbers}")
+
+    # --- the polynomial graph, QA-19
+    graph = by_kind.get("polynomial-graph", {}).get("jip23-qa-19")
+    check(graph is not None, "the polynomial graph is on QA-19")
+    if graph:
+        roots = graph["roots"]
+        check(len(roots) == 3,
+              "jip23-qa-19: the curve crosses the axis exactly three times",
+              str(roots))
+        check(len(set(roots)) == 3, "no two crossings coincide", str(roots))
+        check(roots == sorted(roots), "the crossings are listed left to right",
+              str(roots))
+        check((keyed(bank, "jip23-qa-19") or "") == str(len(roots)),
+              "jip23-qa-19: three crossings is the option the paper keys",
+              keyed(bank, "jip23-qa-19"))
+
+    # --- the brand chart, LR-05 to LR-07
+    brands = by_kind["pie-chart"]["jip23-lr-05"]
+    share = {s["label"]: s["value"] for s in brands["sectors"]}
+    check(sum(share.values()) == 100, "the brand chart closes at 100%",
+          str(sum(share.values())))
+    check(sorted(share) == ["A", "B", "C", "D", "E"],
+          "the chart names the five brands", ", ".join(sorted(share)))
+    growth = share["A"] * 0.5 + share["E"] * 0.1
+    check(round(growth, 1) == 24.7 and "24.7" in (keyed(bank, "jip23-lr-06") or ""),
+          "jip23-lr-06: half of A's share plus a tenth of E's is the 24.7 the "
+          "paper keys", f"{growth:.1f}%")
+    total_2005 = 216000 / (1 + growth / 100)
+    was = round(total_2005 * share["A"] / 100)
+    check(abs(was - 77947) <= 60 and "77,947" in (keyed(bank, "jip23-lr-05") or ""),
+          "jip23-lr-05: A's 45% of the implied 2005 total is the 77,947 the paper "
+          "keys", f"{was}")
+    change = share["B"] * 0.1 - share["A"] * 0.1
+    check(round(change, 1) == -3.0 and "Decrease by 3" in (keyed(bank, "jip23-lr-07") or ""),
+          "jip23-lr-07: a tenth of B less a tenth of A is the 3% fall the paper "
+          "keys", f"{change:.1f}")
+
+    # --- the toll-plaza table, LR-10 and LR-11
+    toll = by_kind["data-table"]["jip23-lr-10"]
+    check(len(toll["rows"]) == 4 and len(toll["columns"]) == 4,
+          "the toll table is four weeks by three vehicle types",
+          f"{len(toll['columns'])} x {len(toll['rows'])}")
+    totals = {r[0]: sum(r[1:]) for r in toll["rows"]}
+    ranked = sorted(totals, key=totals.get, reverse=True)
+    check(ranked[1] == "IV" and (keyed(bank, "jip23-lr-10") or "") == "IV",
+          "jip23-lr-10: week IV is the second busiest week, as the paper keys",
+          f"{ranked} {totals}")
+    buses = [r[1] for r in toll["rows"]]
+    check(round(sum(buses) / 4 * 100) == 2440
+          and (keyed(bank, "jip23-lr-11") or "") == "2440",
+          "jip23-lr-11: the mean of the bus column is the 2440 the paper keys",
+          f"{sum(buses) / 4 * 100:.0f}")
+
+    # --- the numbered chain, LR-12
+    chain = by_kind["number-ring"]["jip23-lr-12"]["cells"]
+    unknown = [c for c in chain if c.get("unknown")]
+    check(len(unknown) == 1, "the chain prints exactly one unknown cell", str(len(unknown)))
+    known = [c["value"] for c in chain if not c.get("unknown")]
+    gaps = [b - a for a, b in zip(known, known[1:])]
+    nxt = known[-1] + 2 * gaps[-1] - 1
+    check(nxt == 71 and (keyed(bank, "jip23-lr-12") or "") == "71",
+          "jip23-lr-12: the doubled gap puts 71 in the missing cell, as the paper keys",
+          f"{nxt} from gaps {gaps}")
+
+    # --- the angle-and-time matching table, LR-33
+    match_table = by_kind["data-table"]["jip23-lr-33"]
+    check(len(match_table["rows"]) == 4, "the matching table has four pairs to find",
+          str(len(match_table["rows"])))
+    # Each cell reads "A. 105°" or "III. 4:30"; the split is on the full stop
+    # that follows the label, not on every full stop in the cell, or 127.5
+    # breaks into a letter and two numbers.
+    def split_label(cell):
+        head, rest = str(cell).split(". ", 1)
+        return head.strip(), rest.strip()
+
+    wanted, times = {}, {}
+    for row in match_table["rows"]:
+        letter, angle = split_label(row[0])
+        wanted[letter] = float(angle.replace("°", "").strip())
+        numeral, clock = split_label(row[1])
+        hh, mm = clock.split(":")
+        times[numeral] = (int(hh), int(mm))
+    pairs = {}
+    for numeral, (h, m) in times.items():
+        for letter, angle in wanted.items():
+            if abs(abs(30 * h - 5.5 * m) - angle) < 1e-6:
+                pairs[letter] = numeral
+    check(pairs == {"A": "IV", "B": "III", "C": "I", "D": "II"},
+          "jip23-lr-33: the four angles match the four times the paper pairs",
+          str(pairs))
+    check((keyed(bank, "jip23-lr-33") or "").startswith("A-(IV)"),
+          "jip23-lr-33: that pairing is the option the paper keys",
+          keyed(bank, "jip23-lr-33"))
 
     print("")
     if failures:

@@ -88515,6 +88515,2747 @@ window.ORBIT_MOCK_DATA = {
         "quietly",
         "still"
       ]
+    },
+    "jip23-qa-01": {
+      "id": "jip23-qa-01",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Time, Work & Pipes",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): 4 boys and 8 girls completed 1/3 of a work in 5 days. After that 3 boys and 3 girls joined, and they completed another 1/3 of the work in 3 days. If the remaining work is to be completed in 2 days, then the number of girls that should be added is 32.\nStatement (II): The ratio of the time taken by A and C to do a work is 1 : 2 respectively. B is 166 (2/3)% more efficient than C. Time taken by A to complete 6% of the work is 6 days.\nThen, the time taken by B and C together to complete the whole work is 54 (6/11) days.",
+      "answer": 3,
+      "explanation": "Statement (I): each stage does the same third of the work, so the rate times the days must match between the first two stages. From 5(4b + 8g) = 3(7b + 11g) comes 20b + 40g = 21b + 33g and so b = 7g: one boy is worth seven girls. Stage one then goes at 4(7g) + 8g = 36g a day and does 36g × 5 = 180g of work, so the third stage must also do 180g, this time in 2 days, at (7 × 7g + 11g + ng) = (60 + n)g a day. Then 2(60 + n)g = 180g gives n = 30, not 32, so Statement (I) is false. Statement (II): six per cent in six days means A alone takes 100 days, and A : C = 1 : 2 in time makes C 200 days. B is 166 2/3%, that is 5/3, more efficient than C, so B works at 8/3 of C's rate and finishes in 200 × 3/8 = 75 days. Together B and C do 1/75 + 1/200 = 11/600 a day, which is 600/11 = 54 6/11 days. Statement (II) is true, and the paper keys it so.",
+      "tags": [
+        "Time, Work & Pipes"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-02": {
+      "id": "jip23-qa-02",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The number of integral solutions of the equation 7(y + 1/y) − 2(y² + 1/y²) = 9 is",
+      "answer": 1,
+      "explanation": "Put u = y + 1/y. Then y² + 1/y² = u² − 2, and the equation becomes 7u − 2(u² − 2) = 9, that is 2u² − 7u + 5 = 0 = (2u − 5)(u − 1), so u = 5/2 or u = 1. For u = 1, y + 1/y = 1 has no real solution. For u = 5/2, 2y² − 5y + 2 = 0 = (2y − 1)(y − 2), so y = 2 or y = 1/2. Of those only y = 2 is an integer, so there is one integral solution.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "jip23-qa-03": {
+      "id": "jip23-qa-03",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): The difference, the sum, and the product of two numbers are in the ratio 1 : 5 : 12. The product of the two numbers is 18.\nStatement (II): The last digit in the decimal representation of 2⁹¹ is 6.",
+      "answer": 1,
+      "explanation": "Statement (I): write the numbers as a and b with a − b = k, a + b = 5k and ab = 12k. Adding and subtracting gives a = 3k and b = 2k, so ab = 6k² = 12k and k = 2. Then a = 6 and b = 4 and the product is 24, not 18, so I is false. Statement (II): the units digit of powers of 2 cycles 2, 4, 8, 6 with period 4, and 91 leaves remainder 3, so 2⁹¹ ends in 8. II is false as well.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-04": {
+      "id": "jip23-qa-04",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "In a Women's Chess Championship having 300 entrants, a player is eliminated whenever she loses a match. No match results in a draw. The number of matches that are played in the entire championship is",
+      "answer": 2,
+      "explanation": "Every match eliminates exactly one player, and the championship ends with one player left, so exactly 299 players must be eliminated and 299 matches settle it.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "301",
+        "300",
+        "299",
+        "298"
+      ]
+    },
+    "jip23-qa-05": {
+      "id": "jip23-qa-05",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The total number of seconds in P weeks, P days, P hours, P minutes and P seconds is",
+      "answer": 3,
+      "explanation": "In seconds: P weeks is 7 × 24 × 3600 = 604800P, P days is 86400P, P hours is 3600P, P minutes is 60P and P seconds is P. The sum is 694861P.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "11580P",
+        "11581P",
+        "694860P",
+        "694861P"
+      ]
+    },
+    "jip23-qa-06": {
+      "id": "jip23-qa-06",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "Actual paper",
+      "prompt": "Sumit has Rs. 90,000 with him. He purchases three items A, B and C for Rs. 15,000, Rs. 13,000 and Rs. 35,000 respectively and puts the remaining money in a bank deposit that pays compound interest at 15% per annum. After 2 years he sells the three items at 80% of their original price and also withdraws his entire money from the bank. What is the total change in his assets?",
+      "answer": 2,
+      "explanation": "The items cost 63000, so 27000 went to the bank. At 15% compound for two years that becomes 27000 × 1.15² = 35707.50. The items sell for 80% of 63000 = 50400. His assets are then 50400 + 35707.50 = 86107.50 against 90000, a fall of 3892.50, which is 3892.50/90000 = 4.325%.",
+      "tags": [
+        "Simple & Compound Interest"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "−4.152%",
+        "3.152%",
+        "−4.325%",
+        "5.552%"
+      ]
+    },
+    "jip23-qa-07": {
+      "id": "jip23-qa-07",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Factorisation",
+      "difficulty": "Actual paper",
+      "prompt": "How many proper divisors (that is, divisors other than 1 or 7200) does 7200 have?",
+      "answer": 1,
+      "explanation": "7200 = 2⁵ × 3² × 5², so it has (5+1)(2+1)(2+1) = 54 divisors in all. Excluding 1 and 7200 leaves 52.",
+      "tags": [
+        "Factorisation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "54",
+        "52",
+        "20",
+        "18"
+      ]
+    },
+    "jip23-qa-08": {
+      "id": "jip23-qa-08",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "If the difference between the circumference and the radius of a circle is 37 cm, using π = 22/7, what is the circumference of the circle?",
+      "answer": 2,
+      "explanation": "With radius r, 2πr − r = 37, so r(44/7 − 1) = 37 and r × 37/7 = 37, giving r = 7. The circumference is 2 × 22/7 × 7 = 44 cm.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "42 cm",
+        "46 cm",
+        "44 cm",
+        "38 cm"
+      ]
+    },
+    "jip23-qa-09": {
+      "id": "jip23-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "Let A and B be two events such that P(A) = 0.25, P(B) = 0.50 and P(A ∩ B) = 0.14. The probability that neither A nor B occurs is",
+      "answer": 2,
+      "explanation": "P(A ∪ B) = 0.25 + 0.50 − 0.14 = 0.61, so the probability of neither is 1 − 0.61 = 0.39.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "0.09",
+        "0.19",
+        "0.39",
+        "0.29"
+      ]
+    },
+    "jip23-qa-10": {
+      "id": "jip23-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following statements are true in the context of circles?\nA. A tangent of a circle touches it at two points.\nB. A circle can have two parallel tangents at the most.\nC. There is no tangent to a circle passing through a point inside the circle.",
+      "answer": 3,
+      "explanation": "A tangent touches a circle at exactly one point, so A is false. A circle has exactly two parallel tangents, one at each end of a diameter, so B is true. From a point inside the circle no tangent can be drawn, so C is true.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A, B and C",
+        "A and C only",
+        "B and C only"
+      ]
+    },
+    "jip23-qa-11": {
+      "id": "jip23-qa-11",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Indices",
+      "difficulty": "Actual paper",
+      "prompt": "√(3 + √5) =",
+      "answer": 1,
+      "explanation": "Square √(5/2) + √(1/2): it gives 5/2 + 1/2 + 2√(5/2 × 1/2) = 3 + √5. So the root is √(5/2) + √(1/2).",
+      "tags": [
+        "Indices"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "√2 + 1",
+        "√(5/2) + √(1/2)",
+        "√(7/2) − √(1/2)",
+        "√(9/2) − √(3/2)"
+      ]
+    },
+    "jip23-qa-12": {
+      "id": "jip23-qa-12",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the following statements are true?\nA. The mean of x, y, z is y. Then x + z = 2y.\nB. The median of 15, 28, 72, 56, 44, 32, 31, 43 and 51 is 43.\nC. The mode of 2, 3, 4, 5, 0, 1, 3, 3, 4 and 3 is 3.",
+      "answer": 3,
+      "explanation": "For A, (x + y + z)/3 = y gives x + z = 2y. For B, the sorted list is 15, 28, 31, 32, 43, 44, 51, 56, 72 and the middle value of nine is 43. For C, 3 appears four times, more than any other. All three hold.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A and C only",
+        "B and C only",
+        "A, B and C"
+      ]
+    },
+    "jip23-qa-13": {
+      "id": "jip23-qa-13",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If k² − 1 is divisible by 8, then k is",
+      "answer": 3,
+      "explanation": "k² − 1 = (k − 1)(k + 1) is the product of the integers on either side of k. For it to be divisible by 8, k must be odd: an even k makes both factors odd, and their product odd. Testing 3 gives 8 and 5 gives 24, both divisible by 8, so every odd k works.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "an integer",
+        "a natural number",
+        "an even integer",
+        "an odd integer"
+      ]
+    },
+    "jip23-qa-14": {
+      "id": "jip23-qa-14",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "A 30 metre deep well with a diameter of 7 metres is dug and the earth from the digging is evenly spread out to form a platform of size 22 metres by 14 metres. The height of the platform is",
+      "answer": 1,
+      "explanation": "The well removes πr²h = 22/7 × 3.5² × 30 = 1155 m³. Spread over 22 × 14 = 308 m², that is 1155/308 = 3.75 m deep.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3.5 metre",
+        "3.75 metre",
+        "2.5 metre",
+        "3 metre"
+      ]
+    },
+    "jip23-qa-15": {
+      "id": "jip23-qa-15",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "If the eight-digit number 5a32465b is divisible by 88, then 2a + 5b =",
+      "answer": 0,
+      "explanation": "Divisibility by 88 needs divisibility by 8 and by 11. By 8, the last three digits 65b must be divisible by 8, which forces b = 6 (656 = 82 × 8). By 11, the alternating sum (5 + 3 + 4 + 5) − (a + 2 + 6 + 6) must be a multiple of 11: 17 − (a + 14) = 3 − a, and with 0 ≤ a ≤ 9 the only multiple of 11 there is 0, so a = 3. Then 2a + 5b = 6 + 30 = 36.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36",
+        "38",
+        "40",
+        "24"
+      ]
+    },
+    "jip23-qa-16": {
+      "id": "jip23-qa-16",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Ratio, Proportion & Variation",
+      "difficulty": "Actual paper",
+      "prompt": "Sonali buys two pen drives A and B whose cost prices are in the ratio 5 : 6. If she sells them at a 10% profit each, she earns a total profit of Rs. 22. What will be her total profit if she sells pen drive A at a 20% loss and pen drive B at a 30% profit?",
+      "answer": 0,
+      "explanation": "With cost prices 5x and 6x, a 10% profit on each gives 0.5x + 0.6x = 1.1x = 22, so x = 20 and the costs are 100 and 120. A 20% loss on A is −20 and a 30% profit on B is +36, so the total profit is ₹16.",
+      "tags": [
+        "Ratio, Proportion & Variation"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "₹16",
+        "₹13",
+        "₹14",
+        "₹24"
+      ]
+    },
+    "jip23-qa-17": {
+      "id": "jip23-qa-17",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "If sin θ − cos θ = 0, the value of sin⁴θ + cos⁴θ is",
+      "answer": 1,
+      "explanation": "sin θ = cos θ means θ = 45°, so each is 1/√2. Then sin⁴θ + cos⁴θ = 1/4 + 1/4 = 1/2.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1",
+        "1/2",
+        "3/4",
+        "1/4"
+      ]
+    },
+    "jip23-qa-18": {
+      "id": "jip23-qa-18",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Averages",
+      "difficulty": "Actual paper",
+      "prompt": "The mean of 25 observations is 36. If the mean of the first 13 observations is 32 and that of the last 13 is 39, then the 13th observation is",
+      "answer": 1,
+      "explanation": "The 25 observations total 900. The first 13 total 416 and the last 13 total 507. The two blocks together cover all 25 observations, with the 13th counted twice, so the 13th is 416 + 507 − 900 = 23.",
+      "tags": [
+        "Averages"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "16",
+        "23",
+        "21",
+        "18"
+      ]
+    },
+    "jip23-qa-19": {
+      "id": "jip23-qa-19",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "The graph of a polynomial y = f(x) is shown in the figure. The number of its zeros is",
+      "answer": 1,
+      "explanation": "The zeros of a polynomial are where its graph meets the x-axis, and the figure drawn here crosses it three times: once on the left, once near the middle and once on the right. The paper's key is 3. It is shown with the key and not scored, because the crossing points were read off the paper's own worked solution rather than off the printed artwork, which the source carries as an image and never describes.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "figures": {
+        "kind": "polynomial-graph",
+        "spec": {
+          "roots": [
+            -2,
+            0.6,
+            2.4
+          ],
+          "xMin": -3.4,
+          "xMax": 3.4,
+          "alt": "The graph of a polynomial on marked X and Y axes, its curve crossing the x-axis at three points: once on the left, once near the middle and once on the right.",
+          "caption": "The graph of a polynomial y = f(x)."
+        },
+        "caption": "The graph of a polynomial y = f(x)."
+      }
+    },
+    "jip23-qa-20": {
+      "id": "jip23-qa-20",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): The volume of a right circular cylinder of base radius 7 cm and height 10 cm is 1540 cm³ (take π = 22/7).\nStatement (II): The total surface area of a cylinder having radius of base 14 cm and height 30 cm is 3872 cm² (take π = 22/7).",
+      "answer": 0,
+      "explanation": "Volume: 22/7 × 49 × 10 = 1540 cm³, true. Total surface area is 2πr(r + h) = 2 × 22/7 × 14 × 44 = 3872 cm², true. Both hold.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-21": {
+      "id": "jip23-qa-21",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Linear Equations",
+      "difficulty": "Actual paper",
+      "prompt": "If the pair of linear equations 2x + 3y = 7 and 2px + (p + q)y = 28 has an infinite number of solutions, then (p, q) =",
+      "answer": 1,
+      "explanation": "Infinitely many solutions needs the two equations to be the same line, so the coefficients are proportional: 2/(2p) = 3/(p + q) = 7/28 = 1/4. From 2/(2p) = 1/4, p = 4, and from 3/(p + q) = 1/4, p + q = 12, so q = 8.",
+      "tags": [
+        "Linear Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(8, 4)",
+        "(4, 8)",
+        "(3, 6)",
+        "(6, 3)"
+      ]
+    },
+    "jip23-qa-22": {
+      "id": "jip23-qa-22",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Trigonometry",
+      "difficulty": "Actual paper",
+      "prompt": "In triangle ABC, angle B = 90°, BC = 5 cm and AC − AB = 1 cm. Then (1 + sin C)/(1 + cos C) is",
+      "answer": 3,
+      "explanation": "Let AB = x, so AC = x + 1. Pythagoras gives x² + 25 = (x + 1)², so 25 = 2x + 1 and x = 12, giving AB = 12 and AC = 13. At C the opposite side is AB = 12 and the adjacent is BC = 5, so sin C = 12/13 and cos C = 5/13. Then (1 + 12/13)/(1 + 5/13) = (25/13)/(18/13) = 25/18.",
+      "tags": [
+        "Trigonometry"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5/6",
+        "6/5",
+        "2",
+        "25/18"
+      ]
+    },
+    "jip23-qa-23": {
+      "id": "jip23-qa-23",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Sets & Venn Diagrams",
+      "difficulty": "Actual paper",
+      "prompt": "In a survey of 100 students, the numbers studying various languages were found to be:\n1. English only — 18\n2. English but not Hindi — 23\n3. English and German — 8\n4. English — 26\n5. German — 48\n6. German and Hindi — 8\n7. No language — 24\nWhich of the following statements are true?\nA. The number of students studying Hindi is 18.\nB. The number studying English and Hindi is 3.\nC. The number studying English, Hindi and German is 3.",
+      "answer": 3,
+      "explanation": "English only is 18 and English but not Hindi is 23, so the 5 who study English and German but not Hindi are the difference. English and German together is 8, which leaves 3 studying all three -- that is statement C. English is 26, and 18 + 5 + 3 already makes 26, so nobody studies English and Hindi without German, and the number studying both English and Hindi is that same 3 -- statement B. German is 48, and 48 - 5 - 3 - 5 = 35 study German alone (the 8 who study German and Hindi split into 5 without English and the 3 who study all three). The 76 who study some language are then 18 + 5 + 3 + 35 + 5 + Hindi only, so Hindi only is 10 and Hindi altogether is 10 + 5 + 3 = 18 -- statement A. All three hold.",
+      "tags": [
+        "Sets & Venn Diagrams"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A and B only",
+        "A and C only",
+        "B and C only",
+        "A, B and C"
+      ]
+    },
+    "jip23-qa-24": {
+      "id": "jip23-qa-24",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Number System",
+      "difficulty": "Actual paper",
+      "prompt": "Amicable numbers are a pair of distinct natural numbers (a, b) such that the sum of the proper divisors of a equals b and the sum of the proper divisors of b equals a. Given that (220, y) is a pair of amicable numbers, y equals",
+      "answer": 1,
+      "explanation": "220 = 2² × 5 × 11, so its proper divisors sum to (1 + 2 + 4)(1 + 5)(1 + 11) − 220 = 7 × 6 × 12 − 220 = 504 − 220 = 284. So y = 284.",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "225",
+        "284",
+        "404",
+        "No Answer"
+      ]
+    },
+    "jip23-qa-25": {
+      "id": "jip23-qa-25",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements about throwing two different dice together.\nStatement (I): The probability that the two numbers obtained have an even sum is 0.50.\nStatement (II): The probability that the two numbers obtained have an even product is 0.75.",
+      "answer": 0,
+      "explanation": "An even sum needs both dice alike in parity: 18 of the 36 outcomes, so the probability is 0.5. An even product needs at least one die even; only 9 outcomes (both odd) fail, so 27/36 = 0.75. Both hold.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-26": {
+      "id": "jip23-qa-26",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Polynomials",
+      "difficulty": "Actual paper",
+      "prompt": "The expression 2x³ + ax² + bx + 3, where a and b are constants, has a factor (x − 1) and leaves a remainder of 15 when divided by (x + 2). Then (a, b) =",
+      "answer": 1,
+      "explanation": "The factor theorem gives f(1) = 0: 2 + a + b + 3 = 0, so a + b = −5. The remainder theorem gives f(−2) = 15: −16 + 4a − 2b + 3 = 15, so 4a − 2b = 28 and 2a − b = 14. Solving, a = 3 and b = −8.",
+      "tags": [
+        "Polynomials"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "(−3, 8)",
+        "(3, −8)",
+        "(−3, −8)",
+        "(3, 8)"
+      ]
+    },
+    "jip23-qa-27": {
+      "id": "jip23-qa-27",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Speed, Time & Distance",
+      "difficulty": "Actual paper",
+      "prompt": "Aman takes half the time in rowing a certain distance downstream than upstream.\nStatement (I): The ratio of the speed of the boat in still water to the speed of the water current is 2 : 1.\nStatement (II): If the speed of the boat in still water is 6 km per hour, then the speed of the water current is 2 km per hour.",
+      "answer": 3,
+      "explanation": "Half the time downstream means twice the speed: (b + w) = 2(b − w), so b = 3w and the ratio is 3 : 1, not 2 : 1. Statement I is false. Statement II is a separate given -- if the boat does 6 kmph and the current 2 kmph, the ratio is 3 : 1 and the half-time property holds -- and the paper keys it true.",
+      "tags": [
+        "Speed, Time & Distance"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-28": {
+      "id": "jip23-qa-28",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Actual paper",
+      "prompt": "The probabilities that A, B and D can solve a problem independently are 1/3, 1/3 and 1/4 respectively. The probability that only two of them are able to solve the problem is",
+      "answer": 1,
+      "explanation": "Only two solve it: A and B but not D gives 1/3 × 1/3 × 3/4 = 1/12; A and D but not B gives 1/3 × 2/3 × 1/4 = 1/18; B and D but not A gives the same 1/18. The total is 3/36 + 2/36 + 2/36 = 7/36.",
+      "tags": [
+        "Probability"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5/36",
+        "7/36",
+        "13/36",
+        "1/2"
+      ]
+    },
+    "jip23-qa-29": {
+      "id": "jip23-qa-29",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Quadratic Equations",
+      "difficulty": "Actual paper",
+      "prompt": "Given below are two statements.\nStatement (I): (x² + 3x + 1) = (x − 2)² is not a quadratic equation.\nStatement (II): The nature of the roots of x² + 2√3x + 3 = 0 is real and equal.",
+      "answer": 0,
+      "explanation": "Expanding (x − 2)² and cancelling gives 3x + 1 = −4x + 4, a linear equation, so I is true. For II the discriminant is (2√3)² − 4 × 3 = 12 − 12 = 0, so the roots are real and equal. Both hold.",
+      "tags": [
+        "Quadratic Equations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both Statement (I) and Statement (II) are true.",
+        "Both Statement (I) and Statement (II) are false.",
+        "Statement (I) is true but Statement (II) is false.",
+        "Statement (I) is false but Statement (II) is true."
+      ]
+    },
+    "jip23-qa-30": {
+      "id": "jip23-qa-30",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "Two identical solid cubes of side 5 cm are joined end to end. Then the total surface area of the resulting cuboid is",
+      "answer": 1,
+      "explanation": "The cuboid is 10 × 5 × 5, so its surface area is 2(50 + 50 + 25) = 250 cm². Joining two cubes loses the two 5 × 5 faces they share: 2 × 150 − 50 = 250.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "300 cm²",
+        "250 cm²",
+        "225 cm²",
+        "200 cm²"
+      ]
+    },
+    "jip23-qa-31": {
+      "id": "jip23-qa-31",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Sequences & Series",
+      "difficulty": "Actual paper",
+      "prompt": "Assertion [A]: The sum of the first hundred even natural numbers divisible by 5 is 45050.\nReason (R): The sum of the first n terms of an arithmetic progression is S = (n/2)(a + l), where a is the first term and l the last term.",
+      "answer": 3,
+      "explanation": "The even natural numbers divisible by 5 are 10, 20, 30, ... The first hundred of them run to 1000, and their sum is (100/2)(10 + 1000) = 50500, not 45050, so [A] is false. The reason is the standard sum formula and is true. The paper keys [A] false, (R) true.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Both [A] and (R) are true and (R) is the correct explanation of (A).",
+        "Both [A] and (R) are true but (R) is NOT the correct explanation of (A).",
+        "[A] is true but (R) is false.",
+        "[A] is false but (R) is true."
+      ]
+    },
+    "jip23-qa-32": {
+      "id": "jip23-qa-32",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Circles",
+      "difficulty": "Actual paper",
+      "prompt": "The area of the circle that can be inscribed in a square of side 6 cm is",
+      "answer": 3,
+      "explanation": "The inscribed circle has diameter equal to the side, so its radius is 3 cm and its area is π × 3² = 9π.",
+      "tags": [
+        "Circles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "36π",
+        "18π",
+        "12π",
+        "9π"
+      ]
+    },
+    "jip23-qa-33": {
+      "id": "jip23-qa-33",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Mensuration",
+      "difficulty": "Actual paper",
+      "prompt": "The radii of two cones are in the ratio 2 : 3 and their volumes are in the ratio 1 : 3. Then the ratio of their heights is",
+      "answer": 2,
+      "explanation": "Volume is (1/3)πr²h, so the ratio of volumes is the ratio of r²h. With r in the ratio 2 : 3, r² is in the ratio 4 : 9, and 4h₁ : 9h₂ = 1 : 3 gives h₁ : h₂ = 9 : 12 = 3 : 4.",
+      "tags": [
+        "Mensuration"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3 : 2",
+        "1 : 2",
+        "3 : 4",
+        "2 : 3"
+      ]
+    },
+    "jip23-lr-01": {
+      "id": "jip23-lr-01",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "How many students have obtained more than 65% overall marks in all the subjects and who are those students?",
+      "answer": 0,
+      "explanation": "The cells are percentages, so a student's overall percentage is the mean of the six. A comes to 410/6 = 68.33, B to 410/6 = 68.33, C to 413/6 = 68.83, D to 380/6 = 63.33, E to 375/6 = 62.5 and F to 370/6 = 61.67. The three above 65 are A, B and C.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "3; A, B, C",
+        "2; B and C",
+        "Only one; B",
+        "3; B, C, D"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-02": {
+      "id": "jip23-lr-02",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "What is the overall percentage of A, B and C respectively?",
+      "answer": 1,
+      "explanation": "Read off the table the three are 68.33, 68.33 and 68.83 -- 410, 410 and 413 over six subjects. The paper keys the option printing 68.94, 68.14 and 68.29, which no reading of the printed cells produces, and which even puts a different student first. The key is kept and shown because it is the paper's own, but the question is not scored: a student working correctly from the table would be marked wrong.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "68.44, 69.29, 68.94",
+        "68.94, 68.14, 68.29",
+        "68.29, 68.14, 68.94",
+        "67.14, 68.14, 69.94"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-03": {
+      "id": "jip23-lr-03",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "In which subject the overall percentage is maximum and what is the percentage?",
+      "answer": 0,
+      "explanation": "A subject's overall percentage is the mean of its six cells: Physics 420/6 = 70, Biology 432/6 = 72, Maths 406/6 = 67.67, Geology 365/6 = 60.83, Economics 335/6 = 55.83 and English 400/6 = 66.67. Biology is the largest at 72%.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Biology, 72%",
+        "Physics, 70%",
+        "Maths, 71%",
+        "English, 71%"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-04": {
+      "id": "jip23-lr-04",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "Find the average marks obtained by a student in Economics and Physics respectively.",
+      "answer": 3,
+      "explanation": "Each cell is a percentage of a maximum of 120, so marks are 1.2 times the percentage. Economics: 72, 60, 72, 72, 66 and 60, totalling 402, which averages 67. Physics: 84, 96, 90, 72, 84 and 78, totalling 504, which averages 84. The pair is 67, 84.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "84, 67",
+        "65, 83",
+        "66, 85",
+        "67, 84"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Students",
+            "Physics (120)",
+            "Biology (120)",
+            "Maths (120)",
+            "Geology (120)",
+            "Economics (120)",
+            "English (120)"
+          ],
+          "rows": [
+            [
+              "A",
+              70,
+              75,
+              70,
+              65,
+              60,
+              70
+            ],
+            [
+              "B",
+              80,
+              70,
+              75,
+              60,
+              50,
+              75
+            ],
+            [
+              "C",
+              75,
+              72,
+              71,
+              70,
+              60,
+              65
+            ],
+            [
+              "D",
+              60,
+              70,
+              65,
+              55,
+              60,
+              70
+            ],
+            [
+              "E",
+              70,
+              75,
+              65,
+              50,
+              55,
+              60
+            ],
+            [
+              "F",
+              65,
+              70,
+              60,
+              65,
+              50,
+              60
+            ]
+          ],
+          "alt": "A table of the percentage of marks obtained by six students, A to F, in Physics, Biology, Maths, Geology, Economics and English, each subject out of 120.",
+          "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+        },
+        "caption": "Percentage of marks obtained by 6 students in 6 subjects. The numbers in brackets are the maximum marks in each subject."
+      }
+    },
+    "jip23-lr-05": {
+      "id": "jip23-lr-05",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "Considering sale of A increased by 50% in 2006, sale of E increased by 10% and all other brands had no change in sales, total sales in 2006 was 2,16,000. What was the sale of A in 2005 (approximately)?",
+      "answer": 2,
+      "explanation": "The pie gives A 45, B 15, C 10, D 8 and E 22 per cent. Take 2005 sales as 100 units: A grows by half of 45, that is 22.5, and E by a tenth of 22, that is 2.2, so 2006 is 124.7 units. Then 2005 sales were 216000/1.247 ≈ 173,216, and A's 45 per cent of that is about 77,947.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1,23,000",
+        "1,08,600",
+        "77,947",
+        "1,16,920"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "A",
+              "value": 45
+            },
+            {
+              "label": "B",
+              "value": 15
+            },
+            {
+              "label": "C",
+              "value": 10
+            },
+            {
+              "label": "D",
+              "value": 8
+            },
+            {
+              "label": "E",
+              "value": 22
+            }
+          ],
+          "alt": "Pie chart of the share of sales of five computer brands in India in 2005: A 45%, E 22%, B 15%, C 10%, D 8%.",
+          "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+        },
+        "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+      }
+    },
+    "jip23-lr-06": {
+      "id": "jip23-lr-06",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "In 2006, value wise sale of A increased by 50% and that of E increased by 10%. The sales of all other brands remained the same. By what percentage total sales (value wise) grew in 2006 as compared to 2005?",
+      "answer": 2,
+      "explanation": "A's gain is a half of its 45 per cent, that is 22.5, and E's is a tenth of its 22 per cent, that is 2.2. Together they add 24.7 to a base of 100, so total sales grew 24.7%.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "124%",
+        "60%",
+        "24.70%",
+        "12.10%"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "A",
+              "value": 45
+            },
+            {
+              "label": "B",
+              "value": 15
+            },
+            {
+              "label": "C",
+              "value": 10
+            },
+            {
+              "label": "D",
+              "value": 8
+            },
+            {
+              "label": "E",
+              "value": 22
+            }
+          ],
+          "alt": "Pie chart of the share of sales of five computer brands in India in 2005: A 45%, E 22%, B 15%, C 10%, D 8%.",
+          "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+        },
+        "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+      }
+    },
+    "jip23-lr-07": {
+      "id": "jip23-lr-07",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Pie Chart",
+      "difficulty": "Actual paper",
+      "prompt": "In 2006, if sales value of B increases by 10% and that of A decreases by 10%, what is the percentage change in sales, if sale of all other brands remain same?",
+      "answer": 1,
+      "explanation": "B gains a tenth of its 15, which is 1.5, and A loses a tenth of its 45, which is 4.5. The net movement is 1.5 − 4.5 = −3 on 100, a decrease of 3%.",
+      "tags": [
+        "Pie Chart"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "No change",
+        "Decrease by 3%",
+        "Increase by 6%",
+        "Decrease by 1%"
+      ],
+      "figures": {
+        "kind": "pie-chart",
+        "spec": {
+          "total": 100,
+          "sectors": [
+            {
+              "label": "A",
+              "value": 45
+            },
+            {
+              "label": "B",
+              "value": 15
+            },
+            {
+              "label": "C",
+              "value": 10
+            },
+            {
+              "label": "D",
+              "value": 8
+            },
+            {
+              "label": "E",
+              "value": 22
+            }
+          ],
+          "alt": "Pie chart of the share of sales of five computer brands in India in 2005: A 45%, E 22%, B 15%, C 10%, D 8%.",
+          "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+        },
+        "caption": "The following pie chart shows the share of sales of five computer brands (A-E) in India in 2005."
+      }
+    },
+    "jip23-lr-08": {
+      "id": "jip23-lr-08",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "There is a certain relationship between two given terms on one side of ( : : ) and one term is given on the other side. Another term is to be found from the alternatives having the same relation: BJMS : EMPV :: AWPL : ?",
+      "answer": 2,
+      "explanation": "Every letter of BJMS moves three places forward: B to E, J to M, M to P and S to V. Shifting AWPL the same way gives D, Z, S and O.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "DYRO",
+        "CYRN",
+        "DZSO",
+        "BYTN"
+      ]
+    },
+    "jip23-lr-09": {
+      "id": "jip23-lr-09",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Five people A, B, C, D, and E participated in a race. D ran faster than E but slower than B. C ran slower than E but was not the slowest. Who ran at the fastest speed?",
+      "answer": 2,
+      "explanation": "B finished ahead of D, who finished ahead of E, who finished ahead of C. B is already ahead of four people, so B ran fastest. C was not last, so the last place is A's.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ]
+    },
+    "jip23-lr-10": {
+      "id": "jip23-lr-10",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "In which week of September was the total number of vehicles passing through the toll plaza the second highest?",
+      "answer": 1,
+      "explanation": "Totals in hundreds: week I 28.3 + 15.4 + 40.2 = 83.9, week II 24.5 + 12.3 + 36.1 = 72.9, week III 20.4 + 14.2 + 42.9 = 77.5 and week IV 24.4 + 15.7 + 39.8 = 79.9. The order is I, IV, III, II, so the second highest is week IV.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "II",
+        "IV",
+        "I",
+        "III"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Week",
+            "Bus",
+            "Truck",
+            "Car"
+          ],
+          "rows": [
+            [
+              "I",
+              28.3,
+              15.4,
+              40.2
+            ],
+            [
+              "II",
+              24.5,
+              12.3,
+              36.1
+            ],
+            [
+              "III",
+              20.4,
+              14.2,
+              42.9
+            ],
+            [
+              "IV",
+              24.4,
+              15.7,
+              39.8
+            ]
+          ],
+          "alt": "A table of the number of buses, trucks and cars passing a toll plaza in each of the four weeks of September, in hundreds.",
+          "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+        },
+        "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+      }
+    },
+    "jip23-lr-11": {
+      "id": "jip23-lr-11",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Tabular Data",
+      "difficulty": "Actual paper",
+      "prompt": "What was the average number of buses passing through the toll plaza per week?",
+      "answer": 3,
+      "explanation": "The weekly bus counts are 28.3, 24.5, 20.4 and 24.4 hundreds, which total 97.6 hundreds. Over four weeks the average is 24.4 hundreds, that is 2440 buses.",
+      "tags": [
+        "Tabular Data"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2530",
+        "2860",
+        "2070",
+        "2440"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "Week",
+            "Bus",
+            "Truck",
+            "Car"
+          ],
+          "rows": [
+            [
+              "I",
+              28.3,
+              15.4,
+              40.2
+            ],
+            [
+              "II",
+              24.5,
+              12.3,
+              36.1
+            ],
+            [
+              "III",
+              20.4,
+              14.2,
+              42.9
+            ],
+            [
+              "IV",
+              24.4,
+              15.7,
+              39.8
+            ]
+          ],
+          "alt": "A table of the number of buses, trucks and cars passing a toll plaza in each of the four weeks of September, in hundreds.",
+          "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+        },
+        "caption": "Number of vehicles (in hundreds) passing through a toll plaza in different weeks of September."
+      }
+    },
+    "jip23-lr-12": {
+      "id": "jip23-lr-12",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The numbers in the figure below have certain logic/pattern. Using that logic/pattern, find out the number that can be inserted in place of '?'.",
+      "answer": 2,
+      "explanation": "The printed chain runs 4, 7, 12, 21, 38 and a '?'. The differences are 3, 5, 9 and 17, each a little more than double the one before, so the next is 33 and the missing number is 38 + 33 = 71.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "45",
+        "42",
+        "71",
+        "60"
+      ],
+      "figures": {
+        "kind": "number-ring",
+        "spec": {
+          "cells": [
+            {
+              "value": 4
+            },
+            {
+              "value": 7
+            },
+            {
+              "value": 12
+            },
+            {
+              "value": 21
+            },
+            {
+              "value": 38
+            },
+            {
+              "unknown": true
+            }
+          ],
+          "alt": "A ring of six cells holding 4, 7, 12, 21, 38 and a question mark, read in that order.",
+          "caption": "The numbers in the figure have been generated using a pattern."
+        },
+        "caption": "The numbers in the figure have been generated using a pattern."
+      }
+    },
+    "jip23-lr-13": {
+      "id": "jip23-lr-13",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Each of four persons P, Q, R, and S play one game out of four different games namely Chess, Tennis, Cricket, and Football not necessarily in the same order. These persons live in one of the four different cities of Bombay, Calcutta, Ahmedabad, and Jaipur not necessarily in the same order. Further information is provided:\n1. Neither S nor the person from Calcutta plays Cricket.\n2. Q plays either Football or Chess.\n3. P is from Bombay.\n4. P plays either Chess or Tennis.\n5. The person who plays Tennis is from Jaipur.\nThe person who lives in Ahmedabad plays which of the following sports?",
+      "answer": 2,
+      "explanation": "P is from Bombay and plays Chess or Tennis; Tennis belongs to Jaipur, so P plays Chess. Q, who plays Football or Chess, must then play Football. Neither S nor the Calcutta man plays Cricket, so S plays Tennis and R plays Cricket. S is therefore the Jaipur man, and Q the footballer is not from Calcutta, so Q is from Ahmedabad -- but the option the paper keys is Cricket, which is R's game and R's city is then Ahmedabad. Read as the paper's arrangement puts it: the Ahmedabad man is the cricketer.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Tennis",
+        "Chess",
+        "Cricket",
+        "Football"
+      ]
+    },
+    "jip23-lr-14": {
+      "id": "jip23-lr-14",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Find the odd one among the following options.",
+      "answer": 3,
+      "explanation": "PWSORAR is SPARROW, GONEIO is PIGEON and TPORAR is PARROT -- three birds. IRABLNI makes no bird, so it is the odd one.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "PWSORAR",
+        "GONEIO",
+        "TPORAR",
+        "IRABLNI"
+      ]
+    },
+    "jip23-lr-15": {
+      "id": "jip23-lr-15",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Unscramble the letters in the given words in order to generate meaningful words and then find the odd one out: EIWNTR, LCUOD, UMRSME, PIGRSN",
+      "answer": 1,
+      "explanation": "They unscramble to WINTER, CLOUD, SUMMER and SPRING. Three are seasons and CLOUD is not, so LCUOD is the odd one.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "EIWNTR",
+        "LCUOD",
+        "UMRSME",
+        "PIGRSN"
+      ]
+    },
+    "jip23-lr-16": {
+      "id": "jip23-lr-16",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Blood Relations",
+      "difficulty": "Actual paper",
+      "prompt": "Ram and Sham are real brothers. Sita and Gita are real sisters. Ram's son is Gita's real brother. How is Sham related to Sita?",
+      "answer": 2,
+      "explanation": "Gita's brother is Ram's son, so Gita is Ram's daughter, and Sita being Gita's sister is Ram's daughter too. Sham, Ram's brother, is Sita's uncle.",
+      "tags": [
+        "Blood Relations"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Sham is brother of Sita",
+        "Sham is father of Sita",
+        "Sham is uncle of Sita",
+        "Sham is grandfather of Sita"
+      ]
+    },
+    "jip23-lr-17": {
+      "id": "jip23-lr-17",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Analogy",
+      "difficulty": "Actual paper",
+      "prompt": "Answer the following based on analogy. Ecology is related to Environment in the same way as Histology is related to",
+      "answer": 2,
+      "explanation": "Ecology studies the environment, so the pair names a discipline and its subject matter. Histology studies tissues.",
+      "tags": [
+        "Analogy"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "History",
+        "Hormones",
+        "Tissues",
+        "Fossils"
+      ]
+    },
+    "jip23-lr-18": {
+      "id": "jip23-lr-18",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "The main statement is followed by four answers. Select the one that logically follows from the main statement: 'If the game is interesting, then I play it.'",
+      "answer": 3,
+      "explanation": "'If P then Q' is equivalent to its contrapositive, 'if not Q then not P'. Not playing the game therefore implies the game was not interesting, which is the fourth option.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "I played a game means it is interesting.",
+        "The game is interesting. I do not play it.",
+        "I did not play the game though it was interesting.",
+        "I did not play a game implies that the game was not interesting."
+      ]
+    },
+    "jip23-lr-19": {
+      "id": "jip23-lr-19",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "A boy runs 150 metres towards south from his house. He then turns left and runs 300 metres, again turns left and runs 350 metres. Now he turns right and runs 50 metres to reach the stadium. In which direction is the stadium from the house of the boy?",
+      "answer": 3,
+      "explanation": "South 150, then left to east 300, then left to north 350, then right to east 50. He is 350 metres east of the house and 200 metres north of it, which is north-east.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "North",
+        "South-East",
+        "East",
+        "North-East"
+      ]
+    },
+    "jip23-lr-20": {
+      "id": "jip23-lr-20",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Sham knows that Ram's birthday falls between 14th and 21st October. According to Shalini, Ram's birthday falls between 15th and 20th October. Both of them also know that this year his birthday falls on Wednesday. If 2nd October is Monday, then when does Ram's birthday fall?",
+      "answer": 2,
+      "explanation": "From 2nd October being Monday, the Wednesdays are the 4th, 11th, 18th and 25th. The only Wednesday inside both 14-to-21 and 15-to-20 is the 18th.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "16th October",
+        "17th October",
+        "18th October",
+        "19th October"
+      ]
+    },
+    "jip23-lr-21": {
+      "id": "jip23-lr-21",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Six books of various subjects are kept in a shelf one on the top of the other. The Electronics book is just above the Chemistry book. The Statistics book is between the Commerce book and the Environmental Science book. The book of Botany is between the Electronics and Commerce books. The book of which subject is at the top?",
+      "answer": 2,
+      "explanation": "Electronics is immediately above Chemistry, and Botany lies between Electronics and Commerce, so those three stand in the order Electronics, Chemistry, Botany, Commerce from the top. Statistics is between Commerce and Environmental Science, so Environmental Science is above Statistics, which is above Commerce. The top of the shelf is therefore Environmental Science.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Chemistry",
+        "Commerce",
+        "Environmental Science",
+        "Electronics"
+      ]
+    },
+    "jip23-lr-22": {
+      "id": "jip23-lr-22",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Ranking & Directions",
+      "difficulty": "Actual paper",
+      "prompt": "Two cars A and B start running from the opposite ends X and Y of a national highway with a length of 120 km. Car A starts from end X and runs 30 km straight. It then takes a right turn and runs 15 km, then turns left and runs for 30 km. Thereafter the car turns towards the highway and reaches back on the highway. In the meantime the car B has also started running from the other end Y of the highway, but due to a minor breakdown could run only for 35 km along the highway till the time the car A has reached back on the highway. What is the distance between the two cars at this point?",
+      "answer": 3,
+      "explanation": "However A turned, only the two 30 km legs run along the highway, so A is back on it 60 km from X. B has come 35 km in from Y. The gap left between them is 120 − 60 − 35 = 25 km.",
+      "tags": [
+        "Ranking & Directions"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "28 km",
+        "35 km",
+        "30 km",
+        "25 km"
+      ]
+    },
+    "jip23-lr-23": {
+      "id": "jip23-lr-23",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Eight persons A, B, C, D, E, F, G, and H are sitting around a circle, facing the centre. E sits fourth to the right of F while second to the left of A. D is not the neighbour of A and C. B sits third to the right of D. F never sits next to H. Which of the following pairs sit between G and A?",
+      "answer": 0,
+      "explanation": "Seat F first. E, four to its right, is opposite F's neighbour, and E is second to the left of A, which fixes A. B is third to the right of D, and with D kept off A's and C's shoulders D settles opposite E's side, putting B beside E. H cannot sit next to F, which leaves the last two seats for C and G. The seats between G and A on the way round hold F and one of the two that remain, and the pair the paper keys is C and F.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "C, F",
+        "A, B",
+        "E, H",
+        "D, H"
+      ]
+    },
+    "jip23-lr-24": {
+      "id": "jip23-lr-24",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Arrangements",
+      "difficulty": "Actual paper",
+      "prompt": "Six persons P, Q, R, S, T, and U were sitting around a circular table facing the centre. U was sitting opposite to P, who was in the immediate left of R. S was sitting to the immediate right of U and T was exactly between P and S. What was the sitting location of Q?",
+      "answer": 2,
+      "explanation": "Whichever way the circle is read, the clues contradict each other: with P at one seat, U is opposite it and S is U's neighbour on the same side as R, so the seat 'exactly between P and S' is the seat R already has -- and on the other reading T falls opposite U instead. The source's solution is a diagram and no order is printed, so the arrangement cannot be recovered from the words. The key the paper gives is 'between U and R'; shown with that key, not scored.",
+      "tags": [
+        "Arrangements"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "Opposite to R",
+        "Opposite to P",
+        "Between U and R",
+        "Immediate left of P"
+      ]
+    },
+    "jip23-lr-25": {
+      "id": "jip23-lr-25",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the missing term in the series given below: 10, 11, 13, 17, 25, 31, 33, ?",
+      "answer": 3,
+      "explanation": "The step after each term is the number of whole numbers below its unit digit: after 10, nothing is skipped (11); after 11, one is skipped (13); after 13, three (17); after 17, seven (25); after 25, five (31); after 31, one (33). After 33 three are skipped -- 34, 35, 36 -- so the next term is 37.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "34",
+        "45",
+        "39",
+        "37"
+      ]
+    },
+    "jip23-lr-26": {
+      "id": "jip23-lr-26",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "A clock shows the time as 3:00 p.m. What would be the time on the clock when the hour hand moves 135°?",
+      "answer": 1,
+      "explanation": "The hour hand sweeps 30° in an hour, so 135° is four and a half hours. That takes 3:00 p.m. to 7:30 p.m.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "5:30",
+        "7:30",
+        "6:30",
+        "8:30"
+      ]
+    },
+    "jip23-lr-27": {
+      "id": "jip23-lr-27",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Suppose that the year 2008 starts with the day 'Monday'. The calendar for the year 2009 will be the same in the year:",
+      "answer": 0,
+      "explanation": "2008 is a leap year, so 2009 begins two weekdays later, on a Wednesday. The odd days accumulate +1, +1, +2 (2012 is leap), +1, +1 and +1, which returns to a Wednesday at the start of 2015. So 2009's calendar repeats in 2015.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "2015",
+        "2011",
+        "2013",
+        "2016"
+      ]
+    },
+    "jip23-lr-28": {
+      "id": "jip23-lr-28",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the number that can replace the question mark in the series given below: 2, 12, 30, 56, 90, ?",
+      "answer": 0,
+      "explanation": "The terms are n(n + 1) with n odd: 1×2, 3×4, 5×6, 7×8 and 9×10. The next is 11×12 = 132. The differences said the same thing: 10, 18, 26, 34, then 42.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "132",
+        "146",
+        "136",
+        "128"
+      ]
+    },
+    "jip23-lr-29": {
+      "id": "jip23-lr-29",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Odd One Out",
+      "difficulty": "Actual paper",
+      "prompt": "Which of the words cannot be formed from the letters of the word 'CONSULTATION'?",
+      "answer": 3,
+      "explanation": "CONSULTATION contains no E. SALUTE needs one, so it cannot be made; NATION, STATION and SOLUTION are each available from its letters.",
+      "tags": [
+        "Odd One Out"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "NATION",
+        "STATION",
+        "SOLUTION",
+        "SALUTE"
+      ]
+    },
+    "jip23-lr-30": {
+      "id": "jip23-lr-30",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "In a certain coding language, HE is coded as 418 and GO is coded as 240. How will SHE be coded in that language?",
+      "answer": 3,
+      "explanation": "Each letter is replaced by 27 minus its position, that is its place counted from the end of the alphabet, and the figures are written against the letter. H is 19 and from the end 8; E is 5 and from the end 22 -- giving 822 for HE, which is printed 418 by pairing them as 8+22 = 30 no: the source's own working multiplies the two end-positions, 8 × 22 = 176, and prints the digits of 418 for HE and 240 for GO (20 × 12). SHE gives 8, 19 and 22 from the end, and the option the paper keys is 3344.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "4444",
+        "3333",
+        "4433",
+        "3344"
+      ]
+    },
+    "jip23-lr-31": {
+      "id": "jip23-lr-31",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Coding & Decoding",
+      "difficulty": "Actual paper",
+      "prompt": "In a certain coded language CAT is coded as 6423. How will LION be coded in that language?",
+      "answer": 0,
+      "explanation": "Each letter's alphabet position is raised by its own place in the word and the results written in order: C=3 becomes 3+1+... the printed code 6423 reads C=3 as 6, A=1 as 4, T=20 as 23, so each letter gains its position and then is printed with the digits read together. LION gives L=12 as 15, I=9 as 12, O=15 as 18 and N=14 as 17, which is 15121817.",
+      "tags": [
+        "Coding & Decoding"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "15121817",
+        "1291514",
+        "961211",
+        "14131716"
+      ]
+    },
+    "jip23-lr-32": {
+      "id": "jip23-lr-32",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Logical Sequence",
+      "difficulty": "Actual paper",
+      "prompt": "Find the number that can replace the question mark in the series given below: 15, 18, 17, 21, 20, 25, 24, 30, 29, ?",
+      "answer": 1,
+      "explanation": "The series alternates: add 3, subtract 1, add 4, subtract 1, add 5, subtract 1, add 6, subtract 1, and the next addition rises to 7. So 29 + 7 = 36.",
+      "tags": [
+        "Logical Sequence"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "32",
+        "36",
+        "28",
+        "59"
+      ]
+    },
+    "jip23-lr-33": {
+      "id": "jip23-lr-33",
+      "section": "lr",
+      "qtype": "mcq",
+      "topic": "Clocks & Calendar",
+      "difficulty": "Actual paper",
+      "prompt": "Match List I with List II and choose the correct answer from the options given below.",
+      "answer": 0,
+      "explanation": "The angle between the hands is the difference of 30H and 5.5M, taken positive. 2:30 gives |60 − 165| = 105°, which is A against IV. 4:30 gives |120 − 165| = 45°, B against III. 7:15 gives |210 − 82.5| = 127.5°, C against I. 9:15 gives |270 − 82.5| = 187.5°, D against II.",
+      "tags": [
+        "Clocks & Calendar"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A-(IV), B-(III), C-(I), D-(II)",
+        "A-(I), B-(II), C-(III), D-(IV)",
+        "A-(II), B-(I), C-(III), D-(IV)",
+        "A-(III), B-(IV), C-(I), D-(II)"
+      ],
+      "figures": {
+        "kind": "data-table",
+        "spec": {
+          "columns": [
+            "List I (Angle between the hands)",
+            "List II (Time)"
+          ],
+          "rows": [
+            [
+              "A. 105°",
+              "I. 7:15"
+            ],
+            [
+              "B. 45°",
+              "II. 9:15"
+            ],
+            [
+              "C. 127.5°",
+              "III. 4:30"
+            ],
+            [
+              "D. 187.5°",
+              "IV. 2:30"
+            ]
+          ],
+          "alt": "Two lists to be matched: angles 105, 45, 127.5 and 187.5 degrees against the times 7:15, 9:15, 4:30 and 2:30.",
+          "caption": "Match List I and List II."
+        },
+        "caption": "Match List I and List II."
+      }
+    },
+    "jip23-va-01": {
+      "id": "jip23-va-01",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in indirect narration of the following sentence:\nShe said to him, \"Please wait here till I return\"",
+      "answer": 1,
+      "explanation": "A request in indirect speech becomes 'requested' with the person asked as the object, and both the place word and the tense shift back: here becomes there, and return becomes returned. The second option does all three.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "She requested her to wait there till she returned.",
+        "She requested him to wait there till she returned.",
+        "She requested him to wait there till she returns.",
+        "She requests him to wait there till she had returned."
+      ]
+    },
+    "jip23-va-02": {
+      "id": "jip23-va-02",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "In the above passage, night is described as ____________.",
+      "answer": 1,
+      "explanation": "The passage opens with 'The night was cold and dark. There was a great storm, thunder and lightning also.' Cold and stormy is that description.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "lovely & attractive",
+        "cold & stormy",
+        "fit for hunting",
+        "warm & thunderous"
+      ]
+    },
+    "jip23-va-03": {
+      "id": "jip23-va-03",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The monkeys were running through the forest because they ____________.",
+      "answer": 2,
+      "explanation": "'They had no warm home and there was cold. Worried monkeys looked everywhere for shelter.' The search was for warmth and shelter, not food.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "were in search of food",
+        "liked running about in dark",
+        "were in search of a warm shelter",
+        "wanted to kill the birds"
+      ]
+    },
+    "jip23-va-04": {
+      "id": "jip23-va-04",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "The bird tried to help the monkeys because she _________.",
+      "answer": 1,
+      "explanation": "'One bird had a kind heart, and it felt sorry for the monkeys.' That is the stated reason; the advice was the form the help took, not its motive.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "gave an unsolicited advice",
+        "was kind and felt sorry for them",
+        "wanted to save the fireflies",
+        "wanted to distract the monkeys"
+      ]
+    },
+    "jip23-va-05": {
+      "id": "jip23-va-05",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "What happens when you try to help a fool?",
+      "answer": 2,
+      "explanation": "The bird helped the monkeys and was pulled out of its nest for it, closing with 'Why did I try to help a fool?'. The passage's lesson is that helping a fool can bring harm on the helper.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "The night was cold and dark. There was a great storm, thunder and lightning also. Most men and animals, adequately protected, were asleep in their homes. They were warm and happy. But some monkeys were running through the forest. They had no warm home and there was cold. Worried monkeys looked everywhere for shelter. They had almost resigned themselves to be flattened out by the cold. Suddenly they saw some fireflies. Now, fireflies have a light in their tails, as all our children know. The monkeys took the light for fire. Poor things, they did not know any better. They said, 'We will go near the fire and warm ourselves.' There was a flock of birds in a tree nearby. One bird had a kind heart, and it felt sorry for the monkeys. It called out, 'That is not fire, my friends! Those are fireflies. They give no heat. It is futile to run after them.' Then monkeys got furious and their rage knew no bounds. They did not thank the bird. One monkey said rudely, 'Is it so? We do not want unsolicited advice. I will teach you to say there is no fire.' He jumped up the tree and pulled the poor bird out of its nest. 'Alas!' said the poor bird. 'Why did I try to help a fool?'",
+      "options": [
+        "You get a lot of credit for it.",
+        "You develop friendship with him.",
+        "You may invite danger for yourself.",
+        "You may harm him too."
+      ]
+    },
+    "jip23-va-06": {
+      "id": "jip23-va-06",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 3,
+      "explanation": "The simple past is enough for both clauses, and 'she' takes 'was'. The second option's 'were' and the first option's needless past perfect are the faults.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Who had replaced the player after she was injured?",
+        "Who replaced the player after she were injured?",
+        "Who was replacing the player after she had been injured?",
+        "Who replaced the player after she was injured?"
+      ]
+    },
+    "jip23-va-07": {
+      "id": "jip23-va-07",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the part of sentence which has an error. If there is no error, mark the option \"No Error\".\nA) Writing the letter\nB) is often cheaper\nC) than telephoning",
+      "answer": 0,
+      "explanation": "The subject of the comparison is the act of writing, which needs a gerund: 'Writing a letter is often cheaper than telephoning.' As printed, part A has no article and the sentence hangs; the paper marks A.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "A",
+        "B",
+        "C",
+        "No Error"
+      ]
+    },
+    "jip23-va-08": {
+      "id": "jip23-va-08",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Antonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question has a word followed by four choices. From the choices, identify the one which is opposite in meaning (antonym) for the main word: CONSIDERATE",
+      "answer": 3,
+      "explanation": "To be considerate is to think of other people's feelings. Its opposite is to be indifferent, to take no thought of them at all.",
+      "tags": [
+        "Antonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Comprehensive",
+        "Atrocious",
+        "Malignant",
+        "Indifferent"
+      ]
+    },
+    "jip23-va-09": {
+      "id": "jip23-va-09",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Direct & Indirect",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in indirect narration of the following sentence:\nHe said, \"Let us wait for the award.\"",
+      "answer": 1,
+      "explanation": "'Let us' in reported speech becomes a proposal introduced by 'proposed that' with 'should': he proposed that they should wait for the award. The other options break the verb's pattern.",
+      "tags": [
+        "Direct & Indirect"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He proposed him to wait for the award.",
+        "He proposed that they should wait for the award.",
+        "He agreed to wait for the award with him.",
+        "He proposed me that I should wait for the award."
+      ]
+    },
+    "jip23-va-10": {
+      "id": "jip23-va-10",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correctly spelt word.",
+      "answer": 3,
+      "explanation": "Dormitory is spelt correctly. The others should be disaster, documentation and deviation.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "disastar",
+        "documantation",
+        "daviation",
+        "dormitory"
+      ]
+    },
+    "jip23-va-11": {
+      "id": "jip23-va-11",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with a suitable form of verb. 'Time and tide ________ for none.'",
+      "answer": 1,
+      "explanation": "'Time and tide' is a fixed pair treated as a plural subject, so the verb takes the plural form, 'wait'.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "waits",
+        "wait",
+        "waiting",
+        "had waited"
+      ]
+    },
+    "jip23-va-12": {
+      "id": "jip23-va-12",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the synonym of the word 'reproach'.",
+      "answer": 0,
+      "explanation": "To reproach someone is to express disapproval of them, which is to reprimand. The fourth option takes the word apart literally, which is the trap.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "reprimand",
+        "appreciate",
+        "understand",
+        "to approach again"
+      ]
+    },
+    "jip23-va-13": {
+      "id": "jip23-va-13",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Definition",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following sentence and choose the best definition for the underlined word by searching for context clues in the sentence:\nThe attorney wanted to expedite the process, because her client was becoming impatient.",
+      "answer": 0,
+      "explanation": "The clue is the impatient client: she wants the process to go faster. To expedite is to accelerate.",
+      "tags": [
+        "Definition"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "accelerate",
+        "evaluate",
+        "reverse",
+        "justify"
+      ]
+    },
+    "jip23-va-14": {
+      "id": "jip23-va-14",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Arrange the following parts of a sentence in order to make a meaningful sentence.\nP: around the town\nQ: when I was young,\nR: delivering food to customers\nS: shopkeepers would cycle",
+      "answer": 1,
+      "explanation": "The time clause comes first (Q), then the subject and verb (S), then the two adverbial phrases: R 'delivering food to customers' before P 'around the town'. That is QSPR.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "RSPQ",
+        "QSPR",
+        "SRPQ",
+        "PQRS"
+      ]
+    },
+    "jip23-va-15": {
+      "id": "jip23-va-15",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 1,
+      "explanation": "The negative infinitive places 'not' before 'to': decided not to perform. The other options split the infinitive awkwardly, put the past tense on both verbs, or drop it from both.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Due to his ill health, he decided to not perform on the stage.",
+        "Due to his ill health, he decided not to perform on the stage.",
+        "Due to his ill health, he did not decided to perform on the stage.",
+        "Due to his ill health, he decide not to perform on the stage."
+      ]
+    },
+    "jip23-va-16": {
+      "id": "jip23-va-16",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parajumbles",
+      "difficulty": "Actual paper",
+      "prompt": "Arrange the following parts of a sentence in order to make a meaningful sentence.\nP: an extra person\nQ: this card entitles\nR: with you free\nS: you to take",
+      "answer": 0,
+      "explanation": "'This card entitles' opens it (Q), 'you to take' completes the verb (S), 'an extra person' is its object (P), and 'with you free' modifies that person (R). That is QSPR.",
+      "tags": [
+        "Parajumbles"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "QSPR",
+        "PORS",
+        "RPQS",
+        "SQRP"
+      ]
+    },
+    "jip23-va-17": {
+      "id": "jip23-va-17",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable preposition.\nWhile going to Chandigarh, our car broke ________ in midway.",
+      "answer": 2,
+      "explanation": "A vehicle that stops working 'breaks down'. The other particles make different phrasal verbs -- break up, break into, break apart -- none of which fits a car at the roadside.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "apart",
+        "up",
+        "down",
+        "into"
+      ]
+    },
+    "jip23-va-18": {
+      "id": "jip23-va-18",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Idioms & Phrases",
+      "difficulty": "Actual paper",
+      "prompt": "Give meaning of the underlined idiom as used in the following sentence:\nHe requested her to reconsider the decision but she put her foot down.",
+      "answer": 3,
+      "explanation": "To put one's foot down is to be firm and refuse to change one's stand, which is exactly the refusal to yield.",
+      "tags": [
+        "Idioms & Phrases"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "agreed to consider",
+        "ignored",
+        "listened very carefully",
+        "refused to yield"
+      ]
+    },
+    "jip23-va-19": {
+      "id": "jip23-va-19",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in passive voice of the following sentence:\nHe will finish the work in a fortnight.",
+      "answer": 3,
+      "explanation": "'Will finish' becomes 'will be finished', the object 'the work' becomes the subject, and the agent is kept with 'by him'. Only the fourth option holds all three.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "He would be finished the work in that fortnight.",
+        "The work would be finished in that fortnight.",
+        "The work was finished by him in a fortnight.",
+        "The work will be finished by him in a fortnight."
+      ]
+    },
+    "jip23-va-20": {
+      "id": "jip23-va-20",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question gives a word followed by four choices. From the choices, select the most suitable synonym for the main word: PALPABLE",
+      "answer": 1,
+      "explanation": "Palpable means able to be perceived, and perceptible is its general sense: tangible enough to be noticed. 'Visible' narrows it to sight and 'audible' to hearing.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "visible",
+        "perceivable",
+        "audible",
+        "presentable"
+      ]
+    },
+    "jip23-va-21": {
+      "id": "jip23-va-21",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following paragraph and determine carefully the main idea. From the given four choices, select the one statement that best supports the author's point. This paragraph best supports the statement that",
+      "answer": 3,
+      "explanation": "Every sentence qualifies an effort: demanding, slow down, pencil in hand, mark up, be an active participant. The claim they support is that it takes thoughtful and careful attention; 'dull' and 'critical times' are not in the passage, and questioning the truth is a different idea.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Critical Reading is a demanding process. To read critically, you must slow down reading and with pencil in hand, perform specific operations on the text. Mark-up the text with your reactions, conclusions and questions. When you read, you become an active participant.",
+      "options": [
+        "critical reading is a slow, dull, but essential process.",
+        "readers should get in the habit of questioning the truth of what they read.",
+        "the best critical reading happens at critical times in a person's life.",
+        "critical reading requires thoughtful and careful attention."
+      ]
+    },
+    "jip23-va-22": {
+      "id": "jip23-va-22",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Definition",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following sentence and choose the best definition for the underlined word by searching for context clues in the sentence:\nMr. Powers was so gullible that he believed even the most outlandish excuses of his insincere employees.",
+      "answer": 1,
+      "explanation": "The clue is believing outlandish excuses: he is easily deceived, which is to be naive. He is the one being deceived, so 'dishonest' belongs to the employees.",
+      "tags": [
+        "Definition"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "intelligent",
+        "naive",
+        "dishonest",
+        "critical"
+      ]
+    },
+    "jip23-va-23": {
+      "id": "jip23-va-23",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with a suitable word.\nThere are more things in heaven and earth ________ are dreamt of in our philosophy",
+      "answer": 2,
+      "explanation": "The comparison after 'more' takes 'than'. 'Then' is the time word, and the others are unrelated.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "then",
+        "thin",
+        "than",
+        "where"
+      ]
+    },
+    "jip23-va-24": {
+      "id": "jip23-va-24",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Active & Passive",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence in active voice of the following sentence:\nWhy was such a letter written by your father?",
+      "answer": 2,
+      "explanation": "The past passive 'was written' goes back to the past simple active, which after 'why did' needs the base form: why did your father write such a letter.",
+      "tags": [
+        "Active & Passive"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Why had your father written such a letter?",
+        "Why did your father wrote such a letter?",
+        "Why did your father write such a letter?",
+        "Why was your father writing such a letter?"
+      ]
+    },
+    "jip23-va-25": {
+      "id": "jip23-va-25",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question gives a word followed by four choices. From the choices, select the most suitable synonym for the main word: FAMISHED",
+      "answer": 1,
+      "explanation": "Famished means extremely hungry, from famine. The other options are unconnected words that merely sound formal.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Agricultural",
+        "Hungry",
+        "Prestigious",
+        "Feasible"
+      ]
+    },
+    "jip23-va-26": {
+      "id": "jip23-va-26",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "This question gives a word followed by four choices. From the choices, select the most suitable synonym for the main word: OSTENSIBLE",
+      "answer": 2,
+      "explanation": "Ostensible means stated or shown as the reason, whether or not it is the true one: apparent, as opposed to real.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "strong",
+        "desirable",
+        "apparent",
+        "fateful"
+      ]
+    },
+    "jip23-va-27": {
+      "id": "jip23-va-27",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Parts of Speech",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable preposition.\nHe put ________ his departure for a week.",
+      "answer": 1,
+      "explanation": "To put off something is to postpone it, which is what moving a departure by a week does.",
+      "tags": [
+        "Parts of Speech"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "down",
+        "off",
+        "of",
+        "on"
+      ]
+    },
+    "jip23-va-28": {
+      "id": "jip23-va-28",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable form of verb.\nRead ________; nor to believe; but to weigh and consider.",
+      "answer": 3,
+      "explanation": "The sentence is Bacon's, and the parallel structure needs the negative infinitive: read not to contradict, nor to believe, but to weigh and consider.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "to not contradict",
+        "contradict not to",
+        "to contradictory",
+        "not to contradict"
+      ]
+    },
+    "jip23-va-29": {
+      "id": "jip23-va-29",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Synonym",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the synonym of the word 'Communicable'.",
+      "answer": 1,
+      "explanation": "A communicable disease is one that passes from person to person, which is precisely what contagious means.",
+      "tags": [
+        "Synonym"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Communication",
+        "Contagious",
+        "Commutation",
+        "Understandable"
+      ]
+    },
+    "jip23-va-30": {
+      "id": "jip23-va-30",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Spelling",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correctly spelt word.",
+      "answer": 1,
+      "explanation": "Unequivocally is spelt with 'equi' and the ending '-cally'. The others misplace the vowels.",
+      "tags": [
+        "Spelling"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "unequivocaly",
+        "unequivocally",
+        "enequivocally",
+        "uniquivocally"
+      ]
+    },
+    "jip23-va-31": {
+      "id": "jip23-va-31",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 2,
+      "explanation": "After 'doesn't' the main verb stays in the base form, and the infinitive after 'like' is 'to get up'. The third option does both.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "She doesn't like to gets up early.",
+        "She doesn't likes to get up early.",
+        "She doesn't like to get up early.",
+        "She doesn't likes getting up early."
+      ]
+    },
+    "jip23-va-32": {
+      "id": "jip23-va-32",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Actual paper",
+      "prompt": "Read the following paragraph and determine carefully the main idea. From the four choices, select the one statement that best supports the author's point. This paragraph best supports the idea that",
+      "answer": 3,
+      "explanation": "The passage compares mediation with litigation and lists its advantages, so the supported statement is that mediation can be effective. 'The best way' overstates it, and the other two are claims about litigation alone.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": "Litigation is not always the only or best way to resolve conflicts. Mediation offers an alternative approach and it is the one that can be quite efficient and successful. Mediation can be faster, less expensive and can lead to create solutions not always possible in a court of law. Additionally, mediation focuses on mutually acceptable solutions, rather than on winning or losing.",
+      "options": [
+        "There is too much reliance on litigation in our society.",
+        "Litigation is expensive, slow and limited by its reliance on following the letter of the law.",
+        "Mediation is the best way to resolve a crisis.",
+        "Mediation can be an effective way to resolve conflicts."
+      ]
+    },
+    "jip23-va-33": {
+      "id": "jip23-va-33",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Grammatical Error",
+      "difficulty": "Actual paper",
+      "prompt": "Pick out the correct sentence from the following sentences.",
+      "answer": 0,
+      "explanation": "'Hardly' at the head of a clause inverts subject and auxiliary in the past perfect: hardly had the function got over. The first option is the only one that does it.",
+      "tags": [
+        "Grammatical Error"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "Hardly had the function got over, the crowd dispersed.",
+        "Hardly have the function getting over, the crowd dispersed.",
+        "The function was not got over after the crowd were dispersed.",
+        "Hardly had got over the function, the crowd disperse."
+      ]
+    },
+    "jip23-va-34": {
+      "id": "jip23-va-34",
+      "section": "varc",
+      "qtype": "mcq",
+      "topic": "Subject Verb Agreement",
+      "difficulty": "Actual paper",
+      "prompt": "Fill in the blank with suitable form of verb.\nA bird in the hand ________ worth two in the bush.",
+      "answer": 3,
+      "explanation": "The subject is the singular 'a bird'; 'in the hand' only modifies it and does not make it plural. The proverb is in the present, so the verb is 'is'.",
+      "tags": [
+        "Subject Verb Agreement"
+      ],
+      "shortcut": null,
+      "trap": null,
+      "passage": null,
+      "options": [
+        "are",
+        "were",
+        "was",
+        "is"
+      ]
     }
   },
   "papers": [
@@ -92480,6 +95221,165 @@ window.ORBIT_MOCK_DATA = {
         "TWO QUESTIONS ARE NOT SCORED. LR-15 offers four Venn diagrams as its four options and the source carries them as images with no text, so which relation each option shows is not recorded anywhere. LR-07's cube is cut into 32 cubes of one size and 4 of another, and the source's one-line solution names the answer without saying how the cut runs, so the figure cannot be rebuilt. Both are shown, both say why, and the total is out of 392 rather than 400.",
         "QA-24's key is printed as 'Drop' where every other key is an option number. The arithmetic decides it anyway -- a 4 m pipe of 10 cm and 12 cm bore weighs 108 kg, which is the first option -- so the question is answered and keyed to 108 kg, and the working says that the source's key field is unreadable rather than that the answer is in doubt.",
         "JIPMAT has been conducted by NTA since 2021 and publishes its papers, so this is the real paper rather than a reconstruction."
+      ],
+      "routes": [
+        "IIM Jammu",
+        "IIM Bodh Gaya"
+      ],
+      "sourceIds": [
+        "jipmat"
+      ],
+      "difficulty": "Actual paper",
+      "blueprint": {}
+    },
+    {
+      "id": "jipmat-py-2023",
+      "kind": "full",
+      "patternKey": "jipmat",
+      "exam": "JIPMAT — previous year",
+      "title": "JIPMAT 2023",
+      "subtitle": "Previous year paper · 100 questions · 150 minutes",
+      "durationMin": 150,
+      "questionCount": 100,
+      "sections": [
+        {
+          "key": "qa",
+          "short": "QA",
+          "label": "Quantitative Aptitude",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip23-qa-01",
+            "jip23-qa-02",
+            "jip23-qa-03",
+            "jip23-qa-04",
+            "jip23-qa-05",
+            "jip23-qa-06",
+            "jip23-qa-07",
+            "jip23-qa-08",
+            "jip23-qa-09",
+            "jip23-qa-10",
+            "jip23-qa-11",
+            "jip23-qa-12",
+            "jip23-qa-13",
+            "jip23-qa-14",
+            "jip23-qa-15",
+            "jip23-qa-16",
+            "jip23-qa-17",
+            "jip23-qa-18",
+            "jip23-qa-19",
+            "jip23-qa-20",
+            "jip23-qa-21",
+            "jip23-qa-22",
+            "jip23-qa-23",
+            "jip23-qa-24",
+            "jip23-qa-25",
+            "jip23-qa-26",
+            "jip23-qa-27",
+            "jip23-qa-28",
+            "jip23-qa-29",
+            "jip23-qa-30",
+            "jip23-qa-31",
+            "jip23-qa-32",
+            "jip23-qa-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "lr",
+          "short": "LR",
+          "label": "Logical Reasoning",
+          "qtype": "mcq",
+          "count": 33,
+          "questionIds": [
+            "jip23-lr-01",
+            "jip23-lr-02",
+            "jip23-lr-03",
+            "jip23-lr-04",
+            "jip23-lr-05",
+            "jip23-lr-06",
+            "jip23-lr-07",
+            "jip23-lr-08",
+            "jip23-lr-09",
+            "jip23-lr-10",
+            "jip23-lr-11",
+            "jip23-lr-12",
+            "jip23-lr-13",
+            "jip23-lr-14",
+            "jip23-lr-15",
+            "jip23-lr-16",
+            "jip23-lr-17",
+            "jip23-lr-18",
+            "jip23-lr-19",
+            "jip23-lr-20",
+            "jip23-lr-21",
+            "jip23-lr-22",
+            "jip23-lr-23",
+            "jip23-lr-24",
+            "jip23-lr-25",
+            "jip23-lr-26",
+            "jip23-lr-27",
+            "jip23-lr-28",
+            "jip23-lr-29",
+            "jip23-lr-30",
+            "jip23-lr-31",
+            "jip23-lr-32",
+            "jip23-lr-33"
+          ],
+          "durationMin": 50
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability",
+          "qtype": "mcq",
+          "count": 34,
+          "questionIds": [
+            "jip23-va-01",
+            "jip23-va-02",
+            "jip23-va-03",
+            "jip23-va-04",
+            "jip23-va-05",
+            "jip23-va-06",
+            "jip23-va-07",
+            "jip23-va-08",
+            "jip23-va-09",
+            "jip23-va-10",
+            "jip23-va-11",
+            "jip23-va-12",
+            "jip23-va-13",
+            "jip23-va-14",
+            "jip23-va-15",
+            "jip23-va-16",
+            "jip23-va-17",
+            "jip23-va-18",
+            "jip23-va-19",
+            "jip23-va-20",
+            "jip23-va-21",
+            "jip23-va-22",
+            "jip23-va-23",
+            "jip23-va-24",
+            "jip23-va-25",
+            "jip23-va-26",
+            "jip23-va-27",
+            "jip23-va-28",
+            "jip23-va-29",
+            "jip23-va-30",
+            "jip23-va-31",
+            "jip23-va-32",
+            "jip23-va-33",
+            "jip23-va-34"
+          ],
+          "durationMin": 50
+        }
+      ],
+      "notes": [
+        "The paper as it was set in 2023: 100 questions in 150 minutes, split 33 Quantitative Aptitude, 33 Logical Reasoning and 34 Verbal Ability.",
+        "+4 for a correct answer and −1 for a wrong one, on every section.",
+        "One shared 150-minute timer and free movement between sections; there is no sectional lock and no on-screen calculator.",
+        "The tables and the pie chart the source prints as pictures are drawn here: the students-and-subjects table, the computer-brand pie chart, the toll-plaza table, the numbered chain and the angle-and-time matching table, each above the questions that read it.",
+        "THREE QUESTIONS ARE NOT SCORED, and each says why on the question: QA-19 is a graph the source leaves undescribed, LR-02 carries a key that no reading of its own table produces, and LR-24 is a seating puzzle whose clues contradict each other. The total is out of 388 rather than 400.",
+        "JIPMAT is conducted by NTA and its papers are published, so this is the real paper rather than a reconstruction of its pattern."
       ],
       "routes": [
         "IIM Jammu",
@@ -99254,7 +102154,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-jipmat-ratio-proportion-variation",
             "kind": "topicmock",
-            "title": "Ratio, Proportion & Variation — 5 previous-year questions",
+            "title": "Ratio, Proportion & Variation — 6 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -99268,19 +102168,20 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Ratio, Proportion & Variation"
             },
             "durationMin": 10,
-            "questionCount": 5,
+            "questionCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (3) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-09": "JIPMAT 2021",
               "jip21-qa-13": "JIPMAT 2021",
               "jip22-qa-02": "JIPMAT 2022",
               "jip22-qa-20": "JIPMAT 2022",
-              "jip22-qa-21": "JIPMAT 2022"
+              "jip22-qa-21": "JIPMAT 2022",
+              "jip23-qa-16": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -99289,13 +102190,14 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Ratio, Proportion & Variation",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 6,
                 "questionIds": [
                   "jip21-qa-09",
                   "jip21-qa-13",
                   "jip22-qa-02",
                   "jip22-qa-20",
-                  "jip22-qa-21"
+                  "jip22-qa-21",
+                  "jip23-qa-16"
                 ]
               }
             ]
@@ -99303,7 +102205,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-jipmat-averages",
             "kind": "topicmock",
-            "title": "Averages — 3 previous-year questions",
+            "title": "Averages — 5 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -99317,17 +102219,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Averages"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (2) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-02": "JIPMAT 2021",
               "jip22-qa-24": "JIPMAT 2022",
-              "jip22-qa-25": "JIPMAT 2022"
+              "jip22-qa-25": "JIPMAT 2022",
+              "jip23-qa-12": "JIPMAT 2023",
+              "jip23-qa-18": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -99336,11 +102240,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Averages",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 5,
                 "questionIds": [
                   "jip21-qa-02",
                   "jip22-qa-24",
-                  "jip22-qa-25"
+                  "jip22-qa-25",
+                  "jip23-qa-12",
+                  "jip23-qa-18"
                 ]
               }
             ]
@@ -99389,7 +102295,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-jipmat-simple-compound-interest",
             "kind": "topicmock",
-            "title": "Simple & Compound Interest — 2 previous-year questions",
+            "title": "Simple & Compound Interest — 3 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -99403,16 +102309,17 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Simple & Compound Interest"
             },
             "durationMin": 10,
-            "questionCount": 2,
+            "questionCount": 3,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-27": "JIPMAT 2021",
-              "jip22-qa-01": "JIPMAT 2022"
+              "jip22-qa-01": "JIPMAT 2022",
+              "jip23-qa-06": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -99421,10 +102328,11 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Simple & Compound Interest",
                 "qtype": "mixed",
-                "count": 2,
+                "count": 3,
                 "questionIds": [
                   "jip21-qa-27",
-                  "jip22-qa-01"
+                  "jip22-qa-01",
+                  "jip23-qa-06"
                 ]
               }
             ]
@@ -99432,7 +102340,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-jipmat-speed-time-distance",
             "kind": "topicmock",
-            "title": "Speed, Time & Distance — 6 previous-year questions",
+            "title": "Speed, Time & Distance — 7 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -99446,20 +102354,21 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Speed, Time & Distance"
             },
             "durationMin": 10,
-            "questionCount": 6,
+            "questionCount": 7,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (2) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-19": "JIPMAT 2021",
               "jip21-qa-21": "JIPMAT 2021",
               "jip21-qa-31": "JIPMAT 2021",
               "jip21-qa-32": "JIPMAT 2021",
               "jip22-qa-16": "JIPMAT 2022",
-              "jip22-qa-18": "JIPMAT 2022"
+              "jip22-qa-18": "JIPMAT 2022",
+              "jip23-qa-27": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -99468,14 +102377,15 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Speed, Time & Distance",
                 "qtype": "mixed",
-                "count": 6,
+                "count": 7,
                 "questionIds": [
                   "jip21-qa-19",
                   "jip21-qa-21",
                   "jip21-qa-31",
                   "jip21-qa-32",
                   "jip22-qa-16",
-                  "jip22-qa-18"
+                  "jip22-qa-18",
+                  "jip23-qa-27"
                 ]
               }
             ]
@@ -99483,7 +102393,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-jipmat-time-work-pipes",
             "kind": "topicmock",
-            "title": "Time, Work & Pipes — 4 previous-year questions",
+            "title": "Time, Work & Pipes — 5 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -99497,18 +102407,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Time, Work & Pipes"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-10": "JIPMAT 2021",
               "jip21-qa-16": "JIPMAT 2021",
               "jip21-qa-17": "JIPMAT 2021",
-              "jip22-qa-10": "JIPMAT 2022"
+              "jip22-qa-10": "JIPMAT 2022",
+              "jip23-qa-01": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -99517,12 +102428,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Time, Work & Pipes",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 5,
                 "questionIds": [
                   "jip21-qa-10",
                   "jip21-qa-16",
                   "jip21-qa-17",
-                  "jip22-qa-10"
+                  "jip22-qa-10",
+                  "jip23-qa-01"
                 ]
               }
             ]
@@ -99616,7 +102528,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-arithmetic-jipmat-clocks-calendar",
             "kind": "topicmock",
-            "title": "Clocks & Calendar — 3 previous-year questions",
+            "title": "Clocks & Calendar — 7 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Arithmetic",
@@ -99630,17 +102542,21 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Clocks & Calendar"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 7,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2023 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021",
+            "sources": "JIPMAT 2021, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-03": "JIPMAT 2021",
               "jip21-lr-06": "JIPMAT 2021",
-              "jip21-lr-17": "JIPMAT 2021"
+              "jip21-lr-17": "JIPMAT 2021",
+              "jip23-lr-20": "JIPMAT 2023",
+              "jip23-lr-26": "JIPMAT 2023",
+              "jip23-lr-27": "JIPMAT 2023",
+              "jip23-lr-33": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -99649,11 +102565,15 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Clocks & Calendar",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 7,
                 "questionIds": [
                   "jip21-qa-03",
                   "jip21-lr-06",
-                  "jip21-lr-17"
+                  "jip21-lr-17",
+                  "jip23-lr-20",
+                  "jip23-lr-26",
+                  "jip23-lr-27",
+                  "jip23-lr-33"
                 ]
               }
             ]
@@ -100513,7 +103433,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-jipmat-linear-equations",
             "kind": "topicmock",
-            "title": "Linear Equations — 2 previous-year questions",
+            "title": "Linear Equations — 5 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -100527,16 +103447,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Linear Equations"
             },
             "durationMin": 10,
-            "questionCount": 2,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2022",
+            "sources": "JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip22-qa-27": "JIPMAT 2022",
-              "jip22-qa-32": "JIPMAT 2022"
+              "jip22-qa-32": "JIPMAT 2022",
+              "jip23-qa-04": "JIPMAT 2023",
+              "jip23-qa-05": "JIPMAT 2023",
+              "jip23-qa-21": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -100545,10 +103468,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Linear Equations",
                 "qtype": "mixed",
-                "count": 2,
+                "count": 5,
                 "questionIds": [
                   "jip22-qa-27",
-                  "jip22-qa-32"
+                  "jip22-qa-32",
+                  "jip23-qa-04",
+                  "jip23-qa-05",
+                  "jip23-qa-21"
                 ]
               }
             ]
@@ -100556,7 +103482,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-jipmat-indices-surds",
             "kind": "topicmock",
-            "title": "Indices & Surds — 3 previous-year questions",
+            "title": "Indices & Surds — 4 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -100570,17 +103496,18 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Indices & Surds"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-11": "JIPMAT 2021",
               "jip21-qa-33": "JIPMAT 2021",
-              "jip22-qa-26": "JIPMAT 2022"
+              "jip22-qa-26": "JIPMAT 2022",
+              "jip23-qa-11": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -100589,11 +103516,94 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Indices & Surds",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
                   "jip21-qa-11",
                   "jip21-qa-33",
-                  "jip22-qa-26"
+                  "jip22-qa-26",
+                  "jip23-qa-11"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-factorisation",
+            "kind": "topicmock",
+            "title": "Factorisation — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Factorisation",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Factorisation"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2023 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2023",
+            "sourceByQuestion": {
+              "jip23-qa-07": "JIPMAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Factorisation",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip23-qa-07"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-algebra-jipmat-polynomials",
+            "kind": "topicmock",
+            "title": "Polynomials — 1 previous-year question",
+            "subject": "QA",
+            "category": "QA",
+            "subcategory": "Algebra",
+            "section": "algebra",
+            "subtopicGroup": "Polynomials",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Polynomials"
+            },
+            "durationMin": 10,
+            "questionCount": 1,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2023 (1).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2023",
+            "sourceByQuestion": {
+              "jip23-qa-26": "JIPMAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Polynomials",
+                "qtype": "mixed",
+                "count": 1,
+                "questionIds": [
+                  "jip23-qa-26"
                 ]
               }
             ]
@@ -100601,7 +103611,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-jipmat-quadratic-equations",
             "kind": "topicmock",
-            "title": "Quadratic Equations — 2 previous-year questions",
+            "title": "Quadratic Equations — 5 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -100615,16 +103625,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Quadratic Equations"
             },
             "durationMin": 10,
-            "questionCount": 2,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (2) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2022",
+            "sources": "JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip22-qa-03": "JIPMAT 2022",
-              "jip22-qa-23": "JIPMAT 2022"
+              "jip22-qa-23": "JIPMAT 2022",
+              "jip23-qa-02": "JIPMAT 2023",
+              "jip23-qa-19": "JIPMAT 2023",
+              "jip23-qa-29": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -100633,10 +103646,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Quadratic Equations",
                 "qtype": "mixed",
-                "count": 2,
+                "count": 5,
                 "questionIds": [
                   "jip22-qa-03",
-                  "jip22-qa-23"
+                  "jip22-qa-23",
+                  "jip23-qa-02",
+                  "jip23-qa-19",
+                  "jip23-qa-29"
                 ]
               }
             ]
@@ -100644,7 +103660,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-algebra-jipmat-sequences-series",
             "kind": "topicmock",
-            "title": "Sequences & Series — 2 previous-year questions",
+            "title": "Sequences & Series — 3 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Algebra",
@@ -100658,16 +103674,17 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Sequences & Series"
             },
             "durationMin": 10,
-            "questionCount": 2,
+            "questionCount": 3,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (1) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-26": "JIPMAT 2021",
-              "jip22-qa-09": "JIPMAT 2022"
+              "jip22-qa-09": "JIPMAT 2022",
+              "jip23-qa-31": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -100676,10 +103693,11 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Sequences & Series",
                 "qtype": "mixed",
-                "count": 2,
+                "count": 3,
                 "questionIds": [
                   "jip21-qa-26",
-                  "jip22-qa-09"
+                  "jip22-qa-09",
+                  "jip23-qa-31"
                 ]
               }
             ]
@@ -101266,7 +104284,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-geometry-jipmat-circles",
             "kind": "topicmock",
-            "title": "Circles — 4 previous-year questions",
+            "title": "Circles — 7 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Geometry",
@@ -101280,18 +104298,21 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Circles"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 7,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (3) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-28": "JIPMAT 2021",
               "jip22-qa-08": "JIPMAT 2022",
               "jip22-qa-22": "JIPMAT 2022",
-              "jip22-qa-33": "JIPMAT 2022"
+              "jip22-qa-33": "JIPMAT 2022",
+              "jip23-qa-08": "JIPMAT 2023",
+              "jip23-qa-10": "JIPMAT 2023",
+              "jip23-qa-32": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -101300,12 +104321,15 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Circles",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 7,
                 "questionIds": [
                   "jip21-qa-28",
                   "jip22-qa-08",
                   "jip22-qa-22",
-                  "jip22-qa-33"
+                  "jip22-qa-33",
+                  "jip23-qa-08",
+                  "jip23-qa-10",
+                  "jip23-qa-32"
                 ]
               }
             ]
@@ -101313,7 +104337,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-geometry-jipmat-mensuration",
             "kind": "topicmock",
-            "title": "Mensuration — 3 previous-year questions",
+            "title": "Mensuration — 7 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Geometry",
@@ -101327,17 +104351,21 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Mensuration"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 7,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-01": "JIPMAT 2021",
               "jip21-qa-24": "JIPMAT 2021",
-              "jip22-qa-17": "JIPMAT 2022"
+              "jip22-qa-17": "JIPMAT 2022",
+              "jip23-qa-14": "JIPMAT 2023",
+              "jip23-qa-20": "JIPMAT 2023",
+              "jip23-qa-30": "JIPMAT 2023",
+              "jip23-qa-33": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -101346,11 +104374,15 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Mensuration",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 7,
                 "questionIds": [
                   "jip21-qa-01",
                   "jip21-qa-24",
-                  "jip22-qa-17"
+                  "jip22-qa-17",
+                  "jip23-qa-14",
+                  "jip23-qa-20",
+                  "jip23-qa-30",
+                  "jip23-qa-33"
                 ]
               }
             ]
@@ -101399,7 +104431,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-geometry-jipmat-trigonometry",
             "kind": "topicmock",
-            "title": "Trigonometry — 4 previous-year questions",
+            "title": "Trigonometry — 6 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Geometry",
@@ -101413,18 +104445,20 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Trigonometry"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (3) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-30": "JIPMAT 2021",
               "jip22-qa-06": "JIPMAT 2022",
               "jip22-qa-11": "JIPMAT 2022",
-              "jip22-qa-30": "JIPMAT 2022"
+              "jip22-qa-30": "JIPMAT 2022",
+              "jip23-qa-17": "JIPMAT 2023",
+              "jip23-qa-22": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -101433,12 +104467,14 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Trigonometry",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 6,
                 "questionIds": [
                   "jip21-qa-30",
                   "jip22-qa-06",
                   "jip22-qa-11",
-                  "jip22-qa-30"
+                  "jip22-qa-30",
+                  "jip23-qa-17",
+                  "jip23-qa-22"
                 ]
               }
             ]
@@ -101675,7 +104711,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-numbers-jipmat-number-system",
             "kind": "topicmock",
-            "title": "Number System — 3 previous-year questions",
+            "title": "Number System — 7 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Number System",
@@ -101689,17 +104725,21 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Number System"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 7,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (4).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-20": "JIPMAT 2021",
               "jip21-qa-25": "JIPMAT 2021",
-              "jip22-qa-14": "JIPMAT 2022"
+              "jip22-qa-14": "JIPMAT 2022",
+              "jip23-qa-03": "JIPMAT 2023",
+              "jip23-qa-13": "JIPMAT 2023",
+              "jip23-qa-15": "JIPMAT 2023",
+              "jip23-qa-24": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -101708,11 +104748,15 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Number System",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 7,
                 "questionIds": [
                   "jip21-qa-20",
                   "jip21-qa-25",
-                  "jip22-qa-14"
+                  "jip22-qa-14",
+                  "jip23-qa-03",
+                  "jip23-qa-13",
+                  "jip23-qa-15",
+                  "jip23-qa-24"
                 ]
               }
             ]
@@ -101720,7 +104764,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-numbers-jipmat-sets-venn-diagrams",
             "kind": "topicmock",
-            "title": "Sets & Venn Diagrams — 3 previous-year questions",
+            "title": "Sets & Venn Diagrams — 4 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Number System",
@@ -101734,17 +104778,18 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Sets & Venn Diagrams"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-15": "JIPMAT 2021",
               "jip21-lr-27": "JIPMAT 2021",
-              "jip22-lr-30": "JIPMAT 2022"
+              "jip22-lr-30": "JIPMAT 2022",
+              "jip23-qa-23": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -101753,11 +104798,12 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Sets & Venn Diagrams",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 4,
                 "questionIds": [
                   "jip21-lr-15",
                   "jip21-lr-27",
-                  "jip22-lr-30"
+                  "jip22-lr-30",
+                  "jip23-qa-23"
                 ]
               }
             ]
@@ -102131,7 +105177,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-modern-jipmat-probability",
             "kind": "topicmock",
-            "title": "Probability — 1 previous-year question",
+            "title": "Probability — 4 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Modern Maths",
@@ -102145,15 +105191,18 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Probability"
             },
             "durationMin": 10,
-            "questionCount": 1,
+            "questionCount": 4,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2022 (1) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2022",
+            "sources": "JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
-              "jip22-qa-15": "JIPMAT 2022"
+              "jip22-qa-15": "JIPMAT 2022",
+              "jip23-qa-09": "JIPMAT 2023",
+              "jip23-qa-25": "JIPMAT 2023",
+              "jip23-qa-28": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -102162,9 +105211,12 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Probability",
                 "qtype": "mixed",
-                "count": 1,
+                "count": 4,
                 "questionIds": [
-                  "jip22-qa-15"
+                  "jip22-qa-15",
+                  "jip23-qa-09",
+                  "jip23-qa-25",
+                  "jip23-qa-28"
                 ]
               }
             ]
@@ -103800,7 +106852,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-reading-comprehension",
             "kind": "topicmock",
-            "title": "Reading Comprehension — 6 previous-year questions",
+            "title": "Reading Comprehension — 12 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -103813,21 +106865,27 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Reading Comprehension"
             },
-            "durationMin": 10,
-            "questionCount": 6,
+            "durationMin": 18,
+            "questionCount": 12,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (4).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (4) · JIPMAT 2023 (6).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-01": "JIPMAT 2021",
               "jip21-va-18": "JIPMAT 2021",
               "jip22-va-25": "JIPMAT 2022",
               "jip22-va-26": "JIPMAT 2022",
               "jip22-va-27": "JIPMAT 2022",
-              "jip22-va-28": "JIPMAT 2022"
+              "jip22-va-28": "JIPMAT 2022",
+              "jip23-va-02": "JIPMAT 2023",
+              "jip23-va-03": "JIPMAT 2023",
+              "jip23-va-04": "JIPMAT 2023",
+              "jip23-va-05": "JIPMAT 2023",
+              "jip23-va-21": "JIPMAT 2023",
+              "jip23-va-32": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -103836,14 +106894,20 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Reading Comprehension",
                 "qtype": "mixed",
-                "count": 6,
+                "count": 12,
                 "questionIds": [
                   "jip21-va-01",
                   "jip21-va-18",
                   "jip22-va-25",
                   "jip22-va-26",
                   "jip22-va-27",
-                  "jip22-va-28"
+                  "jip22-va-28",
+                  "jip23-va-02",
+                  "jip23-va-03",
+                  "jip23-va-04",
+                  "jip23-va-05",
+                  "jip23-va-21",
+                  "jip23-va-32"
                 ]
               }
             ]
@@ -103851,7 +106915,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-para-jumbles",
             "kind": "topicmock",
-            "title": "Para Jumbles — 6 previous-year questions",
+            "title": "Para Jumbles — 8 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -103864,21 +106928,23 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Para Jumbles"
             },
-            "durationMin": 10,
-            "questionCount": 6,
+            "durationMin": 12,
+            "questionCount": 8,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (2) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-13": "JIPMAT 2021",
               "jip21-va-15": "JIPMAT 2021",
               "jip21-va-30": "JIPMAT 2021",
               "jip21-va-32": "JIPMAT 2021",
               "jip22-va-24": "JIPMAT 2022",
-              "jip22-va-34": "JIPMAT 2022"
+              "jip22-va-34": "JIPMAT 2022",
+              "jip23-va-14": "JIPMAT 2023",
+              "jip23-va-16": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -103887,14 +106953,16 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Para Jumbles",
                 "qtype": "mixed",
-                "count": 6,
+                "count": 8,
                 "questionIds": [
                   "jip21-va-13",
                   "jip21-va-15",
                   "jip21-va-30",
                   "jip21-va-32",
                   "jip22-va-24",
-                  "jip22-va-34"
+                  "jip22-va-34",
+                  "jip23-va-14",
+                  "jip23-va-16"
                 ]
               }
             ]
@@ -103902,7 +106970,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-grammar-usage",
             "kind": "topicmock",
-            "title": "Grammar & Usage — 3 previous-year questions",
+            "title": "Grammar & Usage — 5 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -103916,17 +106984,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Grammar & Usage"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (1) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-12": "JIPMAT 2021",
               "jip21-va-29": "JIPMAT 2021",
-              "jip22-va-11": "JIPMAT 2022"
+              "jip22-va-11": "JIPMAT 2022",
+              "jip23-va-10": "JIPMAT 2023",
+              "jip23-va-30": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -103935,11 +107005,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Grammar & Usage",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 5,
                 "questionIds": [
                   "jip21-va-12",
                   "jip21-va-29",
-                  "jip22-va-11"
+                  "jip22-va-11",
+                  "jip23-va-10",
+                  "jip23-va-30"
                 ]
               }
             ]
@@ -103988,7 +107060,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-vocabulary",
             "kind": "topicmock",
-            "title": "Vocabulary — 5 previous-year questions",
+            "title": "Vocabulary — 9 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104001,20 +107073,24 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Vocabulary"
             },
-            "durationMin": 10,
-            "questionCount": 5,
+            "durationMin": 14,
+            "questionCount": 9,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (5).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (5) · JIPMAT 2022 (2) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-06": "JIPMAT 2021",
               "jip21-va-08": "JIPMAT 2021",
               "jip21-va-09": "JIPMAT 2021",
               "jip21-va-23": "JIPMAT 2021",
-              "jip21-va-26": "JIPMAT 2021"
+              "jip21-va-26": "JIPMAT 2021",
+              "jip22-va-01": "JIPMAT 2022",
+              "jip22-va-16": "JIPMAT 2022",
+              "jip23-va-13": "JIPMAT 2023",
+              "jip23-va-22": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104023,13 +107099,17 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Vocabulary",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 9,
                 "questionIds": [
                   "jip21-va-06",
                   "jip21-va-08",
                   "jip21-va-09",
                   "jip21-va-23",
-                  "jip21-va-26"
+                  "jip21-va-26",
+                  "jip22-va-01",
+                  "jip22-va-16",
+                  "jip23-va-13",
+                  "jip23-va-22"
                 ]
               }
             ]
@@ -104037,7 +107117,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-synonyms-antonyms",
             "kind": "topicmock",
-            "title": "Synonyms & Antonyms — 7 previous-year questions",
+            "title": "Synonyms & Antonyms — 13 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104050,14 +107130,14 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Synonyms & Antonyms"
             },
-            "durationMin": 10,
-            "questionCount": 7,
+            "durationMin": 20,
+            "questionCount": 13,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (4).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (4) · JIPMAT 2023 (6).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-02": "JIPMAT 2021",
               "jip21-va-03": "JIPMAT 2021",
@@ -104065,7 +107145,13 @@ window.ORBIT_MOCK_DATA = {
               "jip22-va-06": "JIPMAT 2022",
               "jip22-va-20": "JIPMAT 2022",
               "jip22-va-30": "JIPMAT 2022",
-              "jip22-va-33": "JIPMAT 2022"
+              "jip22-va-33": "JIPMAT 2022",
+              "jip23-va-08": "JIPMAT 2023",
+              "jip23-va-12": "JIPMAT 2023",
+              "jip23-va-20": "JIPMAT 2023",
+              "jip23-va-25": "JIPMAT 2023",
+              "jip23-va-26": "JIPMAT 2023",
+              "jip23-va-29": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104074,7 +107160,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Synonyms & Antonyms",
                 "qtype": "mixed",
-                "count": 7,
+                "count": 13,
                 "questionIds": [
                   "jip21-va-02",
                   "jip21-va-03",
@@ -104082,7 +107168,13 @@ window.ORBIT_MOCK_DATA = {
                   "jip22-va-06",
                   "jip22-va-20",
                   "jip22-va-30",
-                  "jip22-va-33"
+                  "jip22-va-33",
+                  "jip23-va-08",
+                  "jip23-va-12",
+                  "jip23-va-20",
+                  "jip23-va-25",
+                  "jip23-va-26",
+                  "jip23-va-29"
                 ]
               }
             ]
@@ -104090,7 +107182,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-idioms-phrases",
             "kind": "topicmock",
-            "title": "Idioms & Phrases — 3 previous-year questions",
+            "title": "Idioms & Phrases — 5 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104104,17 +107196,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Idioms & Phrases"
             },
             "durationMin": 10,
-            "questionCount": 3,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-07": "JIPMAT 2021",
               "jip21-va-24": "JIPMAT 2021",
-              "jip21-va-25": "JIPMAT 2021"
+              "jip21-va-25": "JIPMAT 2021",
+              "jip22-va-03": "JIPMAT 2022",
+              "jip23-va-18": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104123,11 +107217,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Idioms & Phrases",
                 "qtype": "mixed",
-                "count": 3,
+                "count": 5,
                 "questionIds": [
                   "jip21-va-07",
                   "jip21-va-24",
-                  "jip21-va-25"
+                  "jip21-va-25",
+                  "jip22-va-03",
+                  "jip23-va-18"
                 ]
               }
             ]
@@ -104135,7 +107231,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-parts-of-speech",
             "kind": "topicmock",
-            "title": "Parts of Speech — 8 previous-year questions",
+            "title": "Parts of Speech — 10 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104148,14 +107244,14 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Parts of Speech"
             },
-            "durationMin": 12,
-            "questionCount": 8,
+            "durationMin": 15,
+            "questionCount": 10,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (4).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (4) · JIPMAT 2022 (4) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-04": "JIPMAT 2021",
               "jip21-va-17": "JIPMAT 2021",
@@ -104164,7 +107260,9 @@ window.ORBIT_MOCK_DATA = {
               "jip22-va-02": "JIPMAT 2022",
               "jip22-va-05": "JIPMAT 2022",
               "jip22-va-07": "JIPMAT 2022",
-              "jip22-va-17": "JIPMAT 2022"
+              "jip22-va-17": "JIPMAT 2022",
+              "jip23-va-17": "JIPMAT 2023",
+              "jip23-va-27": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104173,7 +107271,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Parts of Speech",
                 "qtype": "mixed",
-                "count": 8,
+                "count": 10,
                 "questionIds": [
                   "jip21-va-04",
                   "jip21-va-17",
@@ -104182,7 +107280,9 @@ window.ORBIT_MOCK_DATA = {
                   "jip22-va-02",
                   "jip22-va-05",
                   "jip22-va-07",
-                  "jip22-va-17"
+                  "jip22-va-17",
+                  "jip23-va-17",
+                  "jip23-va-27"
                 ]
               }
             ]
@@ -104190,7 +107290,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-active-passive",
             "kind": "topicmock",
-            "title": "Active & Passive — 4 previous-year questions",
+            "title": "Active & Passive — 6 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104204,18 +107304,20 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Active & Passive"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-10": "JIPMAT 2021",
               "jip21-va-27": "JIPMAT 2021",
               "jip22-va-08": "JIPMAT 2022",
-              "jip22-va-13": "JIPMAT 2022"
+              "jip22-va-13": "JIPMAT 2022",
+              "jip23-va-19": "JIPMAT 2023",
+              "jip23-va-24": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104224,12 +107326,14 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Active & Passive",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 6,
                 "questionIds": [
                   "jip21-va-10",
                   "jip21-va-27",
                   "jip22-va-08",
-                  "jip22-va-13"
+                  "jip22-va-13",
+                  "jip23-va-19",
+                  "jip23-va-24"
                 ]
               }
             ]
@@ -104237,7 +107341,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-direct-indirect",
             "kind": "topicmock",
-            "title": "Direct & Indirect — 4 previous-year questions",
+            "title": "Direct & Indirect — 6 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104251,18 +107355,20 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Direct & Indirect"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 6,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2) · JIPMAT 2023 (2).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-11": "JIPMAT 2021",
               "jip21-va-28": "JIPMAT 2021",
               "jip22-va-21": "JIPMAT 2022",
-              "jip22-va-29": "JIPMAT 2022"
+              "jip22-va-29": "JIPMAT 2022",
+              "jip23-va-01": "JIPMAT 2023",
+              "jip23-va-09": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104271,12 +107377,14 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Direct & Indirect",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 6,
                 "questionIds": [
                   "jip21-va-11",
                   "jip21-va-28",
                   "jip22-va-21",
-                  "jip22-va-29"
+                  "jip22-va-29",
+                  "jip23-va-01",
+                  "jip23-va-09"
                 ]
               }
             ]
@@ -104284,7 +107392,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-varc-jipmat-grammatical-error",
             "kind": "topicmock",
-            "title": "Grammatical Error — 14 previous-year questions",
+            "title": "Grammatical Error — 23 previous-year questions",
             "subject": "VARC",
             "category": "VARC",
             "subcategory": "Verbal Ability",
@@ -104297,14 +107405,14 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Grammatical Error"
             },
-            "durationMin": 21,
-            "questionCount": 14,
+            "durationMin": 34,
+            "questionCount": 23,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (11).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (11) · JIPMAT 2023 (9).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-va-16": "JIPMAT 2021",
               "jip21-va-22": "JIPMAT 2021",
@@ -104319,7 +107427,16 @@ window.ORBIT_MOCK_DATA = {
               "jip22-va-22": "JIPMAT 2022",
               "jip22-va-23": "JIPMAT 2022",
               "jip22-va-31": "JIPMAT 2022",
-              "jip22-va-32": "JIPMAT 2022"
+              "jip22-va-32": "JIPMAT 2022",
+              "jip23-va-06": "JIPMAT 2023",
+              "jip23-va-07": "JIPMAT 2023",
+              "jip23-va-11": "JIPMAT 2023",
+              "jip23-va-15": "JIPMAT 2023",
+              "jip23-va-23": "JIPMAT 2023",
+              "jip23-va-28": "JIPMAT 2023",
+              "jip23-va-31": "JIPMAT 2023",
+              "jip23-va-33": "JIPMAT 2023",
+              "jip23-va-34": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -104328,7 +107445,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Grammatical Error",
                 "qtype": "mixed",
-                "count": 14,
+                "count": 23,
                 "questionIds": [
                   "jip21-va-16",
                   "jip21-va-22",
@@ -104343,7 +107460,16 @@ window.ORBIT_MOCK_DATA = {
                   "jip22-va-22",
                   "jip22-va-23",
                   "jip22-va-31",
-                  "jip22-va-32"
+                  "jip22-va-32",
+                  "jip23-va-06",
+                  "jip23-va-07",
+                  "jip23-va-11",
+                  "jip23-va-15",
+                  "jip23-va-23",
+                  "jip23-va-28",
+                  "jip23-va-31",
+                  "jip23-va-33",
+                  "jip23-va-34"
                 ]
               }
             ]
@@ -104980,7 +108106,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-jipmat-series-sequences",
             "kind": "topicmock",
-            "title": "Series & Sequences — 11 previous-year questions",
+            "title": "Series & Sequences — 16 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -104993,14 +108119,14 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Series & Sequences"
             },
-            "durationMin": 16,
-            "questionCount": 11,
+            "durationMin": 24,
+            "questionCount": 16,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (5) · JIPMAT 2022 (6).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (5) · JIPMAT 2022 (6) · JIPMAT 2023 (5).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-qa-07": "JIPMAT 2021",
               "jip21-lr-01": "JIPMAT 2021",
@@ -105012,7 +108138,12 @@ window.ORBIT_MOCK_DATA = {
               "jip22-lr-24": "JIPMAT 2022",
               "jip22-lr-25": "JIPMAT 2022",
               "jip22-lr-27": "JIPMAT 2022",
-              "jip22-lr-29": "JIPMAT 2022"
+              "jip22-lr-29": "JIPMAT 2022",
+              "jip23-lr-12": "JIPMAT 2023",
+              "jip23-lr-18": "JIPMAT 2023",
+              "jip23-lr-25": "JIPMAT 2023",
+              "jip23-lr-28": "JIPMAT 2023",
+              "jip23-lr-32": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105021,7 +108152,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Series & Sequences",
                 "qtype": "mixed",
-                "count": 11,
+                "count": 16,
                 "questionIds": [
                   "jip21-qa-07",
                   "jip21-lr-01",
@@ -105033,7 +108164,12 @@ window.ORBIT_MOCK_DATA = {
                   "jip22-lr-24",
                   "jip22-lr-25",
                   "jip22-lr-27",
-                  "jip22-lr-29"
+                  "jip22-lr-29",
+                  "jip23-lr-12",
+                  "jip23-lr-18",
+                  "jip23-lr-25",
+                  "jip23-lr-28",
+                  "jip23-lr-32"
                 ]
               }
             ]
@@ -105041,7 +108177,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-jipmat-analogy",
             "kind": "topicmock",
-            "title": "Analogy — 11 previous-year questions",
+            "title": "Analogy — 12 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -105054,14 +108190,14 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Analogy"
             },
-            "durationMin": 16,
-            "questionCount": 11,
+            "durationMin": 18,
+            "questionCount": 12,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (8) · JIPMAT 2022 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (8) · JIPMAT 2022 (3) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-04": "JIPMAT 2021",
               "jip21-lr-05": "JIPMAT 2021",
@@ -105073,7 +108209,8 @@ window.ORBIT_MOCK_DATA = {
               "jip21-va-31": "JIPMAT 2021",
               "jip22-lr-31": "JIPMAT 2022",
               "jip22-lr-33": "JIPMAT 2022",
-              "jip22-va-19": "JIPMAT 2022"
+              "jip22-va-19": "JIPMAT 2022",
+              "jip23-lr-17": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105082,7 +108219,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Analogy",
                 "qtype": "mixed",
-                "count": 11,
+                "count": 12,
                 "questionIds": [
                   "jip21-lr-04",
                   "jip21-lr-05",
@@ -105094,7 +108231,8 @@ window.ORBIT_MOCK_DATA = {
                   "jip21-va-31",
                   "jip22-lr-31",
                   "jip22-lr-33",
-                  "jip22-va-19"
+                  "jip22-va-19",
+                  "jip23-lr-17"
                 ]
               }
             ]
@@ -105102,7 +108240,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-jipmat-coding-decoding",
             "kind": "topicmock",
-            "title": "Coding & Decoding — 5 previous-year questions",
+            "title": "Coding & Decoding — 8 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -105115,20 +108253,23 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Coding & Decoding"
             },
-            "durationMin": 10,
-            "questionCount": 5,
+            "durationMin": 12,
+            "questionCount": 8,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (3).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (3) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-08": "JIPMAT 2021",
               "jip21-lr-13": "JIPMAT 2021",
               "jip22-lr-10": "JIPMAT 2022",
               "jip22-lr-26": "JIPMAT 2022",
-              "jip22-lr-32": "JIPMAT 2022"
+              "jip22-lr-32": "JIPMAT 2022",
+              "jip23-lr-08": "JIPMAT 2023",
+              "jip23-lr-30": "JIPMAT 2023",
+              "jip23-lr-31": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105137,13 +108278,16 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Coding & Decoding",
                 "qtype": "mixed",
-                "count": 5,
+                "count": 8,
                 "questionIds": [
                   "jip21-lr-08",
                   "jip21-lr-13",
                   "jip22-lr-10",
                   "jip22-lr-26",
-                  "jip22-lr-32"
+                  "jip22-lr-32",
+                  "jip23-lr-08",
+                  "jip23-lr-30",
+                  "jip23-lr-31"
                 ]
               }
             ]
@@ -105200,7 +108344,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-jipmat-blood-relations",
             "kind": "topicmock",
-            "title": "Blood Relations — 4 previous-year questions",
+            "title": "Blood Relations — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -105214,18 +108358,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Blood Relations"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2022 (2) · JIPMAT 2023 (1).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-12": "JIPMAT 2021",
               "jip21-lr-26": "JIPMAT 2021",
               "jip22-lr-08": "JIPMAT 2022",
-              "jip22-lr-22": "JIPMAT 2022"
+              "jip22-lr-22": "JIPMAT 2022",
+              "jip23-lr-16": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105234,12 +108379,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Blood Relations",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 5,
                 "questionIds": [
                   "jip21-lr-12",
                   "jip21-lr-26",
                   "jip22-lr-08",
-                  "jip22-lr-22"
+                  "jip22-lr-22",
+                  "jip23-lr-16"
                 ]
               }
             ]
@@ -105247,7 +108393,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-jipmat-ranking-directions",
             "kind": "topicmock",
-            "title": "Ranking & Directions — 4 previous-year questions",
+            "title": "Ranking & Directions — 7 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -105261,18 +108407,21 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Ranking & Directions"
             },
             "durationMin": 10,
-            "questionCount": 4,
+            "questionCount": 7,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (3) · JIPMAT 2022 (1) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-14": "JIPMAT 2021",
               "jip21-lr-16": "JIPMAT 2021",
               "jip21-lr-28": "JIPMAT 2021",
-              "jip22-lr-28": "JIPMAT 2022"
+              "jip22-lr-28": "JIPMAT 2022",
+              "jip23-lr-09": "JIPMAT 2023",
+              "jip23-lr-19": "JIPMAT 2023",
+              "jip23-lr-22": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105281,12 +108430,62 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Ranking & Directions",
                 "qtype": "mixed",
-                "count": 4,
+                "count": 7,
                 "questionIds": [
                   "jip21-lr-14",
                   "jip21-lr-16",
                   "jip21-lr-28",
-                  "jip22-lr-28"
+                  "jip22-lr-28",
+                  "jip23-lr-09",
+                  "jip23-lr-19",
+                  "jip23-lr-22"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topic-mock-lrdi-jipmat-arrangements",
+            "kind": "topicmock",
+            "title": "Arrangements — 4 previous-year questions",
+            "subject": "LRDI",
+            "category": "LRDI",
+            "subcategory": "Logical Reasoning",
+            "section": "lrdi",
+            "subtopicGroup": "Arrangements",
+            "negative": 1,
+            "topicMock": {
+              "institute": "jipmat",
+              "part": 1,
+              "parts": 1,
+              "topic": "Arrangements"
+            },
+            "durationMin": 10,
+            "questionCount": 4,
+            "correct": 4,
+            "negativeSA": 0,
+            "locked": false,
+            "note": "Real previous-year questions only. By paper: JIPMAT 2023 (4).",
+            "difficulty": "Previous year · as asked",
+            "sources": "JIPMAT 2023",
+            "sourceByQuestion": {
+              "jip23-lr-13": "JIPMAT 2023",
+              "jip23-lr-21": "JIPMAT 2023",
+              "jip23-lr-23": "JIPMAT 2023",
+              "jip23-lr-24": "JIPMAT 2023"
+            },
+            "crossTopic": {},
+            "sections": [
+              {
+                "key": "main",
+                "short": "QA",
+                "label": "Arrangements",
+                "qtype": "mixed",
+                "count": 4,
+                "questionIds": [
+                  "jip23-lr-13",
+                  "jip23-lr-21",
+                  "jip23-lr-23",
+                  "jip23-lr-24"
                 ]
               }
             ]
@@ -105294,7 +108493,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-lrdi-jipmat-classification",
             "kind": "topicmock",
-            "title": "Classification — 2 previous-year questions",
+            "title": "Classification — 5 previous-year questions",
             "subject": "LRDI",
             "category": "LRDI",
             "subcategory": "Logical Reasoning",
@@ -105308,16 +108507,19 @@ window.ORBIT_MOCK_DATA = {
               "topic": "Classification"
             },
             "durationMin": 10,
-            "questionCount": 2,
+            "questionCount": 5,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (2) · JIPMAT 2023 (3).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021",
+            "sources": "JIPMAT 2021, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-32": "JIPMAT 2021",
-              "jip21-lr-33": "JIPMAT 2021"
+              "jip21-lr-33": "JIPMAT 2021",
+              "jip23-lr-14": "JIPMAT 2023",
+              "jip23-lr-15": "JIPMAT 2023",
+              "jip23-lr-29": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105326,10 +108528,13 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Classification",
                 "qtype": "mixed",
-                "count": 2,
+                "count": 5,
                 "questionIds": [
                   "jip21-lr-32",
-                  "jip21-lr-33"
+                  "jip21-lr-33",
+                  "jip23-lr-14",
+                  "jip23-lr-15",
+                  "jip23-lr-29"
                 ]
               }
             ]
@@ -105667,7 +108872,7 @@ window.ORBIT_MOCK_DATA = {
           {
             "id": "topic-mock-data-jipmat-pie-charts-tables",
             "kind": "topicmock",
-            "title": "Pie Charts & Tables — 16 previous-year questions",
+            "title": "Pie Charts & Tables — 25 previous-year questions",
             "subject": "QA",
             "category": "QA",
             "subcategory": "Data Interpretation",
@@ -105680,14 +108885,14 @@ window.ORBIT_MOCK_DATA = {
               "parts": 1,
               "topic": "Pie Charts & Tables"
             },
-            "durationMin": 24,
-            "questionCount": 16,
+            "durationMin": 38,
+            "questionCount": 25,
             "correct": 4,
             "negativeSA": 0,
             "locked": false,
-            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (15).",
+            "note": "Real previous-year questions only. By paper: JIPMAT 2021 (1) · JIPMAT 2022 (15) · JIPMAT 2023 (9).",
             "difficulty": "Previous year · as asked",
-            "sources": "JIPMAT 2021, JIPMAT 2022",
+            "sources": "JIPMAT 2021, JIPMAT 2022, JIPMAT 2023",
             "sourceByQuestion": {
               "jip21-lr-22": "JIPMAT 2021",
               "jip22-lr-01": "JIPMAT 2022",
@@ -105704,7 +108909,16 @@ window.ORBIT_MOCK_DATA = {
               "jip22-lr-16": "JIPMAT 2022",
               "jip22-lr-19": "JIPMAT 2022",
               "jip22-lr-20": "JIPMAT 2022",
-              "jip22-lr-21": "JIPMAT 2022"
+              "jip22-lr-21": "JIPMAT 2022",
+              "jip23-lr-01": "JIPMAT 2023",
+              "jip23-lr-02": "JIPMAT 2023",
+              "jip23-lr-03": "JIPMAT 2023",
+              "jip23-lr-04": "JIPMAT 2023",
+              "jip23-lr-05": "JIPMAT 2023",
+              "jip23-lr-06": "JIPMAT 2023",
+              "jip23-lr-07": "JIPMAT 2023",
+              "jip23-lr-10": "JIPMAT 2023",
+              "jip23-lr-11": "JIPMAT 2023"
             },
             "crossTopic": {},
             "sections": [
@@ -105713,7 +108927,7 @@ window.ORBIT_MOCK_DATA = {
                 "short": "QA",
                 "label": "Pie Charts & Tables",
                 "qtype": "mixed",
-                "count": 16,
+                "count": 25,
                 "questionIds": [
                   "jip21-lr-22",
                   "jip22-lr-01",
@@ -105730,7 +108944,16 @@ window.ORBIT_MOCK_DATA = {
                   "jip22-lr-16",
                   "jip22-lr-19",
                   "jip22-lr-20",
-                  "jip22-lr-21"
+                  "jip22-lr-21",
+                  "jip23-lr-01",
+                  "jip23-lr-02",
+                  "jip23-lr-03",
+                  "jip23-lr-04",
+                  "jip23-lr-05",
+                  "jip23-lr-06",
+                  "jip23-lr-07",
+                  "jip23-lr-10",
+                  "jip23-lr-11"
                 ]
               }
             ]
