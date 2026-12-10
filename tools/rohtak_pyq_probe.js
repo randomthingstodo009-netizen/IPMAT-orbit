@@ -64,6 +64,37 @@ for (const p of PAPERS) {
   const contradiction = named.filter(q => ids.has(q));
   check(contradiction.length === 0,
     p.id + ': no note calls a present question "left out"', contradiction.join(', '));
+  // The check above only ever matched BANK ids, and the contradiction that
+  // shipped was written in PAPER numbers ("QA-01 to QA-05"), which no pattern
+  // here could see. This reads paper numbers instead.
+  //
+  // The hard part is that a note names a question for two opposite reasons: to
+  // say it is LEFT OUT, and to say it is void - printed, shown, not scored. The
+  // 2020 card names QA-06, QA-09 and LR-04 for the second reason, and flagging
+  // those would punish a correct card. So the verdict is read from the words
+  // that immediately FOLLOW the number, not from the sentence around it: "is
+  // void" keeps it, "was not reproduced" or "left out" condemns it.
+  const OMITS = /\b(?:is|are|was|were)?\s*(?:left out|omitted|missing|not (?:reproduced|included|printed|carried))\b|\bexcluded from the paper\b/i;
+  const paperNums = notes.match(
+    /\b(QA|LR|VA|VARC)-(\d{2})(?:\s*(?:to|-|–)\s*(?:QA|LR|VA|VARC)-?(\d{2}))?/g) || [];
+  const tag = { QA: 'qa', LR: 'lr', VA: 'va', VARC: 'va' };
+  const wrong = [];
+  for (const token of paperNums) {
+    const m = token.match(/^(QA|LR|VA|VARC)-(\d{2})(?:.*?(?:QA|LR|VA|VARC)-?(\d{2}))?$/);
+    if (!m) continue;
+    const at = notes.indexOf(token);
+    const after = notes.slice(at + token.length, at + token.length + 90);
+    if (!OMITS.test(after)) continue;
+    const lo = Number(m[2]);
+    const hi = m[3] ? Number(m[3]) : lo;
+    for (let n = lo; n <= hi; n += 1) {
+      const guess = `roh${p.id.slice(-2)}-${tag[m[1]]}-${String(n).padStart(2, '0')}`;
+      if (ids.has(guess)) wrong.push(`${m[1]}-${String(n).padStart(2, '0')}`);
+    }
+  }
+  check(wrong.length === 0,
+    p.id + ': no note claims a printed question was left out',
+    wrong.join(', '));
   const sectionTotals = p.sections.map(s => s.questionIds.length);
   const stated = notes.match(/Quantitative Ability (\d+), Logical Reasoning (\d+), Verbal Ability (\d+)/);
   if (stated) {

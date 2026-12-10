@@ -47,13 +47,16 @@ PAPER = {
         "rather than for timing practice.",
         "+4 correct, −1 wrong on every section; no question carried partial marks.",
         "THREE QUESTIONS ARE VOID and are marked as such on the screen, each "
-        "with the reason in its explanation. QA-06's data cannot fix the answer; "
-        "QA-09's options do not contain the value the question works out to; "
-        "LR-04 was set with a picture of four dice that is not reproduced, "
-        "leaving five of its nine possible totals different from the key. All "
-        "three are kept so the paper is complete, and all are scored 0 for "
-        "everyone and excluded from the total, which is out of 228 rather than "
-        "240.",
+        "with the reason in its explanation. QA-06's data cannot fix the answer: "
+        "it asks for a time margin but gives only one speed. QA-09 offers no "
+        "option that any reading of the question produces. LR-04 asks about a "
+        "picture of four dice, and the dice pictured cannot be relied on. All "
+        "three are kept so the "
+        "paper is complete, and all are scored 0 for everyone and excluded from "
+        "the total, which is out of 228 rather than 240.",
+        "Section timings shown add up to the paper's 120 minutes, but the 2020 "
+        "paper had no sectional lock either. The split is a guide to how long to "
+        "spend, not a rule the clock enforces.",
         "One question is left keyed but does not fully determine its answer: "
         "LR-01's arrangement admits four layouts, two giving each of two "
         "options. It is not void because the source's reading is a real one and "

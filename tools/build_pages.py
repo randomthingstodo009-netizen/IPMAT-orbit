@@ -563,6 +563,32 @@ def page_previous_papers(mocks):
         void_note = (' <strong>' + bits + '</strong>. Those questions stay in the paper, '
                      'because they were asked, and each is marked &ldquo;dropped from '
                      'scoring&rdquo; on the question itself and excluded from the total.')
+    # What was wrong with the Rohtak papers, stated where a reader will see it.
+    # The card notes describe what is missing; this says what was fixed, because
+    # a reader who sat the paper before the fix deserves to know what changed.
+    rohtak_fixed = [p for p in previous
+                    if 'rohtak' in (p.get('patternKey') or '').lower()
+                    or 'Rohtak' in (p.get('title') or '')]
+    corrected = ''
+    if rohtak_fixed:
+        corrected = (
+            '<h3>What was corrected in the Rohtak papers</h3>'
+            '<p>Three faults were found in the Rohtak previous-year papers and are now '
+            'fixed. The notes on each paper used to describe a different paper from the '
+            'one printed: the 2019 card said eight questions were left out for want of a '
+            'figure, and all eight were in fact printed, numbered as the paper numbers '
+            'them. Those notes now state the real omissions and say that this edition '
+            'numbers the questions as it prints them, because the paper&rsquo;s own '
+            'numbering runs over its gaps. In the 2020 paper one void question was '
+            'explained as having no correct option, when the correct value was among '
+            'the four; the reason given now is the true one, that the question does not '
+            'determine the value at all. And one 2019 mixture question carried a working '
+            'that contradicted its own answer; it has been re-set from its own numbers '
+            'and its key checked arithmetically. Both cards also now say that the '
+            'section timings add up to the paper&rsquo;s total but no sectional lock was '
+            'enforced, which the old cards left a reader to infer wrongly.</p>'
+        )
+
     previous_table = (
         '<h2>The papers, year by year</h2>'
         '<p>Each year sits as its own full-length mock, and no two institutes are the same shape: '
@@ -571,6 +597,7 @@ def page_previous_papers(mocks):
         'paper with no sectional lock. Each paper keeps its own count, section timings and marking '
         'rather than being forced into today&rsquo;s pattern.'
         + partial_note + void_note + '</p>'
+        + corrected +
         '<table><thead><tr><th>Paper</th><th>Questions</th><th>Time</th><th>Sections</th></tr></thead>'
         f'<tbody>{previous_rows}</tbody></table>'
         '<p><a class="cta" href="../ipmat-mock-tests">Sit a previous year paper</a></p>'

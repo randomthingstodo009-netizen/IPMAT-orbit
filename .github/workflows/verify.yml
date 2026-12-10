@@ -120,6 +120,13 @@ jobs:
       - name: The authored Rohtak devices are internally consistent
         run: python3 tools/rohtak_devices.py
 
+      # The previous-year papers describe themselves in a notes list, and that
+      # list is what a candidate reads before sitting one. It said the 2019 paper
+      # left out eight questions that it in fact printed, and gave the wrong
+      # reason for a void question in 2020. No gate read a note.
+      - name: The previous-year notes agree with the papers they describe
+        run: python3 tools/rohtak_pyq_notes.py
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.
