@@ -464,6 +464,21 @@ const heads = [...body.querySelectorAll('.mx-shelf-group .mx-topic-group')]
   .map(n => n.textContent.trim());
 check(heads.length === 3 && /JIPMAT/.test(heads[2]),
   'the shelf is split into a sub-section per exam', heads.join(' | '));
+// A student who wants JIPMAT should not have to scroll past eight Indore
+// papers to reach it: the exam filter narrows the shelf to one exam.
+const examChips = [...body.querySelectorAll('.mx-stream-tab')].map(b => b.textContent.trim());
+check(examChips.some(t => /^JIPMAT \(4\)/.test(t)),
+  'the shelf offers a JIPMAT filter', examChips.join(' | '));
+const jipChip = [...body.querySelectorAll('.mx-stream-tab')].find(b => /^JIPMAT \(/.test(b.textContent));
+if (jipChip) {
+  jipChip.click();
+  const narrowed = [...body.querySelectorAll('.mx-card')].map(c => (c.querySelector('h3') || {}).textContent);
+  check(narrowed.length === 4 && narrowed.every(t => /JIPMAT/.test(t)),
+    'and it narrows the shelf to the four JIPMAT papers', narrowed.join(', '));
+  check(!!body.querySelector('.mx-shelf-group .mx-topic-group'),
+    'with the JIPMAT heading still above them');
+  window.__orbitMocks.openCatalogue('prev-full');
+}
 const jipFull = [...body.querySelectorAll('.mx-card')]
   .filter(c => /JIPMAT/.test(c.textContent));
 check(jipFull.length === 4 && jipFull.some(c => /JIPMAT 2024/.test(c.textContent)),
@@ -477,6 +492,9 @@ const rows = [...body.querySelectorAll('.mx-menu-row')];
 check(rows.length === 2, 'Previous Year offers two sections', String(rows.length));
 const labels = rows.map(r => r.textContent);
 check(labels.some(t => /Full Length Papers/.test(t)), 'one is Full Length Papers', labels.join(' | '));
+check(labels.some(t => /JIPMAT/.test(t)),
+  'the Previous Year menu names JIPMAT, so the shelf is findable',
+  labels.join(' | '));
 check(labels.some(t => /Topic Wise/.test(t)), 'one is Topic Wise', labels.join(' | '));
 
 // A menu row counting sets must count sets. This row once printed "NaN sets"

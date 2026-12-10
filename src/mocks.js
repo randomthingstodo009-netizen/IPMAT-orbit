@@ -560,11 +560,15 @@ window.initOrbitMocks = function (deps) {
   // Previous Year is two shelves, not one. A real paper is a full sitting; a
   // topic-wise set is the same real questions grouped by topic. They answer
   // different revision questions, so they are named separately.
+  // Each row names the exams it leads to. A row that said only "Every past
+  // paper" left a student looking for JIPMAT with no reason to open it, and
+  // that is how four real JIPMAT papers stayed unread behind this menu.
   const PREVIOUS_ROWS = [
     { key: 'prev-full', title: 'Full Length Papers',
-      note: 'Every past paper, sat whole' },
+      note: 'Every past paper, sat whole — IIM Indore, IIM Rohtak and JIPMAT, ' +
+        'each under its own heading' },
     { key: 'prev-topic', title: 'Topic Wise',
-      note: 'Past questions grouped by topic' },
+      note: 'Past questions grouped by topic, IIM Indore, IIM Rohtak and JIPMAT kept apart' },
   ];
 
   function mockLanding() {
@@ -852,7 +856,7 @@ window.initOrbitMocks = function (deps) {
       .reduce((n, inst) => n + (all[section][inst] || []).length, 0);
   }
 
-  function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter) {
+  function renderCatalogue(format, streamFilter, blockFilter, subtopicFilter, examFilter) {
     stopTick();
     destroyCalculator();
     dialog.classList.remove('exam-mode');
@@ -925,7 +929,10 @@ window.initOrbitMocks = function (deps) {
       // These are practice papers, not IIM-published mocks, so the tab says so.
       { id: 'indore', label: 'IPMAT Indore pattern (' + indoreCount + ' practice)' },
       { id: 'rohtak', label: 'IPMAT Rohtak (' + rohtakCount + ' Mocks)' },
-      { id: 'jipmat', label: 'JIPMAT (' + jipmatCount + ' Mocks)' },
+      // "JIPMAT" alone sits a few lines above the previous-year JIPMAT
+      // sub-section and reads as a competing answer to "where is JIPMAT?".
+      // These tabs are the practice library, so they say so.
+      { id: 'jipmat', label: 'JIPMAT pattern (' + jipmatCount + ' practice)' },
       { id: 'iimb-ug', label: 'IIM Bangalore UG (' + iimbCount + ' Mocks)' },
       { id: 'other', label: 'Other IIMs (' + otherCount + ')' },
       { id: 'section', label: 'Sectional (' + sectionalCount() + ')' }
@@ -1153,18 +1160,23 @@ window.initOrbitMocks = function (deps) {
       // is exactly how JIPMAT 2024 went unread on the shelf beside it. On the
       // Previous Year shelf the cards are grouped by the exam that set them,
       // each group headed by the institute's own name and the years on it.
-      const groups = curCat === 'prev-full' ? previousByInstitute(items) : null;
-      if (groups) {
+      const allGroups = curCat === 'prev-full' ? previousByInstitute(items) : null;
+      // Picking an exam narrows the shelf to that exam's papers. A student who
+      // wants JIPMAT should not have to scroll past eight Indore papers to
+      // reach it, nor trust that the heading is somewhere below.
+      const groups = allGroups && examFilter
+        ? allGroups.filter(g => g.key === examFilter) : allGroups;
+      if (allGroups) {
         const shelfNav = h('div', 'mx-topic-nav');
         const row = h('div', 'mx-stream-tabs');
-        row.append(h('span', 'mx-tab-label', 'Institute:'));
-        groups.forEach(g => {
-          const chip = btn(g.name + ' (' + g.papers.length + ')', 'mx-stream-tab mx-jump',
-            () => {
-              const target = document.getElementById('prev-group-' + g.key);
-              if (target) target.scrollIntoView({ block: 'start', behavior: 'smooth' });
-            });
-          row.append(chip);
+        row.append(h('span', 'mx-tab-label', 'Exam:'));
+        const total = allGroups.reduce((n, g) => n + g.papers.length, 0);
+        row.append(btn('All (' + total + ')', 'mx-stream-tab' + (!examFilter ? ' active' : ''),
+          () => renderCatalogue('prev-full')));
+        allGroups.forEach(g => {
+          row.append(btn(g.name + ' (' + g.papers.length + ')',
+            'mx-stream-tab' + (g.key === examFilter ? ' active' : ''),
+            () => renderCatalogue('prev-full', undefined, undefined, undefined, g.key)));
         });
         shelfNav.append(row);
         body.append(shelfNav);
