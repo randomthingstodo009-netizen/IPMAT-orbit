@@ -448,4 +448,165 @@ SETS = [
              "reward, not abolition or cost."),
         ],
     ),
+
+    # ---------------------------------------------------------------- set 4
+    (
+        "Economic forecasts are graded on a curve that the forecasters "
+        "set themselves. A projection is rarely judged against what "
+        "happened; it is judged against what other forecasters "
+        "projected, and a number that matched the consensus is treated "
+        "as sound even when the consensus was wrong. This is not "
+        "dishonesty. It is the ordinary logic of a profession whose "
+        "product cannot be checked until long after the fee has been "
+        "paid, and whose members are rewarded for being plausible in "
+        "the present rather than accurate in the future. The discipline "
+        "this produces is real but narrow. A forecaster who departs "
+        "from the crowd and is right is celebrated once and distrusted "
+        "thereafter, because no one can tell a lucky contrarian from a "
+        "careless one until the next forecast. A forecaster who stays "
+        "with the crowd and is wrong is never blamed at all, since "
+        "everyone was wrong together. The career incentive is therefore "
+        "to be wrong in company, and a profession that optimises for "
+        "that incentive will produce consensus errors with impressive "
+        "regularity.\n\n"
+        "Weather forecasting is the exception that shows what the rule "
+        "requires. Its errors are scored within days, against a measurement "
+        "nobody chose after the fact, and the scorer is nature rather than a "
+        "client. A weather forecaster who follows the consensus and is wrong "
+        "is wrong in public by the weekend, so the cushion that protects an "
+        "economic forecaster for a year does not exist. The lesson is not that "
+        "meteorologists are braver. It is that the length of the feedback loop "
+        "decides how much discipline a profession can be expected to show, and "
+        "a field that waits two years to learn whether it was right is asking "
+        "its members to be disciplined on credit.\n\n"
+        "The usual remedy proposed is accountability: "
+        "publish the forecasts, score them publicly, and let the record "
+        "speak. It is a good remedy, and it does less than its "
+        "advocates expect. Scoring makes a forecaster cautious, and "
+        "caution has a shape of its own. A forecast wide enough to be "
+        "unfalsifiable always scores as accurate, so a published record "
+        "pushes the timid towards vagueness rather than towards "
+        "accuracy. The remedy that actually changes behaviour is the "
+        "one nobody proposes, because it is uncomfortable for the "
+        "people who would have to adopt it: reward the forecaster who "
+        "was wrong in an interesting way over the one who was vague in "
+        "a safe one. ",
+        [
+            ('Reading Comprehension',
+             "Which of the following best states the author's central claim?",
+             ['Scoring forecasters publicly helps less than its advocates expect, because it rewards caution, and what would change behaviour is rewarding interesting error instead', 'Forecasters should be scored against outcomes rather than against one another, and the profession would then become accurate', 'Consensus forecasts are valuable and should be published, since being wrong together damages nobody\'s reputation', 'Economic forecasting cannot improve until the public learns to discount all projections equally'],
+             0,
+             "The claim has two halves: accountability is a real but limited remedy, and the incentive that would actually work is the one nobody proposes. Only option one carries both. Option two is the remedy the author calls insufficient on its own; option three describes the state the author criticises; option four is a conclusion about the public that the passage never reaches."),
+            ('Reading Comprehension',
+             "As used in the passage, 'plausible in the present' most nearly means",
+             ['believable to the people judging the forecast now', 'likely to be proved correct later', 'expressed in language a general reader can follow', 'consistent with the forecasts of the recent past'],
+             0,
+             "The phrase is set against 'accurate in the future': the contrast is between sounding credible to today's audience and turning out right. Option four is close but describes consensus-following, which the passage names separately."),
+            ('Reading Comprehension',
+             'The passage suggests that a forecaster who is right against the consensus is',
+             ['praised once but not trusted afterwards', 'rewarded with more influence over the consensus', 'ignored because a single correct call proves nothing', 'more likely to repeat the correct call next time'],
+             0,
+             "The passage says such a forecaster 'is celebrated once and distrusted thereafter'. The other options either reverse the distrust or invent a belief about future performance."),
+            ('Reading Comprehension',
+             "Which of the following, if true, would most weaken the author's "
+             "account of why forecasters follow the crowd, and with it the "
+             "conclusion that the profession will keep producing consensus "
+             "errors?",
+             ['Clients judge a forecaster solely by how close the projection came to the outcome', "Clients prefer a forecaster whose numbers resemble other forecasters'", 'Forecasters are rarely dismissed for a single wrong projection', 'Forecasters earn more when their projections are quoted in the press'],
+             0,
+             'The author explains crowd-following as a career incentive: being wrong in company is safe. If clients scored forecasters only against outcomes, matching the crowd would buy nothing and the incentive would not operate. Options two and three state the incentive, and four gives a related reason to be quoted, not to conform.'),
+            ('Reading Comprehension',
+             'Which of the following does the passage NOT support, on the '
+             'author\'s account?',
+             ['A consensus forecast that proves wrong damages the reputations of the forecasters who made it', 'A forecast too wide to be disproved tends to score as accurate', 'Forecasters are judged against one another rather than against outcomes', 'A contrarian who turns out right is trusted less than one who never departed from the crowd'],
+             0,
+             "The passage says a forecaster who is wrong with everyone 'is never blamed at all'. The other three restate sentences in paragraphs one to three."),
+            ('Reading Comprehension',
+             'The remedy the author prefers is one that',
+             ['would require institutions to accept a kind of failure they now punish', "has already been adopted by the profession's leading bodies", 'depends on forecasts being scored more often', 'would remove the incentive to publish forecasts at all'],
+             0,
+             "The final sentence calls it 'the one nobody proposes, because it is uncomfortable for the people who would have to adopt it'. That is an institutional reluctance to reward interesting failure, not a scoring change or a withdrawal from publishing."),
+        ],
+    ),
+    # ---------------------------------------------------------------- set 5
+    (
+        "The case for repairing a machine rather than replacing it is "
+        "usually put in environmental terms, and the environmental case "
+        "is genuinely strong. The economic case is stronger, and it is "
+        "made less often because it requires admitting something "
+        "unflattering about how firms buy. A firm that replaces a "
+        "machine does so once, in a decision made by one manager in one "
+        "quarter. A firm that repairs it signs a series of small "
+        "cheques, each of which must be justified separately, by "
+        "different people, against a budget that is watched. Replacing "
+        "is easier to approve than maintaining even when maintaining is "
+        "cheaper over any horizon longer than the manager's tenure. "
+        "This is not a story about stupidity. It is a story about "
+        "accounting periods. A purchase is capitalised: it appears on "
+        "the balance sheet as an asset and its cost is spread across "
+        "the years that benefit from it. A repair is expensed: it lands "
+        "in this year's costs in full, and this year's costs are the "
+        "number the manager is measured on. The two outlays may be "
+        "identical in total, but only one of them is visible as a cost "
+        "in the year it is made. A rational manager optimising a "
+        "measured number will prefer the option that keeps the number "
+        "down, and the accounting rules have already decided which "
+        "option that is. The consequences are not confined to the "
+        "firm's own books. Machinery that is replaced rather than "
+        "repaired leaves the second-hand market thin, which raises the "
+        "price of used equipment, which makes repair less attractive to "
+        "everyone who is not the original buyer, which thins the market "
+        "further. The repair trade itself shrinks as the demand for it "
+        "falls, so the skills that would make repair cheap disappear, "
+        "and replacement becomes reasonable for a reason that the first "
+        "firm never considered.\n\n"
+        "Leasing looks like the compromise and is not one. It moves the "
+        "machine off the balance sheet entirely, which removes the capitalised "
+        "asset that made replacement attractive in the first place, and it "
+        "buys the firm the right to keep using equipment it would never have "
+        "repaired. The firm's measured costs fall, its reported assets fall, "
+        "and the machine is maintained by whoever owns it -- usually the "
+        "lessor, who has the repair trade's skills precisely because that is "
+        "the business. Leasing works, in other words, by relocating the "
+        "maintenance decision to a party whose accounting makes it "
+        "visible.\n\n"
+        "None of this is undone by telling "
+        "managers to think long term. The incentive is built into the "
+        "statements they are judged by, and until the statements "
+        "change, the advice asks them to be worse at their jobs. What "
+        "changes behaviour is a rule about what counts as an asset. ",
+        [
+            ('Reading Comprehension',
+             "The author's primary purpose is to",
+             ['identify an accounting cause for a business practice usually explained environmentally', 'argue that environmental arguments for repair are incorrect', 'show that managers who replace machinery are behaving irrationally', 'propose that second-hand machinery markets be regulated'],
+             0,
+             "The opening contrasts the usual environmental case with the stronger economic one and the rest of the passage explains it through accounting periods. Option two misreads 'genuinely strong' as incorrect; option three is explicitly denied."),
+            ('Reading Comprehension',
+             'According to the passage, a repair is harder to approve than a purchase partly because the repair',
+             ['recurs as a series of separable outlays each needing its own justification', 'costs more in total over the life of the machine', 'requires approval from a more senior level of management', 'cannot be capitalised under any accounting rule'],
+             0,
+             "Paragraph one describes 'a series of small cheques, each of which must be justified separately, by different people'. The passage says maintaining can be cheaper, and says nothing about seniority."),
+            ('Reading Comprehension',
+             "The word 'expensed' as used in paragraph two means",
+             ["charged in full against the current year's costs", 'removed from the balance sheet as worthless', "paid for out of a manager's discretionary budget", 'recorded as an asset and depreciated over time'],
+             0,
+             "The sentence contrasts expensing with capitalising, and defines it as landing 'in this year's costs in full'. Option four describes the capitalised treatment instead."),
+            ('Reading Comprehension',
+             'It can be inferred that the thinning of the second-hand market',
+             ['makes replacement look reasonable for reasons unrelated to the original decision', 'is the main reason firms replace machinery in the first place', 'has no effect on firms that only ever buy new equipment', 'is reversed once repair skills become scarce'],
+             0,
+             "Paragraph three traces the loop and ends by saying replacement becomes 'reasonable for a reason that the first firm never considered'. The market's thinness is a consequence, not the original cause."),
+            ('Reading Comprehension',
+             'The author would most likely respond to the advice that managers should think long term by saying that',
+             ['it asks them to act against the measure their performance is judged on', 'it is correct but rarely followed because managers are impatient', 'it would work if managers were trained in life-cycle costing', "it understates how much repair costs over a machine's life"],
+             0,
+             "The final paragraph says the advice 'asks them to be worse at their jobs' because the incentive is in the statements. The passage locates the problem in measurement, not in patience or training."),
+            ('Reading Comprehension',
+             "How does the passage connect accounting convention to the decision "
+             "between repairing and replacing?",
+             ['They decide which of two equal outlays appears as a cost this year, and so shape the choice between them', 'They are neutral and only record decisions managers have already made', 'They systematically overstate the cost of new machinery', 'They are the only factor in the decision to replace machinery'],
+             0,
+             "The passage says 'the accounting rules have already decided which option that is'. It does not claim rules are the sole factor, only that they settle which option looks cheap in the measured year."),
+        ],
+    ),
 ]

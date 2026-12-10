@@ -101,6 +101,25 @@ jobs:
       - name: The Rohtak mocks have no content faults
         run: python3 tools/rohtak_content.py
 
+      # The five year-labelled Rohtak papers (2021-2025) are built by
+      # tools/rohtak_rebuild.py from the same bank. Nothing above looks at the
+      # five of them as a group: rohtak_standard checks each paper's shape,
+      # which is why a section could lose its hard end and still pass. This runs
+      # the allocator in dry mode and fails if it refuses to write, which is how
+      # a paper short of stock now reports itself instead of shipping short.
+      - name: The five year papers can still be allocated in full
+        run: python3 tools/rohtak_rebuild.py --check
+
+      - name: The five year papers match the published paper
+        run: python3 tools/rohtak_standard.py
+
+      # The authored devices (quant, grammar, critical reasoning) are the stock
+      # the five papers draw on, and they were the only inputs with no gate of
+      # their own. A keyed answer that contradicts its own working reached a
+      # paper this way, and every gate stayed green.
+      - name: The authored Rohtak devices are internally consistent
+        run: python3 tools/rohtak_devices.py
+
       # CI runs the workflow YAML but never parsed the shell inside it, so a
       # deploy-only syntax error could pass every check here and fail on main,
       # where the deploy actually runs. This parses every run: block.

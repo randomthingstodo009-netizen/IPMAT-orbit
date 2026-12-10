@@ -32,6 +32,7 @@ NAV = [
     ('ipmat-daily-practice', 'Daily'),
     ('ipmat-vocabulary', 'Vocabulary'),
     ('ipmat-previous-year-papers', 'Exams'),
+    ('ipmat-rohtak-papers', 'Rohtak'),
     ('orbit-daily', 'Orbit Daily'),
 ]
 
@@ -690,6 +691,71 @@ def wrap_tables(body):
                .replace('</table>', '</table></div>')
 
 
+def page_rohtak_years(mocks):
+    """The five year-labelled Rohtak papers, with their measured difficulty.
+
+    Every number on this page is read from `src/mock-data.js` and from the same
+    function the gate uses to label an item. Nothing here is typed in. The
+    papers were built to a year's blueprint; the hard share each one actually
+    reached is printed beside it, including where it falls short of the band the
+    builder was aiming for.
+    """
+    from rohtak_standard import hardness_label
+
+    bank = mocks['bank']
+    # Only the five pattern papers. The real 2019 and 2020 Rohtak papers carry
+    # `rohtak-` ids too, and a page about papers built to a blueprint must not
+    # list the genuine ones among them -- the whole page turns on that
+    # distinction.
+    papers = [p for p in mocks['papers']
+              if 'pattern paper' in (p.get('title') or '').lower()]
+    papers.sort(key=lambda p: p['title'])
+    rows = []
+    for p in papers:
+        cells = []
+        for sec in p['sections']:
+            key = sec.get('key')
+            ids = [q for q in sec.get('questionIds', []) if q in bank]
+            hard = sum(1 for q in ids if hardness_label(bank[q], key) == 'Hard')
+            share = (hard / len(ids)) if ids else 0
+            cells.append(f'{esc(sec.get("label") or key)}: {len(ids)} q, '
+                         f'{share:.0%} hard')
+        rows.append(f'<tr><td>{esc(p["title"])}</td><td>{p["questionCount"]}</td>'
+                    f'<td>{p["durationMin"]} min</td>'
+                    f'<td>{esc("; ".join(cells))}</td></tr>')
+    table = ''.join(rows)
+    body = f"""
+<h1>IPMAT Rohtak papers, 2021 to 2025</h1>
+<p class="lede">{len(papers)} full-length papers, one for each year from 2021 to 2025, each built to the published Rohtak blueprint of that year: three sections of forty questions, all multiple choice, {papers[0]["durationMin"]} minutes, +4 and &minus;1.</p>
+<p>Read what these are before you sit one. No IPMAT Rohtak paper after 2020 has been published, so the five papers here are <strong>built to each year's blueprint</strong>, not reproductions of that year's question paper. The year in the title is the year whose published analysis set the shape of the sections. Every question is Orbit's own.</p>
+<h2>What each paper actually measures</h2>
+<p>The table gives, per section, how many questions the paper carries and what share of them sit in the section's hard band. Those shares are measured, not claimed: the same function that labels an item when the paper is built is the one that produces these figures, and it is the one the quality gate checks. Where a section came out below the band the builder was aiming for, the number says so &mdash; the quantitative sections of these five papers sit at 40&ndash;42% hard against an aim of 50%, because the bank holds four hundred-odd number-system questions and only one of them is a hard one.</p>
+<table><thead><tr><th>Paper</th><th>Questions</th><th>Duration</th><th>By section</th></tr></thead>
+<tbody>{table}</tbody></table>
+<h2>What is the same in all five</h2>
+<ul>
+<li>Three sections of forty, no sectional time lock, all questions multiple choice.</li>
+<li>+4 for a correct answer, &minus;1 for a wrong one, 0 for a blank &mdash; the marking both years used.</li>
+<li>A worked solution for every question, with the trap that question is built to catch and the shortcut that avoids it.</li>
+<li>No question appears in two of the papers, and no prompt appears twice in one.</li>
+</ul>
+<h2>What differs by year</h2>
+<p>The 2021 and 2022 papers follow published analyses of those years: 2021 was reported as the easier of the two, with quantitative aptitude the gentler section; 2022 spread its set-based logical reasoning rather than grouping it, carried no data-interpretation sets, and leaned on vocabulary in the verbal section. The 2023 to 2025 papers carry the same shape and make no further per-year claim, because no published analysis of those three years agrees on one.</p>
+<h2>How to use them</h2>
+<ol>
+<li>Sit the oldest first. The 2021 and 2022 papers are the gentler pair.</li>
+<li>Mark to the review screen, then read the solution for every question you got wrong <em>and</em> every one that took too long.</li>
+<li>Drill the weak topic in <a href="../ipmat-practice-questions">Practice</a>, then sit the next paper a week later.</li>
+</ol>
+<p><a class="cta" href="../../">Start a paper in Orbit</a></p>
+<p>Want the papers IIM Rohtak actually published? Those are the 2019 and 2020 papers, under <a href="../ipmat-previous-year-papers">previous year papers</a>. The quality gate behind the figures above is <code>tools/rohtak_standard.py</code>.</p>
+"""
+    return ('IPMAT Rohtak papers 2021 to 2025, with measured difficulty',
+            'Five full-length IPMAT Rohtak pattern papers, 2021 to 2025, each built to that '
+            'year\'s blueprint, with the measured hard share of every section printed beside it.',
+            body)
+
+
 def build(canonical_url):
     """Write every page and return its path, newest build wins.
 
@@ -709,6 +775,7 @@ def build(canonical_url):
         ('ipmat-daily-practice', lambda: page_daily(vocab)),
         ('ipmat-vocabulary', lambda: page_vocabulary(vocab)),
         ('ipmat-previous-year-papers', lambda: page_previous_papers(mocks)),
+        ('ipmat-rohtak-papers', lambda: page_rohtak_years(mocks)),
         ('orbit-daily', lambda: page_orbit_daily()),
     ]
 

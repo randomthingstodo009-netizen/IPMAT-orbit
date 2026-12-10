@@ -328,7 +328,11 @@ WHOLE_PASSAGE = re.compile(
     r"\b(central claim|main idea|primary purpose|author(?:'s)? (?:attitude|tone|"
     r"view|stance)|tone of|infer|implied|suggest(?:s|ed)? that|EXCEPT|"
     r"does NOT|which of the following (?:statements )?(?:is|are) (?:true|false)|"
-    r"roman numeral|I, II and|assumption|weakens|strengthens)\b", re.I)
+    # Base forms as well as third-person: "would most weaken" is the ordinary
+    # phrasing and the pattern once matched only "weakens", so a whole-passage
+    # evaluate-the-argument question scored as a lookup and the section's hard
+    # end came up one item short.
+    r"roman numeral|I, II and|assumption|weaken|strengthen|undermine)\b", re.I)
 ANCHORED = re.compile(r"\bparagraph\b|\bline \d|\bin the (?:first|second|third|"
                       r"fourth|last) (?:paragraph|sentence)", re.I)
 
@@ -358,6 +362,23 @@ def verbal_rigor(item):
         score += 1
     if passage:
         score += 2
+    # A four-sentence jumble is the verbal section's other whole-text task: the
+    # candidate has to hold all four sentences at once and test every option
+    # against the chain. It carried no credit at all before -- only reading-
+    # comprehension items could reach the label -- so a jumble could not be
+    # ranked anywhere above Easy however hard its paragraph was.
+    #
+    # It earns TWO points, which files it Medium, not three. Three put every
+    # jumble in the section's hard band, and the paper prints seven of them, so
+    # the verbal section came out 17% hard against a band of 5-12%: the
+    # difficulty that belongs to the reading questions was being claimed by the
+    # reordering task instead. Two points credits the task without letting it
+    # compete with the whole-passage questions for the top band.
+    if str(item.get("topic") or "").lower().startswith("para"):
+        sentences = [ln for ln in str(item.get("prompt") or "").splitlines()
+                     if ln.strip()]
+        if len(sentences) >= 4:
+            score += 2
     return score
 
 

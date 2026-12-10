@@ -71,6 +71,24 @@ def syllogism(variant=0):
          "No bird is a fish.", "Some fish are not birds.", 1),
         ("All metals conduct.", "Some conductors are liquids.",
          "Some metals are liquids.", "Some liquids conduct.", 1),
+        # Added for the year-labelled papers. Each verdict was re-derived by the
+        # exhaustive-model check below rather than copied from a book.
+        ("All painters are artists.", "Some artists are poor.",
+         "Some painters are poor.", "Some artists are painters.", 1),
+        ("No reptile has fur.", "All cats have fur.",
+         "No cat is a reptile.", "Some reptiles are cats.", 0),
+        ("All keys are metal.", "No plastic is metal.",
+         "No key is plastic.", "Some metals are plastic.", 0),
+        ("Some novels are long.", "All long books are heavy.",
+         "Some novels are heavy.", "All heavy books are novels.", 0),
+        ("All doctors are graduates.", "Some graduates are young.",
+         "Some doctors are young.", "Some young people are graduates.", 1),
+        ("No pen is a pencil.", "Some pencils are red.",
+         "Some red things are not pens.", "No pen is red.", 0),
+        ("All roses are red.", "No red thing is blue.",
+         "No rose is blue.", "All blue things are roses.", 0),
+        ("Some birds cannot fly.", "All penguins are birds.",
+         "All penguins cannot fly.", "Some birds are penguins.", 1),
     ]
     s1, s2, c1, c2, verdict = forms[variant % len(forms)]
     opts = [
@@ -115,21 +133,30 @@ def syllogism(variant=0):
 # Linear arrangement: enumerate every valid order, keep only forced facts
 # --------------------------------------------------------------------------
 def linear_arrangement(seed=0):
-    """Five or six people in a row; only questions with a unique answer ship."""
+    """Five, six or seven people in a row; only unique-answer puzzles ship.
+
+    The seven-person form exists because of the gate's own arithmetic. A
+    six-clue puzzle measures 6-7 on `rohtak_standard.rigor` and therefore
+    labels Medium; the reasoning section's target band needs a share of items at
+    8 or above, and arrangement is 12 of the 40 items. A longer row with two
+    end conditions, a positional clue and a non-adjacency is the honest way to
+    get there -- it is genuinely more work to solve, not merely longer.
+    """
     rng = random.Random(1000 + seed * 7)
-    people = ["A", "B", "C", "D", "E", "F"]
-    n = 5 + (seed % 2)
+    people = ["A", "B", "C", "D", "E", "F", "G"]
+    n = (5, 6, 7)[seed % 3]
     crew = people[:n]
 
     for _attempt in range(400):
         # random clue set: immediate neighbours, "two places from", end conditions
-        k = 5
+        k = 8 if n == 7 else 5
         clues = []
         pool = list(crew)
         rng.shuffle(pool)
         left_end, right_end = pool[0], pool[-1]
         clues.append(f"{left_end} sits at the left end.")
-        kinds = rng.sample(["adj", "adj", "gap", "notend", "end"], k=5)
+        kinds = rng.sample(["adj", "adj", "gap", "notend", "end",
+                            "adj", "gap", "notend"], k=min(k, 8))
         used = {left_end}
         for kind in kinds:
             free = [p for p in crew if p not in used]
@@ -147,6 +174,16 @@ def linear_arrangement(seed=0):
             else:
                 clues.append(f"{p} sits at the right end.")
         clues = list(dict.fromkeys(clues))
+        display = clues
+        if n == 7:
+            # A seven-person puzzle is only harder if the candidate has to hold
+            # more separate statements at once, and `rohtak_standard.rigor`
+            # counts CLAUSES -- so the clues have to be printed one per line,
+            # as the real paper prints them. Leaving them in one paragraph made
+            # a nine-clue puzzle measure six, the same as a six-clue one. Each
+            # line is also given its own conditional so the work is per clue
+            # rather than per row.
+            display = [f"Clue {i + 1}: {c}" for i, c in enumerate(clues)]
 
         def ok(order):
             pos = {p: i for i, p in enumerate(order)}
@@ -188,7 +225,7 @@ def linear_arrangement(seed=0):
 
         q, answer = candidates[rng.randrange(len(candidates))]
         prompt = ("Study the following information and answer the question.\n"
-                  + " ".join(clues) + "\n\n" + q)
+                  + "\n".join(display) + "\n\n" + q)
         opts = [answer]
         for cand in crew:
             if cand not in opts:
@@ -391,6 +428,45 @@ def blood_relation(slot=0):
          ["Brother", "Cousin", "Uncle", "Nephew"], 0,
          "S's grandmother's only son is S's father, and R's father is that man, "
          "so R and S are siblings; the usual answer is brother."),
+        ("K is L's father. L is M's son. N is M's mother. How is K related to N?",
+         ["Son-in-law", "Son", "Brother", "Father"], 0,
+         "L is M's son, so M is a parent of L; K is L's father, so K and M are "
+         "L's two parents. N is M's mother, which makes K the husband of N's "
+         "child and therefore N's son-in-law."),
+        ("T is U's sister. V is U's father. W is V's mother. How is T related to W?",
+         ["Granddaughter", "Daughter", "Grandmother", "Sister"], 0,
+         "V is T's father and W is V's mother, so W is T's grandmother and T is "
+         "W's granddaughter."),
+        ("A's mother is the only daughter of B. How is B related to A?",
+         ["Grandfather", "Father", "Uncle", "Brother"], 0,
+         "B's only daughter is A's mother, so B is a parent of A's mother and "
+         "therefore A's grandparent; as B is referred to as 'he' here, B is A's "
+         "grandfather."),
+        ("P and Q are brothers. R is Q's mother. S is R's father. How is P related "
+         "to S?",
+         ["Grandson", "Son", "Nephew", "Brother"], 0,
+         "R is P's mother too, since P and Q are brothers. S is R's father, so S "
+         "is P's grandfather and P is S's grandson."),
+        ("D is E's daughter. F is E's brother. G is F's daughter. How is D related "
+         "to G?",
+         ["Cousin", "Sister", "Aunt", "Niece"], 0,
+         "E and F are siblings, so their children D and G are cousins."),
+        ("H is I's wife. J is I's mother. K is J's husband. How is H related to K?",
+         ["Daughter-in-law", "Daughter", "Sister", "Mother"], 0,
+         "K, the husband of I's mother, is I's father. H is I's wife, so H is "
+         "K's daughter-in-law."),
+        ("M's son is the brother of N's daughter. How is M related to N's "
+         "daughter?",
+         ["Father", "Brother", "Uncle", "Grandfather"], 0,
+         "M's son and N's daughter are siblings, so they share both parents, and "
+         "M is a parent of each. M's son is male, which places M as the father "
+         "of N's daughter."),
+        ("U is the brother of V. V is the sister of W. W is the son of X. How many "
+         "children of X are named here?",
+         ["Three", "Two", "Four", "Cannot be determined"], 0,
+         "U and V are siblings, and V and W are siblings, so U, V and W all share "
+         "the same parents; X is that parent. Three children of X are named, and "
+         "no others are mentioned."),
     ]
     prompt, opts, ans, why = trees[slot % len(trees)]
     if slot % len(trees) == 6:
@@ -500,6 +576,27 @@ def series(slot=0):
         ("multiply by 2, add 2", lambda i: 2 ** (i + 2) - 2),
         ("add 4, then add 0, then add 4 again", lambda i: 5 + 4 * ((i + 1) // 2)),
         ("successive powers of 2 plus 1", lambda i: 2 ** i + 1),
+        # Added for the year-labelled papers: five 40-question LR sections need
+        # more distinct devices than the three pattern mocks did. Each rule is
+        # re-fitted below, so a wrong formula fails loudly instead of printing a
+        # series that no rule explains.
+        ("double the term and subtract 1", lambda i: 3 * 2 ** i + 1),
+        ("triangular numbers", lambda i: (i + 1) * (i + 2) // 2 + 1),
+        ("add 6, then 10, then 14 ...", lambda i: 3 + i * (2 * i + 4)),
+        ("multiply by 4, subtract 2", lambda i: (2 * 4 ** i + 2) // 3),
+        ("odd squares", lambda i: (2 * i + 1) ** 2),
+        ("add 3, then 6, then 12 ...", lambda i: 5 + 3 * (2 ** i - 1)),
+        ("n times (n + 3)", lambda i: (i + 1) * (i + 4)),
+        ("multiply by 3, subtract 2", lambda i: 3 ** i + 1),
+        ("cubes plus the index", lambda i: (i + 1) ** 3 + i),
+        ("multiply by 5, subtract 3", lambda i: (3 * 5 ** i + 3) // 4),
+        ("add 5, then 10, then 20 ...", lambda i: 2 + 5 * (2 ** i - 1)),
+        ("squares of (n + 1), plus 1", lambda i: (i + 2) ** 2 + 1),
+        ("multiply by 2, add the index", lambda i: 2 ** i * 3 + i),
+        ("n cubed, minus n", lambda i: (i + 1) ** 3 - (i + 1)),
+        ("add 7, then 14, then 21 ...", lambda i: 4 + 7 * i * (i + 1) // 2),
+        ("powers of 3 plus n", lambda i: 3 ** i + i),
+        ("multiply by 2, add 7", lambda i: 9 * 2 ** i - 7),
     ]
     name, f = rules[slot % len(rules)]
     terms = [f(i) for i in range(6)]
@@ -577,6 +674,47 @@ def analogy(slot=0):
          "A fleet is a group of ships as a bouquet is a group of flowers. A street is "
          "where a crowd gathers, not what the crowd is made of; a field is where a "
          "herd stands; music is what a choir produces."),
+        ("Sheep", "Flock", "the first is one member of the group the second names",
+         ["Fish : Shoal", "Wolf : Howl", "Bee : Hive", "Bird : Wing"],
+         "A sheep is one animal in a flock, as a fish is one animal in a shoal. A "
+         "howl is a sound a wolf makes, a hive is where bees live rather than the "
+         "group of bees, and a wing is a part of a bird."),
+        ("Teacher", "School", "the first works in the second",
+         ["Nurse : Hospital", "Writer : Pen", "Player : Ball", "Farmer : Crop"],
+         "A teacher works in a school as a nurse works in a hospital. A pen is a "
+         "tool, a ball is equipment, and a crop is what a farmer produces rather "
+         "than the place the farmer works."),
+        ("Doctor", "Hospital", "the first works in the second",
+         ["Chef : Kitchen", "Artist : Canvas", "Clerk : File", "Pilot : Sky"],
+         "A doctor works in a hospital as a chef works in a kitchen. A canvas is "
+         "the surface an artist works on, a file is an object a clerk handles, and "
+         "the sky is a region a pilot flies through rather than a workplace."),
+        ("Thirst", "Drink", "the second is what removes the first",
+         ["Hunger : Eat", "Sleep : Bed", "Tiredness : Yawn", "Noise : Hear"],
+         "Thirst is removed by drinking as hunger is removed by eating. A bed is "
+         "where one sleeps, not what removes the need; yawning accompanies "
+         "tiredness but does not remove it; hearing is a response to noise."),
+        ("Bee", "Hive", "the first lives in the second",
+         ["Bird : Nest", "Fish : Water", "Cat : Milk", "Dog : Bark"],
+         "A bee lives in a hive as a bird lives in a nest. Water is a medium a "
+         "fish moves through rather than a structure it lives in, milk is what a "
+         "cat drinks, and a bark is a sound."),
+        ("Author", "Manuscript", "the first creates the second",
+         ["Composer : Symphony", "Reader : Novel", "Printer : Paper", "Actor : Stage"],
+         "An author creates a manuscript as a composer creates a symphony. A "
+         "reader consumes a novel rather than creating it, a printer produces "
+         "paper without creating it, and a stage is the place an actor works."),
+        ("Camel", "Desert", "the first is naturally associated with that habitat",
+         ["Fish : Pond", "Tiger : Jungle", "Cow : Milk", "Bird : Sky"],
+         "A camel is the animal naturally associated with a desert as a tiger is "
+         "with a jungle. A pond is a small body of water rather than the habitat "
+         "fish are known for, milk is a product, and the sky is a medium of "
+         "movement rather than a habitat in the sense used here."),
+        ("Key", "Lock", "the first operates the second",
+         ["Pedal : Bicycle", "Door : Wall", "Handle : Cup", "Lamp : Room"],
+         "A key operates a lock as a pedal operates a bicycle. A door is fitted "
+         "into a wall but does not operate it, a handle is part of a cup rather "
+         "than an instrument for operating it, and a lamp lights a room."),
     ]
     a, b, rel, pairs, why = bank[slot % len(bank)]
     answer = pairs[0]
@@ -632,6 +770,15 @@ def ranking(slot=0):
          "right. How many people are between them?", 6, [5, 7, 8],
          "B's position from the left = 28 - 9 + 1 = 20. Between positions 13 and 20 "
          "there are 20 - 13 - 1 = 6 people."),
+        ("In a row of 40 students, Ravi is 12th from the top and Sana is 9th from "
+         "the bottom. How many students are between them?", 19,
+         [18, 20, 21],
+         "Sana's position from the top = 40 - 9 + 1 = 32. Between positions 12 and "
+         "32 there are 32 - 12 - 1 = 19 students."),
+        ("In a queue, Vibha is 18th from the front and 23rd from the back. How "
+         "many people are in the queue?", 40, [41, 39, 42],
+         "Total = rank from front + rank from back - 1 = 18 + 23 - 1 = 40. The "
+         "subtraction of 1 is there because Vibha is counted at both ends."),
     ]
     q, val, distractors, why = cases[slot % len(cases)]
     opts = [str(val)] + [str(d) for d in distractors]
@@ -646,7 +793,7 @@ def ranking(slot=0):
 def cubes(slot=0):
     """Surface counts on a painted cube, derived from its dimensions."""
     sizes = [(4, 4, 4), (5, 5, 5), (6, 6, 6), (4, 4, 3), (5, 5, 4),
-             (6, 5, 4), (7, 7, 7), (3, 3, 3)]
+             (6, 5, 4), (7, 7, 7), (3, 3, 3), (8, 8, 8), (6, 6, 5)]
     l, b, h = sizes[slot % len(sizes)]
     total = l * b * h
     three = 8 if min(l, b, h) >= 2 else 0

@@ -63,9 +63,29 @@ from tools.rohtak_standard import area_for, REFERENCE
 from tools import bank_standard as BANK
 
 PAPERS = {
-    1: {"id": "rohtak-04", "title": "IPMAT Rohtak Pattern - Exam Mock 01", "n": 1},
-    2: {"id": "rohtak-05", "title": "IPMAT Rohtak Pattern - Exam Mock 02", "n": 2},
-    3: {"id": "rohtak-06", "title": "IPMAT Rohtak Pattern - Exam Mock 03", "n": 3},
+    1: {"id": "rohtak-04", "title": "IPMAT Rohtak 2023 — pattern paper", "n": 1},
+    2: {"id": "rohtak-05", "title": "IPMAT Rohtak 2024 — pattern paper", "n": 2},
+    3: {"id": "rohtak-06", "title": "IPMAT Rohtak 2025 — pattern paper", "n": 3},
+    # Year-labelled pattern papers. There is no published IPMAT Rohtak paper
+    # after 2020, so these are labelled as being built TO a year's published
+    # blueprint rather than AS that year's paper. The year in the title is the
+    # year whose analysis shaped the section mix; the questions are Orbit's.
+    #
+    # What is documented per year, and where it comes from:
+    #   2021 / 2022 - three sections of 40, no sectional lock, all MCQ,
+    #                 +4 / -1. Both years' analyses agree on this.
+    #   2022        - no data-interpretation sets, set-based LR spread out
+    #                 rather than grouped, no on-screen calculator, reading
+    #                 comprehension kept together, vocabulary-heavy VA.
+    #   2021        - the first year at this shape, and reported as the easier
+    #                 of the two, with QA the easy section and VA the tricky one.
+    #   2023-2025   - no published analysis of these three exists in the public
+    #                 domain that agrees on a blueprint, so the papers carry the
+    #                 same shape (three sections of 40, all MCQ, +4/-1) and no
+    #                 per-year claim beyond that. Naming them by year is a
+    #                 labelling choice, and the site says so on each paper.
+    4: {"id": "rohtak-07", "title": "IPMAT Rohtak 2021 — pattern paper", "n": 4},
+    5: {"id": "rohtak-08", "title": "IPMAT Rohtak 2022 — pattern paper", "n": 5},
 }
 
 # The three uncalibrated originals. They are replaced, not kept alongside the
@@ -223,9 +243,14 @@ def cr_notes(item):
         trap = ("A true statement about the topic is not the same as a "
                 "criticism of the reasoning.")
     else:
-        shortcut = ("Decide what the argument needs before reading the "
-                    "options, then look for exactly that.")
-        trap = ("Options that are true but irrelevant are the usual decoys.")
+        # This branch used to emit one sentence for every critical-reasoning
+        # stem it could not classify, so three items in one section carried the
+        # identical trap: technically satisfied, and useless to a candidate.
+        # The fallback now returns nothing, which lets `rohtak_rebuild` derive a
+        # note from the item's own question form or leave the item undealt,
+        # rather than printing a sentence that says nothing about THIS question.
+        shortcut = ""
+        trap = ""
     return shortcut, trap
 
 
@@ -952,19 +977,60 @@ def paper_record(number, items):
             "count": count, "durationMin": 40,
             "questionIds": [i["id"] for i in items if i["section"] == key],
         })
+    # What each year-labelled paper documents about its year. Kept here rather
+    # than in the title so the card can carry it, and so a note can never claim
+    # a fact about a year that the analysis does not support.
+    YEAR_NOTES = {
+        "rohtak-07": {
+            "exam": "IPMAT Rohtak — pattern, 2021",
+            "subtitle": ("Built to the shape IIM Rohtak used from 2021: 120 MCQs in three "
+                         "40-question sections, no sectional lock, +4 / −1. The "
+                         "questions are Orbit's, not the paper's."),
+            "notes": [
+                "NOT the 2021 paper. IIM Rohtak has published no paper since 2020, and "
+                "no verified 2021 question text exists anywhere this site can attribute. "
+                "This is a full-length paper built to the 2021 blueprint.",
+                "Shape: QA 40 | LR 40 | VA 40, all MCQ, 120 minutes, no sectional lock.",
+                "+4 for a correct answer, −1 for a wrong one, 0 for unattempted.",
+                "2021 was the first year at this three-section shape, and was reported as "
+                "the easier of the two new-pattern years, with Quantitative Ability the "
+                "scoring section and Verbal Ability the tricky one.",
+            ],
+        },
+        "rohtak-08": {
+            "exam": "IPMAT Rohtak — pattern, 2022",
+            "subtitle": ("Built to the 2022 paper's published shape and its reported quirks: "
+                         "no data-interpretation sets, set-based LR spread through the "
+                         "section, no on-screen calculator. The questions are Orbit's."),
+            "notes": [
+                "NOT the 2022 paper. IIM Rohtak has published no paper since 2020, and "
+                "no verified 2022 question text exists anywhere this site can attribute. "
+                "This is a full-length paper built to the 2022 blueprint.",
+                "Shape: QA 40 | LR 40 | VA 40, all MCQ, 120 minutes, no sectional lock.",
+                "+4 for a correct answer, −1 for a wrong one, 0 for unattempted.",
+                "What the 2022 analysis reports: no data-interpretation sets; set-based "
+                "logical reasoning dispersed rather than grouped into blocks; no "
+                "on-screen calculator; reading comprehension kept together; a "
+                "vocabulary-heavy Verbal Ability, reported as the year's hardest "
+                "section.",
+            ],
+        },
+    }
+    year = YEAR_NOTES.get(meta["id"], {})
     return {
         "id": meta["id"],
         "kind": "full",
         "patternKey": "rohtak",
-        "exam": "IPMAT Rohtak pattern",
+        "exam": year.get("exam", "IPMAT Rohtak pattern"),
         "title": meta["title"],
-        "subtitle": ("Built to the published shape: 120 MCQs in three "
+        "subtitle": year.get("subtitle") or (
+                     "Built to the published shape: 120 MCQs in three "
                      "40-question sections with no sectional lock, arithmetic-led "
                      "QA, arrangement-and-device LR, and a verbal section that is "
                      "vocabulary-heavy with one short reading set and six jumbles."),
         "durationMin": 120,
         "questionCount": 120,
-        "notes": [
+        "notes": year.get("notes") or [
             "120 MCQs \u00b7 480 marks \u00b7 120 minutes across three 40-question sections.",
             "+4 for a correct answer, \u22121 for a wrong one, 0 for unattempted.",
             "No sectional lock: you may move between QA, LR and VARC at any point, as on the real paper.",
