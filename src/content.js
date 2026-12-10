@@ -31,6 +31,9 @@
       // The topic decides whether a passage is labelled a caselet or a prose
       // passage, so it has to survive the trip into the runner.
       topic: q.topic || '',
+      // A question the paper dropped, or whose key cannot be derived. Carried
+      // through so the runner can show it and score it as 0 for everyone.
+      void: !!q.void,
       question: q.prompt,
       options: q.options || [],
       answer: q.answer,
