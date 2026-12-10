@@ -127,7 +127,11 @@ LRDI_KEY_WORDS = (
     "miscellaneous", "logical reasoning",
 )
 
-DATA_KEY_WORDS = ("data interpretation", "pie chart", "tabular data")
+# A bar chart is as much a printed data set as a pie chart, and JIPMAT 2023 and
+# 2024 both file one inside the reasoning section; without this the chart's
+# questions belong to no shelf at all.
+DATA_KEY_WORDS = ("data interpretation", "pie chart", "tabular data",
+                  "bar graph", "bar chart")
 
 NUMBER_KEY_WORDS = ("number system", "number theory", "sets")
 
@@ -521,9 +525,11 @@ VARC_TOPICS = OrderedDict([
         "keys": ["reading comprehension", "conversation analysis"],
     }),
     ("Vocabulary", {
-        "blurb": "Synonyms, antonyms, and the word-in-context items where a "
-                 "familiar word is used precisely.",
-        "keys": ["vocabulary", "vocabulary in context", "word usage"],
+        "blurb": "Synonyms, antonyms, one-word substitutions, and the "
+                 "word-in-context items where a familiar word is used "
+                 "precisely.",
+        "keys": ["vocabulary", "vocabulary in context", "word usage",
+                 "one word substitution"],
     }),
     ("Idioms & Phrases", {
         "blurb": "Idioms and phrasal verbs, asked as a meaning or as a fill in "
@@ -568,9 +574,10 @@ VARC_TOPICS = OrderedDict([
         "keys": ["synonyms", "antonyms"],
     }),
     ("Grammar & Usage", {
-        "blurb": "Spelling, connectors, and the grammar the paper asks in a "
-                 "single sentence.",
-        "keys": ["grammar", "spelling", "grammar and usage"],
+        "blurb": "Spelling, connectors, punctuation, tenses and the grammar a "
+                 "paper asks in a single sentence.",
+        "keys": ["grammar", "spelling", "grammar and usage", "punctuation",
+                 "tenses", "subject verb agreement"],
     }),
     ("Sentence Completion", {
         "blurb": "One sentence, one blank, and the word the sentence needs.",
@@ -676,7 +683,7 @@ DATA_TOPICS = OrderedDict([
     # this shelf rather than in logical reasoning beside the number series.
     ("Pie Charts & Tables", {
         "blurb": "One printed chart or table, and the questions read off it.",
-        "keys": ["pie chart", "tabular data"],
+        "keys": ["pie chart", "tabular data", "bar graph", "bar chart"],
     }),
 ])
 

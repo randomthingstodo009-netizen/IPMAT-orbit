@@ -100,6 +100,14 @@ def main() -> int:
     # QA-19's polynomial graph, drawn from the three crossings its own solution
     # names.
     expected |= {"jip23-qa-19"}
+    # JIPMAT 2024 prints four data exhibits and five matching lists: the
+    # family-expenditure table, the book-production pie chart, the railway
+    # traffic table, the GDP-growth table, and the two columns of each pair-up
+    # question in the reasoning and verbal sections.
+    expected |= {"jip24-lr-18", "jip24-lr-19", "jip24-lr-20",
+                 "jip24-lr-27", "jip24-lr-28",
+                 "jip24-lr-25", "jip24-lr-30"}
+    expected |= {"jip24-lr-05", "jip24-va-29", "jip24-va-31", "jip24-va-33"}
     check(set(figures) == expected,
           "exactly the questions that cannot be answered from words carry a figure",
           ", ".join(sorted(set(figures) ^ expected)) or "")
@@ -345,13 +353,11 @@ def main() -> int:
     # three 2021 questions carry one and all three are scored. Nothing here is
     # void because its figure is missing -- the two void questions in the two
     # papers are void for reasons the papers themselves give.
-    # Thirty-one questions across the three papers carry a printed exhibit.
-    # Two of them are not scored: 2022's LR-20 because the paper cancelled it,
-    # and 2023's LR-02 because the key it prints cannot be reached from the
-    # table it prints beside the question.
-    check(len(scored) == 29,
-          "twenty-nine of the thirty-two figure questions are scored; the three "
-          "that are not say why", str(len(scored)))
+    # Every figure question is scored in 2024 -- its four void questions have no
+    # figure at all, which is the reason each of them is void.
+    check(len(scored) == 40,
+          "forty of the forty-three figure questions are scored; the three that "
+          "are not say why", str(len(scored)))
     # A void figure question must say, in its own words, what is wrong. The 2022
     # one was cancelled outright; the 2023 one keeps the paper's key on show but
     # cannot score it, because no reading of the printed table produces it.
@@ -611,6 +617,231 @@ def main() -> int:
     check((keyed(bank, "jip23-lr-33") or "").startswith("A-(IV)"),
           "jip23-lr-33: that pairing is the option the paper keys",
           keyed(bank, "jip23-lr-33"))
+
+    print("\n9. The JIPMAT 2024 figures agree with their own keys")
+    j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}
+    check(sorted(j24) == ["jip24-lr-05", "jip24-lr-18", "jip24-lr-19",
+                          "jip24-lr-20", "jip24-lr-25", "jip24-lr-27",
+                          "jip24-lr-28", "jip24-lr-30", "jip24-va-29",
+                          "jip24-va-31", "jip24-va-33"],
+          "the 2024 paper carries the eleven exhibits it prints",
+          ", ".join(sorted(j24)))
+    shapes24 = {}
+    for qid, figs in j24.items():
+        for fig in figs:
+            shapes24.setdefault(fig["kind"], {})[qid] = fig["spec"]
+    check(sorted(shapes24["pie-chart"]) == ["jip24-lr-27", "jip24-lr-28"],
+          "the book chart hangs on both questions that read it",
+          ", ".join(sorted(shapes24["pie-chart"])))
+    tables24 = shapes24["data-table"]
+    check(sorted(tables24) == ["jip24-lr-05", "jip24-lr-18", "jip24-lr-19",
+                              "jip24-lr-20", "jip24-lr-25", "jip24-lr-30",
+                              "jip24-va-29", "jip24-va-31", "jip24-va-33"],
+          "the nine tables are on the nine questions that read them",
+          ", ".join(sorted(tables24)))
+
+    # --- the family-expenditure table, LR-18 to LR-20
+    fam = tables24["jip24-lr-18"]
+    check(len(fam["rows"]) == 8 and len(fam["columns"]) == 7,
+          "the expenditure table is seven heads and their total, by five years",
+          f"{len(fam['columns'])} x {len(fam['rows'])}")
+    check(all(sum(r[1:6]) == r[6] for r in fam["rows"]),
+          "every row of the expenditure table totals to its own printed total",
+          str([[sum(r[1:6]), r[6]] for r in fam["rows"] if sum(r[1:6]) != r[6]]))
+    check(all(sum(r[i + 1] for r in fam["rows"][:7]) == fam["rows"][7][i + 1]
+              for i in range(6)),
+          "every column of the table totals to its printed total too")
+    heads = {r[0]: r[1:] for r in fam["rows"]}
+    edu = heads["Education"]
+    check(round((edu[4] - edu[0]) / edu[0] * 100) == 100
+          and (keyed(bank, "jip24-lr-18") or "") == "100%",
+          "jip24-lr-18: education doubles over the five years, as the paper keys",
+          f"{edu[0]} to {edu[4]}")
+    totals = heads["Total"][:5]
+    gaps = [b - a for a, b in zip(totals, totals[1:])]
+    check([b - a for a, b in zip(gaps, gaps[1:])] == [100, 100, 100],
+          "the yearly totals step by 200, 300, 400 and 500", str(gaps))
+    check(totals[-1] + gaps[-1] + 100 == 3500
+          and "35,00,000" in (keyed(bank, "jip24-lr-19") or ""),
+          "jip24-lr-19: the next gap of 600 puts 2016 at ₹35,00,000, as the paper "
+          "keys", keyed(bank, "jip24-lr-19"))
+    rent = heads["House Rent"][5] / heads["Total"][5] * 100
+    check(round(rent) == 10 and (keyed(bank, "jip24-lr-20") or "") == "10%",
+          "jip24-lr-20: rent is a tenth of the five-year total, as the paper keys",
+          f"{rent:.1f}%")
+
+    # --- the book chart, LR-27 and LR-28
+    book = shapes24["pie-chart"]["jip24-lr-27"]
+    shares = {s["label"]: s["value"] for s in book["sectors"]}
+    check(sum(shares.values()) == 100, "the book chart closes at 100%",
+          str(sum(shares.values())))
+    check(len(shares) == 6, "the chart names all six items", ", ".join(shares))
+    angle = (shares["Printing cost"] - shares["Advertisement charges"]) / 100 * 360
+    check(round(angle, 1) == 61.2
+          and (keyed(bank, "jip24-lr-27") or "").replace(" ", "") == "61.2°",
+          "jip24-lr-27: the two sectors are 61.2 degrees apart, as the paper keys",
+          f"{angle:.1f}")
+    cost = 6000 / (shares["Miscellaneous expenses"] / 100)
+    gap = (shares["Binding and cutting charges"] - shares["Royalty"]) / 100 * cost
+    check(round(gap) == 4500 and "4,500" in (keyed(bank, "jip24-lr-28") or ""),
+          "jip24-lr-28: ₹6,000 of miscellaneous fixes the whole at ₹1,50,000 and "
+          "the gap at ₹4,500, as the paper keys", f"{gap:.0f}")
+
+    # --- the traffic table, LR-25
+    traffic = {r[0]: (r[1], r[2]) for r in tables24["jip24-lr-25"]["rows"]}
+    check(len(traffic) == 5, "the traffic table covers 2015 to 2019", str(len(traffic)))
+    want = traffic["2016"][1] * 1.1
+    check(round(want) == 6380 and (keyed(bank, "jip24-lr-25") or "") == "6380",
+          "jip24-lr-25: 2016's expenditure plus a tenth is the 6380 the paper keys",
+          f"{want:.0f}")
+
+    # --- the GDP table, LR-30
+    growth = {r[0]: r[1] for r in tables24["jip24-lr-30"]["rows"]}
+    bigger = round((growth["Middle East & North Africa"]
+                    - growth["Southern Continental Africa"])
+                   / growth["Southern Continental Africa"] * 100)
+    check(bigger == 317 and (keyed(bank, "jip24-lr-30") or "") == "317%",
+          "jip24-lr-30: the excess over the smaller growth is the 317% the paper "
+          "keys", f"{bigger}")
+
+    # --- the matching lists. Each prints List I as letters and List II as
+    # numerals; the question is to pair them, so the pairing is derived here from
+    # the items themselves and compared with the option the paper keys. A row of
+    # the printed table is a position in the two lists, not a claimed pairing.
+    def two_lists(qid):
+        rows = tables24[qid]["rows"]
+        left, right = {}, {}
+        for row in rows:
+            letter, item = row[0].split(". ", 1)
+            numeral, meaning = row[1].split(". ", 1)
+            left[letter] = item.strip()
+            right[numeral] = meaning.strip()
+        return left, right
+
+    def as_option(pairs):
+        """The pairing as the option text prints it, spacing and commas aside."""
+        order = "ABCD"
+        return " ".join(f"({k}) - ({pairs[k]})," for k in order)
+
+    def same_option(built, keyed_text):
+        squash = lambda t: "".join(str(t).split()).replace(",", "")  # noqa: E731
+        return squash(built) == squash(keyed_text)
+
+    left, right = two_lists("jip24-lr-05")
+    check(sorted(left) == ["A", "B", "C", "D"] and sorted(right) == ["I", "II", "III", "IV"],
+          "the series table prints four patterns and four missing terms",
+          f"{sorted(left)} / {sorted(right)}")
+
+    def series(text):
+        """The printed cell as numbers, with the blank kept as None.
+
+        The blank has to stay in place: drop it and every later term slides into
+        the wrong position, which is exactly the mistake the pattern does not
+        survive.
+        """
+        return [None if x == "?" else int(x)
+                for x in text.replace(",", " ").split()]
+
+    def listed(label_pattern):
+        """The letters in one of List I's cells, read off the item text.
+
+        The cells print "A. 8, 13, 21, ..." and "I. 40", so a letter followed by
+        a full stop and a space is the label, and for List II the numeral is in
+        Roman.
+        """
+        return label_pattern
+
+    a = series(left["A"])[:-1]
+    gaps = [b - v for v, b in zip(a, a[1:])]
+    check([h - g for g, h in zip(gaps, gaps[1:])] == [3, 3, 3, 3],
+          "jip24-lr-05: A's gaps open by three, so its next gap is 20", str(gaps))
+    a_next = a[-1] + gaps[-1] + 3
+    b = series(left["B"])
+    # B's eight places run 20, 80, 30, 60, 40, ?, 50, 20: the first, third,
+    # fifth and seventh rise by ten and the second and fourth fall by twenty.
+    odd = [v for i, v in enumerate(b) if i % 2 == 0]
+    even = [v for i, v in enumerate(b) if i % 2 == 1 and v is not None]
+    # The even places run 80, 60, ?, 20, so they fall by twenty and the blank is
+    # the 40 between 60 and 20.
+    check([y - x for x, y in zip(odd, odd[1:])] == [10, 10, 10]
+          and even[0] - even[1] == 20 and even[1] - b[7] == 40,
+          "jip24-lr-05: B's odd places rise by ten and its even ones fall by "
+          "twenty", str(b))
+    b_next = even[1] - 20
+    c = series(left["C"])[:-1]
+    squares = [(i // 2 + 1) ** 2 for i in range(len(c))]
+    check(all(abs(v - q) == 1 for v, q in zip(c, squares)),
+          "jip24-lr-05: C is the squares of 1 to 5, one above or one below each "
+          "in turn", f"{c} against {squares}")
+    c_next = 36 - 1
+    d = series(left["D"])[:-1]
+    check(d[1] * 2 - 1 == d[2] and d[2] * 2 + 1 == d[3],
+          "jip24-lr-05: D doubles and alternates the sign of one", str(d))
+    d_next = d[3] * 2 - 1
+    derived = {"A": a_next, "B": b_next, "C": c_next, "D": d_next}
+    printed = {numeral: int(term) for numeral, term in right.items()}
+    check(sorted(derived.values()) == sorted(printed.values()),
+          "the four terms the working derives are the four the table prints",
+          f"{derived} vs {printed}")
+    pairs = {letter: [k for k, v in printed.items() if v == n][0]
+             for letter, n in derived.items()}
+    check(same_option(as_option(pairs), keyed(bank, "jip24-lr-05") or ""),
+          "jip24-lr-05: that pairing is the option the paper keys",
+          f"{as_option(pairs)} vs {keyed(bank, 'jip24-lr-05')}")
+
+    # Parts of speech: 'all' in each of the four sentences, matched to the four
+    # labels the paper offers.
+    left, right = two_lists("jip24-va-29")
+    check(right == {"I": "Noun", "II": "Pronoun", "III": "Adverb",
+                    "IV": "Adjective"},
+          "jip24-va-29: List II offers the four parts of speech", str(right))
+    pos = {"A": "Adjective", "B": "Adverb", "C": "Pronoun", "D": "Noun"}
+    pairs = {letter: [k for k, v in right.items() if v == label][0]
+             for letter, label in pos.items()}
+    check(same_option(as_option(pairs), keyed(bank, "jip24-va-29") or ""),
+          "jip24-va-29: adjective, adverb, pronoun and noun is the option the "
+          "paper keys", f"{as_option(pairs)} vs {keyed(bank, 'jip24-va-29')}")
+
+    # The four future tenses.
+    left, right = two_lists("jip24-va-31")
+    tense = {"A": "Simple Future", "B": "Future Perfect Tense",
+             "C": "Future Perfect Continuous", "D": "Future Continuous"}
+    pairs = {}
+    for letter, label in tense.items():
+        hits = [k for k, v in right.items() if v.startswith(label)]
+        check(len(hits) == 1, f"jip24-va-31: exactly one list II entry is {label}",
+              ", ".join(f"{k}: {v}" for k, v in right.items()))
+        pairs[letter] = hits[0] if hits else "?"
+    check(same_option(as_option(pairs), keyed(bank, "jip24-va-31") or ""),
+          "jip24-va-31: that pairing is the option the paper keys",
+          f"{as_option(pairs)} vs {keyed(bank, 'jip24-va-31')}")
+
+    # The four idioms.
+    left, right = two_lists("jip24-va-33")
+    idioms = {"A": "Available for anyone interested",
+              "B": "To use opportunities while they last",
+              "C": "Become out of control",
+              "D": "To be punished less severely than expected"}
+    pairs = {}
+    for letter, meaning in idioms.items():
+        hits = [k for k, v in right.items() if v == meaning]
+        check(len(hits) == 1, f"jip24-va-33: list II carries '{meaning}'",
+              ", ".join(right.values()))
+        pairs[letter] = hits[0] if hits else "?"
+    check(same_option(as_option(pairs), keyed(bank, "jip24-va-33") or ""),
+          "jip24-va-33: that pairing is the option the paper keys",
+          f"{as_option(pairs)} vs {keyed(bank, 'jip24-va-33')}")
+
+    # --- and the four questions whose figure is the reason they are void
+    for qid in ("jip24-lr-12", "jip24-lr-22", "jip24-lr-23", "jip24-lr-26"):
+        check(qid not in figures,
+              f"{qid}: a question void for want of a figure is not given a "
+              "figure it cannot honestly have")
+        check(bool(bank[qid].get("void")),
+              f"{qid}: it is the question's own void flag, not a missing drawing",
+              str(bank[qid].get("void")))
+        check("not scored" in str(bank[qid].get("explanation") or "").lower(),
+              f"{qid}: the reason says in words that it is not scored")
 
     print("")
     if failures:

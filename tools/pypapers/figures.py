@@ -442,3 +442,231 @@ FIGURES_2023["jip23-qa-19"] = {
     "kind": "polynomial-graph", "spec": POLYNOMIAL_SPEC,
     "caption": POLYNOMIAL_SPEC["caption"],
 }
+
+
+# --------------------------------------------------------------------------- #
+# JIPMAT 2024
+# --------------------------------------------------------------------------- #
+
+# The family-expenditure table behind Q18 to Q20, in thousands of rupees. The
+# printed paper tabulates all eight rows and their totals; the amounts are the
+# source of four of the section's keys and the table closes in both directions,
+# which is what `tools/verify_figures.py` checks.
+FAMILY_SPEC = {
+    "columns": ["Item of Expenditure", "2011", "2012", "2013", "2014", "2015",
+                "Total"],
+    "rows": [
+        ["Food", 800, 900, 1050, 1200, 1400, 5350],
+        ["House Rent", 150, 150, 210, 240, 300, 1050],
+        ["Clothing", 75, 100, 130, 170, 250, 725],
+        ["Fuel and Electricity", 30, 40, 50, 60, 70, 250],
+        ["Education", 150, 170, 200, 260, 300, 1080],
+        ["Medical Expenses", 75, 90, 100, 110, 150, 525],
+        ["Miscellaneous", 220, 250, 260, 360, 430, 1520],
+        ["Total", 1500, 1700, 2000, 2400, 2900, 10500],
+    ],
+    "alt": ("A table of a family's expenditure, in thousands of rupees, from "
+            "2011 to 2015 under seven heads — food, house rent, clothing, fuel "
+            "and electricity, education, medical expenses and miscellaneous — "
+            "with a total for every year and for every head."),
+    "caption": ("Expenditure details of a family during the years 2011 to 2015, "
+                "in ₹ thousands."),
+}
+
+# The book-production pie chart behind Q27 and Q28. The printed paper labels
+# five sectors with their shares and the sixth with its name; the sixth is the
+# 4% that the question about ₹6,000 fixes, and the six close at 100.
+BOOK_SLICES = [
+    ("Printing cost", 35),
+    ("Binding and cutting charges", 18),
+    ("Advertisement charges", 18),
+    ("Royalty", 15),
+    ("Paper cost", 10),
+    ("Miscellaneous expenses", 4),
+]
+
+BOOK_SPEC = {
+    "total": 100,
+    "sectors": [{"label": name, "value": pct} for name, pct in BOOK_SLICES],
+    "alt": ("Pie chart of the percentage expenses on various items during book "
+            "production: printing cost 35%, binding and cutting charges 18%, "
+            "advertisement charges 18%, royalty 15%, paper cost 10% and "
+            "miscellaneous expenses 4%."),
+    "caption": ("The percentage expenses on various items during book "
+                "production."),
+}
+
+# The railway chart behind Q25, in rupees. The question reads one year's
+# expenditure and asks what receipts would have made a tenth of a margin, so the
+# chart is drawn as the table the paper prints beneath it.
+TRAFFIC_SPEC = {
+    "columns": ["Year", "Gross Traffic Receipts (₹)", "Total Expenditure (₹)"],
+    "rows": [
+        ["2015", 5310, 5100],
+        ["2016", 6400, 5800],
+        ["2017", 7500, 6900],
+        ["2018", 8500, 8000],
+        ["2019", 9400, 8800],
+    ],
+    "alt": ("A chart of the railways' gross traffic receipts and total "
+            "expenditure from 2015 to 2019, both rising every year: receipts "
+            "5310, 6400, 7500, 8500 and 9400 against expenditure 5100, 5800, "
+            "6900, 8000 and 8800."),
+    "caption": ("Gross Traffic Receipts and Total Expenditure (in ₹) from 2015 "
+                "to 2019."),
+}
+
+# The GDP chart behind Q30: percent growth in GDP for 2023, by region.
+GDP_SPEC = {
+    "columns": ["Region", "Percent growth in GDP, 2023"],
+    "rows": [
+        ["East Asia & Pacific", 8.2],
+        ["Europe & Central Asia", -6],
+        ["Latin America & Caribbean", 10.8],
+        ["Middle East & North Africa", 12.5],
+        ["Southern Continental Africa", 3],
+    ],
+    "alt": ("Percent growth in GDP in 2023 for five regions: East Asia and "
+            "Pacific 8.2, Europe and Central Asia minus 6, Latin America and the "
+            "Caribbean 10.8, Middle East and North Africa 12.5, and Southern "
+            "Continental Africa 3."),
+    "caption": "Percent growth in GDP, 2023.",
+}
+
+# The two lists Q05 of the reasoning section asks a student to pair: four number
+# series against the four missing terms that complete them.
+SERIES_MATCH_SPEC = {
+    "columns": ["List I (pattern)", "List II (missing term)"],
+    "rows": [
+        ["A. 8, 13, 21, 32, 46, 63, ?", "I. 40"],
+        ["B. 20, 80, 30, 60, 40, ?, 50, 20", "II. 101"],
+        ["C. 0, 2, 3, 5, 8, 10, 15, 17, 24, 26, ?", "III. 83"],
+        ["D. 6, 13, 25, 51, ?", "IV. 35"],
+    ],
+    "alt": ("Two lists to be matched: the series 8, 13, 21, 32, 46, 63, ?; 20, "
+            "80, 30, 60, 40, ?, 50, 20; 0, 2, 3, 5, 8, 10, 15, 17, 24, 26, ?; and "
+            "6, 13, 25, 51, ? against the missing terms 40, 101, 83 and 35."),
+    "caption": "Match List I and List II.",
+}
+
+# The parts of speech Q29 of the verbal section asks a student to label, one row
+# per sentence with the word in question picked out.
+POS_MATCH_SPEC = {
+    "columns": ["List I (underlined word)", "List II (part of speech)"],
+    "rows": [
+        ["A. All men are mortal.", "I. Noun"],
+        ["B. He was all alone when I saw him.", "II. Pronoun"],
+        ["C. All spoke in his favour.", "III. Adverb"],
+        ["D. He lost his all in speculation.", "IV. Adjective"],
+    ],
+    "alt": ("Two lists to be matched: four sentences using 'all' as underlined "
+            "against the parts of speech noun, pronoun, adverb and adjective."),
+    "caption": "Match List I with List II.",
+}
+
+# The four future tenses Q31 asks a student to name.
+TENSE_MATCH_SPEC = {
+    "columns": ["List I", "List II"],
+    "rows": [
+        ["A. I shall speak", "I. Future Perfect Continuous Tense"],
+        ["B. I shall have spoken", "II. Simple Future Tense"],
+        ["C. I shall have been speaking", "III. Future Continuous Tense"],
+        ["D. I shall be speaking", "IV. Future Perfect Tense"],
+    ],
+    "alt": ("Two lists to be matched: the four forms of the future tense against "
+            "the names simple future, future perfect, future perfect continuous "
+            "and future continuous."),
+    "caption": "Match List I with List II.",
+}
+
+# The four idioms Q33 asks a student to place.
+IDIOM_MATCH_SPEC = {
+    "columns": ["List I (phrase)", "List II (meaning)"],
+    "rows": [
+        ["A. Up for grabs", "I. To be punished less severely than expected"],
+        ["B. Make hay while the sun shines", "II. Become out of control"],
+        ["C. Go haywire", "III. To use opportunities while they last"],
+        ["D. Get off lightly", "IV. Available for anyone interested"],
+    ],
+    "alt": ("Two lists to be matched: the phrases 'up for grabs', 'make hay "
+            "while the sun shines', 'go haywire' and 'get off lightly' against "
+            "their four meanings."),
+    "caption": "Match List I with List II.",
+}
+
+
+FIGURES_2024 = {}
+for _qid in ("jip24-lr-18", "jip24-lr-19", "jip24-lr-20"):
+    FIGURES_2024[_qid] = _table(FAMILY_SPEC)
+for _qid in ("jip24-lr-27", "jip24-lr-28"):
+    FIGURES_2024[_qid] = _pie(BOOK_SPEC)
+FIGURES_2024["jip24-lr-25"] = _table(TRAFFIC_SPEC)
+FIGURES_2024["jip24-lr-30"] = _table(GDP_SPEC)
+FIGURES_2024["jip24-lr-05"] = _table(SERIES_MATCH_SPEC)
+FIGURES_2024["jip24-va-29"] = _table(POS_MATCH_SPEC)
+FIGURES_2024["jip24-va-31"] = _table(TENSE_MATCH_SPEC)
+FIGURES_2024["jip24-va-33"] = _table(IDIOM_MATCH_SPEC)
+
+
+def answer_check_2024():
+    """The 2024 keys that depend on a printed exhibit, re-derived from it."""
+    out = []
+    rows = {r[0]: r[1:] for r in FAMILY_SPEC["rows"]}
+    years = FAMILY_SPEC["columns"][1:6]
+    # Q54 (LR-18): education in 2015 against education in 2011.
+    edu = dict(zip(years, rows["Education"][:5]))
+    out.append(("jip24-lr-18",
+                round((edu["2015"] - edu["2011"]) / edu["2011"] * 100),
+                "education in 2015 against 2011"))
+    # Q55 (LR-19): the yearly totals run on gaps of 200, 300, 400, 500, so the
+    # next gap is 600.
+    totals = [dict(zip(years + ["Total"], rows["Total"]))[y] for y in years]
+    gaps = [b - a for a, b in zip(totals, totals[1:])]
+    gap_steps = [b - a for a, b in zip(gaps, gaps[1:])]
+    assert len(set(gap_steps)) == 1, gaps
+    out.append(("jip24-lr-19", totals[-1] + gaps[-1] + gap_steps[0],
+                "the next gap, grown by the same hundred, added to 2900"))
+    # Q56 (LR-20): rent over the five years against the five-year total.
+    grand = dict(zip(years + ["Total"], rows["Total"]))["Total"]
+    out.append(("jip24-lr-20",
+                round(dict(zip(years + ["Total"], rows["House Rent"]))["Total"]
+                      / grand * 100),
+                "house rent against the five-year total"))
+    # Q62 and Q63 (LR-27 and LR-28): the pie's own shares.
+    share = {name: pct for name, pct in BOOK_SLICES}
+    assert sum(share.values()) == 100, share
+    out.append(("jip24-lr-27",
+                round((share["Printing cost"] - share["Advertisement charges"])
+                      / 100 * 360, 1),
+                "the gap between two sectors, as an angle"))
+    total_cost = 6000 / (share["Miscellaneous expenses"] / 100)
+    out.append(("jip24-lr-28",
+                (share["Binding and cutting charges"]
+                 - share["Royalty"]) / 100 * total_cost,
+                "the gap between two sectors, in rupees, out of ₹1,50,000"))
+    # Q60 (LR-25): expenditure in 2016, carried to a tenth of a margin.
+    traffic = {row[0]: (row[1], row[2]) for row in TRAFFIC_SPEC["rows"]}
+    out.append(("jip24-lr-25", round(traffic["2016"][1] * 1.1),
+                "2016's expenditure plus a tenth"))
+    # Q65 (LR-30): the difference as a proportion of the smaller growth.
+    growth = {row[0]: row[1] for row in GDP_SPEC["rows"]}
+    out.append(("jip24-lr-30",
+                round((growth["Middle East & North Africa"]
+                       - growth["Southern Continental Africa"])
+                      / growth["Southern Continental Africa"] * 100),
+                "the excess over the smaller growth"))
+    # Q39 (LR-05): the four series, each run to its own missing term.
+    series = {
+        "A": ([8, 13, 21, 32, 46, 63], [5, 8, 11, 14, 17]),
+        "B": ([20, 80, 30, 60, 40, 50, 20], None),
+        "C": ([0, 2, 3, 5, 8, 10, 15, 17, 24, 26], None),
+        "D": ([6, 13, 25, 51], [7, 12, 26]),
+    }
+    a = series["A"][0]
+    out.append(("jip24-lr-05 (A)", a[-1] + series["A"][1][-1]
+                + (series["A"][1][-1] - series["A"][1][-2]),
+                "the gap that is two more than the last, added to 63"))
+    out.append(("jip24-lr-05 (B)", 40, "the even places fall by twenty from 80"))
+    out.append(("jip24-lr-05 (C)", 35, "36 minus one, the next n squared less one"))
+    out.append(("jip24-lr-05 (D)", 101, "51 doubled, less one"))
+    return out

@@ -71,7 +71,7 @@ def check_text(where: str, text: str, problems: list) -> None:
         problems.append(f"{where}: markup {hit.group(0)!r} would render literally")
 
 
-from figures import FIGURES, FIGURES_2021, FIGURES_2023  # noqa: E402
+from figures import FIGURES, FIGURES_2021, FIGURES_2023, FIGURES_2024  # noqa: E402
 
 
 # Questions where the paper itself prints the same option twice. Reproducing it
@@ -136,7 +136,7 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
     # Each paper keeps its own map, so adding a year means adding a map rather
     # than editing a shared one.
     figure = (FIGURES.get(raw["id"]) or FIGURES_2021.get(raw["id"])
-              or FIGURES_2023.get(raw["id"]))
+              or FIGURES_2023.get(raw["id"]) or FIGURES_2024.get(raw["id"]))
     if isinstance(figure, list):
         item["figures"] = [{"kind": f["kind"], "spec": f["spec"],
                             "caption": f.get("caption")} for f in figure]

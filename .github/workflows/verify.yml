@@ -374,6 +374,15 @@ jobs:
       - name: JIPMAT 2023 is on the shelf, charted, and scores correctly
         run: node tools/jipmat2023_probe.js
 
+      # The fourth JIPMAT paper, and the largest. Its probe checks that the four
+      # data exhibits and the four matching tables each travel with every
+      # question that reads them, that the four questions whose subject is a
+      # picture the source never describes are the only ones not scored, and that
+      # the two keys where the reproductions disagree are the ones the working
+      # derives rather than the loudest source's.
+      - name: JIPMAT 2024 is on the shelf, charted, and scores correctly
+        run: node tools/jipmat2024_probe.js
+
       # The JIPMAT paper is the one paper whose questions depend on pictures:
       # an activity chart behind LR-19 to LR-21 and two number circles. A wrong
       # drawing is invisible to every other gate - the chart still looks like a
