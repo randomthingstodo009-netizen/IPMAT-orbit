@@ -244,6 +244,17 @@ window.initOrbitMocks = function (deps) {
     if (paper.kind === 'topic' || paper.kind === 'sectional') return { correct: paper.correct || 4, negative: paper.negative || 1, negativeSA: 0, locked: false, durationMin: paper.durationMin };
     return DATA.patterns[paper.patternKey];
   }
+  // Questions the paper dropped, or whose key cannot be derived. They are asked
+  // but not marked, so every place that prints a question count or a maximum
+  // has to know about them -- otherwise the card advertises 240 marks for a
+  // paper that can only be scored out of 228.
+  function voidCount(paper) {
+    return paper.sections.reduce((n, s) =>
+      n + s.questionIds.filter(qid => (DATA.bank[qid] || {}).void).length, 0);
+  }
+  function scoredCount(paper) {
+    return paper.sections.reduce((n, s) => n + s.questionIds.length, 0) - voidCount(paper);
+  }
   function allQuestions(paper) {
     const out = [];
     paper.sections.forEach((s, si) => s.questionIds.forEach((qid, qi) => out.push({ q: DATA.bank[qid], si, qi, id: qid })));
@@ -1098,6 +1109,13 @@ window.initOrbitMocks = function (deps) {
         const hasMCQ = paper.sections.some(s => s.qtype === 'mcq' || s.qtype === 'mixed');
         const markStr = (hasMCQ ? '+' + fmtScore(pat.correct) + ' / −' + fmtScore(pat.negative) : '') + (hasSA ? (hasMCQ ? ' · ' : '') + 'SA: +' + fmtScore(pat.correct) + ' / 0' : '');
         meta.append(h('span', '', markStr));
+        // Say the maximum, not just the marking. A dropped question still costs
+        // a student clock time, and the total is smaller than questions x 4.
+        const voided = voidCount(paper);
+        if (voided) {
+          meta.append(h('span', 'mx-meta-void',
+            `${scoredCount(paper)} scored · ${voided} void`));
+        }
         card.append(meta);
         if (paper.routes) card.append(h('p', 'mx-routes', 'For: ' + paper.routes.join(' · ')));
         if (paper.note) card.append(h('p', 'mx-sub', paper.note));
@@ -1367,15 +1385,28 @@ window.initOrbitMocks = function (deps) {
     const table = h('table', 'mx-table');
     table.innerHTML = '<thead><tr><th>Section</th><th>Type</th><th>Questions</th><th>Time</th><th>Max marks</th></tr></thead>';
     const tb = h('tbody');
+    let totalScored = 0, totalVoid = 0;
     paper.sections.forEach(s => {
       const tr = h('tr');
       const qtypeText = s.qtype === 'sa' ? 'Short answer (TITA)' : s.qtype === 'mixed' ? 'Mixed (MCQ + Short Answer)' : 'Multiple Choice (MCQ)';
-      tr.append(h('td', '', s.label), h('td', '', qtypeText), h('td', '', String(s.count)),
-        h('td', '', s.durationMin ? s.durationMin + ' min' : 'Shared timer'), h('td', '', fmtScore(s.count * pat.correct)));
+      // A dropped question carries no marks, so the column has to be reduced by
+      // the same count the runner uses. Printed as count x 4 it promised marks
+      // the paper cannot award.
+      const sVoid = s.questionIds.filter(qid => (DATA.bank[qid] || {}).void).length;
+      const sScored = s.questionIds.length - sVoid;
+      totalScored += sScored; totalVoid += sVoid;
+      tr.append(h('td', '', s.label), h('td', '', qtypeText),
+        h('td', '', String(s.count) + (sVoid ? ` (${sVoid} void)` : '')),
+        h('td', '', s.durationMin ? s.durationMin + ' min' : 'Shared timer'),
+        h('td', '', fmtScore(sScored * pat.correct)));
       tb.append(tr);
     });
     table.append(tb);
     body.append(table);
+    if (totalVoid) {
+      body.append(h('p', 'mx-void-note',
+        `${totalVoid} of the ${totalScored + totalVoid} questions in this paper cannot be scored and are marked "dropped from scoring" on the question itself. They stay in the paper because they were asked, but they earn nothing and are excluded from the total, so the paper is out of ${fmtScore(totalScored * pat.correct)} rather than ${fmtScore((totalScored + totalVoid) * pat.correct)}.`));
+    }
     if (paper.blueprint) {
       const bp = h('div', 'mx-blueprint');
       bp.append(h('h4', '', 'Paper blueprint'));

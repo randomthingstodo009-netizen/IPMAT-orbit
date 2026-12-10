@@ -38,8 +38,18 @@ li{margin:4px 0}
 .fact{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
 .fact b{display:block;font-size:22px;letter-spacing:-.02em}
 .fact span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+/* A four-column table of section names does not fit a 412px phone. Without
+   this the page scrolled sideways, which on a small screen hides the first
+   column -- the only one that says which paper a row is about. Scrolling the
+   table itself keeps the page upright and the row identity in view. */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 20px;border-radius:10px}
+/* Let the table size to its content instead of crushing four columns into a
+   phone's width one word per line. The box scrolls; the first column stays
+   pinned so the reader never loses track of which row they are on. */
+.table-wrap table{margin:0;min-width:34rem}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 20px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--paper)}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 td.num{white-space:nowrap}
 .q{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;margin:16px 0}
@@ -80,13 +90,13 @@ footer nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 <h3>1. Review more than the wrong answers</h3>
 <p>Include incorrect answers, skipped questions, lucky guesses and questions that took much longer than expected. A correct guess may still reveal a gap in understanding, while a slow correct answer may point to an inefficient method.</p>
 <h3>2. Give each question one reason</h3>
-<table><thead><tr><th>Reason</th><th>What it means</th><th>Next action</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Reason</th><th>What it means</th><th>Next action</th></tr></thead><tbody>
 <tr><td>Concept gap</td><td>You did not know the rule or idea.</td><td>Relearn the concept and solve basic examples.</td></tr>
 <tr><td>Method gap</td><td>You knew the topic but did not spot the approach.</td><td>Write the clue that should have suggested the method.</td></tr>
 <tr><td>Reading error</td><td>You missed a condition, qualifier or keyword.</td><td>Restate what the question is asking before solving.</td></tr>
 <tr><td>Calculation error</td><td>Your approach was sound but the arithmetic went wrong.</td><td>Check each working line and practise careful execution.</td></tr>
 <tr><td>Time pressure</td><td>You spent too long or could not finish.</td><td>Practise timed sets and set a sensible move-on point.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>3. Read QA and VARC differently</h3>
 <p>For Quantitative Ability, record the topic, the first step you missed and whether the solution needed a concept you have already studied. For VARC, record whether the issue was vocabulary, passage evidence, tone, inference, grammar or sentence structure. Do not label every verbal mistake as simply a reading problem.</p>
 <h3>4. Follow this seven-day review cycle</h3>
