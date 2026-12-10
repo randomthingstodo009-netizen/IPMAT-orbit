@@ -143,7 +143,7 @@ for (const [secId, order] of Object.entries({
                'Profit, Loss & Discount', 'Simple & Compound Interest',
                'Speed, Time & Distance', 'Time, Work & Pipes',
                'Mixtures & Alligation', 'HCF, LCM & Number Properties',
-               'Clocks & Calendar'],
+               'Clocks & Calendar', 'Simplification'],
   algebra: ['Linear Equations', 'Indices & Surds', 'Factorisation', 'Polynomials',
             'Quadratic Equations', 'Inequalities & Modulus', 'Functions & Graphs',
             'Sequences & Series', 'Logarithms', 'Binomial Theorem',

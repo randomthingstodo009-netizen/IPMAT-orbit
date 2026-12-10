@@ -46,6 +46,19 @@ PAPER = {
         "120 minutes with no sectional lock, so use this for question style "
         "rather than for timing practice.",
         "+4 correct, −1 wrong on every section; no question carried partial marks.",
+        "THREE QUESTIONS ARE VOID and are marked as such on the screen, each "
+        "with the reason in its explanation. QA-06's data cannot fix the answer; "
+        "QA-09's options do not contain the value the question works out to; "
+        "LR-04 was set with a picture of four dice that is not reproduced, "
+        "leaving five of its nine possible totals different from the key. All "
+        "three are kept so the paper is complete, and all are scored 0 for "
+        "everyone and excluded from the total, which is out of 228 rather than "
+        "240.",
+        "One question is left keyed but does not fully determine its answer: "
+        "LR-01's arrangement admits four layouts, two giving each of two "
+        "options. It is not void because the source's reading is a real one and "
+        "the paper was actually set that way, but its explanation says so "
+        "openly rather than presenting the key as forced.",
         "IIM Rohtak has not released its papers since 2020. The Rohtak pattern "
         "mocks elsewhere in the library are practice, and are labelled as such.",
     ],
@@ -164,6 +177,7 @@ QA = [
     ),
     dict(
         id="roh20-qa-06",
+        void=True,
         topic="Time, Speed & Distance",
         difficulty="Easy",
         prompt=(
@@ -229,6 +243,7 @@ QA = [
     ),
     dict(
         id="roh20-qa-09",
+        void=True,
         topic="Permutation & Combination",
         difficulty="Easy",
         prompt=(
@@ -495,12 +510,14 @@ LR = [
             "S and yellow narrows the row to a small number of layouts.\n"
             "In the layout the key follows — N, P, M, R, S, O, T, Q — exactly one "
             "girl sits between M and N.\n\n"
-            "Note: solving every clue exhaustively gives more than one layout "
-            "that satisfies all of them, and another of those layouts puts two "
-            "girls between M and N. The clue set as printed does not determine a "
-            "single answer, so the key is the source's reading rather than a "
-            "forced one. The arrangement is shown here so the reading can be "
-            "checked."
+            "Note: this set does not determine its answer, and is left as the "
+            "source printed it. Solved exhaustively, the clues admit four "
+            "layouts. N, P, M, R, S, O, T, Q and N, Q, M, R, S, O, T, P put one "
+            "girl between M and N; O, M, P, S, N, T, Q, R and O, M, Q, S, N, T, "
+            "P, R put two. Nothing in the clues separates those two pairs, so "
+            "both 'One' and 'Two' are defensible and the key is the source's "
+            "reading. The next question of the set is unaffected: T likes yellow "
+            "in all four layouts."
         ),
     ),
     dict(
@@ -568,16 +585,21 @@ LR = [
         ),
         options=["Eight", "Ten", "Twelve", "Fourteen"],
         answer=0,
-        shortcut="Opposite faces summing to 7 leaves only three even values.",
+        void=True,
+        shortcut="Without the picture there is nothing to pin the top faces to.",
         explanation=(
-            "On a die the pairs of opposite faces are 1-6, 2-5 and 3-4, each pair "
-            "summing to 7. The even faces are 2, 4 and 6.\n"
-            "The odd-numbered dice (the 1st and 3rd) show an even number on top. "
-            "The smallest even faces are 2 and 6, the only even values that can "
-            "appear on a top face under these conditions without repeating a "
-            "pair, and they total 8.\n\n"
-            "Note: the diagram this question printed is not reproduced, so the "
-            "dice's starting orientation is unavailable. The key is the source's."
+            "This question is VOID and is not scored.\n"
+            "It was printed with a picture of four dice in given orientations, "
+            "and that picture is not reproduced here. All the stem keeps is that "
+            "opposite faces sum to 7 and that the odd-numbered dice show an even "
+            "number on top.\n"
+            "Any of 2, 4 or 6 can be on top of the first die, and independently "
+            "any of 2, 4 or 6 on top of the third, so the total can be 4, 6, 8, "
+            "10 or 12. Five of those nine combinations are not 8, so 'Eight' is "
+            "not a deduction from what is printed.\n"
+            "The source's key is 8, which its picture may well support; without "
+            "the picture the question cannot be answered, so it stays in the "
+            "paper as it was set and is excluded from the total."
         ),
     ),
     dict(

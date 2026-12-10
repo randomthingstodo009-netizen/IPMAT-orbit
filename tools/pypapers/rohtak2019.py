@@ -49,7 +49,7 @@ are reproduced because they were on this paper.
 PAPER = {
     "id": "rohtak-py-2019",
     "title": "IPMAT Rohtak 2019 (partial)",
-    "subtitle": "Previous year paper · 103 of 115 questions · 120 minutes",
+    "subtitle": "Previous year paper · 105 of 120 questions · 120 minutes",
     "durationMin": 120,
     "difficulty": "Actual paper",
     "patternKey": "rohtak",
@@ -57,21 +57,22 @@ PAPER = {
     "routes": ["IIM Rohtak"],
     "sourceIds": ["rohtak", "rohtak-faq"],
     "sections": [
-        ("qa", "QA", "Quantitative Ability", "mcq", 32, 40),
+        ("qa", "QA", "Quantitative Ability", "mcq", 34, 40),
         ("lr", "LR", "Logical Reasoning", "mcq", 31, 40),
         ("varc", "VARC", "Verbal Ability", "mcq", 40, 40),
     ],
     "notes": [
-        "PARTIAL PAPER. 103 of the questions are here; 12 are not, because they "
-        "cannot be printed without a figure or with a broken stem. Nothing has "
-        "been invented to fill the gap.",
-        "Left out: QA-01 to QA-05 (a shared boat-and-stream table), QA-08 and "
-        "QA-09 (a circle diagram), QA-32 (the source truncates its stem), "
-        "LR-01 (paper folding), LR-08 (mirror image), LR-21 (Venn diagrams) "
-        "and LR-31, whose statement III contradicts itself as printed.",
-        "Quantitative Ability 32 questions, Logical Reasoning 31, Verbal Ability "
-        "40. The source carries 35 Logical Reasoning questions where the paper "
-        "set 40, so that section is short by five regardless of figures.",
+        "PARTIAL PAPER. 105 of the 120 questions are here. Ten are missing "
+        "because they cannot be printed without a figure, and IIM Rohtak's own "
+        "source set 35 Logical Reasoning items where the paper carried 40 — see "
+        "the next two notes. Nothing has been invented to fill a gap.",
+        "Left out, by the paper's own numbering: QA-01 to QA-05 (one shared "
+        "boat-and-stream table), QA-08 and QA-09 (a circle diagram), LR-01 "
+        "(paper folding), LR-08 (mirror image) and LR-21 (Venn diagrams) — ten "
+        "questions, every one of which needs a picture to be answerable.",
+        "Quantitative Ability 34, Logical Reasoning 31, Verbal Ability 40. The "
+        "source carries 35 Logical Reasoning items where the paper set 40, so "
+        "that section is short by five whether or not figures are drawn.",
         "+4 correct, −1 wrong on every section. No sectional lock: 120 minutes "
         "for the whole paper.",
         "IIM Rohtak has not released its papers since 2020.",
@@ -276,14 +277,19 @@ QA = [
         answer=1,
         shortcut="Split at x = −2, where the modulus changes sign.",
         explanation=(
-            "For x ≥ −2 the modulus is x + 2, so the expression is x² + x − x − 2 "
-            "= x² − 2, which is positive when x > √2.\n"
-            "For x < −2 the modulus is −(x + 2), so the expression is "
-            "x² + x + x + 2 = x² + 2x + 2 = (x + 1)² + 1, which is always "
-            "positive, so every x < −2 satisfies it.\n"
-            "Combining the cases: every x < −2 works, and x > √2 works, so the "
-            "solution set is (−∞, −√2) ∪ (√2, ∞). The left branch is written "
-            "from its boundary −√2 because that is where x² − 2 changes sign."
+            "Split at x = −2, where the modulus changes sign.\n"
+            "For x ≥ −2 the modulus is x + 2, so the expression is x² + x − "
+            "(x + 2) = x² − 2. That is positive exactly when x > √2, and those "
+            "points are all inside this case.\n"
+            "For x < −2 the modulus is −(x + 2), so the expression is x² + x + "
+            "(x + 2) = x² + 2x + 2 = (x + 1)² + 1, which is positive for every "
+            "x. So every x < −2 satisfies it.\n"
+            "Combining: (−∞, −2) ∪ (√2, ∞) is what the cases give, and that is "
+            "the same set as (−∞, −√2) ∪ (√2, ∞), because −2 < −√2 and the "
+            "points between them satisfy the inequality.\n"
+            "Note: the two forms describe one set. Option A stops the left "
+            "branch at −2, which excludes x = −1.9 and everything up to −√2 "
+            "even though each of those points satisfies the inequality."
         ),
     ),
     dict(
@@ -666,14 +672,14 @@ QA = [
         prompt="Find the HCF of 2/3, 4/6, 8/27",
         options=["2/27", "8/3", "2/3", "8/27"],
         answer=0,
-        shortcut="HCF of fractions is HCF of tops over LCM of bottoms.",
+        shortcut="Reduce first, then take HCF of the tops over LCM of the bottoms.",
         explanation=(
-            "The numerators are 2, 4, 8 and their HCF is 2.\n"
-            "The denominators are 3, 6, 27 and their LCM is 54.\n"
-            "Read over a common denominator of 27: 2/3 = 18/27, 4/6 = 18/27, "
-            "and 8/27 itself. The HCF of the numerators 18, 18 and 8 is 2, so "
-            "the HCF is 2/27. Reducing to lowest terms first is what keeps the "
-            "fraction rule from giving 1/27 here."
+            "Reduce first, so no step below works with a fraction that is not "
+            "in lowest terms: 2/3, 2/3, 8/27.\n"
+            "Now HCF of tops over LCM of bottoms: the tops are 2, 2 and 8, whose "
+            "HCF is 2; the bottoms are 3, 3 and 27, whose LCM is 27.\n"
+            "So the HCF of the three fractions is 2/27, and it does divide each "
+            "of them exactly: 2/3 = 9 × 2/27 and 8/27 = 4 × 2/27."
         ),
     ),
     dict(
@@ -696,6 +702,52 @@ QA = [
             "2x − 1 > 0, so x = 5/2."
         ),
     ),
+
+# ---- recovered questions -------------------------------------------------- #
+# The two below were recorded as missing, and they need not have been: neither
+# depends on a printed figure. One is a log-chain and one is a substitution.
+# Recovered from the paper's own numbering, which runs to 35 in this section.
+    dict(
+        id="roh19-qa-33",
+        topic="Logarithms",
+        difficulty="Medium",
+        prompt=(
+            "If log 2, log (2x − 1) and log (2x + 3) are in arithmetic "
+            "progression, find x."
+        ),
+        options=["5/2", "log₂ 5", "log₃ 2", "3/2"],
+        answer=0,
+        shortcut="An AP's middle term is the average of its neighbours.",
+        explanation=(
+            "In an AP the middle term is the mean of its neighbours, so "
+            "2 log(2x − 1) = log 2 + log(2x + 3).\n"
+            "Using the log laws: (2x − 1)² = 2(2x + 3), so 4x² − 4x + 1 = "
+            "4x + 6 and 4x² − 8x − 5 = 0.\n"
+            "That factorises as (2x − 5)(2x + 1) = 0, giving x = 5/2 or x = "
+            "−1/2. The logarithms need 2x − 1 > 0, so x = −1/2 is rejected.\n"
+            "x = 5/2."
+        ),
+    ),
+    dict(
+        id="roh19-qa-34",
+        topic="Simplification",
+        difficulty="Easy",
+        prompt=(
+            "If * means +, / means −, + means × and − means /, then "
+            "43 * 561 + 500 − 100 / 10 = ?"
+        ),
+        options=["2838", "3211", "2388", "2883"],
+        answer=0,
+        shortcut="Rewrite the expression with the real symbols first.",
+        explanation=(
+            "Substituting each symbol for what it stands for: "
+            "43 + 561 × 500 / 100 − 10.\n"
+            "By order of operations, 561 × 500 = 280500, then 280500 / 100 = "
+            "2805.\n"
+            "So the value is 43 + 2805 − 10 = 2838."
+        ),
+    ),
+
 ]
 
 LR = [
@@ -737,12 +789,17 @@ LR = [
         ),
         options=["Fear : Tremble", "Money : Bank", "Sound : Music", "Coin : Mint"],
         answer=1,
-        shortcut="One is a collection that holds the other.",
+        shortcut="One is where the other is kept. Look for storage, not origin.",
         explanation=(
-            "A quiver is the container in which arrows are kept.\n"
-            "'Money : Bank' has the same shape: a bank is where money is kept.\n"
-            "The other pairs relate a feeling to its effect, or a thing to the "
-            "place that makes it."
+            "A quiver is where arrows are kept, so the pair is thing → place it "
+            "is stored.\n"
+            "'Money : Bank' is the only option with that shape: a bank is where "
+            "money is kept.\n"
+            "'Coin : Mint' is the trap, and it is a different pair: a mint is "
+            "where a coin is MADE, not where it is kept. The other two relate a "
+            "feeling to its effect and a sound to a category.\n"
+            "Note: if a mint also counted as storage the question would have two "
+            "answers, so the distinction that decides it is made versus kept."
         ),
     ),
     dict(
@@ -1293,7 +1350,13 @@ LR = [
             "So 8t − 112 = 3t + 16, giving 5t = 128 and t = 25.6, hence "
             "g = 92.8.\n"
             "Eight years ago they were 17.6 and 84.8, a ratio of 17.6 : 84.8 = "
-            "11 : 53."
+            "11 : 53.\n"
+            "Note: taken literally nothing here comes out whole — Tanya is "
+            "25.6 years old — because the stem reads 'eight times older' where "
+            "the setter meant 'eight times as old'. Under 'eight times as old' "
+            "the equations give t = 24 and g = 80, and the same ratio, 11 : 53. "
+            "The key stands either way; read the question as 'eight times as "
+            "old'."
         ),
     ),
     dict(
@@ -1308,14 +1371,19 @@ LR = [
         ),
         options=["9780/359", "9340/357", "9120/329", "8760/269"],
         answer=0,
-        shortcut="Work out how much true time passes per clock minute.",
+        shortcut="Count the clock's own minutes, then multiply by 4/1436.",
         explanation=(
-            "From 2 p.m. on 25 February to 9 a.m. on 3 March the clock itself has "
-            "run 167 hours.\n"
-            "For every 24 hours of true time the clock shows 23 hours 56 minutes, "
-            "so clock time and true time are in the ratio 1436 : 1440.\n"
-            "The true time elapsed is 167 × 1440/1436 hours, and the gap to be "
-            "added is the difference, which reduces to 9780/359 minutes."
+            "The stem gives the time the CLOCK shows, so count the minutes the "
+            "clock itself has run. From 2 p.m. on 25 February to 9 a.m. on "
+            "3 March (2008 is a leap year, so February has 29 days) is 163 "
+            "hours, which is 9780 minutes.\n"
+            "In 1440 true minutes the clock gains only 1436 of its own, because "
+            "it loses 4 minutes a day. So it falls 4 minutes behind for every "
+            "1436 it records.\n"
+            "The lag is 9780 × 4/1436 = 39120/1436 = 9780/359 minutes, about "
+            "27.24 minutes.\n"
+            "Note: 9780/359 does not simplify further, and 359 is prime, which "
+            "is why the options are written as fractions rather than decimals."
         ),
     ),
     dict(
@@ -2126,7 +2194,7 @@ VARC = [
         difficulty="Easy",
         prompt=(
             "Answer the following homonym.\n\n"
-            "Which of these expresses distance?"
+            "Which of these expresses PHYSICAL distance?"
         ),
         options=["Farther", "Father", "Further", "Ferther"],
         answer=0,
@@ -2143,11 +2211,11 @@ VARC = [
         topic="Grammar",
         difficulty="Hard",
         prompt=(
-            "A part of the sentence is underlined. Below are given alternatives to "
-            "the italicised part which may improve the sentence. Choose the "
-            "correct alternative. In case no improvement is needed, option 'D' is "
-            "the answer.\n\n"
-            "There is no more room for you in this compartment."
+            "A part of the sentence is CAPITALISED. Below are given alternatives "
+            "to that part which may improve the sentence. Choose the correct "
+            "alternative. In case no improvement is needed, option 'D' is the "
+            "answer.\n\n"
+            "THERE IS NO MORE ROOM for you in this compartment."
         ),
         options=[
             "there is no more seat",
@@ -2169,20 +2237,22 @@ VARC = [
         topic="Grammar",
         difficulty="Conceptual",
         prompt=(
-            "A part of the sentence is italicised and underlined. Below are given "
-            "alternatives to the italicised part which may improve the sentence. "
-            "Choose the correct alternative. In case no improvement is needed, "
-            "option 'D' is the answer.\n\n"
-            "If he would have tried, he would have succeeded."
+            "A part of the sentence is CAPITALISED. Below are given alternatives "
+            "to that part which may improve the sentence. Choose the correct "
+            "alternative. In case no improvement is needed, option 'D' is the "
+            "answer.\n\n"
+            "If he WOULD HAVE TRIED, he would have succeeded."
         ),
-        options=["is tried", "was tried", "had tried", "No improvement"],
+        options=["would try", "was tried", "had tried", "No improvement"],
         answer=2,
         shortcut="A third conditional takes 'had' in the if-clause.",
         explanation=(
             "This is a third conditional, about an unreal past, so the if-clause "
-            "takes the past perfect.\n"
-            "That makes it 'If he had tried, he would have succeeded'.\n"
-            "'Would have tried' is the common error here."
+            "takes the past perfect: 'If he had tried'.\n"
+            "The capitalised words are 'would have tried', so the replacement is "
+            "'had tried' and the answer is C.\n"
+            "Read the option as standing in for the capitalised words, not for "
+            "the whole if-clause. 'Would have tried' is the common error here."
         ),
     ),
     dict(
@@ -2287,8 +2357,14 @@ VARC = [
             "factor I.\n"
             "It also says young athletes should be educated about the dangers — "
             "implying that lack of education is a cause — factor II.\n"
-            "Nothing in the passage ties players imitating professionals to the "
-            "incidence of CTE, so III is not one of the factors given."
+            "III is the real trap. The passage does say amateurs imitate "
+            "professionals, but it does not list imitation among the factors "
+            "that cause CTE in amateurs: the final paragraph puts the blame on "
+            "the media and fans for glorifying brutal play, and imitation is "
+            "given as a consequence of that, not as a separate cause counted in "
+            "the question. The contributors the passage names are the two above "
+            "— uneven standards and missing education — so the answer is I and "
+            "II only."
         ),
     ),
     dict(

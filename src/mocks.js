@@ -1836,9 +1836,13 @@ window.initOrbitMocks = function (deps) {
     const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? pat.negativeSA : pat.negative;
     // SA carries no penalty, so the badge reads "+4" rather than the misleading
     // "−0" the older runner printed.
-    const marks = (item.q.qtype === 'sa' || item.q.qtype === 'pj')
-      ? `+${fmtScore(pat.correct)} · no negative`
-      : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
+    // A void question is not marked at all, so quoting a marking on its bar
+    // would contradict the note directly above the stem.
+    const marks = item.q.void
+      ? 'not scored'
+      : (item.q.qtype === 'sa' || item.q.qtype === 'pj')
+        ? `+${fmtScore(pat.correct)} · no negative`
+        : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
     // "Short answer" is too wide for a phone's question bar, where it wrapped
     // into the chip above and read as part of the question number.
     bar.append(h('span', '', `${(item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 'SA' : 'MCQ'} · ${marks} · ${item.q.topic}`));
@@ -1858,13 +1862,24 @@ window.initOrbitMocks = function (deps) {
     const source = paper && paper.sourceByQuestion
       ? paper.sourceByQuestion[item.id] : null;
     const alsoIn = paper && paper.crossTopic ? paper.crossTopic[item.id] : null;
-    if (source || alsoIn) {
+    // The row is drawn when there is anything to put in it. A void question can
+    // appear in a FULL PAPER, which carries no per-question provenance, so
+    // gating the row on `source` alone silently hid the one label that matters
+    // most -- the student had no way to know the question was not scored.
+    const isVoid = !!(item.q && item.q.void);
+    if (source || (alsoIn && alsoIn.length) || isVoid) {
       const meta = h('div', 'question-source-row');
       if (source) meta.append(h('span', 'question-source', source));
       // A question that genuinely needs two topics is asked in both sets. Saying
       // so stops it reading as a duplicate when the student meets it again.
       if (alsoIn && alsoIn.length) {
         meta.append(h('span', 'question-also', 'also in ' + alsoIn.join(', ')));
+      }
+      // Say it on the question itself, not only in the analysis afterwards. A
+      // student who cannot get an answer to agree with the key deserves to know
+      // before they spend ten minutes on it.
+      if (isVoid) {
+        meta.append(h('span', 'question-void', 'dropped from scoring'));
       }
       qbox.append(meta);
     }
@@ -2275,20 +2290,31 @@ window.initOrbitMocks = function (deps) {
   function computeResult(paper) {
     const pat = patternFor(paper);
     const items = allQuestions(paper);
-    let score = 0, correct = 0, wrong = 0, unattempted = 0;
-    const sectionStats = paper.sections.map(s => ({ key: s.key, label: s.label, short: s.short, count: s.questionIds.length, correct: 0, wrong: 0, unattempted: 0, score: 0, max: s.questionIds.length * pat.correct }));
+    let score = 0, correct = 0, wrong = 0, unattempted = 0, voided = 0;
+    // A void question was dropped by the paper itself, or its recorded key
+    // cannot be derived from its stem. It still appears in the paper, because
+    // it was asked, but it is scored 0 for everyone and held OUT of the maximum:
+    // marking a student wrong on a question with no defensible answer is the
+    // one thing a previous-year paper must not do.
+    const voidMax = s => s.questionIds.filter(qid => (DATA.bank[qid] || {}).void).length;
+    const sectionStats = paper.sections.map(s => ({
+      key: s.key, label: s.label, short: s.short, count: s.questionIds.length,
+      correct: 0, wrong: 0, unattempted: 0, score: 0,
+      max: (s.questionIds.length - voidMax(s)) * pat.correct,
+    }));
     items.forEach(item => {
+      const st = sectionStats[item.si];
+      if (item.q && item.q.void) { voided++; return; }
       const answered = isAnswered(item);
       const ok = answered && isCorrect(item);
       const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? (pat.negativeSA || 0) : pat.negative;
-      const st = sectionStats[item.si];
       if (!answered) { unattempted++; st.unattempted++; }
       else if (ok) { correct++; st.correct++; score += pat.correct; st.score += pat.correct; }
       else { wrong++; st.wrong++; score -= neg; st.score -= neg; }
     });
-    const maxScore = items.length * pat.correct;
+    const maxScore = sectionStats.reduce((n, s) => n + s.max, 0);
     return {
-      paperId: paper.id, title: paper.title, score, maxScore, correct, wrong, unattempted,
+      paperId: paper.id, title: paper.title, score, maxScore, correct, wrong, unattempted, voided,
       accuracy: correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 0,
       sectionStats, finishedAt: Date.now(), startedAt: session?.startedAt || Date.now(),
       answers: { ...session.answers }, typed: { ...session.typed }, marked: { ...session.marked },
@@ -2372,7 +2398,11 @@ window.initOrbitMocks = function (deps) {
 
     // Card 1: Your Performance
     const heroAcc = h('div', 'mx-result-hero sr-only');
-    heroAcc.innerHTML = `<strong>${fmtScore(result.score)} / ${fmtScore(maxScore)}</strong><p>${result.correct} correct · ${result.wrong} wrong · ${result.unattempted} unattempted</p>`;
+    // A paper with dropped questions is scored out of a smaller total. Say so
+    // here, beside the score, or the total looks like a marking error.
+    const voidNote = result.voided
+      ? ` · ${result.voided} void, excluded from scoring` : '';
+    heroAcc.innerHTML = `<strong>${fmtScore(result.score)} / ${fmtScore(maxScore)}</strong><p>${result.correct} correct · ${result.wrong} wrong · ${result.unattempted} unattempted${voidNote}</p>`;
     body.append(heroAcc);
     const perfCard = h('div', 'mx-an-card');
     perfCard.append(h('h3', 'mx-an-card-title', 'Your Performance'));

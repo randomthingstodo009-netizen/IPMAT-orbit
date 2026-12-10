@@ -321,6 +321,13 @@ jobs:
       - name: Topic mocks read correctly in the built page
         run: node tools/topic_mocks_probe.js
 
+      # The two IPMAT Rohtak papers carry questions the paper itself dropped.
+      # This asserts the cards match the paper, that no note contradicts itself,
+      # that a void question is shown but never scored (the maximum excludes it),
+      # and that every question is answerable as printed.
+      - name: Rohtak previous-year papers are correct and score correctly
+        run: node tools/rohtak_pyq_probe.js
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts

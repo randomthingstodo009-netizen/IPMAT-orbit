@@ -83,7 +83,7 @@ GROUP_NAME = "Topic Mocks"
 ARITHMETIC_KEY_WORDS = (
     "percentage", "profit loss", "ratio proportion", "average", "interest",
     "speed", "time work", "mixture", "partnership", "hcf", "lcm", "clock",
-    "arithmetic",
+    "arithmetic", "simplification",
 )
 
 # Algebra. Which topics belong here is not obvious: "Sets" is counting, which is
@@ -253,6 +253,10 @@ KEY_FOLDS = {
     "rational functions": "rational functions",
     "rational function": "rational functions",
     "algebra": "algebra",
+    # Arithmetic simplification. The 2019 Rohtak paper files its symbol-
+    # substitution questions under plain "Simplification", which is BODMAS work
+    # on numbers rather than algebra.
+    "simplification": "simplification",
     # Geometry. "geometry circles" is the 2019 paper's own spelling for what the
     # later papers file as circles, so both keys resolve to the Circles topic.
     "geometry circles": "circles",
@@ -324,6 +328,11 @@ ARITHMETIC_TOPICS = OrderedDict([
         "blurb": "Angle between the hands, and the calendar questions on odd "
                  "days and repeating dates.",
         "keys": ["clocks and calendar"],
+    }),
+    ("Simplification", {
+        "blurb": "BODMAS, symbol substitution and the arithmetic that has to be "
+                 "done in the right order.",
+        "keys": ["simplification"],
     }),
 ])
 
@@ -654,7 +663,7 @@ TOPIC_ORDER = {
         "Profit, Loss & Discount", "Simple & Compound Interest",
         "Speed, Time & Distance", "Time, Work & Pipes",
         "Mixtures & Alligation", "HCF, LCM & Number Properties",
-        "Clocks & Calendar",
+        "Clocks & Calendar", "Simplification",
     ],
     "algebra": [
         "Linear Equations", "Indices & Surds", "Factorisation", "Polynomials",

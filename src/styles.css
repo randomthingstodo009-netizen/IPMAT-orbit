@@ -582,6 +582,9 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
    short Rohtak list is explained rather than looking like an omission. */
 .mx-prev-coverage{font-size:.75rem;line-height:1.65;color:#5c6b52;background:#f4f7f0;border:1px solid #dde6d3;border-left:3px solid #6b8f4e;border-radius:.5rem;padding:.7rem .85rem;margin:1rem 0 0}
 .mx-prev-coverage strong{color:#2f4a24}
+/* A question carried on the shelf but excluded from scoring, because the paper
+   dropped it or its key cannot be derived. Quiet, but not invisible. */
+.question-void{display:inline-block;font-size:.6875rem;font-weight:600;color:#8a6d3b;background:#fdf6e3;border:1px solid #ecdcb0;border-radius:999px;padding:.1rem .5rem;margin-left:.35rem}
 .mx-source-details{margin-top:.75rem;font-size:.75rem;color:#7d8970}
 .mx-source-details summary{cursor:pointer;font-weight:600;color:#53705a}
 .mx-sources{display:flex;flex-direction:column;gap:.375rem;margin-top:.625rem}

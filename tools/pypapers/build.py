@@ -92,6 +92,12 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
         "trap": None,
         "passage": raw.get("passage"),
     }
+    # A question the paper itself dropped, or whose key cannot be derived from
+    # its stem. It stays on the shelf because it was asked, but it must not be
+    # scored: a student cannot be marked wrong on a question that has no
+    # defensible answer.
+    if raw.get("void"):
+        item["void"] = True
     if qtype == "mcq":
         item["options"] = raw["options"]
     return item
