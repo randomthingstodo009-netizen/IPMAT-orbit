@@ -2357,8 +2357,14 @@ VARC = [
             "factor I.\n"
             "It also says young athletes should be educated about the dangers — "
             "implying that lack of education is a cause — factor II.\n"
-            "Nothing in the passage ties players imitating professionals to the "
-            "incidence of CTE, so III is not one of the factors given."
+            "III is the real trap. The passage does say amateurs imitate "
+            "professionals, but it does not list imitation among the factors "
+            "that cause CTE in amateurs: the final paragraph puts the blame on "
+            "the media and fans for glorifying brutal play, and imitation is "
+            "given as a consequence of that, not as a separate cause counted in "
+            "the question. The contributors the passage names are the two above "
+            "— uneven standards and missing education — so the answer is I and "
+            "II only."
         ),
     ),
     dict(
