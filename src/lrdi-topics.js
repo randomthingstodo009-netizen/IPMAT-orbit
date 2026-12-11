@@ -5754,6 +5754,4665 @@
   "answer": 3,
   "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
   "block": 3
+ },
+ "rnk-01-q01": {
+  "id": "rnk-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 18th from the left end and 23rd from the right end. How many people are in the row?",
+  "answerText": "40",
+  "explanation": "One person is counted twice, once in each rank, so the row is 18 + 23 - 1 = 40 people.",
+  "shortcut": "Add the two ranks and subtract one. The person is in both counts.",
+  "trap": "Adding the ranks without removing the double count gives 41, which is one more person than the row holds.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "40",
+   "39",
+   "41",
+   "38"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q02": {
+  "id": "rnk-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 21st from the left end and 32nd from the right end. How many people are in the row?",
+  "answerText": "52",
+  "explanation": "One person is counted twice, once in each rank, so the row is 21 + 32 - 1 = 52 people.",
+  "shortcut": "Add the two ranks and subtract one. The person is in both counts.",
+  "trap": "Adding the ranks without removing the double count gives 53, which is one more person than the row holds.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "52",
+   "51",
+   "53",
+   "50"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q03": {
+  "id": "rnk-01-q03",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 35 people, a student is 12th from the left end. What is that student's position from the right end?",
+  "answerText": "24",
+  "explanation": "The two ranks of one person always add up to one more than the row: 35 = 12 + 24 - 1. So the rank from the right is 35 - 12 + 1 = 24.",
+  "shortcut": "rank from the other end = total - rank from this end + 1.",
+  "trap": "Subtracting the rank from the row and stopping there leaves out the person themself, so the answer is one too small.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q04": {
+  "id": "rnk-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 48 people, a student is 29th from the left end. What is that student's position from the right end?",
+  "answerText": "20",
+  "explanation": "The two ranks of one person always add up to one more than the row: 48 = 29 + 20 - 1. So the rank from the right is 48 - 29 + 1 = 20.",
+  "shortcut": "rank from the other end = total - rank from this end + 1.",
+  "trap": "Subtracting the rank from the row and stopping there leaves out the person themself, so the answer is one too small.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "19",
+   "18",
+   "20",
+   "21"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q05": {
+  "id": "rnk-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 30 people, one student occupies the 8th place from the left and another the 21st place from the left. How many people stand between them?",
+  "answerText": "12",
+  "explanation": "The people between them occupy the places 9 to 20, which is 21 - 8 - 1 = 12 people.",
+  "shortcut": "Between two ranks is the difference minus one: neither end person counts.",
+  "trap": "Subtracting the ranks counts the two people themselves as part of the gap.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "13",
+   "14",
+   "11",
+   "12"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q06": {
+  "id": "rnk-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 45 people, one student occupies the 14th place from the left and another the 37th place from the left. How many people stand between them?",
+  "answerText": "22",
+  "explanation": "The people between them occupy the places 15 to 36, which is 37 - 14 - 1 = 22 people.",
+  "shortcut": "Between two ranks is the difference minus one: neither end person counts.",
+  "trap": "Subtracting the ranks counts the two people themselves as part of the gap.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "23",
+   "24",
+   "21",
+   "22"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q07": {
+  "id": "rnk-01-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 12th from the left end and another is 23rd from the right end. The two exchange places, and the first student is now 18th from the left end. How many people are in the row?",
+  "answerText": "40",
+  "explanation": "After the exchange the first student stands exactly where the second stood, so the new rank from the left (18th) is the second student's rank from the left. That student is also 23rd from the right, so the row is 18 + 23 - 1 = 40.",
+  "shortcut": "A swap tells you the other person's rank, not the row. Once you know both ranks of one person, the row is their sum minus one.",
+  "trap": "Using the first student's own rank. The swap moved them, so the rank given for \"now\" belongs to the second student's old place.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "40",
+   "39",
+   "41",
+   "30"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q08": {
+  "id": "rnk-01-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 31 people, one student is 16th from either end. What is that student's position from the left end?",
+  "answerText": "16",
+  "explanation": "The student's rank is the same from both ends, so 31 - r + 1 = r, which gives r = (31 + 1) / 2 = 16.",
+  "shortcut": "In an odd row the middle place is (n + 1) / 2 from either end.",
+  "trap": "Halving the row drops the extra person. The middle place of an odd row is (n + 1) / 2, not n / 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "14",
+   "16",
+   "15",
+   "17"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q09": {
+  "id": "rnk-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 60 people, a student is 44th from the left end. What is that student's position from the right end?",
+  "answerText": "17",
+  "explanation": "The two ranks of one person always add up to one more than the row: 60 = 44 + 17 - 1. So the rank from the right is 60 - 44 + 1 = 17.",
+  "shortcut": "rank from the other end = total - rank from this end + 1.",
+  "trap": "Subtracting the rank from the row and stopping there leaves out the person themself, so the answer is one too small.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "17",
+   "18",
+   "16",
+   "15"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q10": {
+  "id": "rnk-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 11th from the left end and 17th from the right end. How many people are in the row?",
+  "answerText": "27",
+  "explanation": "One person is counted twice, once in each rank, so the row is 11 + 17 - 1 = 27 people.",
+  "shortcut": "Add the two ranks and subtract one. The person is in both counts.",
+  "trap": "Adding the ranks without removing the double count gives 28, which is one more person than the row holds.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "27",
+   "26",
+   "28",
+   "25"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-01-q11": {
+  "id": "rnk-01-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 7, 13, 19, 25, 31, 37?",
+  "answerText": "43",
+  "explanation": "The series works by a constant difference of 6. Applying that rule once more gives 43.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "44",
+   "43",
+   "49",
+   "42"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q12": {
+  "id": "rnk-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 6 terms of a series are 7, 13, 19, 25, 31, 37, and the same rule continues. What is the 10th term?",
+  "answerText": "61",
+  "explanation": "The series works by a constant difference of 6, so the 10th term is 61.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "60",
+   "61",
+   "55",
+   "67"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q13": {
+  "id": "rnk-01-q13",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 7, 13, 19, 49, 31, 37 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "49",
+  "explanation": "The rule is a constant difference of 6. Read against that rule the 4th term should be 25, so 49 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q14": {
+  "id": "rnk-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 3, 6, 12, 24, 48?",
+  "answerText": "96",
+  "explanation": "The series works by each term multiplied by 2. Applying that rule once more gives 96.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "96",
+   "72",
+   "95",
+   "97"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q15": {
+  "id": "rnk-01-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 5 terms of a series are 3, 6, 12, 24, 48, and the same rule continues. What is the 9th term?",
+  "answerText": "768",
+  "explanation": "The series works by each term multiplied by 2, so the 9th term is 768.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "768",
+   "744",
+   "792",
+   "144"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q16": {
+  "id": "rnk-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 3, 6, 192, 24, 48 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "192",
+  "explanation": "The rule is each term multiplied by 2. Read against that rule the 3rd term should be 12, so 192 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "24",
+   "192",
+   "12",
+   "6"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q17": {
+  "id": "rnk-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 3, 6, 11, 18, 27, 38?",
+  "answerText": "51",
+  "explanation": "The series works by add 1 squared, then 2 squared, then 3 squared, and so on. Applying that rule once more gives 51.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "51",
+   "49",
+   "60",
+   "50"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q18": {
+  "id": "rnk-01-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 6 terms of a series are 3, 6, 11, 18, 27, 38, and the same rule continues. What is the 10th term?",
+  "answerText": "102",
+  "explanation": "The series works by add 1 squared, then 2 squared, then 3 squared, and so on, so the 10th term is 102.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "113",
+   "82",
+   "102",
+   "91"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q19": {
+  "id": "rnk-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 3, 6, 11, 52, 27, 38 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "52",
+  "explanation": "The rule is add 1 squared, then 2 squared, then 3 squared, and so on. Read against that rule the 4th term should be 18, so 52 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "27",
+   "52",
+   "18",
+   "11"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q20": {
+  "id": "rnk-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 3, 5, 7, 11, 11, 17, 15?",
+  "answerText": "23",
+  "explanation": "The series works by two series interleaved: one runs 3, 7, 11 and the other 5, 11, 17. Applying that rule once more gives 23.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "13",
+   "19",
+   "21",
+   "23"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q21": {
+  "id": "rnk-01-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 7 terms of a series are 3, 5, 7, 11, 11, 17, 15, and the same rule continues. What is the 11th term?",
+  "answerText": "23",
+  "explanation": "The series works by two series interleaved: one runs 3, 7, 11 and the other 5, 11, 17, so the 11th term is 23.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "21",
+   "7",
+   "23",
+   "25"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q22": {
+  "id": "rnk-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 3, 5, 19, 11, 11, 17, 15 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "19",
+  "explanation": "The rule is two series interleaved: one runs 3, 7, 11 and the other 5, 11, 17. Read against that rule the 3rd term should be 7, so 19 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "11",
+   "19",
+   "7",
+   "5"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q23": {
+  "id": "rnk-01-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series C, F, I, L, O?",
+  "answerText": "R",
+  "explanation": "The series works by each letter is 3 places further along the alphabet than the one before it. Applying that rule once more gives R.",
+  "shortcut": "Write out the letter positions as numbers. Once the step is constant the series is arithmetic in the alphabet.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "Q",
+   "O",
+   "R",
+   "S"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q24": {
+  "id": "rnk-01-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 5 terms of a series are C, F, I, L, O, and the same rule continues. What is the 7th term?",
+  "answerText": "U",
+  "explanation": "The series works by each letter is 3 places further along the alphabet than the one before it, so the 7th term is U.",
+  "shortcut": "Find the rule once, then step straight to the position. Counting letter by letter costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "X",
+   "O",
+   "U",
+   "R"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-01-q25": {
+  "id": "rnk-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A series begins C, F, I, L, O, and each letter is 3 places further along the alphabet than the one before it. At which term does the series reach X?",
+  "answerText": "8",
+  "explanation": "From C to X is 21 alphabet places, and the series moves 3 places at a time, so it arrives 7 steps after the first term: term 8.",
+  "shortcut": "Count places, not letters: A to C is two places and the second term.",
+  "trap": "Counting the starting letter as term zero, which makes every answer one short.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "7",
+   "9",
+   "5",
+   "8"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 25: series: find the rule, then use it.",
+  "block": 2
+ },
+ "rnk-02-q01": {
+  "id": "rnk-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 27th from the left end and 40th from the right end. How many people are in the row?",
+  "answerText": "66",
+  "explanation": "One person is counted twice, once in each rank, so the row is 27 + 40 - 1 = 66 people.",
+  "shortcut": "Add the two ranks and subtract one. The person is in both counts.",
+  "trap": "Adding the ranks without removing the double count gives 67, which is one more person than the row holds.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "65",
+   "67",
+   "64",
+   "66"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q02": {
+  "id": "rnk-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 34th from the left end and 48th from the right end. How many people are in the row?",
+  "answerText": "81",
+  "explanation": "One person is counted twice, once in each rank, so the row is 34 + 48 - 1 = 81 people.",
+  "shortcut": "Add the two ranks and subtract one. The person is in both counts.",
+  "trap": "Adding the ranks without removing the double count gives 82, which is one more person than the row holds.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "82",
+   "79",
+   "81",
+   "80"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q03": {
+  "id": "rnk-02-q03",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 72 people, a student is 51st from the left end. What is that student's position from the right end?",
+  "answerText": "22",
+  "explanation": "The two ranks of one person always add up to one more than the row: 72 = 51 + 22 - 1. So the rank from the right is 72 - 51 + 1 = 22.",
+  "shortcut": "rank from the other end = total - rank from this end + 1.",
+  "trap": "Subtracting the rank from the row and stopping there leaves out the person themself, so the answer is one too small.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q04": {
+  "id": "rnk-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 58 people, one student occupies the 19th place from the left and another the 42nd place from the left. How many people stand between them?",
+  "answerText": "22",
+  "explanation": "The people between them occupy the places 20 to 41, which is 42 - 19 - 1 = 22 people.",
+  "shortcut": "Between two ranks is the difference minus one: neither end person counts.",
+  "trap": "Subtracting the ranks counts the two people themselves as part of the gap.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "23",
+   "24",
+   "21",
+   "22"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q05": {
+  "id": "rnk-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 64 people, one student occupies the 25th place from the left and another the 43rd place from the left. How many people stand between them?",
+  "answerText": "17",
+  "explanation": "The people between them occupy the places 26 to 42, which is 43 - 25 - 1 = 17 people.",
+  "shortcut": "Between two ranks is the difference minus one: neither end person counts.",
+  "trap": "Subtracting the ranks counts the two people themselves as part of the gap.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "19",
+   "16",
+   "17",
+   "18"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q06": {
+  "id": "rnk-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of people, a student is 15th from the left end and another is 40th from the right end. The two exchange places, and the first student is now 27th from the left end. How many people are in the row?",
+  "answerText": "66",
+  "explanation": "After the exchange the first student stands exactly where the second stood, so the new rank from the left (27th) is the second student's rank from the left. That student is also 40th from the right, so the row is 27 + 40 - 1 = 66.",
+  "shortcut": "A swap tells you the other person's rank, not the row. Once you know both ranks of one person, the row is their sum minus one.",
+  "trap": "Using the first student's own rank. The swap moved them, so the rank given for \"now\" belongs to the second student's old place.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "65",
+   "67",
+   "42",
+   "66"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q07": {
+  "id": "rnk-02-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 47 people, one student is 24th from either end. What is that student's position from the left end?",
+  "answerText": "24",
+  "explanation": "The student's rank is the same from both ends, so 47 - r + 1 = r, which gives r = (47 + 1) / 2 = 24.",
+  "shortcut": "In an odd row the middle place is (n + 1) / 2 from either end.",
+  "trap": "Halving the row drops the extra person. The middle place of an odd row is (n + 1) / 2, not n / 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "22",
+   "24",
+   "23",
+   "25"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q08": {
+  "id": "rnk-02-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 25 people, one student is 13th from either end. What is that student's position from the left end?",
+  "answerText": "13",
+  "explanation": "The student's rank is the same from both ends, so 25 - r + 1 = r, which gives r = (25 + 1) / 2 = 13.",
+  "shortcut": "In an odd row the middle place is (n + 1) / 2 from either end.",
+  "trap": "Halving the row drops the extra person. The middle place of an odd row is (n + 1) / 2, not n / 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "14",
+   "11",
+   "13",
+   "12"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q09": {
+  "id": "rnk-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 90 people, a student is 66th from the left end. What is that student's position from the right end?",
+  "answerText": "25",
+  "explanation": "The two ranks of one person always add up to one more than the row: 90 = 66 + 25 - 1. So the rank from the right is 90 - 66 + 1 = 25.",
+  "shortcut": "rank from the other end = total - rank from this end + 1.",
+  "trap": "Subtracting the rank from the row and stopping there leaves out the person themself, so the answer is one too small.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "26",
+   "24",
+   "23",
+   "25"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q10": {
+  "id": "rnk-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a row of 52 people, one student occupies the 9th place from the left and another the 36th place from the left. How many people stand between them?",
+  "answerText": "26",
+  "explanation": "The people between them occupy the places 10 to 35, which is 36 - 9 - 1 = 26 people.",
+  "shortcut": "Between two ranks is the difference minus one: neither end person counts.",
+  "trap": "Subtracting the ranks counts the two people themselves as part of the gap.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "28",
+   "25",
+   "26",
+   "27"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nThe questions in this block are about seats in a single row. Unless a question says otherwise, every rank below is counted from the end named in that question.",
+  "block": 1
+ },
+ "rnk-02-q11": {
+  "id": "rnk-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 11, 18, 25, 32, 39, 46?",
+  "answerText": "53",
+  "explanation": "The series works by a constant difference of 7. Applying that rule once more gives 53.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "53",
+   "60",
+   "52",
+   "54"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q12": {
+  "id": "rnk-02-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 6 terms of a series are 11, 18, 25, 32, 39, 46, and the same rule continues. What is the 10th term?",
+  "answerText": "74",
+  "explanation": "The series works by a constant difference of 7, so the 10th term is 74.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "81",
+   "73",
+   "74",
+   "67"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q13": {
+  "id": "rnk-02-q13",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 11, 18, 25, 60, 39, 46 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "60",
+  "explanation": "The rule is a constant difference of 7. Read against that rule the 4th term should be 32, so 60 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q14": {
+  "id": "rnk-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 2, 6, 18, 54, 162?",
+  "answerText": "486",
+  "explanation": "The series works by each term multiplied by 3. Applying that rule once more gives 486.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "324",
+   "216",
+   "486",
+   "270"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q15": {
+  "id": "rnk-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 5 terms of a series are 2, 6, 18, 54, 162, and the same rule continues. What is the 9th term?",
+  "answerText": "13122",
+  "explanation": "The series works by each term multiplied by 3, so the 9th term is 13122.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "13122",
+   "13014",
+   "13230",
+   "594"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q16": {
+  "id": "rnk-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 2, 6, 1458, 54, 162 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "1458",
+  "explanation": "The rule is each term multiplied by 3. Read against that rule the 3rd term should be 18, so 1458 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "6",
+   "54",
+   "1458",
+   "18"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q17": {
+  "id": "rnk-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 7, 10, 15, 22, 31, 42?",
+  "answerText": "55",
+  "explanation": "The series works by add 1 squared, then 2 squared, then 3 squared, and so on. Applying that rule once more gives 55.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "55",
+   "53",
+   "64",
+   "54"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q18": {
+  "id": "rnk-02-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 6 terms of a series are 7, 10, 15, 22, 31, 42, and the same rule continues. What is the 10th term?",
+  "answerText": "106",
+  "explanation": "The series works by add 1 squared, then 2 squared, then 3 squared, and so on, so the 10th term is 106.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "106",
+   "95",
+   "117",
+   "86"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q19": {
+  "id": "rnk-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 7, 10, 15, 56, 31, 42 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "56",
+  "explanation": "The rule is add 1 squared, then 2 squared, then 3 squared, and so on. Read against that rule the 4th term should be 22, so 56 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "56",
+   "22",
+   "15",
+   "31"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q20": {
+  "id": "rnk-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series 4, 7, 9, 10, 14, 13, 19?",
+  "answerText": "16",
+  "explanation": "The series works by two series interleaved: one runs 4, 9, 14 and the other 7, 10, 13. Applying that rule once more gives 16.",
+  "shortcut": "Write the differences between neighbouring terms. If they are constant the series is arithmetic; if not, look at the second differences or two interleaved strands.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "16",
+   "25",
+   "24",
+   "22"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q21": {
+  "id": "rnk-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 7 terms of a series are 4, 7, 9, 10, 14, 13, 19, and the same rule continues. What is the 11th term?",
+  "answerText": "29",
+  "explanation": "The series works by two series interleaved: one runs 4, 9, 14 and the other 7, 10, 13, so the 11th term is 29.",
+  "shortcut": "Find the rule once, then substitute the position. Counting forward term by term works but costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "23",
+   "35",
+   "43",
+   "29"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q22": {
+  "id": "rnk-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "One term in the series 4, 7, 24, 10, 14, 13, 19 is wrong and the rest follow one rule. Which term is wrong?",
+  "answerText": "24",
+  "explanation": "The rule is two series interleaved: one runs 4, 9, 14 and the other 7, 10, 13. Read against that rule the 3rd term should be 9, so 24 is the odd one out.",
+  "shortcut": "Test the rule on the first three terms, then check every term against it. The first break is the wrong term.",
+  "trap": "Judging by the ends. The first and last terms are the least likely to be the typo, because the setter rewrote a middle term to break the rule.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "7",
+   "10",
+   "24",
+   "9"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q23": {
+  "id": "rnk-02-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What comes next in the series B, F, J, N, R?",
+  "answerText": "V",
+  "explanation": "The series works by each letter is 4 places further along the alphabet than the one before it. Applying that rule once more gives V.",
+  "shortcut": "Write out the letter positions as numbers. Once the step is constant the series is arithmetic in the alphabet.",
+  "trap": "Extending the last gap when the gaps are themselves changing. The rule is what has to hold, not the most recent step.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "W",
+   "U",
+   "R",
+   "V"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q24": {
+  "id": "rnk-02-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The first 5 terms of a series are B, F, J, N, R, and the same rule continues. What is the 7th term?",
+  "answerText": "Z",
+  "explanation": "The series works by each letter is 4 places further along the alphabet than the one before it, so the 7th term is Z.",
+  "shortcut": "Find the rule once, then step straight to the position. Counting letter by letter costs time under a clock.",
+  "trap": "Carrying on the last gap. In a changing series the gap at the end is not the gap at the start.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "V",
+   "R",
+   "B",
+   "Z"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "rnk-02-q25": {
+  "id": "rnk-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Ranking & Sequence",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A series begins B, F, J, N, R, and each letter is 4 places further along the alphabet than the one before it. At which term does the series reach Z?",
+  "answerText": "7",
+  "explanation": "From B to Z is 24 alphabet places, and the series moves 4 places at a time, so it arrives 6 steps after the first term: term 7.",
+  "shortcut": "Count places, not letters: A to C is two places and the second term.",
+  "trap": "Counting the starting letter as term zero, which makes every answer one short.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "7",
+   "6",
+   "8"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 25: series: a second set of rules.",
+  "block": 2
+ },
+ "cod-01-q01": {
+  "id": "cod-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, TABLE is written as WDEOH. How is HOUSE written in that code?",
+  "answerText": "KRXVH",
+  "explanation": "The code works by each letter is moved 3 places forward in the alphabet. Applying that rule to HOUSE gives KRXVH.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "ELRPB",
+   "ESUOH",
+   "KRXVH",
+   "HOUSE"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 3: a letter shift, established by one example.",
+  "block": 1
+ },
+ "cod-01-q02": {
+  "id": "cod-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, PLANT is written as SODQW. How is CLOUD written in that code?",
+  "answerText": "FORXG",
+  "explanation": "The code works by each letter is moved 3 places forward in the alphabet. Applying that rule to CLOUD gives FORXG.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "ZILRA",
+   "DUOLC",
+   "FORXG",
+   "CLOUD"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 3: a letter shift, established by one example.",
+  "block": 1
+ },
+ "cod-01-q03": {
+  "id": "cod-01-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, CHAIR is written as FKDLU. What does the word FKDLU stand for in that code?",
+  "answerText": "CHAIR",
+  "explanation": "The code works by each letter is moved 3 places forward in the alphabet. Reversing the rule on FKDLU gives CHAIR.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "FKDLU",
+   "ZEXFO",
+   "RIAHC",
+   "CHAIR"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 3: a letter shift, established by one example.",
+  "block": 1
+ },
+ "cod-01-q04": {
+  "id": "cod-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, PLANT is written as QNDRY. How is CLOUD written in that code?",
+  "answerText": "DNRYI",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Applying that rule to CLOUD gives DNRYI.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "DNRYI",
+   "CLOUD",
+   "BJLQY",
+   "DUOLC"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 4 to 7: a code that moves each letter by its own position.",
+  "block": 2
+ },
+ "cod-01-q05": {
+  "id": "cod-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, GRAPE is written as HTDTJ. How is HONEY written in that code?",
+  "answerText": "IQQID",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Applying that rule to HONEY gives IQQID.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "HONEY",
+   "GMKAT",
+   "YENOH",
+   "IQQID"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 4 to 7: a code that moves each letter by its own position.",
+  "block": 2
+ },
+ "cod-01-q06": {
+  "id": "cod-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, LEMON is written as MGPSS. How is MONEY written in that code?",
+  "answerText": "NQQID",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Applying that rule to MONEY gives NQQID.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "NQQID",
+   "MONEY",
+   "LMKAT",
+   "YENOM"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 4 to 7: a code that moves each letter by its own position.",
+  "block": 2
+ },
+ "cod-01-q07": {
+  "id": "cod-01-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, NIGHT is written as OKJLY. What does the word OKJLY stand for in that code?",
+  "answerText": "NIGHT",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Reversing the rule on OKJLY gives NIGHT.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "MGDDO",
+   "THGIN",
+   "NIGHT",
+   "OKJLY"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 4 to 7: a code that moves each letter by its own position.",
+  "block": 2
+ },
+ "cod-01-q08": {
+  "id": "cod-01-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, STONE is written as GPQVU. How is BRAIN written in that code?",
+  "answerText": "PKCTD",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 2 places forward. Applying that rule to BRAIN gives PKCTD.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "PKCTD",
+   "BRAIN",
+   "LGYPZ",
+   "NIARB"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 8 to 11: a code that writes the word backwards, then shifts it.",
+  "block": 3
+ },
+ "cod-01-q09": {
+  "id": "cod-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, OCEAN is written as PCGEQ. How is PIANO written in that code?",
+  "answerText": "QPCKR",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 2 places forward. Applying that rule to PIANO gives QPCKR.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "PIANO",
+   "MLYGN",
+   "ONAIP",
+   "QPCKR"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 8 to 11: a code that writes the word backwards, then shifts it.",
+  "block": 3
+ },
+ "cod-01-q10": {
+  "id": "cod-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, QUEEN is written as PGGWS. How is RIVER written in that code?",
+  "answerText": "TGXKT",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 2 places forward. Applying that rule to RIVER gives TGXKT.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "REVIR",
+   "TGXKT",
+   "RIVER",
+   "PCTGP"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 8 to 11: a code that writes the word backwards, then shifts it.",
+  "block": 3
+ },
+ "cod-01-q11": {
+  "id": "cod-01-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, SHEEP is written as RGGJU. What does the word RGGJU stand for in that code?",
+  "answerText": "SHEEP",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 2 places forward. Reversing the rule on RGGJU gives SHEEP.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "PEEHS",
+   "SHEEP",
+   "RGGJU",
+   "NCCFQ"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 8 to 11: a code that writes the word backwards, then shifts it.",
+  "block": 3
+ },
+ "cod-01-q12": {
+  "id": "cod-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, HOUSE is written as JPIDR. How is READS written in that code?",
+  "answerText": "TRSFD",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its right on the keyboard. Applying that rule to READS gives TRSFD.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "SDAER",
+   "DFSRT",
+   "TRSFD",
+   "READS"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 12 to 15: a keyboard code, one letter to the right.",
+  "block": 4
+ },
+ "cod-01-q13": {
+  "id": "cod-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, CROWN is written as VTPEM. How is STONE written in that code?",
+  "answerText": "DYPMR",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its right on the keyboard. Applying that rule to STONE gives DYPMR.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "STONE",
+   "ARIBW",
+   "ENOTS",
+   "DYPMR"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 12 to 15: a keyboard code, one letter to the right.",
+  "block": 4
+ },
+ "cod-01-q14": {
+  "id": "cod-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, TIGER is written as YOHRT. How is DRINK written in that code?",
+  "answerText": "FTOML",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its right on the keyboard. Applying that rule to DRINK gives FTOML.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "KNIRD",
+   "FTOML",
+   "DRINK",
+   "SEUBJ"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 12 to 15: a keyboard code, one letter to the right.",
+  "block": 4
+ },
+ "cod-01-q15": {
+  "id": "cod-01-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, WATER is written as ESYRT. How is VOICE written in that code?",
+  "answerText": "BPOVR",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its right on the keyboard. Applying that rule to VOICE gives BPOVR.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "CIUXW",
+   "ECIOV",
+   "BPOVR",
+   "VOICE"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 12 to 15: a keyboard code, one letter to the right.",
+  "block": 4
+ },
+ "cod-01-q16": {
+  "id": "cod-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, HOUSE is written as LSYWI. How is TABLE written in that code?",
+  "answerText": "XEFPI",
+  "explanation": "The code works by each letter is moved 4 places forward in the alphabet. Applying that rule to TABLE gives XEFPI.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "PWXHA",
+   "ELBAT",
+   "XEFPI",
+   "TABLE"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 18: a second shift, to be worked out on its own.",
+  "block": 5
+ },
+ "cod-01-q17": {
+  "id": "cod-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, HONEY is written as LSRIC. What does the word LSRIC stand for in that code?",
+  "answerText": "HONEY",
+  "explanation": "The code works by each letter is moved 4 places forward in the alphabet. Reversing the rule on LSRIC gives HONEY.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "HONEY",
+   "LSRIC",
+   "DKJAU",
+   "YENOH"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 18: a second shift, to be worked out on its own.",
+  "block": 5
+ },
+ "cod-01-q18": {
+  "id": "cod-01-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, BRAIN is written as FVEMR. How is FIELD written in that code?",
+  "answerText": "JMIPH",
+  "explanation": "The code works by each letter is moved 4 places forward in the alphabet. Applying that rule to FIELD gives JMIPH.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "BEAHZ",
+   "DLEIF",
+   "JMIPH",
+   "FIELD"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 18: a second shift, to be worked out on its own.",
+  "block": 5
+ },
+ "cod-01-q19": {
+  "id": "cod-01-q19",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, the number 4061 is written as 7394. How is 9273 written in that code?",
+  "answerText": "2506",
+  "explanation": "The code works by each digit is moved 3 places forward, with 0 following 9. Applying that rule to 9273 gives 2506.",
+  "shortcut": "Read one digit at a time; the rule never carries between digits.",
+  "trap": "Carrying between digits as in ordinary addition. Each digit is coded on its own, and 0 follows 9 rather than stopping.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 19 to 20: a digit code.",
+  "block": 6
+ },
+ "cod-01-q20": {
+  "id": "cod-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, the number 5380 is written as 8613. How is 1642 written in that code?",
+  "answerText": "4975",
+  "explanation": "The code works by each digit is moved 3 places forward, with 0 following 9. Applying that rule to 1642 gives 4975.",
+  "shortcut": "Read one digit at a time; the rule never carries between digits.",
+  "trap": "Carrying between digits as in ordinary addition. Each digit is coded on its own, and 0 follows 9 rather than stopping.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5794",
+   "4975",
+   "8319",
+   "5380"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 19 to 20: a digit code.",
+  "block": 6
+ },
+ "cod-01-q21": {
+  "id": "cod-01-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, each letter is replaced by its position in the alphabet, so that A is 1 and Z is 26. How is the word TABLE written in that code?",
+  "answerText": "20-1-2-12-5",
+  "explanation": "Each letter is replaced by its alphabet position: T is 20, A is 1, B is 2, L is 12, E is 5. Joined in order that gives 20-1-2-12-5.",
+  "shortcut": "Learn the few that are asked: A=1, E=5, J=10, N=14, S=19, T=20, Z=26.",
+  "trap": "Adding the positions instead of writing each one out. The sum is a different question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "20-1-2-12-5",
+   "5-12-2-1-20",
+   "21-2-3-13-6",
+   "40"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: letter values.",
+  "block": 7
+ },
+ "cod-01-q22": {
+  "id": "cod-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "If A is 1, B is 2 and so on up to Z as 26, what is the sum of the values of the letters in the word TABLE?",
+  "answerText": "40",
+  "explanation": "The letters are worth 20 + 1 + 2 + 12 + 5, and their sum is 40.",
+  "shortcut": "Add the positions in the order they come; no rearrangement is needed.",
+  "trap": "Writing out the positions as a code instead of adding them, which answers the other letter-value question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "35",
+   "41",
+   "20-1-2-12-5",
+   "40"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: letter values.",
+  "block": 7
+ },
+ "cod-01-q23": {
+  "id": "cod-01-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, each letter is replaced by its position in the alphabet, so that A is 1 and Z is 26. How is the word CHAIR written in that code?",
+  "answerText": "3-8-1-9-18",
+  "explanation": "Each letter is replaced by its alphabet position: C is 3, H is 8, A is 1, I is 9, R is 18. Joined in order that gives 3-8-1-9-18.",
+  "shortcut": "Learn the few that are asked: A=1, E=5, J=10, N=14, S=19, T=20, Z=26.",
+  "trap": "Adding the positions instead of writing each one out. The sum is a different question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "39",
+   "3-8-1-9-18",
+   "18-9-1-8-3",
+   "4-9-2-10-19"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: letter values.",
+  "block": 7
+ },
+ "cod-01-q24": {
+  "id": "cod-01-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "If A is 1, B is 2 and so on up to Z as 26, what is the sum of the values of the letters in the word STONE?",
+  "answerText": "73",
+  "explanation": "The letters are worth 19 + 20 + 15 + 14 + 5, and their sum is 73.",
+  "shortcut": "Add the positions in the order they come; no rearrangement is needed.",
+  "trap": "Writing out the positions as a code instead of adding them, which answers the other letter-value question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "68",
+   "74",
+   "19-20-15-14-5",
+   "73"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: letter values.",
+  "block": 7
+ },
+ "cod-01-q25": {
+  "id": "cod-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, each letter is replaced by its position in the alphabet, so that A is 1 and Z is 26. How is the word GRAPE written in that code?",
+  "answerText": "7-18-1-16-5",
+  "explanation": "Each letter is replaced by its alphabet position: G is 7, R is 18, A is 1, P is 16, E is 5. Joined in order that gives 7-18-1-16-5.",
+  "shortcut": "Learn the few that are asked: A=1, E=5, J=10, N=14, S=19, T=20, Z=26.",
+  "trap": "Adding the positions instead of writing each one out. The sum is a different question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8-19-2-17-6",
+   "47",
+   "7-18-1-16-5",
+   "5-16-1-18-7"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: letter values.",
+  "block": 7
+ },
+ "cod-02-q01": {
+  "id": "cod-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, HOUSE is written as GIYAW. How is MOVIE written in that code?",
+  "answerText": "NICUW",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its left on the keyboard. Applying that rule to MOVIE gives NICUW.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "NICUW",
+   "MOVIE",
+   "EIVOM",
+   "WUCIN"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 4: a keyboard code, one letter to the left.",
+  "block": 1
+ },
+ "cod-02-q02": {
+  "id": "cod-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, CROWN is written as XEIQB. How is SMILE written in that code?",
+  "answerText": "ANUKW",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its left on the keyboard. Applying that rule to SMILE gives ANUKW.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "WKUNA",
+   "ANUKW",
+   "SMILE",
+   "ELIMS"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 4: a keyboard code, one letter to the left.",
+  "block": 1
+ },
+ "cod-02-q03": {
+  "id": "cod-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, STONE is written as ARIBW. How is FIELD written in that code?",
+  "answerText": "DUWKS",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its left on the keyboard. Applying that rule to FIELD gives DUWKS.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "DUWKS",
+   "FIELD",
+   "DLEIF",
+   "SKWUD"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 4: a keyboard code, one letter to the left.",
+  "block": 1
+ },
+ "cod-02-q04": {
+  "id": "cod-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, NIGHT is written as BUFGR. How is YOUTH written in that code?",
+  "answerText": "TIYRG",
+  "explanation": "The code works by each letter is replaced by the letter immediately to its left on the keyboard. Applying that rule to YOUTH gives TIYRG.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "UPIYJ",
+   "HTUOY",
+   "TIYRG",
+   "YOUTH"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 4: a keyboard code, one letter to the left.",
+  "block": 1
+ },
+ "cod-02-q05": {
+  "id": "cod-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, TABLE is written as YFGQJ. How is HOUSE written in that code?",
+  "answerText": "MTZXJ",
+  "explanation": "The code works by each letter is moved 5 places forward in the alphabet. Applying that rule to HOUSE gives MTZXJ.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "MTZXJ",
+   "HOUSE",
+   "CJPNZ",
+   "ESUOH"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 8: a letter shift of five.",
+  "block": 2
+ },
+ "cod-02-q06": {
+  "id": "cod-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, PLANT is written as UQFSY. How is CLOUD written in that code?",
+  "answerText": "HQTZI",
+  "explanation": "The code works by each letter is moved 5 places forward in the alphabet. Applying that rule to CLOUD gives HQTZI.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "HQTZI",
+   "CLOUD",
+   "XGJPY",
+   "DUOLC"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 8: a letter shift of five.",
+  "block": 2
+ },
+ "cod-02-q07": {
+  "id": "cod-02-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, BRAIN is written as GWFNS. How is CHAIR written in that code?",
+  "answerText": "HMFNW",
+  "explanation": "The code works by each letter is moved 5 places forward in the alphabet. Applying that rule to CHAIR gives HMFNW.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "HMFNW",
+   "CHAIR",
+   "XCVDM",
+   "RIAHC"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 8: a letter shift of five.",
+  "block": 2
+ },
+ "cod-02-q08": {
+  "id": "cod-02-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, FIELD is written as KNJQI. What does the word KNJQI stand for in that code?",
+  "answerText": "FIELD",
+  "explanation": "The code works by each letter is moved 5 places forward in the alphabet. Reversing the rule on KNJQI gives FIELD.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "FIELD",
+   "KNJQI",
+   "ADZGY",
+   "DLEIF"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 8: a letter shift of five.",
+  "block": 2
+ },
+ "cod-02-q09": {
+  "id": "cod-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, STONE is written as HQRWV. How is BRAIN written in that code?",
+  "answerText": "QLDUE",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 3 places forward. Applying that rule to BRAIN gives QLDUE.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "NIARB",
+   "QLDUE",
+   "BRAIN",
+   "KFXOY"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 9 to 12: backwards, then a shift of three.",
+  "block": 3
+ },
+ "cod-02-q10": {
+  "id": "cod-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, GRAPE is written as HSDUJ. How is HONEY written in that code?",
+  "answerText": "BHQRK",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 3 places forward. Applying that rule to HONEY gives BHQRK.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "YENOH",
+   "BHQRK",
+   "HONEY",
+   "VBKLE"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 9 to 12: backwards, then a shift of three.",
+  "block": 3
+ },
+ "cod-02-q11": {
+  "id": "cod-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, LEMON is written as QRPHO. How is MONEY written in that code?",
+  "answerText": "BHQRP",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 3 places forward. Applying that rule to MONEY gives BHQRP.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "VBKLJ",
+   "YENOM",
+   "BHQRP",
+   "MONEY"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: backwards, then a shift of three.",
+  "block": 3
+ },
+ "cod-02-q12": {
+  "id": "cod-02-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, OCEAN is written as QDHFR. What does the word QDHFR stand for in that code?",
+  "answerText": "OCEAN",
+  "explanation": "The code works by the word is written backwards and then each letter is moved 3 places forward. Reversing the rule on QDHFR gives OCEAN.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "QDHFR",
+   "KXBZL",
+   "NAECO",
+   "OCEAN"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 9 to 12: backwards, then a shift of three.",
+  "block": 3
+ },
+ "cod-02-q13": {
+  "id": "cod-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, PLANT is written as RPGVD. How is GRAPE written in that code?",
+  "answerText": "IVGXO",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Applying that rule to GRAPE gives IVGXO.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "IVGXO",
+   "GRAPE",
+   "ENUHU",
+   "EPARG"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 13 to 16: a positional code with a doubled step.",
+  "block": 4
+ },
+ "cod-02-q14": {
+  "id": "cod-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, LEMON is written as NISWX. How is NIGHT written in that code?",
+  "answerText": "PMMPD",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Applying that rule to NIGHT gives PMMPD.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "LEAZJ",
+   "THGIN",
+   "PMMPD",
+   "NIGHT"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 13 to 16: a positional code with a doubled step.",
+  "block": 4
+ },
+ "cod-02-q15": {
+  "id": "cod-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, OCEAN is written as QGKIX. What does the word QGKIX stand for in that code?",
+  "answerText": "OCEAN",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Reversing the rule on QGKIX gives OCEAN.",
+  "shortcut": "The example gives the rule; the new word runs it backwards. Keep the two directions apart.",
+  "trap": "Applying the rule a second time in the same direction instead of undoing it.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "QGKIX",
+   "MYYSD",
+   "NAECO",
+   "OCEAN"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 16: a positional code with a doubled step.",
+  "block": 4
+ },
+ "cod-02-q16": {
+  "id": "cod-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, BRAIN is written as DVGQX. How is CHAIR written in that code?",
+  "answerText": "ELGQB",
+  "explanation": "The code works by each letter is moved forward by its own position in the word (the first by 1, the second by 2, and so on). Applying that rule to CHAIR gives ELGQB.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "RIAHC",
+   "ELGQB",
+   "CHAIR",
+   "ADUAH"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 13 to 16: a positional code with a doubled step.",
+  "block": 4
+ },
+ "cod-02-q17": {
+  "id": "cod-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code language, STONE is written as YZUTK. How is RIVER written in that code?",
+  "answerText": "XOBKX",
+  "explanation": "The code works by each letter is moved 6 places forward in the alphabet. Applying that rule to RIVER gives XOBKX.",
+  "shortcut": "Read the rule off the example, then apply it to the new word. Do not try to remember the example; the rule is what transfers.",
+  "trap": "Applying the rule in the wrong direction. The example shows plain to code, so the question is answered the same way round.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "RIVER",
+   "LCPYL",
+   "REVIR",
+   "XOBKX"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 17 to 17: one more shift.",
+  "block": 5
+ },
+ "cod-02-q18": {
+  "id": "cod-02-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, the number 5073 is written as 9417. How is 2918 written in that code?",
+  "answerText": "6352",
+  "explanation": "The code works by each digit is moved 4 places forward, with 0 following 9. Applying that rule to 2918 gives 6352.",
+  "shortcut": "Read one digit at a time; the rule never carries between digits.",
+  "trap": "Carrying between digits as in ordinary addition. Each digit is coded on its own, and 0 follows 9 rather than stopping.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6352",
+   "8574",
+   "5073",
+   "2536"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 18 to 20: a digit code.",
+  "block": 6
+ },
+ "cod-02-q19": {
+  "id": "cod-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, the number 3164 is written as 7508. How is 6805 written in that code?",
+  "answerText": "0249",
+  "explanation": "The code works by each digit is moved 4 places forward, with 0 following 9. Applying that rule to 6805 gives 0249.",
+  "shortcut": "Read one digit at a time; the rule never carries between digits.",
+  "trap": "Carrying between digits as in ordinary addition. Each digit is coded on its own, and 0 follows 9 rather than stopping.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "0249",
+   "2461",
+   "3164",
+   "9420"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 18 to 20: a digit code.",
+  "block": 6
+ },
+ "cod-02-q20": {
+  "id": "cod-02-q20",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, the number 9250 is written as 3694. How is 1379 written in that code?",
+  "answerText": "5713",
+  "explanation": "The code works by each digit is moved 4 places forward, with 0 following 9. Applying that rule to 1379 gives 5713.",
+  "shortcut": "Read one digit at a time; the rule never carries between digits.",
+  "trap": "Carrying between digits as in ordinary addition. Each digit is coded on its own, and 0 follows 9 rather than stopping.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 18 to 20: a digit code.",
+  "block": 6
+ },
+ "cod-02-q21": {
+  "id": "cod-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, each letter is replaced by its position in the alphabet, so that A is 1 and Z is 26. How is the word NIGHT written in that code?",
+  "answerText": "14-9-7-8-20",
+  "explanation": "Each letter is replaced by its alphabet position: N is 14, I is 9, G is 7, H is 8, T is 20. Joined in order that gives 14-9-7-8-20.",
+  "shortcut": "Learn the few that are asked: A=1, E=5, J=10, N=14, S=19, T=20, Z=26.",
+  "trap": "Adding the positions instead of writing each one out. The sum is a different question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "14-9-7-8-20",
+   "20-8-7-9-14",
+   "15-10-8-9-21",
+   "58"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: letter values, a second set.",
+  "block": 7
+ },
+ "cod-02-q22": {
+  "id": "cod-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "If A is 1, B is 2 and so on up to Z as 26, what is the sum of the values of the letters in the word RIVER?",
+  "answerText": "72",
+  "explanation": "The letters are worth 18 + 9 + 22 + 5 + 18, and their sum is 72.",
+  "shortcut": "Add the positions in the order they come; no rearrangement is needed.",
+  "trap": "Writing out the positions as a code instead of adding them, which answers the other letter-value question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "72",
+   "54",
+   "73",
+   "18-9-22-5-18"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: letter values, a second set.",
+  "block": 7
+ },
+ "cod-02-q23": {
+  "id": "cod-02-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, each letter is replaced by its position in the alphabet, so that A is 1 and Z is 26. How is the word SHEEP written in that code?",
+  "answerText": "19-8-5-5-16",
+  "explanation": "Each letter is replaced by its alphabet position: S is 19, H is 8, E is 5, E is 5, P is 16. Joined in order that gives 19-8-5-5-16.",
+  "shortcut": "Learn the few that are asked: A=1, E=5, J=10, N=14, S=19, T=20, Z=26.",
+  "trap": "Adding the positions instead of writing each one out. The sum is a different question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "16-5-5-8-19",
+   "20-9-6-6-17",
+   "53",
+   "19-8-5-5-16"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: letter values, a second set.",
+  "block": 7
+ },
+ "cod-02-q24": {
+  "id": "cod-02-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "If A is 1, B is 2 and so on up to Z as 26, what is the sum of the values of the letters in the word QUEEN?",
+  "answerText": "62",
+  "explanation": "The letters are worth 17 + 21 + 5 + 5 + 14, and their sum is 62.",
+  "shortcut": "Add the positions in the order they come; no rearrangement is needed.",
+  "trap": "Writing out the positions as a code instead of adding them, which answers the other letter-value question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "62",
+   "48",
+   "63",
+   "17-21-5-5-14"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: letter values, a second set.",
+  "block": 7
+ },
+ "cod-02-q25": {
+  "id": "cod-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Coding\u2013Decoding",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In a certain code, each letter is replaced by its position in the alphabet, so that A is 1 and Z is 26. How is the word ZEBRA written in that code?",
+  "answerText": "26-5-2-18-1",
+  "explanation": "Each letter is replaced by its alphabet position: Z is 26, E is 5, B is 2, R is 18, A is 1. Joined in order that gives 26-5-2-18-1.",
+  "shortcut": "Learn the few that are asked: A=1, E=5, J=10, N=14, S=19, T=20, Z=26.",
+  "trap": "Adding the positions instead of writing each one out. The sum is a different question.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "27-6-3-19-2",
+   "52",
+   "26-5-2-18-1",
+   "1-18-2-5-26"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: letter values, a second set.",
+  "block": 7
+ },
+ "dce-01-q01": {
+  "id": "dce-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 3 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "4",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 3 = 4.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "5",
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q02": {
+  "id": "dce-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 6 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "1",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 6 = 1.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "2",
+   "3",
+   "1",
+   "6"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q03": {
+  "id": "dce-01-q03",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 2 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "5",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 2 = 5.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q04": {
+  "id": "dce-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "On a standard die, which of these pairs of numbers is guaranteed to be on opposite faces?",
+  "answerText": "1 and 6",
+  "explanation": "A standard die always has opposite faces summing to 7, so the three pairs are 1-6, 2-5 and 3-4. Only 1 and 6 is such a pair.",
+  "shortcut": "The pairs that sum to 7 are the opposite pairs. Any other pair either shares a corner or a face.",
+  "trap": "Choosing a pair that merely sums to 7 by another route: 2 and 4 sum to 6, 3 and 5 sum to 8, and neither is an opposite pair.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1 and 3",
+   "1 and 6",
+   "2 and 4",
+   "3 and 5"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q05": {
+  "id": "dce-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 2 is on the top face and 3 faces the observer. Which number is on the right face?",
+  "answerText": "1",
+  "explanation": "With 2 on top and 3 in front, the four numbers left are 1, 6. The pairs opposite 2 and 3 are fixed, which leaves 1 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1",
+   "6",
+   "2",
+   "3"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q06": {
+  "id": "dce-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 1 is on the top face and 2 faces the observer. Which number is on the right face?",
+  "answerText": "3",
+  "explanation": "With 1 on top and 2 in front, the four numbers left are 3, 4. The pairs opposite 1 and 2 are fixed, which leaves 3 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q07": {
+  "id": "dce-01-q07",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 1 on top and 2 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "6",
+  "explanation": "The visible faces are 1 on top, 2 in front and 3 on the right, which is 1 + 2 + 3 = 6. The three hidden faces are their opposites, and those sum to 21 - 6.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q08": {
+  "id": "dce-01-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 4 on top and 6 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "12",
+  "explanation": "The visible faces are 4 on top, 6 in front and 2 on the right, which is 4 + 6 + 2 = 12. The three hidden faces are their opposites, and those sum to 21 - 12.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "10",
+   "11",
+   "12",
+   "9"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q09": {
+  "id": "dce-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 3 painted faces?",
+  "answerText": "8",
+  "explanation": "A small cube has 3 painted faces exactly when it sits a corner of the big cube, so three of its faces were painted. A corner cube sits where three painted faces meet. Every cube has exactly 8 corners, so the count is 8 however big the cube is. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted the 12 edges of the big cube instead of its 8 corners, or answered 12 because an edge sounds like a corner.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "54",
+   "12",
+   "8",
+   "36"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q10": {
+  "id": "dce-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 2 painted faces?",
+  "answerText": "36",
+  "explanation": "A small cube has 2 painted faces exactly when it sits along an edge but not at a corner, so two of its faces were painted. Each of the 12 edges carries n - 2 cubes that are not corners, so the count is 12(n - 2) = 12 x 3 = 36. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted every cube on an edge including the two corners at each end, which belong to the three-face class.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "27",
+   "48",
+   "36",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q11": {
+  "id": "dce-01-q11",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "54",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 3^2 = 54. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q12": {
+  "id": "dce-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 0 painted faces?",
+  "answerText": "27",
+  "explanation": "A small cube has 0 painted faces exactly when it sits inside the big cube, so none of its faces was painted. The unpainted cubes form a cube of side n - 2, so the count is (n - 2)^3 = 3^3 = 27. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by took one layer off one side only, which leaves a cube of side n - 1 rather than n - 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "36",
+   "64",
+   "27",
+   "54"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q13": {
+  "id": "dce-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "64",
+  "explanation": "The big cube is 4 unit cubes wide, 4 deep and 4 high, so it holds 4 x 4 x 4 = 64 unit cubes. 4 cubed is 64.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "16",
+   "12",
+   "48",
+   "64"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q14": {
+  "id": "dce-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "96",
+  "explanation": "Each face is 4 by 4, which is 16 square cm. There are 6 faces, so the paint covers 6 x 16 = 96 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "96",
+   "64",
+   "16",
+   "90"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q15": {
+  "id": "dce-01-q15",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on the outside and cut into unit cubes. How many of the small cubes have no paint on them at all?",
+  "answerText": "8",
+  "explanation": "A small cube has no paint only if it never touches the outside. Those cubes form a smaller cube of side 2, so there are 2 x 2 x 2 = 8.",
+  "shortcut": "Strip one layer off every face: what is left has side n - 2, and its volume is the count.",
+  "trap": "Answering n^3 minus the painted cubes. That subtraction is right, but only if every painted cube is counted the right number of times, and the direct count is what avoids that.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q16": {
+  "id": "dce-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on all six faces and then cut into 64 unit cubes. How many of the small cubes have exactly 3 painted faces?",
+  "answerText": "8",
+  "explanation": "A small cube has 3 painted faces exactly when it sits a corner of the big cube, so three of its faces were painted. A corner cube sits where three painted faces meet. Every cube has exactly 8 corners, so the count is 8 however big the cube is. The four classes together account for all 64 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted the 12 edges of the big cube instead of its 8 corners, or answered 12 because an edge sounds like a corner.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "24",
+   "12",
+   "7",
+   "8"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q17": {
+  "id": "dce-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on all six faces and then cut into 64 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "24",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 2^2 = 24. The four classes together account for all 64 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8",
+   "54",
+   "23",
+   "24"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q18": {
+  "id": "dce-01-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "150",
+  "explanation": "Each face is 5 by 5, which is 25 square cm. There are 6 faces, so the paint covers 6 x 25 = 150 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "150",
+   "125",
+   "25",
+   "144"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q19": {
+  "id": "dce-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on the outside and cut into unit cubes. How many of the small cubes have no paint on them at all?",
+  "answerText": "1",
+  "explanation": "A small cube has no paint only if it never touches the outside. Those cubes form a smaller cube of side 1, so there are 1 x 1 x 1 = 1.",
+  "shortcut": "Strip one layer off every face: what is left has side n - 2, and its volume is the count.",
+  "trap": "Answering n^3 minus the painted cubes. That subtraction is right, but only if every painted cube is counted the right number of times, and the direct count is what avoids that.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "0",
+   "1",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-01-q20": {
+  "id": "dce-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "125",
+  "explanation": "The big cube is 5 unit cubes wide, 5 deep and 5 high, so it holds 5 x 5 x 5 = 125 unit cubes. 5 cubed is 125.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "25",
+   "20",
+   "100",
+   "125"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-01-q21": {
+  "id": "dce-01-q21",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "54",
+  "explanation": "Each face is 3 by 3, which is 9 square cm. There are 6 faces, so the paint covers 6 x 9 = 54 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-01-q22": {
+  "id": "dce-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "3 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "7",
+  "explanation": "Every die shows 6 faces totalling 21, so 3 dice total 63. The faces that cannot be seen are the one on the table and the two that touch at each join: 3 + 4 = 7.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "4",
+   "7",
+   "56",
+   "3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-01-q23": {
+  "id": "dce-01-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "4 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "10",
+  "explanation": "Every die shows 6 faces totalling 21, so 4 dice total 84. The faces that cannot be seen are the one on the table and the two that touch at each join: 4 + 6 = 10.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "10",
+   "74",
+   "4",
+   "6"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-01-q24": {
+  "id": "dce-01-q24",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "5 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "8",
+  "explanation": "A straight line of 5 dice has 4 joins between neighbours. At each join one face of each die is covered, so 4 x 2 = 8 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-01-q25": {
+  "id": "dce-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "3 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "4",
+  "explanation": "A straight line of 3 dice has 2 joins between neighbours. At each join one face of each die is covered, so 2 x 2 = 4 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-02-q01": {
+  "id": "dce-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "On a standard die, which of these pairs of numbers is guaranteed to be on opposite faces?",
+  "answerText": "2 and 5",
+  "explanation": "A standard die has opposite faces summing to 7, so its three opposite pairs are 1-6, 2-5 and 3-4. Only 2 and 5 is one of them.",
+  "shortcut": "Opposite pairs sum to 7. Two numbers that are not a 7-pair share either a corner or an edge, so they can both be seen at once.",
+  "trap": "Picking a pair whose sum happens to be 7 in another way. The only pairs that sum to 7 are 1-6, 2-5 and 3-4, so check the numbers, not the total.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1 and 4",
+   "2 and 5",
+   "1 and 2",
+   "1 and 3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 1: which pair is opposite.",
+  "block": 1
+ },
+ "dce-02-q02": {
+  "id": "dce-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 5 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "2",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 5 = 2.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "3",
+   "1",
+   "2",
+   "5"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 2 to 4: one die on a table, a second set.",
+  "block": 2
+ },
+ "dce-02-q03": {
+  "id": "dce-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 4 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "3",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 4 = 3.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 2 to 4: one die on a table, a second set.",
+  "block": 2
+ },
+ "dce-02-q04": {
+  "id": "dce-02-q04",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 1 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "6",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 1 = 6.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 2 to 4: one die on a table, a second set.",
+  "block": 2
+ },
+ "dce-02-q05": {
+  "id": "dce-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 1 is on the top face and 3 faces the observer. Which number is on the right face?",
+  "answerText": "5",
+  "explanation": "With 1 on top and 3 in front, the four numbers left are 2, 5. The pairs opposite 1 and 3 are fixed, which leaves 5 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "4",
+   "6",
+   "5",
+   "2"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q06": {
+  "id": "dce-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 3 is on the top face and 5 faces the observer. Which number is on the right face?",
+  "answerText": "1",
+  "explanation": "With 3 on top and 5 in front, the four numbers left are 1, 6. The pairs opposite 3 and 5 are fixed, which leaves 1 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1",
+   "6",
+   "2",
+   "3"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q07": {
+  "id": "dce-02-q07",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 4 is on the top face and 2 faces the observer. Which number is on the right face?",
+  "answerText": "1",
+  "explanation": "With 4 on top and 2 in front, the four numbers left are 1, 6. The pairs opposite 4 and 2 are fixed, which leaves 1 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q08": {
+  "id": "dce-02-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 2 on top and 3 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "6",
+  "explanation": "The visible faces are 2 on top, 3 in front and 1 on the right, which is 2 + 3 + 1 = 6. The three hidden faces are their opposites, and those sum to 21 - 6.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "15",
+   "5",
+   "7"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q09": {
+  "id": "dce-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 5 on top and 1 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "9",
+  "explanation": "The visible faces are 5 on top, 1 in front and 3 on the right, which is 5 + 1 + 3 = 9. The three hidden faces are their opposites, and those sum to 21 - 9.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "12",
+   "6",
+   "8",
+   "9"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q10": {
+  "id": "dce-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 3 painted faces?",
+  "answerText": "8",
+  "explanation": "A small cube has 3 painted faces exactly when it sits a corner of the big cube, so three of its faces were painted. A corner cube sits where three painted faces meet. Every cube has exactly 8 corners, so the count is 8 however big the cube is. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted the 12 edges of the big cube instead of its 8 corners, or answered 12 because an edge sounds like a corner.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "12",
+   "6",
+   "7",
+   "8"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q11": {
+  "id": "dce-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 2 painted faces?",
+  "answerText": "12",
+  "explanation": "A small cube has 2 painted faces exactly when it sits along an edge but not at a corner, so two of its faces were painted. Each of the 12 edges carries n - 2 cubes that are not corners, so the count is 12(n - 2) = 12 x 1 = 12. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted every cube on an edge including the two corners at each end, which belong to the three-face class.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "1",
+   "24",
+   "12",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q12": {
+  "id": "dce-02-q12",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "6",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 1^2 = 6. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q13": {
+  "id": "dce-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 0 painted faces?",
+  "answerText": "1",
+  "explanation": "A small cube has 0 painted faces exactly when it sits inside the big cube, so none of its faces was painted. The unpainted cubes form a cube of side n - 2, so the count is (n - 2)^3 = 1^3 = 1. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by took one layer off one side only, which leaves a cube of side n - 1 rather than n - 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "1",
+   "6",
+   "12",
+   "8"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q14": {
+  "id": "dce-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "27",
+  "explanation": "The big cube is 3 unit cubes wide, 3 deep and 3 high, so it holds 3 x 3 x 3 = 27 unit cubes. 3 cubed is 27.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "6",
+   "18",
+   "27"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q15": {
+  "id": "dce-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "54",
+  "explanation": "Each face is 3 by 3, which is 9 square cm. There are 6 faces, so the paint covers 6 x 9 = 54 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "54",
+   "27",
+   "9",
+   "48"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q16": {
+  "id": "dce-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces and then cut into 216 unit cubes. How many of the small cubes have exactly 2 painted faces?",
+  "answerText": "48",
+  "explanation": "A small cube has 2 painted faces exactly when it sits along an edge but not at a corner, so two of its faces were painted. Each of the 12 edges carries n - 2 cubes that are not corners, so the count is 12(n - 2) = 12 x 4 = 48. The four classes together account for all 216 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted every cube on an edge including the two corners at each end, which belong to the three-face class.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "64",
+   "60",
+   "48",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q17": {
+  "id": "dce-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces and then cut into 216 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "96",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 4^2 = 96. The four classes together account for all 216 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8",
+   "48",
+   "150",
+   "96"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q18": {
+  "id": "dce-02-q18",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces and then cut into 216 unit cubes. How many of the small cubes have exactly 0 painted faces?",
+  "answerText": "64",
+  "explanation": "A small cube has 0 painted faces exactly when it sits inside the big cube, so none of its faces was painted. The unpainted cubes form a cube of side n - 2, so the count is (n - 2)^3 = 4^3 = 64. The four classes together account for all 216 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by took one layer off one side only, which leaves a cube of side n - 1 rather than n - 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q19": {
+  "id": "dce-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "216",
+  "explanation": "The big cube is 6 unit cubes wide, 6 deep and 6 high, so it holds 6 x 6 x 6 = 216 unit cubes. 6 cubed is 216.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "36",
+   "30",
+   "180",
+   "216"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q20": {
+  "id": "dce-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "216",
+  "explanation": "Each face is 6 by 6, which is 36 square cm. There are 6 faces, so the paint covers 6 x 36 = 216 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "216",
+   "36",
+   "210",
+   "215"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q21": {
+  "id": "dce-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on the outside and cut into unit cubes. How many of the small cubes have no paint on them at all?",
+  "answerText": "27",
+  "explanation": "A small cube has no paint only if it never touches the outside. Those cubes form a smaller cube of side 3, so there are 3 x 3 x 3 = 27.",
+  "shortcut": "Strip one layer off every face: what is left has side n - 2, and its volume is the count.",
+  "trap": "Answering n^3 minus the painted cubes. That subtraction is right, but only if every painted cube is counted the right number of times, and the direct count is what avoids that.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "35",
+   "26",
+   "27",
+   "64"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q22": {
+  "id": "dce-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "5 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "13",
+  "explanation": "Every die shows 6 faces totalling 21, so 5 dice total 105. The faces that cannot be seen are the one on the table and the two that touch at each join: 5 + 8 = 13.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "92",
+   "5",
+   "8",
+   "13"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "dce-02-q23": {
+  "id": "dce-02-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "2 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "4",
+  "explanation": "Every die shows 6 faces totalling 21, so 2 dice total 42. The faces that cannot be seen are the one on the table and the two that touch at each join: 2 + 2 = 4.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "2",
+   "3",
+   "4",
+   "38"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "dce-02-q24": {
+  "id": "dce-02-q24",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "6 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "10",
+  "explanation": "A straight line of 6 dice has 5 joins between neighbours. At each join one face of each die is covered, so 5 x 2 = 10 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "dce-02-q25": {
+  "id": "dce-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "4 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "6",
+  "explanation": "A straight line of 4 dice has 3 joins between neighbours. At each join one face of each die is covered, so 3 x 2 = 6 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "6",
+   "3",
+   "8"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "mtx-01-q01": {
+  "id": "mtx-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of teacher?",
+  "answerText": "Devika",
+  "explanation": "The clues place teacher with Devika. Working the grid through: Devika is the teacher and comes from Chennai. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Chetan",
+   "Devika",
+   "Asha",
+   "Bhavna"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q02": {
+  "id": "mtx-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Asha come from?",
+  "answerText": "Delhi",
+  "explanation": "Asha comes from Delhi. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Chennai",
+   "Delhi",
+   "Mumbai",
+   "Kolkata"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q03": {
+  "id": "mtx-01-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Bhavna's profession?",
+  "answerText": "engineer",
+  "explanation": "Bhavna is the engineer. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "engineer",
+   "doctor",
+   "lawyer",
+   "teacher"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q04": {
+  "id": "mtx-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Devika?",
+  "answerText": "Chennai and teacher",
+  "explanation": "Devika comes from Chennai and is the teacher, so the pair is Chennai and teacher. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Delhi and doctor",
+   "Mumbai and engineer",
+   "Kolkata and lawyer",
+   "Chennai and teacher"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q05": {
+  "id": "mtx-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Delhi?",
+  "answerText": "Asha",
+  "explanation": "The clues place the person from Delhi as Asha. Working the grid through: Asha is the person from Delhi, and is the doctor. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Asha",
+   "Bhavna",
+   "Chetan",
+   "Devika"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q06": {
+  "id": "mtx-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  4    6    8    10    |  28\n  3    5    ?   9     |  24\n  5    7    9    11    |  32\n  2    4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "7",
+  "explanation": "The row has a total of 24. The other cells in that row add up to 17, so the blank is 24 - 17 = 7. The column total checks it: column 3 already holds 8, 9, 6, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "7",
+   "14",
+   "10",
+   "6"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q07": {
+  "id": "mtx-01-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  32\n  ?   4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "2",
+  "explanation": "The row has a total of 20. The other cells in that row add up to 18, so the blank is 20 - 18 = 2. The column total checks it: column 1 already holds 4, 3, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q08": {
+  "id": "mtx-01-q08",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 3 has worn off. What was it?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  ?\n  2    4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "32",
+  "explanation": "Row 3 holds 5, 7, 9, 11, which add up to 32. The grand total of 104 minus the other three rows gives the same 32, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q09": {
+  "id": "mtx-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 2 has worn off. What was it?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  32\n  2    4    6    8     |  20\n  --------------------+\n    14      ?     30      38    |  104",
+  "answerText": "22",
+  "explanation": "Column 2 holds 6, 5, 7, 4, which add up to 22. The grand total of 104 minus the other columns leaves the same 22.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "22",
+   "28",
+   "18",
+   "16"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q10": {
+  "id": "mtx-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 1, column 4?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  32\n  2    4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "10",
+  "explanation": "Row 1, column 4 holds 10. The cell to its right holds 4 and the cell below holds 9, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "10",
+   "9",
+   "18",
+   "8"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q11": {
+  "id": "mtx-01-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of pilot?",
+  "answerText": "Ira",
+  "explanation": "The clues place pilot with Ira. Working the grid through: Ira is the pilot and comes from Pune. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Ira",
+   "Farhan",
+   "Gauri",
+   "Hemant"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q12": {
+  "id": "mtx-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Farhan come from?",
+  "answerText": "Jaipur",
+  "explanation": "Farhan comes from Jaipur. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Jaipur",
+   "Pune",
+   "Lucknow",
+   "Bhopal"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q13": {
+  "id": "mtx-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Gauri's profession?",
+  "answerText": "architect",
+  "explanation": "Gauri is the architect. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "pilot",
+   "chef",
+   "journalist",
+   "architect"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q14": {
+  "id": "mtx-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Ira?",
+  "answerText": "Pune and pilot",
+  "explanation": "Ira comes from Pune and is the pilot, so the pair is Pune and pilot. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Jaipur and chef",
+   "Lucknow and architect",
+   "Bhopal and journalist",
+   "Pune and pilot"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q15": {
+  "id": "mtx-01-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Jaipur?",
+  "answerText": "Farhan",
+  "explanation": "The clues place the person from Jaipur as Farhan. Working the grid through: Farhan is the person from Jaipur, and is the chef. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Hemant",
+   "Ira",
+   "Farhan",
+   "Gauri"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q16": {
+  "id": "mtx-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  6    ?   8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "7",
+  "explanation": "The row has a total of 30. The other cells in that row add up to 23, so the blank is 30 - 23 = 7. The column total checks it: column 2 already holds 6, 8, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "8",
+   "7",
+   "13"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q17": {
+  "id": "mtx-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    ?    |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "6",
+  "explanation": "The row has a total of 30. The other cells in that row add up to 24, so the blank is 30 - 24 = 6. The column total checks it: column 4 already holds 9, 8, 7, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "4",
+   "6",
+   "5",
+   "7"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q18": {
+  "id": "mtx-01-q18",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 3 has worn off. What was it?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      ?     30    |  108",
+  "answerText": "28",
+  "explanation": "Column 3 holds 8, 7, 7, 6, which add up to 28. The grand total of 108 minus the other columns leaves the same 28.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q19": {
+  "id": "mtx-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 4 has worn off. What was it?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  ?\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "22",
+  "explanation": "Row 4 holds 4, 5, 6, 7, which add up to 22. The grand total of 108 minus the other three rows gives the same 22, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "22",
+   "26",
+   "15",
+   "18"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q20": {
+  "id": "mtx-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 3, column 1?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "9",
+  "explanation": "Row 3, column 1 holds 9. The cell to its right holds 8 and the cell below holds 4, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8",
+   "4",
+   "6",
+   "9"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q21": {
+  "id": "mtx-01-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    ?   5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "4",
+  "explanation": "The row has a total of 14. The other cells in that row add up to 10, so the blank is 14 - 10 = 4. The column total checks it: column 3 already holds 3, 2, 1, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "3",
+   "4",
+   "8",
+   "6"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q22": {
+  "id": "mtx-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 2 has worn off. What was it?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  ?\n  2    3    4    5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "10",
+  "explanation": "Row 2 holds 4, 3, 2, 1, which add up to 10. The grand total of 44 minus the other three rows gives the same 10, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "6",
+   "10",
+   "14"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q23": {
+  "id": "mtx-01-q23",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 4 has worn off. What was it?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    4    5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      ?   |  44",
+  "answerText": "14",
+  "explanation": "Column 4 holds 4, 1, 5, 4, which add up to 14. The grand total of 44 minus the other columns leaves the same 14.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q24": {
+  "id": "mtx-01-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 2, column 2?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    4    5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "3",
+  "explanation": "Row 2, column 2 holds 3. The cell to its right holds 2 and the cell below holds 3, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q25": {
+  "id": "mtx-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    4    5     |  14\n  3    2    1    ?    |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "4",
+  "explanation": "The row has a total of 10. The other cells in that row add up to 6, so the blank is 10 - 6 = 4. The column total checks it: column 4 already holds 4, 1, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "7",
+   "4",
+   "6",
+   "3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-02-q01": {
+  "id": "mtx-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of painter?",
+  "answerText": "Manav",
+  "explanation": "The clues place painter with Manav. Working the grid through: Manav is the painter and comes from Nagpur. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Lata",
+   "Manav",
+   "Jaya",
+   "Kabir"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q02": {
+  "id": "mtx-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Jaya come from?",
+  "answerText": "Patna",
+  "explanation": "Jaya comes from Patna. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Nagpur",
+   "Kochi",
+   "Patna",
+   "Surat"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q03": {
+  "id": "mtx-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Kabir's profession?",
+  "answerText": "lecturer",
+  "explanation": "Kabir is the lecturer. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "painter",
+   "clerk",
+   "lecturer",
+   "surgeon"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q04": {
+  "id": "mtx-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Manav?",
+  "answerText": "Nagpur and painter",
+  "explanation": "Manav comes from Nagpur and is the painter, so the pair is Nagpur and painter. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Surat and surgeon",
+   "Patna and clerk",
+   "Kochi and lecturer",
+   "Nagpur and painter"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q05": {
+  "id": "mtx-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Patna?",
+  "answerText": "Jaya",
+  "explanation": "The clues place the person from Patna as Jaya. Working the grid through: Jaya is the person from Patna, and is the clerk. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Jaya",
+   "Kabir",
+   "Lata",
+   "Manav"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q06": {
+  "id": "mtx-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  20\n  6    ?   2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "4",
+  "explanation": "The row has a total of 20. The other cells in that row add up to 16, so the blank is 20 - 16 = 4. The column total checks it: column 2 already holds 5, 6, 7, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q07": {
+  "id": "mtx-02-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  ?   5    3    1     |  16\n  8    6    4    2     |  20\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "7",
+  "explanation": "The row has a total of 16. The other cells in that row add up to 9, so the blank is 16 - 9 = 7. The column total checks it: column 1 already holds 8, 6, 9, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "14",
+   "6",
+   "7"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q08": {
+  "id": "mtx-02-q08",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 2 has worn off. What was it?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  ?\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "20",
+  "explanation": "Row 2 holds 8, 6, 4, 2, which add up to 20. The grand total of 80 minus the other three rows gives the same 20, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q09": {
+  "id": "mtx-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 4 has worn off. What was it?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  20\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      ?   |  80",
+  "answerText": "14",
+  "explanation": "Column 4 holds 1, 2, 8, 3, which add up to 14. The grand total of 80 minus the other columns leaves the same 14.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "15",
+   "11",
+   "13",
+   "14"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q10": {
+  "id": "mtx-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 4, column 3?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  20\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "5",
+  "explanation": "Row 4, column 3 holds 5. The cell to its right holds 3 and the cell below holds 3, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "4",
+   "5",
+   "3",
+   "7"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q11": {
+  "id": "mtx-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of singer?",
+  "answerText": "Rahul",
+  "explanation": "The clues place singer with Rahul. Working the grid through: Rahul is the singer and comes from Goa. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Rahul",
+   "Nisha",
+   "Omar",
+   "Priya"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q12": {
+  "id": "mtx-02-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Nisha come from?",
+  "answerText": "Agra",
+  "explanation": "Nisha comes from Agra. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Agra",
+   "Indore",
+   "Ranchi",
+   "Goa"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q13": {
+  "id": "mtx-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Omar's profession?",
+  "answerText": "dentist",
+  "explanation": "Omar is the dentist. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "singer",
+   "banker",
+   "dentist",
+   "farmer"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q14": {
+  "id": "mtx-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Rahul?",
+  "answerText": "Goa and singer",
+  "explanation": "Rahul comes from Goa and is the singer, so the pair is Goa and singer. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Ranchi and farmer",
+   "Agra and banker",
+   "Goa and singer",
+   "Indore and dentist"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q15": {
+  "id": "mtx-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Agra?",
+  "answerText": "Nisha",
+  "explanation": "The clues place the person from Agra as Nisha. Working the grid through: Nisha is the person from Agra, and is the banker. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Omar",
+   "Priya",
+   "Rahul",
+   "Nisha"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q16": {
+  "id": "mtx-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   ?    |  50\n  4    8    12   16    |  40\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "20",
+  "explanation": "The row has a total of 50. The other cells in that row add up to 30, so the blank is 50 - 30 = 20. The column total checks it: column 4 already holds 8, 12, 16, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "25",
+   "19",
+   "20",
+   "30"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q17": {
+  "id": "mtx-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 1 has worn off. What was it?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    8    12   16    |  40\n  --------------------+\n    ?     28      42      56    |  140",
+  "answerText": "14",
+  "explanation": "Column 1 holds 2, 3, 5, 4, which add up to 14. The grand total of 140 minus the other columns leaves the same 14.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "12",
+   "14",
+   "16",
+   "10"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q18": {
+  "id": "mtx-02-q18",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 4 has worn off. What was it?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    8    12   16    |  ?\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "40",
+  "explanation": "Row 4 holds 4, 8, 12, 16, which add up to 40. The grand total of 140 minus the other three rows gives the same 40, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q19": {
+  "id": "mtx-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    ?   12   16    |  40\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "8",
+  "explanation": "The row has a total of 40. The other cells in that row add up to 32, so the blank is 40 - 32 = 8. The column total checks it: column 2 already holds 4, 6, 10, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "8",
+   "12",
+   "7"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q20": {
+  "id": "mtx-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 2, column 4?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    8    12   16    |  40\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "12",
+  "explanation": "Row 2, column 4 holds 12. The cell to its right holds 3 and the cell below holds 20, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "18",
+   "9",
+   "12",
+   "20"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q21": {
+  "id": "mtx-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    5    3    6     |  16\n  6    3    5    ?    |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "2",
+  "explanation": "The row has a total of 16. The other cells in that row add up to 14, so the blank is 16 - 14 = 2. The column total checks it: column 4 already holds 6, 5, 3, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "3",
+   "0",
+   "2",
+   "1"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q22": {
+  "id": "mtx-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 2 has worn off. What was it?\n\n  2    5    3    6     |  16\n  6    3    5    2     |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      ?     16      16    |  67",
+  "answerText": "18",
+  "explanation": "Column 2 holds 5, 3, 4, 6, which add up to 18. The grand total of 67 minus the other columns leaves the same 18.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "18",
+   "23",
+   "12",
+   "13"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q23": {
+  "id": "mtx-02-q23",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 1 has worn off. What was it?\n\n  2    5    3    6     |  ?\n  6    3    5    2     |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "16",
+  "explanation": "Row 1 holds 2, 5, 3, 6, which add up to 16. The grand total of 67 minus the other three rows gives the same 16, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q24": {
+  "id": "mtx-02-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 4, column 1?\n\n  2    5    3    6     |  16\n  6    3    5    2     |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "5",
+  "explanation": "Row 4, column 1 holds 5. The cell to its right holds 6 and the cell below holds 2, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "2",
+   "3",
+   "5"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q25": {
+  "id": "mtx-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    5    3    6     |  16\n  6    3    5    2     |  16\n  ?   4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "4",
+  "explanation": "The row has a total of 19. The other cells in that row add up to 15, so the blank is 19 - 15 = 4. The column total checks it: column 1 already holds 2, 6, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "4",
+   "8",
+   "3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
  }
 };
 
@@ -6612,6 +11271,734 @@
   ],
   "questionCount": 25,
   "durationMin": 40
+ },
+ {
+  "id": "rnk-01",
+  "title": "Ranking & Sequence 01 \u2014 Ranks in a Row, Five Kinds of Series",
+  "subtitle": "2 blocks of ranks and series | 25 questions | 40 minutes",
+  "note": "Ten rank items off one row (both-end totals, far-end ranks, gaps, a swap, a middle seat) and fifteen series items: next term, a distant term, and the term that breaks the rule.",
+  "topic": "Ranking & Sequence",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "ranks in a row, from the two ends",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "rnk-01-q01",
+     "rnk-01-q02",
+     "rnk-01-q03",
+     "rnk-01-q04",
+     "rnk-01-q05",
+     "rnk-01-q06",
+     "rnk-01-q07",
+     "rnk-01-q08",
+     "rnk-01-q09",
+     "rnk-01-q10"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "series: find the rule, then use it",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 25: series: find the rule, then use it.",
+    "count": 15,
+    "durationMin": 30,
+    "questionIds": [
+     "rnk-01-q11",
+     "rnk-01-q12",
+     "rnk-01-q13",
+     "rnk-01-q14",
+     "rnk-01-q15",
+     "rnk-01-q16",
+     "rnk-01-q17",
+     "rnk-01-q18",
+     "rnk-01-q19",
+     "rnk-01-q20",
+     "rnk-01-q21",
+     "rnk-01-q22",
+     "rnk-01-q23",
+     "rnk-01-q24",
+     "rnk-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "rnk-02",
+  "title": "Ranking & Sequence 02 \u2014 Longer Rows, Second Set of Rules",
+  "subtitle": "2 blocks of ranks and series | 25 questions | 40 minutes",
+  "note": "The same two shapes with longer rows and a second set of series rules, so nothing can be answered by recognising the earlier paper.",
+  "topic": "Ranking & Sequence",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "ranks in a row, longer rows",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "rnk-02-q01",
+     "rnk-02-q02",
+     "rnk-02-q03",
+     "rnk-02-q04",
+     "rnk-02-q05",
+     "rnk-02-q06",
+     "rnk-02-q07",
+     "rnk-02-q08",
+     "rnk-02-q09",
+     "rnk-02-q10"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "series: a second set of rules",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 25: series: a second set of rules.",
+    "count": 15,
+    "durationMin": 30,
+    "questionIds": [
+     "rnk-02-q11",
+     "rnk-02-q12",
+     "rnk-02-q13",
+     "rnk-02-q14",
+     "rnk-02-q15",
+     "rnk-02-q16",
+     "rnk-02-q17",
+     "rnk-02-q18",
+     "rnk-02-q19",
+     "rnk-02-q20",
+     "rnk-02-q21",
+     "rnk-02-q22",
+     "rnk-02-q23",
+     "rnk-02-q24",
+     "rnk-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "cod-01",
+  "title": "Coding\u2013Decoding 01 \u2014 Shifts, Positions, Reversals, Keyboard",
+  "subtitle": "7 blocks of ciphers | 25 questions | 40 minutes",
+  "note": "Four alphabet ciphers, each established by one example and applied three or four times, plus letter-value questions.",
+  "topic": "Coding\u2013Decoding",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "a letter shift, established by one example",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 3: a letter shift, established by one example.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "cod-01-q01",
+     "cod-01-q02",
+     "cod-01-q03"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a code that moves each letter by its own position",
+    "qtype": "mixed",
+    "direction": "Directions for questions 4 to 7: a code that moves each letter by its own position.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-01-q04",
+     "cod-01-q05",
+     "cod-01-q06",
+     "cod-01-q07"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a code that writes the word backwards, then shifts it",
+    "qtype": "mixed",
+    "direction": "Directions for questions 8 to 11: a code that writes the word backwards, then shifts it.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-01-q08",
+     "cod-01-q09",
+     "cod-01-q10",
+     "cod-01-q11"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a keyboard code, one letter to the right",
+    "qtype": "mixed",
+    "direction": "Directions for questions 12 to 15: a keyboard code, one letter to the right.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-01-q12",
+     "cod-01-q13",
+     "cod-01-q14",
+     "cod-01-q15"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a second shift, to be worked out on its own",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 18: a second shift, to be worked out on its own.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "cod-01-q16",
+     "cod-01-q17",
+     "cod-01-q18"
+    ]
+   },
+   {
+    "key": "b6",
+    "short": "Block VI",
+    "label": "a digit code",
+    "qtype": "mixed",
+    "direction": "Directions for questions 19 to 20: a digit code.",
+    "count": 2,
+    "durationMin": 4,
+    "questionIds": [
+     "cod-01-q19",
+     "cod-01-q20"
+    ]
+   },
+   {
+    "key": "b7",
+    "short": "Block VII",
+    "label": "letter values",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: letter values.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "cod-01-q21",
+     "cod-01-q22",
+     "cod-01-q23",
+     "cod-01-q24",
+     "cod-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "cod-02",
+  "title": "Coding\u2013Decoding 02 \u2014 A Second Side of Each Cipher",
+  "subtitle": "7 blocks of ciphers | 25 questions | 40 minutes",
+  "note": "The same four cipher families turned round: a leftward keyboard code, a shift of five, a reversal of three, and digit codes.",
+  "topic": "Coding\u2013Decoding",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "a keyboard code, one letter to the left",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 4: a keyboard code, one letter to the left.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-02-q01",
+     "cod-02-q02",
+     "cod-02-q03",
+     "cod-02-q04"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a letter shift of five",
+    "qtype": "mixed",
+    "direction": "Directions for questions 5 to 8: a letter shift of five.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-02-q05",
+     "cod-02-q06",
+     "cod-02-q07",
+     "cod-02-q08"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "backwards, then a shift of three",
+    "qtype": "mixed",
+    "direction": "Directions for questions 9 to 12: backwards, then a shift of three.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-02-q09",
+     "cod-02-q10",
+     "cod-02-q11",
+     "cod-02-q12"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a positional code with a doubled step",
+    "qtype": "mixed",
+    "direction": "Directions for questions 13 to 16: a positional code with a doubled step.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "cod-02-q13",
+     "cod-02-q14",
+     "cod-02-q15",
+     "cod-02-q16"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "one more shift",
+    "qtype": "mixed",
+    "direction": "Directions for questions 17 to 17: one more shift.",
+    "count": 1,
+    "durationMin": 2,
+    "questionIds": [
+     "cod-02-q17"
+    ]
+   },
+   {
+    "key": "b6",
+    "short": "Block VI",
+    "label": "a digit code",
+    "qtype": "mixed",
+    "direction": "Directions for questions 18 to 20: a digit code.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "cod-02-q18",
+     "cod-02-q19",
+     "cod-02-q20"
+    ]
+   },
+   {
+    "key": "b7",
+    "short": "Block VII",
+    "label": "letter values, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: letter values, a second set.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "cod-02-q21",
+     "cod-02-q22",
+     "cod-02-q23",
+     "cod-02-q24",
+     "cod-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "dce-01",
+  "title": "Dice & Cubes \u2014 Paper 1",
+  "subtitle": "6 blocks of dice and cubes | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Dice & Cubes",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "one die on a table",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 4: one die on a table.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q01",
+     "dce-01-q02",
+     "dce-01-q03",
+     "dce-01-q04"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "two faces given, the rest of the die follows",
+    "qtype": "mixed",
+    "direction": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q05",
+     "dce-01-q06",
+     "dce-01-q07",
+     "dce-01-q08"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a 5 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q09",
+     "dce-01-q10",
+     "dce-01-q11",
+     "dce-01-q12"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a 4 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+    "count": 6,
+    "durationMin": 12,
+    "questionIds": [
+     "dce-01-q13",
+     "dce-01-q14",
+     "dce-01-q15",
+     "dce-01-q16",
+     "dce-01-q17",
+     "dce-01-q18"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a 3 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "dce-01-q19",
+     "dce-01-q20",
+     "dce-01-q21"
+    ]
+   },
+   {
+    "key": "b6",
+    "short": "Block VI",
+    "label": "dice in a line on a table",
+    "qtype": "mixed",
+    "direction": "Directions for questions 22 to 25: dice in a line on a table.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q22",
+     "dce-01-q23",
+     "dce-01-q24",
+     "dce-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "dce-02",
+  "title": "Dice & Cubes \u2014 Paper 2",
+  "subtitle": "6 blocks of dice and cubes | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Dice & Cubes",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "which pair is opposite",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 1: which pair is opposite.",
+    "count": 1,
+    "durationMin": 2,
+    "questionIds": [
+     "dce-02-q01"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "one die on a table, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 2 to 4: one die on a table, a second set.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "dce-02-q02",
+     "dce-02-q03",
+     "dce-02-q04"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "two faces given, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 5 to 9: two faces given, a second set.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "dce-02-q05",
+     "dce-02-q06",
+     "dce-02-q07",
+     "dce-02-q08",
+     "dce-02-q09"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a 3 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+    "count": 6,
+    "durationMin": 12,
+    "questionIds": [
+     "dce-02-q10",
+     "dce-02-q11",
+     "dce-02-q12",
+     "dce-02-q13",
+     "dce-02-q14",
+     "dce-02-q15"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a 6 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+    "count": 6,
+    "durationMin": 12,
+    "questionIds": [
+     "dce-02-q16",
+     "dce-02-q17",
+     "dce-02-q18",
+     "dce-02-q19",
+     "dce-02-q20",
+     "dce-02-q21"
+    ]
+   },
+   {
+    "key": "b6",
+    "short": "Block VI",
+    "label": "dice in a line, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 22 to 25: dice in a line, a second set.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-02-q22",
+     "dce-02-q23",
+     "dce-02-q24",
+     "dce-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "mtx-01",
+  "title": "Matrix / Attribute \u2014 Paper 1",
+  "subtitle": "5 blocks of grids and tables | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Matrix / Attribute",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "the first group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q01",
+     "mtx-01-q02",
+     "mtx-01-q03",
+     "mtx-01-q04",
+     "mtx-01-q05"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a table of numbers with a total missing",
+    "qtype": "mixed",
+    "direction": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q06",
+     "mtx-01-q07",
+     "mtx-01-q08",
+     "mtx-01-q09",
+     "mtx-01-q10"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a second group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q11",
+     "mtx-01-q12",
+     "mtx-01-q13",
+     "mtx-01-q14",
+     "mtx-01-q15"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a second table, with a column total missing",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 20: a second table, with a column total missing.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q16",
+     "mtx-01-q17",
+     "mtx-01-q18",
+     "mtx-01-q19",
+     "mtx-01-q20"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a short table on small numbers",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: a short table on small numbers.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q21",
+     "mtx-01-q22",
+     "mtx-01-q23",
+     "mtx-01-q24",
+     "mtx-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "mtx-02",
+  "title": "Matrix / Attribute \u2014 Paper 2",
+  "subtitle": "5 blocks of grids and tables | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Matrix / Attribute",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "a third group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q01",
+     "mtx-02-q02",
+     "mtx-02-q03",
+     "mtx-02-q04",
+     "mtx-02-q05"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a table whose numbers fall as they cross",
+    "qtype": "mixed",
+    "direction": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q06",
+     "mtx-02-q07",
+     "mtx-02-q08",
+     "mtx-02-q09",
+     "mtx-02-q10"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a fourth group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q11",
+     "mtx-02-q12",
+     "mtx-02-q13",
+     "mtx-02-q14",
+     "mtx-02-q15"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a table built from multiples",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 20: a table built from multiples.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q16",
+     "mtx-02-q17",
+     "mtx-02-q18",
+     "mtx-02-q19",
+     "mtx-02-q20"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a fourth table, on numbers of one and two digits",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q21",
+     "mtx-02-q22",
+     "mtx-02-q23",
+     "mtx-02-q24",
+     "mtx-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
  }
 ];
 
@@ -6649,6 +12036,10 @@
   var shelf_Calendar = shelfFor("Calendar \u2014 2 sets of 25", "Two 25-question calendar sets: weekday of a date, odd days, calendar repeats, the century rule, leap counts, and a birth date narrowed by two remembered windows. Every key computed from the Gregorian cycle.");
   var shelf_Clock = shelfFor("Clock \u2014 2 sets of 25", "Two 25-question clock sets: angles between the hands, coincidence and right-angle times, degree sweeps back to a reading, mirror times, and watches that lose or gain uniformly.");
   var shelf_Blood_Relations = shelfFor("Blood Relations \u2014 2 sets of 25", "Two 25-question blood-relation sets: cousins, uncles and aunts read in both directions, in-laws, a four-generation line, and the pairs where only one word is defensible. Every key is a walk over the family tree.");
+  var shelf_Coding_Decoding = shelfFor("Coding\u2013Decoding \u2014 2 sets of 25", "Two 25-question coding sets: fixed letter shifts, positional codes, reversals, keyboard neighbours, digit codes and letter-value codes, each established by an example and then applied. Every key is a real cipher run on the word.");
+  var shelf_Matrix___Attribute = shelfFor("Matrix / Attribute \u2014 2 sets of 25", "Two 25-question sets that alternate between clue passages and number tables. Each passage is the smallest clue set that leaves exactly one grid, and each table has one cell or total missing.");
+  var shelf_Dice___Cubes = shelfFor("Dice & Cubes \u2014 2 sets of 25", "Two 25-question sets on dice and cubes: opposite faces, the third face of a die from two given ones, cubes painted and cut, and the faces hidden in a row of dice. Every answer is read off the die or counted cube by cube.");
+  var shelf_Ranking___Sequence = shelfFor("Ranking & Sequence \u2014 2 sets of 25", "Two 25-question sets on ranks and series: both-end totals, ranks from the far end, the gap between two places, a swap and a middle seat, then arithmetic, geometric, square-stepped, interleaved and letter series asked for the next term, a distant term, and the term that breaks the rule.");
   var shelf_Directions = shelfFor("Directions \u2014 2 sets of 25", "Two 25-question direction sets: three-leg walks answered by direction, four-leg walks where opposite legs cancel, and walks asked for the final facing. Every key is the vector sum of the legs.");
   var shelf_Arrangement = shelfFor("Seating Arrangement \u2014 2 sets of 25", "Two 25-question arrangement sets: linear rows, circular tables facing the centre, floors, and stacking. Every key is the property of the whole set of valid arrangements, so \"cannot be determined\" is proved rather than assumed.");
 
@@ -6656,6 +12047,10 @@
     'Calendar': shelf_Calendar,
     'Clock': shelf_Clock,
     'Blood Relations': shelf_Blood_Relations,
+    'Coding–Decoding': shelf_Coding_Decoding,
+    'Matrix / Attribute': shelf_Matrix___Attribute,
+    'Dice & Cubes': shelf_Dice___Cubes,
+    'Ranking & Sequence': shelf_Ranking___Sequence,
     'Directions': shelf_Directions,
     'Arrangement': shelf_Arrangement
   };
