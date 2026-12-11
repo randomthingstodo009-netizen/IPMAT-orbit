@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE))
 import model  # noqa: E402
 import items_single  # noqa: E402
 import items_pair  # noqa: E402
+import items_triple  # noqa: E402
 
 # One entry per shape: the file that holds its items, the sets it declares, and
 # the shape the probe will hold it to.
@@ -30,6 +31,7 @@ import items_pair  # noqa: E402
 SHAPES = [
     ('single', items_single),
     ('pair', items_pair),
+    ('triple', items_triple),
 ]
 
 

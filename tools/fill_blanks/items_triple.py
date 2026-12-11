@@ -1,10 +1,13 @@
-"""Three-blank items: sets 13 to 16, twenty-five each.
+"""Three-blank items: sets 13 to 16, twenty-five each (15 and 16 still to write).
 
 This is the shape IPMAT Indore uses most: 31 of the 46 vocabulary items in the
-eight papers put three blanks in one sentence, and every option is a
-comma-separated triple, one word per blank, in blank order. The formats below are
-taken from the papers themselves, including the two the exam reuses again and
-again:
+eight papers put three blanks in one sentence, and since 2022 every paper prints
+six multi-blank options semicolon-separated ("extensive; dysfunctional; agility").
+Sets 15-16 use that separator, which is the format a candidate sitting the paper
+now will see; sets 13-14 predate this note and still carry the comma.
+
+The formats below are taken from the papers themselves, including the two the
+exam reuses again and again:
 
   * one who is ____ does X, while one who is ____ does Y. The latter ____
   * The ____ of X, in times of Y, is what causes Z.
@@ -249,7 +252,7 @@ add("fb13-23",
      "virtue, flaw, puzzle", "defect, merit, mystery"], 2,
     "a failure of preparation points at one good chapter and one bad",
     "A first chapter that works and a last chapter that does not, with nothing between them to connect the two, is a novel whose one virtue and one flaw are separated by filler. 'Virtue, flaw, puzzle' runs that judgement in order.",
-    "Two strengths would make the missing preparation inexplicable, and two weaknesses leave the sentence with nothing to praise; the order matters, since the good chapter is named first.")
+    "Two strengths would make the missing preparation inexplicable, and two weaknesses leave the sentence with nothing to praise; the order matters, since the good chapter is named first. 'Difficulty' and 'mystery' name a reader's experience of the gap rather than the judgement the two chapters make on each other.")
 
 add("fb13-24",
     "The ____ of the scheme was that it was ____, and the ____ was that nobody had asked "
@@ -270,8 +273,6 @@ add("fb13-25",
     "Two strengths leave the late arrival inexplicable, and 'defect' in the first slot ignores the examples the sentence calls good; 'tragedy' overstates a lecture that merely mistimed its material.")
 
 
-# Deal the keys round A-D once every set is written.
-model.balance(ITEMS)
 # --- Set 14: the exam's 'In times of ___' abstract format -------------------
 add("fb14-01",
     "In times of economic ____, the ____ of a welfare system is not its generosity but the "
@@ -495,6 +496,482 @@ add("fb14-25",
     "the test is the price held without losing custom, which makes the third blank about what a brand claims",
     "In a crowded market, a brand is worth what customers will pay to stay with it, not what its advertising says. The first blank names the crowding, the second the measure, the third the promise.",
     "'Spends', 'advertises' and 'boasts' name the firm's own activities rather than the brand's promise to the customer, and 'growing' removes the competition that makes pricing power meaningful.")
+
+# --- Set 15: the topical register the later papers use -----------------------
+# 2023-2026 put the three-blank sentence into a subject -- a diagnosis, remote
+# work, a supplement, a philosopher's beehive -- and settle each blank from the
+# clause around it. Same construction as sets 13-14, semicolon separator.
+add("fb15-01",
+    "In its early stages the condition is often ____ from ordinary ageing, since the "
+    "older brain may naturally show ____ signs of impairment; only a second test can "
+    "make the difference ____.",
+    ["indistinguishable; reversible; manage", "distinguishable; similar; clear",
+     "differentiated; visible; apparent", "distinct; permanent; established"], 1,
+    "'often' and the 'only a second test' clause say the first reading is misleading",
+    "The sentence admits the resemblance before withdrawing it: the signs look like ageing, so they are distinguishable only with difficulty, they resemble the ordinary ones, and a second test is what settles it. The triple runs distinguishable, similar, clear on the strength of that last clause.",
+    "'Indistinguishable' would make a second test no help at all, 'reversible' is not a property of a sign, and 'irreversible' and 'permanent' claim a prognosis the sentence never gives.")
+
+add("fb15-02",
+    "Working from home removed the ____ of a commute but replaced it with a ____ that the "
+    "office had never imposed: the working day had no ____.",
+    ["tedium; burden; end", "relief; licence; cost", "comfort; demand; purpose",
+     "freedom; rule; boundary"], 3,
+    "the colon names what an office supplies and the home arrangement does not",
+    "A day without an end is what the office gave and the house does not, so the third blank is the boundary; the commute is offered as a tedium and what replaced it as a rule. The triple reads tedium, rule, boundary.",
+    "'Licence' and 'freedom' name the opposite of a constraint, 'cost' and 'purpose' are not what a missing end supplies, and 'comfort' is not what a commute is usually called.")
+
+add("fb15-03",
+    "The supplement is ____ when taken with a curry and ____ when swallowed dry: the body "
+    "absorbs it readily with fat and ____ almost none of it otherwise.",
+    ["potent; inert; absorbs", "inert; potent; retains", "abundant; scarce; needs",
+     "harmful; harmless; rejects"], 0,
+    "the colon puts one substance in two vehicles and reports opposite results",
+    "The first two blanks must be a pair the colon then explains, so the fat-soluble form works and the dry form does not; the triple runs potent, inert, absorbs.",
+    "'Inert; potent' puts the working form second, which the colon reverses, and 'rejects' or 'retains' contradict the 'almost none' the sentence states.")
+
+add("fb15-04",
+    "The philosopher kept bees because the hive was ____ in a way an argument is not: every "
+    "worker ____ its own task and the whole ____ without anyone deciding anything.",
+    ["orderly; knows; results", "chaotic; chooses; collapses", "simple; repeats; suffers",
+     "governed; obeys; changes"], 0,
+    "'in a way an argument is not' makes the hive the orderly case",
+    "Each part doing its own work and the whole coming out right with no decision at the top is what the sentence sets against argument; the triple runs orderly, knows, results.",
+    "'Chaotic' and 'collapses' deny the point the 'because' is making, and 'obeys' and 'repeats' describe obedience and repetition rather than the self-direction the clause stresses.")
+
+add("fb15-05",
+    "The company's growth was ____ rather than ____: it came from the customers it already "
+    "had and involved no ____ of another firm.",
+    ["organic; acquisitive; purchase", "rapid; steady and well documented; merger",
+     "profitable; costly; review", "modest; ambitious; sale"], 0,
+    "'rather than' names two kinds of growth and the colon rules one of them out",
+    "Growth that comes from existing customers and buys nothing grows itself, and the kind it is set against is growth by takeover; the triple runs organic, acquisitive, purchase.",
+    "'Steady' and 'rapid' describe pace rather than kind, and the 'sale' of another firm is the opposite of buying one.")
+
+add("fb15-06",
+    "The complaint was ____ rather than ____: it asked for the fee to be ____ and blamed no "
+    "one in particular.",
+    ["procedural; personal; refunded", "personal; procedural; raised",
+     "bitter; mild; reviewed at leisure", "formal; informal; waived"], 0,
+    "'rather than' sets the kind of complaint and the colon supplies a request without blame",
+    "A grievance that seeks a remedy and assigns no fault is about the process rather than the person; the triple runs procedural, personal, refunded.",
+    "'Personal' is what the second clause denies, and 'raised', 'reviewed' and 'waived' name other outcomes than the one asked for.")
+
+add("fb15-07",
+    "The evidence was ____ rather than ____: it came from a dozen interviews and was offered "
+    "to ____ a pattern, nothing more.",
+    ["anecdotal; statistical; illustrate", "statistical; anecdotal and carefully weighted; prove",
+     "strong; weak; settle", "recent; dated; repeat"], 0,
+    "'a dozen interviews' and 'nothing more' set the weight of the evidence",
+    "A small set of interviews used to show a pattern and no further is the illustrative rather than the measured kind; the triple runs anecdotal, statistical, illustrate.",
+    "'Prove' claims more than the last clause allows, and 'strong', 'weak', 'recent' and 'dated' give a verdict or a date rather than a kind of evidence.")
+
+add("fb15-08",
+    "The policy was ____ rather than ____: it changed how the tax was collected, left the "
+    "rate ____ and was sold as a reform.",
+    ["procedural; substantive; untouched", "substantive; procedural; doubled",
+     "popular and widely welcomed; unpopular; reduced", "temporary; permanent; fixed"], 0,
+    "'how the tax was collected' against 'the rate' is the distinction the sentence draws",
+    "Altering the machinery while the burden stays where it was is a change of procedure rather than of substance; the triple runs procedural, substantive, untouched.",
+    "'Doubled' and 'reduced' contradict the clause that leaves the rate alone, and 'popular' and 'temporary' answer questions the colon does not raise.")
+
+add("fb15-09",
+    "The two accounts are ____ in their conclusions and ____ in their reasoning, which is why "
+    "one was read closely and the other ____.",
+    ["identical; different; skimmed", "different; identical; quoted at length",
+     "matching; parallel; praised", "divergent; sound; ignored"], 0,
+    "reading one closely and skimming the other explains itself only if they agree",
+    "A second account worth only a skim adds nothing but its working, so the conclusions match and the arguments do not; the triple runs identical, different, skimmed.",
+    "'Quoted' and 'praised' are not what a redundant account receives, and two parallel arguments would make both worth reading.")
+
+add("fb15-10",
+    "The village water was ____ by the time the survey arrived: the wells had been ____ for a "
+    "decade and the pipes were ____.",
+    ["contaminated; neglected; cracked", "filtered; cleaned; new",
+     "scarce; deepened; sealed", "abundant; inspected; sound"], 0,
+    "the colon gives the history that produced the state reported first",
+    "Ten years without maintenance leaves cracks and lets pollution in, so the water is bad, the wells neglected and the pipes broken; the triple runs contaminated, neglected, cracked.",
+    "'Cleaned', 'new', 'sealed' and 'sound' all describe upkeep the decade denies, and 'deepened' would not spoil water on its own.")
+
+add("fb15-11",
+    "The report was ____ where the evidence was strong and ____ where it was thin, which is "
+    "the ____ of what a reader expects.",
+    ["cautious; bold; reverse", "bold; cautious; pattern",
+     "confident; hesitant; habit", "tentative; assured; logic"], 0,
+    "'the reverse of what a reader expects' fixes the order of the first two blanks",
+    "The expected pattern is boldness on strong evidence and caution on thin, so a report doing the opposite is cautious where it could be sure and bold where it has nothing; the triple runs cautious, bold, reverse.",
+    "'Bold; cautious' is the ordinary pattern the sentence says is reversed, and 'pattern', 'habit' and 'logic' name what is expected rather than its opposite.")
+
+add("fb15-12",
+    "The manuscript had been ____ in a damp cellar for years, so several pages were ____ and "
+    "the ink had ____.",
+    ["stored; illegible; faded", "catalogued; legible; darkened",
+     "bound; intact; spread", "sold; missing; dried"], 0,
+    "'damp' and 'for years' are the cause, and the two effects follow from it",
+    "Damp over years fades ink and makes pages unreadable, with the storage the cause; the triple runs stored, illegible, faded.",
+    "'Legible', 'intact' and 'spread' describe the opposite of what damp does, and 'sold' introduces a transaction the sentence never mentions.")
+
+add("fb15-13",
+    "The scheme had been ____ to so many committees that no single body felt ____ for it, and "
+    "the file had ____ between them for a year.",
+    ["referred; responsible; circulated", "assigned; consulted; stalled",
+     "copied; answerable; vanished", "sent; accountable and answerable; grown"], 0,
+    "'so many committees' and 'no single body' describe a diffusion of responsibility",
+    "A matter that passes through many hands leaves each assuming another has it, so nobody is answerable and the paper keeps moving; the triple runs referred, responsible, circulated.",
+    "'Consulted' and 'answerable' do not follow from the number of committees, and 'stalled' and 'vanished' describe the file stopping rather than passing round.")
+
+add("fb15-14",
+    "The lease was ____ in such haste that it ____ an entire class of repairs and left the "
+    "tenant ____ for the roof.",
+    ["drafted; excluded; liable", "signed; included; exempt",
+     "revised; covered; responsible", "read; omitted; insured"], 0,
+    "haste in drawing the document is the reason for the gap",
+    "Rushed drafting leaves things out, and what it leaves out falls on the party who would otherwise have been covered; the triple runs drafted, excluded, liable.",
+    "'Included' and 'covered' deny the gap, and 'exempt' and 'insured' relieve the tenant of exactly the burden the sentence imposes, while 'responsible' leaves the roof clause without the one-sided exposure the haste created.")
+
+add("fb15-15",
+    "The lecturer was ____ but ____: the hall was full, half of it had left by the interval, "
+    "and the notes were ____ for years afterwards.",
+    ["popular; tedious; circulated", "tedious; popular; discarded after the term",
+     "celebrated; brief; praised", "obscure; gripping; copied"], 0,
+    "'but' sets the full hall against the emptying one, and the notes clause adds a third fact",
+    "A full hall shows draw, an emptying one shows boredom, and notes passed round for years show the material was worth having; the triple runs popular, tedious, circulated.",
+    "'Discarded' notes contradict their survival, and 'brief' and 'gripping' would not empty a room.")
+
+add("fb15-16",
+    "The bridge had been ____ so badly that the council ____ it to a single lane and ____ "
+    "heavy vehicles altogether.",
+    ["maintained; restricted; banned", "restricted; maintained; allowed",
+     "widened; closed; opened", "painted; reopened; welcomed"], 0,
+    "bad upkeep is the cause, and the two measures follow in order of severity",
+    "A structure kept in poor repair cannot carry full traffic, so the council narrows and then prohibits; the triple runs maintained, restricted, banned.",
+    "'Allowed' and 'welcomed' reverse the direction of the measures, and 'closed' and 'reopened' describe a different pair of decisions.")
+
+add("fb15-17",
+    "The island was ____ for so long that its language ____ almost no loanwords and its "
+    "stories had ____ in the telling.",
+    ["isolated; absorbed; settled", "settled; borrowed; changed",
+     "conquered; kept; spread", "crowded and heavily visited; lost; ended"], 0,
+    "isolation explains both the vocabulary and the fixing of the stories",
+    "A community cut off from others borrows little, and stories told in one place stop being reshaped by strangers; the triple runs isolated, absorbed, settled.",
+    "'Borrowed' and 'spread' describe the opposite of isolation's effect, and 'kept' and 'lost' do not follow from conquest or crowding.")
+
+add("fb15-18",
+    "The medicine is ____ against the fever and ____ against the cause, which is why the "
+    "patient ____ a week after each course.",
+    ["effective; useless; relapses", "useless; effective; recovers",
+     "potent; curative; improves", "feeble; decisive; returns"], 0,
+    "improvement followed by relapse needs a treatment that works on the symptom only",
+    "A drug that brings a fever down and lets the illness come back treats the sign rather than its source; the triple runs effective, useless, relapses.",
+    "'Recovers' and 'improves' deny the relapse, and 'curative' would have prevented it.")
+
+add("fb15-19",
+    "The archive had been ____ so thoroughly that nobody could tell what had been ____, and "
+    "the catalogue was ____ with entries for files no longer there.",
+    ["weeded; removed; crowded", "catalogued; added; empty",
+     "moved; damaged; tidy", "sealed; copied; bound"], 0,
+    "thorough disposal leaves the catalogue describing things that are gone",
+    "Disposal carried out completely leaves no record of what went, and the catalogue keeps its entries; the triple runs weeded, removed, crowded.",
+    "'Empty' contradicts a catalogue still full of entries, and 'added', 'damaged' and 'copied' name other acts than disposal.")
+
+add("fb15-20",
+    "The rumour had been ____ so often that the paper printed it as ____, and the corrections "
+    "were ____ inside.",
+    ["repeated; fact; buried", "denied; rumour; printed",
+     "discussed; gossip; kept", "published; opinion; left"], 0,
+    "repetition is why the paper was confident, and the last clause says what became of the checks",
+    "A claim repeated until it is treated as established is what gets printed as fact, and the correction is tucked away; the triple runs repeated, fact, buried.",
+    "'Rumour' and 'gossip' are what the paper would not print as fact, and 'printed' and 'left' describe placement without the concealment the sentence implies.")
+
+add("fb15-21",
+    "The room was ____ but ____, so it photographed well and nobody wanted to ____ in it.",
+    ["light; cramped; work", "cramped; light and airy; pay",
+     "airy; spacious; sit", "dim; draughty; stay"], 0,
+    "a camera records light and a body records space",
+    "Brightness registers in a photograph and a lack of space is felt by whoever has to stay, so the room is light and too small to work in; the triple runs light, cramped, work.",
+    "'Cramped' would not photograph well, and 'spacious' rooms leave nobody a reason to refuse.")
+
+add("fb15-22",
+    "The committee was ____ in its findings and ____ in its tone: it named the failures "
+    "plainly, apologised for none of them and left the chair ____.",
+    ["forthcoming; unsparing; exposed", "reticent; apologetic; protected",
+     "cautious; gentle; shielded", "guarded; contrite; covered"], 0,
+    "the colon gives candour in content and no softening in manner",
+    "Naming failures plainly and apologising for none leaves the person responsible with nothing in front of them; the triple runs forthcoming, unsparing, exposed.",
+    "'Apologetic', 'gentle' and 'contrite' are the softness the second clause denies, and 'protected' and 'shielded' are the opposite of what plain naming does.")
+
+add("fb15-23",
+    "The theory is ____ in its predictions and ____ in its assumptions, which is why it is "
+    "used constantly and ____ by everyone who uses it.",
+    ["precise; arbitrary; distrusted", "arbitrary; exact; trusted",
+     "generous; sweeping; praised", "loose; elegant and carefully argued; ignored"], 0,
+    "use and distrust have to be explained by different halves of the theory",
+    "Accuracy where it can be tested earns the use, and assumptions that were merely chosen explain the distrust; the triple runs precise, arbitrary, distrusted.",
+    "'Trusted' and 'praised' contradict the distrust, 'ignored' denies the constant use the sentence reports, and 'generous' and 'sweeping' name an assumption's breadth rather than the arbitrariness the clause is about.")
+
+add("fb15-24",
+    "The new recruits were ____ so rapidly that the manager could not ____ who was working on "
+    "what, and two of them were ____ to the same task for a month.",
+    ["hired; track; assigned", "trained; hire; sent",
+     "paid; count; moved", "screened; recall; promoted"], 0,
+    "'so rapidly that' makes the growth the reason oversight was lost",
+    "Hiring faster than the office can follow leaves the manager without a record and puts two people on one job; the triple runs hired, track, assigned.",
+    "'Promoted' and 'moved' describe later decisions rather than the duplication, and 'count' is about numbers rather than allocation.")
+
+add("fb15-25",
+    "The festival was ____ and its organisation ____, which is why it was well ____ and "
+    "widely criticised.",
+    ["popular; chaotic; attended", "chaotic; popular; reviewed",
+     "lavish; meticulous; funded", "modest; efficient; publicised"], 0,
+    "attendance and criticism attach to different aspects of the same event",
+    "An event that draws a crowd and is complained of must have appeal and poor management; the triple runs popular, chaotic, attended.",
+    "'Meticulous' and 'efficient' leave nothing to criticise, and 'reviewed' and 'funded' do not pair with criticism the way attendance pairs with draw.")
+
+# --- Set 16: the same constructions, second pass -----------------------------
+add("fb16-01",
+    "The translation is ____ with the argument and ____ with the jokes, which is why it is "
+    "set in philosophy seminars and ____ in the theatre.",
+    ["faithful; careless; unstageable", "careless; faithful; popular",
+     "scrupulous; boisterous; welcomed", "sloppy; witty; performed"], 0,
+    "the two settings divide the two halves of the original",
+    "Use in a seminar shows the argument came across and absence from the stage shows the humour did not; the triple runs faithful, careless, unstageable.",
+    "'Popular' and 'welcomed' contradict the theatre's neglect, and a translator who was 'witty' towards the jokes would have made the play stageable.")
+
+add("fb16-02",
+    "The foundations had been ____ so poorly that the wing had to be ____ within five years, "
+    "and the contractor was never ____.",
+    ["laid; rebuilt; prosecuted", "rebuilt; laid; paid",
+     "poured; extended; consulted", "inspected; sold; informed"], 0,
+    "bad foundations force replacement, and the last clause says what did not follow",
+    "A structure on failing foundations is taken down and made again, and no prosecution followed; the triple runs laid, rebuilt, prosecuted.",
+    "'Extended' and 'sold' do not follow from a structural failure, and 'paid' and 'consulted' are not what a failure invites.")
+
+add("fb16-03",
+    "The two essays reach ____ conclusions by ____ routes, which is why they are ____ side by "
+    "side in the same volume.",
+    ["similar; different; printed", "different; similar; banned",
+     "opposite; parallel; sold", "rival; separate; withdrawn"], 0,
+    "printing two pieces together is worth doing when the journeys differ",
+    "Two essays arriving at the same place by different roads are worth putting together, which is the printing; the triple runs similar, different, printed.",
+    "'Banned' and 'withdrawn' contradict the volume, and two parallel routes would make the second essay redundant.")
+
+add("fb16-04",
+    "The witness was ____ about the times and ____ about the faces, which is why the statement "
+    "was ____ in part.",
+    ["precise; vague; believed", "vague; precise; rejected",
+     "exact; reliable; recorded", "mistaken; alert; signed"], 0,
+    "belief in part requires one half of the statement to have held up",
+    "A statement accepted where it was firm and doubted where it was not means the times were exact and the faces were not; the triple runs precise, vague, believed.",
+    "'Rejected' denies the partial belief, and 'reliable' about the faces would leave nothing to doubt.")
+
+add("fb16-05",
+    "The garden is ____ rather than ____: it is planted to look after itself, needs ____ from "
+    "a gardener and is at its best in August.",
+    ["wild; formal; nothing", "formal; wild; attention",
+     "sparse; lush; water", "tidy; neglected; pruning"], 0,
+    "self-sufficiency is the test the colon sets",
+    "A garden that looks after itself has given up the formal arrangement and asks for no work; the triple runs wild, formal, nothing.",
+    "'Attention' and 'pruning' are what a self-sufficient garden does without, and 'formal' and 'tidy' describe exactly the arrangement the sentence rules out.")
+
+add("fb16-06",
+    "The study took one ____ of one group, which is why it is ____ rather than ____ and cannot "
+    "speak to how the group changed.",
+    ["snapshot; cross-sectional; longitudinal", "sample; longitudinal; cross-sectional",
+     "interview; qualitative; quantitative", "reading; controlled; observational"], 0,
+    "one moment of one group is what makes the design the first term",
+    "A single measurement cannot describe change, which makes it cross-sectional rather than the design that follows subjects over years; the triple runs snapshot, cross-sectional, longitudinal.",
+    "'Longitudinal' would mean repeated measurement, which one snapshot rules out, and 'controlled' concerns comparison groups rather than time.")
+
+add("fb16-07",
+    "The town is ____ in summer and ____ in winter, which is why the hotels ____ in October.",
+    ["crowded; deserted; close", "deserted; crowded; open",
+     "thriving; brisk; expand", "sleepy; cheerful; advertise"], 0,
+    "closing after the season follows from a peak and a trough",
+    "A town full in summer and empty in winter gives hotels a season and no reason to stay open; the triple runs crowded, deserted, close.",
+    "'Open' and 'expand' contradict the October closure, and 'brisk' describes a second busy season.")
+
+add("fb16-08",
+    "The scheme is ____ in principle and ____ in practice, which is why it is praised in "
+    "seminars, ____ in offices and never adopted.",
+    ["elegant; unwieldy; ignored", "unwieldy; workable; praised",
+     "simple; supple; copied", "clumsy; graceful; welcomed"], 0,
+    "praise in one setting and neglect in the other attach to different halves of the scheme",
+    "Admired in the abstract and unusable at work means the design is neat and the handling is not; the triple runs elegant, unwieldy, ignored.",
+    "'Praised' and 'welcomed' contradict the neglect, and a scheme that was 'workable' or 'supple' in practice would have been adopted.")
+
+add("fb16-09",
+    "The data were ____ and the analysis ____, so the paper was ____ at review and withdrawn a "
+    "year later.",
+    ["sound; flawed; accepted", "flawed; sound; rejected",
+     "solid; impeccable; praised", "shaky; careful; returned"], 0,
+    "acceptance followed by withdrawal means one half passed a check the other later failed",
+    "The data held up to the reviewers and the reasoning did not survive a second look; the triple runs sound, flawed, accepted.",
+    "'Rejected' and 'returned' name the wrong decision at review, and two sound halves would leave nothing to withdraw.")
+
+add("fb16-10",
+    "The speech was ____ but ____: it ran two hours, made a single point and was ____ in every "
+    "newspaper the next morning.",
+    ["long; thin; quoted", "thin; long; ignored", "brief; dense; praised", "polished; moving; reprinted"], 0,
+    "'but' measures length against substance, and the last clause says what the papers did",
+    "Two hours for one point is length without content, and a single quotable line is what the papers carried; the triple runs long, thin, quoted.",
+    "'Ignored' contradicts the newspapers, and 'dense' or 'moving' supply a second merit instead of a contrast.")
+
+add("fb16-11",
+    "The road had been ____ so badly that the repairs were ____ within a year and the contract "
+    "was ____.",
+    ["surfaced; needed; cancelled", "needed; surfaced; renewed",
+     "laid; completed; praised", "maintained; postponed; extended"], 0,
+    "'so badly that' makes the quality of the work the reason for what followed",
+    "Surfacing that fails quickly forces fresh repairs and ends the contract; the triple runs surfaced, needed, cancelled.",
+    "'Completed' and 'renewed' say the work held, and 'praised' contradicts a failure.")
+
+add("fb16-12",
+    "The river had been ____ so much upstream that the fields below were ____ every spring and "
+    "the farmers had ____ to another crop.",
+    ["diverted; flooded; switched", "flooded; diverted; returned",
+     "dredged; fertile; stuck", "straightened; dry; committed"], 0,
+    "a changed channel explains the water arriving where it did not before",
+    "Diversion puts water on land that used to be out of its reach, and repeated flooding drives a change of crop; the triple runs diverted, flooded, switched.",
+    "'Dry' and 'fertile' describe outcomes a diversion would not produce, and 'returned' and 'stuck' do not follow from flooding.")
+
+add("fb16-13",
+    "The evidence had been ____ so carelessly that the jury could not ____ it, and the "
+    "conviction was ____ on appeal.",
+    ["handled; credit; quashed", "credited; handled; upheld",
+     "presented; follow; recorded", "sealed; open; delayed"], 0,
+    "careless handling destroys the value of evidence, and the last clause is the legal consequence",
+    "Mishandled exhibits lose their standing, so the jury cannot rely on them and the verdict falls; the triple runs handled, credit, quashed.",
+    "'Upheld' and 'recorded' contradict the effect of mishandling, and 'delayed' names a postponement rather than a reversal.")
+
+add("fb16-14",
+    "The city had been ____ so fast that the drains could no longer ____ the flow, and the "
+    "streets were ____ after every storm.",
+    ["built up; carry; flooded", "carried; built; drained",
+     "rebuilt; block; cleaned", "drained; hold; dry"], 0,
+    "rapid construction is the cause of the drainage failing",
+    "More roofs and roads send more water into pipes laid for a smaller town, so the streets fill; the triple runs built up, carry, flooded.",
+    "'Cleaned' and 'dry' describe an outcome the failure denies, and 'block' names what a broken drain does rather than what the city did.")
+
+add("fb16-15",
+    "The clause had been ____ so narrowly that the courts ____ it three times and the "
+    "draftsman was ____ to try again.",
+    ["drafted; overturned; asked", "overturned; drafted; forbidden",
+     "phrased; upheld; paid", "published; ignored; invited"], 0,
+    "narrow drafting is the reason for repeated reversal, and the third fact follows from it",
+    "A provision drawn too tightly fails the cases it was meant to cover, so it is struck down and the drafter sent back; the triple runs drafted, overturned, asked.",
+    "'Upheld' would mean the clause survived, 'forbidden' would end the matter, and 'paid' is not a consequence of reversal.")
+
+add("fb16-16",
+    "The staff had been ____ so bluntly that several of them ____ within a month and the rest "
+    "began to ____ their own positions.",
+    ["informed; resigned; question", "resigned; informed; secure",
+     "consulted; stayed; hold", "flattered; complained; fill"], 0,
+    "the manner of the announcement is the cause of both what followed",
+    "News given without care drives people out and makes the survivors doubt their footing; the triple runs informed, resigned, question.",
+    "'Secure' and 'hold' contradict the unease, and 'complained' is weaker than the resignations the sentence reports.")
+
+add("fb16-17",
+    "The firm had been ____ so heavily that the auditors could not ____ the accounts and the "
+    "shares were ____ within a fortnight.",
+    ["leveraged; certify; suspended", "certified; leveraged; issued",
+     "audited; borrow; sold", "fined; publish; split"], 0,
+    "heavy borrowing is what stops an auditor signing off, and the market reacts next",
+    "A balance sheet carrying too much debt leaves the auditor unable to vouch for it, and trading stops; the triple runs leveraged, certify, suspended.",
+    "'Issued' and 'split' describe other corporate actions, and 'publish' is a step after certification rather than a substitute for it.")
+
+add("fb16-18",
+    "The terms had been ____ in such haste that the agreement ____ a class of claims and the "
+    "dispute was ____ to the courts.",
+    ["drafted; excluded; left", "excluded; drafted; referred",
+     "signed; covered; brought", "revised; included; settled"], 0,
+    "haste in drafting is the reason for the gap, and the gap explains where the dispute went",
+    "Rushed terms leave a category of claims outside the agreement, so the matter falls to litigation; the triple runs drafted, excluded, left.",
+    "'Covered' and 'included' deny the gap, and 'brought' and 'settled' describe the parties' choice rather than the effect of the omission.")
+
+add("fb16-19",
+    "The recipe had been ____ so many times that nobody could say which version was ____, and "
+    "two households still ____ about it.",
+    ["copied; original; argue", "original; copied; agree",
+     "translated; authentic; write", "altered; accurate; joke"], 0,
+    "copying destroys the distinction between an original and its descendants",
+    "After many copyings the first text cannot be identified, which is what leaves room for a dispute; the triple runs copied, original, argue.",
+    "'Agree' contradicts the ongoing argument, and 'authentic' and 'accurate' still leave the question of priority unanswered.")
+
+add("fb16-20",
+    "The dam had been ____ so long that silt had ____ a third of the reservoir and the "
+    "irrigation department was ____ water.",
+    ["neglected; filled; rationing", "filled; neglected; praised",
+     "repaired; reduced; paid", "measured; dredged; thanked"], 0,
+    "neglect is the cause, silting the effect, and the third clause the consequence",
+    "A dam left alone lets sediment build up behind it, which takes storage away and forces rationing; the triple runs neglected, filled, rationing.",
+    "'Reduced' does not follow from silting as the sentence describes it, and 'praised' and 'thanked' are the opposite of the response a shortage produces.")
+
+add("fb16-21",
+    "The rules had been ____ so loosely that nobody could say what was ____, and two "
+    "departments had ____ opposite answers to the same question.",
+    ["written; permitted; given", "permitted; written; received",
+     "enforced; expected; avoided", "translated; meant; requested"], 0,
+    "loose drafting is the cause of the uncertainty, and the third clause shows it in action",
+    "Imprecise rules leave the boundary unclear, which is how two offices answer one question differently; the triple runs written, permitted, given.",
+    "'Expected' is a different question from what is allowed, 'avoided' and 'requested' do not describe disagreement, and 'received' leaves the departments passive.")
+
+add("fb16-22",
+    "The scheme was ____ enough to be funded and ____ enough to fall apart under examination, "
+    "which is why it ____ for a year and then vanished.",
+    ["plausible; vague; survived", "vague; plausible; collapsed",
+     "credible; rigorous; prospered", "modest; concrete; waited"], 0,
+    "survival then collapse needs the qualities that make each stage possible",
+    "It had to look credible to win money and be loose enough to fail once looked at closely; the triple runs plausible, vague, survived.",
+    "'Collapsed' puts the failure first, which the time order forbids, and a 'rigorous' proposal would not have come apart.")
+
+add("fb16-23",
+    "The reviewer was ____ about the book and ____ about its author, which is why the publisher "
+    "____ the criticism and passed it to the editor.",
+    ["harsh; generous; accepted", "generous; harsh; rejected",
+     "scathing; scathing; suppressed", "lavish; rapturous; forwarded"], 0,
+    "the publisher's calm response shows one half of the notice was softened",
+    "Criticism a publisher can take quietly spares the person while attacking the work; the triple runs harsh, generous, accepted.",
+    "'Rejected' and 'suppressed' describe a different response, and 'rapturous' praise would not read as criticism at all.")
+
+add("fb16-24",
+    "The design is ____ rather than ____: every feature has a job, nothing is there to be "
+    "looked at, and the parts can be ____ without special tools.",
+    ["functional; decorative; replaced", "decorative; functional; displayed",
+     "modern; traditional; sold", "cheap; luxurious; hidden"], 0,
+    "work against ornament, and the last clause adds serviceability",
+    "A design in which each part works and none is ornamental, and which can be repaired in the field, is functional rather than decorative; the triple runs functional, decorative, replaced.",
+    "'Displayed' and 'hidden' do not follow from the absence of ornament, and 'cheap' and 'luxurious' name a price rather than a purpose.")
+
+add("fb16-25",
+    "The apology was ____ rather than ____: it named the harm, stopped short of naming who "
+    "caused it and offered ____ compensation.",
+    ["partial; full; no", "full; partial; generous",
+     "early; late; some", "written; spoken; verbal"], 0,
+    "the missing parts are what the colon lists",
+    "An apology that names the injury, declines to name the author and pays nothing covers part of what an apology should; the triple runs partial, full, no.",
+    "'Generous' and 'some' contradict the incompleteness, and 'early', 'late', 'written' and 'spoken' describe timing and medium rather than what was left out.")
+
+SETS = [
+    {'id': 'fill-blank-13', 'title': 'Three Blanks 13',
+     'subtitle': 'One who is \u2026 while one who is \u2026',
+     'note': 'Twenty-five three-blank items built on the construction the exam reuses most: a contrast between two characters in the first two blanks and a consequence in the third. Comma-separated, which is how the papers printed these up to 2021; the format the papers use now is in sets 15 and 16.',
+     'durationMin': 22,
+     'ids': ['fb13-%02d' % i for i in range(1, 26)]},
+    {'id': 'fill-blank-14', 'title': 'Three Blanks 14',
+     'subtitle': 'The \u2026 of X, in times of Y, is what causes Z',
+     'note': 'Twenty-five more on the paper\u2019s abstract construction, where the first blank names a property, the second the pressure acting on it and the third what follows. Getting two of the three words right is the usual way to lose the item.',
+     'durationMin': 22,
+     'ids': ['fb14-%02d' % i for i in range(1, 26)]},
+    {'id': 'fill-blank-15', 'title': 'Three Blanks 15',
+     'subtitle': 'The same construction, in the papers\u2019 later register',
+     'note': 'Twenty-five three-blank items in the format the exam has used since 2022, semicolon-separated, one word per blank in blank order. Where sets 13 and 14 work in maxims, these take the subject matter of the recent papers \u2014 a diagnosis, remote work, a supplement absorbed with fat, a philosopher\u2019s beehive \u2014 and settle each blank from the clause around it.',
+     'durationMin': 22,
+     'ids': ['fb15-%02d' % i for i in range(1, 26)]},
+    {'id': 'fill-blank-16', 'title': 'Three Blanks 16',
+     'subtitle': 'Three terms, three relations',
+     'note': 'Twenty-five more, where the third blank carries a fact the first two set up: what the contract did not lead to, what the market did next, what the survivors began to ask. Two words right is not enough, which is the standard the papers hold.',
+     'durationMin': 22,
+     'ids': ['fb16-%02d' % i for i in range(1, 26)]},
+]
 
 # Deal the keys round A-D once every set is written.
 model.balance(ITEMS)

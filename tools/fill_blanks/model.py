@@ -55,15 +55,12 @@ def check_item(item, shape):
         # The distractors must not be combinations of the same words. If option (a)
         # and option (b) share their first and second words, the item can be
         # answered by eliminating one slot rather than by reading the sentence.
-        if sum(len(o.split(',')) == 3 for o in opts) != 4:
-            problems.append('%s: not every option is a comma triple' % qid)
-        for slot in range(3):
-            col = [o.split(',')[slot].strip().lower() for o in opts]
-            if len(set(col)) != 4:
-                problems.append('%s: slot %d repeats a word (%s)'
-                                % (qid, slot + 1, ' / '.join(col)))
-            if any(not c for c in col):
-                problems.append('%s: empty slot %d' % (qid, slot + 1))
+        # Either separator is accepted; the recombination check below covers both.
+        triples = [o for o in opts if len(o.replace(',', ';').split(';')) == 3]
+        if len(triples) != 4:
+            problems.append('%s: not every option is a triple' % qid)
+        if len({';' in o for o in opts}) != 1:
+            problems.append('%s: options mix separators' % qid)
 
     if shape['mode'] == 'paragraph':
         # Indore's paragraph items average 79 words; the probe's floor is 60.
@@ -91,6 +88,8 @@ def check_item(item, shape):
                 if len(set(col)) != len(col):
                     problems.append('%s: option words are recombined in slot %d'
                                     % (qid, slot + 1))
+                if any(not c for c in col):
+                    problems.append('%s: empty slot %d' % (qid, slot + 1))
     return problems
 
 

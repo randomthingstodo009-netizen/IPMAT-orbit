@@ -123,21 +123,26 @@ setTimeout(() => {
       check(q.id + ': key in range', Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
       check(q.id + ': explanation present', (q.explanation || '').length > 120, String((q.explanation || '').length));
       check(q.id + ': names the signal', /Signal:/.test(q.explanation || ''));
+      // From 2022 every paper prints a multi-blank option semicolon-separated
+      // ("indistinguishable; reversible", ind23-va-76); the papers before that
+      // used a comma. Either is accepted, but a single item may not mix them.
+      const SEP = q.options.every((o) => o.includes(';')) ? ';' : ',';
       if (blanks === 2) {
-        const paired = q.options.filter((o) => o.includes(';')).length;
+        const paired = q.options.filter((o) => o.split(SEP).length === 2).length;
         check(q.id + ': every option supplies both halves', paired === 4, paired + ' of 4');
+        check(q.id + ': no empty slot inside a pair',
+          !q.options.some((o) => o.split(SEP).some((x) => !x.trim())));
       }
       if (blanks === 3) {
-        // The 2026 paper's Section E prints every option as a semicolon triple,
-        // one word per gap in order. An option with two or four parts is a
+        // One word per gap, in order. An option with two or four parts is a
         // different item shape wearing the label.
-        const triples = q.options.filter((o) => o.split(';').length === 3).length;
-        check(q.id + ': every option is a semicolon triple', triples === 4, triples + ' of 4');
-        const empty = q.options.some((o) => o.split(';').some((x) => !x.trim()));
+        const triples = q.options.filter((o) => o.split(SEP).length === 3).length;
+        check(q.id + ': every option is a triple', triples === 4, triples + ' of 4');
+        const empty = q.options.some((o) => o.split(SEP).some((x) => !x.trim()));
         check(q.id + ': no empty slot inside a triple', !empty);
         // a word repeated down a column lets a guesser fill one gap by itself
         for (let slot = 0; slot < 3; slot++) {
-          const col = q.options.map((o) => o.split(';')[slot].trim().toLowerCase());
+          const col = q.options.map((o) => o.split(SEP)[slot].trim().toLowerCase());
           check(q.id + ': slot ' + (slot + 1) + ' has four different words',
             new Set(col).size === 4, col.join(' / '));
         }
