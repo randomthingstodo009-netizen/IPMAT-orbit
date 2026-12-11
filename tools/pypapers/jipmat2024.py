@@ -715,18 +715,22 @@ LR = [
                      "Their speeds are in the ratio 8 : 10, so Radha covers 8/18 "
                      "of 630 = 280 m from Q: 90 to P, 180 to S, 270 to R, and "
                      "then 10 m along RQ. That is QR, 10 m from R."),
-    dict(id="jip24-lr-22", topic="Arrangements", void=True,
+    # The four views are transcribed from the paper's own figure and drawn by
+    # `src/figures.js` as `dice-views`, so the question is scored.
+    dict(id="jip24-lr-22", topic="Arrangements",
          prompt="A cube has six numbers marked 1, 2, 3, 4, 5 and 6 on its faces. "
                 "Four views of the cube are shown below. What is the number on "
                 "the face opposite to the face showing 4?",
          options=["1", "6", "3", "5"], answer=3,
-         explanation="All four views of the cube are pictures, and the source "
-                     "prints neither the numbers showing in each view nor any "
-                     "description of them. Which number is opposite 4 can only be "
-                     "read off those four drawings, so redrawing them here would "
-                     "be my drawing and the answer would be read off it rather "
-                     "than off the paper. It is shown with the paper's key and "
-                     "not scored."),
+         explanation="In a corner view the three numbers shown all touch each "
+                     "other. Take 2: the third view shows it with 3 and 5, the "
+                     "fourth with 1 and 4, so 2 touches 3, 5, 1 and 4 and the "
+                     "only face left for it is 6 -- 2 and 6 are opposite. The "
+                     "same reading for 1: it appears with 6 and 5 in the first "
+                     "view and with 2 and 4 in the fourth, so 1 touches 6, 5, 2 "
+                     "and 4, leaving 3 -- 1 and 3 are opposite. Two of the three "
+                     "pairs are now used, so the remaining faces 4 and 5 must be "
+                     "opposite each other."),
     dict(id="jip24-lr-23", topic="Puzzles", void=True,
          prompt="Find the number of triangles in the following figure.",
          options=["19", "17", "21", "23"], answer=2,

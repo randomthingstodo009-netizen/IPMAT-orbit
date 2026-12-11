@@ -1036,6 +1036,24 @@ ROHTAK_DICE_SPEC = {
 FIGURES_ROHTAK = {}
 FIGURES_ROHTAK["roh20-lr-04"] = _dice(ROHTAK_DICE_SPEC)
 
+# JIPMAT 2024 LR-22: four views of one die, transcribed from the paper's own
+# drawing: (6, 1, 5), (6, 5, 3), (2, 3, 5), (2, 1, 4). Read pairwise, 1 touches
+# 6, 5, 2 and 4, so 1 faces 3; 2 touches 3, 5, 1 and 4, so 2 faces 6; the four
+# pairs exhaust the die, leaving 4 facing 5 -- which is the keyed option, and the
+# same pairing the paper's solution states.
+DICE_2024_SPEC = {
+    "views": [
+        {"top": 6, "left": 1, "right": 5},
+        {"top": 6, "left": 5, "right": 3},
+        {"top": 2, "left": 3, "right": 5},
+        {"top": 2, "left": 1, "right": 4},
+    ],
+    "alt": ("Four views of the same die, each showing a top face and the two "
+            "faces meeting it: top 6 with 1 and 5; top 6 with 5 and 3; top 2 with "
+            "3 and 5; top 2 with 1 and 4."),
+    "caption": ("Four positions of the cube. In each, the three numbers shown "
+                "meet at one corner, so they are three faces that touch."),
+}
 # JIPMAT 2026 LR-09: three views of one die. Transcribed from the paper's own
 # drawing: (6, 1, 4), (5, 3, 6), (4, 1, 2). The face 6 shows up with 1 and 4 in
 # the first view and with 3 and 5 in the second, so it touches four of the five
@@ -1059,6 +1077,9 @@ FIGURES_2026["jip26-lr-20"] = {"kind": "region-diagram",
                                "caption": SPORTS_2026_SPEC["caption"]}
 
 FIGURES_2024 = {}
+# JIPMAT 2024 LR-22's four views of one die.
+FIGURES_2024["jip24-lr-22"] = _dice(DICE_2024_SPEC)
+
 for _qid in ("jip24-lr-18", "jip24-lr-19", "jip24-lr-20"):
     FIGURES_2024[_qid] = _table(FAMILY_SPEC)
 for _qid in ("jip24-lr-27", "jip24-lr-28"):

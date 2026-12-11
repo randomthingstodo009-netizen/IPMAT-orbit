@@ -193,6 +193,8 @@ def main() -> int:
     # the question asks which number sits in one of them. It shipped unscored
     # because the numbers live only in the printed picture.
     expected |= {"jip24-lr-26"}
+    # JIPMAT 2024's four views of one die, behind LR-22.
+    expected |= {"jip24-lr-22"}
     # JIPMAT 2025's faculty table, printed in full and read by two questions.
     expected |= {"jip25-lr-32", "jip25-lr-33"}
     # JIPMAT 2025 prints two exhibits over five questions: the students-appeared
@@ -1114,10 +1116,11 @@ def main() -> int:
     print("\n9. The JIPMAT 2024 figures agree with their own keys")
     j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}
     check(sorted(j24) == ["jip24-lr-05", "jip24-lr-18", "jip24-lr-19",
-                          "jip24-lr-20", "jip24-lr-25", "jip24-lr-26",
-                          "jip24-lr-27", "jip24-lr-28", "jip24-lr-30",
-                          "jip24-va-29", "jip24-va-31", "jip24-va-33"],
-          "the 2024 paper carries the twelve exhibits it prints",
+                          "jip24-lr-20", "jip24-lr-22", "jip24-lr-25",
+                          "jip24-lr-26", "jip24-lr-27", "jip24-lr-28",
+                          "jip24-lr-30", "jip24-va-29", "jip24-va-31",
+                          "jip24-va-33"],
+          "the 2024 paper carries the thirteen exhibits it prints",
           ", ".join(sorted(j24)))
     shapes24 = {}
     for qid, figs in j24.items():
@@ -1329,7 +1332,9 @@ def main() -> int:
     # LR-26 used to be in this list: its diagram's numbers lived only in the
     # printed picture. They have since been transcribed and drawn, so the
     # question is scored and is checked with the other region diagrams instead.
-    for qid in ("jip24-lr-12", "jip24-lr-22", "jip24-lr-23"):
+    # LR-22 has left this list: its four views have since been transcribed and
+    # drawn, so it is scored and checked with the other dice above.
+    for qid in ("jip24-lr-12", "jip24-lr-23"):
         check(qid not in figures,
               f"{qid}: a question void for want of a figure is not given a "
               "figure it cannot honestly have")
