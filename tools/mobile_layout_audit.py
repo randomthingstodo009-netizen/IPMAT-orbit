@@ -722,6 +722,33 @@ def main():
             else:
                 print(f"  [{width}px] ask panel {name} sits above the spotlight: z-index = {got[1]}")
 
+    # The landing ask panel's copy must be able to use the width it is given.
+    # The panel is one column on a phone, and a fixed-width child is what makes a
+    # heading run under the right edge and a sentence get cut off mid-phrase --
+    # which is what the screenshot showed.
+    print("\nLanding ask panel copy (412px and 360px)")
+    for width in (PHONE, SMALL_PHONE):
+        rules_a = parse_rules(CSS_PATH.read_text(), width)
+        panel_anc = [({"ask-section"}, {"data-spotlight": ""})]
+        got = winner(rules_a, {"ask-copy"}, "div", "min-width", panel_anc)
+        if got is None or got[1] not in ("0", "0px"):
+            problems.append(
+                f"[{width}px] ask panel copy: min-width = "
+                f"{got[1] if got else 'unset'!r}, expected 0 so a grid column can "
+                "shrink below its content")
+        else:
+            print(f"  [{width}px] ask panel copy may shrink to its column: min-width = {got[1]}")
+        got = winner(rules_a, {"ask-section"}, "section", "grid-template-columns", panel_anc)
+        # `1fr` and `minmax(0,1fr)` are both fine: in a one-column grid a long
+        # word can only widen the panel if the column's minimum is `auto`, which
+        # is what the multi-column form had.
+        if got is None or "minmax" not in got[1] and "1fr" != got[1].strip():
+            problems.append(
+                f"[{width}px] ask panel: grid-template-columns = "
+                f"{got[1] if got else 'unset'!r}, expected a single column")
+        else:
+            print(f"  [{width}px] ask panel is one column that cannot overflow: {got[1]}")
+
     # The laptop review screen must keep its palette column: the phone rules
     # are all inside media queries or pinned selectors, so nothing leaks.
     print("\nReview (1440px)")
