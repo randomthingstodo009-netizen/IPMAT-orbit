@@ -54,3 +54,8 @@ secrets.json
 
 # Screenshots written by tools/mobile_screens.py
 tmp/screens/
+
+# Dependencies are installed per job, never committed. CI runs
+# `npm install --no-save jsdom jsqr esbuild`, so the tree is rebuilt from the
+# registry on every run and a committed copy could only go stale.
+node_modules/
