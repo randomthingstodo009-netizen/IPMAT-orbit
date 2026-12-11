@@ -64,6 +64,14 @@ def caselets(bank):
     return out, prose
 
 
+def _tags(item):
+    """The item's tags as one lower-case string; a tag list may also be a string."""
+    tags = item.get("tags") or ""
+    if isinstance(tags, str):
+        return tags.lower()
+    return " ".join(str(t).lower() for t in tags)
+
+
 def _figs(item):
     f = item.get("figures")
     if isinstance(f, list):
@@ -199,6 +207,37 @@ def run():
             failures.append("the prose caselets listed in figure_render_probe.js do "
                             "not match extract.NOT_A_TABLE: "
                             f"{sorted(listed ^ set(extract.NOT_A_TABLE))}")
+
+    # A caselet is filed under whatever its questions test -- the production
+    # line under "Percentages", the crop yields under "Averages" -- so a check
+    # that starts from the topic never sees it. What makes a passage a caselet
+    # is that a real paper would set it with a table or a chart, so the test is
+    # whether its own questions call it Data Interpretation. Two such caselets
+    # shipped with no exhibit at all inside two papers while this was missing.
+    print("\n2. A passage whose questions call themselves Data Interpretation")
+    tagged, untagged = 0, []
+    by_passage = {}
+    for qid, item in bank.items():
+        text = (item.get("passage") or "").strip()
+        if not text or item.get("void"):
+            continue
+        if re.search(r"statement\s*(1|2)\s*alone", text, re.I):
+            continue
+        by_passage.setdefault(text, []).append(qid)
+    for text, qids in sorted(by_passage.items(), key=lambda kv: sorted(kv[1])[0]):
+        qids = sorted(qids)
+        head = qids[0]
+        if head in extract.NOT_A_TABLE or text in prose:
+            continue
+        if not any("data interpretation" in _tags(bank[q]) for q in qids):
+            continue
+        tagged += 1
+        if not any(_figs(bank[q]) for q in qids):
+            untagged.append(head)
+    for head in untagged:
+        failures.append(f"{head}: a data caselet ships with no exhibit")
+    print(f"   {tagged} caselet(s) tagged Data Interpretation, "
+          f"{tagged - len(untagged)} with an exhibit")
 
     for f in failures:
         print(f"  FAIL {f}")

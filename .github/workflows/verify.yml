@@ -424,6 +424,16 @@ jobs:
       - name: The committed bank already has its caselet tables drawn
         run: python3 tools/di_tables/apply.py --check
 
+      # The exhibits that cannot be derived from a passage -- a pie chart and
+      # the counts behind it, a bar chart over two years -- are stated by hand
+      # in tools/di_tables/exhibits.py and written in by that script. A rebuild
+      # of any shelf wipes them, so the committed bank has to be in the written
+      # state before it ships, and every one of them has to survive its checks:
+      # nothing drawn that the caselet does not state, and no exhibit printing
+      # the same data as its neighbour.
+      - name: The committed bank is set with its caselet exhibits
+        run: python3 tools/di_tables/exhibits.py --check
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts
