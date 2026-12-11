@@ -25,10 +25,11 @@ What the paper prints as a picture, and what is done about it:
   * The six matching lists (Q05 and Q29 of the reasoning section, Q29, Q31 and
     Q33 of this one) are drawn as the two columns the question is asked to pair.
 
-Four questions are shown and not scored, each because the source prints the
+Three questions are shown and not scored, each because the source prints the
 thing it asks about as a picture and never as words: LR-12 (four number-series
-figures), LR-22 (four views of a cube), LR-23 (a subdivided triangle to count)
-and LR-26 (a set diagram with a number in each region). Each says so on itself.
+figures), LR-22 (four views of a cube) and LR-23 (a subdivided triangle to
+count). Each says so on itself. LR-26's set diagram IS drawn here, as the
+numbered regions the paper prints, so that question is scored.
 
 Two keys are the paper's own where the sources disagree: LR-06, where one
 reproduction prints 'both conclusions follow' and two print 'neither', and
@@ -64,12 +65,12 @@ PAPER = {
         "here: the family-expenditure table, the book-production pie chart, the "
         "railway traffic table, the GDP-growth table and the four matching "
         "lists, each above the questions that read it.",
-        "FOUR QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "THREE QUESTIONS ARE NOT SCORED, and each says why on the question: "
         "LR-12 is four number-series figures the source never describes, LR-22 "
-        "is four views of a cube printed only as pictures, LR-23 is a "
-        "subdivided triangle the count depends on, and LR-26 is a set diagram "
-        "whose numbers live only in the image. The total is out of 384 rather "
-        "than 400.",
+        "is four views of a cube printed only as pictures, and LR-23 is a "
+        "subdivided triangle the count depends on. LR-26's set diagram is drawn "
+        "here with its numbers, so it is scored like the rest. The total is out "
+        "of 388 rather than 400.",
         "JIPMAT is conducted by NTA and its papers are published, so this is the "
         "real paper rather than a reconstruction of its pattern.",
     ],
@@ -752,17 +753,21 @@ LR = [
                      "the expenditure means receipts of 5800 × 1.1 = 6380. The "
                      "receipts actually booked in 2016 were 6400, so the paper's "
                      "point is how close the year came to a tenth of a margin."),
-    dict(id="jip24-lr-26", topic="Venn Diagram", void=True,
+    dict(id="jip24-lr-26", topic="Venn Diagram",
          prompt="Study the diagram given below and find the number which "
                 "represents the uneducated women who have a government job as "
                 "well as a job in the private sector.",
          options=["9", "6", "12", "4"], answer=0,
-         explanation="The diagram is a picture of overlapping sets — women, "
-                     "educated, government service and private sector — with a "
-                     "number written in each region. Those numbers are in the "
-                     "image and nowhere in the source's text, so no region can be "
-                     "identified without redrawing a diagram nobody printed. It "
-                     "is shown with the paper's key and not scored."),
+         explanation="Read the region off the outlines, one condition at a time. "
+                     "Women is the square, so the number must be inside it. "
+                     "Uneducated means outside the circle. A government job is "
+                     "inside the triangle, and a job in the private sector is "
+                     "inside the rectangle. The only region inside the square, "
+                     "the triangle and the rectangle and outside the circle holds "
+                     "9, which is the paper's key. The other options each sit in "
+                     "a region that fails one of those four conditions: 6 is "
+                     "inside the circle as well, 12 is outside the square, and 4 "
+                     "is outside the private sector."),
     dict(id="jip24-lr-27", topic="Pie Chart",
          prompt="The central angle corresponding to the sector on 'Printing "
                 "cost' is more than that of 'Advertisement charges' by",

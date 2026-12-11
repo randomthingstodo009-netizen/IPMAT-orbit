@@ -65,7 +65,7 @@ setTimeout(() => {
       const svg = node.querySelector('svg');
       const table = node.querySelector('table');
       const drawing = ['pie-chart', 'bar-chart', 'number-ring', 'circle-construction',
-                       'venn-sets', 'polynomial-graph'].includes(f.kind);
+                       'venn-sets', 'polynomial-graph', 'region-diagram'].includes(f.kind);
       check(drawing ? !!svg : !!table,
         qid + ': a ' + f.kind + (drawing ? ' is drawn as SVG' : ' is a real table'));
       if (svg) {
@@ -211,6 +211,53 @@ setTimeout(() => {
         j25.spec.series[1].label === 'Qualified',
     'the 2025 chart is the appeared/qualified pair of bars the paper prints',
     (j25.spec.series || []).map(s => s.label).join(', '));
+
+  // A DI caselet's data is on the page or it is not. The runner used to print a
+  // caselet whose grid was still a paragraph, and nothing in this probe asked
+  // whether a question that needs a table has one. It asks now: the exhibit
+  // kinds are the ones the renderer draws, so a caselet with prose where its
+  // grid should be is a failure here as well as in the Python gate.
+  console.log('\n7. Every data caselet carries an exhibit');
+  const EXHIBIT = ['data-table', 'pie-chart', 'bar-chart', 'venn-sets', 'region-diagram'];
+  const DATA_TOPIC = /^(data interpretation|tabular data|data sufficiency)/i;
+  let caseletQuestions = 0;
+  const missing = [];
+  const byPassage = new Map();
+  Object.keys(bank).forEach(qid => {
+    const q = bank[qid];
+    if (!DATA_TOPIC.test(String(q.topic || ''))) return;
+    const text = String(q.passage || '').trim();
+    if (!text) return;
+    if (!byPassage.has(text)) byPassage.set(text, []);
+    byPassage.get(text).push(qid);
+  });
+  // The caselets that are deliberately prose, by id with the reason -- the same
+  // list `tools/di_tables/extract.py` keeps, and `gate.py` fails if the two
+  // drift apart. Nothing is waved through by a wildcard.
+  const PROSE = ['ind24-mc-41',                      // the election grid is the puzzle
+                 'ind25-sa-02',                      // the expedition grid is the puzzle
+                 'di-dbe-3-1',                       // parameters, not a grid
+                 'di-koz-4-1'];                      // six metrics, six units
+  const proseText = new Set();
+  Object.keys(bank).forEach(qid => {
+    if (PROSE.includes(qid)) proseText.add(String(bank[qid].passage || '').trim());
+  });
+  byPassage.forEach((qids, text) => {
+    // The data-sufficiency rubric is a question format, not a caselet.
+    if (/statement\s*(1|2)\s*alone/i.test(text)) return;
+    if (proseText.has(text)) return;
+    caseletQuestions += qids.length;
+    qids.forEach(qid => {
+      const list = Array.isArray(bank[qid].figures) ? bank[qid].figures
+        : (bank[qid].figures ? [bank[qid].figures] : []);
+      if (!list.some(f => f && EXHIBIT.includes(f.kind))) missing.push(qid);
+    });
+  });
+  check(caseletQuestions > 0, 'the bank carries data caselets to check',
+    String(caseletQuestions));
+  check(missing.length === 0,
+    'no data caselet is shown without its table or chart',
+    missing.slice(0, 8).join(', ') + (missing.length > 8 ? ' ...' : ''));
 
   console.log('');
   if (fail.length) { console.log(fail.length + ' CHECK(S) FAILED'); process.exit(1); }

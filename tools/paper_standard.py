@@ -227,6 +227,21 @@ def audit(data):
                     groups[p].append(q)
             for passage, members in groups.items():
                 named = set(re.findall(r"\b[A-Z]\b", passage))
+                # A caselet's data is drawn as a figure, and the grid has left the
+                # passage: the student reading the question sees the table, so the
+                # table is part of what "the shared stem introduces". Reading the
+                # passage alone reported a student "B" as never introduced while
+                # B was the first row of the table on the screen.
+                for member in members:
+                    figs = bank[member].get("figures") or []
+                    figs = figs if isinstance(figs, list) else [figs]
+                    for f in figs:
+                        spec = f.get("spec") or {}
+                        named |= set(re.findall(r"\b[A-Z]\b", " ".join(
+                            str(c) for c in spec.get("columns") or [])))
+                        for row in spec.get("rows") or []:
+                            named |= set(re.findall(r"\b[A-Z]\b", " ".join(
+                                str(c) for c in row)))
                 for q in members:
                     prompt = bank[q].get("prompt") or ""
                     # Only a sentence-initial capital or a bare pronoun is

@@ -409,6 +409,21 @@ jobs:
       - name: Every figure renders, and says what its numbers say
         run: node tools/figure_render_probe.js
 
+      # The DI shelves: every caselet whose data is a grid has to SHOW that
+      # grid. Three ways this went wrong and shipped green -- a caselet's table
+      # left as pipe-delimited prose, a stem that said "the table is printed
+      # with the questions" and printed nothing, and a grid that contradicted
+      # the caselet's own rules so its five keys had no solution.
+      - name: Every data caselet shows its table, and its keys re-derive
+        run: python3 tools/di_tables/gate.py
+
+      # The writer that moves a grid out of a passage and into a figure runs
+      # after every rebuild of the bank. If the committed bank is not already in
+      # that state, the site is shipping a caselet whose data is a paragraph --
+      # so the build fails here rather than shipping it.
+      - name: The committed bank already has its caselet tables drawn
+        run: python3 tools/di_tables/apply.py --check
+
       # The DI papers were rebuilt against the 2026 paper: three caselets of six
       # questions, all MCQ, and the old 12-question shelf retired. The verifier
       # re-parses each printed table and re-derives every key; the probe asserts

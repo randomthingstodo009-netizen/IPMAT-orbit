@@ -1722,7 +1722,7 @@ window.initOrbitMocks = function (deps) {
     return true;
   }
 
-  function renderPassage(passageText, container, isReview, kind) {
+  function renderPassage(passageText, container, isReview, kind, dataCaselet) {
     const head = h('div', 'mx-passage-header');
     const headLeft = h('div', 'mx-passage-head-left');
     // A data-interpretation caselet is shown through the same panel as a
@@ -1762,13 +1762,18 @@ window.initOrbitMocks = function (deps) {
     head.append(headLeft, headRight);
     container.append(head);
 
+    // A caselet's data is drawn as a table (see appendFigures); what is left in
+    // the text is the prose that introduces it and the notes under it. Those are
+    // not paragraphs of a passage, so they carry no ¶ number -- numbering them
+    // made a two-line caselet look like a three-paragraph essay.
     const paras = (passageText || '').split(/\n\s*\n/).filter(p => p.trim());
+    const numbered = !dataCaselet;
     paras.forEach((pText, idx) => {
       const block = h('div', 'mx-passage-block');
-      const num = h('span', 'mx-passage-para-num', `¶ ${idx + 1}`);
+      if (numbered) block.append(h('span', 'mx-passage-para-num', `¶ ${idx + 1}`));
       const text = h('p', 'mx-passage-para-text', pText.trim());
       text.style.fontSize = passageFontSize + 'px';
-      block.append(num, text);
+      block.append(text);
       container.append(block);
     });
   }
@@ -2068,7 +2073,8 @@ window.initOrbitMocks = function (deps) {
     const area = h('div', 'mx-question-area' + (item.q.passage ? ' with-passage' : ''));
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
-      renderPassage(item.q.passage, pass, false, isDataPassage(item.q) ? 'data' : 'text');
+      const dataCaselet = isDataPassage(item.q);
+      renderPassage(item.q.passage, pass, false, dataCaselet ? 'data' : 'text', dataCaselet);
       // A caselet's chart is read with the caselet, not with the question: on a
       // wide screen the two panes sit side by side and the student needs both
       // at once, and inside the panel the chart inherits the panel's zoom and

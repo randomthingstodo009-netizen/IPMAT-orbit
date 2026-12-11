@@ -200,16 +200,25 @@ FIXES = {
     # ================================================================== #
     # Caselet arithmetic: keys and options corrected against the passage.
     # ================================================================== #
+    # The arithmetic here is ₹280 million of saving, and a crore is ten million,
+    # so the answer is ₹28 crore. The item shipped with options a tenth of that
+    # (₹2.4 / ₹2.8 / ₹3.2 / ₹3.6 crore) and a "trap" that called ₹28 crore the
+    # error, which made every option wrong and taught the conversion backwards.
+    # The distractors are kept in proportion, one place up.
     "iimb2-qa-05": {
+        "options": ["₹24 crore", "₹28 crore", "₹32 crore", "₹36 crore"],
+        "answer": 1,
         "explanation": EXPL.format(
-            concept="Convert GWh to kWh, price both the old and the new mix, and subtract.",
+            concept="Convert GWh to kWh, price both the old and the new mix, and subtract. "
+                    "Then report the answer in the unit the question asks for.",
             steps=(
                 "Coal in Q3 is 160 GWh = 160 × 10⁶ kWh at ₹4.50, i.e. ₹720 million. "
                 "The replacement is 80 GWh of solar at ₹2.50 (₹200 million) plus 80 GWh of wind at ₹3.00 (₹240 million), "
-                "a total of ₹440 million. Savings = 720 − 440 = ₹280 million = ₹2.8 crore."
+                "a total of ₹440 million. Savings = 720 − 440 = ₹280 million. "
+                "One crore is ten million, so ₹280 million = ₹280/10 = ₹28 crore."
             ),
-            shortcut="160 × 4.5 − 80 × 5.5 = 720 − 440 = 280 (in ₹ million).",
-            trap="Reporting 280 as ₹28 crore by skipping the million-to-crore step.",
+            shortcut="160 × 4.5 − 80 × 5.5 = 720 − 440 = 280 in ₹ million, then divide by 10 for crore.",
+            trap="Reading ₹280 million as ₹2.8 crore: a crore is 10 million, not 100 million.",
         ),
     },
     "iimb2-qa-06": {
@@ -1015,20 +1024,16 @@ FIXES = {
 
     "ind2-mcq-26": {
         "explanation": EXPL.format(
-            concept="Reconstruct the six results from the points table, then use the goal tallies to pin the scoreline.",
+            concept="Usable units are what was received minus what was lost, and "
+                    "the question asks which row leaves the most.",
             steps=(
-                "A has 7 points from 2 wins and 1 draw, and D has 2 points from 2 draws and 1 loss. "
-                "Since A drew with D, D's other draw must be with B (C has no draws), so A beat B and C, B drew with D, "
-                "B beat C, and C beat D. "
-                "A conceded exactly 1 goal in three matches and beat B and C; D scored exactly 2 goals in three matches "
-                "and lost to C. "
-                "If A vs D had been 0–0 then D's two goals would have to come entirely against B, making B–D 2–2; "
-                "but then D's goals against B are 2, leaving none for A, and A would have conceded its single goal against B or C, "
-                "which contradicts D's tally of 2. "
-                "D's two goals split as 1 against A and 1 against B, so A vs D finished 1–1 and B vs D finished 1–1."
+                "J: 200 − 10 = 190. K: 150 − 6 = 144. L: 175 − 14 = 161. "
+                "M: 120 − 5 = 115. The largest is J's 190."
             ),
-            shortcut="A conceded exactly one goal in the whole tournament and the only drawn match it played was against D.",
-            trap="Assuming a draw must be goalless and answering 0–0.",
+            shortcut="Only J breaks 150 usable units, so nothing else needs "
+                     "checking once J is done.",
+            trap="Losing 10 kg of 200 leaves more than losing 6 kg of 150; the "
+                 "loss has to be taken off its own row, not compared across rows.",
         ),
     },
 

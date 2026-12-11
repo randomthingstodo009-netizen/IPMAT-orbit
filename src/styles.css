@@ -648,6 +648,9 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
 .orbit-figure-exhibit .orbit-figure-caption{font-style:normal}
 /* The tables the paper prints. Ruled and right-aligned the way a printed table
    is, so a row of figures can be read down a column. */
+.orbit-figure-tablebox{max-height:22rem;overflow:auto;border:.0625rem solid #e2e8d6;border-radius:.5rem}
+.orbit-figure-tablebox .orbit-figure-table{border-collapse:separate;border-spacing:0}
+.orbit-figure-tablebox thead th{position:sticky;top:0;z-index:1}
 .orbit-figure-table{border-collapse:collapse;font-size:.75rem;line-height:1.5;color:#3f4d38;width:100%}
 .orbit-figure-table th,.orbit-figure-table td{border:.0625rem solid #d8e0cc;padding:.3125rem .5rem;text-align:right}
 .orbit-figure-table th{background:#f2f6ec;font-weight:700;color:#3f5236;white-space:nowrap}

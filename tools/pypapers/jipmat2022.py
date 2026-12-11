@@ -93,22 +93,32 @@ PAPER = {
 # Shared stems. TI is the expenditure table, RESULT the partial grade table and
 # SHADES the light/dark ball table; each answer is computable from these numbers
 # alone, so the block survives without its original chart.
+# The paper prints these three as a table, a partly-blank table and a pie chart
+# beside the questions, and `tools/pypapers/figures.py` draws them (EXPENDITURE,
+# RESULTS, BALLS). The passages used to say "the table is printed with the
+# questions" and print nothing, so the stem promised a table that was not on the
+# screen; they now point at the exhibit on the page, which is where it is.
 TI = (
     "The following expenditure was incurred by a company under different "
-    "heads, in lakhs of rupees. The table is printed with the questions."
+    "heads, in lakhs of rupees. The table is shown below."
 )
 RESULT = (
-    "A teacher has partial data of the student result, printed in the table "
-    "with the questions.\n\n"
+    "A teacher has partial data of the student results. The table is shown "
+    "below, and the blanks in it are what the questions fill.\n\n"
     "The other information available is:\n"
     "1. Half the students have grade A and B.\n"
     "2. 50% of the students are girls.\n"
     "3. One fourth of boys have grade C."
 )
+ACTIVITIES = (
+    "The pie chart below gives the percentage-wise participation of the 40 "
+    "students of a class in five activities. Every student took part in exactly "
+    "one activity."
+)
 SHADES = (
     "In a box there are 1000 balls in six colours, and each colour comes in a "
-    "light and a dark shade. The pie chart and the ratio of each colour's two "
-    "shades are printed with the questions."
+    "light and a dark shade. The pie chart of the colours, and the ratio of the "
+    "two shades of each colour, are shown below."
 )
 PASSAGE_CIV = (
     "Man's growth from barbarism into civilization is supposed to be the theme "
@@ -623,14 +633,14 @@ LR = [
                      "Inside a term the letters climb by 2, 1, 2, so C E F H "
                      "repeats its shape from O as O Q R T."),
     # --- activities chart: 19-21, drawn from the printed slices --- #
-    dict(id="jip22-lr-19", topic="Pie Chart",
+    dict(id="jip22-lr-19", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students participated in mask-making and "
                 "paper-quilling activity?",
          options=["14", "12", "16", "10"], answer=0,
          explanation="Mask making is 15% of the 40 students and paper quilling "
                      "20%, so together they are 35%. Of 40 students, 35% is "
                      "40 × 35/100 = 14."),
-    dict(id="jip22-lr-20", topic="Pie Chart",
+    dict(id="jip22-lr-20", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students did not participate in toy-making activity?",
          options=["16", "28", "10", "20"], answer=1, void=True,
          explanation="The chart is printed and the arithmetic is clean: toy "
@@ -640,7 +650,7 @@ LR = [
                      "&ldquo;Cancelled&rdquo; because the total marks of the exam "
                      "were revised, so it is shown with its chart and its "
                      "working but not scored."),
-    dict(id="jip22-lr-21", topic="Pie Chart",
+    dict(id="jip22-lr-21", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students participated in flower-making activity?",
          options=["12", "10", "16", "20"], answer=1,
          explanation="Flower making is 25% of the 40 students, which is 40 × "
