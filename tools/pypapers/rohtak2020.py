@@ -46,14 +46,19 @@ PAPER = {
         "120 minutes with no sectional lock, so use this for question style "
         "rather than for timing practice.",
         "+4 correct, −1 wrong on every section; no question carried partial marks.",
-        "THREE QUESTIONS ARE VOID and are marked as such on the screen, each "
-        "with the reason in its explanation. QA-06's data cannot fix the answer: "
-        "it asks for a time margin but gives only one speed. QA-09 offers no "
-        "option that any reading of the question produces. LR-04 asks about a "
-        "picture of four dice, and the dice pictured cannot be relied on. All "
-        "three are kept so the "
-        "paper is complete, and all are scored 0 for everyone and excluded from "
-        "the total, which is out of 228 rather than 240.",
+        "ONE QUESTION IS VOID and is marked as such on the screen, with the "
+        "reason in its explanation: QA-06's data cannot fix the answer, because "
+        "it asks for a time margin but gives only one speed, and IIM Rohtak "
+        "cancelled it for that reason. It is kept so the paper is complete, is "
+        "scored 0 for everyone and is excluded from the total, which is out of "
+        "236 rather than 240.",
+        "Two that used to be void beside it are scored now. LR-04's four dice "
+        "are transcribed from the picture and drawn, and the visible faces fix "
+        "each die's opposite face, so the three top faces it asks about are 2, 2 "
+        "and 4. QA-09 was void because a reading of 'any number of them' as a "
+        "choice of colours gives 63 and matches no option -- but a signpost is an "
+        "ordered stack, so it is 6P1 + 6P2 + ... + 6P6 = 1956, which is option 4 "
+        "and the key.",
         "Section timings shown add up to the paper's 120 minutes, but the 2020 "
         "paper had no sectional lock either. The split is a guide to how long to "
         "spend, not a rule the clock enforces.",
@@ -197,9 +202,9 @@ QA = [
             "other two ran.\n"
             "With two unknowns and one relation, the time margin cannot be found "
             "from what is given.\n\n"
-            "Note: IIM Rohtak dropped this question because its data is "
-            "insufficient. The key shown is the one the source records for it; "
-            "treat the item as void when you score the paper yourself."
+            "IIM Rohtak cancelled this question for exactly this reason -- no "
+            "option can be reached from the data -- so it is not scored. The "
+            "option shown is the one the source records for it."
         ),
     ),
     dict(
@@ -244,9 +249,14 @@ QA = [
             "Together 10 + 15 = 25."
         ),
     ),
+    # A signpost is a stack of one or more symbols, and the order they are
+    # stacked in is part of the signpost -- so it is arrangements, not subsets:
+    # 6P1 + 6P2 + ... + 6P6 = 6 + 30 + 120 + 360 + 720 + 720 = 1956, the paper's
+    # key. This question carried a void flag for a reading of "any number of
+    # them" as a choice of colours, which gives 63 and matches nothing; that
+    # reading was wrong, and the paper's own solution does the sum above.
     dict(
         id="roh20-qa-09",
-        void=True,
         topic="Permutation & Combination",
         difficulty="Easy",
         prompt=(
@@ -255,14 +265,18 @@ QA = [
         ),
         options=["1988", "1976", "1966", "1956"],
         answer=3,
-        shortcut="Each colour is used or it is not; order is not asked for.",
+        shortcut="A signpost is an ordered stack, so it is permutations of 1 to "
+                 "6 symbols, not subsets.",
         explanation=(
-            "Read as a choice of colours, each of the six is either used or not, "
-            "giving 2⁶ = 64 combinations, or 63 once the empty one is excluded.\n\n"
-            "Note: no option is anywhere near 63, and no reading of 'any number "
-            "of them' — 6⁶, or an ordered arrangement of up to six — lands on any "
-            "of the four either. The key is reproduced as the source records it "
-            "(1956); treat this item as void when scoring yourself."
+            "A signpost holds one or more of the six symbols, stacked top to "
+            "bottom, and the order matters -- a red-over-blue signpost is not a "
+            "blue-over-red one. So count the arrangements of each length.\n"
+            "One symbol: 6P1 = 6. Two: 6P2 = 30. Three: 6P3 = 120. Four: 6P4 = "
+            "360. Five: 6P5 = 720. Six: 6P6 = 720.\n"
+            "Total = 6 + 30 + 120 + 360 + 720 + 720 = 1956, which is the key.\n"
+            "Reading the question as a bare choice of colours would give 2⁶ − 1 "
+            "= 63, but a choice of colours is not a signpost: it has no order, "
+            "and no two of the options are near it."
         ),
     ),
     dict(
