@@ -79,24 +79,28 @@ PAPER = {
         "section is complete at 40. Nothing has been invented to fill a gap.",
         "What is missing, and why. Eight of the forty QA items were never in "
         "the source at all, and the paper's last QA item is a clock question the "
-        "source cut off mid-sentence. In Logical Reasoning, two items are picture "
-        "questions and six the source does not carry. Every one of the nine is a "
-        "question that cannot be printed as it was set, so it is left out rather "
-        "than reconstructed by eye.",
-        "Two sets that were listed as missing are now here in full, both found "
-        "in 2IIM's reproduction of the 2019 paper. The boat-and-stream set "
-        "(QA-01 to QA-05) brings its two pie charts and its stream table; one "
-        "of its five is a question the paper itself dropped and is shown but not "
-        "scored. The two-circle set (QA-08 and QA-09) brings its figure. Where "
-        "the paper's own key does not follow from the data, the working says so "
-        "on the question.",
+        "source cut off mid-sentence. In Logical Reasoning the source lists 35 "
+        "questions against the paper's 40, and three of those 35 are answered "
+        "from a picture, so 32 is every item it carries that can be printed and "
+        "scored. Those nine omissions are questions that cannot be printed as "
+        "they were set, so they are left out rather than reconstructed by eye.",
+        "Two sets that earlier editions listed as missing are now here in full, "
+        "both recovered from 2IIM's reproduction of the 2019 paper: the "
+        "boat-and-stream set, which brings its two pie charts and its stream "
+        "table, and the two-circle set, which brings its figure. Seven questions "
+        "that were gaps are now printed with their exhibits.",
+        "TWO QUESTIONS ARE VOID and are excluded from the total; each says so on "
+        "itself, in its own working. One is the boat set's first question, which "
+        "the paper's own answer document drops: worked from the charts it gives "
+        "46 kmph and no printed option is near it. The other is the circle set's "
+        "first question, whose figure and printed options disagree under either "
+        "reading of it, so there is nothing to score it against.",
         "The questions here are numbered as this paper numbers them where that "
-        "is known, and by this edition where it is not, because the paper's own "
-        "numbering runs over the 13 gaps. The counts are what matter: "
-        "39 + 32 + 40 = 111.",
+        "is known, and by this edition where it is not. The counts are what "
+        "matter: 39 + 32 + 40 = 111.",
         "Section timings shown add up to the paper's 120 minutes, but the 2019 "
-        "paper had no sectional lock. The split is a guide to how long to "
-        "spend, not a rule the clock enforces.",
+        "paper had no sectional lock. The split is a guide to how long to spend, "
+        "not a rule the clock enforces.",
         "+4 correct, \u22121 wrong on every section.",
         "IIM Rohtak has not released its papers since 2020.",
     ],

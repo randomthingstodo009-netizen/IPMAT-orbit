@@ -65,12 +65,12 @@ PAPER = {
         "here: the family-expenditure table, the book-production pie chart, the "
         "railway traffic table, the GDP-growth table and the four matching "
         "lists, each above the questions that read it.",
-        "THREE QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-12 is four number-series figures the source never describes, LR-22 "
-        "is four views of a cube printed only as pictures, and LR-23 is a "
-        "subdivided triangle the count depends on. LR-26's set diagram is drawn "
-        "here with its numbers, so it is scored like the rest. The total is out "
-        "of 388 rather than 400.",
+        "TWO QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "LR-12 is four number-series figures the source never describes, and "
+        "LR-23 is a subdivided triangle the count depends on. LR-26's set "
+        "diagram is drawn here with its numbers, and LR-22's four cube views are "
+        "transcribed and drawn, so both are scored like the rest. The total is "
+        "out of 392 rather than 400.",
         "JIPMAT is conducted by NTA and its papers are published, so this is the "
         "real paper rather than a reconstruction of its pattern.",
     ],

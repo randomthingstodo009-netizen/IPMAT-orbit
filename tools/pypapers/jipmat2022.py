@@ -61,12 +61,14 @@ PAPER = {
         "on screen from the numbers the paper's own solutions give: the "
         "activity chart behind LR-19 to LR-21, and the two number circles "
         "behind LR-25 and LR-29. All five are answerable here.",
-        "TWO QUESTIONS ARE NOT SCORED. LR-20 was marked Cancelled by the paper "
-        "itself when the exam's total marks were revised, so it keeps its chart "
-        "and its working but earns nothing. LR-30 offers four Venn diagrams as "
-        "its four options, and the source carries them as empty image slots, so "
-        "the question is shown and not scored. The total is out of 392 rather "
-        "than 400.",
+        "ONE QUESTION IS NOT SCORED. LR-30 offers four Venn diagrams as its "
+        "four options, and the source carries them as empty image slots, so "
+        "there is nothing to choose between them with; it is shown and not "
+        "scored. The total is out of 396 rather than 400.",
+        "LR-20 was not scored in earlier editions, on a reading of the answer "
+        "document that marks it Cancelled. It is scored now: it is asked, its "
+        "chart is printed, and its arithmetic lands on the keyed option, so a "
+        "candidate could answer it and should earn the four marks.",
         "The shaded-balls set (LR-12 to LR-16) is printed as a pie chart; its "
         "six shares are stated in the passage and were recovered from the "
         "paper's own printed keys and ratios, not invented.",

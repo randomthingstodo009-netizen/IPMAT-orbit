@@ -112,8 +112,13 @@ for (const p of PAPERS) {
   if (!voided.length) { console.log('  --   ' + p.id + ': no void questions'); continue; }
   check(voided.length > 0, p.id + ': void questions are declared', String(voided.length));
   for (const q of voided) {
-    check(/void|dropped|cannot be derived|no option/i.test(BANK[q].explanation || ''),
-      q + ': its explanation says why it is void');
+    // The reason has to be there, and it has to be a reason: a question the
+    // paper itself drops, one whose figure and options disagree, and one the
+    // stem cannot determine are each described in their own words.
+    check(/void|dropped|cannot be derived|no option|not scored|do not agree|insufficient/i
+      .test(BANK[q].explanation || ''),
+      q + ': its explanation says why it is void',
+      String(BANK[q].explanation || '').slice(0, 70));
   }
   // The maximum must exclude them: that is the whole point of the flag.
   const total = p.sections.reduce((n, s) =>
