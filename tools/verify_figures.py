@@ -139,9 +139,19 @@ def main() -> int:
     drawn_caselets = {qid for qid, figs in figures.items()
                       if qid not in expected
                       and any(f["kind"] == "data-table" for f in figs)}
-    unexplained = set(figures) - expected - set(drawn_caselets)
+    # A third kind, added later: a caselet the site sets with a CHART of its own
+    # on top of the pipeline's table (`tools/di_tables/exhibits.py`). No paper
+    # printed it, so it is not in `expected`, and it is not a drawn table, so it
+    # is not in `drawn_caselets`. It is accounted for by its own origin marker
+    # rather than by being waved through -- a chart that sneaks in without the
+    # marker still fails this check.
+    set_caselets = {qid for qid, figs in figures.items()
+                    if qid not in expected
+                    and any(isinstance(f, dict) and f.get("origin") == "set with the caselet"
+                            for f in figs)}
+    unexplained = set(figures) - expected - set(drawn_caselets) - set_caselets
     check(not unexplained,
-          "every figure is either an exhibit the paper printed or a drawn caselet table",
+          "every figure is a paper exhibit, a drawn caselet table, or a set caselet exhibit",
           ", ".join(sorted(unexplained)) or "")
     missing = expected - set(figures)
     check(not missing,
