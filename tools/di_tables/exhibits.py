@@ -305,6 +305,210 @@ MACHINES = {
 
 
 # --------------------------------------------------------------------------- #
+# JIPMAT pattern mock 02: four caselets. Their tables were authored with the
+# mock, not read off a pipe grid, and each has a second cut of its own counts --
+# the chart half of what a paper sets. The tables are declared here rather than
+# left to the pipeline because the pipeline cannot see them: their passage is
+# prose, so `extract.py` calls the caselet "prose, not a grid" and skips it.
+# Declared, they are checked like every other exhibit here -- nothing drawn that
+# the caselet does not state, and nothing drawn twice.
+# --------------------------------------------------------------------------- #
+
+# Solar net metering in four colonies: generation against use.
+SOLAR = {
+    "source": "Colony | Installed Capacity (kW) | Solar Generation (kWh) | Household Use (kWh) | Feed-in Tariff (₹/kWh)\nAlpha | 50 | 6,000 | 4,500 | ₹4.50\nBeta | 80 | 9,600 | 7,200 | ₹4.00\nGamma | 100 | 11,500 | 12,500 | ₹4.20\nDelta | 60 | 7,800 | 5,400 | ₹4.80",
+    "dropped": [],
+    # The passage is the paper's own and states the rules, not the data, so it
+    # is left exactly as it is.
+    "passage": None,
+    "figures": [
+        {
+            "kind": "data-table",
+            "spec": {
+                "columns": ["Colony", "Installed Capacity (kW)", "Solar Generation (kWh)", "Household Use (kWh)", "Feed-in Tariff (₹/kWh)"],
+                "rows": [
+                    ["Alpha", "50", "6,000", "4,500", "₹4.50"],
+                    ["Beta", "80", "9,600", "7,200", "₹4.00"],
+                    ["Gamma", "100", "11,500", "12,500", "₹4.20"],
+                    ["Delta", "60", "7,800", "5,400", "₹4.80"]
+                ],
+                "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
+                "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+            }
+        },
+        {
+            "kind": "bar-chart",
+            "spec": {
+                "categories": ["Alpha", "Beta", "Gamma", "Delta"],
+                "series": [
+                    {
+                        "name": "Generated",
+                        "values": [6000, 9600, 11500, 7800]
+                    },
+                    {
+                        "name": "Used",
+                        "values": [4500, 7200, 12500, 5400]
+                    }
+                ],
+                "unit": "kWh",
+                "axis": "kWh a month",
+                "rows": [
+                    ["Alpha", 6000, 4500],
+                    ["Beta", 9600, 7200],
+                    ["Gamma", 11500, 12500],
+                    ["Delta", 7800, 5400]
+                ],
+                "alt": "Generation against household use, by colony, as bars: Alpha 6,000 and 4,500; Beta 9,600 and 7,200; Gamma 11,500 and 12,500; Delta 7,800 and 5,400.",
+                "caption": "Monthly solar generation against household use, colony by colony."
+            }
+        }
+    ]
+}
+# Four metro lines, a day's ridership.
+METRO = {
+    "source": "Metro Line | Daily Ridership (Thousands) | Average Fare (₹) | Daily Operating Cost (₹ Lakhs) | Peak Hour Ridership Share (%)\nBlue | 400 | ₹30 | ₹90 | 65%\nRed | 300 | ₹25 | ₹60 | 60%\nYellow | 500 | ₹35 | ₹120 | 70%\nGreen | 200 | ₹20 | ₹35 | 50%",
+    "dropped": [],
+    # The passage is the paper's own and states the rules, not the data, so it
+    # is left exactly as it is.
+    "passage": None,
+    "figures": [
+        {
+            "kind": "data-table",
+            "spec": {
+                "columns": ["Metro Line", "Daily Ridership (Thousands)", "Average Fare (₹)", "Daily Operating Cost (₹ Lakhs)", "Peak Hour Ridership Share (%)"],
+                "rows": [
+                    ["Blue", "400", "₹30", "₹90", "65%"],
+                    ["Red", "300", "₹25", "₹60", "60%"],
+                    ["Yellow", "500", "₹35", "₹120", "70%"],
+                    ["Green", "200", "₹20", "₹35", "50%"]
+                ],
+                "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
+                "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+            }
+        },
+        {
+            "kind": "bar-chart",
+            "spec": {
+                "categories": ["Blue", "Red", "Yellow", "Green"],
+                "series": [
+                    {
+                        "name": "Daily ridership",
+                        "values": [400, 300, 500, 200]
+                    }
+                ],
+                "unit": "thousands",
+                "axis": "Ridership, thousands a day",
+                "rows": [
+                    ["Blue", 400],
+                    ["Red", 300],
+                    ["Yellow", 500],
+                    ["Green", 200]
+                ],
+                "alt": "Daily ridership by line: Blue 400 thousand, Red 300, Yellow 500, Green 200.",
+                "caption": "Daily ridership on each line, in thousands."
+            }
+        }
+    ]
+}
+# Four hospitals, a month of admissions.
+HOSPITALS = {
+    "source": "Hospital | Total Operational Beds | Monthly Inpatients Admitted | Average Length of Stay (Days) | Monthly Operational Cost (₹ Lakhs)\nCityCare | 300 | 1,200 | 6.0 | ₹180\nMetroMed | 400 | 1,500 | 7.2 | ₹240\nApexLife | 250 | 1,100 | 5.0 | ₹150\nPulseGen | 350 | 1,400 | 6.5 | ₹210",
+    "dropped": [],
+    # The passage is the paper's own and states the rules, not the data, so it
+    # is left exactly as it is.
+    "passage": None,
+    "figures": [
+        {
+            "kind": "data-table",
+            "spec": {
+                "columns": ["Hospital", "Total Operational Beds", "Monthly Inpatients Admitted", "Average Length of Stay (Days)", "Monthly Operational Cost (₹ Lakhs)"],
+                "rows": [
+                    ["CityCare", "300", "1,200", "6.0", "₹180"],
+                    ["MetroMed", "400", "1,500", "7.2", "₹240"],
+                    ["ApexLife", "250", "1,100", "5.0", "₹150"],
+                    ["PulseGen", "350", "1,400", "6.5", "₹210"]
+                ],
+                "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
+                "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+            }
+        },
+        {
+            "kind": "bar-chart",
+            "spec": {
+                "categories": ["CityCare", "MetroMed", "ApexLife", "PulseGen"],
+                "series": [
+                    {
+                        "name": "Inpatients a month",
+                        "values": [1200, 1500, 1100, 1400]
+                    }
+                ],
+                "unit": "inpatients",
+                "axis": "Inpatients a month",
+                "rows": [
+                    ["CityCare", 1200],
+                    ["MetroMed", 1500],
+                    ["ApexLife", 1100],
+                    ["PulseGen", 1400]
+                ],
+                "alt": "Inpatients admitted in the month, by hospital: CityCare 1,200, MetroMed 1,500, ApexLife 1,100, PulseGen 1,400.",
+                "caption": "Inpatients admitted in the month, hospital by hospital."
+            }
+        }
+    ]
+}
+# Four telecom circles, subscribers as a share of the whole.
+TELECOM = {
+    "source": "Circle | Active Subscribers (Millions) | Prepaid Share (%) | Monthly Postpaid ARPU (₹) | Monthly Prepaid ARPU (₹)\nNorth | 40 | 80% | ₹450 | ₹180\nWest | 50 | 70% | ₹500 | ₹200\nSouth | 60 | 75% | ₹480 | ₹190\nEast | 30 | 85% | ₹420 | ₹160",
+    "dropped": [],
+    # The passage is the paper's own and states the rules, not the data, so it
+    # is left exactly as it is.
+    "passage": None,
+    "figures": [
+        {
+            "kind": "data-table",
+            "spec": {
+                "columns": ["Circle", "Active Subscribers (Millions)", "Prepaid Share (%)", "Monthly Postpaid ARPU (₹)", "Monthly Prepaid ARPU (₹)"],
+                "rows": [
+                    ["North", "40", "80%", "₹450", "₹180"],
+                    ["West", "50", "70%", "₹500", "₹200"],
+                    ["South", "60", "75%", "₹480", "₹190"],
+                    ["East", "30", "85%", "₹420", "₹160"]
+                ],
+                "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
+                "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+            }
+        },
+        {
+            "kind": "pie-chart",
+            "spec": {
+                "unit": "value",
+                "total": 180,
+                "sectors": [
+                    {
+                        "label": "North",
+                        "value": 40
+                    },
+                    {
+                        "label": "West",
+                        "value": 50
+                    },
+                    {
+                        "label": "South",
+                        "value": 60
+                    },
+                    {
+                        "label": "East",
+                        "value": 30
+                    }
+                ],
+                "alt": "The same 180 million subscribers as shares of the total: North 40 million, West 50 million, South 60 million, East 30 million.",
+                "caption": "Active subscribers by circle, in millions."
+            }
+        }
+    ]
+}
+
+# --------------------------------------------------------------------------- #
 # The caselets, by the id their questions share.
 # --------------------------------------------------------------------------- #
 
@@ -314,6 +518,10 @@ CASELETS = {
     "di-jip-3": FARES,
     "di-jipd-1": LOANS,
     "di-koz-3": MACHINES,
+    "jip2-di-1": SOLAR,
+    "jip2-di-2": METRO,
+    "jip2-dilr-di-1": HOSPITALS,
+    "jip2-dilr-di-2": TELECOM,
 }
 
 
@@ -373,7 +581,7 @@ def check():
     for head, case in sorted(CASELETS.items()):
         # What the caselet states: its source, plus anything the surviving
         # passage still says ("the cost is ₹25 a passenger").
-        text = case["source"] + "\n" + case["passage"]
+        text = case["source"] + "\n" + (case.get("passage") or "")
         stated = {float(n.replace(",", ""))
                   for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
         figs = case["figures"]
@@ -386,7 +594,10 @@ def check():
             if line in case["passage"]:
                 bad.append(f"{head}: the passage still prints a line of data the "
                            f"exhibit draws: {line}")
-        if not case.get("dropped"):
+        # When this module rewrites a passage it must account for every data line
+        # it took out. When it leaves the passage alone (`passage` is None) there
+        # is nothing to account for: the paper's prose never carried the grid.
+        if case.get("passage") is not None and not case.get("dropped"):
             bad.append(f"{head}: no line is recorded as dropped, so the caselet "
                        f"would print its data twice")
         cuts = []

@@ -46122,53 +46122,112 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions.\n\nNote: Net surplus exported to the grid = Generation − Consumption (when Generation > Consumption). Export credit earned = Net Export × Feed-in Tariff.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Colony",
-            "Installed Capacity (kW)",
-            "Solar Generation (kWh)",
-            "Household Use (kWh)",
-            "Feed-in Tariff (₹/kWh)"
-          ],
-          "rows": [
-            [
-              "Alpha",
-              "50",
-              "6,000",
-              "4,500",
-              "₹4.50"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colony",
+              "Installed Capacity (kW)",
+              "Solar Generation (kWh)",
+              "Household Use (kWh)",
+              "Feed-in Tariff (₹/kWh)"
             ],
-            [
-              "Beta",
-              "80",
-              "9,600",
-              "7,200",
-              "₹4.00"
+            "rows": [
+              [
+                "Alpha",
+                "50",
+                "6,000",
+                "4,500",
+                "₹4.50"
+              ],
+              [
+                "Beta",
+                "80",
+                "9,600",
+                "7,200",
+                "₹4.00"
+              ],
+              [
+                "Gamma",
+                "100",
+                "11,500",
+                "12,500",
+                "₹4.20"
+              ],
+              [
+                "Delta",
+                "60",
+                "7,800",
+                "5,400",
+                "₹4.80"
+              ]
             ],
-            [
-              "Gamma",
-              "100",
-              "11,500",
-              "12,500",
-              "₹4.20"
-            ],
-            [
-              "Delta",
-              "60",
-              "7,800",
-              "5,400",
-              "₹4.80"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
-          "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+            "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
+            "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "series": [
+              {
+                "name": "Generated",
+                "values": [
+                  6000,
+                  9600,
+                  11500,
+                  7800
+                ]
+              },
+              {
+                "name": "Used",
+                "values": [
+                  4500,
+                  7200,
+                  12500,
+                  5400
+                ]
+              }
+            ],
+            "unit": "kWh",
+            "axis": "kWh a month",
+            "rows": [
+              [
+                "Alpha",
+                6000,
+                4500
+              ],
+              [
+                "Beta",
+                9600,
+                7200
+              ],
+              [
+                "Gamma",
+                11500,
+                12500
+              ],
+              [
+                "Delta",
+                7800,
+                5400
+              ]
+            ],
+            "alt": "Generation against household use, by colony, as bars: Alpha 6,000 and 4,500; Beta 9,600 and 7,200; Gamma 11,500 and 12,500; Delta 7,800 and 5,400.",
+            "caption": "Monthly solar generation against household use, colony by colony."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-1-2": {
       "id": "jip2-di-1-2",
@@ -46189,53 +46248,112 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions.\n\nNote: Net surplus exported to the grid = Generation − Consumption (when Generation > Consumption). Export credit earned = Net Export × Feed-in Tariff.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Colony",
-            "Installed Capacity (kW)",
-            "Solar Generation (kWh)",
-            "Household Use (kWh)",
-            "Feed-in Tariff (₹/kWh)"
-          ],
-          "rows": [
-            [
-              "Alpha",
-              "50",
-              "6,000",
-              "4,500",
-              "₹4.50"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colony",
+              "Installed Capacity (kW)",
+              "Solar Generation (kWh)",
+              "Household Use (kWh)",
+              "Feed-in Tariff (₹/kWh)"
             ],
-            [
-              "Beta",
-              "80",
-              "9,600",
-              "7,200",
-              "₹4.00"
+            "rows": [
+              [
+                "Alpha",
+                "50",
+                "6,000",
+                "4,500",
+                "₹4.50"
+              ],
+              [
+                "Beta",
+                "80",
+                "9,600",
+                "7,200",
+                "₹4.00"
+              ],
+              [
+                "Gamma",
+                "100",
+                "11,500",
+                "12,500",
+                "₹4.20"
+              ],
+              [
+                "Delta",
+                "60",
+                "7,800",
+                "5,400",
+                "₹4.80"
+              ]
             ],
-            [
-              "Gamma",
-              "100",
-              "11,500",
-              "12,500",
-              "₹4.20"
-            ],
-            [
-              "Delta",
-              "60",
-              "7,800",
-              "5,400",
-              "₹4.80"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
-          "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+            "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
+            "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "series": [
+              {
+                "name": "Generated",
+                "values": [
+                  6000,
+                  9600,
+                  11500,
+                  7800
+                ]
+              },
+              {
+                "name": "Used",
+                "values": [
+                  4500,
+                  7200,
+                  12500,
+                  5400
+                ]
+              }
+            ],
+            "unit": "kWh",
+            "axis": "kWh a month",
+            "rows": [
+              [
+                "Alpha",
+                6000,
+                4500
+              ],
+              [
+                "Beta",
+                9600,
+                7200
+              ],
+              [
+                "Gamma",
+                11500,
+                12500
+              ],
+              [
+                "Delta",
+                7800,
+                5400
+              ]
+            ],
+            "alt": "Generation against household use, by colony, as bars: Alpha 6,000 and 4,500; Beta 9,600 and 7,200; Gamma 11,500 and 12,500; Delta 7,800 and 5,400.",
+            "caption": "Monthly solar generation against household use, colony by colony."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-1-3": {
       "id": "jip2-di-1-3",
@@ -46256,53 +46374,112 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions.\n\nNote: Net surplus exported to the grid = Generation − Consumption (when Generation > Consumption). Export credit earned = Net Export × Feed-in Tariff.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Colony",
-            "Installed Capacity (kW)",
-            "Solar Generation (kWh)",
-            "Household Use (kWh)",
-            "Feed-in Tariff (₹/kWh)"
-          ],
-          "rows": [
-            [
-              "Alpha",
-              "50",
-              "6,000",
-              "4,500",
-              "₹4.50"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colony",
+              "Installed Capacity (kW)",
+              "Solar Generation (kWh)",
+              "Household Use (kWh)",
+              "Feed-in Tariff (₹/kWh)"
             ],
-            [
-              "Beta",
-              "80",
-              "9,600",
-              "7,200",
-              "₹4.00"
+            "rows": [
+              [
+                "Alpha",
+                "50",
+                "6,000",
+                "4,500",
+                "₹4.50"
+              ],
+              [
+                "Beta",
+                "80",
+                "9,600",
+                "7,200",
+                "₹4.00"
+              ],
+              [
+                "Gamma",
+                "100",
+                "11,500",
+                "12,500",
+                "₹4.20"
+              ],
+              [
+                "Delta",
+                "60",
+                "7,800",
+                "5,400",
+                "₹4.80"
+              ]
             ],
-            [
-              "Gamma",
-              "100",
-              "11,500",
-              "12,500",
-              "₹4.20"
-            ],
-            [
-              "Delta",
-              "60",
-              "7,800",
-              "5,400",
-              "₹4.80"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
-          "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+            "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
+            "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "series": [
+              {
+                "name": "Generated",
+                "values": [
+                  6000,
+                  9600,
+                  11500,
+                  7800
+                ]
+              },
+              {
+                "name": "Used",
+                "values": [
+                  4500,
+                  7200,
+                  12500,
+                  5400
+                ]
+              }
+            ],
+            "unit": "kWh",
+            "axis": "kWh a month",
+            "rows": [
+              [
+                "Alpha",
+                6000,
+                4500
+              ],
+              [
+                "Beta",
+                9600,
+                7200
+              ],
+              [
+                "Gamma",
+                11500,
+                12500
+              ],
+              [
+                "Delta",
+                7800,
+                5400
+              ]
+            ],
+            "alt": "Generation against household use, by colony, as bars: Alpha 6,000 and 4,500; Beta 9,600 and 7,200; Gamma 11,500 and 12,500; Delta 7,800 and 5,400.",
+            "caption": "Monthly solar generation against household use, colony by colony."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-1-4": {
       "id": "jip2-di-1-4",
@@ -46322,53 +46499,112 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions.\n\nNote: Net surplus exported to the grid = Generation − Consumption (when Generation > Consumption). Export credit earned = Net Export × Feed-in Tariff.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Colony",
-            "Installed Capacity (kW)",
-            "Solar Generation (kWh)",
-            "Household Use (kWh)",
-            "Feed-in Tariff (₹/kWh)"
-          ],
-          "rows": [
-            [
-              "Alpha",
-              "50",
-              "6,000",
-              "4,500",
-              "₹4.50"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colony",
+              "Installed Capacity (kW)",
+              "Solar Generation (kWh)",
+              "Household Use (kWh)",
+              "Feed-in Tariff (₹/kWh)"
             ],
-            [
-              "Beta",
-              "80",
-              "9,600",
-              "7,200",
-              "₹4.00"
+            "rows": [
+              [
+                "Alpha",
+                "50",
+                "6,000",
+                "4,500",
+                "₹4.50"
+              ],
+              [
+                "Beta",
+                "80",
+                "9,600",
+                "7,200",
+                "₹4.00"
+              ],
+              [
+                "Gamma",
+                "100",
+                "11,500",
+                "12,500",
+                "₹4.20"
+              ],
+              [
+                "Delta",
+                "60",
+                "7,800",
+                "5,400",
+                "₹4.80"
+              ]
             ],
-            [
-              "Gamma",
-              "100",
-              "11,500",
-              "12,500",
-              "₹4.20"
-            ],
-            [
-              "Delta",
-              "60",
-              "7,800",
-              "5,400",
-              "₹4.80"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
-          "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+            "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
+            "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "series": [
+              {
+                "name": "Generated",
+                "values": [
+                  6000,
+                  9600,
+                  11500,
+                  7800
+                ]
+              },
+              {
+                "name": "Used",
+                "values": [
+                  4500,
+                  7200,
+                  12500,
+                  5400
+                ]
+              }
+            ],
+            "unit": "kWh",
+            "axis": "kWh a month",
+            "rows": [
+              [
+                "Alpha",
+                6000,
+                4500
+              ],
+              [
+                "Beta",
+                9600,
+                7200
+              ],
+              [
+                "Gamma",
+                11500,
+                12500
+              ],
+              [
+                "Delta",
+                7800,
+                5400
+              ]
+            ],
+            "alt": "Generation against household use, by colony, as bars: Alpha 6,000 and 4,500; Beta 9,600 and 7,200; Gamma 11,500 and 12,500; Delta 7,800 and 5,400.",
+            "caption": "Monthly solar generation against household use, colony by colony."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-1-5": {
       "id": "jip2-di-1-5",
@@ -46389,53 +46625,112 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions.\n\nNote: Net surplus exported to the grid = Generation − Consumption (when Generation > Consumption). Export credit earned = Net Export × Feed-in Tariff.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Colony",
-            "Installed Capacity (kW)",
-            "Solar Generation (kWh)",
-            "Household Use (kWh)",
-            "Feed-in Tariff (₹/kWh)"
-          ],
-          "rows": [
-            [
-              "Alpha",
-              "50",
-              "6,000",
-              "4,500",
-              "₹4.50"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Colony",
+              "Installed Capacity (kW)",
+              "Solar Generation (kWh)",
+              "Household Use (kWh)",
+              "Feed-in Tariff (₹/kWh)"
             ],
-            [
-              "Beta",
-              "80",
-              "9,600",
-              "7,200",
-              "₹4.00"
+            "rows": [
+              [
+                "Alpha",
+                "50",
+                "6,000",
+                "4,500",
+                "₹4.50"
+              ],
+              [
+                "Beta",
+                "80",
+                "9,600",
+                "7,200",
+                "₹4.00"
+              ],
+              [
+                "Gamma",
+                "100",
+                "11,500",
+                "12,500",
+                "₹4.20"
+              ],
+              [
+                "Delta",
+                "60",
+                "7,800",
+                "5,400",
+                "₹4.80"
+              ]
             ],
-            [
-              "Gamma",
-              "100",
-              "11,500",
-              "12,500",
-              "₹4.20"
-            ],
-            [
-              "Delta",
-              "60",
-              "7,800",
-              "5,400",
-              "₹4.80"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
-          "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+            "alt": "A table of 4 rows over the columns: Colony, Installed Capacity (kW), Solar Generation (kWh), Household Use (kWh), Feed-in Tariff (₹/kWh). Every number in it is the one the question paper prints.",
+            "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the table regarding monthly solar power generation, consumption, and net metering in four residential colonies and answer the questions."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Alpha",
+              "Beta",
+              "Gamma",
+              "Delta"
+            ],
+            "series": [
+              {
+                "name": "Generated",
+                "values": [
+                  6000,
+                  9600,
+                  11500,
+                  7800
+                ]
+              },
+              {
+                "name": "Used",
+                "values": [
+                  4500,
+                  7200,
+                  12500,
+                  5400
+                ]
+              }
+            ],
+            "unit": "kWh",
+            "axis": "kWh a month",
+            "rows": [
+              [
+                "Alpha",
+                6000,
+                4500
+              ],
+              [
+                "Beta",
+                9600,
+                7200
+              ],
+              [
+                "Gamma",
+                11500,
+                12500
+              ],
+              [
+                "Delta",
+                7800,
+                5400
+              ]
+            ],
+            "alt": "Generation against household use, by colony, as bars: Alpha 6,000 and 4,500; Beta 9,600 and 7,200; Gamma 11,500 and 12,500; Delta 7,800 and 5,400.",
+            "caption": "Monthly solar generation against household use, colony by colony."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-2-1": {
       "id": "jip2-di-2-1",
@@ -46455,53 +46750,99 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow.\n\nNote: 1 Lakh = 100,000. Daily Fare Revenue = Daily Ridership × Average Fare.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Metro Line",
-            "Daily Ridership (Thousands)",
-            "Average Fare (₹)",
-            "Daily Operating Cost (₹ Lakhs)",
-            "Peak Hour Ridership Share (%)"
-          ],
-          "rows": [
-            [
-              "Blue",
-              "400",
-              "₹30",
-              "₹90",
-              "65%"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Metro Line",
+              "Daily Ridership (Thousands)",
+              "Average Fare (₹)",
+              "Daily Operating Cost (₹ Lakhs)",
+              "Peak Hour Ridership Share (%)"
             ],
-            [
-              "Red",
-              "300",
-              "₹25",
-              "₹60",
-              "60%"
+            "rows": [
+              [
+                "Blue",
+                "400",
+                "₹30",
+                "₹90",
+                "65%"
+              ],
+              [
+                "Red",
+                "300",
+                "₹25",
+                "₹60",
+                "60%"
+              ],
+              [
+                "Yellow",
+                "500",
+                "₹35",
+                "₹120",
+                "70%"
+              ],
+              [
+                "Green",
+                "200",
+                "₹20",
+                "₹35",
+                "50%"
+              ]
             ],
-            [
-              "Yellow",
-              "500",
-              "₹35",
-              "₹120",
-              "70%"
-            ],
-            [
-              "Green",
-              "200",
-              "₹20",
-              "₹35",
-              "50%"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
-          "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
+            "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Blue",
+              "Red",
+              "Yellow",
+              "Green"
+            ],
+            "series": [
+              {
+                "name": "Daily ridership",
+                "values": [
+                  400,
+                  300,
+                  500,
+                  200
+                ]
+              }
+            ],
+            "unit": "thousands",
+            "axis": "Ridership, thousands a day",
+            "rows": [
+              [
+                "Blue",
+                400
+              ],
+              [
+                "Red",
+                300
+              ],
+              [
+                "Yellow",
+                500
+              ],
+              [
+                "Green",
+                200
+              ]
+            ],
+            "alt": "Daily ridership by line: Blue 400 thousand, Red 300, Yellow 500, Green 200.",
+            "caption": "Daily ridership on each line, in thousands."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-2-2": {
       "id": "jip2-di-2-2",
@@ -46522,53 +46863,99 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow.\n\nNote: 1 Lakh = 100,000. Daily Fare Revenue = Daily Ridership × Average Fare.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Metro Line",
-            "Daily Ridership (Thousands)",
-            "Average Fare (₹)",
-            "Daily Operating Cost (₹ Lakhs)",
-            "Peak Hour Ridership Share (%)"
-          ],
-          "rows": [
-            [
-              "Blue",
-              "400",
-              "₹30",
-              "₹90",
-              "65%"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Metro Line",
+              "Daily Ridership (Thousands)",
+              "Average Fare (₹)",
+              "Daily Operating Cost (₹ Lakhs)",
+              "Peak Hour Ridership Share (%)"
             ],
-            [
-              "Red",
-              "300",
-              "₹25",
-              "₹60",
-              "60%"
+            "rows": [
+              [
+                "Blue",
+                "400",
+                "₹30",
+                "₹90",
+                "65%"
+              ],
+              [
+                "Red",
+                "300",
+                "₹25",
+                "₹60",
+                "60%"
+              ],
+              [
+                "Yellow",
+                "500",
+                "₹35",
+                "₹120",
+                "70%"
+              ],
+              [
+                "Green",
+                "200",
+                "₹20",
+                "₹35",
+                "50%"
+              ]
             ],
-            [
-              "Yellow",
-              "500",
-              "₹35",
-              "₹120",
-              "70%"
-            ],
-            [
-              "Green",
-              "200",
-              "₹20",
-              "₹35",
-              "50%"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
-          "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
+            "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Blue",
+              "Red",
+              "Yellow",
+              "Green"
+            ],
+            "series": [
+              {
+                "name": "Daily ridership",
+                "values": [
+                  400,
+                  300,
+                  500,
+                  200
+                ]
+              }
+            ],
+            "unit": "thousands",
+            "axis": "Ridership, thousands a day",
+            "rows": [
+              [
+                "Blue",
+                400
+              ],
+              [
+                "Red",
+                300
+              ],
+              [
+                "Yellow",
+                500
+              ],
+              [
+                "Green",
+                200
+              ]
+            ],
+            "alt": "Daily ridership by line: Blue 400 thousand, Red 300, Yellow 500, Green 200.",
+            "caption": "Daily ridership on each line, in thousands."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-2-3": {
       "id": "jip2-di-2-3",
@@ -46589,53 +46976,99 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow.\n\nNote: 1 Lakh = 100,000. Daily Fare Revenue = Daily Ridership × Average Fare.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Metro Line",
-            "Daily Ridership (Thousands)",
-            "Average Fare (₹)",
-            "Daily Operating Cost (₹ Lakhs)",
-            "Peak Hour Ridership Share (%)"
-          ],
-          "rows": [
-            [
-              "Blue",
-              "400",
-              "₹30",
-              "₹90",
-              "65%"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Metro Line",
+              "Daily Ridership (Thousands)",
+              "Average Fare (₹)",
+              "Daily Operating Cost (₹ Lakhs)",
+              "Peak Hour Ridership Share (%)"
             ],
-            [
-              "Red",
-              "300",
-              "₹25",
-              "₹60",
-              "60%"
+            "rows": [
+              [
+                "Blue",
+                "400",
+                "₹30",
+                "₹90",
+                "65%"
+              ],
+              [
+                "Red",
+                "300",
+                "₹25",
+                "₹60",
+                "60%"
+              ],
+              [
+                "Yellow",
+                "500",
+                "₹35",
+                "₹120",
+                "70%"
+              ],
+              [
+                "Green",
+                "200",
+                "₹20",
+                "₹35",
+                "50%"
+              ]
             ],
-            [
-              "Yellow",
-              "500",
-              "₹35",
-              "₹120",
-              "70%"
-            ],
-            [
-              "Green",
-              "200",
-              "₹20",
-              "₹35",
-              "50%"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
-          "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
+            "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Blue",
+              "Red",
+              "Yellow",
+              "Green"
+            ],
+            "series": [
+              {
+                "name": "Daily ridership",
+                "values": [
+                  400,
+                  300,
+                  500,
+                  200
+                ]
+              }
+            ],
+            "unit": "thousands",
+            "axis": "Ridership, thousands a day",
+            "rows": [
+              [
+                "Blue",
+                400
+              ],
+              [
+                "Red",
+                300
+              ],
+              [
+                "Yellow",
+                500
+              ],
+              [
+                "Green",
+                200
+              ]
+            ],
+            "alt": "Daily ridership by line: Blue 400 thousand, Red 300, Yellow 500, Green 200.",
+            "caption": "Daily ridership on each line, in thousands."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-2-4": {
       "id": "jip2-di-2-4",
@@ -46656,53 +47089,99 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow.\n\nNote: 1 Lakh = 100,000. Daily Fare Revenue = Daily Ridership × Average Fare.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Metro Line",
-            "Daily Ridership (Thousands)",
-            "Average Fare (₹)",
-            "Daily Operating Cost (₹ Lakhs)",
-            "Peak Hour Ridership Share (%)"
-          ],
-          "rows": [
-            [
-              "Blue",
-              "400",
-              "₹30",
-              "₹90",
-              "65%"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Metro Line",
+              "Daily Ridership (Thousands)",
+              "Average Fare (₹)",
+              "Daily Operating Cost (₹ Lakhs)",
+              "Peak Hour Ridership Share (%)"
             ],
-            [
-              "Red",
-              "300",
-              "₹25",
-              "₹60",
-              "60%"
+            "rows": [
+              [
+                "Blue",
+                "400",
+                "₹30",
+                "₹90",
+                "65%"
+              ],
+              [
+                "Red",
+                "300",
+                "₹25",
+                "₹60",
+                "60%"
+              ],
+              [
+                "Yellow",
+                "500",
+                "₹35",
+                "₹120",
+                "70%"
+              ],
+              [
+                "Green",
+                "200",
+                "₹20",
+                "₹35",
+                "50%"
+              ]
             ],
-            [
-              "Yellow",
-              "500",
-              "₹35",
-              "₹120",
-              "70%"
-            ],
-            [
-              "Green",
-              "200",
-              "₹20",
-              "₹35",
-              "50%"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
-          "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
+            "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Blue",
+              "Red",
+              "Yellow",
+              "Green"
+            ],
+            "series": [
+              {
+                "name": "Daily ridership",
+                "values": [
+                  400,
+                  300,
+                  500,
+                  200
+                ]
+              }
+            ],
+            "unit": "thousands",
+            "axis": "Ridership, thousands a day",
+            "rows": [
+              [
+                "Blue",
+                400
+              ],
+              [
+                "Red",
+                300
+              ],
+              [
+                "Yellow",
+                500
+              ],
+              [
+                "Green",
+                200
+              ]
+            ],
+            "alt": "Daily ridership by line: Blue 400 thousand, Red 300, Yellow 500, Green 200.",
+            "caption": "Daily ridership on each line, in thousands."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-di-2-5": {
       "id": "jip2-di-2-5",
@@ -46722,53 +47201,99 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow.\n\nNote: 1 Lakh = 100,000. Daily Fare Revenue = Daily Ridership × Average Fare.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Metro Line",
-            "Daily Ridership (Thousands)",
-            "Average Fare (₹)",
-            "Daily Operating Cost (₹ Lakhs)",
-            "Peak Hour Ridership Share (%)"
-          ],
-          "rows": [
-            [
-              "Blue",
-              "400",
-              "₹30",
-              "₹90",
-              "65%"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Metro Line",
+              "Daily Ridership (Thousands)",
+              "Average Fare (₹)",
+              "Daily Operating Cost (₹ Lakhs)",
+              "Peak Hour Ridership Share (%)"
             ],
-            [
-              "Red",
-              "300",
-              "₹25",
-              "₹60",
-              "60%"
+            "rows": [
+              [
+                "Blue",
+                "400",
+                "₹30",
+                "₹90",
+                "65%"
+              ],
+              [
+                "Red",
+                "300",
+                "₹25",
+                "₹60",
+                "60%"
+              ],
+              [
+                "Yellow",
+                "500",
+                "₹35",
+                "₹120",
+                "70%"
+              ],
+              [
+                "Green",
+                "200",
+                "₹20",
+                "₹35",
+                "50%"
+              ]
             ],
-            [
-              "Yellow",
-              "500",
-              "₹35",
-              "₹120",
-              "70%"
-            ],
-            [
-              "Green",
-              "200",
-              "₹20",
-              "₹35",
-              "50%"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
-          "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Metro Line, Daily Ridership (Thousands), Average Fare (₹), Daily Operating Cost (₹ Lakhs), Peak Hour Ridership Share (%). Every number in it is the one the question paper prints.",
+            "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table below displays daily operations data for four rapid transit metro lines. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Blue",
+              "Red",
+              "Yellow",
+              "Green"
+            ],
+            "series": [
+              {
+                "name": "Daily ridership",
+                "values": [
+                  400,
+                  300,
+                  500,
+                  200
+                ]
+              }
+            ],
+            "unit": "thousands",
+            "axis": "Ridership, thousands a day",
+            "rows": [
+              [
+                "Blue",
+                400
+              ],
+              [
+                "Red",
+                300
+              ],
+              [
+                "Yellow",
+                500
+              ],
+              [
+                "Green",
+                200
+              ]
+            ],
+            "alt": "Daily ridership by line: Blue 400 thousand, Red 300, Yellow 500, Green 200.",
+            "caption": "Daily ridership on each line, in thousands."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-1-1": {
       "id": "jip2-dilr-di-1-1",
@@ -46788,53 +47313,99 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow.\n\nNote: Total Inpatient Days = Inpatients Admitted × Average Length of Stay. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Hospital",
-            "Total Operational Beds",
-            "Monthly Inpatients Admitted",
-            "Average Length of Stay (Days)",
-            "Monthly Operational Cost (₹ Lakhs)"
-          ],
-          "rows": [
-            [
-              "CityCare",
-              "300",
-              "1,200",
-              "6.0",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Hospital",
+              "Total Operational Beds",
+              "Monthly Inpatients Admitted",
+              "Average Length of Stay (Days)",
+              "Monthly Operational Cost (₹ Lakhs)"
             ],
-            [
-              "MetroMed",
-              "400",
-              "1,500",
-              "7.2",
-              "₹240"
+            "rows": [
+              [
+                "CityCare",
+                "300",
+                "1,200",
+                "6.0",
+                "₹180"
+              ],
+              [
+                "MetroMed",
+                "400",
+                "1,500",
+                "7.2",
+                "₹240"
+              ],
+              [
+                "ApexLife",
+                "250",
+                "1,100",
+                "5.0",
+                "₹150"
+              ],
+              [
+                "PulseGen",
+                "350",
+                "1,400",
+                "6.5",
+                "₹210"
+              ]
             ],
-            [
-              "ApexLife",
-              "250",
-              "1,100",
-              "5.0",
-              "₹150"
-            ],
-            [
-              "PulseGen",
-              "350",
-              "1,400",
-              "6.5",
-              "₹210"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
-          "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
+            "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "CityCare",
+              "MetroMed",
+              "ApexLife",
+              "PulseGen"
+            ],
+            "series": [
+              {
+                "name": "Inpatients a month",
+                "values": [
+                  1200,
+                  1500,
+                  1100,
+                  1400
+                ]
+              }
+            ],
+            "unit": "inpatients",
+            "axis": "Inpatients a month",
+            "rows": [
+              [
+                "CityCare",
+                1200
+              ],
+              [
+                "MetroMed",
+                1500
+              ],
+              [
+                "ApexLife",
+                1100
+              ],
+              [
+                "PulseGen",
+                1400
+              ]
+            ],
+            "alt": "Inpatients admitted in the month, by hospital: CityCare 1,200, MetroMed 1,500, ApexLife 1,100, PulseGen 1,400.",
+            "caption": "Inpatients admitted in the month, hospital by hospital."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-1-2": {
       "id": "jip2-dilr-di-1-2",
@@ -46855,53 +47426,99 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow.\n\nNote: Total Inpatient Days = Inpatients Admitted × Average Length of Stay. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Hospital",
-            "Total Operational Beds",
-            "Monthly Inpatients Admitted",
-            "Average Length of Stay (Days)",
-            "Monthly Operational Cost (₹ Lakhs)"
-          ],
-          "rows": [
-            [
-              "CityCare",
-              "300",
-              "1,200",
-              "6.0",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Hospital",
+              "Total Operational Beds",
+              "Monthly Inpatients Admitted",
+              "Average Length of Stay (Days)",
+              "Monthly Operational Cost (₹ Lakhs)"
             ],
-            [
-              "MetroMed",
-              "400",
-              "1,500",
-              "7.2",
-              "₹240"
+            "rows": [
+              [
+                "CityCare",
+                "300",
+                "1,200",
+                "6.0",
+                "₹180"
+              ],
+              [
+                "MetroMed",
+                "400",
+                "1,500",
+                "7.2",
+                "₹240"
+              ],
+              [
+                "ApexLife",
+                "250",
+                "1,100",
+                "5.0",
+                "₹150"
+              ],
+              [
+                "PulseGen",
+                "350",
+                "1,400",
+                "6.5",
+                "₹210"
+              ]
             ],
-            [
-              "ApexLife",
-              "250",
-              "1,100",
-              "5.0",
-              "₹150"
-            ],
-            [
-              "PulseGen",
-              "350",
-              "1,400",
-              "6.5",
-              "₹210"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
-          "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
+            "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "CityCare",
+              "MetroMed",
+              "ApexLife",
+              "PulseGen"
+            ],
+            "series": [
+              {
+                "name": "Inpatients a month",
+                "values": [
+                  1200,
+                  1500,
+                  1100,
+                  1400
+                ]
+              }
+            ],
+            "unit": "inpatients",
+            "axis": "Inpatients a month",
+            "rows": [
+              [
+                "CityCare",
+                1200
+              ],
+              [
+                "MetroMed",
+                1500
+              ],
+              [
+                "ApexLife",
+                1100
+              ],
+              [
+                "PulseGen",
+                1400
+              ]
+            ],
+            "alt": "Inpatients admitted in the month, by hospital: CityCare 1,200, MetroMed 1,500, ApexLife 1,100, PulseGen 1,400.",
+            "caption": "Inpatients admitted in the month, hospital by hospital."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-1-3": {
       "id": "jip2-dilr-di-1-3",
@@ -46922,53 +47539,99 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow.\n\nNote: Total Inpatient Days = Inpatients Admitted × Average Length of Stay. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Hospital",
-            "Total Operational Beds",
-            "Monthly Inpatients Admitted",
-            "Average Length of Stay (Days)",
-            "Monthly Operational Cost (₹ Lakhs)"
-          ],
-          "rows": [
-            [
-              "CityCare",
-              "300",
-              "1,200",
-              "6.0",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Hospital",
+              "Total Operational Beds",
+              "Monthly Inpatients Admitted",
+              "Average Length of Stay (Days)",
+              "Monthly Operational Cost (₹ Lakhs)"
             ],
-            [
-              "MetroMed",
-              "400",
-              "1,500",
-              "7.2",
-              "₹240"
+            "rows": [
+              [
+                "CityCare",
+                "300",
+                "1,200",
+                "6.0",
+                "₹180"
+              ],
+              [
+                "MetroMed",
+                "400",
+                "1,500",
+                "7.2",
+                "₹240"
+              ],
+              [
+                "ApexLife",
+                "250",
+                "1,100",
+                "5.0",
+                "₹150"
+              ],
+              [
+                "PulseGen",
+                "350",
+                "1,400",
+                "6.5",
+                "₹210"
+              ]
             ],
-            [
-              "ApexLife",
-              "250",
-              "1,100",
-              "5.0",
-              "₹150"
-            ],
-            [
-              "PulseGen",
-              "350",
-              "1,400",
-              "6.5",
-              "₹210"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
-          "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
+            "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "CityCare",
+              "MetroMed",
+              "ApexLife",
+              "PulseGen"
+            ],
+            "series": [
+              {
+                "name": "Inpatients a month",
+                "values": [
+                  1200,
+                  1500,
+                  1100,
+                  1400
+                ]
+              }
+            ],
+            "unit": "inpatients",
+            "axis": "Inpatients a month",
+            "rows": [
+              [
+                "CityCare",
+                1200
+              ],
+              [
+                "MetroMed",
+                1500
+              ],
+              [
+                "ApexLife",
+                1100
+              ],
+              [
+                "PulseGen",
+                1400
+              ]
+            ],
+            "alt": "Inpatients admitted in the month, by hospital: CityCare 1,200, MetroMed 1,500, ApexLife 1,100, PulseGen 1,400.",
+            "caption": "Inpatients admitted in the month, hospital by hospital."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-1-4": {
       "id": "jip2-dilr-di-1-4",
@@ -46989,53 +47652,99 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow.\n\nNote: Total Inpatient Days = Inpatients Admitted × Average Length of Stay. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Hospital",
-            "Total Operational Beds",
-            "Monthly Inpatients Admitted",
-            "Average Length of Stay (Days)",
-            "Monthly Operational Cost (₹ Lakhs)"
-          ],
-          "rows": [
-            [
-              "CityCare",
-              "300",
-              "1,200",
-              "6.0",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Hospital",
+              "Total Operational Beds",
+              "Monthly Inpatients Admitted",
+              "Average Length of Stay (Days)",
+              "Monthly Operational Cost (₹ Lakhs)"
             ],
-            [
-              "MetroMed",
-              "400",
-              "1,500",
-              "7.2",
-              "₹240"
+            "rows": [
+              [
+                "CityCare",
+                "300",
+                "1,200",
+                "6.0",
+                "₹180"
+              ],
+              [
+                "MetroMed",
+                "400",
+                "1,500",
+                "7.2",
+                "₹240"
+              ],
+              [
+                "ApexLife",
+                "250",
+                "1,100",
+                "5.0",
+                "₹150"
+              ],
+              [
+                "PulseGen",
+                "350",
+                "1,400",
+                "6.5",
+                "₹210"
+              ]
             ],
-            [
-              "ApexLife",
-              "250",
-              "1,100",
-              "5.0",
-              "₹150"
-            ],
-            [
-              "PulseGen",
-              "350",
-              "1,400",
-              "6.5",
-              "₹210"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
-          "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
+            "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "CityCare",
+              "MetroMed",
+              "ApexLife",
+              "PulseGen"
+            ],
+            "series": [
+              {
+                "name": "Inpatients a month",
+                "values": [
+                  1200,
+                  1500,
+                  1100,
+                  1400
+                ]
+              }
+            ],
+            "unit": "inpatients",
+            "axis": "Inpatients a month",
+            "rows": [
+              [
+                "CityCare",
+                1200
+              ],
+              [
+                "MetroMed",
+                1500
+              ],
+              [
+                "ApexLife",
+                1100
+              ],
+              [
+                "PulseGen",
+                1400
+              ]
+            ],
+            "alt": "Inpatients admitted in the month, by hospital: CityCare 1,200, MetroMed 1,500, ApexLife 1,100, PulseGen 1,400.",
+            "caption": "Inpatients admitted in the month, hospital by hospital."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-1-5": {
       "id": "jip2-dilr-di-1-5",
@@ -47055,53 +47764,99 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow.\n\nNote: Total Inpatient Days = Inpatients Admitted × Average Length of Stay. Bed Turnover Rate = Monthly Inpatients Admitted / Total Operational Beds.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Hospital",
-            "Total Operational Beds",
-            "Monthly Inpatients Admitted",
-            "Average Length of Stay (Days)",
-            "Monthly Operational Cost (₹ Lakhs)"
-          ],
-          "rows": [
-            [
-              "CityCare",
-              "300",
-              "1,200",
-              "6.0",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Hospital",
+              "Total Operational Beds",
+              "Monthly Inpatients Admitted",
+              "Average Length of Stay (Days)",
+              "Monthly Operational Cost (₹ Lakhs)"
             ],
-            [
-              "MetroMed",
-              "400",
-              "1,500",
-              "7.2",
-              "₹240"
+            "rows": [
+              [
+                "CityCare",
+                "300",
+                "1,200",
+                "6.0",
+                "₹180"
+              ],
+              [
+                "MetroMed",
+                "400",
+                "1,500",
+                "7.2",
+                "₹240"
+              ],
+              [
+                "ApexLife",
+                "250",
+                "1,100",
+                "5.0",
+                "₹150"
+              ],
+              [
+                "PulseGen",
+                "350",
+                "1,400",
+                "6.5",
+                "₹210"
+              ]
             ],
-            [
-              "ApexLife",
-              "250",
-              "1,100",
-              "5.0",
-              "₹150"
-            ],
-            [
-              "PulseGen",
-              "350",
-              "1,400",
-              "6.5",
-              "₹210"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
-          "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+            "alt": "A table of 4 rows over the columns: Hospital, Total Operational Beds, Monthly Inpatients Admitted, Average Length of Stay (Days), Monthly Operational Cost (₹ Lakhs). Every number in it is the one the question paper prints.",
+            "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "The table presents monthly inpatient clinical metrics for four multispecialty hospitals in a metro region. Answer the questions that follow."
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "CityCare",
+              "MetroMed",
+              "ApexLife",
+              "PulseGen"
+            ],
+            "series": [
+              {
+                "name": "Inpatients a month",
+                "values": [
+                  1200,
+                  1500,
+                  1100,
+                  1400
+                ]
+              }
+            ],
+            "unit": "inpatients",
+            "axis": "Inpatients a month",
+            "rows": [
+              [
+                "CityCare",
+                1200
+              ],
+              [
+                "MetroMed",
+                1500
+              ],
+              [
+                "ApexLife",
+                1100
+              ],
+              [
+                "PulseGen",
+                1400
+              ]
+            ],
+            "alt": "Inpatients admitted in the month, by hospital: CityCare 1,200, MetroMed 1,500, ApexLife 1,100, PulseGen 1,400.",
+            "caption": "Inpatients admitted in the month, hospital by hospital."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-2-1": {
       "id": "jip2-dilr-di-2-1",
@@ -47121,53 +47876,82 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "Study the regional telecom subscriber and revenue performance data and answer the questions.\n\nNote: ARPU = Average Revenue Per User. Total Monthly Revenue = (Prepaid Subs × Prepaid ARPU) + (Postpaid Subs × Postpaid ARPU).",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Circle",
-            "Active Subscribers (Millions)",
-            "Prepaid Share (%)",
-            "Monthly Postpaid ARPU (₹)",
-            "Monthly Prepaid ARPU (₹)"
-          ],
-          "rows": [
-            [
-              "North",
-              "40",
-              "80%",
-              "₹450",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Circle",
+              "Active Subscribers (Millions)",
+              "Prepaid Share (%)",
+              "Monthly Postpaid ARPU (₹)",
+              "Monthly Prepaid ARPU (₹)"
             ],
-            [
-              "West",
-              "50",
-              "70%",
-              "₹500",
-              "₹200"
+            "rows": [
+              [
+                "North",
+                "40",
+                "80%",
+                "₹450",
+                "₹180"
+              ],
+              [
+                "West",
+                "50",
+                "70%",
+                "₹500",
+                "₹200"
+              ],
+              [
+                "South",
+                "60",
+                "75%",
+                "₹480",
+                "₹190"
+              ],
+              [
+                "East",
+                "30",
+                "85%",
+                "₹420",
+                "₹160"
+              ]
             ],
-            [
-              "South",
-              "60",
-              "75%",
-              "₹480",
-              "₹190"
-            ],
-            [
-              "East",
-              "30",
-              "85%",
-              "₹420",
-              "₹160"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
-          "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+            "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
+            "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 180,
+            "sectors": [
+              {
+                "label": "North",
+                "value": 40
+              },
+              {
+                "label": "West",
+                "value": 50
+              },
+              {
+                "label": "South",
+                "value": 60
+              },
+              {
+                "label": "East",
+                "value": 30
+              }
+            ],
+            "alt": "The same 180 million subscribers as shares of the total: North 40 million, West 50 million, South 60 million, East 30 million.",
+            "caption": "Active subscribers by circle, in millions."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-2-2": {
       "id": "jip2-dilr-di-2-2",
@@ -47188,53 +47972,82 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "Study the regional telecom subscriber and revenue performance data and answer the questions.\n\nNote: ARPU = Average Revenue Per User. Total Monthly Revenue = (Prepaid Subs × Prepaid ARPU) + (Postpaid Subs × Postpaid ARPU).",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Circle",
-            "Active Subscribers (Millions)",
-            "Prepaid Share (%)",
-            "Monthly Postpaid ARPU (₹)",
-            "Monthly Prepaid ARPU (₹)"
-          ],
-          "rows": [
-            [
-              "North",
-              "40",
-              "80%",
-              "₹450",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Circle",
+              "Active Subscribers (Millions)",
+              "Prepaid Share (%)",
+              "Monthly Postpaid ARPU (₹)",
+              "Monthly Prepaid ARPU (₹)"
             ],
-            [
-              "West",
-              "50",
-              "70%",
-              "₹500",
-              "₹200"
+            "rows": [
+              [
+                "North",
+                "40",
+                "80%",
+                "₹450",
+                "₹180"
+              ],
+              [
+                "West",
+                "50",
+                "70%",
+                "₹500",
+                "₹200"
+              ],
+              [
+                "South",
+                "60",
+                "75%",
+                "₹480",
+                "₹190"
+              ],
+              [
+                "East",
+                "30",
+                "85%",
+                "₹420",
+                "₹160"
+              ]
             ],
-            [
-              "South",
-              "60",
-              "75%",
-              "₹480",
-              "₹190"
-            ],
-            [
-              "East",
-              "30",
-              "85%",
-              "₹420",
-              "₹160"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
-          "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+            "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
+            "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 180,
+            "sectors": [
+              {
+                "label": "North",
+                "value": 40
+              },
+              {
+                "label": "West",
+                "value": 50
+              },
+              {
+                "label": "South",
+                "value": 60
+              },
+              {
+                "label": "East",
+                "value": 30
+              }
+            ],
+            "alt": "The same 180 million subscribers as shares of the total: North 40 million, West 50 million, South 60 million, East 30 million.",
+            "caption": "Active subscribers by circle, in millions."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-2-3": {
       "id": "jip2-dilr-di-2-3",
@@ -47255,53 +48068,82 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "Study the regional telecom subscriber and revenue performance data and answer the questions.\n\nNote: ARPU = Average Revenue Per User. Total Monthly Revenue = (Prepaid Subs × Prepaid ARPU) + (Postpaid Subs × Postpaid ARPU).",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Circle",
-            "Active Subscribers (Millions)",
-            "Prepaid Share (%)",
-            "Monthly Postpaid ARPU (₹)",
-            "Monthly Prepaid ARPU (₹)"
-          ],
-          "rows": [
-            [
-              "North",
-              "40",
-              "80%",
-              "₹450",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Circle",
+              "Active Subscribers (Millions)",
+              "Prepaid Share (%)",
+              "Monthly Postpaid ARPU (₹)",
+              "Monthly Prepaid ARPU (₹)"
             ],
-            [
-              "West",
-              "50",
-              "70%",
-              "₹500",
-              "₹200"
+            "rows": [
+              [
+                "North",
+                "40",
+                "80%",
+                "₹450",
+                "₹180"
+              ],
+              [
+                "West",
+                "50",
+                "70%",
+                "₹500",
+                "₹200"
+              ],
+              [
+                "South",
+                "60",
+                "75%",
+                "₹480",
+                "₹190"
+              ],
+              [
+                "East",
+                "30",
+                "85%",
+                "₹420",
+                "₹160"
+              ]
             ],
-            [
-              "South",
-              "60",
-              "75%",
-              "₹480",
-              "₹190"
-            ],
-            [
-              "East",
-              "30",
-              "85%",
-              "₹420",
-              "₹160"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
-          "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+            "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
+            "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 180,
+            "sectors": [
+              {
+                "label": "North",
+                "value": 40
+              },
+              {
+                "label": "West",
+                "value": 50
+              },
+              {
+                "label": "South",
+                "value": 60
+              },
+              {
+                "label": "East",
+                "value": 30
+              }
+            ],
+            "alt": "The same 180 million subscribers as shares of the total: North 40 million, West 50 million, South 60 million, East 30 million.",
+            "caption": "Active subscribers by circle, in millions."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-2-4": {
       "id": "jip2-dilr-di-2-4",
@@ -47322,53 +48164,82 @@ window.ORBIT_CONFIG = {
         "Data Interpretation"
       ],
       "shortcut": "A condition fixes the bag's contents; the first probability cancels.",
-      "passage": "Study the regional telecom subscriber and revenue performance data and answer the questions.\n\nNote: ARPU = Average Revenue Per User. Total Monthly Revenue = (Prepaid Subs × Prepaid ARPU) + (Postpaid Subs × Postpaid ARPU).",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Circle",
-            "Active Subscribers (Millions)",
-            "Prepaid Share (%)",
-            "Monthly Postpaid ARPU (₹)",
-            "Monthly Prepaid ARPU (₹)"
-          ],
-          "rows": [
-            [
-              "North",
-              "40",
-              "80%",
-              "₹450",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Circle",
+              "Active Subscribers (Millions)",
+              "Prepaid Share (%)",
+              "Monthly Postpaid ARPU (₹)",
+              "Monthly Prepaid ARPU (₹)"
             ],
-            [
-              "West",
-              "50",
-              "70%",
-              "₹500",
-              "₹200"
+            "rows": [
+              [
+                "North",
+                "40",
+                "80%",
+                "₹450",
+                "₹180"
+              ],
+              [
+                "West",
+                "50",
+                "70%",
+                "₹500",
+                "₹200"
+              ],
+              [
+                "South",
+                "60",
+                "75%",
+                "₹480",
+                "₹190"
+              ],
+              [
+                "East",
+                "30",
+                "85%",
+                "₹420",
+                "₹160"
+              ]
             ],
-            [
-              "South",
-              "60",
-              "75%",
-              "₹480",
-              "₹190"
-            ],
-            [
-              "East",
-              "30",
-              "85%",
-              "₹420",
-              "₹160"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
-          "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+            "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
+            "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 180,
+            "sectors": [
+              {
+                "label": "North",
+                "value": 40
+              },
+              {
+                "label": "West",
+                "value": 50
+              },
+              {
+                "label": "South",
+                "value": 60
+              },
+              {
+                "label": "East",
+                "value": 30
+              }
+            ],
+            "alt": "The same 180 million subscribers as shares of the total: North 40 million, West 50 million, South 60 million, East 30 million.",
+            "caption": "Active subscribers by circle, in millions."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-dilr-di-2-5": {
       "id": "jip2-dilr-di-2-5",
@@ -47388,53 +48259,82 @@ window.ORBIT_CONFIG = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "Study the regional telecom subscriber and revenue performance data and answer the questions.\n\nNote: ARPU = Average Revenue Per User. Total Monthly Revenue = (Prepaid Subs × Prepaid ARPU) + (Postpaid Subs × Postpaid ARPU).",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "Circle",
-            "Active Subscribers (Millions)",
-            "Prepaid Share (%)",
-            "Monthly Postpaid ARPU (₹)",
-            "Monthly Prepaid ARPU (₹)"
-          ],
-          "rows": [
-            [
-              "North",
-              "40",
-              "80%",
-              "₹450",
-              "₹180"
+      "passage": null,
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Circle",
+              "Active Subscribers (Millions)",
+              "Prepaid Share (%)",
+              "Monthly Postpaid ARPU (₹)",
+              "Monthly Prepaid ARPU (₹)"
             ],
-            [
-              "West",
-              "50",
-              "70%",
-              "₹500",
-              "₹200"
+            "rows": [
+              [
+                "North",
+                "40",
+                "80%",
+                "₹450",
+                "₹180"
+              ],
+              [
+                "West",
+                "50",
+                "70%",
+                "₹500",
+                "₹200"
+              ],
+              [
+                "South",
+                "60",
+                "75%",
+                "₹480",
+                "₹190"
+              ],
+              [
+                "East",
+                "30",
+                "85%",
+                "₹420",
+                "₹160"
+              ]
             ],
-            [
-              "South",
-              "60",
-              "75%",
-              "₹480",
-              "₹190"
-            ],
-            [
-              "East",
-              "30",
-              "85%",
-              "₹420",
-              "₹160"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
-          "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+            "alt": "A table of 4 rows over the columns: Circle, Active Subscribers (Millions), Prepaid Share (%), Monthly Postpaid ARPU (₹), Monthly Prepaid ARPU (₹). Every number in it is the one the question paper prints.",
+            "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Study the regional telecom subscriber and revenue performance data and answer the questions."
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 180,
+            "sectors": [
+              {
+                "label": "North",
+                "value": 40
+              },
+              {
+                "label": "West",
+                "value": 50
+              },
+              {
+                "label": "South",
+                "value": 60
+              },
+              {
+                "label": "East",
+                "value": 30
+              }
+            ],
+            "alt": "The same 180 million subscribers as shares of the total: North 40 million, West 50 million, South 60 million, East 30 million.",
+            "caption": "Active subscribers by circle, in millions."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "jip2-lr-01": {
       "id": "jip2-lr-01",
