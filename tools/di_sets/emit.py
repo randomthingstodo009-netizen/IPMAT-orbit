@@ -201,6 +201,131 @@ def table_figure(table, caption):
     }
 
 
+# --------------------------------------------------------------------------- #
+# The chart beside the table
+# --------------------------------------------------------------------------- #
+#
+# Every DI set in the real papers is set with a chart as well as a grid: bar
+# charts, pie charts and the "mixed graph" that puts a pie over a table. These
+# 198 items shipped table-only, which is the one shape a paper never uses.
+#
+# Bar charts are what these caselets can carry honestly. No caselet here has a
+# column that is the remainder of its row, so a pie would have to invent the
+# whole it claims to draw a share of -- and it is not drawn.
+#
+# The chart has to be READABLE, not merely present. A bar chart of a column of
+# percentages against a column of rupees puts a 2% churn beside 148 rupees of
+# ARPU on one axis, and the bars lie to the student. So a chart is drawn only
+# when two columns share a unit; when none do, this returns None and the set is
+# drawn as the grid alone, which is honest.
+
+# Units that are not comparable even when two columns both carry them.
+_UNCHARTABLE = {'pct', '%', ''}
+
+# Within one bar group the shortest bar should still be a bar. Below this ratio
+# the smaller series disappears into the axis line -- the ferry caselet put 14
+# trips against 4,200 passengers, and the trips drew 0.4 pixels tall.
+_MIN_RATIO = 0.05
+
+
+def _pair_pair(table):
+    """Two columns a bar chart can honestly put on one axis, or None.
+
+    The same unit is necessary but not sufficient. Two columns can share a unit
+    string and not a scale -- "per day" covered both the trips and the
+    passengers -- and a grouped bar chart of those draws the smaller series as
+    nothing. The test is the one the reader applies: on the shared axis, is the
+    smallest bar still visible?
+    """
+    units = table.units
+    for i in range(len(units)):
+        for j in range(i + 1, len(units)):
+            if units[i] != units[j] or units[i] in _UNCHARTABLE:
+                continue
+            hi = max(max(v[i] for _, v in table.rows), max(v[j] for _, v in table.rows))
+            lo = min(min(v[i] for _, v in table.rows), min(v[j] for _, v in table.rows))
+            if hi <= 0 or lo < hi * _MIN_RATIO:
+                continue
+            return i, j
+    return None
+
+
+# Units are NOT printed anywhere a candidate can see them: the grid in the
+# passage is headings and numbers, and `Table.text()` never emits the unit
+# strings. So a chart here may not claim one -- an axis reading "in thousand"
+# would be a unit the student was never told, and "in ₹" on a column of
+# counts would be a plain lie. The axis carries the column's own name and
+# nothing else; the chart legend says what the other column is. Where a unit
+# matters to a chart, it is the caselet's job to say it in the question.
+
+def chart_figure(table, caption):
+    """The chart a paper would set beside this grid, or None when none is honest.
+
+    `caption` is the caselet's own intro, which is a paragraph; it is used only
+    to name the caselet. What the chart says about itself -- the two columns it
+    plots, in which order, against which rows -- is built from the grid, so the
+    label cannot drift from the numbers underneath it.
+    """
+    pair = _pair_pair(table)
+    if pair:
+        i, j = pair
+        cats = [lab for lab, _ in table.rows]
+        return {
+            'kind': 'bar-chart',
+            'spec': {
+                'categories': cats,
+                'series': [
+                    {'name': table.cols[i], 'values': [v[i] for _, v in table.rows]},
+                    {'name': table.cols[j], 'values': [v[j] for _, v in table.rows]},
+                ],
+                'unit': '',
+                'axis': '%s and %s' % (table.cols[i], table.cols[j]),
+                'rows': [[lab, v[i], v[j]] for lab, v in table.rows],
+                'alt': '%s against %s, %s by %s, as bars.' % (
+                    table.cols[i], table.cols[j], table.rowhead.lower(),
+                    table.rowhead_plural),
+                'caption': '%s and %s for each %s.' % (
+                    table.cols[i], table.cols[j], table.rowhead.lower()),
+            },
+        }
+
+    # No pair shares a unit: every column is in its own. One series still
+    # reads honestly on one axis, and a single-metric bar chart is a shape the
+    # papers print -- so chart the column that varies most across the rows,
+    # which is the one a bar has something to show. A column that is constant
+    # is dropped: five identical bars say nothing the cell does not.
+    best, spread = None, 0.0
+    for i in range(len(table.cols)):
+        if table.units[i] in _UNCHARTABLE:
+            continue
+        vals = [v[i] for _, v in table.rows]
+        if not vals or max(vals) == min(vals):
+            continue
+        mean = sum(vals) / float(len(vals))
+        if not mean:
+            continue
+        cv = (max(vals) - min(vals)) / mean
+        if cv > spread:
+            best, spread = i, cv
+    if best is None:
+        return None
+    i = best
+    return {
+        'kind': 'bar-chart',
+        'spec': {
+            'categories': [lab for lab, _ in table.rows],
+            'series': [{'name': table.cols[i],
+                        'values': [v[i] for _, v in table.rows]}],
+            'unit': '',
+            'axis': table.cols[i],
+            'rows': [[lab, v[i]] for lab, v in table.rows],
+            'alt': '%s, %s by %s, as bars.' % (
+                table.cols[i], table.rowhead.lower(), table.rowhead_plural),
+            'caption': '%s for each %s.' % (table.cols[i], table.rowhead.lower()),
+        },
+    }
+
+
 def bank_item(qid, device, item, passage, difficulty, figure=None):
     out = {
         'id': qid,
@@ -244,7 +369,10 @@ def main():
         for b, caselet in enumerate(paper_caselets, start=1):
             table = caselet['table']
             passage = caselet['intro'] + '\n\n' + table.text()
-            figure = table_figure(table, caselet['intro'].split('.')[0] + '.')
+            caption = caselet['intro'].split('.')[0] + '.'
+            table_fig = table_figure(table, caption)
+            chart = chart_figure(table, caption)
+            figure = [table_fig, chart] if chart else table_fig
             items = build_block(table, caselet['intro'], rng, '%s block %d' % (pid, b))
             qids = []
             # Six keys spread over four slots without a fixed pattern: a block
@@ -287,7 +415,10 @@ def main():
         rng = random.Random(2000 + d)
         table = caselet['table']
         passage = caselet['intro'] + '\n\n' + table.text()
-        figure = table_figure(table, caselet['intro'].split('.')[0] + '.')
+        caption = caselet['intro'].split('.')[0] + '.'
+        table_fig = table_figure(table, caption)
+        chart = chart_figure(table, caption)
+        figure = [table_fig, chart] if chart else table_fig
         items = build_block(table, caselet['intro'], rng, '%s' % pid)
         qids = []
         slots = (list(range(4)) + [rng.randrange(4), rng.randrange(4)])

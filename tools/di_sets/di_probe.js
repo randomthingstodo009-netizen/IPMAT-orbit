@@ -159,6 +159,42 @@ setTimeout(() => {
     ok('the Sectional tab renders', false, e.message);
   }
 
+  // ---- every set is set with a chart as well as its grid ----
+  //
+  // 198 items shipped table-only, which is the one shape a paper never uses.
+  // The chart has to be TRUE, not merely present: every bar in proportion to
+  // its value, and no bar so short it disappears beside its neighbour. The
+  // ferry caselet put 14 trips against 4,200 passengers on one axis and drew
+  // the trips 0.4 pixels tall -- present, and unreadable.
+  let chartBad = [], noChart = [], barChecked = 0;
+  Object.keys(D.bank).filter(k => /^di18-|^di6-/.test(k)).forEach(id => {
+    const q = D.bank[id];
+    const figs = Array.isArray(q.figures) ? q.figures : (q.figures ? [q.figures] : []);
+    if (!figs.some(f => f.kind === 'data-table')) chartBad.push(id + ':no-table');
+    const c = figs.find(f => f.kind === 'bar-chart');
+    if (!c) { noChart.push(id); return; }
+    barChecked += 1;
+    const node = win.ORBIT_FIGURES && win.ORBIT_FIGURES.render(c.kind, c.spec, c.spec.caption);
+    if (!node) { chartBad.push(id + ':no-render'); return; }
+    const rects = [...node.querySelectorAll('rect')].filter(r => Number(r.getAttribute('rx')) === 2);
+    const flat = [];
+    c.spec.categories.forEach((_, ci) => c.spec.series.forEach(s => flat.push(Number(s.values[ci]))));
+    if (rects.length !== flat.length) { chartBad.push(id + ':bars'); return; }
+    const hs = rects.map(r => Number(r.getAttribute('height')));
+    const ratio = hs[0] / flat[0];
+    for (let i = 0; i < flat.length; i++) {
+      if (Math.abs(hs[i] - flat[i] * ratio) > 0.6 ||
+          (flat[i] > 0 && hs[i] < 1.5)) { chartBad.push(id + ':bar' + i); return; }
+    }
+    if (hs.indexOf(Math.max(...hs)) !== flat.indexOf(Math.max(...flat))) {
+      chartBad.push(id + ':tallest');
+    }
+  });
+  ok('every DI set is drawn as a table and a chart', noChart.length === 0, noChart.slice(0, 6));
+  ok('every bar is in proportion to its value and tall enough to read',
+     chartBad.length === 0, chartBad.slice(0, 6));
+  ok('the bar checks actually ran', barChecked > 100, String(barChecked));
+
   report();
 
   function report() {
