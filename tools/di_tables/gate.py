@@ -156,6 +156,31 @@ def run():
     if verify_tables.run() != 0:
         failures.append("a drawn caselet's key does not follow from its own table")
 
+    # A caselet printed as a run-on list of "Label: value" lines is a table the
+    # paper sets as text, and a student reading it as a paragraph cannot compare
+    # a row with its neighbour at all. Three such lines in one passage is a
+    # column of values, so it must be drawn -- unless the caselet is one of the
+    # listed prose ones, where the units differ from row to row and there is no
+    # single column to head.
+    # NOTE: this one runs over the whole bank, not over `grouped`. A caselet is
+    # filed under whatever topic each question tests -- the household survey sits
+    # under "Set Theory" and the funnel under "Profit" -- so a list of figures
+    # hiding there is invisible to a check that starts from the topic. What makes
+    # it a table is the SHAPE of its passage, and the shape is what is read.
+    for qid, item in sorted(bank.items()):
+        text = (item.get("passage") or "").strip()
+        if not text or qid in extract.NOT_A_TABLE:
+            continue
+        if text in prose or _figs(item) or item.get("void"):
+            continue
+        if re.search(r"statement\s*(1|2)\s*alone", text, re.I):
+            continue          # the data-sufficiency rubric, not a caselet
+        rows = [ln for ln in text.split("\n")
+                if re.fullmatch(r"[-*\u2022]?\s*[A-Z][^:]{2,40}:\s*[-\u20b9$]?[\d,.]+%?", ln.strip())]
+        if len(rows) >= 3:
+            failures.append(f"{qid}: the passage is a column of {len(rows)} values "
+                            f"printed as a paragraph")
+
     # And a passage must not promise a table it does not print.
     for qid, item in bank.items():
         text = item.get("passage") or ""

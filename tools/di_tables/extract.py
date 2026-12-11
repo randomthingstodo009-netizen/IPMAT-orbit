@@ -204,6 +204,21 @@ def _name_from_intro(table, intro, heading=None):
             columns[1:] = parts
             return {"columns": columns, "rows": table["rows"]}
 
+    # A one-column list: the intro says what is being counted, and the column is
+    # that thing. "Survey of 1,000 households on ownership of devices:" names the
+    # count -- the rows are the categories. A heading with no noun to take (a
+    # bare "Note:") leaves the column blank, which `problems` then refuses.
+    if len(blank) == 1 and len(columns) == 2 and head:
+        name = re.sub(r"\s*\([^)]*\)\s*", " ", head).strip()
+        name = re.sub(r"^(survey|data|figures|table|counts|numbers)\s+of\s+", "", name, flags=re.I)
+        name = re.split(r"\s+(on|for|across|by|in|of)\s+", name, maxsplit=1)[0].strip(" ,.:")
+        # "1,000 households" -- the count is not the column's name; the noun is.
+        name = re.sub(r"^[\d,.]+\s+", "", name).strip()
+        if name and len(name.split()) <= 5 and name[:1].isalpha():
+            columns[1] = name
+            return {"columns": columns, "rows": table["rows"]}
+        return table
+
     # A heading that names each column with its unit: the name is the part before
     # the bracket. "MWh" alone would sit over a column of mixed figures.
     if " and " in head:
@@ -339,7 +354,14 @@ def _bullet_table(lines):
     # headings, which is not what the paper prints.
     if len(heads) < 1:
         return None
-    if len(heads) == 1 and (len(rows) < 3 or not str(heads[0]).strip()):
+    # A single column of figures IS a table when its rows are the items -- a score
+    # distribution, a funnel, a list of household counts -- and it needs three
+    # rows. Its heading need not be printed: several caselets list their counts
+    # under an intro that says what is being counted ("Survey of 1,000
+    # households on ownership of devices"), and the column name then comes from
+    # `_name_from_intro`, exactly as for a wider grid. Refusing it here is what
+    # left eight household counts as a paragraph.
+    if len(heads) == 1 and len(rows) < 3:
         return None
     # A label and one unnamed column is a list, not a table -- but only once the
     # caselet's intro has had its chance to name that column, which `_name_from_intro`
