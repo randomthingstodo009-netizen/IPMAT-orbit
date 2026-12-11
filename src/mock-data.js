@@ -111286,16 +111286,15 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "topic": "Logical Sequence",
       "difficulty": "Actual paper",
-      "prompt": "Match the LIST-I with LIST-II\nLIST-I (Problem Figure): A to D\nLIST-II (Missing Number): I. 6; II. 12; III. 29; IV. 18\n(Each problem figure in LIST-I is a picture with a number missing, and this source prints no description of the four figures. Shown for completeness and not scored.)",
+      "prompt": "Match LIST-I with LIST-II.\nLIST-I (problem figure), each a working row and a row with a blank:\nA. 2, 3, 4, 5, giving 12 ; then 5, 6, 3, 2, giving 18 ; then 5, 2, 9, 2 giving ?\nB. 2, 5, 1, 3, giving 13 ; then 5, 1, 4, 3, giving 17 ; then 5, 1, 4, 6 giving ?\nC. 15, 8, 10, 8, giving 14 ; then 9, 5, 8, 6, giving 8 ; then 11, 8, 6, 4 giving ?\nD. 7, 4, 5, 3, giving 13 ; then 8, 4, 9, 3, giving 5 ; then 9, 4, 8, 3 giving ?\nLIST-II (missing number): I. 6; II. 12; III. 29; IV. 18",
       "answer": 3,
-      "explanation": "The key is option 4, but the four missing numbers depend on four figures that are not described anywhere in this source. It is here because it was asked, and it earns nothing.",
+      "explanation": "Each figure has four numbers on a row and one in the middle, and the two completed rows in a figure show how the four make the middle one.\nA: 2 × 3 × 4 × 5 = 120, and 12 is that over 10; likewise 5 × 6 × 3 × 2 = 180, over 10 is 18. So 5 × 2 × 9 × 2 = 180 and the blank is 18. A goes with IV.\nB: (2 × 5) + (1 × 3) = 13 and (5 × 1) + (4 × 3) = 17, so (5 × 1) + (4 × 6) = 29. B goes with III.\nC: (15 − 8) × (10 − 8) = 14 and (9 − 5) × (8 − 6) = 8, so (11 − 8) × (6 − 4) = 6. C goes with I.\nD: (7 × 4) − (5 × 3) = 13 and (8 × 4) − (9 × 3) = 5, so (9 × 4) − (8 × 3) = 12. D goes with II.\nSo A - IV, B - III, C - I, D - II.",
       "tags": [
         "Logical Sequence"
       ],
       "shortcut": null,
       "trap": null,
       "passage": null,
-      "void": true,
       "options": [
         "A-II, B-III, C-IV, D-I",
         "A-III, B-II, C-IV, D-I",
@@ -117699,7 +117698,7 @@ window.ORBIT_MOCK_DATA = {
         "+4 for a correct answer and −1 for a wrong one, on every section.",
         "One shared 150-minute timer and free movement between sections; there is no sectional lock.",
         "The bar chart and the pie chart the paper prints as pictures are drawn here: the five cities' appeared-and-qualified counts, and the expenditure pie whose six sectors close at 360 degrees.",
-        "FIVE QUESTIONS ARE NOT SCORED, and each says why on the question: LR-02 is a figure to count squares in, LR-06 has pictures where LIST-I should be, LR-18 and LR-22 are a mirror image and a water image, and LR-19 is a series of figures. Three that used to be here are scored now: LR-07s four views of a die are transcribed and drawn, LR-24s set diagram is drawn with its numbers, and LR-13s LIST-II is described in words -- two separate circles inside a third, and so on -- since that is what its own solution does with the pictures. Each unscoreable question is printed because it was asked, and the total is stated out of what can be scored rather than 400.",
+        "FOUR QUESTIONS ARE NOT SCORED, and each says why on the question: LR-02 is a figure to count squares in, LR-18 and LR-22 are a mirror image and a water image, and LR-19 is a series of figures. Four that used to be here are scored now: LR-07s four views of a die are transcribed and drawn, LR-24s set diagram is drawn with its numbers, LR-13s LIST-II is described in words -- two separate circles inside a third, and so on -- since that is what its own solution does with the pictures, and LR-06s four figures are printed as the rows of numbers its solution works them out from. Each unscoreable question is printed because it was asked, and the total is stated out of what can be scored rather than 400.",
         "JIPMAT is conducted by NTA and its papers are published, so this is the real paper rather than a reconstruction of its pattern."
       ],
       "routes": [
