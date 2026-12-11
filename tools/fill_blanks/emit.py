@@ -52,7 +52,32 @@ def collect():
     # round adds one more set of each. Shapes are registered in blocks, so sort
     # by id rather than trusting the order the shape files happen to be listed in.
     sets.sort(key=lambda st: st['id'])
+    problems += repeated_options(bank)
     return bank, sets, problems
+
+
+def repeated_options(bank):
+    """Flag an option text that appears in more than one item.
+
+    The probe checks each item on its own, so it cannot see a shelf that reuses the
+    same sentence as a distractor in two different sets -- which is what happens
+    when a set is adapted from another by changing the stem rather than the
+    options. A repeated option is not wrong item by item and is still a defect: a
+    candidate working through the shelf meets the same wrong answer twice.
+    Idiom items are exempt, since the distractors there are drawn from the same
+    small stock of malformed variants and a phrase reappearing is the point.
+    """
+    seen, out = {}, []
+    for qid, item in bank.items():
+        if item['topic'].endswith('One Blank'):
+            continue
+        for o in item['options']:
+            key = ' '.join(o.lower().split())
+            if key in seen and seen[key] != qid:
+                out.append('%s: option repeats one already used in %s (%r)'
+                           % (qid, seen[key], o[:48]))
+            seen.setdefault(key, qid)
+    return out
 
 
 def build_js(bank, sets):
