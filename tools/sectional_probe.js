@@ -173,10 +173,17 @@ setTimeout(()=>{
   const lrdiAreas=[...$('#mock-dialog-body').querySelectorAll('.mx-area-tile')]
     .map(x=>x.querySelector('.mx-area-tile-name').textContent.trim());
   console.log('   LRDI areas:', lrdiAreas);
-  // Six now: the three topic areas, the 18-question DI shelf, the 6-question DI
-  // drills, and the 25-question LR sectionals. The old 12-question DI shelf was
-  // withdrawn, so its name must be gone rather than merely uncounted.
-  ok('LRDI shows its six shelves', lrdiAreas.length===6, lrdiAreas);
+  // The shelf count grew every time a topic shelf was added, so asserting the
+  // number meant this probe had to be edited by whoever added content -- and the
+  // last time it was not, CI failed on a shelf that was working perfectly. The
+  // list that matters is the named one: the three topic areas, the two DI
+  // shelves, the LR sectionals, and one shelf per Practice -> LRDI topic.
+  const TOPIC_SHELVES = ['Calendar', 'Clock', 'Blood Relations', 'Directions',
+    'Seating Arrangement'];
+  ok('LRDI shows every shelf it is meant to show',
+     lrdiAreas.length === 6 + TOPIC_SHELVES.length, lrdiAreas);
+  TOPIC_SHELVES.forEach(t => ok('LRDI carries the ' + t + ' topic shelf',
+    lrdiAreas.some(a => a.indexOf(t + ' \u2014 2 sets of 25') === 0), lrdiAreas));
   ok('LRDI keeps its three topic areas',
      ['Data interpretation','Arrangements & ranking','Logical reasoning'].every(a=>lrdiAreas.includes(a)),
      lrdiAreas);
