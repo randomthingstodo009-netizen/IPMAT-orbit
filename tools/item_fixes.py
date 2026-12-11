@@ -331,86 +331,19 @@ FIXES = {
 
     # ================================================================== #
     # Arithmetic and algebra items whose keys or options were wrong.
+    #
+    # Twelve repairs for ind2-mcq-02/03/05/06/08 and ind2-sa-01/02/04/06/12/13,
+    # plus ind2-mcq-26, used to sit here. Do not add them back. They were
+    # written against the question texts those ids carried at the time; the
+    # Indore generator (tools/indore_mocks) later replaced those texts, and
+    # because this module is applied after it, the repairs kept overwriting the
+    # new questions with the old ones. What shipped was an item asking about
+    # the probability of independent events whose four options were all in
+    # hours, and a seating question whose explanation counted book allocations.
+    # The generator's own output is correct for every one of those ids, so the
+    # stale overrides are deleted rather than rewritten. tools/check_fixes.py
+    # now refuses an override that disagrees with the stem's own numbers.
     # ================================================================== #
-    "ind2-mcq-02": {
-        "options": ["1.2", "1.5", "1.8", "2.4"],
-        "answer": 1,
-        "explanation": EXPL.format(
-            concept="Swap x with 1/x to get a second equation, then solve the pair for f.",
-            steps=(
-                "Given 2f(x) + 3f(1/x) = 5x + 4/x. Replacing x by 1/x gives 3f(x) + 2f(1/x) = 5/x + 4x. "
-                "Multiply the first by 3 and the second by 2, then subtract: "
-                "5f(1/x) = 15x + 12/x − (10/x + 8x) = 7x + 2/x, so f(1/x) = (7x + 2/x)/5. "
-                "Write y = 1/x, so x = 1/y and f(y) = (7/y + 2y)/5. "
-                "At y = 2: f(2) = (3.5 + 4)/5 = 7.5/5 = 1.5."
-            ),
-            shortcut="Once one of the two unknowns is isolated the other follows by changing variables.",
-            trap="Substituting x = 2 into the original equation and treating f(1/2) as zero.",
-        ),
-    },
-    "ind2-mcq-03": {
-        "options": ["4", "6", "7", "10"],
-        "answer": 2,
-        "explanation": EXPL.format(
-            concept="Turn the logarithm inequality into a modulus inequality, then count integer squares.",
-            steps=(
-                "log₂|x² − 7| ≤ 3 means 0 < |x² − 7| ≤ 8, i.e. −8 ≤ x² − 7 ≤ 8 with x² ≠ 7, "
-                "so −1 ≤ x² ≤ 15 and x² ≠ 7. Since x² ≥ 0 this is 0 ≤ x² ≤ 15, x² ≠ 7. "
-                "Integer squares in range are 0, 1, 4, 9 — none of them equals 7, so the base condition holds. "
-                "x² = 0 gives x = 0 (one value); x² = 1, 4, 9 each give two integers, so 1 + 2 + 2 + 2 = 7."
-            ),
-            shortcut="Count x² values, not x values: 4 squares, one of which is 0.",
-            trap="Forgetting that x = 0 is a single solution while every other square contributes two.",
-        ),
-    },
-    "ind2-mcq-05": {
-        "prompt": (
-            "Let A be a 2×2 matrix satisfying A² − 4A + 3I = O, where O is the zero matrix and I is the identity "
-            "matrix. If A⁵ = pA + qI for scalar constants p and q, what is the value of p?"
-        ),
-        "answer": 1,
-        "explanation": EXPL.format(
-            concept="Reduce the high power of A using the relation A² = 4A − 3I, and write the result as pA + qI.",
-            steps=(
-                "A² = 4A − 3I. "
-                "A³ = 4A² − 3A = 4(4A − 3I) − 3A = 13A − 12I. "
-                "A⁴ = 13A² − 12A = 13(4A − 3I) − 12A = 40A − 39I. "
-                "A⁵ = 40A² − 39A = 40(4A − 3I) − 39A = 121A − 120I. "
-                "Matching coefficients gives p = 121 and q = −120."
-            ),
-            shortcut="The coefficients 1, 4, 13, 40, 121 follow aₙ₊₁ = 4aₙ − 3aₙ₋₁.",
-            trap="Reading the answer as p + q = 1, which is a different question.",
-        ),
-    },
-    "ind2-mcq-06": {
-        "answer": 1,
-        "explanation": EXPL.format(
-            concept="Count non-negative solutions with stars and bars, then subtract the cases that break the cap.",
-            steps=(
-                "Give each student one book, then let yᵢ = xᵢ − 1, so y₁ + y₂ + y₃ = 7 with 0 ≤ yᵢ ≤ 4. "
-                "Unrestricted solutions: C(9, 2) = 36. "
-                "If one yᵢ ≥ 5 the remaining sum is 2, giving C(4, 2) = 6 solutions, and there are 3 choices of variable, "
-                "so subtract 18. Two variables cannot both exceed 4 because 5 + 5 > 7. "
-                "Answer = 36 − 18 = 18."
-            ),
-            shortcut="C(9,2) − 3·C(4,2) = 36 − 18.",
-            trap="Forgetting that only one student can exceed the cap, and subtracting 3 × 6 twice.",
-        ),
-    },
-    "ind2-mcq-08": {
-        "options": ["7.2 hours", "8.0 hours", "9.2 hours", "10.29 hours"],
-        "answer": 3,
-        "explanation": EXPL.format(
-            concept="Add filling rates and subtract the emptying rate, working in tank-per-hour.",
-            steps=(
-                "A fills at 1/12 per hour, B at 1/18, and C empties at 1/24 per hour. "
-                "Net rate = 1/12 + 1/18 − 1/24 = 6/72 + 4/72 − 3/72 = 7/72 per hour. "
-                "Time = 72/7 hours ≈ 10.29 hours."
-            ),
-            shortcut="The LCM of 12, 18 and 24 is 72, so the rates become 6/72, 4/72 and 3/72.",
-            trap="Adding the emptying pipe's rate instead of subtracting it, which gives 72/13 ≈ 5.5 hours.",
-        ),
-    },
     "ind-mcq-14": {
         "options": ["21,600", "25,200", "37,800", "75,600"],
         "answer": 2,
@@ -584,78 +517,6 @@ FIXES = {
             ),
             shortcut="Take the LCM of each runner's lap time: 200 s, 120 s and 300 s share 600.",
             trap="Taking LCM(120, 300) = 600 by only comparing two of the three runners, which happens to be right here but fails in general.",
-        ),
-    },
-    "ind2-sa-01": {
-        "explanation": EXPL.format(
-            concept="Clear the fractions and complete the product to use the divisor-counting trick.",
-            steps=(
-                "36(x + y) = xy rearranges to xy − 36x − 36y = 0. Adding 36² gives (x − 36)(y − 36) = 1296. "
-                "Since 1296 = 2⁴·3⁴, it has (4 + 1)(4 + 1) = 25 divisors. "
-                "Positive x and y force x > 36 and y > 36, so each divisor d of 1296 gives the pair x = 36 + d, y = 36 + 1296/d. "
-                "The condition x ≤ y keeps one member of each divisor pair; as 1296 is a perfect square the pairs number (25 + 1)/2 = 13."
-            ),
-            shortcut="Number of solutions to 1/x + 1/y = 1/n with x ≤ y is ⌈d(n²)/2⌉.",
-            trap="Counting all 25 divisors, which double-counts each (x, y) with its mirror image.",
-        ),
-    },
-    "ind2-sa-02": {
-        "explanation": EXPL.format(
-            concept="Use the symmetric power identity for the sum of cubes of the roots.",
-            steps=(
-                "For x³ − 3x² − 4x + 2: α + β + γ = 3, αβ + βγ + γα = −4 and αβγ = −2. "
-                "α³ + β³ + γ³ = (α + β + γ)³ − 3(α + β + γ)(αβ + βγ + γα) + 3αβγ "
-                "= 27 − 3(3)(−4) + 3(−2) = 27 + 36 − 6 = 57."
-            ),
-            shortcut="Write the three Vieta values down first; the identity then needs no expansion.",
-            trap="Sign errors on the middle term — the product (sum)(sum of pairs) is negative, so it adds.",
-        ),
-    },
-    "ind2-sa-04": {
-        "explanation": EXPL.format(
-            concept="Use the telescoping identity k·k! = (k + 1)! − k!.",
-            steps=(
-                "Σ k·k! from k = 1 to 50 telescopes to 51! − 1. "
-                "51! contains far more factors of 2 and 5 than needed for 100, so 51! ≡ 0 (mod 100). "
-                "The remainder is therefore 0 − 1 ≡ 99 (mod 100)."
-            ),
-            shortcut="A single application of k·k! = (k + 1)! − k! collapses the whole sum.",
-            trap="Reporting 0, forgetting that 51! − 1 leaves a remainder of 99, not 100.",
-        ),
-    },
-    "ind2-sa-06": {
-        "explanation": EXPL.format(
-            concept="Reduce the exponent modulo the order of 3 modulo 100.",
-            steps=(
-                "φ(100) = 40, and the order of 3 modulo 100 is 20 because 3²⁰ = (3⁴)⁵ = 81⁵ = (80 + 1)⁵ ≡ 1 (mod 100). "
-                "2026 = 20 × 101 + 6, so 3²⁰²⁶ ≡ 3⁶ (mod 100). "
-                "3⁶ = 729 ≡ 29 (mod 100)."
-            ),
-            shortcut="Compute successive squares: 3² = 9, 3⁴ = 81 ≡ −19, then 3⁶ = 81 × 9 = 729 → 29.",
-            trap="Reducing the exponent modulo 40 and still arriving at 29, which hides the fact that the true order is 20.",
-        ),
-    },
-    "ind2-sa-12": {
-        "explanation": EXPL.format(
-            concept="Factor the difference of cubes and supply each factor from the given symmetric data.",
-            steps=(
-                "(x − y)² = x² + y² − 2xy = 25 − 24 = 1, so |x − y| = 1. "
-                "|x³ − y³| = |x − y|·(x² + xy + y²) = 1 × (25 + 12) = 37."
-            ),
-            shortcut="Only |x − y| and x² + xy + y² are needed — both come straight from the givens.",
-            trap="Computing (x + y)² and then using |x + y| in the factorisation, which does not appear there.",
-        ),
-    },
-    "ind2-sa-13": {
-        "explanation": EXPL.format(
-            concept="The remainder modulo x² + 1 is P(i) written as ai + b.",
-            steps=(
-                "i²⁰²⁶ = (i²)¹⁰¹³ = (−1)¹⁰¹³ = −1. "
-                "i¹⁰¹³ = (i⁴)²⁵³ · i = i. "
-                "P(i) = (−1) − 3(i) + 5 = 4 − 3i, so b = 4 and a = −3, giving a + b = 1."
-            ),
-            shortcut="Reduce the two exponents modulo 4 before doing anything else.",
-            trap="Reporting a − b or |a| + b; read the question as a + b, which is 1.",
         ),
     },
     "ind-mcq-16": {
@@ -1007,35 +868,29 @@ FIXES = {
             trap="Adding the reworked units back in, which changes both totals and the ratio.",
         ),
     },
+    # The stem is a 60-litre milk-and-water mixture asked how much water to add;
+    # the options and explanation shipped from a derangement item, so the four
+    # options were probabilities for a question nobody had been asked. Rebuilt
+    # around the mixture: 2 : 1 of 60 litres is 40 litres of milk and 20 of
+    # water, and milk is unchanged by adding water, so 40 = 20 + w gives w = 20.
     "roh3-qa-22": {
-        "options": ["3/8", "1/4", "11/24", "1/2"],
+        "options": ["20 litres", "10 litres", "30 litres", "15 litres"],
         "answer": 0,
         "explanation": EXPL.format(
-            concept="Count the derangements of four items and divide by all arrangements.",
+            concept="Adding water changes the water alone, so the milk figure is "
+                    "the fixed point the equation is written around.",
             steps=(
-                "Total arrangements = 4! = 24. "
-                "Derangements satisfy D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 24 × 9/24 = 9. "
-                "Probability = 9/24 = 3/8."
+                "In 60 litres at 2 : 1, milk = 60 × 2/3 = 40 litres and water = 20 litres. "
+                "After adding w litres of water the milk is still 40, and the ratio 1 : 1 "
+                "needs milk = water, so 40 = 20 + w. Hence w = 20 litres, and the mixture "
+                "is then 40 litres of milk and 40 of water in 80 litres."
             ),
-            shortcut="The derangement sequence is D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, so the answer is 9/24.",
-            trap="Using 1 − 9/24 = 15/24, which is the probability that at least one letter is correct.",
+            shortcut="Milk is 2/3 of 60 = 40, water 1/3 = 20, so the gap to close is 40 − 20 = 20.",
+            trap="Reporting 30 litres, which doubles the water but leaves 40 : 50 rather "
+                 "than 1 : 1, or taking the 40 litres of milk as the answer.",
         ),
     },
 
-    "ind2-mcq-26": {
-        "explanation": EXPL.format(
-            concept="Usable units are what was received minus what was lost, and "
-                    "the question asks which row leaves the most.",
-            steps=(
-                "J: 200 − 10 = 190. K: 150 − 6 = 144. L: 175 − 14 = 161. "
-                "M: 120 − 5 = 115. The largest is J's 190."
-            ),
-            shortcut="Only J breaks 150 usable units, so nothing else needs "
-                     "checking once J is done.",
-            trap="Losing 10 kg of 200 leaves more than losing 6 kg of 150; the "
-                 "loss has to be taken off its own row, not compared across rows.",
-        ),
-    },
 
     # canonical spelling for the α/β cubic-question prompts
                                         
@@ -1786,6 +1641,110 @@ FIXES_LATE.update({
         "trap": "₹15,00,000 is the budget if reserves were thought to be 10% "
                 "of the total. Administration takes half the remainder, which "
                 "is 15%, not 20%.",
+    },
+})
+
+# ================================================================== #
+# Four jipmat-02 verbal items whose explanation identifies the correct option
+# by letter. Their options were rotated for balance after the explanation was
+# written, so the letter now points at a different option: jip2-va-07 says
+# "Option A is correct" while the key is B, jip2-va-08 says A while the key is
+# C, jip2-va-09 says A while the key is D, and jip2-lr-03's step 4 says "Option
+# D precisely names this" while the key is C. The keys themselves are right --
+# in jip2-va-08, for instance, the singular 'that of' is what fixes the illogical
+# comparison, and that is option C. Only the label was stale, so each sentence is
+# rewritten to name the answer by its text. Nothing here depends on a position.
+# ================================================================== #
+FIXES_LATE.update({
+    "jip2-va-07": {
+        "explanation": (
+            "Concept: Mandative Subjunctive Mood with Verbs of Demand, "
+            "Insistence, and Decree.\n\n"
+            "Step-by-step:\n"
+            "• Rule: Clauses following verbs of demand, request, mandate, or "
+            "insistence ('demand that', 'insist that', 'recommend that') require "
+            "the mandative subjunctive mood.\n"
+            "• The mandative subjunctive strictly takes the base form of the verb "
+            "(infinitive without 'to') regardless of the subject's grammatical "
+            "number or tense: 'divest', not 'divests' or 'divested'.\n"
+            "• The answer is \u201cthe conglomerate divest its telecommunications "
+            "assets\u201d: 'demanded that the conglomerate DIVEST' is the "
+            "subjunctive after a verb of demand.\n"
+            "• 'Divests' is indicative and 'divested' is past indicative; both are "
+            "ungrammatical in a mandative clause.\n"
+            "• Adding 'must' is redundant: 'demanded that ... must divest' "
+            "violates standard mandative syntax by marking the clause twice.\n\n"
+            "Shortcut: Subjunctive formula: 'demanded that [subject] + [base "
+            "verb]' \u2014 'demanded that the conglomerate DIVEST'.\n\n"
+            "Trap: Selecting 'divests' because 'conglomerate' is a singular noun, "
+            "forgetting the subjunctive rule."
+        ),
+    },
+    "jip2-va-08": {
+        "explanation": (
+            "Concept: Illogical Comparison (Apples-to-Oranges) and Pronoun of "
+            "Replacement 'That of'.\n\n"
+            "Step-by-step:\n"
+            "• Rule: A sentence must compare logically parallel entities. Here the "
+            "subject is 'The carbon intensity' \u2014 a singular measurement.\n"
+            "• 'The carbon intensity ... exceeds consumer services' illogically "
+            "compares a measurement to a sector of industry.\n"
+            "• To compare intensity with intensity the singular demonstrative "
+            "'that of' is required: \u201cthe carbon intensity of heavy industrial "
+            "manufacturing far exceeds that of consumer services\u201d.\n"
+            "• 'Those of' is plural and cannot stand in for the singular "
+            "'intensity'.\n"
+            "• 'Exceed' is a plural verb and does not agree with the singular "
+            "subject 'intensity'.\n\n"
+            "Shortcut: Compare intensity to intensity using 'that of': 'carbon "
+            "intensity ... exceeds THAT OF consumer services'.\n\n"
+            "Trap: Comparing a statistical attribute directly to a category of "
+            "organisations, which is the option that omits 'that of'."
+        ),
+    },
+    "jip2-va-09": {
+        "explanation": (
+            "Concept: Double-Blank Completion \u2014 Semantic Concession and "
+            "Retrospective Vindication.\n\n"
+            "Step-by-step:\n"
+            "• Structural clue: 'While ... initially dismissed as unnecessarily "
+            "[Blank 1], subsequent turbulence proved ... remarkably [Blank 2].'\n"
+            "• The conjunction 'While' contrasts initial scepticism with later "
+            "vindication.\n"
+            "• Blank 1 describes predictions that seemed overly fearful: "
+            "'alarmist'.\n"
+            "• Blank 2 describes warnings that turned out to be accurate in "
+            "hindsight: 'prescient'.\n"
+            "• \u201calarmist ... prescient\u201d is the only pair that delivers "
+            "both halves: the dismissal and the vindication.\n\n"
+            "Shortcut: Initial dismissal of being overly fearful ('alarmist') "
+            "followed by accurate foresight ('prescient').\n\n"
+            "Trap: Selecting 'sanguine' (optimistic), which contradicts 'cautious "
+            "warnings' rather than being dismissed by them."
+        ),
+    },
+    "jip2-lr-03": {
+        "explanation": (
+            "Concept: Critical Reasoning \u2014 Correlation vs. Causation Fallacy "
+            "(Omitted Variable Bias).\n\n"
+            "Step-by-step:\n"
+            "1. Evidence: daily green tea drinkers visit doctors 40% less "
+            "frequently. That is a correlation.\n"
+            "2. Conclusion drawn: green tea directly prevents illness. That is a "
+            "causal claim.\n"
+            "3. Flaw: people who proactively drink green tea daily often lead "
+            "healthier lives overall \u2014 regular exercise, a balanced diet, "
+            "higher socioeconomic status, not smoking. Those confounding habits "
+            "could produce the lower doctor visits without the tea doing "
+            "anything.\n"
+            "4. The option that names this \u2014 \u201cit mistakes a statistical "
+            "correlation between two variables for a direct causal "
+            "relationship\u201d \u2014 is the one the passage's flaw calls for.\n\n"
+            "Shortcut: Correlation does not imply causation; a third variable "
+            "(healthy-user bias) explains the link.\n\n"
+            "Trap: Choosing the option about sample size. The passage gives no "
+            "sample size at all, so that objection is invented."
+        ),
     },
 })
 

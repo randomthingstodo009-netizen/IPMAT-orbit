@@ -39525,17 +39525,17 @@ window.ORBIT_CONFIG = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "Rs 5000 is increased by 25%, then decreased by 10%, then increased by 20%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
+      "prompt": "Rs 5000 is increased by 20%, then decreased by 20%, then increased by 25%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
-        "7250",
-        "7000",
-        "6750",
-        "5000"
+        "5000",
+        "6500",
+        "6000",
+        "6250"
       ],
       "answer": 2,
-      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 25/100) x (1 - 10/100) x (1 + 20/100) = 5000 x 27/20 = 6750. Adding the rates first gives 6750, which ignores that each step is taken on a different base.",
-      "shortcut": "Chain the multipliers 1.25, 0.9 and 1.2, then multiply by the principal once.",
-      "trap": "Answering 6750, from adding the rates.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 20/100) x (1 - 20/100) x (1 + 25/100) = 5000 x 6/5 = 6000. Adding the rates first gives 6250, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.2, 0.8 and 1.25, then multiply by the principal once.",
+      "trap": "Answering 6250, from adding the rates.",
       "id": "ind1-mcq-18",
       "tags": [
         "Percentages"
@@ -39656,7 +39656,7 @@ window.ORBIT_CONFIG = {
         "26% higher",
         "40% higher",
         "28% higher",
-        "90% higher"
+        "90% lower"
       ],
       "answer": 0,
       "explanation": "Multiply the three multipliers: (1 + 5/100)(1 - 25/100)(1 + 60/100) = 63/50. A single multiplier of 63/50 is a change of 26%, that is 26% higher. Adding the three rates gives 40%, which is not the same thing, because each rate is taken on a different base.",
@@ -40401,7 +40401,7 @@ window.ORBIT_CONFIG = {
         "care work should be better paid, because the tasks that resist automation are exactly the ones the labour market has decided to value least."
       ],
       "answer": 1,
-      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is option B almost verbatim. “Automation will not eliminate work ...” is a claim the author makes in passing but it is not the argument. “Machines have never actually replaced human ...” is false and the passage says the clerk 'became a clerk doing a narrower job'. “Care work should be better paid ...” is an example the author uses, not the thesis.",
+      "explanation": "The passage's central move is explicitly reasoning: the prediction assumes the tasks that survive are valuable, and 'nothing makes them move together'. That is “the claim that automation frees workers for better ...” almost verbatim. “Automation will not eliminate work ...” is a claim the author makes in passing but it is not the argument. “Machines have never actually replaced human ...” is false and the passage says the clerk 'became a clerk doing a narrower job'. “Care work should be better paid ...” is an example the author uses, not the thesis.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -40423,7 +40423,7 @@ window.ORBIT_CONFIG = {
         "clerical work was poorly paid before automation."
       ],
       "answer": 2,
-      "explanation": "The clerk 'did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost'. That is a change in bargaining position, which is exactly option A. “Clerical work was poorly paid before automation” is not stated. C refers to a later observation about what statistics count, not to the clerk. “Machines in 1910 were less capable than expected” is not claimed.",
+      "explanation": "The clerk 'did not usually become unemployed; she became a clerk doing a narrower job for a wage set against the machine's running cost'. That is a change in bargaining position, which is exactly “automation typically changes the terms of ...”. “Clerical work was poorly paid before automation” is not stated. C refers to a later observation about what statistics count, not to the clerk. “Machines in 1910 were less capable than expected” is not claimed.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -43651,13 +43651,13 @@ window.ORBIT_CONFIG = {
       "difficulty": "Moderate",
       "prompt": "A geometric progression with positive common ratio has first term 4 and third term 36. Working from those two terms, what is its sixth term?",
       "options": [
-        "1.2",
-        "1.5",
-        "1.8",
-        "2.4"
+        "2916",
+        "324",
+        "8748",
+        "972"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Swap x with 1/x to get a second equation, then solve the pair for f.\nStep-by-Step Solution: Given 2f(x) + 3f(1/x) = 5x + 4/x. Replacing x by 1/x gives 3f(x) + 2f(1/x) = 5/x + 4x. Multiply the first by 3 and the second by 2, then subtract: 5f(1/x) = 15x + 12/x − (10/x + 8x) = 7x + 2/x, so f(1/x) = (7x + 2/x)/5. Write y = 1/x, so x = 1/y and f(y) = (7/y + 2y)/5. At y = 2: f(2) = (3.5 + 4)/5 = 7.5/5 = 1.5.\nShortcut: Once one of the two unknowns is isolated the other follows by changing variables.\nExam Trap: Substituting x = 2 into the original equation and treating f(1/2) as zero.",
+      "answer": 3,
+      "explanation": "The third term is ar^2 = 36, and the first is a = 4, so r^2 = 9 and r = 3. The sixth term is ar^5 = 4 x 3^5 = 972. The wrong answers come from multiplying by r twice more from the third term without counting which power is which.",
       "shortcut": "ar^2 to ar^5 is three multiplications by r, not two.",
       "trap": "Answering 324, which reaches the fifth term rather than the sixth.",
       "id": "ind2-mcq-02",
@@ -43672,13 +43672,13 @@ window.ORBIT_CONFIG = {
       "difficulty": "Moderate",
       "prompt": "What is the value of log to the base 2 of (8^2 x 2^3)?",
       "options": [
-        "4",
+        "9",
         "6",
-        "7",
+        "3",
         "10"
       ],
-      "answer": 2,
-      "explanation": "Key Concept: Turn the logarithm inequality into a modulus inequality, then count integer squares.\nStep-by-Step Solution: log₂|x² − 7| ≤ 3 means 0 < |x² − 7| ≤ 8, i.e. −8 ≤ x² − 7 ≤ 8 with x² ≠ 7, so −1 ≤ x² ≤ 15 and x² ≠ 7. Since x² ≥ 0 this is 0 ≤ x² ≤ 15, x² ≠ 7. Integer squares in range are 0, 1, 4, 9 — none of them equals 7, so the base condition holds. x² = 0 gives x = 0 (one value); x² = 1, 4, 9 each give two integers, so 1 + 2 + 2 + 2 = 7.\nShortcut: Count x² values, not x values: 4 squares, one of which is 0.\nExam Trap: Forgetting that x = 0 is a single solution while every other square contributes two.",
+      "answer": 0,
+      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_2(8^2 x 2^3) = 2 log_2(8) + 3 log_2(2). Now log_2(8) = 3, because 2^3 = 8, and log_2(2) = 1. So the value is 2 x 3 + 3 x 1 = 9. Using only the power rule answers 6 and drops the second factor.",
       "shortcut": "A product becomes a sum; a power becomes a multiplier.",
       "trap": "Answering 6, which is log of 8^2 alone.",
       "id": "ind2-mcq-03",
@@ -43712,15 +43712,15 @@ window.ORBIT_CONFIG = {
       "topic": "Inequalities",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "Let A be a 2×2 matrix satisfying A² − 4A + 3I = O, where O is the zero matrix and I is the identity matrix. If A⁵ = pA + qI for scalar constants p and q, what is the value of p?",
+      "prompt": "How many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
       "options": [
         "4",
         "7",
         "5",
         "6"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Reduce the high power of A using the relation A² = 4A − 3I, and write the result as pA + qI.\nStep-by-Step Solution: A² = 4A − 3I. A³ = 4A² − 3A = 4(4A − 3I) − 3A = 13A − 12I. A⁴ = 13A² − 12A = 13(4A − 3I) − 12A = 40A − 39I. A⁵ = 40A² − 39A = 40(4A − 3I) − 39A = 121A − 120I. Matching coefficients gives p = 121 and q = −120.\nShortcut: The coefficients 1, 4, 13, 40, 121 follow aₙ₊₁ = 4aₙ − 3aₙ₋₁.\nExam Trap: Reading the answer as p + q = 1, which is a different question.",
+      "answer": 2,
+      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 2), and the product is strictly negative only when x < 2. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 2. The integers -3 to 1 number 5, and removing x = 3 leaves 5. Forgetting to remove the repeated root gives 5.",
       "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
       "trap": "5 forgets that the repeated root makes the product exactly zero.",
       "id": "ind2-mcq-05",
@@ -43740,8 +43740,8 @@ window.ORBIT_CONFIG = {
         "12",
         "1800"
       ],
-      "answer": 1,
-      "explanation": "Key Concept: Count non-negative solutions with stars and bars, then subtract the cases that break the cap.\nStep-by-Step Solution: Give each student one book, then let yᵢ = xᵢ − 1, so y₁ + y₂ + y₃ = 7 with 0 ≤ yᵢ ≤ 4. Unrestricted solutions: C(9, 2) = 36. If one yᵢ ≥ 5 the remaining sum is 2, giving C(4, 2) = 6 solutions, and there are 3 choices of variable, so subtract 18. Two variables cannot both exceed 4 because 5 + 5 > 7. Answer = 36 − 18 = 18.\nShortcut: C(9,2) − 3·C(4,2) = 36 − 18.\nExam Trap: Forgetting that only one student can exceed the cap, and subtracting 3 × 6 twice.",
+      "answer": 3,
+      "explanation": "Seat everyone first: P(7, 5) = 2520 ways. Now count the forbidden seatings, in which the 2 occupy a run of 2 consecutive seats. The run can start at any of 7 - 2 + 1 = 6 positions, the 2 can be ordered inside it in 2! ways, and the other 3 people take seats from the 5 left over in P(5, 3) ways, giving 720. The answer is 2520 - 720 = 1800.",
       "shortcut": "Count the forbidden configuration and subtract; 'not all together' is the complement of one block, because the group is one group.",
       "trap": "Answering 720, which is the count the question rules out.",
       "id": "ind2-mcq-06",
@@ -43777,13 +43777,13 @@ window.ORBIT_CONFIG = {
       "difficulty": "Hard",
       "prompt": "The probability that event A occurs is 1/2, and the probability that event B occurs is 1/3. The two events are independent. What is the probability that exactly one of them occurs?",
       "options": [
-        "7.2 hours",
-        "8.0 hours",
-        "9.2 hours",
-        "10.29 hours"
+        "3/2",
+        "1/2",
+        "1/6",
+        "5/6"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Add filling rates and subtract the emptying rate, working in tank-per-hour.\nStep-by-Step Solution: A fills at 1/12 per hour, B at 1/18, and C empties at 1/24 per hour. Net rate = 1/12 + 1/18 − 1/24 = 6/72 + 4/72 − 3/72 = 7/72 per hour. Time = 72/7 hours ≈ 10.29 hours.\nShortcut: The LCM of 12, 18 and 24 is 72, so the rates become 6/72, 4/72 and 3/72.\nExam Trap: Adding the emptying pipe's rate instead of subtracting it, which gives 72/13 ≈ 5.5 hours.",
+      "answer": 1,
+      "explanation": "'Exactly one' is A and not-B, or B and not-A, and the two cases are mutually exclusive so their probabilities add: 1/2 x (1 - 1/3) + (1 - 1/2) x 1/3 = 1/3 + 1/6 = 1/2. The probability that neither occurs is 1/3, and 1/2 + 0 adds up correctly with the two cases where both occur, 1/6, and neither, 1/3.",
       "shortcut": "'Exactly one' = one occurs and the other does not; add the two exclusive cases.",
       "trap": "Answering 5/6, which double-counts the case where both occur.",
       "id": "ind2-mcq-08",
@@ -43989,7 +43989,7 @@ window.ORBIT_CONFIG = {
       "options": [
         "30% higher",
         "27% higher",
-        "70% higher",
+        "70% lower",
         "25% higher"
       ],
       "answer": 3,
@@ -44163,7 +44163,7 @@ window.ORBIT_CONFIG = {
         "J"
       ],
       "answer": 3,
-      "explanation": "Key Concept: Usable units are what was received minus what was lost, and the question asks which row leaves the most.\nStep-by-Step Solution: J: 200 − 10 = 190. K: 150 − 6 = 144. L: 175 − 14 = 161. M: 120 − 5 = 115. The largest is J's 190.\nShortcut: Only J breaks 150 usable units, so nothing else needs checking once J is done.\nExam Trap: Losing 10 kg of 200 leaves more than losing 6 kg of 150; the loss has to be taken off its own row, not compared across rows.",
+      "explanation": "Usable units are bought minus wasted. J has 200 - 10 = 190, K has 150 - 6 = 144, L has 175 - 14 = 161, M has 120 - 5 = 115. The largest is J.",
       "tags": [
         "Data Interpretation"
       ],
@@ -44468,7 +44468,7 @@ window.ORBIT_CONFIG = {
       "topic": "Arithmetic — Percentages",
       "prompt": "A shopkeeper marks a shirt at Rs 1600. During a sale he raises the marked price by 20% and then, on the raised price, offers a 50% discount. What does a customer finally pay, in rupees?",
       "answerText": "960",
-      "explanation": "Key Concept: Clear the fractions and complete the product to use the divisor-counting trick.\nStep-by-Step Solution: 36(x + y) = xy rearranges to xy − 36x − 36y = 0. Adding 36² gives (x − 36)(y − 36) = 1296. Since 1296 = 2⁴·3⁴, it has (4 + 1)(4 + 1) = 25 divisors. Positive x and y force x > 36 and y > 36, so each divisor d of 1296 gives the pair x = 36 + d, y = 36 + 1296/d. The condition x ≤ y keeps one member of each divisor pair; as 1296 is a perfect square the pairs number (25 + 1)/2 = 13.\nShortcut: Number of solutions to 1/x + 1/y = 1/n with x ≤ y is ⌈d(n²)/2⌉.\nExam Trap: Counting all 25 divisors, which double-counts each (x, y) with its mirror image.",
+      "explanation": "The two changes act on different bases, so they do not simply cancel. Raising Rs 1600 by 20% gives 1600 x 120/100 = 1920. The 50% discount applies to 1920, not to 1600: 1920 x 50/100 = 960. The equivalent single multiplier is (120/100) x (50/100) = 3/5, so the sale price differs from the marked price by Rs -640.",
       "shortcut": "Two successive changes multiply: (120) x (50) / 10000.",
       "trap": "Taking the 50% discount on Rs 1600 instead of on 1920, which gives 800.",
       "difficulty": "Easy",
@@ -44485,7 +44485,7 @@ window.ORBIT_CONFIG = {
       "topic": "Algebra — Linear Equations",
       "prompt": "2 pens and 2 notebooks cost Rs 44 together. 3 pens and 6 notebooks cost Rs 108 together. What is the price of one pen, in rupees?",
       "answerText": "8",
-      "explanation": "Key Concept: Use the symmetric power identity for the sum of cubes of the roots.\nStep-by-Step Solution: For x³ − 3x² − 4x + 2: α + β + γ = 3, αβ + βγ + γα = −4 and αβγ = −2. α³ + β³ + γ³ = (α + β + γ)³ − 3(α + β + γ)(αβ + βγ + γα) + 3αβγ = 27 − 3(3)(−4) + 3(−2) = 27 + 36 − 6 = 57.\nShortcut: Write the three Vieta values down first; the identity then needs no expansion.\nExam Trap: Sign errors on the middle term — the product (sum)(sum of pairs) is negative, so it adds.",
+      "explanation": "Call the pen price x and the notebook price y: 2x + 2y = 44 and 3x + 6y = 108. Multiplying the first by 6 and the second by 2 makes the y-terms equal, and subtracting leaves (12 - 6)x = 264 - 216, so 6x = 48 and x = 8. A notebook is then 14, and both statements check: 2 x 8 + 2 x 14 = 44.",
       "shortcut": "Equalise one coefficient across the two equations, then subtract.",
       "trap": "Solving for the notebook and reporting 14, the other price.",
       "difficulty": "Easy",
@@ -44517,7 +44517,7 @@ window.ORBIT_CONFIG = {
       "difficulty": "Easy",
       "prompt": "The attendance figures, in hundreds, for the eight sessions of a workshop were 21, 22, 24, 25, 25, 25, 28, 30. What was the mean attendance, in hundreds?",
       "answerText": "25",
-      "explanation": "Key Concept: Use the telescoping identity k·k! = (k + 1)! − k!.\nStep-by-Step Solution: Σ k·k! from k = 1 to 50 telescopes to 51! − 1. 51! contains far more factors of 2 and 5 than needed for 100, so 51! ≡ 0 (mod 100). The remainder is therefore 0 − 1 ≡ 99 (mod 100).\nShortcut: A single application of k·k! = (k + 1)! − k! collapses the whole sum.\nExam Trap: Reporting 0, forgetting that 51! − 1 leaves a remainder of 99, not 100.",
+      "explanation": "The total is 21 + 22 + 24 + 25 + 25 + 25 + 28 + 30 = 200, and there are 8 sessions, so the mean is 200/8 = 25. A common slip is to divide by seven, counting the distinct values rather than the sessions.",
       "shortcut": "Mean = total over count; count the readings, not the distinct values.",
       "trap": "Dividing by the number of distinct figures.",
       "qtype": "sa",
@@ -44546,7 +44546,7 @@ window.ORBIT_CONFIG = {
       "topic": "Logical Reasoning — Arrangement",
       "prompt": "Five people — Ravi, Sana, Tarun, Uma and Varun — live on the five floors of a building numbered 1 (ground) to 5 (top), one person to a floor. Tarun lives exactly two floors above Varun. Uma lives exactly two floors above Ravi. Varun does not live on the ground floor. Sana lives above Tarun.\n\nWhich floor does Ravi live on?",
       "answerText": "1",
-      "explanation": "Key Concept: Reduce the exponent modulo the order of 3 modulo 100.\nStep-by-Step Solution: φ(100) = 40, and the order of 3 modulo 100 is 20 because 3²⁰ = (3⁴)⁵ = 81⁵ = (80 + 1)⁵ ≡ 1 (mod 100). 2026 = 20 × 101 + 6, so 3²⁰²⁶ ≡ 3⁶ (mod 100). 3⁶ = 729 ≡ 29 (mod 100).\nShortcut: Compute successive squares: 3² = 9, 3⁴ = 81 ≡ −19, then 3⁶ = 81 × 9 = 729 → 29.\nExam Trap: Reducing the exponent modulo 40 and still arriving at 29, which hides the fact that the true order is 20.",
+      "explanation": "The clues pin exactly one arrangement. Placing Ravi from the first clue and filling the rest against the other two gives floor 1: Ravi, floor 2: Varun, floor 3: Uma, floor 4: Tarun, floor 5: Sana. So Ravi lives on floor 1.",
       "shortcut": "Place the fixed clue first, then fill floor by floor.",
       "trap": "Reading 'two floors above' as two positions away in the list rather than two floor numbers apart; Sana is on floor 5.",
       "difficulty": "Moderate",
@@ -44649,7 +44649,7 @@ window.ORBIT_CONFIG = {
       "topic": "Algebra — Logarithms",
       "prompt": "If the logarithm to the base 2 of the quantity 4x, minus the logarithm to the base 2 of 3, equals 2, what is the value of x?",
       "answerText": "3",
-      "explanation": "Key Concept: Factor the difference of cubes and supply each factor from the given symmetric data.\nStep-by-Step Solution: (x − y)² = x² + y² − 2xy = 25 − 24 = 1, so |x − y| = 1. |x³ − y³| = |x − y|·(x² + xy + y²) = 1 × (25 + 12) = 37.\nShortcut: Only |x − y| and x² + xy + y² are needed — both come straight from the givens.\nExam Trap: Computing (x + y)² and then using |x + y| in the factorisation, which does not appear there.",
+      "explanation": "The difference of two logarithms with the same base is the logarithm of the quotient, so the left side collapses to log_2(4x / 3) = 2. A logarithm is an exponent, so 4x / 3 = 2^2 = 4, giving 4x = 3 x 4 = 12 and x = 3. The step that catches people is that the quotient rule has to be applied before the exponent is unpacked; taking 2^2 first and then treating 3 as a subtraction gives a different answer.",
       "shortcut": "log_b(U) - log_b(V) = log_b(U/V): collapse two logs into one before exponentiating.",
       "trap": "Unpacking the first logarithm on its own and then subtracting 3, which treats a difference of logs as a difference of arguments.",
       "difficulty": "Moderate",
@@ -44666,7 +44666,7 @@ window.ORBIT_CONFIG = {
       "topic": "Algebra — Quadratics & Polynomials",
       "prompt": "The quadratic equation x^2 - 8x + 1 = 0 has two roots, p and q. Without solving for p and q, what is the value of p^2 + q^2?",
       "answerText": "62",
-      "explanation": "Key Concept: The remainder modulo x² + 1 is P(i) written as ai + b.\nStep-by-Step Solution: i²⁰²⁶ = (i²)¹⁰¹³ = (−1)¹⁰¹³ = −1. i¹⁰¹³ = (i⁴)²⁵³ · i = i. P(i) = (−1) − 3(i) + 5 = 4 − 3i, so b = 4 and a = −3, giving a + b = 1.\nShortcut: Reduce the two exponents modulo 4 before doing anything else.\nExam Trap: Reporting a − b or |a| + b; read the question as a + b, which is 1.",
+      "explanation": "Read the two symmetric sums straight off the coefficients: p + q = 8 and pq = 1. Then p^2 + q^2 = (p + q)^2 - 2pq = (8)^2 - 2 x 1 = 62. No root has to be found — which is the point, because the roots here are irrational. (Discriminant 60: both roots are real.)",
       "shortcut": "p^2 + q^2 = (p + q)^2 - 2pq; every symmetric expression is a formula in the sum and the product.",
       "trap": "Solving for the roots first and carrying two surds through the arithmetic.",
       "difficulty": "Easy",
@@ -44729,7 +44729,7 @@ window.ORBIT_CONFIG = {
         "were founded for reasons their founders did not honestly hold."
       ],
       "answer": 0,
-      "explanation": "The passage's own formulation is that the library 'was intended, from the beginning, to be used by people who were not in the room when it was debated'. That is option B. “Were founded for reasons their founders did not ...” is the hypocrisy reading the author considers and moves past. “Failed to achieve the purposes their founders ...” is contradicted: the author says turning to another purpose 'is not a failure of the design'. “Were primarily instruments of social control” is a concession, not the claim.",
+      "explanation": "The passage's own formulation is that the library 'was intended, from the beginning, to be used by people who were not in the room when it was debated'. That is “were designed to serve people absent from the ...”. “Were founded for reasons their founders did not ...” is the hypocrisy reading the author considers and moves past. “Failed to achieve the purposes their founders ...” is contradicted: the author says turning to another purpose 'is not a failure of the design'. “Were primarily instruments of social control” is a concession, not the claim.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -44883,7 +44883,7 @@ window.ORBIT_CONFIG = {
         "expertise can consist in choosing what evidence to gather rather than in guessing outcomes."
       ],
       "answer": 3,
-      "explanation": "The doctor 'is good because she knows which test to order and what the result would rule out', and the point is that removing the test discards most of what her expertise is. That is option B. A and “long-range predictions are impossible in medicine” are not claimed. “Medical tests are more reliable than clinical ...” inverts the example, which is about the test being part of the expertise.",
+      "explanation": "The doctor 'is good because she knows which test to order and what the result would rule out', and the point is that removing the test discards most of what her expertise is. That is “expertise can consist in choosing what evidence to ...”. A and “long-range predictions are impossible in medicine” are not claimed. “Medical tests are more reliable than clinical ...” inverts the example, which is about the test being part of the expertise.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -44971,7 +44971,7 @@ window.ORBIT_CONFIG = {
         "The studies are sound but their scope is much narrower than their reputation."
       ],
       "answer": 3,
-      "explanation": "The author accepts that the studies show something real and useful, and insists only that it is narrower than the popular reading. That is option C. “The studies are wrong and should be disregarded” contradicts 'the effect is large' and 'the studies are right'. “Forecasting is impossible beyond short horizons” is a stronger claim than the passage makes. “Expertise should be measured by outcomes alone” is the practice the passage is criticising.",
+      "explanation": "The author accepts that the studies show something real and useful, and insists only that it is narrower than the popular reading. That is “The studies are sound but their scope is much ...”. “The studies are wrong and should be disregarded” contradicts 'the effect is large' and 'the studies are right'. “Forecasting is impossible beyond short horizons” is a stronger claim than the passage makes. “Expertise should be measured by outcomes alone” is the practice the passage is criticising.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -60426,7 +60426,7 @@ window.ORBIT_CONFIG = {
       "options": [
         "15% higher",
         "12% higher",
-        "55% higher",
+        "55% lower",
         "10% higher"
       ],
       "answer": 3,
@@ -60569,17 +60569,17 @@ window.ORBIT_CONFIG = {
       "topic": "Percentages",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "Rs 5000 is increased by 10%, then decreased by 40%, then increased by 50%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
+      "prompt": "Rs 5000 is increased by 20%, then decreased by 25%, then increased by 30%, and each change applies to the amount at the start of that step rather than to the original. What is the final amount, in rupees?",
       "options": [
         "5000",
-        "5450",
-        "4950",
-        "6000"
+        "6350",
+        "5850",
+        "6250"
       ],
       "answer": 2,
-      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 10/100) x (1 - 40/100) x (1 + 50/100) = 5000 x 99/100 = 4950. Adding the rates first gives 6000, which ignores that each step is taken on a different base.",
-      "shortcut": "Chain the multipliers 1.1, 0.6 and 1.5, then multiply by the principal once.",
-      "trap": "Answering 6000, from adding the rates.",
+      "explanation": "Percentages compound, so the rates cannot be added. The final amount is 5000 x (1 + 20/100) x (1 - 25/100) x (1 + 30/100) = 5000 x 117/100 = 5850. Adding the rates first gives 6250, which ignores that each step is taken on a different base.",
+      "shortcut": "Chain the multipliers 1.2, 0.75 and 1.3, then multiply by the principal once.",
+      "trap": "Answering 6250, from adding the rates.",
       "id": "ind3-mcq-24",
       "tags": [
         "Percentages"
@@ -61187,7 +61187,7 @@ window.ORBIT_CONFIG = {
         "are more accurate than they are usually thought to be."
       ],
       "answer": 1,
-      "explanation": "The passage's own formulation is that what survives 'is not a picture of the coast but a record of the route somebody took along it'. That is option A. B distorts 'could not see it from above', which is about the absence of aerial view. C and “were produced without any instruments at all” are not claimed; the author says the errors are informative, not that the maps are accurate.",
+      "explanation": "The passage's own formulation is that what survives 'is not a picture of the coast but a record of the route somebody took along it'. That is “record the route of the surveyor rather than the ...”. B distorts 'could not see it from above', which is about the absence of aerial view. C and “were produced without any instruments at all” are not claimed; the author says the errors are informative, not that the maps are accurate.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61209,7 +61209,7 @@ window.ORBIT_CONFIG = {
         "is constant along any one coastline."
       ],
       "answer": 2,
-      "explanation": "The passage says the two quantities differ 'wherever the coast bends' and 'the discrepancy grows with every headland'. That is option B. “Is caused by faulty instruments” is explicitly rejected later, where the author says the history is not a history of instruments. “Is constant along any one coastline” contradicts 'grows with every headland'. “Was eliminated by the invention of the theodolite” is never mentioned.",
+      "explanation": "The passage says the two quantities differ 'wherever the coast bends' and 'the discrepancy grows with every headland'. That is “increases wherever the coast deviates from a ...”. “Is caused by faulty instruments” is explicitly rejected later, where the author says the history is not a history of instruments. “Is constant along any one coastline” contradicts 'grows with every headland'. “Was eliminated by the invention of the theodolite” is never mentioned.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61231,7 +61231,7 @@ window.ORBIT_CONFIG = {
         "documents produced for different questions, neither being wrong."
       ],
       "answer": 3,
-      "explanation": "The passage says of the two that 'Neither is wrong. They answer different questions, and the answers are not interchangeable'. That is option B. A concedes error the author denies. C and D import concerns the passage does not raise; the church appears only as the source of tithes.",
+      "explanation": "The passage says of the two that 'Neither is wrong. They answer different questions, and the answers are not interchangeable'. That is “documents produced for different questions ...”. A concedes error the author denies. C and D import concerns the passage does not raise; the church appears only as the source of tithes.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61319,7 +61319,7 @@ window.ORBIT_CONFIG = {
         "correctness is relative to the use the translation will serve."
       ],
       "answer": 3,
-      "explanation": "The passage says 'correctness here is relative to a use' and that the same word comes out differently in a statute and a scholarly edition 'and this is not inconsistency'. Option B. “It is impossible between legal systems with ...” overstates: the passage says the options are lossy, not that translation is impossible. C and “translators should standardise terminology across ...” are both rejected in the last two paragraphs.",
+      "explanation": "The passage says 'correctness here is relative to a use' and that the same word comes out differently in a statute and a scholarly edition 'and this is not inconsistency'. “Correctness is relative to the use the translation ...”. “It is impossible between legal systems with ...” overstates: the passage says the options are lossy, not that translation is impossible. C and “translators should standardise terminology across ...” are both rejected in the last two paragraphs.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61363,7 +61363,7 @@ window.ORBIT_CONFIG = {
         "is always longer than the original."
       ],
       "answer": 1,
-      "explanation": "The passage says a near-neighbour term 'imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source'. Option B. C and “is always longer than the original” are not claimed. “Is difficult to pronounce” is not mentioned at all.",
+      "explanation": "The passage says a near-neighbour term 'imports the target system's assumptions along with its vocabulary, which is a quiet way of rewriting the source'. “Carries the target system's assumptions into the ...”. C and “is always longer than the original” are not claimed. “Is difficult to pronounce” is not mentioned at all.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61385,7 +61385,7 @@ window.ORBIT_CONFIG = {
         "courts refuse to read glosses."
       ],
       "answer": 2,
-      "explanation": "The gloss 'is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing'. Option B. “It is less accurate than a calque” inverts the passage, which calls the gloss accurate. “Courts refuse to read glosses” is not claimed; the passage says the court needs an operable term. “The source language has no equivalent institution” is the underlying problem, not the reason the gloss fails in a contract.",
+      "explanation": "The gloss 'is accurate and unusable in a contract, because a contract cannot run to a paragraph every time it names the thing'. “A contract cannot expand the term into a paragraph ...”. “It is less accurate than a calque” inverts the passage, which calls the gloss accurate. “Courts refuse to read glosses” is not claimed; the passage says the court needs an operable term. “The source language has no equivalent institution” is the underlying problem, not the reason the gloss fails in a contract.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61407,7 +61407,7 @@ window.ORBIT_CONFIG = {
         "alters the text without the alteration being visible as one."
       ],
       "answer": 3,
-      "explanation": "'Quiet' is doing the work: the substitution looks like ordinary translation, so the rewriting of the source's assumptions is not flagged. Option B. “Is aware of altering the text and says so” says the opposite of quiet. “Deliberately misrepresents the original” overstates, since the translator may be choosing usability rather than deceiving. “Has misunderstood the source institution” is a possibility the passage does not assert.",
+      "explanation": "'Quiet' is doing the work: the substitution looks like ordinary translation, so the rewriting of the source's assumptions is not flagged. “Alters the text without the alteration being ...”. “Is aware of altering the text and says so” says the opposite of quiet. “Deliberately misrepresents the original” overstates, since the translator may be choosing usability rather than deceiving. “Has misunderstood the source institution” is a possibility the passage does not assert.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -61429,7 +61429,7 @@ window.ORBIT_CONFIG = {
         "choose the same option in every document."
       ],
       "answer": 0,
-      "explanation": "The closing sentence asks 'that the translator say which use was served, so that the reader knows what has been traded away'. Option B. “Choose the same option in every document” contradicts the argument for choosing per document. “Avoid translating institutional terms altogether” is not proposed. “Produce a single authoritative version” is the demand the passage calls uncomfortable and impossible.",
+      "explanation": "The closing sentence asks 'that the translator say which use was served, so that the reader knows what has been traded away'. “Disclose which use the translation was written to ...”. “Choose the same option in every document” contradicts the argument for choosing per document. “Avoid translating institutional terms altogether” is not proposed. “Produce a single authoritative version” is the demand the passage calls uncomfortable and impossible.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -62194,17 +62194,17 @@ window.ORBIT_CONFIG = {
       "topic": "Inequalities",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "How many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 2) < 0?",
+      "prompt": "How many integers x with -3 <= x <= 6 satisfy the strict inequality (x - 3)^2 (x - 4) < 0?",
       "options": [
-        "4",
-        "7",
         "5",
-        "6"
+        "8",
+        "6",
+        "7"
       ],
       "answer": 2,
-      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 2), and the product is strictly negative only when x < 2. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 2. The integers -3 to 1 number 5, and removing x = 3 leaves 5. Forgetting to remove the repeated root gives 5.",
+      "explanation": "(x - 3)^2 is never negative: it is zero at x = 3 and positive everywhere else. So the sign of the product is decided entirely by (x - 4), and the product is strictly negative only when x < 4. The square does more than that, though: at x = 3 the whole product is zero, and zero is not less than zero, so x = 3 must be removed from the range even though it lies below 4. The integers -3 to 3 number 7, and removing x = 3 leaves 6. Forgetting to remove the repeated root gives 7.",
       "shortcut": "A squared factor is never negative; it only zeroes the product, and a strict inequality excludes that point.",
-      "trap": "5 forgets that the repeated root makes the product exactly zero.",
+      "trap": "7 forgets that the repeated root makes the product exactly zero.",
       "id": "ind6-mcq-05",
       "tags": [
         "Inequalities"
@@ -63211,7 +63211,7 @@ window.ORBIT_CONFIG = {
         "teach design badly."
       ],
       "answer": 0,
-      "explanation": "The passage's own statement is that curricula are 'organised around design, and design is judged by what a thing does when it is new', while 'almost nothing is organised around what happens to a thing after it is installed'. That is option B. “Teach design badly” misreads the complaint as quality of teaching rather than subject; “ignore the mathematics of load and duty” is the reverse, since load and duty are named as what designers do assume; “employ too few practising fitters as teachers” is never proposed — fitters are cited as a source of evidence, not as teachers.",
+      "explanation": "The passage's own statement is that curricula are 'organised around design, and design is judged by what a thing does when it is new', while 'almost nothing is organised around what happens to a thing after it is installed'. That is “attend to how a thing performs when new and not to ...”. “Teach design badly” misreads the complaint as quality of teaching rather than subject; “ignore the mathematics of load and duty” is the reverse, since load and duty are named as what designers do assume; “employ too few practising fitters as teachers” is never proposed — fitters are cited as a source of evidence, not as teachers.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63233,7 +63233,7 @@ window.ORBIT_CONFIG = {
         "fitters are better educated than designers."
       ],
       "answer": 1,
-      "explanation": "The passage sets assumptions against observation: 'A designer works from assumptions about load, duty and environment. A fitter works from what the machine actually did last Tuesday.' The knowledge comes from that observation, which is option C. “Fitters are better educated than designers” is a comparison of people the passage never makes; “machines fail more often than designers expect” is not claimed — the argument does not turn on failure rates; “records of maintenance are more reliable than ...” is contradicted, since the records are exactly what is discarded.",
+      "explanation": "The passage sets assumptions against observation: 'A designer works from assumptions about load, duty and environment. A fitter works from what the machine actually did last Tuesday.' The knowledge comes from that observation, which is “the fitter observes the machine's actual behaviour ...”. “Fitters are better educated than designers” is a comparison of people the passage never makes; “machines fail more often than designers expect” is not claimed — the argument does not turn on failure rates; “records of maintenance are more reliable than ...” is contradicted, since the records are exactly what is discarded.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63255,7 +63255,7 @@ window.ORBIT_CONFIG = {
         "plants should share a single maintenance contractor."
       ],
       "answer": 2,
-      "explanation": "The passage says 'nobody finds out, because the four records are in four handwriting styles in four drawers'. The evidence exists four times over and is never combined, which is option B. A and D misunderstand the point entirely — the passage is about records, not about manufacturing or contagion. C proposes a solution the author does not offer.",
+      "explanation": "The passage says 'nobody finds out, because the four records are in four handwriting styles in four drawers'. The evidence exists four times over and is never combined, which is “the same evidence exists in several places but is ...”. A and D misunderstand the point entirely — the passage is about records, not about manufacturing or contagion. C proposes a solution the author does not offer.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63277,7 +63277,7 @@ window.ORBIT_CONFIG = {
         "software helps but mistakes the counting for the correction."
       ],
       "answer": 3,
-      "explanation": "The passage concedes that 'software does make it easier to notice, because a fault can be counted', then says 'But the counting is not the point.' The belief in question is 'not corrected by better software; it is corrected by examining students'. That is option B. “Software is the only part of the problem that can ...” overstates the concession; “software makes maintenance harder to record” is a reversal; “software has already solved the problem where it ...” is not claimed anywhere.",
+      "explanation": "The passage concedes that 'software does make it easier to notice, because a fault can be counted', then says 'But the counting is not the point.' The belief in question is 'not corrected by better software; it is corrected by examining students'. That is “software helps but mistakes the counting for the ...”. “Software is the only part of the problem that can ...” overstates the concession; “software makes maintenance harder to record” is a reversal; “software has already solved the problem where it ...” is not claimed anywhere.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63299,7 +63299,7 @@ window.ORBIT_CONFIG = {
         "engineers are not examined on practical subjects."
       ],
       "answer": 0,
-      "explanation": "The objection is stated in full: 'maintenance is local, unglamorous and impossible to examine fairly, since every site is different', and the author calls it 'true and irrelevant' before producing medicine as a discipline that examines local, unglamorous cases. That is option C. “Engineers are not examined on practical subjects” is the author's complaint, not the objection. A and “medical training is more expensive than engineering ...” are not raised.",
+      "explanation": "The objection is stated in full: 'maintenance is local, unglamorous and impossible to examine fairly, since every site is different', and the author calls it 'true and irrelevant' before producing medicine as a discipline that examines local, unglamorous cases. That is “maintenance is local and therefore cannot be ...”. “Engineers are not examined on practical subjects” is the author's complaint, not the objection. A and “medical training is more expensive than engineering ...” are not raised.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63321,7 +63321,7 @@ window.ORBIT_CONFIG = {
         "a general theory that predicts all failures."
       ],
       "answer": 1,
-      "explanation": "The author explicitly rejects 'a general theory of failure' and offers in its place the habit of asking what *this* failure was evidence of — each case treated as a question, which is option C. “A general theory that predicts all failures” is the position explicitly declined. B mistakes the means for the end: records are what the author wants collected, but the habit is the point. “Replacing written examinations with site visits” is not proposed — examinations are what the author wants used.",
+      "explanation": "The author explicitly rejects 'a general theory of failure' and offers in its place the habit of asking what *this* failure was evidence of — each case treated as a question, which is “treating each failure as a specific question with ...”. “A general theory that predicts all failures” is the position explicitly declined. B mistakes the means for the end: records are what the author wants collected, but the habit is the point. “Replacing written examinations with site visits” is not proposed — examinations are what the author wants used.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63343,7 +63343,7 @@ window.ORBIT_CONFIG = {
         "is impossible to change once it has been set."
       ],
       "answer": 2,
-      "explanation": "The passage says the gauge 'is the width that happened to be in use on the lines a particular parliament was buying, generalised afterwards into a rule and defended as though it had been derived'. That is option B. “Is derived from the best available technical ...” is the belief the passage is attacking. “Is impossible to change once it has been set” overstates: the passage says change is costly, not impossible. “Varies unavoidably between countries” is not the point — the example is about one standard's origin.",
+      "explanation": "The passage says the gauge 'is the width that happened to be in use on the lines a particular parliament was buying, generalised afterwards into a rule and defended as though it had been derived'. That is “reflects what was already in use rather than what ...”. “Is derived from the best available technical ...” is the belief the passage is attacking. “Is impossible to change once it has been set” overstates: the passage says change is costly, not impossible. “Varies unavoidably between countries” is not the point — the example is about one standard's origin.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63365,7 +63365,7 @@ window.ORBIT_CONFIG = {
         "ignores the party who would have preferred a different arrangement."
       ],
       "answer": 3,
-      "explanation": "The passage says a standard 'does nothing for the party who would have been better served by a different arrangement and now cannot afford to change', and that the benefit is 'unevenly distributed'. That is option B. “Exaggerates the cost of incompatibility” reverses the point, since the passage accepts that compatibility savings are real. C narrows an argument the passage makes generally. “Confuses efficiency with profitability” introduces profit, which the passage never discusses.",
+      "explanation": "The passage says a standard 'does nothing for the party who would have been better served by a different arrangement and now cannot afford to change', and that the benefit is 'unevenly distributed'. That is “ignores the party who would have preferred a ...”. “Exaggerates the cost of incompatibility” reverses the point, since the passage accepts that compatibility savings are real. C narrows an argument the passage makes generally. “Confuses efficiency with profitability” introduces profit, which the passage never discusses.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63387,7 +63387,7 @@ window.ORBIT_CONFIG = {
         "they should be abolished in favour of case-by-case agreement."
       ],
       "answer": 0,
-      "explanation": "The passage is explicit: 'None of which argues against standards', and 'The argument is about honesty, not about whether to have conventions.' That is option B. “They should be abolished in favour of case-by-case ...” is the position the author considers and rejects in the same paragraph. C proposes an institution never mentioned. “Their costs always exceed their benefits” contradicts the concession that the benefit is real.",
+      "explanation": "The passage is explicit: 'None of which argues against standards', and 'The argument is about honesty, not about whether to have conventions.' That is “they are necessary, and the argument is only about ...”. “They should be abolished in favour of case-by-case ...” is the position the author considers and rejects in the same paragraph. C proposes an institution never mentioned. “Their costs always exceed their benefits” contradicts the concession that the benefit is real.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63409,7 +63409,7 @@ window.ORBIT_CONFIG = {
         "is revised more often than a bargain would be."
       ],
       "answer": 1,
-      "explanation": "The passage says such a standard 'will be defended long after it has stopped being optimal, because the people defending it believe they are defending a fact'. That is option C. “Is revised more often than a bargain would be” is its opposite — a bargain 'can be reopened'. “Cannot be defended by anyone” is wrong; the passage says it is defended vigorously. “Becomes more expensive for the smallest parties” is a cost the passage attributes to the absence of a convention, not to how one is described.",
+      "explanation": "The passage says such a standard 'will be defended long after it has stopped being optimal, because the people defending it believe they are defending a fact'. That is “is defended past the point where it remains optimal”. “Is revised more often than a bargain would be” is its opposite — a bargain 'can be reopened'. “Cannot be defended by anyone” is wrong; the passage says it is defended vigorously. “Becomes more expensive for the smallest parties” is a cost the passage attributes to the absence of a convention, not to how one is described.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -63431,7 +63431,7 @@ window.ORBIT_CONFIG = {
         "a demand that standards be reopened every year."
       ],
       "answer": 2,
-      "explanation": "The author calls the recommendation 'unglamorous: record who argued for what, and on what estimate of cost', and ends by saying the minutes are 'the only place where a settled convention still remembers that it was once a decision'. That is option B. A and “a demand that standards be reopened every year” are larger demands than anything proposed. “A criticism of the people who set the first railway ...” is a criticism the author pointedly does not make — the gauge example is structural, not personal.",
+      "explanation": "The author calls the recommendation 'unglamorous: record who argued for what, and on what estimate of cost', and ends by saying the minutes are 'the only place where a settled convention still remembers that it was once a decision'. That is “a modest record-keeping step that preserves the ...”. A and “a demand that standards be reopened every year” are larger demands than anything proposed. “A criticism of the people who set the first railway ...” is a criticism the author pointedly does not make — the gauge example is structural, not personal.",
       "tags": [
         "Reading Comprehension"
       ],
@@ -64012,7 +64012,7 @@ window.ORBIT_CONFIG = {
         "the instrument is calibrated wrongly."
       ],
       "answer": 2,
-      "explanation": "The analyst states it plainly: 'My objection is not to the cost. It is that we describe the log as evidence when it has never been read.' That is option B. “The storage cost is unjustified” is exactly what the analyst disclaims. “The instrument is calibrated wrongly” is never mentioned. “The regulator should be told about the cost” concerns what should be asked, not the objection itself.",
+      "explanation": "The analyst states it plainly: 'My objection is not to the cost. It is that we describe the log as evidence when it has never been read.' That is “the log is described as evidence although nothing ...”. “The storage cost is unjustified” is exactly what the analyst disclaims. “The instrument is calibrated wrongly” is never mentioned. “The regulator should be told about the cost” concerns what should be asked, not the objection itself.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -64034,7 +64034,7 @@ window.ORBIT_CONFIG = {
         "a claim that the decision turns on risk rather than on value."
       ],
       "answer": 3,
-      "explanation": "The engineer is trading a known cost against an unknown future loss, which is an argument about risk — and the manager later says as much. That is option B. A mistakes a figure of speech for a computation; no numbers are given. “An admission that the log is never read” is the analyst's point, not the engineer's. “An argument that the regulator is wrong” is not claimed — the engineer only doubts that asking will help.",
+      "explanation": "The engineer is trading a known cost against an unknown future loss, which is an argument about risk — and the manager later says as much. That is “a claim that the decision turns on risk rather than ...”. A mistakes a figure of speech for a computation; no numbers are given. “An admission that the log is never read” is the analyst's point, not the engineer's. “An argument that the regulator is wrong” is not claimed — the engineer only doubts that asking will help.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -64056,7 +64056,7 @@ window.ORBIT_CONFIG = {
         "agreement that the requirement should be narrowed."
       ],
       "answer": 0,
-      "explanation": "The engineer replies 'I would rather not ask' and explains why: last time asking narrowed nothing and widened the requirement. That is a refusal resting on an expectation of what the answer would be, option B. “Agreement that the requirement should be narrowed” is the analyst's proposal, not the response. “A procedural objection that the meeting lacks ...” is never raised. “Silence, which the manager then fills” is contradicted by the reply existing.",
+      "explanation": "The engineer replies 'I would rather not ask' and explains why: last time asking narrowed nothing and widened the requirement. That is a refusal resting on an expectation of what the answer would be, “a refusal based on the speaker's expectation of the ...”. “Agreement that the requirement should be narrowed” is the analyst's proposal, not the response. “A procedural objection that the meeting lacks ...” is never raised. “Silence, which the manager then fills” is contradicted by the reply existing.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -64078,7 +64078,7 @@ window.ORBIT_CONFIG = {
         "question whether the log is required at all."
       ],
       "answer": 1,
-      "explanation": "The manager says 'The regulator asks for a log' and adds that this is why nobody reads it — an external reason for the log's existence that has nothing to do with its usefulness. That is option B. “Support the analyst's objection” is wrong: the fact does not answer the analyst's point about calling it evidence. “End the discussion of the measurement” overstates, since the manager later reframes the dispute rather than closing it. “Question whether the log is required at all” is not raised; the requirement is assumed.",
+      "explanation": "The manager says 'The regulator asks for a log' and adds that this is why nobody reads it — an external reason for the log's existence that has nothing to do with its usefulness. That is “supply a reason the log exists that is independent ...”. “Support the analyst's objection” is wrong: the fact does not answer the analyst's point about calling it evidence. “End the discussion of the measurement” overstates, since the manager later reframes the dispute rather than closing it. “Question whether the log is required at all” is not raised; the requirement is assumed.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -64100,7 +64100,7 @@ window.ORBIT_CONFIG = {
         "should settle the question by taking a vote."
       ],
       "answer": 2,
-      "explanation": "The manager says 'You two are not disagreeing about the measurement at all' and names what they are actually disagreeing about — appetite for risk. That is option B. “Have misunderstood the regulator's requirement” is not the manager's claim. C proposes a procedure nobody mentions. “Have both been wrong about the cost” is wrong: the cost was never in dispute, which the analyst said explicitly earlier.",
+      "explanation": "The manager says 'You two are not disagreeing about the measurement at all' and names what they are actually disagreeing about — appetite for risk. That is “are arguing about different things while appearing ...”. “Have misunderstood the regulator's requirement” is not the manager's claim. C proposes a procedure nobody mentions. “Have both been wrong about the cost” is wrong: the cost was never in dispute, which the analyst said explicitly earlier.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -64122,7 +64122,7 @@ window.ORBIT_CONFIG = {
         "Producing one decision that uses a reading from the log."
       ],
       "answer": 3,
-      "explanation": "The objection is that the log is called evidence though nothing has been drawn from it. A single decision that rests on a logged reading makes the word accurate, and the log stays, which is option B. A reduces cost, and cost is not the objection. “Moving the log to cheaper storage” repeats the change the analyst disclaims. “Having the engineer read the log weekly” would produce exactly the reading that answers the objection only if a decision followed; on its own it is the same unused log with a reader.",
+      "explanation": "The objection is that the log is called evidence though nothing has been drawn from it. A single decision that rests on a logged reading makes the word accurate, and the log stays, which is “Producing one decision that uses a reading from the ...”. A reduces cost, and cost is not the objection. “Moving the log to cheaper storage” repeats the change the analyst disclaims. “Having the engineer read the log weekly” would produce exactly the reading that answers the objection only if a decision followed; on its own it is the same unused log with a reader.",
       "tags": [
         "Conversation Analysis"
       ],
@@ -100960,12 +100960,12 @@ window.ORBIT_CONFIG = {
       "difficulty": "Hard",
       "prompt": "A market research firm asked readers of a gardening magazine to rate four brands of secateurs. Brand K won with 61 per cent of the votes, and the magazine announced it as the readers' choice.\n\nWhich of the following is the most serious limitation of the announcement?",
       "options": [
-        "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs.",
         "The poll was conducted online and the magazine printed its own summary of the results alongside a feature on the four brands.",
+        "Only readers who chose to respond were counted, and readers of a gardening magazine are not representative of people who buy secateurs.",
         "The magazine accepts advertising from garden-tool makers and gave the four brands equal space in the issue in which the poll appeared.",
         "Four brands is a small number to compare when the market for secateurs contains several dozen makers, most of them imported."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Rule: a self-selected sample drawn from a special population cannot support a claim about buyers in general, and the magazine's wording overreaches on both counts. D names both defects. A describes the medium, which is not itself a bias; B is a complaint about the design the stimulus describes, not about the inference; C raises a conflict of interest without showing that the votes were misread.",
       "tags": [
         "Critical Reasoning",
@@ -109872,11 +109872,11 @@ window.ORBIT_CONFIG = {
       "prompt": "A survey finds that 70 per cent of the graduates of a university's law programme are working in law within six months of graduating. The university advertises this as evidence that the programme is an effective route into the profession.\n\nWhich of the following, if true, would most weaken the advertisement's claim?",
       "options": [
         "Some graduates work in law part-time, so the seventy per cent includes people whose connection with the profession is a few hours a week.",
-        "Law salaries vary between cities, and a graduate in a small firm in a low-wage city may be earning less than a graduate elsewhere.",
         "The survey covered only graduates who responded to an emailed questionnaire, and graduates without law jobs were less likely to respond.",
+        "Law salaries vary between cities, and a graduate in a small firm in a low-wage city may be earning less than a graduate elsewhere.",
         "The university's law programme is the largest in the country, so it produces more graduates than the market for law jobs can absorb."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Rule: a response rate that is correlated with the outcome makes the reported share an upper bound, not an estimate. C shows the missing graduates are disproportionately the ones whose answer would lower the figure. A would if anything lower the reported number rather than inflate it; D is scale; B concerns pay rather than employment.",
       "tags": [
         "Critical Reasoning",
@@ -110798,13 +110798,13 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "prompt": "A mixture of 60 litres has milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 1?",
       "options": [
-        "1/2",
-        "1/4",
-        "11/24",
-        "3/8"
+        "20 litres",
+        "10 litres",
+        "30 litres",
+        "15 litres"
       ],
-      "answer": 3,
-      "explanation": "Key Concept: Count the derangements of four items and divide by all arrangements.\nStep-by-Step Solution: Total arrangements = 4! = 24. Derangements satisfy D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 24 × 9/24 = 9. Probability = 9/24 = 3/8.\nShortcut: The derangement sequence is D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, so the answer is 9/24.\nExam Trap: Using 1 − 9/24 = 15/24, which is the probability that at least one letter is correct.",
+      "answer": 0,
+      "explanation": "Key Concept: Adding water changes the water alone, so the milk figure is the fixed point the equation is written around.\nStep-by-Step Solution: In 60 litres at 2 : 1, milk = 60 × 2/3 = 40 litres and water = 20 litres. After adding w litres of water the milk is still 40, and the ratio 1 : 1 needs milk = water, so 40 = 20 + w. Hence w = 20 litres, and the mixture is then 40 litres of milk and 40 of water in 80 litres.\nShortcut: Milk is 2/3 of 60 = 40, water 1/3 = 20, so the gap to close is 40 − 20 = 20.\nExam Trap: Reporting 30 litres, which doubles the water but leaves 40 : 50 rather than 1 : 1, or taking the 40 litres of milk as the answer.",
       "difficulty": "Hard",
       "tags": [
         "Arithmetic"
