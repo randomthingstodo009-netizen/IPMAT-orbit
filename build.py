@@ -264,6 +264,7 @@ def build():
         '/*__VARC_RC_ADVANCED__*/': 'src/varc-rc-advanced.js',
         '/*__VARC_FILL_BLANKS__*/': 'src/varc-fill-blanks.js',
         '/*__VARC_FILL_BLANKS_2__*/': 'src/varc-fill-blanks-2.js',
+        '/*__VARC_FILL_BLANKS_3__*/': 'src/varc-fill-blanks-3.js',
         '/*__VARC_CLOZE__*/': 'src/varc-cloze.js',
         '/*__DI_SETS__*/': 'src/di-sets.js',
         '/*__LR_SETS__*/': 'src/lr-sets.js',

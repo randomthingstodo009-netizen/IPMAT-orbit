@@ -418,6 +418,18 @@ jobs:
       - name: A caselet's grid is drawn, not printed as bars
         run: node tools/passage_grid_probe.js
 
+      # The Fill in the Blanks shelf: four shapes measured from the eight Indore
+      # papers (docs/FILL_BLANKS_INDORE_CALIBRATION.md), each with five sets of
+      # twenty-five. The probe re-derives the shape of every set from the shelf
+      # itself, so a set added without its items fails, and it holds the items to
+      # the exam's own rules -- the blank count, the option format, the spread of
+      # keys, and the rate at which the key is the longest option.
+      - name: Fill in the Blanks items match the exam's own shapes
+        run: node tools/fill_blank_probe.js
+
+      - name: The emitted fill-blank file matches its source items
+        run: python3 tools/fill_blanks/emit.py --check
+
       # The DI shelves: every caselet whose data is a grid has to SHOW that
       # grid. Three ways this went wrong and shipped green -- a caselet's table
       # left as pipe-delimited prose, a stem that said "the table is printed
