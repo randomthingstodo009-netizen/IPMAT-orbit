@@ -196,6 +196,20 @@
     const columns = spec.columns || [];
     const rows = spec.rows || [];
     if (!columns.length || !rows.length) return null;
+    // A data set of real length is taller than the panel beside it, so it gets a
+    // scroll box: a student reads one row across, and a table too wide for the
+    // column scrolls rather than forcing the page sideways.
+    const wide = columns.length > 6 || rows.length > 8;
+    if (wide) {
+      const box = document.createElement('div');
+      box.className = 'orbit-figure-tablebox';
+      box.append(buildTable(columns, rows));
+      return box;
+    }
+    return buildTable(columns, rows);
+  }
+
+  function buildTable(columns, rows) {
 
     const table = document.createElement('table');
     table.className = 'orbit-figure-table';
@@ -515,6 +529,92 @@
     return svg;
   }
 
+  /* A diagram whose regions are numbered: the classic reasoning question where
+     a square, a circle, a triangle and a rectangle overlap, every region carries
+     a number, and the question names a region in words ("uneducated women with a
+     government job as well as a private-sector job") and asks for its number.
+
+     This is not a set diagram of totals: no region holds a count, and the shape
+     of the overlap is the whole content of the question, so it is drawn from the
+     paper's own geometry -- each shape's outline and the label printed inside
+     each region -- rather than computed from memberships. A candidate reads a
+     region by seeing which outlines enclose its number, which is exactly what
+     the drawing has to make possible. */
+  function regionDiagram(spec, size) {
+    const shapes = spec.shapes || [];
+    const regions = spec.regions || [];
+    if (shapes.length < 2 || !regions.length) return null;
+    const w = size, h = Math.round(size * 0.78);
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${w} ${h}`, width: w, height: h,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'Numbered region diagram',
+    });
+    svg.append(svgEl('rect', { x: 1, y: 1, width: w - 2, height: h - 2,
+                               rx: 8, fill: '#ffffff', stroke: '#dce3cf' }));
+    // Each shape is given in the figure's own 0..1 box, so the record stays
+    // independent of the pixels it is drawn at.
+    const px = (v) => (v * w).toFixed(1);
+    const py = (v) => (v * h).toFixed(1);
+    shapes.forEach((shape) => {
+      const stroke = shape.stroke || '#54789c';
+      if (shape.type === 'circle') {
+        svg.append(svgEl('circle', {
+          cx: px(shape.cx), cy: py(shape.cy), r: (shape.r * Math.min(w, h)).toFixed(1),
+          fill: 'none', stroke, 'stroke-width': 1.8,
+        }));
+      } else if (shape.type === 'rect') {
+        svg.append(svgEl('rect', {
+          x: px(shape.x), y: py(shape.y), width: px(shape.w) - px(0),
+          height: py(shape.h) - py(0), rx: 3,
+          fill: 'none', stroke, 'stroke-width': 1.8,
+        }));
+      } else if (shape.type === 'polygon') {
+        svg.append(svgEl('polygon', {
+          points: shape.points.map(([x, y]) => `${px(x)},${py(y)}`).join(' '),
+          fill: 'none', stroke, 'stroke-width': 1.8,
+        }));
+      }
+      // The shape's own name goes beside the outline, never inside a region, so
+      // it can never be mistaken for the region's number.
+      if (shape.label) {
+        const lx = shape.labelAt ? px(shape.labelAt[0]) : px(shape.cx || shape.x);
+        const ly = shape.labelAt ? py(shape.labelAt[1]) : py(shape.y);
+        const name = svgEl('text', {
+          x: lx, y: ly, 'text-anchor': 'middle',
+          'font-size': Math.max(8.5, size * 0.031), 'font-weight': '700',
+          fill: stroke, 'paint-order': 'stroke', stroke: '#ffffff',
+          'stroke-width': 2.4, 'stroke-linejoin': 'round',
+        });
+        name.textContent = shape.label;
+        svg.append(name);
+      }
+    });
+    regions.forEach((region) => {
+      const num = svgEl('text', {
+        x: px(region.at[0]), y: py(region.at[1]),
+        'text-anchor': 'middle', 'dominant-baseline': 'middle',
+        'font-size': Math.max(10, size * 0.038), 'font-weight': '700',
+        fill: '#3f4d38', 'paint-order': 'stroke', stroke: '#ffffff',
+        'stroke-width': 2.6, 'stroke-linejoin': 'round',
+      });
+      num.textContent = String(region.value);
+      svg.append(num);
+    });
+    // A plain title strip under the art says what each outline stands for, so
+    // the diagram does not depend on colour alone to be readable.
+    const key = regions.map((r) => r.value).join(' · ');
+    svg.append(svgEl('title', {}, ''));
+    svg.lastChild.textContent = (spec.alt || 'Numbered region diagram') +
+      (key ? ` Numbers shown: ${key}.` : '');
+    return svg;
+  }
+
+  function regionFigure(spec) {
+    const svg = regionDiagram(spec, 320);
+    return svg ? { svg, legend: null } : null;
+  }
+
   function circleFigure(spec) {
     return { svg: circleConstruction(spec, 260), legend: null };
   }
@@ -658,6 +758,7 @@
     'data-table': tableFigure,
     'circle-construction': circleFigure,
     'venn-sets': vennFigure,
+    'region-diagram': regionFigure,
     'polynomial-graph': polynomialFigure,
   };
 

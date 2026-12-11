@@ -738,11 +738,16 @@ QA_MCQ = [
             'A pharmaceutical company has tested five drugs on three different organisms. The following table '
             'reports whether a drug works on the given organism. For example, drug A works on organism R while B '
             'and C work on Q.\n\n'
+            # The official paper prints ticks and blanks, not ticks and crosses:
+            # a blank means "not known from the table", and the five questions
+            # exist to fill those blanks from the four rules. Written as "no",
+            # the table contradicted the rules and the puzzle had no solution at
+            # all -- the organism that D works on, P, was already marked "no".
             'Drug | P | Q | R\n'
-            'A | no | no | yes\n'
-            'B | no | yes | —\n'
-            'C | no | yes | —\n'
-            'D | — | — | no\n'
+            'A | — | — | ✓\n'
+            'B | — | ✓ | —\n'
+            'C | — | ✓ | —\n'
+            'D | — | — | —\n'
             'E | — | — | —\n\n'
             'Additional information:\n'
             '- Each drug works on at least one organism but not more than two organisms.\n'
@@ -767,11 +772,16 @@ QA_MCQ = [
             'A pharmaceutical company has tested five drugs on three different organisms. The following table '
             'reports whether a drug works on the given organism. For example, drug A works on organism R while B '
             'and C work on Q.\n\n'
+            # The official paper prints ticks and blanks, not ticks and crosses:
+            # a blank means "not known from the table", and the five questions
+            # exist to fill those blanks from the four rules. Written as "no",
+            # the table contradicted the rules and the puzzle had no solution at
+            # all -- the organism that D works on, P, was already marked "no".
             'Drug | P | Q | R\n'
-            'A | no | no | yes\n'
-            'B | no | yes | —\n'
-            'C | no | yes | —\n'
-            'D | — | — | no\n'
+            'A | — | — | ✓\n'
+            'B | — | ✓ | —\n'
+            'C | — | ✓ | —\n'
+            'D | — | — | —\n'
             'E | — | — | —\n\n'
             'Additional information:\n'
             '- Each drug works on at least one organism but not more than two organisms.\n'
@@ -797,11 +807,16 @@ QA_MCQ = [
             'A pharmaceutical company has tested five drugs on three different organisms. The following table '
             'reports whether a drug works on the given organism. For example, drug A works on organism R while B '
             'and C work on Q.\n\n'
+            # The official paper prints ticks and blanks, not ticks and crosses:
+            # a blank means "not known from the table", and the five questions
+            # exist to fill those blanks from the four rules. Written as "no",
+            # the table contradicted the rules and the puzzle had no solution at
+            # all -- the organism that D works on, P, was already marked "no".
             'Drug | P | Q | R\n'
-            'A | no | no | yes\n'
-            'B | no | yes | —\n'
-            'C | no | yes | —\n'
-            'D | — | — | no\n'
+            'A | — | — | ✓\n'
+            'B | — | ✓ | —\n'
+            'C | — | ✓ | —\n'
+            'D | — | — | —\n'
             'E | — | — | —\n\n'
             'Additional information:\n'
             '- Each drug works on at least one organism but not more than two organisms.\n'
@@ -827,11 +842,16 @@ QA_MCQ = [
             'A pharmaceutical company has tested five drugs on three different organisms. The following table '
             'reports whether a drug works on the given organism. For example, drug A works on organism R while B '
             'and C work on Q.\n\n'
+            # The official paper prints ticks and blanks, not ticks and crosses:
+            # a blank means "not known from the table", and the five questions
+            # exist to fill those blanks from the four rules. Written as "no",
+            # the table contradicted the rules and the puzzle had no solution at
+            # all -- the organism that D works on, P, was already marked "no".
             'Drug | P | Q | R\n'
-            'A | no | no | yes\n'
-            'B | no | yes | —\n'
-            'C | no | yes | —\n'
-            'D | — | — | no\n'
+            'A | — | — | ✓\n'
+            'B | — | ✓ | —\n'
+            'C | — | ✓ | —\n'
+            'D | — | — | —\n'
             'E | — | — | —\n\n'
             'Additional information:\n'
             '- Each drug works on at least one organism but not more than two organisms.\n'
@@ -857,11 +877,16 @@ QA_MCQ = [
             'A pharmaceutical company has tested five drugs on three different organisms. The following table '
             'reports whether a drug works on the given organism. For example, drug A works on organism R while B '
             'and C work on Q.\n\n'
+            # The official paper prints ticks and blanks, not ticks and crosses:
+            # a blank means "not known from the table", and the five questions
+            # exist to fill those blanks from the four rules. Written as "no",
+            # the table contradicted the rules and the puzzle had no solution at
+            # all -- the organism that D works on, P, was already marked "no".
             'Drug | P | Q | R\n'
-            'A | no | no | yes\n'
-            'B | no | yes | —\n'
-            'C | no | yes | —\n'
-            'D | — | — | no\n'
+            'A | — | — | ✓\n'
+            'B | — | ✓ | —\n'
+            'C | — | ✓ | —\n'
+            'D | — | — | —\n'
             'E | — | — | —\n\n'
             'Additional information:\n'
             '- Each drug works on at least one organism but not more than two organisms.\n'

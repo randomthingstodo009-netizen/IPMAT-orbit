@@ -197,6 +197,31 @@ def validate(data, built):
     return problems
 
 
+def _as_shipped(passage):
+    """The passage as the bank carries it: with any grid the site draws removed.
+
+    A caselet's table is drawn as a figure (`tools/di_tables/apply.py`) and the
+    grid then leaves the passage, so comparing the bank against the generator's
+    un-stripped text reported every drawn caselet as a mismatch. This is the same
+    derivation the writer uses, called on the generator's own output.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "di_tables"))
+    import extract  # noqa: E402
+    parsed = extract.read_passage(passage)
+    if not parsed["table"]:
+        return passage
+    stripped = extract.passage_without_grid(passage, parsed["table"]["columns"],
+                                           parsed["table"]["rows"])
+    # The heading row ("Year: exports / imports") is part of the table and leaves
+    # with it, but `read_passage` leaves it in the intro; the writer strips it as
+    # one of the table's own lines. Compare against the same text the writer
+    # produces, or every caselet with a heading row reads as a mismatch.
+    head = (parsed.get("header") or "").strip()
+    if head:
+        stripped = "\n".join(ln for ln in stripped.split("\n") if ln.strip() != head)
+    return stripped
+
+
 def verify_existing(data, built):
     """CI mode: compare the committed sets against the generators."""
     problems = []
@@ -229,9 +254,40 @@ def verify_existing(data, built):
                     problems.append(f"{it['id']}: {field} differs from the generator")
             if real.get("answer") != it.get("answer"):
                 problems.append(f"{it['id']}: answer differs from the generator")
-            if it.get("passage") and not same(real.get("passage"), it["passage"]):
+            shipped = _as_shipped(it["passage"]) if it.get("passage") else None
+            if shipped is not None and not same(real.get("passage"), shipped):
                 problems.append(f"{it['id']}: passage differs from the generator")
+            # A caselet's table is an exhibit, not a paragraph: a generated set
+            # whose grid is still in the text would ship the defect this check
+            # exists to catch.
+            if it.get("passage") and shipped != it["passage"]:
+                sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "di_tables"))
+                import extract  # noqa: E402
+                drawn = [f for f in (real.get("figures") or [])
+                         if isinstance(f, dict)] if isinstance(real.get("figures"), list) \
+                    else ([real["figures"]] if isinstance(real.get("figures"), dict) else [])
+                if not any(f.get("kind") == "data-table" for f in drawn):
+                    problems.append(f"{it['id']}: its caselet table is not drawn")
     return problems
+
+
+def _draw_caselet(extract, item):
+    """(figure, passage-without-the-grid) for a caselet, or None.
+
+    The table is drawn from the passage the generator writes, never retyped, so
+    the figure and the text can only say the same thing.
+    """
+    passage = item.get("passage") or ""
+    parsed = extract.read_passage(passage)
+    if not parsed["table"]:
+        return None
+    table = parsed["table"]
+    if extract.problems(passage, table, parsed["lines"], parsed["header"]):
+        return None
+    caption = parsed["intro"].split("\n")[0].strip() or "Table on the paper"
+    figure = extract.as_figure(table, caption)
+    return [figure], extract.passage_without_grid(
+        passage, table["columns"], table["rows"])
 
 
 def main(argv):
@@ -272,8 +328,22 @@ def main(argv):
         print("--check: refusing to write")
         return
 
+    # The caselet's grid becomes its exhibit, exactly as the previous-year papers
+    # and the DI shelves do it (`tools/di_tables/apply.py` is the writer for
+    # those, and it does not see a passage this file is about to change). A new
+    # set is written once, here, so the derivation happens here too -- otherwise
+    # the bank would carry a caselet whose table is still a paragraph until the
+    # next CI run noticed.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "di_tables"))
+    import extract  # noqa: E402
+
     for stream, group, set_id, title, subtitle, duration, note, items in built:
         for q in items:
+            drawn = _draw_caselet(extract, q)
+            if drawn:
+                q = dict(q)
+                q["figures"] = drawn[0]
+                q["passage"] = drawn[1]
             data["bank"][q["id"]] = q
         record = set_record(stream, group, set_id, title, subtitle, duration, note, items)
         p = practice_for(data, stream)

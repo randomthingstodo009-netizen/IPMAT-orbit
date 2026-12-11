@@ -29,6 +29,7 @@ Run after `tools/pypapers/build.py`; it reads the shipped data, not the spec.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -109,6 +110,12 @@ def main() -> int:
                  "jip24-lr-27", "jip24-lr-28",
                  "jip24-lr-25", "jip24-lr-30"}
     expected |= {"jip24-lr-05", "jip24-va-29", "jip24-va-31", "jip24-va-33"}
+    # JIPMAT 2024's numbered-region diagram: four outlines, thirteen regions, and
+    # the question asks which number sits in one of them. It shipped unscored
+    # because the numbers live only in the printed picture.
+    expected |= {"jip24-lr-26"}
+    # JIPMAT 2025's faculty table, printed in full and read by two questions.
+    expected |= {"jip25-lr-32", "jip25-lr-33"}
     # JIPMAT 2025 prints two exhibits over five questions: the students-appeared
     # and -qualified bar chart behind LR-27 to LR-29, drawn as the table of the
     # five cities' two counts, and the expenditure pie chart behind LR-30 and
@@ -122,13 +129,51 @@ def main() -> int:
     expected |= {"jip26-lr-25", "jip26-lr-26", "jip26-lr-27",
                  "jip26-lr-28", "jip26-lr-29", "jip26-lr-30",
                  "jip26-lr-31", "jip26-lr-32", "jip26-lr-33"}
-    check(set(figures) == expected,
-          "exactly the questions that cannot be answered from words carry a figure",
-          ", ".join(sorted(set(figures) ^ expected)) or "")
+    # Two groups now carry figures. The papers' own printed exhibits must be
+    # exactly `expected`; and a data caselet's drawn table is a second kind of
+    # exhibit that no paper printed, so it is accounted for separately below.
+    # A drawn caselet is a question whose passage introduced a data caselet that
+    # the bank itself never drew: the table behind it is a `data-table` that is
+    # not in `expected`. (The ones that are in `expected` are the papers' own
+    # printed tables, which were already figures.)
+    drawn_caselets = {qid for qid, figs in figures.items()
+                      if qid not in expected
+                      and any(f["kind"] == "data-table" for f in figs)}
+    unexplained = set(figures) - expected - set(drawn_caselets)
+    check(not unexplained,
+          "every figure is either an exhibit the paper printed or a drawn caselet table",
+          ", ".join(sorted(unexplained)) or "")
+    missing = expected - set(figures)
+    check(not missing,
+          "every exhibit the papers print is drawn",
+          ", ".join(sorted(missing)) or "")
     kinds = sorted({f["kind"] for figs in figures.values() for f in figs})
     check(kinds == ["bar-chart", "circle-construction", "data-table",
-                    "number-ring", "pie-chart", "polynomial-graph", "venn-sets"],
-          "the figures are the seven kinds the papers print", ", ".join(kinds))
+                    "number-ring", "pie-chart", "polynomial-graph",
+                    "region-diagram", "venn-sets"],
+          "the figures are the eight kinds the papers print", ", ".join(kinds))
+    # A numbered-region diagram is only readable if every region it labels is
+    # inside the box, names a number once, and the outlines are there to enclose
+    # them: a label outside its outlines answers a different question.
+    for qid, figs in figures.items():
+        for f in figs:
+            if f["kind"] != "region-diagram":
+                continue
+            spec = f["spec"]
+            shapes = spec.get("shapes") or []
+            regions = spec.get("regions") or []
+            check(len(shapes) >= 2, f"{qid}: the region diagram has its outlines",
+                  str(len(shapes)))
+            check(bool(regions), f"{qid}: the region diagram numbers its regions")
+            values = [str(r.get("value")) for r in regions]
+            check(len(set(values)) == len(values),
+                  f"{qid}: no region number is printed twice", ", ".join(values))
+            check(all(0 <= r["at"][0] <= 1 and 0 <= r["at"][1] <= 1 for r in regions),
+                  f"{qid}: every region number is inside the frame")
+            check(all(s.get("type") in ("rect", "circle", "polygon") for s in shapes),
+                  f"{qid}: every outline is a shape the drawing knows",
+                  ", ".join(str(s.get("type")) for s in shapes))
+            check(bool(spec.get("alt")), f"{qid}: the diagram describes itself for the screen reader")
     # A chart drawn as a bar chart must carry the numbers to draw it, or the
     # renderer falls back to nothing and the student sees a blank exhibit.
     for qid, figs in figures.items():
@@ -184,8 +229,13 @@ def main() -> int:
         for fig in figs:
             if fig["kind"] == "data-table":
                 tables.setdefault(json.dumps(fig["spec"], sort_keys=True), []).append(qid)
-    check(len(tables) == 3, "three tables are printed: expenditure, results, ratios",
-          str(len(tables)))
+    # The 2022 paper prints three tables of its own. The drawn caselet grids in
+    # the same paper (the rubber trade and the like) are the site's own exhibits,
+    # added later, and are checked by tools/di_tables/gate.py instead.
+    printed = {k: v for k, v in tables.items()
+               if "Exports" not in json.dumps(json.loads(k)["columns"])}
+    check(len(printed) == 3, "three tables are printed: expenditure, results, ratios",
+          str(len(printed)))
     for spec_json, qids in tables.items():
         spec = json.loads(spec_json)
         columns = spec["columns"]
@@ -421,6 +471,27 @@ def main() -> int:
           "the stem's own pairing would not give the key, which is why the key "
           "follows the chart")
 
+    # The faculty table behind LR-32 and LR-33. Both keys are computed from it,
+    # so the table is re-read here rather than trusted: a row transcribed with
+    # the two percentages the wrong way round still draws a tidy table.
+    from pypapers.figures import FACULTY_SPEC
+    faculty = {row[0]: (int(row[1]), int(row[2].rstrip("%")), int(row[3].rstrip("%")))
+               for row in FACULTY_SPEC["rows"]}
+    check(all(f + m == 100 for _n, f, m in faculty.values()),
+          "each faculty row's two shares are complementary",
+          str(faculty))
+    # LR-32: the males in Computer Science, Mathematics and Chemistry together.
+    males = sum(faculty[d][0] * faculty[d][2] for d in
+                ("Computer Science", "Mathematics", "Chemistry")) / 100
+    same("jip25-lr-32", round(males),
+         "the male faculty of the three departments the question names")
+    # LR-33: females in Physics against females in Management.
+    phys = Fraction(faculty["Physics"][0] * faculty["Physics"][1], 100)
+    mgmt = Fraction(faculty["Management"][0] * faculty["Management"][1], 100)
+    ratio = phys / mgmt
+    same("jip25-lr-33", f"{ratio.numerator}:{ratio.denominator}",
+         "females in Physics against females in Management")
+
     print("\n11. The JIPMAT 2026 exhibits agree with their own keys")
     from pypapers.figures import STEEL_SPEC, BOWLER_SPEC, BUSINESS_SPEC
 
@@ -487,9 +558,12 @@ def main() -> int:
     # papers are void for reasons the papers themselves give.
     # Every figure question is scored in 2024 -- its four void questions have no
     # figure at all, which is the reason each of them is void.
-    check(len(scored) == 54,
-          "fifty-four of the fifty-seven figure questions are scored; the three "
-          "that are not say why", str(len(scored)))
+    # The figure set grew when the caselet tables were drawn, so the count is
+    # stated as the relation it is: every figure question is scored except the
+    # ones this check goes on to read a reason from.
+    check(len(scored) == len(figures) - 3,
+          "every figure question is scored except the three that say why "
+          "they are not", f"{len(scored)} scored of {len(figures)}")
     # A void figure question must say, in its own words, what is wrong. The 2022
     # one was cancelled outright; the 2023 one keeps the paper's key on show but
     # cannot score it, because no reading of the printed table produces it.
@@ -524,9 +598,36 @@ def main() -> int:
         passage = str(bank[qid].get("passage") or "")
         if not passage or not any(f["kind"] in ("pie-chart", "data-table") for f in figs):
             continue
-        check("|" not in passage,
-              f"{qid}: the passage carries no pipe table beside a drawn table",
-              passage[:70])
+        # Nor may it reprint the exhibit another way: a drawn table whose cells
+        # are also listed as bullet rows, or a chart whose percentages are
+        # spelled out, prints the same numbers twice. (A pipe inside a bullet's
+        # own cell is that same reprint, so both checks are asked below.)
+        # A caselet may print a second, worked table under the one that is drawn
+        # (the nutrition caselet prints its own per-serving percentages). That is
+        # a different exhibit, not a reprint of this one, so the test is whether
+        # the drawn grid's own rows are still in the passage -- checked below --
+        # not whether any pipe at all appears.
+
+        if any(f["kind"] == "data-table" for f in figs):
+            # A row is reprinted when its whole line of cells is in the passage,
+            # not when a small number like "5" or "120" happens to appear in some
+            # other sentence. Counting single cells flagged the wafer caselet for
+            # a 120 in its *second* table, which is a different exhibit.
+            rows_printed = []
+            for f in figs:
+                if f["kind"] != "data-table":
+                    continue
+                spec = f["spec"]
+                for row in spec["rows"]:
+                    cells = [str(c) for c in row[1:] if str(c).strip()]
+                    if len(cells) >= 2 and all(
+                            re.search(r"(^|[^\d.])" + re.escape(c) + r"([^\d]|$)", passage)
+                            for c in cells):
+                        rows_printed.append(" | ".join(cells))
+            listed = rows_printed
+            check(not listed,
+                  f"{qid}: no row of the drawn table is also printed as text",
+                  ", ".join(listed[:6]))
         shares = [f"{s['value']}%" for f in figs if f["kind"] == "pie-chart"
                   for s in f["spec"]["sectors"]]
         if shares:
@@ -765,10 +866,10 @@ def main() -> int:
     print("\n9. The JIPMAT 2024 figures agree with their own keys")
     j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}
     check(sorted(j24) == ["jip24-lr-05", "jip24-lr-18", "jip24-lr-19",
-                          "jip24-lr-20", "jip24-lr-25", "jip24-lr-27",
-                          "jip24-lr-28", "jip24-lr-30", "jip24-va-29",
-                          "jip24-va-31", "jip24-va-33"],
-          "the 2024 paper carries the eleven exhibits it prints",
+                          "jip24-lr-20", "jip24-lr-25", "jip24-lr-26",
+                          "jip24-lr-27", "jip24-lr-28", "jip24-lr-30",
+                          "jip24-va-29", "jip24-va-31", "jip24-va-33"],
+          "the 2024 paper carries the twelve exhibits it prints",
           ", ".join(sorted(j24)))
     shapes24 = {}
     for qid, figs in j24.items():
@@ -976,8 +1077,11 @@ def main() -> int:
           "jip24-va-33: that pairing is the option the paper keys",
           f"{as_option(pairs)} vs {keyed(bank, 'jip24-va-33')}")
 
-    # --- and the four questions whose figure is the reason they are void
-    for qid in ("jip24-lr-12", "jip24-lr-22", "jip24-lr-23", "jip24-lr-26"):
+    # --- and the three questions whose figure is the reason they are void
+    # LR-26 used to be in this list: its diagram's numbers lived only in the
+    # printed picture. They have since been transcribed and drawn, so the
+    # question is scored and is checked with the other region diagrams instead.
+    for qid in ("jip24-lr-12", "jip24-lr-22", "jip24-lr-23"):
         check(qid not in figures,
               f"{qid}: a question void for want of a figure is not given a "
               "figure it cannot honestly have")

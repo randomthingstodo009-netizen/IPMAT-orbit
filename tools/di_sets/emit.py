@@ -175,7 +175,33 @@ def rotate_to(q, pos):
     return q
 
 
-def bank_item(qid, device, item, passage, difficulty):
+def table_figure(table, caption):
+    """The exhibit this caselet's grid is drawn as, in the bank's shape.
+
+    The grid is printed in the passage as well: `tools/di_sets/verify.py` reads
+    it back out of the text, which is what makes each key re-derivable from the
+    passage a candidate sees. What the figure adds is the joint -- a candidate
+    should not have to rebuild a nine-column grid in their head to compare one
+    column of it with another, and every device on these caselets does exactly
+    that kind of comparison.
+    """
+    cols = [table.rowhead] + list(table.cols)
+    rows = [[lab] + [fmt_int(v) for v in vals] for lab, vals in table.rows]
+    rows += [[lab] + [fmt_int(v) for v in vals] for lab, vals in table.refs]
+    return {
+        'kind': 'data-table',
+        'spec': {
+            'columns': cols,
+            'rows': rows,
+            'alt': '%s: %d rows over the columns %s.' % (
+                caption.rstrip('.:'), len(rows), ', '.join(cols[1:])),
+            'caption': caption,
+        },
+        'caption': caption,
+    }
+
+
+def bank_item(qid, device, item, passage, difficulty, figure=None):
     out = {
         'id': qid,
         'section': 'QADI',
@@ -191,6 +217,8 @@ def bank_item(qid, device, item, passage, difficulty):
         'passage': passage,
         'tags': ['Data Interpretation'] + list(item.get('tags', [])[1:]) + ['device:' + device],
     }
+    if figure:
+        out['figures'] = figure
     return out
 
 
@@ -216,6 +244,7 @@ def main():
         for b, caselet in enumerate(paper_caselets, start=1):
             table = caselet['table']
             passage = caselet['intro'] + '\n\n' + table.text()
+            figure = table_figure(table, caselet['intro'].split('.')[0] + '.')
             items = build_block(table, caselet['intro'], rng, '%s block %d' % (pid, b))
             qids = []
             # Six keys spread over four slots without a fixed pattern: a block
@@ -228,7 +257,7 @@ def main():
                 # sit in one position and be guessed without reading the table.
                 item = rotate_to(item, slots[j])
                 bank[qid] = bank_item(qid, device, item, passage,
-                                      'IPMAT Indore - exam standard')
+                                      'IPMAT Indore - exam standard', figure)
                 qids.append(qid)
             ids_all += qids
             sections.append({
@@ -258,6 +287,7 @@ def main():
         rng = random.Random(2000 + d)
         table = caselet['table']
         passage = caselet['intro'] + '\n\n' + table.text()
+        figure = table_figure(table, caselet['intro'].split('.')[0] + '.')
         items = build_block(table, caselet['intro'], rng, '%s' % pid)
         qids = []
         slots = (list(range(4)) + [rng.randrange(4), rng.randrange(4)])
@@ -266,7 +296,7 @@ def main():
             qid = '%s-q%02d' % (pid, j + 1)
             item = rotate_to(item, slots[j])
             bank[qid] = bank_item(qid, device, item, passage,
-                                  'IPMAT Indore - exam standard')
+                                  'IPMAT Indore - exam standard', figure)
             qids.append(qid)
         papers.append({
             'id': pid,

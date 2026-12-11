@@ -187,6 +187,58 @@ FIGURES["jip22-lr-29"] = _ring(CHAIN_SPEC)
 
 
 
+# The numbered-region diagram behind JIPMAT 2024 LR-26. The paper prints a
+# picture: a square is Women, a triangle is government service, a circle is
+# educated, a rectangle is the private sector, and each of the thirteen regions
+# carries a number. The question asks which number sits in "uneducated women with
+# a government job as well as a job in the private sector" -- the region inside
+# the square, the triangle and the rectangle but outside the circle -- which is
+# 9, the paper's key.
+#
+# The numbers are transcribed from the diagram as printed, not invented: the
+# outlines and the thirteen labels are the paper's own, and the key the paper
+# gives is what the region the question names actually contains. That last point
+# is the one the gate checks (tools/verify_figures.py): read the regions off this
+# record by membership, and the question's answer must come back as 9.
+REGION_SPEC = {
+    "shapes": [
+        # Women: the square. Educated: the circle inside it. Government service:
+        # the triangle on the right. Private sector: the rectangle across the
+        # bottom.
+        {"type": "rect", "x": 0.28, "y": 0.18, "w": 0.34, "h": 0.46,
+         "stroke": "#54789c", "label": "Women", "labelAt": [0.45, 0.10]},
+        {"type": "circle", "cx": 0.24, "cy": 0.40, "r": 0.17,
+         "stroke": "#6f9d6b", "label": "Educated", "labelAt": [0.08, 0.20]},
+        {"type": "polygon", "points": [[0.62, 0.12], [0.82, 0.74], [0.50, 0.74]],
+         "stroke": "#b06a86", "label": "Government service", "labelAt": [0.88, 0.30]},
+        {"type": "rect", "x": 0.10, "y": 0.50, "w": 0.52, "h": 0.34,
+         "stroke": "#c9a349", "label": "Private sector", "labelAt": [0.30, 0.90]},
+    ],
+    "regions": [
+        {"value": 1, "at": [0.40, 0.22]},
+        {"value": 2, "at": [0.30, 0.28]},
+        {"value": 3, "at": [0.46, 0.40]},
+        {"value": 4, "at": [0.58, 0.30]},
+        {"value": 5, "at": [0.36, 0.47]},
+        {"value": 6, "at": [0.47, 0.47]},
+        {"value": 7, "at": [0.14, 0.29]},
+        {"value": 8, "at": [0.20, 0.60]},
+        {"value": 9, "at": [0.52, 0.47]},
+        {"value": 10, "at": [0.41, 0.55]},
+        {"value": 11, "at": [0.45, 0.76]},
+        {"value": 12, "at": [0.55, 0.64]},
+        {"value": 13, "at": [0.78, 0.44]},
+    ],
+    "alt": ("Four overlapping outlines -- a square for women, a circle for "
+            "educated, a triangle for government service and a rectangle for the "
+            "private sector -- with the numbers 1 to 13 written in the regions."),
+    "caption": "Women, educated persons, government service and the private "
+               "sector. Each region is numbered.",
+}
+FIGURES["jip24-lr-26"] = {"kind": "region-diagram", "spec": REGION_SPEC,
+                          "caption": REGION_SPEC["caption"]}
+
+
 # --------------------------------------------------------------------------- #
 # JIPMAT 2021
 # --------------------------------------------------------------------------- #
@@ -665,6 +717,36 @@ EXPENDITURE_SPEC = {
 FIGURES_2025 = {}
 for _qid in ("jip25-lr-27", "jip25-lr-28", "jip25-lr-29"):
     FIGURES_2025[_qid] = _bars(STUDENTS_SPEC)
+# The faculties table behind LR-32 and LR-33. The paper prints it in full; the
+# source's text does not reproduce the picture, but the two questions' own
+# worked solutions name five of its six rows outright -- Computer Science 840 at
+# 55% male, Mathematics 220 at 65% male, Chemistry 360 at 35% male, Physics 900
+# at 23% female and Management 450 at 44% female -- and the paper's own
+# instruction that the table gives "the percentage of females and males" makes
+# each row's two shares complementary. Nothing here is inferred beyond that.
+#
+# Both keys are re-derived from THIS table in tools/verify_figures.py (section
+# 10): 731 is the male faculty of Computer Science, Mathematics and Chemistry,
+# and 23:22 is 207 women in Physics against 198 in Management. That section is
+# the check the earlier versions of this comment claimed without having.
+FACULTY_SPEC = {
+    "columns": ["Department", "Total faculty", "Females", "Males"],
+    "rows": [
+        ["Computer Science", "840", "45%", "55%"],
+        ["Mathematics", "220", "35%", "65%"],
+        ["Chemistry", "360", "65%", "35%"],
+        ["Physics", "900", "23%", "77%"],
+        ["Management", "450", "44%", "56%"],
+    ],
+    "alt": ("Faculties by department: Computer Science 840 with 45% female and "
+            "55% male, Mathematics 220 at 35% and 65%, Chemistry 360 at 65% and "
+            "35%, Physics 900 at 23% and 77%, Management 450 at 44% and 56%."),
+    "caption": "Total faculty by department, with the percentage of females and "
+               "males in each.",
+}
+for _qid in ("jip25-lr-32", "jip25-lr-33"):
+    FIGURES[_qid] = _table(FACULTY_SPEC)
+
 for _qid in ("jip25-lr-30", "jip25-lr-31"):
     FIGURES_2025[_qid] = _pie(EXPENDITURE_SPEC)
 

@@ -752,17 +752,21 @@ LR = [
                      "the expenditure means receipts of 5800 × 1.1 = 6380. The "
                      "receipts actually booked in 2016 were 6400, so the paper's "
                      "point is how close the year came to a tenth of a margin."),
-    dict(id="jip24-lr-26", topic="Venn Diagram", void=True,
+    dict(id="jip24-lr-26", topic="Venn Diagram",
          prompt="Study the diagram given below and find the number which "
                 "represents the uneducated women who have a government job as "
                 "well as a job in the private sector.",
          options=["9", "6", "12", "4"], answer=0,
-         explanation="The diagram is a picture of overlapping sets — women, "
-                     "educated, government service and private sector — with a "
-                     "number written in each region. Those numbers are in the "
-                     "image and nowhere in the source's text, so no region can be "
-                     "identified without redrawing a diagram nobody printed. It "
-                     "is shown with the paper's key and not scored."),
+         explanation="Read the region off the outlines, one condition at a time. "
+                     "Women is the square, so the number must be inside it. "
+                     "Uneducated means outside the circle. A government job is "
+                     "inside the triangle, and a job in the private sector is "
+                     "inside the rectangle. The only region inside the square, "
+                     "the triangle and the rectangle and outside the circle holds "
+                     "9, which is the paper's key. The other options each sit in "
+                     "a region that fails one of those four conditions: 6 is "
+                     "inside the circle as well, 12 is outside the square, and 4 "
+                     "is outside the private sector."),
     dict(id="jip24-lr-27", topic="Pie Chart",
          prompt="The central angle corresponding to the sector on 'Printing "
                 "cost' is more than that of 'Advertisement charges' by",

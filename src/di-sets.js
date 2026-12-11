@@ -45,7 +45,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Households",
+     "Connected",
+     "Speed",
+     "Complaints"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "286",
+      "74",
+      "640"
+     ],
+     [
+      "D2",
+      "310",
+      "172",
+      "58",
+      "410"
+     ],
+     [
+      "D3",
+      "560",
+      "418",
+      "86",
+      "890"
+     ],
+     [
+      "D4",
+      "180",
+      "94",
+      "62",
+      "310"
+     ],
+     [
+      "D5",
+      "260",
+      "181",
+      "71",
+      "520"
+     ]
+    ],
+    "alt": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month: 5 rows over the columns Households, Connected, Speed, Complaints.",
+    "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+   },
+   "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+  }
  },
  "di18-01-q02": {
   "id": "di18-01-q02",
@@ -69,7 +121,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Households",
+     "Connected",
+     "Speed",
+     "Complaints"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "286",
+      "74",
+      "640"
+     ],
+     [
+      "D2",
+      "310",
+      "172",
+      "58",
+      "410"
+     ],
+     [
+      "D3",
+      "560",
+      "418",
+      "86",
+      "890"
+     ],
+     [
+      "D4",
+      "180",
+      "94",
+      "62",
+      "310"
+     ],
+     [
+      "D5",
+      "260",
+      "181",
+      "71",
+      "520"
+     ]
+    ],
+    "alt": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month: 5 rows over the columns Households, Connected, Speed, Complaints.",
+    "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+   },
+   "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+  }
  },
  "di18-01-q03": {
   "id": "di18-01-q03",
@@ -93,7 +197,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Households",
+     "Connected",
+     "Speed",
+     "Complaints"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "286",
+      "74",
+      "640"
+     ],
+     [
+      "D2",
+      "310",
+      "172",
+      "58",
+      "410"
+     ],
+     [
+      "D3",
+      "560",
+      "418",
+      "86",
+      "890"
+     ],
+     [
+      "D4",
+      "180",
+      "94",
+      "62",
+      "310"
+     ],
+     [
+      "D5",
+      "260",
+      "181",
+      "71",
+      "520"
+     ]
+    ],
+    "alt": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month: 5 rows over the columns Households, Connected, Speed, Complaints.",
+    "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+   },
+   "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+  }
  },
  "di18-01-q04": {
   "id": "di18-01-q04",
@@ -117,7 +273,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Households",
+     "Connected",
+     "Speed",
+     "Complaints"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "286",
+      "74",
+      "640"
+     ],
+     [
+      "D2",
+      "310",
+      "172",
+      "58",
+      "410"
+     ],
+     [
+      "D3",
+      "560",
+      "418",
+      "86",
+      "890"
+     ],
+     [
+      "D4",
+      "180",
+      "94",
+      "62",
+      "310"
+     ],
+     [
+      "D5",
+      "260",
+      "181",
+      "71",
+      "520"
+     ]
+    ],
+    "alt": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month: 5 rows over the columns Households, Connected, Speed, Complaints.",
+    "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+   },
+   "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+  }
  },
  "di18-01-q05": {
   "id": "di18-01-q05",
@@ -141,7 +349,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Households",
+     "Connected",
+     "Speed",
+     "Complaints"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "286",
+      "74",
+      "640"
+     ],
+     [
+      "D2",
+      "310",
+      "172",
+      "58",
+      "410"
+     ],
+     [
+      "D3",
+      "560",
+      "418",
+      "86",
+      "890"
+     ],
+     [
+      "D4",
+      "180",
+      "94",
+      "62",
+      "310"
+     ],
+     [
+      "D5",
+      "260",
+      "181",
+      "71",
+      "520"
+     ]
+    ],
+    "alt": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month: 5 rows over the columns Households, Connected, Speed, Complaints.",
+    "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+   },
+   "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+  }
  },
  "di18-01-q06": {
   "id": "di18-01-q06",
@@ -165,7 +425,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Households",
+     "Connected",
+     "Speed",
+     "Complaints"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "286",
+      "74",
+      "640"
+     ],
+     [
+      "D2",
+      "310",
+      "172",
+      "58",
+      "410"
+     ],
+     [
+      "D3",
+      "560",
+      "418",
+      "86",
+      "890"
+     ],
+     [
+      "D4",
+      "180",
+      "94",
+      "62",
+      "310"
+     ],
+     [
+      "D5",
+      "260",
+      "181",
+      "71",
+      "520"
+     ]
+    ],
+    "alt": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month: 5 rows over the columns Households, Connected, Speed, Complaints.",
+    "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+   },
+   "caption": "Five districts report the households enumerated, the households with a broadband connection, the average speed delivered and the complaints lodged in a month."
+  }
  },
  "di18-01-q07": {
   "id": "di18-01-q07",
@@ -189,7 +501,66 @@
    "Data Interpretation",
    "PERCENT",
    "device:least_satisfied"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Alloy",
+     "Carbon",
+     "Manganese",
+     "Nickel",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "A1",
+      "12",
+      "4",
+      "2",
+      "18"
+     ],
+     [
+      "A2",
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     [
+      "A3",
+      "20",
+      "2",
+      "4",
+      "24"
+     ],
+     [
+      "A4",
+      "16",
+      "8",
+      "6",
+      "14"
+     ],
+     [
+      "A5",
+      "6",
+      "10",
+      "14",
+      "8"
+     ],
+     [
+      "Required",
+      "90",
+      "30",
+      "40",
+      "100"
+     ]
+    ],
+    "alt": "A foundry holds five alloys: 6 rows over the columns Carbon, Manganese, Nickel, Chromium.",
+    "caption": "A foundry holds five alloys."
+   },
+   "caption": "A foundry holds five alloys."
+  }
  },
  "di18-01-q08": {
   "id": "di18-01-q08",
@@ -213,7 +584,66 @@
    "Data Interpretation",
    "BOUND",
    "device:shortfall_after_fixed_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Alloy",
+     "Carbon",
+     "Manganese",
+     "Nickel",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "A1",
+      "12",
+      "4",
+      "2",
+      "18"
+     ],
+     [
+      "A2",
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     [
+      "A3",
+      "20",
+      "2",
+      "4",
+      "24"
+     ],
+     [
+      "A4",
+      "16",
+      "8",
+      "6",
+      "14"
+     ],
+     [
+      "A5",
+      "6",
+      "10",
+      "14",
+      "8"
+     ],
+     [
+      "Required",
+      "90",
+      "30",
+      "40",
+      "100"
+     ]
+    ],
+    "alt": "A foundry holds five alloys: 6 rows over the columns Carbon, Manganese, Nickel, Chromium.",
+    "caption": "A foundry holds five alloys."
+   },
+   "caption": "A foundry holds five alloys."
+  }
  },
  "di18-01-q09": {
   "id": "di18-01-q09",
@@ -237,7 +667,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Alloy",
+     "Carbon",
+     "Manganese",
+     "Nickel",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "A1",
+      "12",
+      "4",
+      "2",
+      "18"
+     ],
+     [
+      "A2",
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     [
+      "A3",
+      "20",
+      "2",
+      "4",
+      "24"
+     ],
+     [
+      "A4",
+      "16",
+      "8",
+      "6",
+      "14"
+     ],
+     [
+      "A5",
+      "6",
+      "10",
+      "14",
+      "8"
+     ],
+     [
+      "Required",
+      "90",
+      "30",
+      "40",
+      "100"
+     ]
+    ],
+    "alt": "A foundry holds five alloys: 6 rows over the columns Carbon, Manganese, Nickel, Chromium.",
+    "caption": "A foundry holds five alloys."
+   },
+   "caption": "A foundry holds five alloys."
+  }
  },
  "di18-01-q10": {
   "id": "di18-01-q10",
@@ -261,7 +750,66 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Alloy",
+     "Carbon",
+     "Manganese",
+     "Nickel",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "A1",
+      "12",
+      "4",
+      "2",
+      "18"
+     ],
+     [
+      "A2",
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     [
+      "A3",
+      "20",
+      "2",
+      "4",
+      "24"
+     ],
+     [
+      "A4",
+      "16",
+      "8",
+      "6",
+      "14"
+     ],
+     [
+      "A5",
+      "6",
+      "10",
+      "14",
+      "8"
+     ],
+     [
+      "Required",
+      "90",
+      "30",
+      "40",
+      "100"
+     ]
+    ],
+    "alt": "A foundry holds five alloys: 6 rows over the columns Carbon, Manganese, Nickel, Chromium.",
+    "caption": "A foundry holds five alloys."
+   },
+   "caption": "A foundry holds five alloys."
+  }
  },
  "di18-01-q11": {
   "id": "di18-01-q11",
@@ -285,7 +833,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Alloy",
+     "Carbon",
+     "Manganese",
+     "Nickel",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "A1",
+      "12",
+      "4",
+      "2",
+      "18"
+     ],
+     [
+      "A2",
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     [
+      "A3",
+      "20",
+      "2",
+      "4",
+      "24"
+     ],
+     [
+      "A4",
+      "16",
+      "8",
+      "6",
+      "14"
+     ],
+     [
+      "A5",
+      "6",
+      "10",
+      "14",
+      "8"
+     ],
+     [
+      "Required",
+      "90",
+      "30",
+      "40",
+      "100"
+     ]
+    ],
+    "alt": "A foundry holds five alloys: 6 rows over the columns Carbon, Manganese, Nickel, Chromium.",
+    "caption": "A foundry holds five alloys."
+   },
+   "caption": "A foundry holds five alloys."
+  }
  },
  "di18-01-q12": {
   "id": "di18-01-q12",
@@ -309,7 +916,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Alloy",
+     "Carbon",
+     "Manganese",
+     "Nickel",
+     "Chromium"
+    ],
+    "rows": [
+     [
+      "A1",
+      "12",
+      "4",
+      "2",
+      "18"
+     ],
+     [
+      "A2",
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     [
+      "A3",
+      "20",
+      "2",
+      "4",
+      "24"
+     ],
+     [
+      "A4",
+      "16",
+      "8",
+      "6",
+      "14"
+     ],
+     [
+      "A5",
+      "6",
+      "10",
+      "14",
+      "8"
+     ],
+     [
+      "Required",
+      "90",
+      "30",
+      "40",
+      "100"
+     ]
+    ],
+    "alt": "A foundry holds five alloys: 6 rows over the columns Carbon, Manganese, Nickel, Chromium.",
+    "caption": "A foundry holds five alloys."
+   },
+   "caption": "A foundry holds five alloys."
+  }
  },
  "di18-01-q13": {
   "id": "di18-01-q13",
@@ -333,7 +999,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Airline",
+     "Seats",
+     "Filled",
+     "Aircraft",
+     "Cancelled"
+    ],
+    "rows": [
+     [
+      "A1",
+      "4200",
+      "3520",
+      "28",
+      "42"
+     ],
+     [
+      "A2",
+      "3100",
+      "2480",
+      "21",
+      "18"
+     ],
+     [
+      "A3",
+      "5600",
+      "4340",
+      "36",
+      "61"
+     ],
+     [
+      "A4",
+      "1800",
+      "1590",
+      "14",
+      "9"
+     ],
+     [
+      "A5",
+      "2600",
+      "2010",
+      "19",
+      "33"
+     ]
+    ],
+    "alt": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled: 5 rows over the columns Seats, Filled, Aircraft, Cancelled.",
+    "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+   },
+   "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+  }
  },
  "di18-01-q14": {
   "id": "di18-01-q14",
@@ -357,7 +1075,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Airline",
+     "Seats",
+     "Filled",
+     "Aircraft",
+     "Cancelled"
+    ],
+    "rows": [
+     [
+      "A1",
+      "4200",
+      "3520",
+      "28",
+      "42"
+     ],
+     [
+      "A2",
+      "3100",
+      "2480",
+      "21",
+      "18"
+     ],
+     [
+      "A3",
+      "5600",
+      "4340",
+      "36",
+      "61"
+     ],
+     [
+      "A4",
+      "1800",
+      "1590",
+      "14",
+      "9"
+     ],
+     [
+      "A5",
+      "2600",
+      "2010",
+      "19",
+      "33"
+     ]
+    ],
+    "alt": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled: 5 rows over the columns Seats, Filled, Aircraft, Cancelled.",
+    "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+   },
+   "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+  }
  },
  "di18-01-q15": {
   "id": "di18-01-q15",
@@ -381,7 +1151,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Airline",
+     "Seats",
+     "Filled",
+     "Aircraft",
+     "Cancelled"
+    ],
+    "rows": [
+     [
+      "A1",
+      "4200",
+      "3520",
+      "28",
+      "42"
+     ],
+     [
+      "A2",
+      "3100",
+      "2480",
+      "21",
+      "18"
+     ],
+     [
+      "A3",
+      "5600",
+      "4340",
+      "36",
+      "61"
+     ],
+     [
+      "A4",
+      "1800",
+      "1590",
+      "14",
+      "9"
+     ],
+     [
+      "A5",
+      "2600",
+      "2010",
+      "19",
+      "33"
+     ]
+    ],
+    "alt": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled: 5 rows over the columns Seats, Filled, Aircraft, Cancelled.",
+    "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+   },
+   "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+  }
  },
  "di18-01-q16": {
   "id": "di18-01-q16",
@@ -405,7 +1227,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Airline",
+     "Seats",
+     "Filled",
+     "Aircraft",
+     "Cancelled"
+    ],
+    "rows": [
+     [
+      "A1",
+      "4200",
+      "3520",
+      "28",
+      "42"
+     ],
+     [
+      "A2",
+      "3100",
+      "2480",
+      "21",
+      "18"
+     ],
+     [
+      "A3",
+      "5600",
+      "4340",
+      "36",
+      "61"
+     ],
+     [
+      "A4",
+      "1800",
+      "1590",
+      "14",
+      "9"
+     ],
+     [
+      "A5",
+      "2600",
+      "2010",
+      "19",
+      "33"
+     ]
+    ],
+    "alt": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled: 5 rows over the columns Seats, Filled, Aircraft, Cancelled.",
+    "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+   },
+   "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+  }
  },
  "di18-01-q17": {
   "id": "di18-01-q17",
@@ -429,7 +1303,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Airline",
+     "Seats",
+     "Filled",
+     "Aircraft",
+     "Cancelled"
+    ],
+    "rows": [
+     [
+      "A1",
+      "4200",
+      "3520",
+      "28",
+      "42"
+     ],
+     [
+      "A2",
+      "3100",
+      "2480",
+      "21",
+      "18"
+     ],
+     [
+      "A3",
+      "5600",
+      "4340",
+      "36",
+      "61"
+     ],
+     [
+      "A4",
+      "1800",
+      "1590",
+      "14",
+      "9"
+     ],
+     [
+      "A5",
+      "2600",
+      "2010",
+      "19",
+      "33"
+     ]
+    ],
+    "alt": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled: 5 rows over the columns Seats, Filled, Aircraft, Cancelled.",
+    "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+   },
+   "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+  }
  },
  "di18-01-q18": {
   "id": "di18-01-q18",
@@ -453,7 +1379,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Airline",
+     "Seats",
+     "Filled",
+     "Aircraft",
+     "Cancelled"
+    ],
+    "rows": [
+     [
+      "A1",
+      "4200",
+      "3520",
+      "28",
+      "42"
+     ],
+     [
+      "A2",
+      "3100",
+      "2480",
+      "21",
+      "18"
+     ],
+     [
+      "A3",
+      "5600",
+      "4340",
+      "36",
+      "61"
+     ],
+     [
+      "A4",
+      "1800",
+      "1590",
+      "14",
+      "9"
+     ],
+     [
+      "A5",
+      "2600",
+      "2010",
+      "19",
+      "33"
+     ]
+    ],
+    "alt": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled: 5 rows over the columns Seats, Filled, Aircraft, Cancelled.",
+    "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+   },
+   "caption": "Five airlines report the seats they flew in a month, the seats actually occupied, the aircraft in their fleet and the flights cancelled."
+  }
  },
  "di18-02-q01": {
   "id": "di18-02-q01",
@@ -477,7 +1455,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Ward",
+     "Generated",
+     "Segregated",
+     "Processed",
+     "Landfill"
+    ],
+    "rows": [
+     [
+      "W1",
+      "320",
+      "186",
+      "142",
+      "118"
+     ],
+     [
+      "W2",
+      "240",
+      "172",
+      "131",
+      "74"
+     ],
+     [
+      "W3",
+      "410",
+      "205",
+      "158",
+      "172"
+     ],
+     [
+      "W4",
+      "180",
+      "121",
+      "96",
+      "52"
+     ],
+     [
+      "W5",
+      "290",
+      "203",
+      "170",
+      "68"
+     ]
+    ],
+    "alt": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill: 5 rows over the columns Generated, Segregated, Processed, Landfill.",
+    "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+   },
+   "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+  }
  },
  "di18-02-q02": {
   "id": "di18-02-q02",
@@ -501,7 +1531,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Ward",
+     "Generated",
+     "Segregated",
+     "Processed",
+     "Landfill"
+    ],
+    "rows": [
+     [
+      "W1",
+      "320",
+      "186",
+      "142",
+      "118"
+     ],
+     [
+      "W2",
+      "240",
+      "172",
+      "131",
+      "74"
+     ],
+     [
+      "W3",
+      "410",
+      "205",
+      "158",
+      "172"
+     ],
+     [
+      "W4",
+      "180",
+      "121",
+      "96",
+      "52"
+     ],
+     [
+      "W5",
+      "290",
+      "203",
+      "170",
+      "68"
+     ]
+    ],
+    "alt": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill: 5 rows over the columns Generated, Segregated, Processed, Landfill.",
+    "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+   },
+   "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+  }
  },
  "di18-02-q03": {
   "id": "di18-02-q03",
@@ -525,7 +1607,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Ward",
+     "Generated",
+     "Segregated",
+     "Processed",
+     "Landfill"
+    ],
+    "rows": [
+     [
+      "W1",
+      "320",
+      "186",
+      "142",
+      "118"
+     ],
+     [
+      "W2",
+      "240",
+      "172",
+      "131",
+      "74"
+     ],
+     [
+      "W3",
+      "410",
+      "205",
+      "158",
+      "172"
+     ],
+     [
+      "W4",
+      "180",
+      "121",
+      "96",
+      "52"
+     ],
+     [
+      "W5",
+      "290",
+      "203",
+      "170",
+      "68"
+     ]
+    ],
+    "alt": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill: 5 rows over the columns Generated, Segregated, Processed, Landfill.",
+    "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+   },
+   "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+  }
  },
  "di18-02-q04": {
   "id": "di18-02-q04",
@@ -549,7 +1683,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Ward",
+     "Generated",
+     "Segregated",
+     "Processed",
+     "Landfill"
+    ],
+    "rows": [
+     [
+      "W1",
+      "320",
+      "186",
+      "142",
+      "118"
+     ],
+     [
+      "W2",
+      "240",
+      "172",
+      "131",
+      "74"
+     ],
+     [
+      "W3",
+      "410",
+      "205",
+      "158",
+      "172"
+     ],
+     [
+      "W4",
+      "180",
+      "121",
+      "96",
+      "52"
+     ],
+     [
+      "W5",
+      "290",
+      "203",
+      "170",
+      "68"
+     ]
+    ],
+    "alt": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill: 5 rows over the columns Generated, Segregated, Processed, Landfill.",
+    "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+   },
+   "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+  }
  },
  "di18-02-q05": {
   "id": "di18-02-q05",
@@ -573,7 +1759,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Ward",
+     "Generated",
+     "Segregated",
+     "Processed",
+     "Landfill"
+    ],
+    "rows": [
+     [
+      "W1",
+      "320",
+      "186",
+      "142",
+      "118"
+     ],
+     [
+      "W2",
+      "240",
+      "172",
+      "131",
+      "74"
+     ],
+     [
+      "W3",
+      "410",
+      "205",
+      "158",
+      "172"
+     ],
+     [
+      "W4",
+      "180",
+      "121",
+      "96",
+      "52"
+     ],
+     [
+      "W5",
+      "290",
+      "203",
+      "170",
+      "68"
+     ]
+    ],
+    "alt": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill: 5 rows over the columns Generated, Segregated, Processed, Landfill.",
+    "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+   },
+   "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+  }
  },
  "di18-02-q06": {
   "id": "di18-02-q06",
@@ -597,7 +1835,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Ward",
+     "Generated",
+     "Segregated",
+     "Processed",
+     "Landfill"
+    ],
+    "rows": [
+     [
+      "W1",
+      "320",
+      "186",
+      "142",
+      "118"
+     ],
+     [
+      "W2",
+      "240",
+      "172",
+      "131",
+      "74"
+     ],
+     [
+      "W3",
+      "410",
+      "205",
+      "158",
+      "172"
+     ],
+     [
+      "W4",
+      "180",
+      "121",
+      "96",
+      "52"
+     ],
+     [
+      "W5",
+      "290",
+      "203",
+      "170",
+      "68"
+     ]
+    ],
+    "alt": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill: 5 rows over the columns Generated, Segregated, Processed, Landfill.",
+    "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+   },
+   "caption": "Five municipal wards report the waste they generated in a month, the tonnage segregated at source, the tonnage processed and the tonnage sent to landfill."
+  }
  },
  "di18-02-q07": {
   "id": "di18-02-q07",
@@ -621,7 +1911,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Counter",
+     "Plates",
+     "Cost",
+     "Revenue",
+     "Waste"
+    ],
+    "rows": [
+     [
+      "C1",
+      "860",
+      "42",
+      "68",
+      "34"
+     ],
+     [
+      "C2",
+      "640",
+      "56",
+      "78",
+      "21"
+     ],
+     [
+      "C3",
+      "1120",
+      "38",
+      "61",
+      "48"
+     ],
+     [
+      "C4",
+      "420",
+      "64",
+      "92",
+      "12"
+     ],
+     [
+      "C5",
+      "740",
+      "47",
+      "71",
+      "27"
+     ]
+    ],
+    "alt": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted: 5 rows over the columns Plates, Cost, Revenue, Waste.",
+    "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+   },
+   "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+  }
  },
  "di18-02-q08": {
   "id": "di18-02-q08",
@@ -645,7 +1987,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Counter",
+     "Plates",
+     "Cost",
+     "Revenue",
+     "Waste"
+    ],
+    "rows": [
+     [
+      "C1",
+      "860",
+      "42",
+      "68",
+      "34"
+     ],
+     [
+      "C2",
+      "640",
+      "56",
+      "78",
+      "21"
+     ],
+     [
+      "C3",
+      "1120",
+      "38",
+      "61",
+      "48"
+     ],
+     [
+      "C4",
+      "420",
+      "64",
+      "92",
+      "12"
+     ],
+     [
+      "C5",
+      "740",
+      "47",
+      "71",
+      "27"
+     ]
+    ],
+    "alt": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted: 5 rows over the columns Plates, Cost, Revenue, Waste.",
+    "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+   },
+   "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+  }
  },
  "di18-02-q09": {
   "id": "di18-02-q09",
@@ -669,7 +2063,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Counter",
+     "Plates",
+     "Cost",
+     "Revenue",
+     "Waste"
+    ],
+    "rows": [
+     [
+      "C1",
+      "860",
+      "42",
+      "68",
+      "34"
+     ],
+     [
+      "C2",
+      "640",
+      "56",
+      "78",
+      "21"
+     ],
+     [
+      "C3",
+      "1120",
+      "38",
+      "61",
+      "48"
+     ],
+     [
+      "C4",
+      "420",
+      "64",
+      "92",
+      "12"
+     ],
+     [
+      "C5",
+      "740",
+      "47",
+      "71",
+      "27"
+     ]
+    ],
+    "alt": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted: 5 rows over the columns Plates, Cost, Revenue, Waste.",
+    "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+   },
+   "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+  }
  },
  "di18-02-q10": {
   "id": "di18-02-q10",
@@ -693,7 +2139,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Counter",
+     "Plates",
+     "Cost",
+     "Revenue",
+     "Waste"
+    ],
+    "rows": [
+     [
+      "C1",
+      "860",
+      "42",
+      "68",
+      "34"
+     ],
+     [
+      "C2",
+      "640",
+      "56",
+      "78",
+      "21"
+     ],
+     [
+      "C3",
+      "1120",
+      "38",
+      "61",
+      "48"
+     ],
+     [
+      "C4",
+      "420",
+      "64",
+      "92",
+      "12"
+     ],
+     [
+      "C5",
+      "740",
+      "47",
+      "71",
+      "27"
+     ]
+    ],
+    "alt": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted: 5 rows over the columns Plates, Cost, Revenue, Waste.",
+    "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+   },
+   "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+  }
  },
  "di18-02-q11": {
   "id": "di18-02-q11",
@@ -717,7 +2215,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Counter",
+     "Plates",
+     "Cost",
+     "Revenue",
+     "Waste"
+    ],
+    "rows": [
+     [
+      "C1",
+      "860",
+      "42",
+      "68",
+      "34"
+     ],
+     [
+      "C2",
+      "640",
+      "56",
+      "78",
+      "21"
+     ],
+     [
+      "C3",
+      "1120",
+      "38",
+      "61",
+      "48"
+     ],
+     [
+      "C4",
+      "420",
+      "64",
+      "92",
+      "12"
+     ],
+     [
+      "C5",
+      "740",
+      "47",
+      "71",
+      "27"
+     ]
+    ],
+    "alt": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted: 5 rows over the columns Plates, Cost, Revenue, Waste.",
+    "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+   },
+   "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+  }
  },
  "di18-02-q12": {
   "id": "di18-02-q12",
@@ -741,7 +2291,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Counter",
+     "Plates",
+     "Cost",
+     "Revenue",
+     "Waste"
+    ],
+    "rows": [
+     [
+      "C1",
+      "860",
+      "42",
+      "68",
+      "34"
+     ],
+     [
+      "C2",
+      "640",
+      "56",
+      "78",
+      "21"
+     ],
+     [
+      "C3",
+      "1120",
+      "38",
+      "61",
+      "48"
+     ],
+     [
+      "C4",
+      "420",
+      "64",
+      "92",
+      "12"
+     ],
+     [
+      "C5",
+      "740",
+      "47",
+      "71",
+      "27"
+     ]
+    ],
+    "alt": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted: 5 rows over the columns Plates, Cost, Revenue, Waste.",
+    "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+   },
+   "caption": "Five canteen counters report the plates they served in a day, the cost of a plate, the price they charge and the plates wasted."
+  }
  },
  "di18-02-q13": {
   "id": "di18-02-q13",
@@ -765,7 +2367,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Insurer",
+     "Policies",
+     "Premium",
+     "Claims",
+     "Settled"
+    ],
+    "rows": [
+     [
+      "N1",
+      "420",
+      "1860",
+      "96",
+      "88"
+     ],
+     [
+      "N2",
+      "310",
+      "1440",
+      "74",
+      "66"
+     ],
+     [
+      "N3",
+      "560",
+      "2380",
+      "132",
+      "121"
+     ],
+     [
+      "N4",
+      "180",
+      "760",
+      "41",
+      "36"
+     ],
+     [
+      "N5",
+      "260",
+      "1120",
+      "58",
+      "49"
+     ]
+    ],
+    "alt": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled: 5 rows over the columns Policies, Premium, Claims, Settled.",
+    "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+   },
+   "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+  }
  },
  "di18-02-q14": {
   "id": "di18-02-q14",
@@ -789,7 +2443,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Insurer",
+     "Policies",
+     "Premium",
+     "Claims",
+     "Settled"
+    ],
+    "rows": [
+     [
+      "N1",
+      "420",
+      "1860",
+      "96",
+      "88"
+     ],
+     [
+      "N2",
+      "310",
+      "1440",
+      "74",
+      "66"
+     ],
+     [
+      "N3",
+      "560",
+      "2380",
+      "132",
+      "121"
+     ],
+     [
+      "N4",
+      "180",
+      "760",
+      "41",
+      "36"
+     ],
+     [
+      "N5",
+      "260",
+      "1120",
+      "58",
+      "49"
+     ]
+    ],
+    "alt": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled: 5 rows over the columns Policies, Premium, Claims, Settled.",
+    "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+   },
+   "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+  }
  },
  "di18-02-q15": {
   "id": "di18-02-q15",
@@ -813,7 +2519,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Insurer",
+     "Policies",
+     "Premium",
+     "Claims",
+     "Settled"
+    ],
+    "rows": [
+     [
+      "N1",
+      "420",
+      "1860",
+      "96",
+      "88"
+     ],
+     [
+      "N2",
+      "310",
+      "1440",
+      "74",
+      "66"
+     ],
+     [
+      "N3",
+      "560",
+      "2380",
+      "132",
+      "121"
+     ],
+     [
+      "N4",
+      "180",
+      "760",
+      "41",
+      "36"
+     ],
+     [
+      "N5",
+      "260",
+      "1120",
+      "58",
+      "49"
+     ]
+    ],
+    "alt": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled: 5 rows over the columns Policies, Premium, Claims, Settled.",
+    "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+   },
+   "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+  }
  },
  "di18-02-q16": {
   "id": "di18-02-q16",
@@ -837,7 +2595,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Insurer",
+     "Policies",
+     "Premium",
+     "Claims",
+     "Settled"
+    ],
+    "rows": [
+     [
+      "N1",
+      "420",
+      "1860",
+      "96",
+      "88"
+     ],
+     [
+      "N2",
+      "310",
+      "1440",
+      "74",
+      "66"
+     ],
+     [
+      "N3",
+      "560",
+      "2380",
+      "132",
+      "121"
+     ],
+     [
+      "N4",
+      "180",
+      "760",
+      "41",
+      "36"
+     ],
+     [
+      "N5",
+      "260",
+      "1120",
+      "58",
+      "49"
+     ]
+    ],
+    "alt": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled: 5 rows over the columns Policies, Premium, Claims, Settled.",
+    "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+   },
+   "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+  }
  },
  "di18-02-q17": {
   "id": "di18-02-q17",
@@ -861,7 +2671,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Insurer",
+     "Policies",
+     "Premium",
+     "Claims",
+     "Settled"
+    ],
+    "rows": [
+     [
+      "N1",
+      "420",
+      "1860",
+      "96",
+      "88"
+     ],
+     [
+      "N2",
+      "310",
+      "1440",
+      "74",
+      "66"
+     ],
+     [
+      "N3",
+      "560",
+      "2380",
+      "132",
+      "121"
+     ],
+     [
+      "N4",
+      "180",
+      "760",
+      "41",
+      "36"
+     ],
+     [
+      "N5",
+      "260",
+      "1120",
+      "58",
+      "49"
+     ]
+    ],
+    "alt": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled: 5 rows over the columns Policies, Premium, Claims, Settled.",
+    "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+   },
+   "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+  }
  },
  "di18-02-q18": {
   "id": "di18-02-q18",
@@ -885,7 +2747,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Insurer",
+     "Policies",
+     "Premium",
+     "Claims",
+     "Settled"
+    ],
+    "rows": [
+     [
+      "N1",
+      "420",
+      "1860",
+      "96",
+      "88"
+     ],
+     [
+      "N2",
+      "310",
+      "1440",
+      "74",
+      "66"
+     ],
+     [
+      "N3",
+      "560",
+      "2380",
+      "132",
+      "121"
+     ],
+     [
+      "N4",
+      "180",
+      "760",
+      "41",
+      "36"
+     ],
+     [
+      "N5",
+      "260",
+      "1120",
+      "58",
+      "49"
+     ]
+    ],
+    "alt": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled: 5 rows over the columns Policies, Premium, Claims, Settled.",
+    "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+   },
+   "caption": "Five insurers report the policies they sold, the premium collected, the claims lodged and the claims settled."
+  }
  },
  "di18-03-q01": {
   "id": "di18-03-q01",
@@ -909,7 +2823,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Capacity",
+     "Load",
+     "Auxiliary",
+     "Outage"
+    ],
+    "rows": [
+     [
+      "P1",
+      "1200",
+      "78",
+      "9",
+      "40"
+     ],
+     [
+      "P2",
+      "800",
+      "84",
+      "7",
+      "26"
+     ],
+     [
+      "P3",
+      "1500",
+      "71",
+      "11",
+      "62"
+     ],
+     [
+      "P4",
+      "600",
+      "88",
+      "6",
+      "18"
+     ],
+     [
+      "P5",
+      "950",
+      "74",
+      "8",
+      "35"
+     ]
+    ],
+    "alt": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage: 5 rows over the columns Capacity, Load, Auxiliary, Outage.",
+    "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+   },
+   "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+  }
  },
  "di18-03-q02": {
   "id": "di18-03-q02",
@@ -933,7 +2899,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Capacity",
+     "Load",
+     "Auxiliary",
+     "Outage"
+    ],
+    "rows": [
+     [
+      "P1",
+      "1200",
+      "78",
+      "9",
+      "40"
+     ],
+     [
+      "P2",
+      "800",
+      "84",
+      "7",
+      "26"
+     ],
+     [
+      "P3",
+      "1500",
+      "71",
+      "11",
+      "62"
+     ],
+     [
+      "P4",
+      "600",
+      "88",
+      "6",
+      "18"
+     ],
+     [
+      "P5",
+      "950",
+      "74",
+      "8",
+      "35"
+     ]
+    ],
+    "alt": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage: 5 rows over the columns Capacity, Load, Auxiliary, Outage.",
+    "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+   },
+   "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+  }
  },
  "di18-03-q03": {
   "id": "di18-03-q03",
@@ -957,7 +2975,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Capacity",
+     "Load",
+     "Auxiliary",
+     "Outage"
+    ],
+    "rows": [
+     [
+      "P1",
+      "1200",
+      "78",
+      "9",
+      "40"
+     ],
+     [
+      "P2",
+      "800",
+      "84",
+      "7",
+      "26"
+     ],
+     [
+      "P3",
+      "1500",
+      "71",
+      "11",
+      "62"
+     ],
+     [
+      "P4",
+      "600",
+      "88",
+      "6",
+      "18"
+     ],
+     [
+      "P5",
+      "950",
+      "74",
+      "8",
+      "35"
+     ]
+    ],
+    "alt": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage: 5 rows over the columns Capacity, Load, Auxiliary, Outage.",
+    "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+   },
+   "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+  }
  },
  "di18-03-q04": {
   "id": "di18-03-q04",
@@ -981,7 +3051,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Capacity",
+     "Load",
+     "Auxiliary",
+     "Outage"
+    ],
+    "rows": [
+     [
+      "P1",
+      "1200",
+      "78",
+      "9",
+      "40"
+     ],
+     [
+      "P2",
+      "800",
+      "84",
+      "7",
+      "26"
+     ],
+     [
+      "P3",
+      "1500",
+      "71",
+      "11",
+      "62"
+     ],
+     [
+      "P4",
+      "600",
+      "88",
+      "6",
+      "18"
+     ],
+     [
+      "P5",
+      "950",
+      "74",
+      "8",
+      "35"
+     ]
+    ],
+    "alt": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage: 5 rows over the columns Capacity, Load, Auxiliary, Outage.",
+    "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+   },
+   "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+  }
  },
  "di18-03-q05": {
   "id": "di18-03-q05",
@@ -1005,7 +3127,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Capacity",
+     "Load",
+     "Auxiliary",
+     "Outage"
+    ],
+    "rows": [
+     [
+      "P1",
+      "1200",
+      "78",
+      "9",
+      "40"
+     ],
+     [
+      "P2",
+      "800",
+      "84",
+      "7",
+      "26"
+     ],
+     [
+      "P3",
+      "1500",
+      "71",
+      "11",
+      "62"
+     ],
+     [
+      "P4",
+      "600",
+      "88",
+      "6",
+      "18"
+     ],
+     [
+      "P5",
+      "950",
+      "74",
+      "8",
+      "35"
+     ]
+    ],
+    "alt": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage: 5 rows over the columns Capacity, Load, Auxiliary, Outage.",
+    "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+   },
+   "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+  }
  },
  "di18-03-q06": {
   "id": "di18-03-q06",
@@ -1029,7 +3203,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Capacity",
+     "Load",
+     "Auxiliary",
+     "Outage"
+    ],
+    "rows": [
+     [
+      "P1",
+      "1200",
+      "78",
+      "9",
+      "40"
+     ],
+     [
+      "P2",
+      "800",
+      "84",
+      "7",
+      "26"
+     ],
+     [
+      "P3",
+      "1500",
+      "71",
+      "11",
+      "62"
+     ],
+     [
+      "P4",
+      "600",
+      "88",
+      "6",
+      "18"
+     ],
+     [
+      "P5",
+      "950",
+      "74",
+      "8",
+      "35"
+     ]
+    ],
+    "alt": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage: 5 rows over the columns Capacity, Load, Auxiliary, Outage.",
+    "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+   },
+   "caption": "Five generating plants report installed capacity, the plant load factor they ran at, the auxiliary consumption as a share of gross generation, and the days lost to outage."
+  }
  },
  "di18-03-q07": {
   "id": "di18-03-q07",
@@ -1053,7 +3279,66 @@
    "Data Interpretation",
    "PERCENT",
    "device:least_satisfied"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Water",
+     "Nitrogen",
+     "Labour",
+     "Seed"
+    ],
+    "rows": [
+     [
+      "Paddy",
+      "1200",
+      "100",
+      "60",
+      "40"
+     ],
+     [
+      "Wheat",
+      "450",
+      "120",
+      "45",
+      "100"
+     ],
+     [
+      "Sugarcane",
+      "1800",
+      "250",
+      "120",
+      "75"
+     ],
+     [
+      "Cotton",
+      "700",
+      "120",
+      "90",
+      "20"
+     ],
+     [
+      "Pulses",
+      "300",
+      "25",
+      "30",
+      "60"
+     ],
+     [
+      "Required",
+      "2500",
+      "300",
+      "300",
+      "250"
+     ]
+    ],
+    "alt": "A district plan lists what one hectare of each crop consumes: 6 rows over the columns Water, Nitrogen, Labour, Seed.",
+    "caption": "A district plan lists what one hectare of each crop consumes."
+   },
+   "caption": "A district plan lists what one hectare of each crop consumes."
+  }
  },
  "di18-03-q08": {
   "id": "di18-03-q08",
@@ -1077,7 +3362,66 @@
    "Data Interpretation",
    "BOUND",
    "device:shortfall_after_fixed_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Water",
+     "Nitrogen",
+     "Labour",
+     "Seed"
+    ],
+    "rows": [
+     [
+      "Paddy",
+      "1200",
+      "100",
+      "60",
+      "40"
+     ],
+     [
+      "Wheat",
+      "450",
+      "120",
+      "45",
+      "100"
+     ],
+     [
+      "Sugarcane",
+      "1800",
+      "250",
+      "120",
+      "75"
+     ],
+     [
+      "Cotton",
+      "700",
+      "120",
+      "90",
+      "20"
+     ],
+     [
+      "Pulses",
+      "300",
+      "25",
+      "30",
+      "60"
+     ],
+     [
+      "Required",
+      "2500",
+      "300",
+      "300",
+      "250"
+     ]
+    ],
+    "alt": "A district plan lists what one hectare of each crop consumes: 6 rows over the columns Water, Nitrogen, Labour, Seed.",
+    "caption": "A district plan lists what one hectare of each crop consumes."
+   },
+   "caption": "A district plan lists what one hectare of each crop consumes."
+  }
  },
  "di18-03-q09": {
   "id": "di18-03-q09",
@@ -1101,7 +3445,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Water",
+     "Nitrogen",
+     "Labour",
+     "Seed"
+    ],
+    "rows": [
+     [
+      "Paddy",
+      "1200",
+      "100",
+      "60",
+      "40"
+     ],
+     [
+      "Wheat",
+      "450",
+      "120",
+      "45",
+      "100"
+     ],
+     [
+      "Sugarcane",
+      "1800",
+      "250",
+      "120",
+      "75"
+     ],
+     [
+      "Cotton",
+      "700",
+      "120",
+      "90",
+      "20"
+     ],
+     [
+      "Pulses",
+      "300",
+      "25",
+      "30",
+      "60"
+     ],
+     [
+      "Required",
+      "2500",
+      "300",
+      "300",
+      "250"
+     ]
+    ],
+    "alt": "A district plan lists what one hectare of each crop consumes: 6 rows over the columns Water, Nitrogen, Labour, Seed.",
+    "caption": "A district plan lists what one hectare of each crop consumes."
+   },
+   "caption": "A district plan lists what one hectare of each crop consumes."
+  }
  },
  "di18-03-q10": {
   "id": "di18-03-q10",
@@ -1125,7 +3528,66 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Water",
+     "Nitrogen",
+     "Labour",
+     "Seed"
+    ],
+    "rows": [
+     [
+      "Paddy",
+      "1200",
+      "100",
+      "60",
+      "40"
+     ],
+     [
+      "Wheat",
+      "450",
+      "120",
+      "45",
+      "100"
+     ],
+     [
+      "Sugarcane",
+      "1800",
+      "250",
+      "120",
+      "75"
+     ],
+     [
+      "Cotton",
+      "700",
+      "120",
+      "90",
+      "20"
+     ],
+     [
+      "Pulses",
+      "300",
+      "25",
+      "30",
+      "60"
+     ],
+     [
+      "Required",
+      "2500",
+      "300",
+      "300",
+      "250"
+     ]
+    ],
+    "alt": "A district plan lists what one hectare of each crop consumes: 6 rows over the columns Water, Nitrogen, Labour, Seed.",
+    "caption": "A district plan lists what one hectare of each crop consumes."
+   },
+   "caption": "A district plan lists what one hectare of each crop consumes."
+  }
  },
  "di18-03-q11": {
   "id": "di18-03-q11",
@@ -1149,7 +3611,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Water",
+     "Nitrogen",
+     "Labour",
+     "Seed"
+    ],
+    "rows": [
+     [
+      "Paddy",
+      "1200",
+      "100",
+      "60",
+      "40"
+     ],
+     [
+      "Wheat",
+      "450",
+      "120",
+      "45",
+      "100"
+     ],
+     [
+      "Sugarcane",
+      "1800",
+      "250",
+      "120",
+      "75"
+     ],
+     [
+      "Cotton",
+      "700",
+      "120",
+      "90",
+      "20"
+     ],
+     [
+      "Pulses",
+      "300",
+      "25",
+      "30",
+      "60"
+     ],
+     [
+      "Required",
+      "2500",
+      "300",
+      "300",
+      "250"
+     ]
+    ],
+    "alt": "A district plan lists what one hectare of each crop consumes: 6 rows over the columns Water, Nitrogen, Labour, Seed.",
+    "caption": "A district plan lists what one hectare of each crop consumes."
+   },
+   "caption": "A district plan lists what one hectare of each crop consumes."
+  }
  },
  "di18-03-q12": {
   "id": "di18-03-q12",
@@ -1173,7 +3694,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Water",
+     "Nitrogen",
+     "Labour",
+     "Seed"
+    ],
+    "rows": [
+     [
+      "Paddy",
+      "1200",
+      "100",
+      "60",
+      "40"
+     ],
+     [
+      "Wheat",
+      "450",
+      "120",
+      "45",
+      "100"
+     ],
+     [
+      "Sugarcane",
+      "1800",
+      "250",
+      "120",
+      "75"
+     ],
+     [
+      "Cotton",
+      "700",
+      "120",
+      "90",
+      "20"
+     ],
+     [
+      "Pulses",
+      "300",
+      "25",
+      "30",
+      "60"
+     ],
+     [
+      "Required",
+      "2500",
+      "300",
+      "300",
+      "250"
+     ]
+    ],
+    "alt": "A district plan lists what one hectare of each crop consumes: 6 rows over the columns Water, Nitrogen, Labour, Seed.",
+    "caption": "A district plan lists what one hectare of each crop consumes."
+   },
+   "caption": "A district plan lists what one hectare of each crop consumes."
+  }
  },
  "di18-03-q13": {
   "id": "di18-03-q13",
@@ -1197,7 +3777,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Collection",
+     "Records",
+     "Digitised",
+     "Queries",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "L1",
+      "42000",
+      "28600",
+      "1240",
+      "18"
+     ],
+     [
+      "L2",
+      "31000",
+      "17200",
+      "860",
+      "12"
+     ],
+     [
+      "L3",
+      "56000",
+      "41800",
+      "1860",
+      "24"
+     ],
+     [
+      "L4",
+      "18000",
+      "9400",
+      "420",
+      "8"
+     ],
+     [
+      "L5",
+      "26000",
+      "18100",
+      "680",
+      "14"
+     ]
+    ],
+    "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
+    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+   },
+   "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+  }
  },
  "di18-03-q14": {
   "id": "di18-03-q14",
@@ -1221,7 +3853,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Collection",
+     "Records",
+     "Digitised",
+     "Queries",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "L1",
+      "42000",
+      "28600",
+      "1240",
+      "18"
+     ],
+     [
+      "L2",
+      "31000",
+      "17200",
+      "860",
+      "12"
+     ],
+     [
+      "L3",
+      "56000",
+      "41800",
+      "1860",
+      "24"
+     ],
+     [
+      "L4",
+      "18000",
+      "9400",
+      "420",
+      "8"
+     ],
+     [
+      "L5",
+      "26000",
+      "18100",
+      "680",
+      "14"
+     ]
+    ],
+    "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
+    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+   },
+   "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+  }
  },
  "di18-03-q15": {
   "id": "di18-03-q15",
@@ -1245,7 +3929,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Collection",
+     "Records",
+     "Digitised",
+     "Queries",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "L1",
+      "42000",
+      "28600",
+      "1240",
+      "18"
+     ],
+     [
+      "L2",
+      "31000",
+      "17200",
+      "860",
+      "12"
+     ],
+     [
+      "L3",
+      "56000",
+      "41800",
+      "1860",
+      "24"
+     ],
+     [
+      "L4",
+      "18000",
+      "9400",
+      "420",
+      "8"
+     ],
+     [
+      "L5",
+      "26000",
+      "18100",
+      "680",
+      "14"
+     ]
+    ],
+    "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
+    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+   },
+   "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+  }
  },
  "di18-03-q16": {
   "id": "di18-03-q16",
@@ -1269,7 +4005,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Collection",
+     "Records",
+     "Digitised",
+     "Queries",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "L1",
+      "42000",
+      "28600",
+      "1240",
+      "18"
+     ],
+     [
+      "L2",
+      "31000",
+      "17200",
+      "860",
+      "12"
+     ],
+     [
+      "L3",
+      "56000",
+      "41800",
+      "1860",
+      "24"
+     ],
+     [
+      "L4",
+      "18000",
+      "9400",
+      "420",
+      "8"
+     ],
+     [
+      "L5",
+      "26000",
+      "18100",
+      "680",
+      "14"
+     ]
+    ],
+    "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
+    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+   },
+   "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+  }
  },
  "di18-03-q17": {
   "id": "di18-03-q17",
@@ -1293,7 +4081,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Collection",
+     "Records",
+     "Digitised",
+     "Queries",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "L1",
+      "42000",
+      "28600",
+      "1240",
+      "18"
+     ],
+     [
+      "L2",
+      "31000",
+      "17200",
+      "860",
+      "12"
+     ],
+     [
+      "L3",
+      "56000",
+      "41800",
+      "1860",
+      "24"
+     ],
+     [
+      "L4",
+      "18000",
+      "9400",
+      "420",
+      "8"
+     ],
+     [
+      "L5",
+      "26000",
+      "18100",
+      "680",
+      "14"
+     ]
+    ],
+    "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
+    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+   },
+   "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+  }
  },
  "di18-03-q18": {
   "id": "di18-03-q18",
@@ -1317,7 +4157,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Collection",
+     "Records",
+     "Digitised",
+     "Queries",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "L1",
+      "42000",
+      "28600",
+      "1240",
+      "18"
+     ],
+     [
+      "L2",
+      "31000",
+      "17200",
+      "860",
+      "12"
+     ],
+     [
+      "L3",
+      "56000",
+      "41800",
+      "1860",
+      "24"
+     ],
+     [
+      "L4",
+      "18000",
+      "9400",
+      "420",
+      "8"
+     ],
+     [
+      "L5",
+      "26000",
+      "18100",
+      "680",
+      "14"
+     ]
+    ],
+    "alt": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned: 5 rows over the columns Records, Digitised, Queries, Staff.",
+    "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+   },
+   "caption": "Five archive collections report their record count, the records digitised, the queries answered in a year and the staff assigned."
+  }
  },
  "di18-04-q01": {
   "id": "di18-04-q01",
@@ -1341,7 +4233,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Area",
+     "Yield",
+     "Price",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "Rice",
+      "140",
+      "26",
+      "1900",
+      "620"
+     ],
+     [
+      "Wheat",
+      "110",
+      "32",
+      "2100",
+      "380"
+     ],
+     [
+      "Maize",
+      "75",
+      "28",
+      "1750",
+      "450"
+     ],
+     [
+      "Pulses",
+      "95",
+      "9",
+      "5600",
+      "340"
+     ],
+     [
+      "Oilseeds",
+      "60",
+      "12",
+      "4700",
+      "410"
+     ]
+    ],
+    "alt": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received: 5 rows over the columns Area, Yield, Price, Rain.",
+    "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+   },
+   "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+  }
  },
  "di18-04-q02": {
   "id": "di18-04-q02",
@@ -1365,7 +4309,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Area",
+     "Yield",
+     "Price",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "Rice",
+      "140",
+      "26",
+      "1900",
+      "620"
+     ],
+     [
+      "Wheat",
+      "110",
+      "32",
+      "2100",
+      "380"
+     ],
+     [
+      "Maize",
+      "75",
+      "28",
+      "1750",
+      "450"
+     ],
+     [
+      "Pulses",
+      "95",
+      "9",
+      "5600",
+      "340"
+     ],
+     [
+      "Oilseeds",
+      "60",
+      "12",
+      "4700",
+      "410"
+     ]
+    ],
+    "alt": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received: 5 rows over the columns Area, Yield, Price, Rain.",
+    "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+   },
+   "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+  }
  },
  "di18-04-q03": {
   "id": "di18-04-q03",
@@ -1389,7 +4385,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Area",
+     "Yield",
+     "Price",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "Rice",
+      "140",
+      "26",
+      "1900",
+      "620"
+     ],
+     [
+      "Wheat",
+      "110",
+      "32",
+      "2100",
+      "380"
+     ],
+     [
+      "Maize",
+      "75",
+      "28",
+      "1750",
+      "450"
+     ],
+     [
+      "Pulses",
+      "95",
+      "9",
+      "5600",
+      "340"
+     ],
+     [
+      "Oilseeds",
+      "60",
+      "12",
+      "4700",
+      "410"
+     ]
+    ],
+    "alt": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received: 5 rows over the columns Area, Yield, Price, Rain.",
+    "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+   },
+   "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+  }
  },
  "di18-04-q04": {
   "id": "di18-04-q04",
@@ -1413,7 +4461,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Area",
+     "Yield",
+     "Price",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "Rice",
+      "140",
+      "26",
+      "1900",
+      "620"
+     ],
+     [
+      "Wheat",
+      "110",
+      "32",
+      "2100",
+      "380"
+     ],
+     [
+      "Maize",
+      "75",
+      "28",
+      "1750",
+      "450"
+     ],
+     [
+      "Pulses",
+      "95",
+      "9",
+      "5600",
+      "340"
+     ],
+     [
+      "Oilseeds",
+      "60",
+      "12",
+      "4700",
+      "410"
+     ]
+    ],
+    "alt": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received: 5 rows over the columns Area, Yield, Price, Rain.",
+    "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+   },
+   "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+  }
  },
  "di18-04-q05": {
   "id": "di18-04-q05",
@@ -1437,7 +4537,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Area",
+     "Yield",
+     "Price",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "Rice",
+      "140",
+      "26",
+      "1900",
+      "620"
+     ],
+     [
+      "Wheat",
+      "110",
+      "32",
+      "2100",
+      "380"
+     ],
+     [
+      "Maize",
+      "75",
+      "28",
+      "1750",
+      "450"
+     ],
+     [
+      "Pulses",
+      "95",
+      "9",
+      "5600",
+      "340"
+     ],
+     [
+      "Oilseeds",
+      "60",
+      "12",
+      "4700",
+      "410"
+     ]
+    ],
+    "alt": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received: 5 rows over the columns Area, Yield, Price, Rain.",
+    "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+   },
+   "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+  }
  },
  "di18-04-q06": {
   "id": "di18-04-q06",
@@ -1461,7 +4613,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Crop",
+     "Area",
+     "Yield",
+     "Price",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "Rice",
+      "140",
+      "26",
+      "1900",
+      "620"
+     ],
+     [
+      "Wheat",
+      "110",
+      "32",
+      "2100",
+      "380"
+     ],
+     [
+      "Maize",
+      "75",
+      "28",
+      "1750",
+      "450"
+     ],
+     [
+      "Pulses",
+      "95",
+      "9",
+      "5600",
+      "340"
+     ],
+     [
+      "Oilseeds",
+      "60",
+      "12",
+      "4700",
+      "410"
+     ]
+    ],
+    "alt": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received: 5 rows over the columns Area, Yield, Price, Rain.",
+    "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+   },
+   "caption": "Five crops report the area sown, the yield per hectare, the price the farmer realised per quintal and the rain the crop received."
+  }
  },
  "di18-04-q07": {
   "id": "di18-04-q07",
@@ -1485,7 +4689,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Site",
+     "Capacity",
+     "Generation",
+     "CUF",
+     "Tariff"
+    ],
+    "rows": [
+     [
+      "G1",
+      "120",
+      "264",
+      "25",
+      "2"
+     ],
+     [
+      "G2",
+      "80",
+      "196",
+      "28",
+      "3"
+     ],
+     [
+      "G3",
+      "160",
+      "316",
+      "22",
+      "2"
+     ],
+     [
+      "G4",
+      "50",
+      "131",
+      "30",
+      "4"
+     ],
+     [
+      "G5",
+      "100",
+      "228",
+      "26",
+      "3"
+     ]
+    ],
+    "alt": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell: 5 rows over the columns Capacity, Generation, CUF, Tariff.",
+    "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+   },
+   "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+  }
  },
  "di18-04-q08": {
   "id": "di18-04-q08",
@@ -1509,7 +4765,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Site",
+     "Capacity",
+     "Generation",
+     "CUF",
+     "Tariff"
+    ],
+    "rows": [
+     [
+      "G1",
+      "120",
+      "264",
+      "25",
+      "2"
+     ],
+     [
+      "G2",
+      "80",
+      "196",
+      "28",
+      "3"
+     ],
+     [
+      "G3",
+      "160",
+      "316",
+      "22",
+      "2"
+     ],
+     [
+      "G4",
+      "50",
+      "131",
+      "30",
+      "4"
+     ],
+     [
+      "G5",
+      "100",
+      "228",
+      "26",
+      "3"
+     ]
+    ],
+    "alt": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell: 5 rows over the columns Capacity, Generation, CUF, Tariff.",
+    "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+   },
+   "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+  }
  },
  "di18-04-q09": {
   "id": "di18-04-q09",
@@ -1533,7 +4841,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Site",
+     "Capacity",
+     "Generation",
+     "CUF",
+     "Tariff"
+    ],
+    "rows": [
+     [
+      "G1",
+      "120",
+      "264",
+      "25",
+      "2"
+     ],
+     [
+      "G2",
+      "80",
+      "196",
+      "28",
+      "3"
+     ],
+     [
+      "G3",
+      "160",
+      "316",
+      "22",
+      "2"
+     ],
+     [
+      "G4",
+      "50",
+      "131",
+      "30",
+      "4"
+     ],
+     [
+      "G5",
+      "100",
+      "228",
+      "26",
+      "3"
+     ]
+    ],
+    "alt": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell: 5 rows over the columns Capacity, Generation, CUF, Tariff.",
+    "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+   },
+   "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+  }
  },
  "di18-04-q10": {
   "id": "di18-04-q10",
@@ -1557,7 +4917,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Site",
+     "Capacity",
+     "Generation",
+     "CUF",
+     "Tariff"
+    ],
+    "rows": [
+     [
+      "G1",
+      "120",
+      "264",
+      "25",
+      "2"
+     ],
+     [
+      "G2",
+      "80",
+      "196",
+      "28",
+      "3"
+     ],
+     [
+      "G3",
+      "160",
+      "316",
+      "22",
+      "2"
+     ],
+     [
+      "G4",
+      "50",
+      "131",
+      "30",
+      "4"
+     ],
+     [
+      "G5",
+      "100",
+      "228",
+      "26",
+      "3"
+     ]
+    ],
+    "alt": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell: 5 rows over the columns Capacity, Generation, CUF, Tariff.",
+    "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+   },
+   "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+  }
  },
  "di18-04-q11": {
   "id": "di18-04-q11",
@@ -1581,7 +4993,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Site",
+     "Capacity",
+     "Generation",
+     "CUF",
+     "Tariff"
+    ],
+    "rows": [
+     [
+      "G1",
+      "120",
+      "264",
+      "25",
+      "2"
+     ],
+     [
+      "G2",
+      "80",
+      "196",
+      "28",
+      "3"
+     ],
+     [
+      "G3",
+      "160",
+      "316",
+      "22",
+      "2"
+     ],
+     [
+      "G4",
+      "50",
+      "131",
+      "30",
+      "4"
+     ],
+     [
+      "G5",
+      "100",
+      "228",
+      "26",
+      "3"
+     ]
+    ],
+    "alt": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell: 5 rows over the columns Capacity, Generation, CUF, Tariff.",
+    "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+   },
+   "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+  }
  },
  "di18-04-q12": {
   "id": "di18-04-q12",
@@ -1605,7 +5069,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Site",
+     "Capacity",
+     "Generation",
+     "CUF",
+     "Tariff"
+    ],
+    "rows": [
+     [
+      "G1",
+      "120",
+      "264",
+      "25",
+      "2"
+     ],
+     [
+      "G2",
+      "80",
+      "196",
+      "28",
+      "3"
+     ],
+     [
+      "G3",
+      "160",
+      "316",
+      "22",
+      "2"
+     ],
+     [
+      "G4",
+      "50",
+      "131",
+      "30",
+      "4"
+     ],
+     [
+      "G5",
+      "100",
+      "228",
+      "26",
+      "3"
+     ]
+    ],
+    "alt": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell: 5 rows over the columns Capacity, Generation, CUF, Tariff.",
+    "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+   },
+   "caption": "Five solar sites report installed capacity, the generation they delivered, the capacity utilisation factor and the tariff at which they sell."
+  }
  },
  "di18-04-q13": {
   "id": "di18-04-q13",
@@ -1629,7 +5145,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Circle",
+     "Subscribers",
+     "ARPU",
+     "Towers",
+     "Churn"
+    ],
+    "rows": [
+     [
+      "North",
+      "88",
+      "148",
+      "42",
+      "2"
+     ],
+     [
+      "West",
+      "74",
+      "172",
+      "38",
+      "3"
+     ],
+     [
+      "South",
+      "96",
+      "136",
+      "51",
+      "2"
+     ],
+     [
+      "East",
+      "52",
+      "118",
+      "28",
+      "4"
+     ],
+     [
+      "Central",
+      "41",
+      "126",
+      "21",
+      "5"
+     ]
+    ],
+    "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
+    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+   },
+   "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+  }
  },
  "di18-04-q14": {
   "id": "di18-04-q14",
@@ -1653,7 +5221,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Circle",
+     "Subscribers",
+     "ARPU",
+     "Towers",
+     "Churn"
+    ],
+    "rows": [
+     [
+      "North",
+      "88",
+      "148",
+      "42",
+      "2"
+     ],
+     [
+      "West",
+      "74",
+      "172",
+      "38",
+      "3"
+     ],
+     [
+      "South",
+      "96",
+      "136",
+      "51",
+      "2"
+     ],
+     [
+      "East",
+      "52",
+      "118",
+      "28",
+      "4"
+     ],
+     [
+      "Central",
+      "41",
+      "126",
+      "21",
+      "5"
+     ]
+    ],
+    "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
+    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+   },
+   "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+  }
  },
  "di18-04-q15": {
   "id": "di18-04-q15",
@@ -1677,7 +5297,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Circle",
+     "Subscribers",
+     "ARPU",
+     "Towers",
+     "Churn"
+    ],
+    "rows": [
+     [
+      "North",
+      "88",
+      "148",
+      "42",
+      "2"
+     ],
+     [
+      "West",
+      "74",
+      "172",
+      "38",
+      "3"
+     ],
+     [
+      "South",
+      "96",
+      "136",
+      "51",
+      "2"
+     ],
+     [
+      "East",
+      "52",
+      "118",
+      "28",
+      "4"
+     ],
+     [
+      "Central",
+      "41",
+      "126",
+      "21",
+      "5"
+     ]
+    ],
+    "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
+    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+   },
+   "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+  }
  },
  "di18-04-q16": {
   "id": "di18-04-q16",
@@ -1701,7 +5373,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Circle",
+     "Subscribers",
+     "ARPU",
+     "Towers",
+     "Churn"
+    ],
+    "rows": [
+     [
+      "North",
+      "88",
+      "148",
+      "42",
+      "2"
+     ],
+     [
+      "West",
+      "74",
+      "172",
+      "38",
+      "3"
+     ],
+     [
+      "South",
+      "96",
+      "136",
+      "51",
+      "2"
+     ],
+     [
+      "East",
+      "52",
+      "118",
+      "28",
+      "4"
+     ],
+     [
+      "Central",
+      "41",
+      "126",
+      "21",
+      "5"
+     ]
+    ],
+    "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
+    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+   },
+   "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+  }
  },
  "di18-04-q17": {
   "id": "di18-04-q17",
@@ -1725,7 +5449,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Circle",
+     "Subscribers",
+     "ARPU",
+     "Towers",
+     "Churn"
+    ],
+    "rows": [
+     [
+      "North",
+      "88",
+      "148",
+      "42",
+      "2"
+     ],
+     [
+      "West",
+      "74",
+      "172",
+      "38",
+      "3"
+     ],
+     [
+      "South",
+      "96",
+      "136",
+      "51",
+      "2"
+     ],
+     [
+      "East",
+      "52",
+      "118",
+      "28",
+      "4"
+     ],
+     [
+      "Central",
+      "41",
+      "126",
+      "21",
+      "5"
+     ]
+    ],
+    "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
+    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+   },
+   "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+  }
  },
  "di18-04-q18": {
   "id": "di18-04-q18",
@@ -1749,7 +5525,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Circle",
+     "Subscribers",
+     "ARPU",
+     "Towers",
+     "Churn"
+    ],
+    "rows": [
+     [
+      "North",
+      "88",
+      "148",
+      "42",
+      "2"
+     ],
+     [
+      "West",
+      "74",
+      "172",
+      "38",
+      "3"
+     ],
+     [
+      "South",
+      "96",
+      "136",
+      "51",
+      "2"
+     ],
+     [
+      "East",
+      "52",
+      "118",
+      "28",
+      "4"
+     ],
+     [
+      "Central",
+      "41",
+      "126",
+      "21",
+      "5"
+     ]
+    ],
+    "alt": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate: 5 rows over the columns Subscribers, ARPU, Towers, Churn.",
+    "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+   },
+   "caption": "Five telecom circles report subscribers, average revenue per user, the towers in service and the monthly churn rate."
+  }
  },
  "di18-05-q01": {
   "id": "di18-05-q01",
@@ -1773,7 +5601,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "State",
+     "Actual",
+     "Normal",
+     "Reservoir",
+     "Sowing"
+    ],
+    "rows": [
+     [
+      "M1",
+      "820",
+      "900",
+      "62",
+      "74"
+     ],
+     [
+      "M2",
+      "640",
+      "520",
+      "38",
+      "81"
+     ],
+     [
+      "M3",
+      "410",
+      "480",
+      "21",
+      "55"
+     ],
+     [
+      "M4",
+      "1180",
+      "1020",
+      "74",
+      "88"
+     ],
+     [
+      "M5",
+      "290",
+      "360",
+      "14",
+      "47"
+     ]
+    ],
+    "alt": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown: 5 rows over the columns Actual, Normal, Reservoir, Sowing.",
+    "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+   },
+   "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+  }
  },
  "di18-05-q02": {
   "id": "di18-05-q02",
@@ -1797,7 +5677,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "State",
+     "Actual",
+     "Normal",
+     "Reservoir",
+     "Sowing"
+    ],
+    "rows": [
+     [
+      "M1",
+      "820",
+      "900",
+      "62",
+      "74"
+     ],
+     [
+      "M2",
+      "640",
+      "520",
+      "38",
+      "81"
+     ],
+     [
+      "M3",
+      "410",
+      "480",
+      "21",
+      "55"
+     ],
+     [
+      "M4",
+      "1180",
+      "1020",
+      "74",
+      "88"
+     ],
+     [
+      "M5",
+      "290",
+      "360",
+      "14",
+      "47"
+     ]
+    ],
+    "alt": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown: 5 rows over the columns Actual, Normal, Reservoir, Sowing.",
+    "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+   },
+   "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+  }
  },
  "di18-05-q03": {
   "id": "di18-05-q03",
@@ -1821,7 +5753,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "State",
+     "Actual",
+     "Normal",
+     "Reservoir",
+     "Sowing"
+    ],
+    "rows": [
+     [
+      "M1",
+      "820",
+      "900",
+      "62",
+      "74"
+     ],
+     [
+      "M2",
+      "640",
+      "520",
+      "38",
+      "81"
+     ],
+     [
+      "M3",
+      "410",
+      "480",
+      "21",
+      "55"
+     ],
+     [
+      "M4",
+      "1180",
+      "1020",
+      "74",
+      "88"
+     ],
+     [
+      "M5",
+      "290",
+      "360",
+      "14",
+      "47"
+     ]
+    ],
+    "alt": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown: 5 rows over the columns Actual, Normal, Reservoir, Sowing.",
+    "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+   },
+   "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+  }
  },
  "di18-05-q04": {
   "id": "di18-05-q04",
@@ -1845,7 +5829,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "State",
+     "Actual",
+     "Normal",
+     "Reservoir",
+     "Sowing"
+    ],
+    "rows": [
+     [
+      "M1",
+      "820",
+      "900",
+      "62",
+      "74"
+     ],
+     [
+      "M2",
+      "640",
+      "520",
+      "38",
+      "81"
+     ],
+     [
+      "M3",
+      "410",
+      "480",
+      "21",
+      "55"
+     ],
+     [
+      "M4",
+      "1180",
+      "1020",
+      "74",
+      "88"
+     ],
+     [
+      "M5",
+      "290",
+      "360",
+      "14",
+      "47"
+     ]
+    ],
+    "alt": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown: 5 rows over the columns Actual, Normal, Reservoir, Sowing.",
+    "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+   },
+   "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+  }
  },
  "di18-05-q05": {
   "id": "di18-05-q05",
@@ -1869,7 +5905,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "State",
+     "Actual",
+     "Normal",
+     "Reservoir",
+     "Sowing"
+    ],
+    "rows": [
+     [
+      "M1",
+      "820",
+      "900",
+      "62",
+      "74"
+     ],
+     [
+      "M2",
+      "640",
+      "520",
+      "38",
+      "81"
+     ],
+     [
+      "M3",
+      "410",
+      "480",
+      "21",
+      "55"
+     ],
+     [
+      "M4",
+      "1180",
+      "1020",
+      "74",
+      "88"
+     ],
+     [
+      "M5",
+      "290",
+      "360",
+      "14",
+      "47"
+     ]
+    ],
+    "alt": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown: 5 rows over the columns Actual, Normal, Reservoir, Sowing.",
+    "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+   },
+   "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+  }
  },
  "di18-05-q06": {
   "id": "di18-05-q06",
@@ -1893,7 +5981,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "State",
+     "Actual",
+     "Normal",
+     "Reservoir",
+     "Sowing"
+    ],
+    "rows": [
+     [
+      "M1",
+      "820",
+      "900",
+      "62",
+      "74"
+     ],
+     [
+      "M2",
+      "640",
+      "520",
+      "38",
+      "81"
+     ],
+     [
+      "M3",
+      "410",
+      "480",
+      "21",
+      "55"
+     ],
+     [
+      "M4",
+      "1180",
+      "1020",
+      "74",
+      "88"
+     ],
+     [
+      "M5",
+      "290",
+      "360",
+      "14",
+      "47"
+     ]
+    ],
+    "alt": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown: 5 rows over the columns Actual, Normal, Reservoir, Sowing.",
+    "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+   },
+   "caption": "Five states report the rainfall they received against their own normal, the share of reservoir capacity they hold and the share of the normal sown area actually sown."
+  }
  },
  "di18-05-q07": {
   "id": "di18-05-q07",
@@ -1917,7 +6057,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "School",
+     "Students",
+     "Teachers",
+     "Passed",
+     "Computers"
+    ],
+    "rows": [
+     [
+      "S1",
+      "1240",
+      "48",
+      "1102",
+      "34"
+     ],
+     [
+      "S2",
+      "860",
+      "36",
+      "781",
+      "22"
+     ],
+     [
+      "S3",
+      "1520",
+      "58",
+      "1301",
+      "46"
+     ],
+     [
+      "S4",
+      "640",
+      "28",
+      "592",
+      "16"
+     ],
+     [
+      "S5",
+      "1080",
+      "42",
+      "947",
+      "29"
+     ]
+    ],
+    "alt": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them: 5 rows over the columns Students, Teachers, Passed, Computers.",
+    "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+   },
+   "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+  }
  },
  "di18-05-q08": {
   "id": "di18-05-q08",
@@ -1941,7 +6133,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "School",
+     "Students",
+     "Teachers",
+     "Passed",
+     "Computers"
+    ],
+    "rows": [
+     [
+      "S1",
+      "1240",
+      "48",
+      "1102",
+      "34"
+     ],
+     [
+      "S2",
+      "860",
+      "36",
+      "781",
+      "22"
+     ],
+     [
+      "S3",
+      "1520",
+      "58",
+      "1301",
+      "46"
+     ],
+     [
+      "S4",
+      "640",
+      "28",
+      "592",
+      "16"
+     ],
+     [
+      "S5",
+      "1080",
+      "42",
+      "947",
+      "29"
+     ]
+    ],
+    "alt": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them: 5 rows over the columns Students, Teachers, Passed, Computers.",
+    "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+   },
+   "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+  }
  },
  "di18-05-q09": {
   "id": "di18-05-q09",
@@ -1965,7 +6209,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "School",
+     "Students",
+     "Teachers",
+     "Passed",
+     "Computers"
+    ],
+    "rows": [
+     [
+      "S1",
+      "1240",
+      "48",
+      "1102",
+      "34"
+     ],
+     [
+      "S2",
+      "860",
+      "36",
+      "781",
+      "22"
+     ],
+     [
+      "S3",
+      "1520",
+      "58",
+      "1301",
+      "46"
+     ],
+     [
+      "S4",
+      "640",
+      "28",
+      "592",
+      "16"
+     ],
+     [
+      "S5",
+      "1080",
+      "42",
+      "947",
+      "29"
+     ]
+    ],
+    "alt": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them: 5 rows over the columns Students, Teachers, Passed, Computers.",
+    "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+   },
+   "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+  }
  },
  "di18-05-q10": {
   "id": "di18-05-q10",
@@ -1989,7 +6285,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "School",
+     "Students",
+     "Teachers",
+     "Passed",
+     "Computers"
+    ],
+    "rows": [
+     [
+      "S1",
+      "1240",
+      "48",
+      "1102",
+      "34"
+     ],
+     [
+      "S2",
+      "860",
+      "36",
+      "781",
+      "22"
+     ],
+     [
+      "S3",
+      "1520",
+      "58",
+      "1301",
+      "46"
+     ],
+     [
+      "S4",
+      "640",
+      "28",
+      "592",
+      "16"
+     ],
+     [
+      "S5",
+      "1080",
+      "42",
+      "947",
+      "29"
+     ]
+    ],
+    "alt": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them: 5 rows over the columns Students, Teachers, Passed, Computers.",
+    "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+   },
+   "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+  }
  },
  "di18-05-q11": {
   "id": "di18-05-q11",
@@ -2013,7 +6361,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "School",
+     "Students",
+     "Teachers",
+     "Passed",
+     "Computers"
+    ],
+    "rows": [
+     [
+      "S1",
+      "1240",
+      "48",
+      "1102",
+      "34"
+     ],
+     [
+      "S2",
+      "860",
+      "36",
+      "781",
+      "22"
+     ],
+     [
+      "S3",
+      "1520",
+      "58",
+      "1301",
+      "46"
+     ],
+     [
+      "S4",
+      "640",
+      "28",
+      "592",
+      "16"
+     ],
+     [
+      "S5",
+      "1080",
+      "42",
+      "947",
+      "29"
+     ]
+    ],
+    "alt": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them: 5 rows over the columns Students, Teachers, Passed, Computers.",
+    "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+   },
+   "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+  }
  },
  "di18-05-q12": {
   "id": "di18-05-q12",
@@ -2037,7 +6437,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "School",
+     "Students",
+     "Teachers",
+     "Passed",
+     "Computers"
+    ],
+    "rows": [
+     [
+      "S1",
+      "1240",
+      "48",
+      "1102",
+      "34"
+     ],
+     [
+      "S2",
+      "860",
+      "36",
+      "781",
+      "22"
+     ],
+     [
+      "S3",
+      "1520",
+      "58",
+      "1301",
+      "46"
+     ],
+     [
+      "S4",
+      "640",
+      "28",
+      "592",
+      "16"
+     ],
+     [
+      "S5",
+      "1080",
+      "42",
+      "947",
+      "29"
+     ]
+    ],
+    "alt": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them: 5 rows over the columns Students, Teachers, Passed, Computers.",
+    "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+   },
+   "caption": "Five schools report their pupil strength, teaching staff, the pupils who passed the board examination and the computers available for them."
+  }
  },
  "di18-05-q13": {
   "id": "di18-05-q13",
@@ -2061,7 +6513,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Commodity",
+     "Value",
+     "Volume",
+     "Buyers",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Gems",
+      "8200",
+      "24",
+      "46",
+      "310"
+     ],
+     [
+      "Textiles",
+      "4400",
+      "62",
+      "88",
+      "240"
+     ],
+     [
+      "Pharma",
+      "6100",
+      "38",
+      "64",
+      "190"
+     ],
+     [
+      "Steel",
+      "7300",
+      "54",
+      "41",
+      "420"
+     ],
+     [
+      "Spices",
+      "2100",
+      "18",
+      "72",
+      "130"
+     ]
+    ],
+    "alt": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid: 5 rows over the columns Value, Volume, Buyers, Freight.",
+    "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+   },
+   "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+  }
  },
  "di18-05-q14": {
   "id": "di18-05-q14",
@@ -2085,7 +6589,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Commodity",
+     "Value",
+     "Volume",
+     "Buyers",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Gems",
+      "8200",
+      "24",
+      "46",
+      "310"
+     ],
+     [
+      "Textiles",
+      "4400",
+      "62",
+      "88",
+      "240"
+     ],
+     [
+      "Pharma",
+      "6100",
+      "38",
+      "64",
+      "190"
+     ],
+     [
+      "Steel",
+      "7300",
+      "54",
+      "41",
+      "420"
+     ],
+     [
+      "Spices",
+      "2100",
+      "18",
+      "72",
+      "130"
+     ]
+    ],
+    "alt": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid: 5 rows over the columns Value, Volume, Buyers, Freight.",
+    "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+   },
+   "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+  }
  },
  "di18-05-q15": {
   "id": "di18-05-q15",
@@ -2109,7 +6665,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Commodity",
+     "Value",
+     "Volume",
+     "Buyers",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Gems",
+      "8200",
+      "24",
+      "46",
+      "310"
+     ],
+     [
+      "Textiles",
+      "4400",
+      "62",
+      "88",
+      "240"
+     ],
+     [
+      "Pharma",
+      "6100",
+      "38",
+      "64",
+      "190"
+     ],
+     [
+      "Steel",
+      "7300",
+      "54",
+      "41",
+      "420"
+     ],
+     [
+      "Spices",
+      "2100",
+      "18",
+      "72",
+      "130"
+     ]
+    ],
+    "alt": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid: 5 rows over the columns Value, Volume, Buyers, Freight.",
+    "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+   },
+   "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+  }
  },
  "di18-05-q16": {
   "id": "di18-05-q16",
@@ -2133,7 +6741,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Commodity",
+     "Value",
+     "Volume",
+     "Buyers",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Gems",
+      "8200",
+      "24",
+      "46",
+      "310"
+     ],
+     [
+      "Textiles",
+      "4400",
+      "62",
+      "88",
+      "240"
+     ],
+     [
+      "Pharma",
+      "6100",
+      "38",
+      "64",
+      "190"
+     ],
+     [
+      "Steel",
+      "7300",
+      "54",
+      "41",
+      "420"
+     ],
+     [
+      "Spices",
+      "2100",
+      "18",
+      "72",
+      "130"
+     ]
+    ],
+    "alt": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid: 5 rows over the columns Value, Volume, Buyers, Freight.",
+    "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+   },
+   "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+  }
  },
  "di18-05-q17": {
   "id": "di18-05-q17",
@@ -2157,7 +6817,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Commodity",
+     "Value",
+     "Volume",
+     "Buyers",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Gems",
+      "8200",
+      "24",
+      "46",
+      "310"
+     ],
+     [
+      "Textiles",
+      "4400",
+      "62",
+      "88",
+      "240"
+     ],
+     [
+      "Pharma",
+      "6100",
+      "38",
+      "64",
+      "190"
+     ],
+     [
+      "Steel",
+      "7300",
+      "54",
+      "41",
+      "420"
+     ],
+     [
+      "Spices",
+      "2100",
+      "18",
+      "72",
+      "130"
+     ]
+    ],
+    "alt": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid: 5 rows over the columns Value, Volume, Buyers, Freight.",
+    "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+   },
+   "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+  }
  },
  "di18-05-q18": {
   "id": "di18-05-q18",
@@ -2181,7 +6893,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Commodity",
+     "Value",
+     "Volume",
+     "Buyers",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Gems",
+      "8200",
+      "24",
+      "46",
+      "310"
+     ],
+     [
+      "Textiles",
+      "4400",
+      "62",
+      "88",
+      "240"
+     ],
+     [
+      "Pharma",
+      "6100",
+      "38",
+      "64",
+      "190"
+     ],
+     [
+      "Steel",
+      "7300",
+      "54",
+      "41",
+      "420"
+     ],
+     [
+      "Spices",
+      "2100",
+      "18",
+      "72",
+      "130"
+     ]
+    ],
+    "alt": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid: 5 rows over the columns Value, Volume, Buyers, Freight.",
+    "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+   },
+   "caption": "Five export commodities report the value exported, the volume shipped, the number of buyer countries and the freight paid."
+  }
  },
  "di18-06-q01": {
   "id": "di18-06-q01",
@@ -2205,7 +6969,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Zone",
+     "Run",
+     "On time",
+     "Cancelled",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Z1",
+      "900",
+      "702",
+      "42",
+      "118"
+     ],
+     [
+      "Z2",
+      "750",
+      "600",
+      "26",
+      "96"
+     ],
+     [
+      "Z3",
+      "1200",
+      "900",
+      "64",
+      "154"
+     ],
+     [
+      "Z4",
+      "1050",
+      "819",
+      "38",
+      "132"
+     ],
+     [
+      "Z5",
+      "600",
+      "456",
+      "21",
+      "78"
+     ]
+    ],
+    "alt": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried: 5 rows over the columns Run, On time, Cancelled, Freight.",
+    "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+   },
+   "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+  }
  },
  "di18-06-q02": {
   "id": "di18-06-q02",
@@ -2229,7 +7045,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Zone",
+     "Run",
+     "On time",
+     "Cancelled",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Z1",
+      "900",
+      "702",
+      "42",
+      "118"
+     ],
+     [
+      "Z2",
+      "750",
+      "600",
+      "26",
+      "96"
+     ],
+     [
+      "Z3",
+      "1200",
+      "900",
+      "64",
+      "154"
+     ],
+     [
+      "Z4",
+      "1050",
+      "819",
+      "38",
+      "132"
+     ],
+     [
+      "Z5",
+      "600",
+      "456",
+      "21",
+      "78"
+     ]
+    ],
+    "alt": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried: 5 rows over the columns Run, On time, Cancelled, Freight.",
+    "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+   },
+   "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+  }
  },
  "di18-06-q03": {
   "id": "di18-06-q03",
@@ -2253,7 +7121,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Zone",
+     "Run",
+     "On time",
+     "Cancelled",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Z1",
+      "900",
+      "702",
+      "42",
+      "118"
+     ],
+     [
+      "Z2",
+      "750",
+      "600",
+      "26",
+      "96"
+     ],
+     [
+      "Z3",
+      "1200",
+      "900",
+      "64",
+      "154"
+     ],
+     [
+      "Z4",
+      "1050",
+      "819",
+      "38",
+      "132"
+     ],
+     [
+      "Z5",
+      "600",
+      "456",
+      "21",
+      "78"
+     ]
+    ],
+    "alt": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried: 5 rows over the columns Run, On time, Cancelled, Freight.",
+    "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+   },
+   "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+  }
  },
  "di18-06-q04": {
   "id": "di18-06-q04",
@@ -2277,7 +7197,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Zone",
+     "Run",
+     "On time",
+     "Cancelled",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Z1",
+      "900",
+      "702",
+      "42",
+      "118"
+     ],
+     [
+      "Z2",
+      "750",
+      "600",
+      "26",
+      "96"
+     ],
+     [
+      "Z3",
+      "1200",
+      "900",
+      "64",
+      "154"
+     ],
+     [
+      "Z4",
+      "1050",
+      "819",
+      "38",
+      "132"
+     ],
+     [
+      "Z5",
+      "600",
+      "456",
+      "21",
+      "78"
+     ]
+    ],
+    "alt": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried: 5 rows over the columns Run, On time, Cancelled, Freight.",
+    "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+   },
+   "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+  }
  },
  "di18-06-q05": {
   "id": "di18-06-q05",
@@ -2301,7 +7273,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Zone",
+     "Run",
+     "On time",
+     "Cancelled",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Z1",
+      "900",
+      "702",
+      "42",
+      "118"
+     ],
+     [
+      "Z2",
+      "750",
+      "600",
+      "26",
+      "96"
+     ],
+     [
+      "Z3",
+      "1200",
+      "900",
+      "64",
+      "154"
+     ],
+     [
+      "Z4",
+      "1050",
+      "819",
+      "38",
+      "132"
+     ],
+     [
+      "Z5",
+      "600",
+      "456",
+      "21",
+      "78"
+     ]
+    ],
+    "alt": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried: 5 rows over the columns Run, On time, Cancelled, Freight.",
+    "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+   },
+   "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+  }
  },
  "di18-06-q06": {
   "id": "di18-06-q06",
@@ -2325,7 +7349,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Zone",
+     "Run",
+     "On time",
+     "Cancelled",
+     "Freight"
+    ],
+    "rows": [
+     [
+      "Z1",
+      "900",
+      "702",
+      "42",
+      "118"
+     ],
+     [
+      "Z2",
+      "750",
+      "600",
+      "26",
+      "96"
+     ],
+     [
+      "Z3",
+      "1200",
+      "900",
+      "64",
+      "154"
+     ],
+     [
+      "Z4",
+      "1050",
+      "819",
+      "38",
+      "132"
+     ],
+     [
+      "Z5",
+      "600",
+      "456",
+      "21",
+      "78"
+     ]
+    ],
+    "alt": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried: 5 rows over the columns Run, On time, Cancelled, Freight.",
+    "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+   },
+   "caption": "Five railway zones report the trains they ran in a month, the trains that arrived on time, the trains cancelled and the freight they carried."
+  }
  },
  "di18-06-q07": {
   "id": "di18-06-q07",
@@ -2349,7 +7425,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Hotel",
+     "Rooms",
+     "Occupancy",
+     "Rate",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "H1",
+      "180",
+      "74",
+      "6200",
+      "210"
+     ],
+     [
+      "H2",
+      "240",
+      "81",
+      "5400",
+      "260"
+     ],
+     [
+      "H3",
+      "120",
+      "68",
+      "7100",
+      "150"
+     ],
+     [
+      "H4",
+      "300",
+      "76",
+      "4900",
+      "320"
+     ],
+     [
+      "H5",
+      "90",
+      "85",
+      "8400",
+      "120"
+     ]
+    ],
+    "alt": "Five hotels report their room count, occupancy, the average room rate and the staff they employ: 5 rows over the columns Rooms, Occupancy, Rate, Staff.",
+    "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+   },
+   "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+  }
  },
  "di18-06-q08": {
   "id": "di18-06-q08",
@@ -2373,7 +7501,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Hotel",
+     "Rooms",
+     "Occupancy",
+     "Rate",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "H1",
+      "180",
+      "74",
+      "6200",
+      "210"
+     ],
+     [
+      "H2",
+      "240",
+      "81",
+      "5400",
+      "260"
+     ],
+     [
+      "H3",
+      "120",
+      "68",
+      "7100",
+      "150"
+     ],
+     [
+      "H4",
+      "300",
+      "76",
+      "4900",
+      "320"
+     ],
+     [
+      "H5",
+      "90",
+      "85",
+      "8400",
+      "120"
+     ]
+    ],
+    "alt": "Five hotels report their room count, occupancy, the average room rate and the staff they employ: 5 rows over the columns Rooms, Occupancy, Rate, Staff.",
+    "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+   },
+   "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+  }
  },
  "di18-06-q09": {
   "id": "di18-06-q09",
@@ -2397,7 +7577,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Hotel",
+     "Rooms",
+     "Occupancy",
+     "Rate",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "H1",
+      "180",
+      "74",
+      "6200",
+      "210"
+     ],
+     [
+      "H2",
+      "240",
+      "81",
+      "5400",
+      "260"
+     ],
+     [
+      "H3",
+      "120",
+      "68",
+      "7100",
+      "150"
+     ],
+     [
+      "H4",
+      "300",
+      "76",
+      "4900",
+      "320"
+     ],
+     [
+      "H5",
+      "90",
+      "85",
+      "8400",
+      "120"
+     ]
+    ],
+    "alt": "Five hotels report their room count, occupancy, the average room rate and the staff they employ: 5 rows over the columns Rooms, Occupancy, Rate, Staff.",
+    "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+   },
+   "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+  }
  },
  "di18-06-q10": {
   "id": "di18-06-q10",
@@ -2421,7 +7653,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Hotel",
+     "Rooms",
+     "Occupancy",
+     "Rate",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "H1",
+      "180",
+      "74",
+      "6200",
+      "210"
+     ],
+     [
+      "H2",
+      "240",
+      "81",
+      "5400",
+      "260"
+     ],
+     [
+      "H3",
+      "120",
+      "68",
+      "7100",
+      "150"
+     ],
+     [
+      "H4",
+      "300",
+      "76",
+      "4900",
+      "320"
+     ],
+     [
+      "H5",
+      "90",
+      "85",
+      "8400",
+      "120"
+     ]
+    ],
+    "alt": "Five hotels report their room count, occupancy, the average room rate and the staff they employ: 5 rows over the columns Rooms, Occupancy, Rate, Staff.",
+    "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+   },
+   "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+  }
  },
  "di18-06-q11": {
   "id": "di18-06-q11",
@@ -2445,7 +7729,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Hotel",
+     "Rooms",
+     "Occupancy",
+     "Rate",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "H1",
+      "180",
+      "74",
+      "6200",
+      "210"
+     ],
+     [
+      "H2",
+      "240",
+      "81",
+      "5400",
+      "260"
+     ],
+     [
+      "H3",
+      "120",
+      "68",
+      "7100",
+      "150"
+     ],
+     [
+      "H4",
+      "300",
+      "76",
+      "4900",
+      "320"
+     ],
+     [
+      "H5",
+      "90",
+      "85",
+      "8400",
+      "120"
+     ]
+    ],
+    "alt": "Five hotels report their room count, occupancy, the average room rate and the staff they employ: 5 rows over the columns Rooms, Occupancy, Rate, Staff.",
+    "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+   },
+   "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+  }
  },
  "di18-06-q12": {
   "id": "di18-06-q12",
@@ -2469,7 +7805,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Hotel",
+     "Rooms",
+     "Occupancy",
+     "Rate",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "H1",
+      "180",
+      "74",
+      "6200",
+      "210"
+     ],
+     [
+      "H2",
+      "240",
+      "81",
+      "5400",
+      "260"
+     ],
+     [
+      "H3",
+      "120",
+      "68",
+      "7100",
+      "150"
+     ],
+     [
+      "H4",
+      "300",
+      "76",
+      "4900",
+      "320"
+     ],
+     [
+      "H5",
+      "90",
+      "85",
+      "8400",
+      "120"
+     ]
+    ],
+    "alt": "Five hotels report their room count, occupancy, the average room rate and the staff they employ: 5 rows over the columns Rooms, Occupancy, Rate, Staff.",
+    "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+   },
+   "caption": "Five hotels report their room count, occupancy, the average room rate and the staff they employ."
+  }
  },
  "di18-06-q13": {
   "id": "di18-06-q13",
@@ -2493,7 +7881,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Sector",
+     "Workers",
+     "Formal",
+     "Wages",
+     "Growth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "420",
+      "96",
+      "21400",
+      "4"
+     ],
+     [
+      "S2",
+      "310",
+      "41",
+      "18900",
+      "2"
+     ],
+     [
+      "S3",
+      "560",
+      "128",
+      "24800",
+      "6"
+     ],
+     [
+      "S4",
+      "180",
+      "22",
+      "15600",
+      "1"
+     ],
+     [
+      "S5",
+      "260",
+      "58",
+      "19200",
+      "3"
+     ]
+    ],
+    "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
+    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+   },
+   "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+  }
  },
  "di18-06-q14": {
   "id": "di18-06-q14",
@@ -2517,7 +7957,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Sector",
+     "Workers",
+     "Formal",
+     "Wages",
+     "Growth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "420",
+      "96",
+      "21400",
+      "4"
+     ],
+     [
+      "S2",
+      "310",
+      "41",
+      "18900",
+      "2"
+     ],
+     [
+      "S3",
+      "560",
+      "128",
+      "24800",
+      "6"
+     ],
+     [
+      "S4",
+      "180",
+      "22",
+      "15600",
+      "1"
+     ],
+     [
+      "S5",
+      "260",
+      "58",
+      "19200",
+      "3"
+     ]
+    ],
+    "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
+    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+   },
+   "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+  }
  },
  "di18-06-q15": {
   "id": "di18-06-q15",
@@ -2541,7 +8033,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Sector",
+     "Workers",
+     "Formal",
+     "Wages",
+     "Growth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "420",
+      "96",
+      "21400",
+      "4"
+     ],
+     [
+      "S2",
+      "310",
+      "41",
+      "18900",
+      "2"
+     ],
+     [
+      "S3",
+      "560",
+      "128",
+      "24800",
+      "6"
+     ],
+     [
+      "S4",
+      "180",
+      "22",
+      "15600",
+      "1"
+     ],
+     [
+      "S5",
+      "260",
+      "58",
+      "19200",
+      "3"
+     ]
+    ],
+    "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
+    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+   },
+   "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+  }
  },
  "di18-06-q16": {
   "id": "di18-06-q16",
@@ -2565,7 +8109,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Sector",
+     "Workers",
+     "Formal",
+     "Wages",
+     "Growth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "420",
+      "96",
+      "21400",
+      "4"
+     ],
+     [
+      "S2",
+      "310",
+      "41",
+      "18900",
+      "2"
+     ],
+     [
+      "S3",
+      "560",
+      "128",
+      "24800",
+      "6"
+     ],
+     [
+      "S4",
+      "180",
+      "22",
+      "15600",
+      "1"
+     ],
+     [
+      "S5",
+      "260",
+      "58",
+      "19200",
+      "3"
+     ]
+    ],
+    "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
+    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+   },
+   "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+  }
  },
  "di18-06-q17": {
   "id": "di18-06-q17",
@@ -2589,7 +8185,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Sector",
+     "Workers",
+     "Formal",
+     "Wages",
+     "Growth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "420",
+      "96",
+      "21400",
+      "4"
+     ],
+     [
+      "S2",
+      "310",
+      "41",
+      "18900",
+      "2"
+     ],
+     [
+      "S3",
+      "560",
+      "128",
+      "24800",
+      "6"
+     ],
+     [
+      "S4",
+      "180",
+      "22",
+      "15600",
+      "1"
+     ],
+     [
+      "S5",
+      "260",
+      "58",
+      "19200",
+      "3"
+     ]
+    ],
+    "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
+    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+   },
+   "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+  }
  },
  "di18-06-q18": {
   "id": "di18-06-q18",
@@ -2613,7 +8261,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Sector",
+     "Workers",
+     "Formal",
+     "Wages",
+     "Growth"
+    ],
+    "rows": [
+     [
+      "S1",
+      "420",
+      "96",
+      "21400",
+      "4"
+     ],
+     [
+      "S2",
+      "310",
+      "41",
+      "18900",
+      "2"
+     ],
+     [
+      "S3",
+      "560",
+      "128",
+      "24800",
+      "6"
+     ],
+     [
+      "S4",
+      "180",
+      "22",
+      "15600",
+      "1"
+     ],
+     [
+      "S5",
+      "260",
+      "58",
+      "19200",
+      "3"
+     ]
+    ],
+    "alt": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year: 5 rows over the columns Workers, Formal, Wages, Growth.",
+    "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+   },
+   "caption": "Five sectors report the workers they employ, the share in formal employment, the average monthly wage and the growth in employment over the year."
+  }
  },
  "di18-07-q01": {
   "id": "di18-07-q01",
@@ -2637,7 +8337,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Institute",
+     "Appeared",
+     "Placed",
+     "Offers",
+     "Median"
+    ],
+    "rows": [
+     [
+      "I1",
+      "420",
+      "386",
+      "512",
+      "18"
+     ],
+     [
+      "I2",
+      "360",
+      "302",
+      "388",
+      "15"
+     ],
+     [
+      "I3",
+      "480",
+      "451",
+      "590",
+      "22"
+     ],
+     [
+      "I4",
+      "240",
+      "196",
+      "241",
+      "12"
+     ],
+     [
+      "I5",
+      "300",
+      "271",
+      "344",
+      "20"
+     ]
+    ],
+    "alt": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum: 5 rows over the columns Appeared, Placed, Offers, Median.",
+    "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+   },
+   "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+  }
  },
  "di18-07-q02": {
   "id": "di18-07-q02",
@@ -2661,7 +8413,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Institute",
+     "Appeared",
+     "Placed",
+     "Offers",
+     "Median"
+    ],
+    "rows": [
+     [
+      "I1",
+      "420",
+      "386",
+      "512",
+      "18"
+     ],
+     [
+      "I2",
+      "360",
+      "302",
+      "388",
+      "15"
+     ],
+     [
+      "I3",
+      "480",
+      "451",
+      "590",
+      "22"
+     ],
+     [
+      "I4",
+      "240",
+      "196",
+      "241",
+      "12"
+     ],
+     [
+      "I5",
+      "300",
+      "271",
+      "344",
+      "20"
+     ]
+    ],
+    "alt": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum: 5 rows over the columns Appeared, Placed, Offers, Median.",
+    "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+   },
+   "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+  }
  },
  "di18-07-q03": {
   "id": "di18-07-q03",
@@ -2685,7 +8489,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Institute",
+     "Appeared",
+     "Placed",
+     "Offers",
+     "Median"
+    ],
+    "rows": [
+     [
+      "I1",
+      "420",
+      "386",
+      "512",
+      "18"
+     ],
+     [
+      "I2",
+      "360",
+      "302",
+      "388",
+      "15"
+     ],
+     [
+      "I3",
+      "480",
+      "451",
+      "590",
+      "22"
+     ],
+     [
+      "I4",
+      "240",
+      "196",
+      "241",
+      "12"
+     ],
+     [
+      "I5",
+      "300",
+      "271",
+      "344",
+      "20"
+     ]
+    ],
+    "alt": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum: 5 rows over the columns Appeared, Placed, Offers, Median.",
+    "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+   },
+   "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+  }
  },
  "di18-07-q04": {
   "id": "di18-07-q04",
@@ -2709,7 +8565,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Institute",
+     "Appeared",
+     "Placed",
+     "Offers",
+     "Median"
+    ],
+    "rows": [
+     [
+      "I1",
+      "420",
+      "386",
+      "512",
+      "18"
+     ],
+     [
+      "I2",
+      "360",
+      "302",
+      "388",
+      "15"
+     ],
+     [
+      "I3",
+      "480",
+      "451",
+      "590",
+      "22"
+     ],
+     [
+      "I4",
+      "240",
+      "196",
+      "241",
+      "12"
+     ],
+     [
+      "I5",
+      "300",
+      "271",
+      "344",
+      "20"
+     ]
+    ],
+    "alt": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum: 5 rows over the columns Appeared, Placed, Offers, Median.",
+    "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+   },
+   "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+  }
  },
  "di18-07-q05": {
   "id": "di18-07-q05",
@@ -2733,7 +8641,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Institute",
+     "Appeared",
+     "Placed",
+     "Offers",
+     "Median"
+    ],
+    "rows": [
+     [
+      "I1",
+      "420",
+      "386",
+      "512",
+      "18"
+     ],
+     [
+      "I2",
+      "360",
+      "302",
+      "388",
+      "15"
+     ],
+     [
+      "I3",
+      "480",
+      "451",
+      "590",
+      "22"
+     ],
+     [
+      "I4",
+      "240",
+      "196",
+      "241",
+      "12"
+     ],
+     [
+      "I5",
+      "300",
+      "271",
+      "344",
+      "20"
+     ]
+    ],
+    "alt": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum: 5 rows over the columns Appeared, Placed, Offers, Median.",
+    "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+   },
+   "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+  }
  },
  "di18-07-q06": {
   "id": "di18-07-q06",
@@ -2757,7 +8717,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Institute",
+     "Appeared",
+     "Placed",
+     "Offers",
+     "Median"
+    ],
+    "rows": [
+     [
+      "I1",
+      "420",
+      "386",
+      "512",
+      "18"
+     ],
+     [
+      "I2",
+      "360",
+      "302",
+      "388",
+      "15"
+     ],
+     [
+      "I3",
+      "480",
+      "451",
+      "590",
+      "22"
+     ],
+     [
+      "I4",
+      "240",
+      "196",
+      "241",
+      "12"
+     ],
+     [
+      "I5",
+      "300",
+      "271",
+      "344",
+      "20"
+     ]
+    ],
+    "alt": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum: 5 rows over the columns Appeared, Placed, Offers, Median.",
+    "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+   },
+   "caption": "Five institutes report the students who appeared for placements, the students placed, the offers made and the median salary in lakhs per annum."
+  }
  },
  "di18-07-q07": {
   "id": "di18-07-q07",
@@ -2781,7 +8793,66 @@
    "Data Interpretation",
    "BOUND",
    "device:shortfall_after_fixed_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Supplement",
+     "Carbs",
+     "Protein",
+     "Fat",
+     "Sodium"
+    ],
+    "rows": [
+     [
+      "Gel",
+      "22",
+      "1",
+      "0",
+      "40"
+     ],
+     [
+      "Bar",
+      "40",
+      "10",
+      "6",
+      "120"
+     ],
+     [
+      "Drink",
+      "14",
+      "2",
+      "0",
+      "220"
+     ],
+     [
+      "Shake",
+      "26",
+      "24",
+      "3",
+      "180"
+     ],
+     [
+      "Fruit",
+      "18",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "Required",
+      "300",
+      "90",
+      "20",
+      "1500"
+     ]
+    ],
+    "alt": "An endurance athlete carries five supplements: 6 rows over the columns Carbs, Protein, Fat, Sodium.",
+    "caption": "An endurance athlete carries five supplements."
+   },
+   "caption": "An endurance athlete carries five supplements."
+  }
  },
  "di18-07-q08": {
   "id": "di18-07-q08",
@@ -2805,7 +8876,66 @@
    "Data Interpretation",
    "PERCENT",
    "device:least_satisfied"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Supplement",
+     "Carbs",
+     "Protein",
+     "Fat",
+     "Sodium"
+    ],
+    "rows": [
+     [
+      "Gel",
+      "22",
+      "1",
+      "0",
+      "40"
+     ],
+     [
+      "Bar",
+      "40",
+      "10",
+      "6",
+      "120"
+     ],
+     [
+      "Drink",
+      "14",
+      "2",
+      "0",
+      "220"
+     ],
+     [
+      "Shake",
+      "26",
+      "24",
+      "3",
+      "180"
+     ],
+     [
+      "Fruit",
+      "18",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "Required",
+      "300",
+      "90",
+      "20",
+      "1500"
+     ]
+    ],
+    "alt": "An endurance athlete carries five supplements: 6 rows over the columns Carbs, Protein, Fat, Sodium.",
+    "caption": "An endurance athlete carries five supplements."
+   },
+   "caption": "An endurance athlete carries five supplements."
+  }
  },
  "di18-07-q09": {
   "id": "di18-07-q09",
@@ -2829,7 +8959,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Supplement",
+     "Carbs",
+     "Protein",
+     "Fat",
+     "Sodium"
+    ],
+    "rows": [
+     [
+      "Gel",
+      "22",
+      "1",
+      "0",
+      "40"
+     ],
+     [
+      "Bar",
+      "40",
+      "10",
+      "6",
+      "120"
+     ],
+     [
+      "Drink",
+      "14",
+      "2",
+      "0",
+      "220"
+     ],
+     [
+      "Shake",
+      "26",
+      "24",
+      "3",
+      "180"
+     ],
+     [
+      "Fruit",
+      "18",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "Required",
+      "300",
+      "90",
+      "20",
+      "1500"
+     ]
+    ],
+    "alt": "An endurance athlete carries five supplements: 6 rows over the columns Carbs, Protein, Fat, Sodium.",
+    "caption": "An endurance athlete carries five supplements."
+   },
+   "caption": "An endurance athlete carries five supplements."
+  }
  },
  "di18-07-q10": {
   "id": "di18-07-q10",
@@ -2853,7 +9042,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Supplement",
+     "Carbs",
+     "Protein",
+     "Fat",
+     "Sodium"
+    ],
+    "rows": [
+     [
+      "Gel",
+      "22",
+      "1",
+      "0",
+      "40"
+     ],
+     [
+      "Bar",
+      "40",
+      "10",
+      "6",
+      "120"
+     ],
+     [
+      "Drink",
+      "14",
+      "2",
+      "0",
+      "220"
+     ],
+     [
+      "Shake",
+      "26",
+      "24",
+      "3",
+      "180"
+     ],
+     [
+      "Fruit",
+      "18",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "Required",
+      "300",
+      "90",
+      "20",
+      "1500"
+     ]
+    ],
+    "alt": "An endurance athlete carries five supplements: 6 rows over the columns Carbs, Protein, Fat, Sodium.",
+    "caption": "An endurance athlete carries five supplements."
+   },
+   "caption": "An endurance athlete carries five supplements."
+  }
  },
  "di18-07-q11": {
   "id": "di18-07-q11",
@@ -2877,7 +9125,66 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Supplement",
+     "Carbs",
+     "Protein",
+     "Fat",
+     "Sodium"
+    ],
+    "rows": [
+     [
+      "Gel",
+      "22",
+      "1",
+      "0",
+      "40"
+     ],
+     [
+      "Bar",
+      "40",
+      "10",
+      "6",
+      "120"
+     ],
+     [
+      "Drink",
+      "14",
+      "2",
+      "0",
+      "220"
+     ],
+     [
+      "Shake",
+      "26",
+      "24",
+      "3",
+      "180"
+     ],
+     [
+      "Fruit",
+      "18",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "Required",
+      "300",
+      "90",
+      "20",
+      "1500"
+     ]
+    ],
+    "alt": "An endurance athlete carries five supplements: 6 rows over the columns Carbs, Protein, Fat, Sodium.",
+    "caption": "An endurance athlete carries five supplements."
+   },
+   "caption": "An endurance athlete carries five supplements."
+  }
  },
  "di18-07-q12": {
   "id": "di18-07-q12",
@@ -2901,7 +9208,66 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Supplement",
+     "Carbs",
+     "Protein",
+     "Fat",
+     "Sodium"
+    ],
+    "rows": [
+     [
+      "Gel",
+      "22",
+      "1",
+      "0",
+      "40"
+     ],
+     [
+      "Bar",
+      "40",
+      "10",
+      "6",
+      "120"
+     ],
+     [
+      "Drink",
+      "14",
+      "2",
+      "0",
+      "220"
+     ],
+     [
+      "Shake",
+      "26",
+      "24",
+      "3",
+      "180"
+     ],
+     [
+      "Fruit",
+      "18",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "Required",
+      "300",
+      "90",
+      "20",
+      "1500"
+     ]
+    ],
+    "alt": "An endurance athlete carries five supplements: 6 rows over the columns Carbs, Protein, Fat, Sodium.",
+    "caption": "An endurance athlete carries five supplements."
+   },
+   "caption": "An endurance athlete carries five supplements."
+  }
  },
  "di18-07-q13": {
   "id": "di18-07-q13",
@@ -2925,7 +9291,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Route",
+     "Trips",
+     "Passengers",
+     "Vehicles",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "R1",
+      "14",
+      "4200",
+      "860",
+      "96"
+     ],
+     [
+      "R2",
+      "10",
+      "2800",
+      "540",
+      "62"
+     ],
+     [
+      "R3",
+      "18",
+      "6100",
+      "1240",
+      "142"
+     ],
+     [
+      "R4",
+      "8",
+      "1900",
+      "410",
+      "41"
+     ],
+     [
+      "R5",
+      "12",
+      "3400",
+      "720",
+      "78"
+     ]
+    ],
+    "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
+    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+   },
+   "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+  }
  },
  "di18-07-q14": {
   "id": "di18-07-q14",
@@ -2949,7 +9367,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Route",
+     "Trips",
+     "Passengers",
+     "Vehicles",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "R1",
+      "14",
+      "4200",
+      "860",
+      "96"
+     ],
+     [
+      "R2",
+      "10",
+      "2800",
+      "540",
+      "62"
+     ],
+     [
+      "R3",
+      "18",
+      "6100",
+      "1240",
+      "142"
+     ],
+     [
+      "R4",
+      "8",
+      "1900",
+      "410",
+      "41"
+     ],
+     [
+      "R5",
+      "12",
+      "3400",
+      "720",
+      "78"
+     ]
+    ],
+    "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
+    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+   },
+   "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+  }
  },
  "di18-07-q15": {
   "id": "di18-07-q15",
@@ -2973,7 +9443,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Route",
+     "Trips",
+     "Passengers",
+     "Vehicles",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "R1",
+      "14",
+      "4200",
+      "860",
+      "96"
+     ],
+     [
+      "R2",
+      "10",
+      "2800",
+      "540",
+      "62"
+     ],
+     [
+      "R3",
+      "18",
+      "6100",
+      "1240",
+      "142"
+     ],
+     [
+      "R4",
+      "8",
+      "1900",
+      "410",
+      "41"
+     ],
+     [
+      "R5",
+      "12",
+      "3400",
+      "720",
+      "78"
+     ]
+    ],
+    "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
+    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+   },
+   "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+  }
  },
  "di18-07-q16": {
   "id": "di18-07-q16",
@@ -2997,7 +9519,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Route",
+     "Trips",
+     "Passengers",
+     "Vehicles",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "R1",
+      "14",
+      "4200",
+      "860",
+      "96"
+     ],
+     [
+      "R2",
+      "10",
+      "2800",
+      "540",
+      "62"
+     ],
+     [
+      "R3",
+      "18",
+      "6100",
+      "1240",
+      "142"
+     ],
+     [
+      "R4",
+      "8",
+      "1900",
+      "410",
+      "41"
+     ],
+     [
+      "R5",
+      "12",
+      "3400",
+      "720",
+      "78"
+     ]
+    ],
+    "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
+    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+   },
+   "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+  }
  },
  "di18-07-q17": {
   "id": "di18-07-q17",
@@ -3021,7 +9595,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Route",
+     "Trips",
+     "Passengers",
+     "Vehicles",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "R1",
+      "14",
+      "4200",
+      "860",
+      "96"
+     ],
+     [
+      "R2",
+      "10",
+      "2800",
+      "540",
+      "62"
+     ],
+     [
+      "R3",
+      "18",
+      "6100",
+      "1240",
+      "142"
+     ],
+     [
+      "R4",
+      "8",
+      "1900",
+      "410",
+      "41"
+     ],
+     [
+      "R5",
+      "12",
+      "3400",
+      "720",
+      "78"
+     ]
+    ],
+    "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
+    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+   },
+   "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+  }
  },
  "di18-07-q18": {
   "id": "di18-07-q18",
@@ -3045,7 +9671,59 @@
    "Data Interpretation",
    "BOUND",
    "device:min_is_at_most"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Route",
+     "Trips",
+     "Passengers",
+     "Vehicles",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "R1",
+      "14",
+      "4200",
+      "860",
+      "96"
+     ],
+     [
+      "R2",
+      "10",
+      "2800",
+      "540",
+      "62"
+     ],
+     [
+      "R3",
+      "18",
+      "6100",
+      "1240",
+      "142"
+     ],
+     [
+      "R4",
+      "8",
+      "1900",
+      "410",
+      "41"
+     ],
+     [
+      "R5",
+      "12",
+      "3400",
+      "720",
+      "78"
+     ]
+    ],
+    "alt": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month: 5 rows over the columns Trips, Passengers, Vehicles, Revenue.",
+    "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+   },
+   "caption": "Five ferry routes report their daily trips, the passengers and vehicles they carry in a day and the revenue they earn in a month."
+  }
  },
  "di18-08-q01": {
   "id": "di18-08-q01",
@@ -3069,7 +9747,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Bank",
+     "Branches",
+     "Deposits",
+     "Advances",
+     "NPA"
+    ],
+    "rows": [
+     [
+      "B1",
+      "2400",
+      "8200",
+      "6100",
+      "3"
+     ],
+     [
+      "B2",
+      "1800",
+      "5400",
+      "4200",
+      "5"
+     ],
+     [
+      "B3",
+      "3100",
+      "11200",
+      "8600",
+      "2"
+     ],
+     [
+      "B4",
+      "900",
+      "2600",
+      "1900",
+      "7"
+     ],
+     [
+      "B5",
+      "1400",
+      "4100",
+      "3300",
+      "4"
+     ]
+    ],
+    "alt": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances: 5 rows over the columns Branches, Deposits, Advances, NPA.",
+    "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+   },
+   "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+  }
  },
  "di18-08-q02": {
   "id": "di18-08-q02",
@@ -3093,7 +9823,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Bank",
+     "Branches",
+     "Deposits",
+     "Advances",
+     "NPA"
+    ],
+    "rows": [
+     [
+      "B1",
+      "2400",
+      "8200",
+      "6100",
+      "3"
+     ],
+     [
+      "B2",
+      "1800",
+      "5400",
+      "4200",
+      "5"
+     ],
+     [
+      "B3",
+      "3100",
+      "11200",
+      "8600",
+      "2"
+     ],
+     [
+      "B4",
+      "900",
+      "2600",
+      "1900",
+      "7"
+     ],
+     [
+      "B5",
+      "1400",
+      "4100",
+      "3300",
+      "4"
+     ]
+    ],
+    "alt": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances: 5 rows over the columns Branches, Deposits, Advances, NPA.",
+    "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+   },
+   "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+  }
  },
  "di18-08-q03": {
   "id": "di18-08-q03",
@@ -3117,7 +9899,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Bank",
+     "Branches",
+     "Deposits",
+     "Advances",
+     "NPA"
+    ],
+    "rows": [
+     [
+      "B1",
+      "2400",
+      "8200",
+      "6100",
+      "3"
+     ],
+     [
+      "B2",
+      "1800",
+      "5400",
+      "4200",
+      "5"
+     ],
+     [
+      "B3",
+      "3100",
+      "11200",
+      "8600",
+      "2"
+     ],
+     [
+      "B4",
+      "900",
+      "2600",
+      "1900",
+      "7"
+     ],
+     [
+      "B5",
+      "1400",
+      "4100",
+      "3300",
+      "4"
+     ]
+    ],
+    "alt": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances: 5 rows over the columns Branches, Deposits, Advances, NPA.",
+    "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+   },
+   "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+  }
  },
  "di18-08-q04": {
   "id": "di18-08-q04",
@@ -3141,7 +9975,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Bank",
+     "Branches",
+     "Deposits",
+     "Advances",
+     "NPA"
+    ],
+    "rows": [
+     [
+      "B1",
+      "2400",
+      "8200",
+      "6100",
+      "3"
+     ],
+     [
+      "B2",
+      "1800",
+      "5400",
+      "4200",
+      "5"
+     ],
+     [
+      "B3",
+      "3100",
+      "11200",
+      "8600",
+      "2"
+     ],
+     [
+      "B4",
+      "900",
+      "2600",
+      "1900",
+      "7"
+     ],
+     [
+      "B5",
+      "1400",
+      "4100",
+      "3300",
+      "4"
+     ]
+    ],
+    "alt": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances: 5 rows over the columns Branches, Deposits, Advances, NPA.",
+    "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+   },
+   "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+  }
  },
  "di18-08-q05": {
   "id": "di18-08-q05",
@@ -3165,7 +10051,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Bank",
+     "Branches",
+     "Deposits",
+     "Advances",
+     "NPA"
+    ],
+    "rows": [
+     [
+      "B1",
+      "2400",
+      "8200",
+      "6100",
+      "3"
+     ],
+     [
+      "B2",
+      "1800",
+      "5400",
+      "4200",
+      "5"
+     ],
+     [
+      "B3",
+      "3100",
+      "11200",
+      "8600",
+      "2"
+     ],
+     [
+      "B4",
+      "900",
+      "2600",
+      "1900",
+      "7"
+     ],
+     [
+      "B5",
+      "1400",
+      "4100",
+      "3300",
+      "4"
+     ]
+    ],
+    "alt": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances: 5 rows over the columns Branches, Deposits, Advances, NPA.",
+    "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+   },
+   "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+  }
  },
  "di18-08-q06": {
   "id": "di18-08-q06",
@@ -3189,7 +10127,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Bank",
+     "Branches",
+     "Deposits",
+     "Advances",
+     "NPA"
+    ],
+    "rows": [
+     [
+      "B1",
+      "2400",
+      "8200",
+      "6100",
+      "3"
+     ],
+     [
+      "B2",
+      "1800",
+      "5400",
+      "4200",
+      "5"
+     ],
+     [
+      "B3",
+      "3100",
+      "11200",
+      "8600",
+      "2"
+     ],
+     [
+      "B4",
+      "900",
+      "2600",
+      "1900",
+      "7"
+     ],
+     [
+      "B5",
+      "1400",
+      "4100",
+      "3300",
+      "4"
+     ]
+    ],
+    "alt": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances: 5 rows over the columns Branches, Deposits, Advances, NPA.",
+    "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+   },
+   "caption": "Five banks report their branch network, deposits, advances and gross NPA as a share of advances."
+  }
  },
  "di18-08-q07": {
   "id": "di18-08-q07",
@@ -3213,7 +10203,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Fertiliser",
+     "Nitrogen",
+     "Phosphorus",
+     "Potassium",
+     "Sulphur"
+    ],
+    "rows": [
+     [
+      "Urea",
+      "46",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "DAP",
+      "18",
+      "46",
+      "0",
+      "2"
+     ],
+     [
+      "MOP",
+      "0",
+      "0",
+      "60",
+      "1"
+     ],
+     [
+      "SSP",
+      "0",
+      "16",
+      "0",
+      "11"
+     ],
+     [
+      "NPK",
+      "20",
+      "20",
+      "20",
+      "5"
+     ],
+     [
+      "Required",
+      "240",
+      "120",
+      "90",
+      "40"
+     ]
+    ],
+    "alt": "A farm officer has five fertilisers: 6 rows over the columns Nitrogen, Phosphorus, Potassium, Sulphur.",
+    "caption": "A farm officer has five fertilisers."
+   },
+   "caption": "A farm officer has five fertilisers."
+  }
  },
  "di18-08-q08": {
   "id": "di18-08-q08",
@@ -3237,7 +10286,66 @@
    "Data Interpretation",
    "PERCENT",
    "device:least_satisfied"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Fertiliser",
+     "Nitrogen",
+     "Phosphorus",
+     "Potassium",
+     "Sulphur"
+    ],
+    "rows": [
+     [
+      "Urea",
+      "46",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "DAP",
+      "18",
+      "46",
+      "0",
+      "2"
+     ],
+     [
+      "MOP",
+      "0",
+      "0",
+      "60",
+      "1"
+     ],
+     [
+      "SSP",
+      "0",
+      "16",
+      "0",
+      "11"
+     ],
+     [
+      "NPK",
+      "20",
+      "20",
+      "20",
+      "5"
+     ],
+     [
+      "Required",
+      "240",
+      "120",
+      "90",
+      "40"
+     ]
+    ],
+    "alt": "A farm officer has five fertilisers: 6 rows over the columns Nitrogen, Phosphorus, Potassium, Sulphur.",
+    "caption": "A farm officer has five fertilisers."
+   },
+   "caption": "A farm officer has five fertilisers."
+  }
  },
  "di18-08-q09": {
   "id": "di18-08-q09",
@@ -3261,7 +10369,66 @@
    "Data Interpretation",
    "BOUND",
    "device:shortfall_after_fixed_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Fertiliser",
+     "Nitrogen",
+     "Phosphorus",
+     "Potassium",
+     "Sulphur"
+    ],
+    "rows": [
+     [
+      "Urea",
+      "46",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "DAP",
+      "18",
+      "46",
+      "0",
+      "2"
+     ],
+     [
+      "MOP",
+      "0",
+      "0",
+      "60",
+      "1"
+     ],
+     [
+      "SSP",
+      "0",
+      "16",
+      "0",
+      "11"
+     ],
+     [
+      "NPK",
+      "20",
+      "20",
+      "20",
+      "5"
+     ],
+     [
+      "Required",
+      "240",
+      "120",
+      "90",
+      "40"
+     ]
+    ],
+    "alt": "A farm officer has five fertilisers: 6 rows over the columns Nitrogen, Phosphorus, Potassium, Sulphur.",
+    "caption": "A farm officer has five fertilisers."
+   },
+   "caption": "A farm officer has five fertilisers."
+  }
  },
  "di18-08-q10": {
   "id": "di18-08-q10",
@@ -3285,7 +10452,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Fertiliser",
+     "Nitrogen",
+     "Phosphorus",
+     "Potassium",
+     "Sulphur"
+    ],
+    "rows": [
+     [
+      "Urea",
+      "46",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "DAP",
+      "18",
+      "46",
+      "0",
+      "2"
+     ],
+     [
+      "MOP",
+      "0",
+      "0",
+      "60",
+      "1"
+     ],
+     [
+      "SSP",
+      "0",
+      "16",
+      "0",
+      "11"
+     ],
+     [
+      "NPK",
+      "20",
+      "20",
+      "20",
+      "5"
+     ],
+     [
+      "Required",
+      "240",
+      "120",
+      "90",
+      "40"
+     ]
+    ],
+    "alt": "A farm officer has five fertilisers: 6 rows over the columns Nitrogen, Phosphorus, Potassium, Sulphur.",
+    "caption": "A farm officer has five fertilisers."
+   },
+   "caption": "A farm officer has five fertilisers."
+  }
  },
  "di18-08-q11": {
   "id": "di18-08-q11",
@@ -3309,7 +10535,66 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Fertiliser",
+     "Nitrogen",
+     "Phosphorus",
+     "Potassium",
+     "Sulphur"
+    ],
+    "rows": [
+     [
+      "Urea",
+      "46",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "DAP",
+      "18",
+      "46",
+      "0",
+      "2"
+     ],
+     [
+      "MOP",
+      "0",
+      "0",
+      "60",
+      "1"
+     ],
+     [
+      "SSP",
+      "0",
+      "16",
+      "0",
+      "11"
+     ],
+     [
+      "NPK",
+      "20",
+      "20",
+      "20",
+      "5"
+     ],
+     [
+      "Required",
+      "240",
+      "120",
+      "90",
+      "40"
+     ]
+    ],
+    "alt": "A farm officer has five fertilisers: 6 rows over the columns Nitrogen, Phosphorus, Potassium, Sulphur.",
+    "caption": "A farm officer has five fertilisers."
+   },
+   "caption": "A farm officer has five fertilisers."
+  }
  },
  "di18-08-q12": {
   "id": "di18-08-q12",
@@ -3333,7 +10618,66 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Fertiliser",
+     "Nitrogen",
+     "Phosphorus",
+     "Potassium",
+     "Sulphur"
+    ],
+    "rows": [
+     [
+      "Urea",
+      "46",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "DAP",
+      "18",
+      "46",
+      "0",
+      "2"
+     ],
+     [
+      "MOP",
+      "0",
+      "0",
+      "60",
+      "1"
+     ],
+     [
+      "SSP",
+      "0",
+      "16",
+      "0",
+      "11"
+     ],
+     [
+      "NPK",
+      "20",
+      "20",
+      "20",
+      "5"
+     ],
+     [
+      "Required",
+      "240",
+      "120",
+      "90",
+      "40"
+     ]
+    ],
+    "alt": "A farm officer has five fertilisers: 6 rows over the columns Nitrogen, Phosphorus, Potassium, Sulphur.",
+    "caption": "A farm officer has five fertilisers."
+   },
+   "caption": "A farm officer has five fertilisers."
+  }
  },
  "di18-08-q13": {
   "id": "di18-08-q13",
@@ -3357,7 +10701,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Milk",
+     "Fat",
+     "Spoilage",
+     "Suppliers"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "6",
+      "2",
+      "860"
+     ],
+     [
+      "D2",
+      "310",
+      "5",
+      "4",
+      "640"
+     ],
+     [
+      "D3",
+      "560",
+      "7",
+      "1",
+      "1120"
+     ],
+     [
+      "D4",
+      "180",
+      "4",
+      "6",
+      "420"
+     ],
+     [
+      "D5",
+      "260",
+      "6",
+      "3",
+      "740"
+     ]
+    ],
+    "alt": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them: 5 rows over the columns Milk, Fat, Spoilage, Suppliers.",
+    "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+   },
+   "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+  }
  },
  "di18-08-q14": {
   "id": "di18-08-q14",
@@ -3381,7 +10777,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Milk",
+     "Fat",
+     "Spoilage",
+     "Suppliers"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "6",
+      "2",
+      "860"
+     ],
+     [
+      "D2",
+      "310",
+      "5",
+      "4",
+      "640"
+     ],
+     [
+      "D3",
+      "560",
+      "7",
+      "1",
+      "1120"
+     ],
+     [
+      "D4",
+      "180",
+      "4",
+      "6",
+      "420"
+     ],
+     [
+      "D5",
+      "260",
+      "6",
+      "3",
+      "740"
+     ]
+    ],
+    "alt": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them: 5 rows over the columns Milk, Fat, Spoilage, Suppliers.",
+    "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+   },
+   "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+  }
  },
  "di18-08-q15": {
   "id": "di18-08-q15",
@@ -3405,7 +10853,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Milk",
+     "Fat",
+     "Spoilage",
+     "Suppliers"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "6",
+      "2",
+      "860"
+     ],
+     [
+      "D2",
+      "310",
+      "5",
+      "4",
+      "640"
+     ],
+     [
+      "D3",
+      "560",
+      "7",
+      "1",
+      "1120"
+     ],
+     [
+      "D4",
+      "180",
+      "4",
+      "6",
+      "420"
+     ],
+     [
+      "D5",
+      "260",
+      "6",
+      "3",
+      "740"
+     ]
+    ],
+    "alt": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them: 5 rows over the columns Milk, Fat, Spoilage, Suppliers.",
+    "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+   },
+   "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+  }
  },
  "di18-08-q16": {
   "id": "di18-08-q16",
@@ -3429,7 +10929,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Milk",
+     "Fat",
+     "Spoilage",
+     "Suppliers"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "6",
+      "2",
+      "860"
+     ],
+     [
+      "D2",
+      "310",
+      "5",
+      "4",
+      "640"
+     ],
+     [
+      "D3",
+      "560",
+      "7",
+      "1",
+      "1120"
+     ],
+     [
+      "D4",
+      "180",
+      "4",
+      "6",
+      "420"
+     ],
+     [
+      "D5",
+      "260",
+      "6",
+      "3",
+      "740"
+     ]
+    ],
+    "alt": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them: 5 rows over the columns Milk, Fat, Spoilage, Suppliers.",
+    "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+   },
+   "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+  }
  },
  "di18-08-q17": {
   "id": "di18-08-q17",
@@ -3453,7 +11005,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Milk",
+     "Fat",
+     "Spoilage",
+     "Suppliers"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "6",
+      "2",
+      "860"
+     ],
+     [
+      "D2",
+      "310",
+      "5",
+      "4",
+      "640"
+     ],
+     [
+      "D3",
+      "560",
+      "7",
+      "1",
+      "1120"
+     ],
+     [
+      "D4",
+      "180",
+      "4",
+      "6",
+      "420"
+     ],
+     [
+      "D5",
+      "260",
+      "6",
+      "3",
+      "740"
+     ]
+    ],
+    "alt": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them: 5 rows over the columns Milk, Fat, Spoilage, Suppliers.",
+    "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+   },
+   "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+  }
  },
  "di18-08-q18": {
   "id": "di18-08-q18",
@@ -3477,7 +11081,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Plant",
+     "Milk",
+     "Fat",
+     "Spoilage",
+     "Suppliers"
+    ],
+    "rows": [
+     [
+      "D1",
+      "420",
+      "6",
+      "2",
+      "860"
+     ],
+     [
+      "D2",
+      "310",
+      "5",
+      "4",
+      "640"
+     ],
+     [
+      "D3",
+      "560",
+      "7",
+      "1",
+      "1120"
+     ],
+     [
+      "D4",
+      "180",
+      "4",
+      "6",
+      "420"
+     ],
+     [
+      "D5",
+      "260",
+      "6",
+      "3",
+      "740"
+     ]
+    ],
+    "alt": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them: 5 rows over the columns Milk, Fat, Spoilage, Suppliers.",
+    "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+   },
+   "caption": "Five dairy plants report the milk they procure in a day, the average fat content, the share lost to spoilage and the farmers who supply them."
+  }
  },
  "di18-09-q01": {
   "id": "di18-09-q01",
@@ -3501,7 +11157,66 @@
    "Data Interpretation",
    "BOUND",
    "device:one_item_servings_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Cell",
+     "Capacity",
+     "Charge",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "C1",
+      "2200",
+      "90",
+      "45",
+      "320"
+     ],
+     [
+      "C2",
+      "3000",
+      "120",
+      "62",
+      "480"
+     ],
+     [
+      "C3",
+      "1800",
+      "60",
+      "38",
+      "210"
+     ],
+     [
+      "C4",
+      "2600",
+      "100",
+      "55",
+      "390"
+     ],
+     [
+      "C5",
+      "3400",
+      "150",
+      "70",
+      "560"
+     ],
+     [
+      "Required",
+      "9000",
+      "400",
+      "220",
+      "1500"
+     ]
+    ],
+    "alt": "A pack designer has five cell types: 6 rows over the columns Capacity, Charge, Weight, Cost.",
+    "caption": "A pack designer has five cell types."
+   },
+   "caption": "A pack designer has five cell types."
+  }
  },
  "di18-09-q02": {
   "id": "di18-09-q02",
@@ -3525,7 +11240,66 @@
    "Data Interpretation",
    "PERCENT",
    "device:least_satisfied"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Cell",
+     "Capacity",
+     "Charge",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "C1",
+      "2200",
+      "90",
+      "45",
+      "320"
+     ],
+     [
+      "C2",
+      "3000",
+      "120",
+      "62",
+      "480"
+     ],
+     [
+      "C3",
+      "1800",
+      "60",
+      "38",
+      "210"
+     ],
+     [
+      "C4",
+      "2600",
+      "100",
+      "55",
+      "390"
+     ],
+     [
+      "C5",
+      "3400",
+      "150",
+      "70",
+      "560"
+     ],
+     [
+      "Required",
+      "9000",
+      "400",
+      "220",
+      "1500"
+     ]
+    ],
+    "alt": "A pack designer has five cell types: 6 rows over the columns Capacity, Charge, Weight, Cost.",
+    "caption": "A pack designer has five cell types."
+   },
+   "caption": "A pack designer has five cell types."
+  }
  },
  "di18-09-q03": {
   "id": "di18-09-q03",
@@ -3549,7 +11323,66 @@
    "Data Interpretation",
    "BOUND",
    "device:shortfall_after_fixed_mcq"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Cell",
+     "Capacity",
+     "Charge",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "C1",
+      "2200",
+      "90",
+      "45",
+      "320"
+     ],
+     [
+      "C2",
+      "3000",
+      "120",
+      "62",
+      "480"
+     ],
+     [
+      "C3",
+      "1800",
+      "60",
+      "38",
+      "210"
+     ],
+     [
+      "C4",
+      "2600",
+      "100",
+      "55",
+      "390"
+     ],
+     [
+      "C5",
+      "3400",
+      "150",
+      "70",
+      "560"
+     ],
+     [
+      "Required",
+      "9000",
+      "400",
+      "220",
+      "1500"
+     ]
+    ],
+    "alt": "A pack designer has five cell types: 6 rows over the columns Capacity, Charge, Weight, Cost.",
+    "caption": "A pack designer has five cell types."
+   },
+   "caption": "A pack designer has five cell types."
+  }
  },
  "di18-09-q04": {
   "id": "di18-09-q04",
@@ -3573,7 +11406,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Cell",
+     "Capacity",
+     "Charge",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "C1",
+      "2200",
+      "90",
+      "45",
+      "320"
+     ],
+     [
+      "C2",
+      "3000",
+      "120",
+      "62",
+      "480"
+     ],
+     [
+      "C3",
+      "1800",
+      "60",
+      "38",
+      "210"
+     ],
+     [
+      "C4",
+      "2600",
+      "100",
+      "55",
+      "390"
+     ],
+     [
+      "C5",
+      "3400",
+      "150",
+      "70",
+      "560"
+     ],
+     [
+      "Required",
+      "9000",
+      "400",
+      "220",
+      "1500"
+     ]
+    ],
+    "alt": "A pack designer has five cell types: 6 rows over the columns Capacity, Charge, Weight, Cost.",
+    "caption": "A pack designer has five cell types."
+   },
+   "caption": "A pack designer has five cell types."
+  }
  },
  "di18-09-q05": {
   "id": "di18-09-q05",
@@ -3597,7 +11489,66 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Cell",
+     "Capacity",
+     "Charge",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "C1",
+      "2200",
+      "90",
+      "45",
+      "320"
+     ],
+     [
+      "C2",
+      "3000",
+      "120",
+      "62",
+      "480"
+     ],
+     [
+      "C3",
+      "1800",
+      "60",
+      "38",
+      "210"
+     ],
+     [
+      "C4",
+      "2600",
+      "100",
+      "55",
+      "390"
+     ],
+     [
+      "C5",
+      "3400",
+      "150",
+      "70",
+      "560"
+     ],
+     [
+      "Required",
+      "9000",
+      "400",
+      "220",
+      "1500"
+     ]
+    ],
+    "alt": "A pack designer has five cell types: 6 rows over the columns Capacity, Charge, Weight, Cost.",
+    "caption": "A pack designer has five cell types."
+   },
+   "caption": "A pack designer has five cell types."
+  }
  },
  "di18-09-q06": {
   "id": "di18-09-q06",
@@ -3621,7 +11572,66 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Cell",
+     "Capacity",
+     "Charge",
+     "Weight",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "C1",
+      "2200",
+      "90",
+      "45",
+      "320"
+     ],
+     [
+      "C2",
+      "3000",
+      "120",
+      "62",
+      "480"
+     ],
+     [
+      "C3",
+      "1800",
+      "60",
+      "38",
+      "210"
+     ],
+     [
+      "C4",
+      "2600",
+      "100",
+      "55",
+      "390"
+     ],
+     [
+      "C5",
+      "3400",
+      "150",
+      "70",
+      "560"
+     ],
+     [
+      "Required",
+      "9000",
+      "400",
+      "220",
+      "1500"
+     ]
+    ],
+    "alt": "A pack designer has five cell types: 6 rows over the columns Capacity, Charge, Weight, Cost.",
+    "caption": "A pack designer has five cell types."
+   },
+   "caption": "A pack designer has five cell types."
+  }
  },
  "di18-09-q07": {
   "id": "di18-09-q07",
@@ -3645,7 +11655,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Line",
+     "Ridership",
+     "Stations",
+     "Trains",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "420",
+      "32",
+      "38",
+      "196"
+     ],
+     [
+      "L2",
+      "310",
+      "24",
+      "29",
+      "141"
+     ],
+     [
+      "L3",
+      "560",
+      "41",
+      "52",
+      "268"
+     ],
+     [
+      "L4",
+      "180",
+      "16",
+      "18",
+      "84"
+     ],
+     [
+      "L5",
+      "260",
+      "21",
+      "24",
+      "119"
+     ]
+    ],
+    "alt": "Five metro lines report daily ridership, station count, trains in service and annual revenue: 5 rows over the columns Ridership, Stations, Trains, Revenue.",
+    "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+   },
+   "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+  }
  },
  "di18-09-q08": {
   "id": "di18-09-q08",
@@ -3669,7 +11731,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Line",
+     "Ridership",
+     "Stations",
+     "Trains",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "420",
+      "32",
+      "38",
+      "196"
+     ],
+     [
+      "L2",
+      "310",
+      "24",
+      "29",
+      "141"
+     ],
+     [
+      "L3",
+      "560",
+      "41",
+      "52",
+      "268"
+     ],
+     [
+      "L4",
+      "180",
+      "16",
+      "18",
+      "84"
+     ],
+     [
+      "L5",
+      "260",
+      "21",
+      "24",
+      "119"
+     ]
+    ],
+    "alt": "Five metro lines report daily ridership, station count, trains in service and annual revenue: 5 rows over the columns Ridership, Stations, Trains, Revenue.",
+    "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+   },
+   "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+  }
  },
  "di18-09-q09": {
   "id": "di18-09-q09",
@@ -3693,7 +11807,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Line",
+     "Ridership",
+     "Stations",
+     "Trains",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "420",
+      "32",
+      "38",
+      "196"
+     ],
+     [
+      "L2",
+      "310",
+      "24",
+      "29",
+      "141"
+     ],
+     [
+      "L3",
+      "560",
+      "41",
+      "52",
+      "268"
+     ],
+     [
+      "L4",
+      "180",
+      "16",
+      "18",
+      "84"
+     ],
+     [
+      "L5",
+      "260",
+      "21",
+      "24",
+      "119"
+     ]
+    ],
+    "alt": "Five metro lines report daily ridership, station count, trains in service and annual revenue: 5 rows over the columns Ridership, Stations, Trains, Revenue.",
+    "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+   },
+   "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+  }
  },
  "di18-09-q10": {
   "id": "di18-09-q10",
@@ -3717,7 +11883,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Line",
+     "Ridership",
+     "Stations",
+     "Trains",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "420",
+      "32",
+      "38",
+      "196"
+     ],
+     [
+      "L2",
+      "310",
+      "24",
+      "29",
+      "141"
+     ],
+     [
+      "L3",
+      "560",
+      "41",
+      "52",
+      "268"
+     ],
+     [
+      "L4",
+      "180",
+      "16",
+      "18",
+      "84"
+     ],
+     [
+      "L5",
+      "260",
+      "21",
+      "24",
+      "119"
+     ]
+    ],
+    "alt": "Five metro lines report daily ridership, station count, trains in service and annual revenue: 5 rows over the columns Ridership, Stations, Trains, Revenue.",
+    "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+   },
+   "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+  }
  },
  "di18-09-q11": {
   "id": "di18-09-q11",
@@ -3741,7 +11959,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Line",
+     "Ridership",
+     "Stations",
+     "Trains",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "420",
+      "32",
+      "38",
+      "196"
+     ],
+     [
+      "L2",
+      "310",
+      "24",
+      "29",
+      "141"
+     ],
+     [
+      "L3",
+      "560",
+      "41",
+      "52",
+      "268"
+     ],
+     [
+      "L4",
+      "180",
+      "16",
+      "18",
+      "84"
+     ],
+     [
+      "L5",
+      "260",
+      "21",
+      "24",
+      "119"
+     ]
+    ],
+    "alt": "Five metro lines report daily ridership, station count, trains in service and annual revenue: 5 rows over the columns Ridership, Stations, Trains, Revenue.",
+    "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+   },
+   "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+  }
  },
  "di18-09-q12": {
   "id": "di18-09-q12",
@@ -3765,7 +12035,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Line",
+     "Ridership",
+     "Stations",
+     "Trains",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "420",
+      "32",
+      "38",
+      "196"
+     ],
+     [
+      "L2",
+      "310",
+      "24",
+      "29",
+      "141"
+     ],
+     [
+      "L3",
+      "560",
+      "41",
+      "52",
+      "268"
+     ],
+     [
+      "L4",
+      "180",
+      "16",
+      "18",
+      "84"
+     ],
+     [
+      "L5",
+      "260",
+      "21",
+      "24",
+      "119"
+     ]
+    ],
+    "alt": "Five metro lines report daily ridership, station count, trains in service and annual revenue: 5 rows over the columns Ridership, Stations, Trains, Revenue.",
+    "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+   },
+   "caption": "Five metro lines report daily ridership, station count, trains in service and annual revenue."
+  }
  },
  "di18-09-q13": {
   "id": "di18-09-q13",
@@ -3789,7 +12111,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Company",
+     "Opening",
+     "Joiners",
+     "Resignations",
+     "Attrition"
+    ],
+    "rows": [
+     [
+      "Alan Sorry",
+      "3000",
+      "640",
+      "410",
+      "14"
+     ],
+     [
+      "Peptin",
+      "2400",
+      "380",
+      "520",
+      "22"
+     ],
+     [
+      "Daikun",
+      "1800",
+      "410",
+      "250",
+      "11"
+     ],
+     [
+      "Flip The Cart",
+      "1200",
+      "560",
+      "300",
+      "26"
+     ],
+     [
+      "FedUp",
+      "900",
+      "210",
+      "180",
+      "20"
+     ],
+     [
+      "Kingfudger",
+      "600",
+      "180",
+      "240",
+      "31"
+     ]
+    ],
+    "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
+    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+   },
+   "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+  }
  },
  "di18-09-q14": {
   "id": "di18-09-q14",
@@ -3813,7 +12194,66 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Company",
+     "Opening",
+     "Joiners",
+     "Resignations",
+     "Attrition"
+    ],
+    "rows": [
+     [
+      "Alan Sorry",
+      "3000",
+      "640",
+      "410",
+      "14"
+     ],
+     [
+      "Peptin",
+      "2400",
+      "380",
+      "520",
+      "22"
+     ],
+     [
+      "Daikun",
+      "1800",
+      "410",
+      "250",
+      "11"
+     ],
+     [
+      "Flip The Cart",
+      "1200",
+      "560",
+      "300",
+      "26"
+     ],
+     [
+      "FedUp",
+      "900",
+      "210",
+      "180",
+      "20"
+     ],
+     [
+      "Kingfudger",
+      "600",
+      "180",
+      "240",
+      "31"
+     ]
+    ],
+    "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
+    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+   },
+   "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+  }
  },
  "di18-09-q15": {
   "id": "di18-09-q15",
@@ -3837,7 +12277,66 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Company",
+     "Opening",
+     "Joiners",
+     "Resignations",
+     "Attrition"
+    ],
+    "rows": [
+     [
+      "Alan Sorry",
+      "3000",
+      "640",
+      "410",
+      "14"
+     ],
+     [
+      "Peptin",
+      "2400",
+      "380",
+      "520",
+      "22"
+     ],
+     [
+      "Daikun",
+      "1800",
+      "410",
+      "250",
+      "11"
+     ],
+     [
+      "Flip The Cart",
+      "1200",
+      "560",
+      "300",
+      "26"
+     ],
+     [
+      "FedUp",
+      "900",
+      "210",
+      "180",
+      "20"
+     ],
+     [
+      "Kingfudger",
+      "600",
+      "180",
+      "240",
+      "31"
+     ]
+    ],
+    "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
+    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+   },
+   "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+  }
  },
  "di18-09-q16": {
   "id": "di18-09-q16",
@@ -3861,7 +12360,66 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Company",
+     "Opening",
+     "Joiners",
+     "Resignations",
+     "Attrition"
+    ],
+    "rows": [
+     [
+      "Alan Sorry",
+      "3000",
+      "640",
+      "410",
+      "14"
+     ],
+     [
+      "Peptin",
+      "2400",
+      "380",
+      "520",
+      "22"
+     ],
+     [
+      "Daikun",
+      "1800",
+      "410",
+      "250",
+      "11"
+     ],
+     [
+      "Flip The Cart",
+      "1200",
+      "560",
+      "300",
+      "26"
+     ],
+     [
+      "FedUp",
+      "900",
+      "210",
+      "180",
+      "20"
+     ],
+     [
+      "Kingfudger",
+      "600",
+      "180",
+      "240",
+      "31"
+     ]
+    ],
+    "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
+    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+   },
+   "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+  }
  },
  "di18-09-q17": {
   "id": "di18-09-q17",
@@ -3885,7 +12443,66 @@
    "Data Interpretation",
    "RANK",
    "device:rank_on_derived"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Company",
+     "Opening",
+     "Joiners",
+     "Resignations",
+     "Attrition"
+    ],
+    "rows": [
+     [
+      "Alan Sorry",
+      "3000",
+      "640",
+      "410",
+      "14"
+     ],
+     [
+      "Peptin",
+      "2400",
+      "380",
+      "520",
+      "22"
+     ],
+     [
+      "Daikun",
+      "1800",
+      "410",
+      "250",
+      "11"
+     ],
+     [
+      "Flip The Cart",
+      "1200",
+      "560",
+      "300",
+      "26"
+     ],
+     [
+      "FedUp",
+      "900",
+      "210",
+      "180",
+      "20"
+     ],
+     [
+      "Kingfudger",
+      "600",
+      "180",
+      "240",
+      "31"
+     ]
+    ],
+    "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
+    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+   },
+   "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+  }
  },
  "di18-09-q18": {
   "id": "di18-09-q18",
@@ -3909,7 +12526,66 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Company",
+     "Opening",
+     "Joiners",
+     "Resignations",
+     "Attrition"
+    ],
+    "rows": [
+     [
+      "Alan Sorry",
+      "3000",
+      "640",
+      "410",
+      "14"
+     ],
+     [
+      "Peptin",
+      "2400",
+      "380",
+      "520",
+      "22"
+     ],
+     [
+      "Daikun",
+      "1800",
+      "410",
+      "250",
+      "11"
+     ],
+     [
+      "Flip The Cart",
+      "1200",
+      "560",
+      "300",
+      "26"
+     ],
+     [
+      "FedUp",
+      "900",
+      "210",
+      "180",
+      "20"
+     ],
+     [
+      "Kingfudger",
+      "600",
+      "180",
+      "240",
+      "31"
+     ]
+    ],
+    "alt": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year: 6 rows over the columns Opening, Joiners, Resignations, Attrition.",
+    "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+   },
+   "caption": "Six companies report their headcount at the start of a year, the number who joined during it, the number who resigned, and the attrition rate the recruitment team published for the year."
+  }
  },
  "di18-10-q01": {
   "id": "di18-10-q01",
@@ -3933,7 +12609,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Area",
+     "Produce",
+     "Rainfall",
+     "Irrigated"
+    ],
+    "rows": [
+     [
+      "D1",
+      "82",
+      "246",
+      "640",
+      "41"
+     ],
+     [
+      "D2",
+      "64",
+      "224",
+      "480",
+      "58"
+     ],
+     [
+      "D3",
+      "110",
+      "297",
+      "720",
+      "33"
+     ],
+     [
+      "D4",
+      "46",
+      "138",
+      "390",
+      "66"
+     ],
+     [
+      "D5",
+      "95",
+      "304",
+      "560",
+      "49"
+     ]
+    ],
+    "alt": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated: 5 rows over the columns Area, Produce, Rainfall, Irrigated.",
+    "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+   },
+   "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+  }
  },
  "di18-10-q02": {
   "id": "di18-10-q02",
@@ -3957,7 +12685,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Area",
+     "Produce",
+     "Rainfall",
+     "Irrigated"
+    ],
+    "rows": [
+     [
+      "D1",
+      "82",
+      "246",
+      "640",
+      "41"
+     ],
+     [
+      "D2",
+      "64",
+      "224",
+      "480",
+      "58"
+     ],
+     [
+      "D3",
+      "110",
+      "297",
+      "720",
+      "33"
+     ],
+     [
+      "D4",
+      "46",
+      "138",
+      "390",
+      "66"
+     ],
+     [
+      "D5",
+      "95",
+      "304",
+      "560",
+      "49"
+     ]
+    ],
+    "alt": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated: 5 rows over the columns Area, Produce, Rainfall, Irrigated.",
+    "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+   },
+   "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+  }
  },
  "di18-10-q03": {
   "id": "di18-10-q03",
@@ -3981,7 +12761,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Area",
+     "Produce",
+     "Rainfall",
+     "Irrigated"
+    ],
+    "rows": [
+     [
+      "D1",
+      "82",
+      "246",
+      "640",
+      "41"
+     ],
+     [
+      "D2",
+      "64",
+      "224",
+      "480",
+      "58"
+     ],
+     [
+      "D3",
+      "110",
+      "297",
+      "720",
+      "33"
+     ],
+     [
+      "D4",
+      "46",
+      "138",
+      "390",
+      "66"
+     ],
+     [
+      "D5",
+      "95",
+      "304",
+      "560",
+      "49"
+     ]
+    ],
+    "alt": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated: 5 rows over the columns Area, Produce, Rainfall, Irrigated.",
+    "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+   },
+   "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+  }
  },
  "di18-10-q04": {
   "id": "di18-10-q04",
@@ -4005,7 +12837,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Area",
+     "Produce",
+     "Rainfall",
+     "Irrigated"
+    ],
+    "rows": [
+     [
+      "D1",
+      "82",
+      "246",
+      "640",
+      "41"
+     ],
+     [
+      "D2",
+      "64",
+      "224",
+      "480",
+      "58"
+     ],
+     [
+      "D3",
+      "110",
+      "297",
+      "720",
+      "33"
+     ],
+     [
+      "D4",
+      "46",
+      "138",
+      "390",
+      "66"
+     ],
+     [
+      "D5",
+      "95",
+      "304",
+      "560",
+      "49"
+     ]
+    ],
+    "alt": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated: 5 rows over the columns Area, Produce, Rainfall, Irrigated.",
+    "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+   },
+   "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+  }
  },
  "di18-10-q05": {
   "id": "di18-10-q05",
@@ -4029,7 +12913,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Area",
+     "Produce",
+     "Rainfall",
+     "Irrigated"
+    ],
+    "rows": [
+     [
+      "D1",
+      "82",
+      "246",
+      "640",
+      "41"
+     ],
+     [
+      "D2",
+      "64",
+      "224",
+      "480",
+      "58"
+     ],
+     [
+      "D3",
+      "110",
+      "297",
+      "720",
+      "33"
+     ],
+     [
+      "D4",
+      "46",
+      "138",
+      "390",
+      "66"
+     ],
+     [
+      "D5",
+      "95",
+      "304",
+      "560",
+      "49"
+     ]
+    ],
+    "alt": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated: 5 rows over the columns Area, Produce, Rainfall, Irrigated.",
+    "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+   },
+   "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+  }
  },
  "di18-10-q06": {
   "id": "di18-10-q06",
@@ -4053,7 +12989,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "District",
+     "Area",
+     "Produce",
+     "Rainfall",
+     "Irrigated"
+    ],
+    "rows": [
+     [
+      "D1",
+      "82",
+      "246",
+      "640",
+      "41"
+     ],
+     [
+      "D2",
+      "64",
+      "224",
+      "480",
+      "58"
+     ],
+     [
+      "D3",
+      "110",
+      "297",
+      "720",
+      "33"
+     ],
+     [
+      "D4",
+      "46",
+      "138",
+      "390",
+      "66"
+     ],
+     [
+      "D5",
+      "95",
+      "304",
+      "560",
+      "49"
+     ]
+    ],
+    "alt": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated: 5 rows over the columns Area, Produce, Rainfall, Irrigated.",
+    "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+   },
+   "caption": "Five districts report the area under the principal crop, the produce it yielded, the rain received and the share of the area that is irrigated."
+  }
  },
  "di18-10-q07": {
   "id": "di18-10-q07",
@@ -4077,7 +13065,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "Days",
+     "Tests",
+     "Odis",
+     "Wins"
+    ],
+    "rows": [
+     [
+      "T1",
+      "148",
+      "12",
+      "24",
+      "31"
+     ],
+     [
+      "T2",
+      "112",
+      "8",
+      "19",
+      "22"
+     ],
+     [
+      "T3",
+      "186",
+      "15",
+      "31",
+      "41"
+     ],
+     [
+      "T4",
+      "76",
+      "6",
+      "12",
+      "14"
+     ],
+     [
+      "T5",
+      "124",
+      "10",
+      "22",
+      "26"
+     ]
+    ],
+    "alt": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won: 5 rows over the columns Days, Tests, Odis, Wins.",
+    "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+   },
+   "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+  }
  },
  "di18-10-q08": {
   "id": "di18-10-q08",
@@ -4101,7 +13141,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "Days",
+     "Tests",
+     "Odis",
+     "Wins"
+    ],
+    "rows": [
+     [
+      "T1",
+      "148",
+      "12",
+      "24",
+      "31"
+     ],
+     [
+      "T2",
+      "112",
+      "8",
+      "19",
+      "22"
+     ],
+     [
+      "T3",
+      "186",
+      "15",
+      "31",
+      "41"
+     ],
+     [
+      "T4",
+      "76",
+      "6",
+      "12",
+      "14"
+     ],
+     [
+      "T5",
+      "124",
+      "10",
+      "22",
+      "26"
+     ]
+    ],
+    "alt": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won: 5 rows over the columns Days, Tests, Odis, Wins.",
+    "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+   },
+   "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+  }
  },
  "di18-10-q09": {
   "id": "di18-10-q09",
@@ -4125,7 +13217,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "Days",
+     "Tests",
+     "Odis",
+     "Wins"
+    ],
+    "rows": [
+     [
+      "T1",
+      "148",
+      "12",
+      "24",
+      "31"
+     ],
+     [
+      "T2",
+      "112",
+      "8",
+      "19",
+      "22"
+     ],
+     [
+      "T3",
+      "186",
+      "15",
+      "31",
+      "41"
+     ],
+     [
+      "T4",
+      "76",
+      "6",
+      "12",
+      "14"
+     ],
+     [
+      "T5",
+      "124",
+      "10",
+      "22",
+      "26"
+     ]
+    ],
+    "alt": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won: 5 rows over the columns Days, Tests, Odis, Wins.",
+    "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+   },
+   "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+  }
  },
  "di18-10-q10": {
   "id": "di18-10-q10",
@@ -4149,7 +13293,59 @@
    "Data Interpretation",
    "BOUND",
    "device:min_is_at_most"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "Days",
+     "Tests",
+     "Odis",
+     "Wins"
+    ],
+    "rows": [
+     [
+      "T1",
+      "148",
+      "12",
+      "24",
+      "31"
+     ],
+     [
+      "T2",
+      "112",
+      "8",
+      "19",
+      "22"
+     ],
+     [
+      "T3",
+      "186",
+      "15",
+      "31",
+      "41"
+     ],
+     [
+      "T4",
+      "76",
+      "6",
+      "12",
+      "14"
+     ],
+     [
+      "T5",
+      "124",
+      "10",
+      "22",
+      "26"
+     ]
+    ],
+    "alt": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won: 5 rows over the columns Days, Tests, Odis, Wins.",
+    "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+   },
+   "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+  }
  },
  "di18-10-q11": {
   "id": "di18-10-q11",
@@ -4173,7 +13369,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "Days",
+     "Tests",
+     "Odis",
+     "Wins"
+    ],
+    "rows": [
+     [
+      "T1",
+      "148",
+      "12",
+      "24",
+      "31"
+     ],
+     [
+      "T2",
+      "112",
+      "8",
+      "19",
+      "22"
+     ],
+     [
+      "T3",
+      "186",
+      "15",
+      "31",
+      "41"
+     ],
+     [
+      "T4",
+      "76",
+      "6",
+      "12",
+      "14"
+     ],
+     [
+      "T5",
+      "124",
+      "10",
+      "22",
+      "26"
+     ]
+    ],
+    "alt": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won: 5 rows over the columns Days, Tests, Odis, Wins.",
+    "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+   },
+   "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+  }
  },
  "di18-10-q12": {
   "id": "di18-10-q12",
@@ -4197,7 +13445,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Team",
+     "Days",
+     "Tests",
+     "Odis",
+     "Wins"
+    ],
+    "rows": [
+     [
+      "T1",
+      "148",
+      "12",
+      "24",
+      "31"
+     ],
+     [
+      "T2",
+      "112",
+      "8",
+      "19",
+      "22"
+     ],
+     [
+      "T3",
+      "186",
+      "15",
+      "31",
+      "41"
+     ],
+     [
+      "T4",
+      "76",
+      "6",
+      "12",
+      "14"
+     ],
+     [
+      "T5",
+      "124",
+      "10",
+      "22",
+      "26"
+     ]
+    ],
+    "alt": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won: 5 rows over the columns Days, Tests, Odis, Wins.",
+    "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+   },
+   "caption": "Five teams report the days they played in a season, the Tests and one-day matches in those days and the matches they won."
+  }
  },
  "di18-10-q13": {
   "id": "di18-10-q13",
@@ -4221,7 +13521,66 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Port",
+     "Tonnage",
+     "Rate",
+     "Dwell",
+     "Berths"
+    ],
+    "rows": [
+     [
+      "Kandla",
+      "420",
+      "12",
+      "38",
+      "14"
+     ],
+     [
+      "Mundra",
+      "560",
+      "9",
+      "26",
+      "21"
+     ],
+     [
+      "Mumbai",
+      "180",
+      "21",
+      "44",
+      "8"
+     ],
+     [
+      "Chennai",
+      "300",
+      "15",
+      "31",
+      "11"
+     ],
+     [
+      "Vizag",
+      "240",
+      "18",
+      "36",
+      "9"
+     ],
+     [
+      "Kochi",
+      "140",
+      "24",
+      "29",
+      "6"
+     ]
+    ],
+    "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
+    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+   },
+   "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+  }
  },
  "di18-10-q14": {
   "id": "di18-10-q14",
@@ -4245,7 +13604,66 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Port",
+     "Tonnage",
+     "Rate",
+     "Dwell",
+     "Berths"
+    ],
+    "rows": [
+     [
+      "Kandla",
+      "420",
+      "12",
+      "38",
+      "14"
+     ],
+     [
+      "Mundra",
+      "560",
+      "9",
+      "26",
+      "21"
+     ],
+     [
+      "Mumbai",
+      "180",
+      "21",
+      "44",
+      "8"
+     ],
+     [
+      "Chennai",
+      "300",
+      "15",
+      "31",
+      "11"
+     ],
+     [
+      "Vizag",
+      "240",
+      "18",
+      "36",
+      "9"
+     ],
+     [
+      "Kochi",
+      "140",
+      "24",
+      "29",
+      "6"
+     ]
+    ],
+    "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
+    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+   },
+   "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+  }
  },
  "di18-10-q15": {
   "id": "di18-10-q15",
@@ -4269,7 +13687,66 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Port",
+     "Tonnage",
+     "Rate",
+     "Dwell",
+     "Berths"
+    ],
+    "rows": [
+     [
+      "Kandla",
+      "420",
+      "12",
+      "38",
+      "14"
+     ],
+     [
+      "Mundra",
+      "560",
+      "9",
+      "26",
+      "21"
+     ],
+     [
+      "Mumbai",
+      "180",
+      "21",
+      "44",
+      "8"
+     ],
+     [
+      "Chennai",
+      "300",
+      "15",
+      "31",
+      "11"
+     ],
+     [
+      "Vizag",
+      "240",
+      "18",
+      "36",
+      "9"
+     ],
+     [
+      "Kochi",
+      "140",
+      "24",
+      "29",
+      "6"
+     ]
+    ],
+    "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
+    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+   },
+   "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+  }
  },
  "di18-10-q16": {
   "id": "di18-10-q16",
@@ -4293,7 +13770,66 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Port",
+     "Tonnage",
+     "Rate",
+     "Dwell",
+     "Berths"
+    ],
+    "rows": [
+     [
+      "Kandla",
+      "420",
+      "12",
+      "38",
+      "14"
+     ],
+     [
+      "Mundra",
+      "560",
+      "9",
+      "26",
+      "21"
+     ],
+     [
+      "Mumbai",
+      "180",
+      "21",
+      "44",
+      "8"
+     ],
+     [
+      "Chennai",
+      "300",
+      "15",
+      "31",
+      "11"
+     ],
+     [
+      "Vizag",
+      "240",
+      "18",
+      "36",
+      "9"
+     ],
+     [
+      "Kochi",
+      "140",
+      "24",
+      "29",
+      "6"
+     ]
+    ],
+    "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
+    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+   },
+   "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+  }
  },
  "di18-10-q17": {
   "id": "di18-10-q17",
@@ -4317,7 +13853,66 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Port",
+     "Tonnage",
+     "Rate",
+     "Dwell",
+     "Berths"
+    ],
+    "rows": [
+     [
+      "Kandla",
+      "420",
+      "12",
+      "38",
+      "14"
+     ],
+     [
+      "Mundra",
+      "560",
+      "9",
+      "26",
+      "21"
+     ],
+     [
+      "Mumbai",
+      "180",
+      "21",
+      "44",
+      "8"
+     ],
+     [
+      "Chennai",
+      "300",
+      "15",
+      "31",
+      "11"
+     ],
+     [
+      "Vizag",
+      "240",
+      "18",
+      "36",
+      "9"
+     ],
+     [
+      "Kochi",
+      "140",
+      "24",
+      "29",
+      "6"
+     ]
+    ],
+    "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
+    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+   },
+   "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+  }
  },
  "di18-10-q18": {
   "id": "di18-10-q18",
@@ -4341,7 +13936,66 @@
    "Data Interpretation",
    "COUNT",
    "device:count_above_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Port",
+     "Tonnage",
+     "Rate",
+     "Dwell",
+     "Berths"
+    ],
+    "rows": [
+     [
+      "Kandla",
+      "420",
+      "12",
+      "38",
+      "14"
+     ],
+     [
+      "Mundra",
+      "560",
+      "9",
+      "26",
+      "21"
+     ],
+     [
+      "Mumbai",
+      "180",
+      "21",
+      "44",
+      "8"
+     ],
+     [
+      "Chennai",
+      "300",
+      "15",
+      "31",
+      "11"
+     ],
+     [
+      "Vizag",
+      "240",
+      "18",
+      "36",
+      "9"
+     ],
+     [
+      "Kochi",
+      "140",
+      "24",
+      "29",
+      "6"
+     ]
+    ],
+    "alt": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service: 6 rows over the columns Tonnage, Rate, Dwell, Berths.",
+    "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+   },
+   "caption": "Six ports report the tonnage they handled in a year, the average rate they earned per tonne, the average dwell time of a consignment and the berths in service."
+  }
  },
  "di6-01-q01": {
   "id": "di6-01-q01",
@@ -4365,7 +14019,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Format",
+     "Revenue",
+     "Stores",
+     "Floor",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Hypermarket",
+      "4200",
+      "24",
+      "180",
+      "1900"
+     ],
+     [
+      "Supermarket",
+      "2600",
+      "68",
+      "95",
+      "1450"
+     ],
+     [
+      "Convenience",
+      "1400",
+      "210",
+      "38",
+      "980"
+     ],
+     [
+      "Online",
+      "3100",
+      "0",
+      "12",
+      "760"
+     ],
+     [
+      "Cash and carry",
+      "1800",
+      "14",
+      "140",
+      "620"
+     ]
+    ],
+    "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   "caption": "Five retail formats report revenue, store count, floor area and staff."
+  }
  },
  "di6-01-q02": {
   "id": "di6-01-q02",
@@ -4389,7 +14095,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Format",
+     "Revenue",
+     "Stores",
+     "Floor",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Hypermarket",
+      "4200",
+      "24",
+      "180",
+      "1900"
+     ],
+     [
+      "Supermarket",
+      "2600",
+      "68",
+      "95",
+      "1450"
+     ],
+     [
+      "Convenience",
+      "1400",
+      "210",
+      "38",
+      "980"
+     ],
+     [
+      "Online",
+      "3100",
+      "0",
+      "12",
+      "760"
+     ],
+     [
+      "Cash and carry",
+      "1800",
+      "14",
+      "140",
+      "620"
+     ]
+    ],
+    "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   "caption": "Five retail formats report revenue, store count, floor area and staff."
+  }
  },
  "di6-01-q03": {
   "id": "di6-01-q03",
@@ -4413,7 +14171,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Format",
+     "Revenue",
+     "Stores",
+     "Floor",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Hypermarket",
+      "4200",
+      "24",
+      "180",
+      "1900"
+     ],
+     [
+      "Supermarket",
+      "2600",
+      "68",
+      "95",
+      "1450"
+     ],
+     [
+      "Convenience",
+      "1400",
+      "210",
+      "38",
+      "980"
+     ],
+     [
+      "Online",
+      "3100",
+      "0",
+      "12",
+      "760"
+     ],
+     [
+      "Cash and carry",
+      "1800",
+      "14",
+      "140",
+      "620"
+     ]
+    ],
+    "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   "caption": "Five retail formats report revenue, store count, floor area and staff."
+  }
  },
  "di6-01-q04": {
   "id": "di6-01-q04",
@@ -4437,7 +14247,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Format",
+     "Revenue",
+     "Stores",
+     "Floor",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Hypermarket",
+      "4200",
+      "24",
+      "180",
+      "1900"
+     ],
+     [
+      "Supermarket",
+      "2600",
+      "68",
+      "95",
+      "1450"
+     ],
+     [
+      "Convenience",
+      "1400",
+      "210",
+      "38",
+      "980"
+     ],
+     [
+      "Online",
+      "3100",
+      "0",
+      "12",
+      "760"
+     ],
+     [
+      "Cash and carry",
+      "1800",
+      "14",
+      "140",
+      "620"
+     ]
+    ],
+    "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   "caption": "Five retail formats report revenue, store count, floor area and staff."
+  }
  },
  "di6-01-q05": {
   "id": "di6-01-q05",
@@ -4461,7 +14323,59 @@
    "Data Interpretation",
    "DIFF",
    "device:row_gap"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Format",
+     "Revenue",
+     "Stores",
+     "Floor",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Hypermarket",
+      "4200",
+      "24",
+      "180",
+      "1900"
+     ],
+     [
+      "Supermarket",
+      "2600",
+      "68",
+      "95",
+      "1450"
+     ],
+     [
+      "Convenience",
+      "1400",
+      "210",
+      "38",
+      "980"
+     ],
+     [
+      "Online",
+      "3100",
+      "0",
+      "12",
+      "760"
+     ],
+     [
+      "Cash and carry",
+      "1800",
+      "14",
+      "140",
+      "620"
+     ]
+    ],
+    "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   "caption": "Five retail formats report revenue, store count, floor area and staff."
+  }
  },
  "di6-01-q06": {
   "id": "di6-01-q06",
@@ -4485,7 +14399,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Format",
+     "Revenue",
+     "Stores",
+     "Floor",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Hypermarket",
+      "4200",
+      "24",
+      "180",
+      "1900"
+     ],
+     [
+      "Supermarket",
+      "2600",
+      "68",
+      "95",
+      "1450"
+     ],
+     [
+      "Convenience",
+      "1400",
+      "210",
+      "38",
+      "980"
+     ],
+     [
+      "Online",
+      "3100",
+      "0",
+      "12",
+      "760"
+     ],
+     [
+      "Cash and carry",
+      "1800",
+      "14",
+      "140",
+      "620"
+     ]
+    ],
+    "alt": "Five retail formats report revenue, store count, floor area and staff: 5 rows over the columns Revenue, Stores, Floor, Staff.",
+    "caption": "Five retail formats report revenue, store count, floor area and staff."
+   },
+   "caption": "Five retail formats report revenue, store count, floor area and staff."
+  }
  },
  "di6-02-q01": {
   "id": "di6-02-q01",
@@ -4509,7 +14475,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Constituency",
+     "Electors",
+     "Polled",
+     "Valid",
+     "Candidates"
+    ],
+    "rows": [
+     [
+      "E1",
+      "1420",
+      "968",
+      "941",
+      "14"
+     ],
+     [
+      "E2",
+      "1180",
+      "742",
+      "719",
+      "11"
+     ],
+     [
+      "E3",
+      "1860",
+      "1284",
+      "1251",
+      "18"
+     ],
+     [
+      "E4",
+      "640",
+      "392",
+      "381",
+      "8"
+     ],
+     [
+      "E5",
+      "980",
+      "641",
+      "622",
+      "12"
+     ]
+    ],
+    "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+   },
+   "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+  }
  },
  "di6-02-q02": {
   "id": "di6-02-q02",
@@ -4533,7 +14551,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Constituency",
+     "Electors",
+     "Polled",
+     "Valid",
+     "Candidates"
+    ],
+    "rows": [
+     [
+      "E1",
+      "1420",
+      "968",
+      "941",
+      "14"
+     ],
+     [
+      "E2",
+      "1180",
+      "742",
+      "719",
+      "11"
+     ],
+     [
+      "E3",
+      "1860",
+      "1284",
+      "1251",
+      "18"
+     ],
+     [
+      "E4",
+      "640",
+      "392",
+      "381",
+      "8"
+     ],
+     [
+      "E5",
+      "980",
+      "641",
+      "622",
+      "12"
+     ]
+    ],
+    "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+   },
+   "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+  }
  },
  "di6-02-q03": {
   "id": "di6-02-q03",
@@ -4557,7 +14627,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Constituency",
+     "Electors",
+     "Polled",
+     "Valid",
+     "Candidates"
+    ],
+    "rows": [
+     [
+      "E1",
+      "1420",
+      "968",
+      "941",
+      "14"
+     ],
+     [
+      "E2",
+      "1180",
+      "742",
+      "719",
+      "11"
+     ],
+     [
+      "E3",
+      "1860",
+      "1284",
+      "1251",
+      "18"
+     ],
+     [
+      "E4",
+      "640",
+      "392",
+      "381",
+      "8"
+     ],
+     [
+      "E5",
+      "980",
+      "641",
+      "622",
+      "12"
+     ]
+    ],
+    "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+   },
+   "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+  }
  },
  "di6-02-q04": {
   "id": "di6-02-q04",
@@ -4581,7 +14703,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:perturbation"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Constituency",
+     "Electors",
+     "Polled",
+     "Valid",
+     "Candidates"
+    ],
+    "rows": [
+     [
+      "E1",
+      "1420",
+      "968",
+      "941",
+      "14"
+     ],
+     [
+      "E2",
+      "1180",
+      "742",
+      "719",
+      "11"
+     ],
+     [
+      "E3",
+      "1860",
+      "1284",
+      "1251",
+      "18"
+     ],
+     [
+      "E4",
+      "640",
+      "392",
+      "381",
+      "8"
+     ],
+     [
+      "E5",
+      "980",
+      "641",
+      "622",
+      "12"
+     ]
+    ],
+    "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+   },
+   "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+  }
  },
  "di6-02-q05": {
   "id": "di6-02-q05",
@@ -4605,7 +14779,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Constituency",
+     "Electors",
+     "Polled",
+     "Valid",
+     "Candidates"
+    ],
+    "rows": [
+     [
+      "E1",
+      "1420",
+      "968",
+      "941",
+      "14"
+     ],
+     [
+      "E2",
+      "1180",
+      "742",
+      "719",
+      "11"
+     ],
+     [
+      "E3",
+      "1860",
+      "1284",
+      "1251",
+      "18"
+     ],
+     [
+      "E4",
+      "640",
+      "392",
+      "381",
+      "8"
+     ],
+     [
+      "E5",
+      "980",
+      "641",
+      "622",
+      "12"
+     ]
+    ],
+    "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+   },
+   "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+  }
  },
  "di6-02-q06": {
   "id": "di6-02-q06",
@@ -4629,7 +14855,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Constituency",
+     "Electors",
+     "Polled",
+     "Valid",
+     "Candidates"
+    ],
+    "rows": [
+     [
+      "E1",
+      "1420",
+      "968",
+      "941",
+      "14"
+     ],
+     [
+      "E2",
+      "1180",
+      "742",
+      "719",
+      "11"
+     ],
+     [
+      "E3",
+      "1860",
+      "1284",
+      "1251",
+      "18"
+     ],
+     [
+      "E4",
+      "640",
+      "392",
+      "381",
+      "8"
+     ],
+     [
+      "E5",
+      "980",
+      "641",
+      "622",
+      "12"
+     ]
+    ],
+    "alt": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray: 5 rows over the columns Electors, Polled, Valid, Candidates.",
+    "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+   },
+   "caption": "Five constituencies report their electors, the votes polled, the votes found valid and the candidates in the fray."
+  }
  },
  "di6-03-q01": {
   "id": "di6-03-q01",
@@ -4653,7 +14931,59 @@
    "Data Interpretation",
    "AVERAGE",
    "device:weighted_mean"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Section",
+     "Titles",
+     "Issues",
+     "Members",
+     "Overdue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "4200",
+      "18600",
+      "1240",
+      "380"
+     ],
+     [
+      "L2",
+      "3100",
+      "9200",
+      "860",
+      "240"
+     ],
+     [
+      "L3",
+      "5600",
+      "24800",
+      "1860",
+      "512"
+     ],
+     [
+      "L4",
+      "1800",
+      "4100",
+      "420",
+      "96"
+     ],
+     [
+      "L5",
+      "2600",
+      "7300",
+      "680",
+      "168"
+     ]
+    ],
+    "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
+    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+   },
+   "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+  }
  },
  "di6-03-q02": {
   "id": "di6-03-q02",
@@ -4677,7 +15007,59 @@
    "Data Interpretation",
    "COUNT",
    "device:twin_condition"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Section",
+     "Titles",
+     "Issues",
+     "Members",
+     "Overdue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "4200",
+      "18600",
+      "1240",
+      "380"
+     ],
+     [
+      "L2",
+      "3100",
+      "9200",
+      "860",
+      "240"
+     ],
+     [
+      "L3",
+      "5600",
+      "24800",
+      "1860",
+      "512"
+     ],
+     [
+      "L4",
+      "1800",
+      "4100",
+      "420",
+      "96"
+     ],
+     [
+      "L5",
+      "2600",
+      "7300",
+      "680",
+      "168"
+     ]
+    ],
+    "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
+    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+   },
+   "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+  }
  },
  "di6-03-q03": {
   "id": "di6-03-q03",
@@ -4701,7 +15083,59 @@
    "Data Interpretation",
    "RANK",
    "device:biggest_drop"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Section",
+     "Titles",
+     "Issues",
+     "Members",
+     "Overdue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "4200",
+      "18600",
+      "1240",
+      "380"
+     ],
+     [
+      "L2",
+      "3100",
+      "9200",
+      "860",
+      "240"
+     ],
+     [
+      "L3",
+      "5600",
+      "24800",
+      "1860",
+      "512"
+     ],
+     [
+      "L4",
+      "1800",
+      "4100",
+      "420",
+      "96"
+     ],
+     [
+      "L5",
+      "2600",
+      "7300",
+      "680",
+      "168"
+     ]
+    ],
+    "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
+    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+   },
+   "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+  }
  },
  "di6-03-q04": {
   "id": "di6-03-q04",
@@ -4725,7 +15159,59 @@
    "Data Interpretation",
    "COUNT",
    "device:count_below"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Section",
+     "Titles",
+     "Issues",
+     "Members",
+     "Overdue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "4200",
+      "18600",
+      "1240",
+      "380"
+     ],
+     [
+      "L2",
+      "3100",
+      "9200",
+      "860",
+      "240"
+     ],
+     [
+      "L3",
+      "5600",
+      "24800",
+      "1860",
+      "512"
+     ],
+     [
+      "L4",
+      "1800",
+      "4100",
+      "420",
+      "96"
+     ],
+     [
+      "L5",
+      "2600",
+      "7300",
+      "680",
+      "168"
+     ]
+    ],
+    "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
+    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+   },
+   "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+  }
  },
  "di6-03-q05": {
   "id": "di6-03-q05",
@@ -4749,7 +15235,59 @@
    "Data Interpretation",
    "RATIO",
    "device:ratio_of_totals"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Section",
+     "Titles",
+     "Issues",
+     "Members",
+     "Overdue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "4200",
+      "18600",
+      "1240",
+      "380"
+     ],
+     [
+      "L2",
+      "3100",
+      "9200",
+      "860",
+      "240"
+     ],
+     [
+      "L3",
+      "5600",
+      "24800",
+      "1860",
+      "512"
+     ],
+     [
+      "L4",
+      "1800",
+      "4100",
+      "420",
+      "96"
+     ],
+     [
+      "L5",
+      "2600",
+      "7300",
+      "680",
+      "168"
+     ]
+    ],
+    "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
+    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+   },
+   "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+  }
  },
  "di6-03-q06": {
   "id": "di6-03-q06",
@@ -4773,7 +15311,59 @@
    "Data Interpretation",
    "PERCENT",
    "device:share_of_column"
-  ]
+  ],
+  "figures": {
+   "kind": "data-table",
+   "spec": {
+    "columns": [
+     "Section",
+     "Titles",
+     "Issues",
+     "Members",
+     "Overdue"
+    ],
+    "rows": [
+     [
+      "L1",
+      "4200",
+      "18600",
+      "1240",
+      "380"
+     ],
+     [
+      "L2",
+      "3100",
+      "9200",
+      "860",
+      "240"
+     ],
+     [
+      "L3",
+      "5600",
+      "24800",
+      "1860",
+      "512"
+     ],
+     [
+      "L4",
+      "1800",
+      "4100",
+      "420",
+      "96"
+     ],
+     [
+      "L5",
+      "2600",
+      "7300",
+      "680",
+      "168"
+     ]
+    ],
+    "alt": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue: 5 rows over the columns Titles, Issues, Members, Overdue.",
+    "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+   },
+   "caption": "Five library sections report their title count, the issues recorded in a year, the members who borrowed and the issues that went overdue."
+  }
  }
 };
 
