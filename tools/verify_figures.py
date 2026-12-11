@@ -794,7 +794,6 @@ def main() -> int:
                     "roh19-qa-01": "not scored",
                     "roh19-qa-08": "not scored",
                     "roh19-qa-05": "not scored",
-                    "jip23-qa-19": "not scored",
                     # The 2026 data questions are not the paper's own print: the
                     # response sheet omitted the common data and the tables were
                     # rebuilt from candidates' accounts of it.

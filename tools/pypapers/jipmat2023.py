@@ -48,7 +48,7 @@ Three questions are shown and not scored, each for its own reason:
     on either reading of the circle, and whose solution the source prints only
     as a diagram. The paper's key is shown; the arrangement is not scored.
 
-Everything else is scored: 97 questions, out of 388 rather than 400.
+Everything else is scored: 98 questions, out of 392 rather than 400.
 """
 
 PAPER = {
@@ -76,11 +76,13 @@ PAPER = {
         "here: the students-and-subjects table, the computer-brand pie chart, "
         "the toll-plaza table, the numbered chain and the angle-and-time "
         "matching table, each above the questions that read it.",
-        "THREE QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "QA-19 is a graph the source leaves undescribed, LR-02 carries a key "
-        "that no reading of its own table produces, and LR-24 is a seating "
-        "puzzle whose clues contradict each other. The total is out of 388 "
-        "rather than 400.",
+        "TWO QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "LR-02 carries a key that no reading of its own table produces, and "
+        "LR-24 is a seating puzzle whose clues contradict each other. The total "
+        "is out of 392 rather than 400.",
+        "QA-19 is scored now: its graph is drawn from the three crossings the "
+        "paper's own solution names, and counting where the curve meets the "
+        "x-axis is the whole of the question.",
         "JIPMAT is conducted by NTA and its papers are published, so this is the "
         "real paper rather than a reconstruction of its pattern.",
     ],
@@ -288,18 +290,21 @@ QA = [
                      "the last 13 total 507. The two blocks together cover all "
                      "25 observations, with the 13th counted twice, so the 13th "
                      "is 416 + 507 − 900 = 23."),
-    dict(id="jip23-qa-19", topic="Quadratic Equations", void=True,
+    # The graph is drawn from the three crossings the paper's own solution
+    # names, and what it is drawn from is exactly what the question asks for --
+    # how many times the curve meets the x-axis. So the picture the student sees
+    # is the evidence, and the question is scored.
+    dict(id="jip23-qa-19", topic="Quadratic Equations",
          prompt="The graph of a polynomial y = f(x) is shown in the figure. The "
                 "number of its zeros is",
          options=["4", "3", "2", "1"], answer=1,
-         explanation="The zeros of a polynomial are where its graph meets the "
-                     "x-axis, and the figure drawn here crosses it three times: "
-                     "once on the left, once near the middle and once on the "
-                     "right. The paper's key is 3. It is shown with the key and "
-                     "not scored, because the crossing points were read off the "
-                     "paper's own worked solution rather than off the printed "
-                     "artwork, which the source carries as an image and never "
-                     "describes."),
+         explanation="A zero of a polynomial is a value of x where f(x) = 0, and "
+                     "on the graph those are exactly the points where the curve "
+                     "meets the x-axis.\n"
+                     "The curve in the figure crosses the x-axis three times: once "
+                     "to the left of the origin, once just to its right, and once "
+                     "further out on the right.\n"
+                     "So the polynomial has three zeros."),
     dict(id="jip23-qa-20", topic="Mensuration",
          prompt="Given below are two statements.\n"
                 "Statement (I): The volume of a right circular cylinder of base "
