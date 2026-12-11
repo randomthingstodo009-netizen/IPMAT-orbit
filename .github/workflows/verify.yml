@@ -485,8 +485,11 @@ jobs:
       - name: LRDI topic key verification (ranking and sequences)
         run: python3 tools/lrdi_topics/verify_rank.py
 
+      - name: LRDI topic key verification (coding and decoding)
+        run: python3 tools/lrdi_topics/verify_code.py
+
       - name: LRDI topic item shape (options, vocabulary, no placeholders)
-        run: python3 tools/lrdi_topics/rel_sets.py && python3 tools/lrdi_topics/rank_sets.py
+        run: python3 tools/lrdi_topics/rel_sets.py && python3 tools/lrdi_topics/rank_sets.py && python3 tools/lrdi_topics/code_sets.py
 
       # The shelf is a generated file, so two runs of the same code must produce
       # the same bytes. They did not until a tie between Ram and Sita was broken

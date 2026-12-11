@@ -43,6 +43,12 @@ TOPICS = {
                         'aunts read in both directions, in-laws, a four-generation '
                         'line, and the pairs where only one word is defensible. '
                         'Every key is a walk over the family tree.'),
+    'Coding\u2013Decoding': ('Coding\u2013Decoding \u2014 2 sets of 25',
+                              'Two 25-question coding sets: fixed letter shifts, '
+                              'positional codes, reversals, keyboard neighbours, '
+                              'digit codes and letter-value codes, each '
+                              'established by an example and then applied. Every '
+                              'key is a real cipher run on the word.'),
     'Ranking & Sequence': ('Ranking & Sequence \u2014 2 sets of 25',
                            'Two 25-question sets on ranks and series: both-end '
                            'totals, ranks from the far end, the gap between two '
@@ -102,7 +108,8 @@ def _passage_for(label, topic, paper_title, indices):
 # what a paper is made of, used in the subtitle
 _WORK = {'Calendar': 'calendar work', 'Clock': 'clock work',
          'Arrangement': 'seating', 'Blood Relations': 'family trees',
-         'Directions': 'walks', 'Ranking & Sequence': 'ranks and series'}
+         'Directions': 'walks', 'Ranking & Sequence': 'ranks and series',
+         'Coding\u2013Decoding': 'ciphers'}
 
 
 def build_paper(spec, topic, paper_no, typed_slot):
@@ -213,6 +220,7 @@ def _arrangement_specs():
 
 def main():
     import cal_sets
+    import code_sets
     import rank_sets
     import rel_sets
 
@@ -228,7 +236,7 @@ def main():
     specs += _arrangement_specs()
     # Blood relations and directions travel in the same shape as calendar: a
     # block is (label, items) or (label, items, passage).
-    for module in (rel_sets, rank_sets):
+    for module in (rel_sets, rank_sets, code_sets):
         for spec in module.PAPERS:
             specs.append({'id': spec['id'], 'topic': spec['topic'],
                           'title': spec['title'], 'note': spec.get('note', ''),
@@ -240,7 +248,7 @@ def main():
         all_bank.update(bank)
         papers.append(paper)
 
-    assert len(all_bank) == 300, 'expected 300 questions, got %d' % len(all_bank)
+    assert len(all_bank) == 350, 'expected 350 questions, got %d' % len(all_bank)
 
     body = _render(all_bank, papers)
     OUT.write_text(body, encoding='utf-8')
