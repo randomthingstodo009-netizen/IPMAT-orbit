@@ -45,12 +45,9 @@ def load():
 # Each entry is (reason). The reason is printed by the verifier, so the list is a
 # statement about the bank rather than a place to hide a failure.
 NOT_A_TABLE = {
-    # A data sufficiency puzzle: the grid is not printed, it is what the five
-    # questions ask the candidate to build, and drawing it would answer them.
-    "ind24-mc-41": "the election grid is not printed -- building it is the "
-                   "puzzle the five questions set",
-    "ind25-sa-02": "the expedition grid is not printed -- the team numbers are "
-                   "what the questions solve for",
+    # (The Indore 2024 election set and the Indore 2025 expedition set used to
+    # sit here. The papers print a scaffold grid for both -- blank body, totals
+    # given -- so they are drawn from tools/pypapers/figures.py instead.)
     # A list of parameters ("lead time: 10 days, demand: 200 units, holding
     # cost: Rs 2 per unit per day") is not a grid: every line names a different
     # quantity with a different unit, and no two of them share a column. Drawn
