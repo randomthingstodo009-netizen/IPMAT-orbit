@@ -66,12 +66,15 @@ PAPER = {
         "The bar chart and the pie chart the paper prints as pictures are drawn "
         "here: the five cities' appeared-and-qualified counts, and the "
         "expenditure pie whose six sectors close at 360 degrees.",
-        "EIGHT QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-02 is a figure to count squares in, LR-06 and LR-13 have pictures "
-        "where LIST-I should be, LR-07 is four views of a dice, LR-18, LR-19 "
-        "and LR-22 are a mirror image, a series of figures and a water image, "
-        "and LR-24 is a set diagram whose numbers live only in the picture. "
-        "Each is printed here because it was asked, and the total is stated "
+        "FIVE QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "LR-02 is a figure to count squares in, LR-06 has pictures where LIST-I "
+        "should be, LR-18 and LR-22 are a mirror image and a water image, and "
+        "LR-19 is a series of figures. Three that used to be here are scored "
+        "now: LR-07s four views of a die are transcribed and drawn, LR-24s set "
+        "diagram is drawn with its numbers, and LR-13s LIST-II is described in "
+        "words -- two separate circles inside a third, and so on -- since that "
+        "is what its own solution does with the pictures. Each unscoreable "
+        "question is printed because it was asked, and the total is stated "
         "out of what can be scored rather than 400.",
         "JIPMAT is conducted by NTA and its papers are published, so this is "
         "the real paper rather than a reconstruction of its pattern.",
@@ -559,20 +562,40 @@ LR = [
                      "D, A, B and F — four of them — and D and A are the two "
                      "fathers. So A, B and C hold. D is wrong: F's father is A, "
                      "not D."),
-    dict(id="jip25-lr-13", topic="Venn Diagram", void=True,
-         prompt="Match the LIST-I with LIST-II\n"
-                "LIST-I (Group): A. Hospital, Nurse, Patient; B. Polygons, "
+    # The four diagrams are pictures, but the paper's own solution pairs each
+    # group with one and says what that one shows: two separate circles inside a
+    # third, three circles nested one in the next, one circle inside another with
+    # a separate circle beside them, and three circles standing apart. That is
+    # enough to describe LIST-II in words, which is the matching's whole work.
+    dict(id="jip25-lr-13", topic="Venn Diagram",
+         prompt="Match LIST-I with LIST-II.\n"
+                "LIST-I (group): A. Hospital, Nurse, Patient; B. Polygons, "
                 "Quadrilaterals, Rhombus; C. Engine, Piston, Wheel; D. Colour, "
                 "Cloth, Merchant\n"
-                "LIST-II (Venn Diagram): I to IV\n"
-                "(Every entry in LIST-II is a picture of a Venn diagram, and "
-                "this source does not describe the four diagrams. Shown for "
-                "completeness and not scored.)",
+                "LIST-II (Venn diagram), described:\n"
+                "I. Three circles, each one entirely inside the next.\n"
+                "II. One circle inside another, with a third circle beside them "
+                "and touching neither.\n"
+                "III. Two separate circles, both inside a third.\n"
+                "IV. Three circles, none touching another.",
          options=["A-I, B-III, C-II, D-IV", "A-III, B-I, C-II, D-IV",
                   "A-III, B-IV, C-I, D-II", "A-III, B-IV, C-II, D-I"], answer=2,
-         explanation="The key is option 3, but which diagram is which depends on "
-                     "four pictures that are not described here. It is here "
-                     "because it was asked, and it earns nothing."),
+         explanation="Ask of each group whether the members overlap, sit inside "
+                     "one another, or are simply unrelated.\n"
+                     "A. A nurse and a patient are different people, neither one "
+                     "the other, but both are found in a hospital: two separate "
+                     "circles inside a third. That is III.\n"
+                     "B. Every rhombus is a quadrilateral and every quadrilateral "
+                     "is a polygon -- but not the other way round, so the sets "
+                     "nest: three circles, each inside the next. That is IV.\n"
+                     "C. A piston is part of an engine, so Piston sits inside "
+                     "Engine; a wheel is a separate part, beside them. One circle "
+                     "inside another, a third beside them: that is I.\n"
+                     "D. A colour, a cloth and a merchant are three unrelated "
+                     "sorts of thing, so nothing contains or crosses anything: "
+                     "three circles apart. That is II.\n"
+                     "So A - III, B - IV, C - I, D - II."),
+
     dict(id="jip25-lr-14", topic="Directions",
          prompt="Mr. X starts walking straight towards east. After walking 75 "
                 "metres, he turns to the left and walks 25 metres straight. "

@@ -58,13 +58,15 @@ PAPER = {
         "SIX VERBAL QUESTIONS SIT ON REBUILT PASSAGES: the passages behind "
         "VA-23 to VA-25 and VA-29 to VA-31 were missing from the response "
         "sheet for the same reason and were rebuilt the same way. Each says so.",
-        "FIVE QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "FOUR QUESTIONS ARE NOT SCORED, and each says why on the question: "
         "LR-05 and LR-06 are mirror and water images whose options are "
-        "drawings, LR-17 is a triangle to count, and LR-22 asks to match four "
-        "Venn diagrams. Three that used to be here are scored now: LR-09s three "
-        "views of a die are transcribed and drawn, LR-20s set diagram is drawn "
-        "with its fifteen numbered regions, and LR-13s figures are given as the "
-        "numbers the papers own solution reads out of them. The total is stated "
+        "drawings, and LR-17 is a triangle to count. Four that used to be here "
+        "are scored now: LR-09s three views of a die are transcribed and drawn, "
+        "LR-20s set diagram is drawn with its fifteen numbered regions, LR-13s "
+        "figures are given as the numbers the papers own solution reads out of "
+        "them, and LR-22s four Venn diagrams are described in words -- two "
+        "overlapping circles inside a third, and so on -- which is all a "
+        "candidate needs to work the matching out. The total is stated "
         "out of what can be scored, not 400.",
     ],
 }
@@ -621,19 +623,41 @@ LR = [
                      "where science is done as an observatory is where astronomy "
                      "is done. B fails, because a magistrate is not to a lawyer "
                      "what a patient is to a doctor."),
-    dict(id="jip26-lr-22", topic="Venn Diagram", void=True,
-         prompt="Match the LIST-I with LIST-II\n"
-                "LIST-I (Group): A. Bus, Car, Vehicle; B. Males, Fathers, "
+    # Every entry in LIST-II is a picture, but the paper's own solution says what
+    # each picture shows -- II is "separate categories, but both can contain
+    # white", III is "separate subsets of one larger set", I is "one subset of
+    # the other, with a third group overlapping" and IV is "one subset, with a
+    # third group separate" -- so the four diagrams can be described in words.
+    # That is what a candidate has to do with them anyway.
+    dict(id="jip26-lr-22", topic="Venn Diagram",
+         prompt="Match LIST-I with LIST-II.\n"
+                "LIST-I (group): A. Bus, Car, Vehicle; B. Males, Fathers, "
                 "Doctors; C. Flowers, Cloths, White; D. Furniture, Table, Books\n"
-                "LIST-II (Venn Diagram): I to IV\n"
-                "(Every entry in LIST-II is a picture of a Venn diagram and this "
-                "source does not describe the four diagrams. Shown for "
-                "completeness and not scored.)",
+                "LIST-II (Venn diagram), described:\n"
+                "I. Two overlapping circles, all inside a third.\n"
+                "II. Two overlapping circles, neither inside the other and no "
+                "circle round them both.\n"
+                "III. Two separate circles, both inside a third.\n"
+                "IV. Two circles, one inside the other, with nothing round "
+                "them both.",
          options=["A-IV, B-III, C-II, D-I", "A-III, B-IV, C-II, D-I",
                   "A-III, B-I, C-IV, D-II", "A-III, B-I, C-II, D-IV"], answer=3,
-         explanation="The key is option 4, but which diagram is which depends on "
-                     "four pictures that are not described here. It is here "
-                     "because it was asked, and it earns nothing."),
+         explanation="Take the groups one at a time and ask what the three words "
+                     "have to do with each other.\n"
+                     "A. Bus and Car are both Vehicles, and neither is the other: "
+                     "two separate circles inside a third. That is III.\n"
+                     "B. Every father is male, so Fathers sits inside Males; a "
+                     "doctor may be male or not, so Doctors crosses Males and is "
+                     "not inside anything else: two overlapping circles, all "
+                     "within a third. That is I.\n"
+                     "C. Flowers and cloths are separate sorts of thing, but both "
+                     "can be white, so a third circle for white crosses both, and "
+                     "there is no larger set containing them: that is II.\n"
+                     "D. A table is furniture, so Table sits inside Furniture; "
+                     "books are neither, and are not a kind of furniture: two "
+                     "circles, one inside the other, nothing else. That is IV.\n"
+                     "So A - III, B - I, C - II, D - IV."),
+
     dict(id="jip26-lr-23", topic="Blood Relations",
          prompt="All the six members of a family A, B, C, D, E and F are "
                 "travelling together. B is son of C but C is not mother of B. A "
