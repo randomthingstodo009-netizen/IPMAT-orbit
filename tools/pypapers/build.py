@@ -257,6 +257,7 @@ def main():
     existing_papers = {p["id"] for p in payload["papers"]}
 
     new_papers, new_items, problems = [], [], []
+    replaced_at = {}
     for name in args.papers:
         mod = __import__(f"pypapers.{name}", fromlist=["PAPER"])
         spec = mod.PAPER
@@ -265,11 +266,16 @@ def main():
                 problems.append(f"{spec['id']}: paper already exists (pass --replace to rewrite it)")
                 continue
             old = next(p for p in payload["papers"] if p["id"] == spec["id"])
+            # Remember the slot: a rewritten paper belongs where it was, not
+            # appended to the end of the shelf. Appending it reorders the mock
+            # shelf and the "29 papers" table on the mock-tests page.
+            old_at = payload["papers"].index(old)
             for sec in old["sections"]:
                 for qid in sec["questionIds"]:
                     bank.pop(qid, None)
                     existing_ids.discard(qid)
             payload["papers"].remove(old)
+            replaced_at[spec["id"]] = old_at
             existing_papers.discard(spec["id"])
 
         items = []
@@ -305,7 +311,14 @@ def main():
 
     for it in new_items:
         bank[it["id"]] = it
-    payload["papers"].extend(new_papers)
+    # A rewritten paper goes back into the slot it held. New papers are
+    # appended, which is what "add this paper" means.
+    for rec in new_papers:
+        at = replaced_at.get(rec["id"])
+        if at is None:
+            payload["papers"].append(rec)
+        else:
+            payload["papers"].insert(min(at, len(payload["papers"])), rec)
 
     # The mock library used to say, in one sentence, that nothing in it was an
     # official paper. That is no longer true: the eight Indore papers are the

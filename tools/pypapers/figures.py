@@ -340,6 +340,63 @@ def answer_check():
 
 
 # --------------------------------------------------------------------------- #
+# IPMAT Indore 2024 and 2025: the two data sets the paper prints as a grid
+# --------------------------------------------------------------------------- #
+#
+# Both of these are printed on the page as a TABLE, not as prose: the 2024 paper
+# sets the election grid with the party totals down the side, the constituency
+# totals and the Winner line across the foot, and every cell of the body blank --
+# filling the body in IS the set of five questions. The 2025 paper prints the
+# team grid the same way, with the totals row and the cells the stem gives
+# already filled.
+#
+# So the figure below is the paper's own page, cell for cell: the scaffold it
+# prints and nothing more. The solved grid is deliberately NOT drawn -- it is the
+# answer to the set, and a student who is shown it has been handed five marks.
+# What the scaffold does give is the shape of the problem: five columns, three
+# parties, which totals are known, and which cells are already fixed.
+#
+# Every number here is one the stem states, so nothing is invented.
+
+ELECTION_2024_SPEC = {
+    "columns": ["Party", "S1", "S2", "S3", "S4", "S5", "Total"],
+    "rows": [
+        ["A", "", "", "", "", "", 49],
+        ["B", "", "", "", "", "", 35],
+        ["C", "", "", "", "", "", 16],
+        ["Total", 20, 20, 20, 20, 20, 100],
+        ["Winner", "", "", "", "", "", ""],
+    ],
+    "alt": ("The election grid as the paper prints it: five constituencies S1 to "
+            "S5 of 20 voters each, three parties A, B and C, with the totals "
+            "given -- A 49, B 35, C 16, and 20 voters in every constituency -- and "
+            "the body of the table blank for the candidate to fill in."),
+    "caption": ("The paper's own totals laid out as the grid the five questions "
+                "are read against. Every figure in it is stated in the question; "
+                "the body is left blank because filling it in is the question."),
+}
+
+TEAMS_2025_SPEC = {
+    "columns": ["Team", "Biologists", "Geologists", "Explorers", "Total"],
+    "rows": [
+        ["A", "", 6, "", 15],
+        ["B", "", "", "", 15],
+        ["C", 6, "", "", 15],
+        ["D", 6, "", "", 15],
+        ["E", "", "", "", 15],
+        ["Total", 25, 25, 25, 75],
+    ],
+    "alt": ("The team grid as the paper prints it: teams A to E of 15 members "
+            "each, in biologists, geologists and explorers, with C and D given 6 "
+            "biologists, A given 6 geologists, and the totals row given as 25, 25, "
+            "25 and 75; the other cells are blank for the candidate to fill in."),
+    "caption": ("The paper's own figures laid out as the grid the three questions "
+                "are read against. The cells the question fixes are filled in; the "
+                "rest are left blank because deducing them is the question."),
+}
+
+
+# --------------------------------------------------------------------------- #
 # JIPMAT 2023
 # --------------------------------------------------------------------------- #
 
@@ -821,6 +878,13 @@ FIGURES_2024["jip24-lr-05"] = _table(SERIES_MATCH_SPEC)
 FIGURES_2024["jip24-va-29"] = _table(POS_MATCH_SPEC)
 FIGURES_2024["jip24-va-31"] = _table(TENSE_MATCH_SPEC)
 FIGURES_2024["jip24-va-33"] = _table(IDIOM_MATCH_SPEC)
+
+# The two Indore data sets, printed as the grids the paper prints.
+for _qid in ("ind24-mc-41", "ind24-mc-42", "ind24-mc-43", "ind24-mc-44",
+             "ind24-mc-45"):
+    FIGURES_2024[_qid] = _table(ELECTION_2024_SPEC)
+for _qid in ("ind25-sa-02", "ind25-sa-08", "ind25-sa-12"):
+    FIGURES_2024[_qid] = _table(TEAMS_2025_SPEC)
 
 
 def answer_check_2024():

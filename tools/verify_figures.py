@@ -614,16 +614,24 @@ def main() -> int:
             # other sentence. Counting single cells flagged the wafer caselet for
             # a 120 in its *second* table, which is a different exhibit.
             rows_printed = []
+            lines = passage.splitlines()
             for f in figs:
                 if f["kind"] != "data-table":
                     continue
                 spec = f["spec"]
                 for row in spec["rows"]:
                     cells = [str(c) for c in row[1:] if str(c).strip()]
-                    if len(cells) >= 2 and all(
-                            re.search(r"(^|[^\d.])" + re.escape(c) + r"([^\d]|$)", passage)
-                            for c in cells):
-                        rows_printed.append(" | ".join(cells))
+                    if len(cells) < 2:
+                        continue
+                    # One line, not the passage as a whole. A row of two small
+                    # numbers ("6 | 15") is otherwise "found" in any caselet that
+                    # mentions a six and a fifteen in different sentences, which
+                    # is not a reprint of the grid.
+                    for line in lines:
+                        if all(re.search(r"(^|[^\d.])" + re.escape(c) + r"([^\d]|$)", line)
+                               for c in cells):
+                            rows_printed.append(" | ".join(cells))
+                            break
             listed = rows_printed
             check(not listed,
                   f"{qid}: no row of the drawn table is also printed as text",
