@@ -757,10 +757,14 @@ def sa_seat_apart(p):
     to be found before any arithmetic starts, and the obvious method -- count
     everything and subtract the block -- is wrong for k >= 3.
     """
-    # Six rows for five papers: index by the paper offset so two papers never
-    # land on the same (n, k) pair and trip the bank's duplicate gate.
-    rows = [(6, 2), (7, 3), (8, 3), (5, 3), (7, 2), (6, 3)]
-    n, k = rows[p % len(rows)]   # callers pass paper * 2 + 1
+    # Distinct (n, k) pairs, so no two papers trip the bank's duplicate gate.
+    rows = [(6, 2), (7, 3), (8, 3), (5, 3), (7, 2), (6, 3), (9, 4)]
+    # An explicit map. These rows were read by `p % 6` and callers pass
+    # paper * 2 + 1, so paper 6 -- whose call is 13 -- landed on exactly the row
+    # paper 3 used. Appending a seventh row does not fix that on its own:
+    # 13 mod 7 is still a row someone else already prints. The three shipped
+    # mocks keep rows 3, 5 and 1; paper 6 takes row 6.
+    n, k = rows[{3: 3, 5: 5, 7: 1, 13: 6}.get(p, p % len(rows))]
     key = math.comb(n - k + 1, k) * math.factorial(k) * math.factorial(n - k)
     naive = math.factorial(n) - math.factorial(k) * math.factorial(n - k + 1)
     return _item(
@@ -912,6 +916,18 @@ FLOOR_GRIDS = [
                   "Chetan lives immediately above Aarav."),
         "tests": (("adj", 1, 4), ("on", 0, 1), ("two", 3, 4), ("adj", 2, 0)),
     },
+    # A sixth grid, appended. Five grids and (paper - 1) wrapped paper 6 back
+    # onto the first, reprinting paper 1's three-floor question. The clues state
+    # exactly the tests below: Olga on top, Seema on 3, Naveen immediately above
+    # Priti -- and those three pin one grid out of 120, checked by
+    # _orderings_satisfying in the module-level assertion.
+    {
+        "people": ("Naveen", "Olga", "Priti", "Rahul", "Seema"),
+        "floors": (2, 5, 1, 4, 3),
+        "clues": ("Olga lives on the top floor. Seema lives on floor 3. Naveen "
+                  "lives immediately above Priti."),
+        "tests": (("on", 1, 5), ("on", 4, 3), ("adj", 0, 2)),
+    },
 ]
 
 
@@ -949,7 +965,9 @@ for _g in FLOOR_GRIDS:
 
 def sa_arrangement(p):
     """Three short answers on one floor grid, as the 2026 paper printed them."""
-    grid = FLOOR_GRIDS[p % len(FLOOR_GRIDS)]
+    # An explicit map, so the five grids that shipped keep their papers and
+    # the fourth paper takes the sixth. A modulo alone sent paper 6 to grid 0.
+    grid = FLOOR_GRIDS[{0: 0, 1: 1, 2: 2, 5: 5}.get(p, p % len(FLOOR_GRIDS))]
     people = grid["people"]
     floors = {person: floor for person, floor in zip(people, grid["floors"])}
     assert _orderings_satisfying(grid) == [grid["floors"]], grid["people"]

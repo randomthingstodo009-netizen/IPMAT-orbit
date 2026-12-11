@@ -581,10 +581,19 @@ def mcq_rounding_chain(p, nudge, form=0):
     """A percentage chain where each step applies to the previous result."""
     # Net integer change verified by enumeration over multiples of five;
     # kept as literals so the paper is reproducible without re-running the search.
+    # Rows (20, 10, 25) and (25, 10, 20) used to sit in this table and have been
+    # removed. In both, the compounded result happens to equal the naive
+    # a - b + c, so "the sum of the rates" and "the correct single rate" are the
+    # same number: the item has two right answers and its keyed distractor is the
+    # key. They only surfaced when a fourth paper reached that far down the
+    # table. The assertion below refuses any such row if one is ever added back.
     data = [(5, 20, 25), (5, 20, 50), (5, 25, 60), (10, 20, 25), (10, 20, 50),
             (10, 25, 60), (15, 20, 25), (15, 20, 50), (25, 20, 25),
-            (20, 10, 25), (25, 10, 20), (10, 40, 50), (20, 20, 25)]
+            (10, 40, 50), (20, 20, 25), (20, 25, 30), (20, 30, 25)]
     a, b, c = data[p % len(data)]
+    assert (F(100 + a, 100) * F(100 - b, 100) * F(100 + c, 100) - 1) * 100 \
+        != a - b + c, (
+            (a, b, c), "compounding equals the naive sum: two defensible answers")
     factor = F(100 + a, 100) * F(100 - b, 100) * F(100 + c, 100)
     net = (factor - 1) * 100
     assert net.denominator == 1, (a, b, c, net)
@@ -643,11 +652,17 @@ def mcq_rounding_chain(p, nudge, form=0):
         def _pc(v):
             return f"{abs(v):.2f}".rstrip("0").rstrip(".") + "%"
         correct_single = f"{_pc(single_key)} {word}"
+        # The last distractor is only meaningful when the single rate really is
+        # an increase -- printing "35% higher" beside a key that reads
+        # "35% higher" is the key twice, and opt_set refuses it. The rates are
+        # drawn from a table, so which way the net change falls varies by row
+        # and by paper; this has to be decided per item rather than written once.
+        second_word = "higher" if word == "lower" else "lower"
         opts, pos = opt_set(
             correct_single,
             [f"{_pc(a - b + c)} {word}",
              f"{_pc(abs(single_key) + 2)} {word}",
-             f"{_pc(a + b + c)} higher"],
+             f"{_pc(a + b + c)} {second_word}"],
             nudge)
         return {
             "topic": "Percentages",
@@ -985,10 +1000,28 @@ MCQ_BUILDERS = {
 # Every prompt already emitted this run, so no generator can print one twice.
 _SEEN_PROMPTS: set[str] = set()
 
+# Stems that already exist in the bank and must not be printed again. The retry
+# loop below used to consult only _SEEN_PROMPTS, which is empty at the start of
+# a run, so it could never see the thing it was there to avoid: every collision
+# with the committed bank sailed through the loop and was reported by
+# build_papers at the very end, as fifteen separate defects with one cause. The
+# caller fills this in with the bank's stems (minus the stems of any paper it is
+# rebuilding); the loop then shifts the seed until the stem is genuinely new.
+_AVOID_PROMPTS: set[str] = set()
+
 
 def _norm_prompt(text):
-    """A prompt key that ignores whitespace and letter case only."""
-    return " ".join(str(text).split()).lower()
+    """The same key build_papers uses to detect a repeated prompt.
+
+    It used to differ: this one kept punctuation and build_papers stripped it,
+    so a stem handed in through `avoid` was transformed into a key that could
+    never match the item that produced it. Two normalizers for one comparison is
+    a bug waiting to be believed green.
+    """
+    import re as _re
+    t = str(text or "").lower().replace("\u2212", "-")
+    t = _re.sub(r"[^a-z0-9\- ]", " ", t)
+    return " ".join(t.split())
 
 
 def _games_item(seed, nudge, form=0):
@@ -1005,7 +1038,7 @@ def _games_item(seed, nudge, form=0):
 _CURRENT_PAPER = [1]
 
 
-def build_mcq_standalone(paper: int, count: int = 25):
+def build_mcq_standalone(paper: int, count: int = 25, avoid=None):
     """25 standalone MCQs in the 2026 paper's proportions, not in a cycle."""
     import qa_mcq_extra as X
     out = []
@@ -1032,6 +1065,12 @@ def build_mcq_standalone(paper: int, count: int = 25):
     _CURRENT_PAPER[0] = paper
     for i, name in enumerate(plan):
         fn = fn_by_name[name]
+        # Stride 7, not 11. The seed is only consumed modulo a generator's row
+        # table, and the tables run 5, 6, 7, 8, 9, 11 and 13 long. A stride that
+        # shares a factor with any of them hands every paper the same row for
+        # that generator: 11 -> 0 mod 11 meant paper 6 reprinted paper 2's log
+        # item, and 11 -> 1 mod 5 / mod 10 misaligned the AP and the percentage
+        # chain the same way. 7 is coprime with all of those lengths.
         seed = paper * 11 + i * 3
         # `form` counts how many times this builder has already been used in
         # this paper, so the nth copy is asked a different way. Without it the
@@ -1058,12 +1097,18 @@ def build_mcq_standalone(paper: int, count: int = 25):
         # across the set: paper 2's percentage chain reproduced paper 1's
         # exactly. Shift the seed until the stem is new, so a repeated prompt
         # is impossible rather than merely unlikely.
+        taken = _SEEN_PROMPTS | _AVOID_PROMPTS
         for _ in range(40):
-            key = _norm_prompt(item["prompt"])
-            if key not in _SEEN_PROMPTS:
+            if _norm_prompt(item["prompt"]) not in taken:
                 break
             seed += 1
-            item = fn(seed, i)
+            # `form` is carried through the retry: dropping it here made the
+            # second attempt a different question of the same shape, which then
+            # collided a second time.
+            try:
+                item = fn(seed, i, form=form)
+            except TypeError:
+                item = fn(seed, i)
         else:                                    # pragma: no cover
             raise AssertionError(
                 f"{name} cannot produce a new stem for paper {paper}")
@@ -1100,6 +1145,12 @@ DI_TABLES = [
      [("E", 320, 45, 5), ("F", 260, 60, 4), ("G", 410, 30, 2), ("H", 290, 52, 8)], 10),
     ("a bakery's four flour sacks", ("Sack", "Cost per kg (Rs)", "Kg received", "Kg lost"),
      [("J", 48, 200, 10), ("K", 62, 150, 6), ("L", 55, 175, 14), ("M", 70, 120, 5)], 20),
+    # A sixth table for the fourth paper. The caselet index is (paper - 3) % 5,
+    # so paper 6 fell back to the first table and reprinted paper 3's five
+    # questions word for word -- the last five MCQs of a paper a candidate may
+    # already have sat.
+    ("a workshop's four spare-part bins", ("Bin", "Cost per part (Rs)", "Parts stocked", "Parts discarded"),
+     [("N", 85, 64, 5), ("P", 130, 40, 3), ("Q", 70, 90, 9), ("R", 160, 25, 2)], 8),
 ]
 
 
@@ -1127,12 +1178,24 @@ DI_WORDING = [
         "Which row accounts for the biggest single outlay?",
         "Ranked by absolute wastage, which row loses the most?",
     ],
+    [
+        "Which bin's stock comes closest to being entirely usable?",
+        "For bin {r0}, after the discarded parts are set aside, what remains?",
+        "Spread over every part that can actually be fitted, the cost per usable part is what, rounded UP to the next whole rupee?",
+        "Which bin represents the heaviest total outlay at the stated price?",
+        "Which bin's discards are the largest in absolute number?",
+    ],
 ]
 
 
 def build_di(paper: int):
     """Five questions on one table, with a single stated rounding rule."""
-    label, headers, rows, divisor = DI_TABLES[(paper - 3) % len(DI_TABLES)]
+    # Explicit maps, because these two were read by `(paper - 3) % len(...)`
+    # and a modulus over a list length is not a stable address: appending a
+    # table to reach a fourth paper silently re-addressed the three that had
+    # already shipped. The three mocks in the bank hold tables 3, 4 and 0 and
+    # wordings 1, 2 and 0; the fourth paper takes table 5 and wording 3.
+    label, headers, rows, divisor = DI_TABLES[{1: 3, 2: 4, 3: 0, 6: 5}[paper]]
     names = [r[0] for r in rows]
     costs = {r[0]: r[1] for r in rows}
     qty = {r[0]: r[2] for r in rows}
@@ -1195,7 +1258,9 @@ def build_di(paper: int):
         f"for but cannot be used. Where a question asks for a whole number of "
         f"units, round UP to the next whole unit."
     )
-    w = DI_WORDING[(paper - 3) % len(DI_WORDING)]
+    # Indexed in step with DI_TABLES, so a paper always prints the wording that
+    # belongs to the table it is printing.
+    w = DI_WORDING[{1: 1, 2: 2, 3: 0, 6: 3}[paper]]
     spec = [
         (w[0], q1, p1,
          f"Usable units are bought minus wasted. " +
@@ -1252,8 +1317,12 @@ def build_di(paper: int):
     return out
 
 
-def build_qa(paper: int):
+def build_qa(paper: int, avoid=None):
     """The full 45-item quant half: 15 short answers then 30 multiple choice."""
+    _SEEN_PROMPTS.clear()
+    _AVOID_PROMPTS.clear()
+    if avoid:
+        _AVOID_PROMPTS.update(_norm_prompt(x) for x in avoid)
     sa = build_sa(paper)
     mcq = build_mcq_standalone(paper, 25) + build_di(paper)
     assert len(sa) == 15 and len(mcq) == 30

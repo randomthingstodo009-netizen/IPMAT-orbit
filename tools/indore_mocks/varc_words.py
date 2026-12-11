@@ -414,8 +414,17 @@ EXTRA_COMPLETION = {
 }
 
 
+# Set D's phrasal verbs and idioms live in varc_set_d.py, where the rest of that
+# set is written, rather than being split across two files.
+def _set_d():
+    import varc_set_d as D
+    return D.PHRASAL_D, D.IDIOMS_D, D.FILLER_D
+
+
 def blocks(paper: str):
     """(phrasal verbs, idioms, extra completion) for one paper."""
+    if paper == "D":
+        return _set_d()
     assert paper in PHRASAL, paper
     return PHRASAL[paper], IDIOMS[paper], EXTRA_COMPLETION[paper]
 

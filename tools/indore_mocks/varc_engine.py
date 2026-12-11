@@ -1178,6 +1178,18 @@ JUMBLES = [
 # assembly
 # --------------------------------------------------------------------------- #
 
+def _set_d_paper(paper: int) -> bool:
+    """Is this build number the paper that uses written set D?
+
+    Builders are called with the *build* number -- 3, 4, 5 for the three shipped
+    mocks, 6 for the fourth -- while the written sets are lettered A-D. Build 6
+    is set D. Putting the mapping in one function stops the two numbering schemes
+    being confused, which would silently give paper 6 a transcript that is
+    already printed in paper 4.
+    """
+    return paper == 6
+
+
 def _set_for(paper: int):
     """Which written verbal set a paper uses, plus the 2026 block split.
 
@@ -1196,6 +1208,14 @@ def _set_for(paper: int):
         return (B.RC_B + RCX.extra_rc(2), B.VOCAB_B, B.ERROR_B,
                 B.COMPLETION_B, B.MULTI_B, B.JUMBLES_B,
                 W.PHRASAL["B"], W.IDIOMS["B"], W.EXTRA_COMPLETION["B"])
+    if _set_d_paper(paper):
+        import varc_set_d as D
+        # Set D has no separate extra-RC block: its twelve reading questions are
+        # two passages of six written whole, which is what the paper prints.
+        # `vocab` is the slot the single-blank filler is drawn from; set D's
+        # seventh sentence-completion item travels there.
+        return (D.RC_D, [D.FILLER_D], D.ERROR_D, D.COMPLETION_D, D.MULTI_D,
+                D.JUMBLES_D, D.PHRASAL_D, D.IDIOMS_D, [])
     if paper == 3:
         import varc_set_c as C
         return (C.RC_C + RCX.extra_rc(3), C.VOCAB_C, C.ERROR_C,
@@ -1204,6 +1224,24 @@ def _set_for(paper: int):
     return (RC_QUESTIONS + RCX.extra_rc(1), VOCAB, ERROR_ITEMS,
             COMPLETION_ITEMS, MULTI_BLANK, JUMBLES,
             W.PHRASAL["A"], W.IDIOMS["A"], W.EXTRA_COMPLETION["A"])
+
+
+def _conversation_for(paper: int):
+    """The six-question transcript block for one paper.
+
+    Papers 3, 4 and 5 use the three transcripts in varc_conversation.py; the
+    fourth paper has its own in set D, so the block cannot repeat a transcript a
+    candidate has already seen.
+    """
+    if _set_d_paper(paper):
+        import varc_set_d as D
+        # Every conversation item carries the shared transcript, the way the
+        # three written blocks in varc_conversation.py do; without it the six
+        # questions print with nothing to read.
+        return [dict(q, passage=D.CONVERSATION_D)
+                for q in D.CONVERSATION_QUESTIONS_D]
+    import varc_conversation as CONV
+    return CONV.conversation_nodes(paper)[1]
 
 
 def _difficulty(spec, kind):
@@ -1364,7 +1402,7 @@ def build_varc(paper: int) -> list[dict]:
     # consecutive years, and the RC block takes the six questions instead,
     # which is why the block split read 18/5/5/5/6/3/3 rather than the paper's.
     import varc_conversation as CONV
-    for pos, spec in enumerate(CONV.conversation_nodes(paper)[1]):
+    for pos, spec in enumerate(_conversation_for(paper)):
         add("conversation", dict(spec, _pos=pos))
 
     assert len(items) == 45, len(items)

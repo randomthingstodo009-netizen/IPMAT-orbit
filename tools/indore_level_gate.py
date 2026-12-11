@@ -35,7 +35,8 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
-MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07")
+MOCKS = ("indore-exam-05", "indore-exam-06", "indore-exam-07",
+         "indore-exam-08")
 
 # (min hard, max hard, min easy, max easy)
 BANDS = {
