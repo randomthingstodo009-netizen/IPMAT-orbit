@@ -9235,6 +9235,1184 @@
   "answer": 1,
   "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
   "block": 6
+ },
+ "mtx-01-q01": {
+  "id": "mtx-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of teacher?",
+  "answerText": "Devika",
+  "explanation": "The clues place teacher with Devika. Working the grid through: Devika is the teacher and comes from Chennai. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Chetan",
+   "Devika",
+   "Asha",
+   "Bhavna"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q02": {
+  "id": "mtx-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Asha come from?",
+  "answerText": "Delhi",
+  "explanation": "Asha comes from Delhi. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Chennai",
+   "Delhi",
+   "Mumbai",
+   "Kolkata"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q03": {
+  "id": "mtx-01-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Bhavna's profession?",
+  "answerText": "engineer",
+  "explanation": "Bhavna is the engineer. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "engineer",
+   "doctor",
+   "lawyer",
+   "teacher"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q04": {
+  "id": "mtx-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Devika?",
+  "answerText": "Chennai and teacher",
+  "explanation": "Devika comes from Chennai and is the teacher, so the pair is Chennai and teacher. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Delhi and doctor",
+   "Mumbai and engineer",
+   "Kolkata and lawyer",
+   "Chennai and teacher"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q05": {
+  "id": "mtx-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Delhi?",
+  "answerText": "Asha",
+  "explanation": "The clues place the person from Delhi as Asha. Working the grid through: Asha is the person from Delhi, and is the doctor. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Asha",
+   "Bhavna",
+   "Chetan",
+   "Devika"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Asha, Bhavna, Chetan and Devika \u2014 each live in a different one of Delhi, Mumbai, Kolkata and Chennai, and each follow a different one of doctor, engineer, lawyer and teacher.\nThe doctor comes from Delhi.\nThe engineer comes from Mumbai.\nChetan comes from either Kolkata or Mumbai.\nChetan is either the lawyer or the doctor.\nAsha does not come from Mumbai.\nDevika comes from either Chennai or Kolkata.",
+  "block": 1
+ },
+ "mtx-01-q06": {
+  "id": "mtx-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  4    6    8    10    |  28\n  3    5    ?   9     |  24\n  5    7    9    11    |  32\n  2    4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "7",
+  "explanation": "The row has a total of 24. The other cells in that row add up to 17, so the blank is 24 - 17 = 7. The column total checks it: column 3 already holds 8, 9, 6, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "7",
+   "14",
+   "10",
+   "6"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q07": {
+  "id": "mtx-01-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  32\n  ?   4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "2",
+  "explanation": "The row has a total of 20. The other cells in that row add up to 18, so the blank is 20 - 18 = 2. The column total checks it: column 1 already holds 4, 3, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q08": {
+  "id": "mtx-01-q08",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 3 has worn off. What was it?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  ?\n  2    4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "32",
+  "explanation": "Row 3 holds 5, 7, 9, 11, which add up to 32. The grand total of 104 minus the other three rows gives the same 32, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q09": {
+  "id": "mtx-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 2 has worn off. What was it?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  32\n  2    4    6    8     |  20\n  --------------------+\n    14      ?     30      38    |  104",
+  "answerText": "22",
+  "explanation": "Column 2 holds 6, 5, 7, 4, which add up to 22. The grand total of 104 minus the other columns leaves the same 22.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "22",
+   "28",
+   "18",
+   "16"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q10": {
+  "id": "mtx-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 1, column 4?\n\n  4    6    8    10    |  28\n  3    5    7    9     |  24\n  5    7    9    11    |  32\n  2    4    6    8     |  20\n  --------------------+\n    14      22      30      38    |  104",
+  "answerText": "10",
+  "explanation": "Row 1, column 4 holds 10. The cell to its right holds 4 and the cell below holds 9, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "10",
+   "9",
+   "18",
+   "8"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+  "block": 2
+ },
+ "mtx-01-q11": {
+  "id": "mtx-01-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of pilot?",
+  "answerText": "Ira",
+  "explanation": "The clues place pilot with Ira. Working the grid through: Ira is the pilot and comes from Pune. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Ira",
+   "Farhan",
+   "Gauri",
+   "Hemant"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q12": {
+  "id": "mtx-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Farhan come from?",
+  "answerText": "Jaipur",
+  "explanation": "Farhan comes from Jaipur. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Jaipur",
+   "Pune",
+   "Lucknow",
+   "Bhopal"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q13": {
+  "id": "mtx-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Gauri's profession?",
+  "answerText": "architect",
+  "explanation": "Gauri is the architect. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "pilot",
+   "chef",
+   "journalist",
+   "architect"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q14": {
+  "id": "mtx-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Ira?",
+  "answerText": "Pune and pilot",
+  "explanation": "Ira comes from Pune and is the pilot, so the pair is Pune and pilot. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Jaipur and chef",
+   "Lucknow and architect",
+   "Bhopal and journalist",
+   "Pune and pilot"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q15": {
+  "id": "mtx-01-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Jaipur?",
+  "answerText": "Farhan",
+  "explanation": "The clues place the person from Jaipur as Farhan. Working the grid through: Farhan is the person from Jaipur, and is the chef. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g1"
+  ],
+  "options": [
+   "Hemant",
+   "Ira",
+   "Farhan",
+   "Gauri"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Farhan, Gauri, Hemant and Ira \u2014 each live in a different one of Pune, Jaipur, Lucknow and Bhopal, and each follow a different one of pilot, chef, architect and journalist.\nThe chef comes from Jaipur.\nThe architect comes from Lucknow.\nHemant comes from either Bhopal or Lucknow.\nHemant is either the journalist or the chef.\nFarhan does not come from Pune.\nGauri comes from either Lucknow or Bhopal.",
+  "block": 3
+ },
+ "mtx-01-q16": {
+  "id": "mtx-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  6    ?   8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "7",
+  "explanation": "The row has a total of 30. The other cells in that row add up to 23, so the blank is 30 - 23 = 7. The column total checks it: column 2 already holds 6, 8, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "8",
+   "7",
+   "13"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q17": {
+  "id": "mtx-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    ?    |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "6",
+  "explanation": "The row has a total of 30. The other cells in that row add up to 24, so the blank is 30 - 24 = 6. The column total checks it: column 4 already holds 9, 8, 7, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "4",
+   "6",
+   "5",
+   "7"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q18": {
+  "id": "mtx-01-q18",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 3 has worn off. What was it?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      ?     30    |  108",
+  "answerText": "28",
+  "explanation": "Column 3 holds 8, 7, 7, 6, which add up to 28. The grand total of 108 minus the other columns leaves the same 28.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q19": {
+  "id": "mtx-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 4 has worn off. What was it?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  ?\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "22",
+  "explanation": "Row 4 holds 4, 5, 6, 7, which add up to 22. The grand total of 108 minus the other three rows gives the same 22, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "22",
+   "26",
+   "15",
+   "18"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q20": {
+  "id": "mtx-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 3, column 1?\n\n  6    7    8    9     |  30\n  5    6    7    8     |  26\n  9    8    7    6     |  30\n  4    5    6    7     |  22\n  --------------------+\n    24      26      28      30    |  108",
+  "answerText": "9",
+  "explanation": "Row 3, column 1 holds 9. The cell to its right holds 8 and the cell below holds 4, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8",
+   "4",
+   "6",
+   "9"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 20: a second table, with a column total missing.",
+  "block": 4
+ },
+ "mtx-01-q21": {
+  "id": "mtx-01-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    ?   5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "4",
+  "explanation": "The row has a total of 14. The other cells in that row add up to 10, so the blank is 14 - 10 = 4. The column total checks it: column 3 already holds 3, 2, 1, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "3",
+   "4",
+   "8",
+   "6"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q22": {
+  "id": "mtx-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 2 has worn off. What was it?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  ?\n  2    3    4    5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "10",
+  "explanation": "Row 2 holds 4, 3, 2, 1, which add up to 10. The grand total of 44 minus the other three rows gives the same 10, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "6",
+   "10",
+   "14"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q23": {
+  "id": "mtx-01-q23",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 4 has worn off. What was it?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    4    5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      ?   |  44",
+  "answerText": "14",
+  "explanation": "Column 4 holds 4, 1, 5, 4, which add up to 14. The grand total of 44 minus the other columns leaves the same 14.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q24": {
+  "id": "mtx-01-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 2, column 2?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    4    5     |  14\n  3    2    1    4     |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "3",
+  "explanation": "Row 2, column 2 holds 3. The cell to its right holds 2 and the cell below holds 3, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-01-q25": {
+  "id": "mtx-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  1    2    3    4     |  10\n  4    3    2    1     |  10\n  2    3    4    5     |  14\n  3    2    1    ?    |  10\n  --------------------+\n    10      10      10      14    |  44",
+  "answerText": "4",
+  "explanation": "The row has a total of 10. The other cells in that row add up to 6, so the blank is 10 - 6 = 4. The column total checks it: column 4 already holds 4, 1, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "7",
+   "4",
+   "6",
+   "3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: a short table on small numbers.",
+  "block": 5
+ },
+ "mtx-02-q01": {
+  "id": "mtx-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of painter?",
+  "answerText": "Manav",
+  "explanation": "The clues place painter with Manav. Working the grid through: Manav is the painter and comes from Nagpur. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Lata",
+   "Manav",
+   "Jaya",
+   "Kabir"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q02": {
+  "id": "mtx-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Jaya come from?",
+  "answerText": "Patna",
+  "explanation": "Jaya comes from Patna. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Nagpur",
+   "Kochi",
+   "Patna",
+   "Surat"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q03": {
+  "id": "mtx-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Kabir's profession?",
+  "answerText": "lecturer",
+  "explanation": "Kabir is the lecturer. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "painter",
+   "clerk",
+   "lecturer",
+   "surgeon"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q04": {
+  "id": "mtx-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Manav?",
+  "answerText": "Nagpur and painter",
+  "explanation": "Manav comes from Nagpur and is the painter, so the pair is Nagpur and painter. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Surat and surgeon",
+   "Patna and clerk",
+   "Kochi and lecturer",
+   "Nagpur and painter"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q05": {
+  "id": "mtx-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Patna?",
+  "answerText": "Jaya",
+  "explanation": "The clues place the person from Patna as Jaya. Working the grid through: Jaya is the person from Patna, and is the clerk. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Jaya",
+   "Kabir",
+   "Lata",
+   "Manav"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Jaya, Kabir, Lata and Manav \u2014 each live in a different one of Surat, Nagpur, Patna and Kochi, and each follow a different one of surgeon, painter, clerk and lecturer.\nThe clerk comes from Patna.\nThe lecturer comes from Kochi.\nLata comes from either Surat or Kochi.\nLata is either the surgeon or the clerk.\nJaya does not come from Nagpur.\nKabir comes from either Kochi or Surat.",
+  "block": 1
+ },
+ "mtx-02-q06": {
+  "id": "mtx-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  20\n  6    ?   2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "4",
+  "explanation": "The row has a total of 20. The other cells in that row add up to 16, so the blank is 20 - 16 = 4. The column total checks it: column 2 already holds 5, 6, 7, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q07": {
+  "id": "mtx-02-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  ?   5    3    1     |  16\n  8    6    4    2     |  20\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "7",
+  "explanation": "The row has a total of 16. The other cells in that row add up to 9, so the blank is 16 - 9 = 7. The column total checks it: column 1 already holds 8, 6, 9, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "14",
+   "6",
+   "7"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q08": {
+  "id": "mtx-02-q08",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 2 has worn off. What was it?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  ?\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "20",
+  "explanation": "Row 2 holds 8, 6, 4, 2, which add up to 20. The grand total of 80 minus the other three rows gives the same 20, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q09": {
+  "id": "mtx-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 4 has worn off. What was it?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  20\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      ?   |  80",
+  "answerText": "14",
+  "explanation": "Column 4 holds 1, 2, 8, 3, which add up to 14. The grand total of 80 minus the other columns leaves the same 14.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "15",
+   "11",
+   "13",
+   "14"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q10": {
+  "id": "mtx-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 4, column 3?\n\n  7    5    3    1     |  16\n  8    6    4    2     |  20\n  6    4    2    8     |  20\n  9    7    5    3     |  24\n  --------------------+\n    30      22      14      14    |  80",
+  "answerText": "5",
+  "explanation": "Row 4, column 3 holds 5. The cell to its right holds 3 and the cell below holds 3, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "4",
+   "5",
+   "3",
+   "7"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+  "block": 2
+ },
+ "mtx-02-q11": {
+  "id": "mtx-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person follows the profession of singer?",
+  "answerText": "Rahul",
+  "explanation": "The clues place singer with Rahul. Working the grid through: Rahul is the singer and comes from Goa. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Rahul",
+   "Nisha",
+   "Omar",
+   "Priya"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q12": {
+  "id": "mtx-02-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Where does Nisha come from?",
+  "answerText": "Agra",
+  "explanation": "Nisha comes from Agra. With that fixed, the other three cities go to the other three people, because each city is used once.",
+  "shortcut": "Fill the row you are sure of, then cross out what it takes away from the other rows and columns.",
+  "trap": "Giving the same city to two people. Each city belongs to exactly one person, and that is what makes the grid solvable at all.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Agra",
+   "Indore",
+   "Ranchi",
+   "Goa"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q13": {
+  "id": "mtx-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "What is Omar's profession?",
+  "answerText": "dentist",
+  "explanation": "Omar is the dentist. The remaining professions belong to the remaining people, so this one placement decides three others.",
+  "shortcut": "Use one placement twice: it fixes the person and also removes that profession from every other row.",
+  "trap": "Reading a \"does not come from\" clue as a \"does not do\" clue. The two categories are independent until a clue links them.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "singer",
+   "banker",
+   "dentist",
+   "farmer"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q14": {
+  "id": "mtx-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which city and profession belong together for Rahul?",
+  "answerText": "Goa and singer",
+  "explanation": "Rahul comes from Goa and is the singer, so the pair is Goa and singer. The wrong options each join a real city to a real profession, but not the two that the grid puts in the same row.",
+  "shortcut": "Complete one row of the grid, then read the answer straight off it. Do not try to answer this before the grid is finished.",
+  "trap": "Choosing a pair that is true of two different people. Both halves are real values; the question is whether they are in the same row.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Ranchi and farmer",
+   "Agra and banker",
+   "Goa and singer",
+   "Indore and dentist"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q15": {
+  "id": "mtx-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Which person comes from Agra?",
+  "answerText": "Nisha",
+  "explanation": "The clues place the person from Agra as Nisha. Working the grid through: Nisha is the person from Agra, and is the banker. Every other name is already fixed to a different value, so no other answer survives the clues.",
+  "shortcut": "Read the clues that name a person directly first, then follow the one-to-one matching: once a value is placed, it is out of everyone else's row and column.",
+  "trap": "Stopping at the first name the clues mention. The clues usually fix one person completely and reach the others only through what is left over.",
+  "tags": [
+   "DEDUCE",
+   "g2"
+  ],
+  "options": [
+   "Omar",
+   "Priya",
+   "Rahul",
+   "Nisha"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.\n\nFour people \u2014 Nisha, Omar, Priya and Rahul \u2014 each live in a different one of Indore, Ranchi, Goa and Agra, and each follow a different one of dentist, farmer, singer and banker.\nThe banker comes from Agra.\nThe dentist comes from Indore.\nPriya comes from either Ranchi or Agra.\nPriya is either the farmer or the dentist.\nNisha does not come from Indore.\nRahul comes from either Goa or Ranchi.",
+  "block": 3
+ },
+ "mtx-02-q16": {
+  "id": "mtx-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   ?    |  50\n  4    8    12   16    |  40\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "20",
+  "explanation": "The row has a total of 50. The other cells in that row add up to 30, so the blank is 50 - 30 = 20. The column total checks it: column 4 already holds 8, 12, 16, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "25",
+   "19",
+   "20",
+   "30"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q17": {
+  "id": "mtx-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 1 has worn off. What was it?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    8    12   16    |  40\n  --------------------+\n    ?     28      42      56    |  140",
+  "answerText": "14",
+  "explanation": "Column 1 holds 2, 3, 5, 4, which add up to 14. The grand total of 140 minus the other columns leaves the same 14.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "12",
+   "14",
+   "16",
+   "10"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q18": {
+  "id": "mtx-02-q18",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 4 has worn off. What was it?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    8    12   16    |  ?\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "40",
+  "explanation": "Row 4 holds 4, 8, 12, 16, which add up to 40. The grand total of 140 minus the other three rows gives the same 40, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q19": {
+  "id": "mtx-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    ?   12   16    |  40\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "8",
+  "explanation": "The row has a total of 40. The other cells in that row add up to 32, so the blank is 40 - 32 = 8. The column total checks it: column 2 already holds 4, 6, 10, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "8",
+   "12",
+   "7"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q20": {
+  "id": "mtx-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 2, column 4?\n\n  2    4    6    8     |  20\n  3    6    9    12    |  30\n  5    10   15   20    |  50\n  4    8    12   16    |  40\n  --------------------+\n    14      28      42      56    |  140",
+  "answerText": "12",
+  "explanation": "Row 2, column 4 holds 12. The cell to its right holds 3 and the cell below holds 20, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "18",
+   "9",
+   "12",
+   "20"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 20: a table built from multiples.",
+  "block": 4
+ },
+ "mtx-02-q21": {
+  "id": "mtx-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    5    3    6     |  16\n  6    3    5    ?    |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "2",
+  "explanation": "The row has a total of 16. The other cells in that row add up to 14, so the blank is 16 - 14 = 2. The column total checks it: column 4 already holds 6, 5, 3, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "3",
+   "0",
+   "2",
+   "1"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q22": {
+  "id": "mtx-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "The table gives row totals at the right, and the corner shows the grand total. The total for column 2 has worn off. What was it?\n\n  2    5    3    6     |  16\n  6    3    5    2     |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      ?     16      16    |  67",
+  "answerText": "18",
+  "explanation": "Column 2 holds 5, 3, 4, 6, which add up to 18. The grand total of 67 minus the other columns leaves the same 18.",
+  "shortcut": "A column total can be found two ways: add the column, or take the grand total minus the other columns. Use the one that needs less arithmetic.",
+  "trap": "Adding the row total instead of the column entries. Rows run across, columns run down.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "18",
+   "23",
+   "12",
+   "13"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q23": {
+  "id": "mtx-02-q23",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In this table each row adds up to the total printed against it, and the corner shows the grand total. The total for row 1 has worn off. What was it?\n\n  2    5    3    6     |  ?\n  6    3    5    2     |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "16",
+  "explanation": "Row 1 holds 2, 5, 3, 6, which add up to 16. The grand total of 67 minus the other three rows gives the same 16, so the two readings agree.",
+  "shortcut": "Add the row straight across, or take the grand total and subtract the three rows you know. Whichever needs less work.",
+  "trap": "Including the total itself in the sum. The total is the result of adding the cells, not one of the things added.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q24": {
+  "id": "mtx-02-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "In the table below, which number is in row 4, column 1?\n\n  2    5    3    6     |  16\n  6    3    5    2     |  16\n  4    4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "5",
+  "explanation": "Row 4, column 1 holds 5. The cell to its right holds 6 and the cell below holds 2, which are the mix-ups the wrong options offer.",
+  "shortcut": "Count rows down from the top and columns across from the left, and read the totals last.",
+  "trap": "Counting from zero, or counting the total column as a data column. The totals sit outside the grid.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "2",
+   "3",
+   "5"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
+ },
+ "mtx-02-q25": {
+  "id": "mtx-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Matrix / Attribute",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Each row of the table adds up to the total printed at its right, and each column adds up to the total printed below it. What number belongs in the cell marked ?\n\n  2    5    3    6     |  16\n  6    3    5    2     |  16\n  ?   4    6    5     |  19\n  5    6    2    3     |  16\n  --------------------+\n    17      18      16      16    |  67",
+  "answerText": "4",
+  "explanation": "The row has a total of 19. The other cells in that row add up to 15, so the blank is 19 - 15 = 4. The column total checks it: column 1 already holds 2, 6, 5, which leaves the same number.",
+  "shortcut": "Subtract the visible cells from the row total. The column total is a second, independent check -- if the two disagree, re-read the table.",
+  "trap": "Adding up the column when the row is the shorter sum, or forgetting that the totals include the blank cell you are looking for.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "4",
+   "8",
+   "3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+  "block": 5
  }
 };
 
@@ -10639,6 +11817,188 @@
   ],
   "questionCount": 25,
   "durationMin": 40
+ },
+ {
+  "id": "mtx-01",
+  "title": "Matrix / Attribute \u2014 Paper 1",
+  "subtitle": "5 blocks of grids and tables | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Matrix / Attribute",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "the first group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q01",
+     "mtx-01-q02",
+     "mtx-01-q03",
+     "mtx-01-q04",
+     "mtx-01-q05"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a table of numbers with a total missing",
+    "qtype": "mixed",
+    "direction": "Directions for questions 6 to 10: a table of numbers with a total missing.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q06",
+     "mtx-01-q07",
+     "mtx-01-q08",
+     "mtx-01-q09",
+     "mtx-01-q10"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a second group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q11",
+     "mtx-01-q12",
+     "mtx-01-q13",
+     "mtx-01-q14",
+     "mtx-01-q15"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a second table, with a column total missing",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 20: a second table, with a column total missing.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q16",
+     "mtx-01-q17",
+     "mtx-01-q18",
+     "mtx-01-q19",
+     "mtx-01-q20"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a short table on small numbers",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: a short table on small numbers.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-01-q21",
+     "mtx-01-q22",
+     "mtx-01-q23",
+     "mtx-01-q24",
+     "mtx-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "mtx-02",
+  "title": "Matrix / Attribute \u2014 Paper 2",
+  "subtitle": "5 blocks of grids and tables | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Matrix / Attribute",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "a third group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 5: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q01",
+     "mtx-02-q02",
+     "mtx-02-q03",
+     "mtx-02-q04",
+     "mtx-02-q05"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a table whose numbers fall as they cross",
+    "qtype": "mixed",
+    "direction": "Directions for questions 6 to 10: a table whose numbers fall as they cross.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q06",
+     "mtx-02-q07",
+     "mtx-02-q08",
+     "mtx-02-q09",
+     "mtx-02-q10"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a fourth group of four",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 15: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q11",
+     "mtx-02-q12",
+     "mtx-02-q13",
+     "mtx-02-q14",
+     "mtx-02-q15"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a table built from multiples",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 20: a table built from multiples.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q16",
+     "mtx-02-q17",
+     "mtx-02-q18",
+     "mtx-02-q19",
+     "mtx-02-q20"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a fourth table, on numbers of one and two digits",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: a fourth table, on numbers of one and two digits.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "mtx-02-q21",
+     "mtx-02-q22",
+     "mtx-02-q23",
+     "mtx-02-q24",
+     "mtx-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
  }
 ];
 
@@ -10677,6 +12037,7 @@
   var shelf_Clock = shelfFor("Clock \u2014 2 sets of 25", "Two 25-question clock sets: angles between the hands, coincidence and right-angle times, degree sweeps back to a reading, mirror times, and watches that lose or gain uniformly.");
   var shelf_Blood_Relations = shelfFor("Blood Relations \u2014 2 sets of 25", "Two 25-question blood-relation sets: cousins, uncles and aunts read in both directions, in-laws, a four-generation line, and the pairs where only one word is defensible. Every key is a walk over the family tree.");
   var shelf_Coding_Decoding = shelfFor("Coding\u2013Decoding \u2014 2 sets of 25", "Two 25-question coding sets: fixed letter shifts, positional codes, reversals, keyboard neighbours, digit codes and letter-value codes, each established by an example and then applied. Every key is a real cipher run on the word.");
+  var shelf_Matrix___Attribute = shelfFor("Matrix / Attribute \u2014 2 sets of 25", "Two 25-question sets that alternate between clue passages and number tables. Each passage is the smallest clue set that leaves exactly one grid, and each table has one cell or total missing.");
   var shelf_Dice___Cubes = shelfFor("Dice & Cubes \u2014 2 sets of 25", "Two 25-question sets on dice and cubes: opposite faces, the third face of a die from two given ones, cubes painted and cut, and the faces hidden in a row of dice. Every answer is read off the die or counted cube by cube.");
   var shelf_Ranking___Sequence = shelfFor("Ranking & Sequence \u2014 2 sets of 25", "Two 25-question sets on ranks and series: both-end totals, ranks from the far end, the gap between two places, a swap and a middle seat, then arithmetic, geometric, square-stepped, interleaved and letter series asked for the next term, a distant term, and the term that breaks the rule.");
   var shelf_Directions = shelfFor("Directions \u2014 2 sets of 25", "Two 25-question direction sets: three-leg walks answered by direction, four-leg walks where opposite legs cancel, and walks asked for the final facing. Every key is the vector sum of the legs.");
@@ -10687,6 +12048,7 @@
     'Clock': shelf_Clock,
     'Blood Relations': shelf_Blood_Relations,
     'Coding–Decoding': shelf_Coding_Decoding,
+    'Matrix / Attribute': shelf_Matrix___Attribute,
     'Dice & Cubes': shelf_Dice___Cubes,
     'Ranking & Sequence': shelf_Ranking___Sequence,
     'Directions': shelf_Directions,

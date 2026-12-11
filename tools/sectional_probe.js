@@ -180,7 +180,7 @@ setTimeout(()=>{
   // shelves, the LR sectionals, and one shelf per Practice -> LRDI topic.
   const TOPIC_SHELVES = ['Calendar', 'Clock', 'Blood Relations', 'Directions',
     'Ranking & Sequence', 'Coding\u2013Decoding', 'Dice & Cubes',
-    'Seating Arrangement'];
+    'Matrix / Attribute', 'Seating Arrangement'];
   ok('LRDI shows every shelf it is meant to show',
      lrdiAreas.length === 6 + TOPIC_SHELVES.length, lrdiAreas);
   TOPIC_SHELVES.forEach(t => ok('LRDI carries the ' + t + ' topic shelf',
