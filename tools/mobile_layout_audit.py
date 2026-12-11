@@ -177,6 +177,15 @@ def compound_matches(compound, classes, tag=None, element_id=None, attrs=None):
     tag_match = re.match(r"^([a-z][a-z0-9]*)", compound)
     if tag_match and tag is not None and tag_match.group(1) != tag:
         return False
+    # `:not([aria-hidden])` is how the spotlight rule tells a decorative layer
+    # from a content block, so it has to be understood rather than ignored: a
+    # reader that silently drops the negation matches the ring and reports the
+    # bug as fixed. Only the attribute form is handled, which is all this
+    # project uses.
+    for name in re.findall(r":not\(\s*\[\s*([\w-]+)\s*\]\s*\)", compound):
+        if attrs and name in attrs:
+            return False
+    compound = re.sub(r":not\([^)]*\)", "", compound)
     needed = re.findall(r"\.([\w-]+)", compound)
     return all(c in classes for c in needed)
 
@@ -189,24 +198,67 @@ def selector_matches(selector, element_classes, element_tag, ancestors=(), eleme
     is what makes `.mock-dialog.exam-mode .mx-exam` require BOTH the ancestor
     class and the element class, instead of accepting either.
     """
-    parts = selector.split()
-    if not parts:
+    tokens = selector.split()
+    if not tokens:
         return False
+    # `a > b` splits into ['a', '>', 'b']. A combinator left in the compound
+    # list is a compound that matches everything while eating an ancestor, which
+    # is how a rule requiring a direct child was read as applying to any
+    # descendant. The combinators are pulled out here; `>` then means the very
+    # next ancestor rather than some ancestor above it.
+    parts, joins = [], []
+    for tok in tokens:
+        if tok in ('>', '+', '~'):
+            joins.append(tok)
+        else:
+            if parts:
+                joins.append(' ')
+            parts.append(tok)
+    # joins[k] is the joiner between parts[k] and parts[k+1].
+    joins = joins[:len(parts) - 1]
     if not compound_matches(parts[-1], element_classes, element_tag, element_id, attrs):
         return False
+    # combinators[i] is the joiner between parts[i] and parts[i+1].
+    joins = []
+    idx = 0
+    for tok in tokens:
+        if tok in ('>', '+', '~'):
+            if joins:
+                joins[-1] = '>'
+            else:
+                joins.append('>')
+        elif idx:
+            joins.append(' ')
+            idx += 1
+        else:
+            idx = 1
+    joins = joins[:len(parts) - 1]
+
+    def ancestor_bits(entry):
+        """An ancestor is a set of classes, or a (classes, attributes) pair."""
+        if isinstance(entry, tuple):
+            return entry[0], entry[1]
+        return entry, attrs
     # Match the remaining compounds against the ancestor chain, in order.
     remaining = list(ancestors)
-    for compound in reversed(parts[:-1]):
+    for pos, compound in reversed(list(enumerate(parts[:-1]))):
         found = False
         while remaining:
             # `attrs` has to travel down to the ancestors as well: the pinned
             # phone rules hang off `html[data-viewmode="phone"]`, which is the
             # outermost compound. Passing it only to the element itself made
             # every pinned rule match at every width, which hid a real bug
-            # while looking like a passing check.
-            if compound_matches(compound, remaining[-1], None, None, attrs):
+            # while looking like a passing check. An ancestor may also carry
+            # its own attributes -- the landing panel is `[data-spotlight]` and
+            # the rule that broke it is a child selector off that attribute.
+            anc_classes, anc_attrs = ancestor_bits(remaining[-1])
+            if compound_matches(compound, anc_classes, None, None, anc_attrs):
                 found = True
                 remaining.pop()
+                break
+            if joins[pos] == '>':
+                # A direct-child requirement is not satisfied by a further
+                # ancestor, so the walk stops rather than climbing.
                 break
             remaining.pop()
         if not found:
@@ -629,6 +681,46 @@ def main():
                 problems.append(f"[{width}px] review parity: {name}: "
                                 f"media query has {a[1]!r}, pinned form has {b[1]!r}")
         print(f"  [{width}px] review parity between the two forms: checked")
+
+    # The landing page's ask panel. It is a two-column grid, and its first child
+    # is a decorative ring that is positioned absolutely by `.ask-orbits`. A
+    # blanket `[data-spotlight] > *` rule once reset that child to
+    # `position: relative`, which made the ring a third grid item: the copy was
+    # squeezed into the 1.2fr column, the form into the 1fr column, and the
+    # 38rem-by-24rem ring opened a grid row of its own. On a phone -- single
+    # column at 42.5rem -- that was a screen of green with the words crammed at
+    # the bottom.
+    #
+    # Two assertions: the decorative layer must stay out of the flow, and every
+    # real child must still be lifted above the spotlight.
+    print("\nLanding ask panel (412px and 1440px)")
+    for width in (PHONE, LAPTOP):
+        rules_a = parse_rules(CSS_PATH.read_text(), width)
+        # The panel is the section that carries the attribute, so the
+        # selector `[data-spotlight] > *` can be matched against it.
+        panel_anc = [({"ask-section"}, {"data-spotlight": ""})]
+        RING_ATTRS = {"aria-hidden": "true"}
+        got = winner(rules_a, {"ask-orbits"}, "svg", "position", panel_anc,
+                     attrs=RING_ATTRS)
+        # The ring carries aria-hidden, which is exactly what the spotlight
+        # rule excludes on. The matcher understands :not([attr]), and this
+        # element is given the attribute below via `winner(..., attrs=...)` so
+        # the exclusion is exercised rather than assumed.
+        if got is None or got[1] != "absolute":
+            problems.append(
+                f"[{width}px] ask panel: the decorative ring is {got[1] if got else 'unset'!r}"
+                f" ({got[2] if got else 'no rule'}), expected absolute -- it is a"
+                " layer, not a grid cell")
+        else:
+            print(f"  [{width}px] ask panel ring stays out of the flow: position = {got[1]}")
+        for name, classes in (("copy", {"ask-copy"}), ("form", {"doubt-form"})):
+            got = winner(rules_a, classes, "div", "z-index", panel_anc)
+            if got is None or got[1] in ("auto", "0"):
+                problems.append(
+                    f"[{width}px] ask panel {name}: z-index = "
+                    f"{got[1] if got else 'unset'!r}, expected it above the light")
+            else:
+                print(f"  [{width}px] ask panel {name} sits above the spotlight: z-index = {got[1]}")
 
     # The laptop review screen must keep its palette column: the phone rules
     # are all inside media queries or pinned selectors, so nothing leaks.

@@ -1942,6 +1942,106 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
   letter-spacing: 0.01em;
 }
 
+/* A grid that arrived as pipe-separated rows inside the passage text.
+ *
+ * It is drawn by `src/figures.js` with the same table the printed exhibits use,
+ * and it sits in the same rule-bordered box, so a caselet's data looks the same
+ * whichever way the bank encoded it. The box scrolls instead of widening: a
+ * five-column grid of six-figure numbers is wider than a phone, and a page that
+ * scrolls sideways is a page where the question has been pushed off the screen
+ * -- which is the defect this replaces, where the bars wrapped and the numbers
+ * stopped lining up with their headings. */
+.mx-passage-block-table {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mx-passage-block-table .orbit-figure {
+  padding: 0;
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+.mx-passage-block-table .orbit-figure-art {
+  display: block;
+  justify-content: stretch;
+}
+
+.mx-passage-block-table .orbit-figure-table {
+  width: 100%;
+  min-width: 0;
+  background: #fdfef9;
+  border: 0.0625rem solid #e2e8d6;
+  border-radius: 0.5rem;
+}
+
+.mx-passage-block-table .orbit-figure-table th,
+.mx-passage-block-table .orbit-figure-table td {
+  padding: 0.4375rem 0.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The first column is the row's name, so it may wrap rather than widening the
+   table: "Natural Gas" is two words and its column should not be sized by it. */
+.mx-passage-block-table .orbit-figure-table th:first-child,
+.mx-passage-block-table .orbit-figure-table td:first-child,
+.mx-passage-block-table .orbit-figure-table th.orbit-figure-table-rowhead {
+  white-space: normal;
+  text-align: left;
+  min-width: 4.5rem;
+}
+
+@media (max-width: 42.5rem) {
+  .mx-passage-block-table .orbit-figure-table th,
+  .mx-passage-block-table .orbit-figure-table td {
+    padding: 0.375rem 0.4375rem;
+    font-size: 0.75rem;
+  }
+  .mx-passage-block-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mx-passage-block-table .orbit-figure-table {
+    min-width: 100%;
+    width: max-content;
+  }
+}
+
+/* The same grid in the practice runner, which is not the exam shell. */
+.question-passage-table {
+  margin: 0.5rem 0 0.75rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 0.0625rem solid #e0e7d5;
+  border-radius: 0.5rem;
+  background: #fdfef9;
+}
+
+.question-passage-table .orbit-figure {
+  padding: 0;
+  margin: 0;
+}
+
+.question-passage-table .orbit-figure-table th,
+.question-passage-table .orbit-figure-table td {
+  font-size: 0.8125rem;
+  padding: 0.4375rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.question-passage-table .orbit-figure-table th.orbit-figure-table-rowhead,
+.question-passage-table .orbit-figure-table td:first-child {
+  white-space: normal;
+  text-align: left;
+}
+
+.content-item .question-passage-text {
+  white-space: pre-wrap;
+}
+
 .mx-rev-passage {
   background: #f8fafc;
   border: 1px solid #cbd5e1;
@@ -6100,8 +6200,23 @@ html.has-motion .study-grid { perspective: 1400px; perspective-origin: 50% 40%; 
     #a8d29c2e, #a8d29c00 70%);
 }
 [data-spotlight].has-spot::before { opacity: 1; }
-/* Keep the panel's children above the light. */
-[data-spotlight] > * { position: relative; z-index: 1; }
+/* Keep the panel's children above the light.
+ *
+ * This used to be `[data-spotlight] > *`, which also caught the ask panel's
+ * decorative orbit ring: the rules that draw it are `.ask-orbits{position:
+ * absolute;...}`, and this selector has one class of specificity less, but it
+ * arrives later in the file, so `position: relative` won and the ring became a
+ * grid item. The panel is `display:grid` with two columns, so a third item
+ * pushed the copy into the narrow first column and the form into the second,
+ * and the ring itself -- 38rem wide by 24rem tall -- opened a grid row as tall
+ * as itself. That was the green expanse with the words crammed into it on a
+ * phone.
+ *
+ * Scoping it to the spotlight layer's own semantics rather than to every child
+ * is the fix: the light sits at z-index 0, so any child that is positioned, or
+ * that is a real content block, paints above it. A decorative layer opts out by
+ * carrying `aria-hidden` and `position:absolute`, and is left alone. */
+[data-spotlight] > :not([aria-hidden]) { position: relative; z-index: 1; }
 
 /* --- Magnetic primary buttons --------------------------------------------
    The lean is a few pixels. More than that reads as a broken button. */

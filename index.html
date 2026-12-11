@@ -1965,6 +1965,106 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
   letter-spacing: 0.01em;
 }
 
+/* A grid that arrived as pipe-separated rows inside the passage text.
+ *
+ * It is drawn by `src/figures.js` with the same table the printed exhibits use,
+ * and it sits in the same rule-bordered box, so a caselet's data looks the same
+ * whichever way the bank encoded it. The box scrolls instead of widening: a
+ * five-column grid of six-figure numbers is wider than a phone, and a page that
+ * scrolls sideways is a page where the question has been pushed off the screen
+ * -- which is the defect this replaces, where the bars wrapped and the numbers
+ * stopped lining up with their headings. */
+.mx-passage-block-table {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mx-passage-block-table .orbit-figure {
+  padding: 0;
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+.mx-passage-block-table .orbit-figure-art {
+  display: block;
+  justify-content: stretch;
+}
+
+.mx-passage-block-table .orbit-figure-table {
+  width: 100%;
+  min-width: 0;
+  background: #fdfef9;
+  border: 0.0625rem solid #e2e8d6;
+  border-radius: 0.5rem;
+}
+
+.mx-passage-block-table .orbit-figure-table th,
+.mx-passage-block-table .orbit-figure-table td {
+  padding: 0.4375rem 0.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The first column is the row's name, so it may wrap rather than widening the
+   table: "Natural Gas" is two words and its column should not be sized by it. */
+.mx-passage-block-table .orbit-figure-table th:first-child,
+.mx-passage-block-table .orbit-figure-table td:first-child,
+.mx-passage-block-table .orbit-figure-table th.orbit-figure-table-rowhead {
+  white-space: normal;
+  text-align: left;
+  min-width: 4.5rem;
+}
+
+@media (max-width: 42.5rem) {
+  .mx-passage-block-table .orbit-figure-table th,
+  .mx-passage-block-table .orbit-figure-table td {
+    padding: 0.375rem 0.4375rem;
+    font-size: 0.75rem;
+  }
+  .mx-passage-block-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mx-passage-block-table .orbit-figure-table {
+    min-width: 100%;
+    width: max-content;
+  }
+}
+
+/* The same grid in the practice runner, which is not the exam shell. */
+.question-passage-table {
+  margin: 0.5rem 0 0.75rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 0.0625rem solid #e0e7d5;
+  border-radius: 0.5rem;
+  background: #fdfef9;
+}
+
+.question-passage-table .orbit-figure {
+  padding: 0;
+  margin: 0;
+}
+
+.question-passage-table .orbit-figure-table th,
+.question-passage-table .orbit-figure-table td {
+  font-size: 0.8125rem;
+  padding: 0.4375rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.question-passage-table .orbit-figure-table th.orbit-figure-table-rowhead,
+.question-passage-table .orbit-figure-table td:first-child {
+  white-space: normal;
+  text-align: left;
+}
+
+.content-item .question-passage-text {
+  white-space: pre-wrap;
+}
+
 .mx-rev-passage {
   background: #f8fafc;
   border: 1px solid #cbd5e1;
@@ -6123,8 +6223,23 @@ html.has-motion .study-grid { perspective: 1400px; perspective-origin: 50% 40%; 
     #a8d29c2e, #a8d29c00 70%);
 }
 [data-spotlight].has-spot::before { opacity: 1; }
-/* Keep the panel's children above the light. */
-[data-spotlight] > * { position: relative; z-index: 1; }
+/* Keep the panel's children above the light.
+ *
+ * This used to be `[data-spotlight] > *`, which also caught the ask panel's
+ * decorative orbit ring: the rules that draw it are `.ask-orbits{position:
+ * absolute;...}`, and this selector has one class of specificity less, but it
+ * arrives later in the file, so `position: relative` won and the ring became a
+ * grid item. The panel is `display:grid` with two columns, so a third item
+ * pushed the copy into the narrow first column and the form into the second,
+ * and the ring itself -- 38rem wide by 24rem tall -- opened a grid row as tall
+ * as itself. That was the green expanse with the words crammed into it on a
+ * phone.
+ *
+ * Scoping it to the spotlight layer's own semantics rather than to every child
+ * is the fix: the light sits at z-index 0, so any child that is positioned, or
+ * that is a real content block, paints above it. A decorative layer opts out by
+ * carrying `aria-hidden` and `position:absolute`, and is left alone. */
+[data-spotlight] > :not([aria-hidden]) { position: relative; z-index: 1; }
 
 /* --- Magnetic primary buttons --------------------------------------------
    The lean is a few pixels. More than that reads as a broken button. */
@@ -192278,7 +192393,84 @@ window.ORBIT_CALC = (function () {
     return figure;
   }
 
-  window.ORBIT_FIGURES = { render, kinds: Object.keys(KINDS) };
+  /* ------------------------------------------------------------------ *
+   * A grid printed inside the passage text
+   * ------------------------------------------------------------------ */
+
+  /* Some caselets carry their grid as pipe-separated rows inside the passage
+   * string rather than as a `data-table` figure:
+   *
+   *     State | Actual | Normal | Reservoir | Sowing
+   *     M1 | 820 | 900 | 62 | 74
+   *
+   * Printed as prose that is unreadable. The bars run together with the
+   * numbers, and a phone -- which is where most of this is read -- wraps a
+   * five-column row into three lines, so M1's rainfall ends up sitting above
+   * M3's sowing and the question cannot be attempted at all. The same file
+   * already draws a grid for the figures, so the passage is split at those rows
+   * and the rows are handed to that drawing code.
+   *
+   * What counts as a grid is deliberately narrow, because a false positive
+   * would mangle the prose it is meant to rescue:
+   *
+   *   1. two or more CONSECUTIVE lines, each carrying at least one bar, and each
+   *      with the same number of cells. A single such line is a bullet that
+   *      separates its items with bars -- "Solar: ₹2.50 | Wind: ₹3.00" -- and it
+   *      stays prose: a one-row table would be a lie about it.
+   *   2. Every other line keeps its place and its order, so a passage of two
+   *      paragraphs round one table still reads as two paragraphs round one
+   *      table.
+   *
+   * Returns a list of {kind:'text'|'table'} blocks, or null when the passage
+   * carries no grid -- in which case the caller keeps the plain-text path. */
+  function splitPassageGrid(text) {
+    const lines = String(text == null ? '' : text).split(/\r?\n/);
+    const cells = (ln) => ln.split('|').map(c => c.trim());
+    const isRow = (ln) => ln.indexOf('|') !== -1 && ln.split('|').length >= 3;
+    let found = false;
+    for (let i = 0; i + 1 < lines.length; i += 1) {
+      if (isRow(lines[i]) && isRow(lines[i + 1])
+          && lines[i].split('|').length === lines[i + 1].split('|').length) {
+        found = true;
+        break;
+      }
+    }
+    if (!found) return null;
+
+    const blocks = [];
+    let prose = [];
+    const flush = () => {
+      // Blank runs are the passage's own paragraph breaks. They are collapsed
+      // here and re-made by the renderer, so a table sitting between two
+      // paragraphs does not open a third, empty one.
+      const joined = prose.join('\n').replace(/\n{2,}/g, '\n').trim();
+      if (joined) blocks.push({ kind: 'text', text: joined });
+      prose = [];
+    };
+    for (let i = 0; i < lines.length; i += 1) {
+      if (!isRow(lines[i])) { prose.push(lines[i]); continue; }
+      const width = lines[i].split('|').length;
+      let j = i;
+      while (j < lines.length && isRow(lines[j])
+             && lines[j].split('|').length === width) j += 1;
+      if (j - i < 2) { prose.push(lines[i]); continue; }
+      const grid = lines.slice(i, j).map(cells);
+      flush();
+      blocks.push({ kind: 'table', columns: grid[0], rows: grid.slice(1) });
+      i = j - 1;
+    }
+    flush();
+    return blocks;
+  }
+
+  /* Is there a grid here at all? The runners ask once, to decide whether the
+   * passage needs the block renderer or can go straight to a paragraph. */
+  function hasPassageGrid(text) {
+    return splitPassageGrid(text) !== null;
+  }
+
+  window.ORBIT_FIGURES = { render, kinds: Object.keys(KINDS),
+                           splitPassageGrid, hasPassageGrid };
 })(window);
 </script>
   <script>/* Orbit Mock Engine — full-length CBT-style runner, local-only. */
@@ -194005,7 +194197,54 @@ window.initOrbitMocks = function (deps) {
     return true;
   }
 
-  function renderPassage(passageText, container, isReview, kind, dataCaselet) {
+  /* A grid that arrived as pipe-separated rows inside the passage text.
+   *
+   * `src/figures.js` splits the passage and draws the rows with the same table
+   * code the printed `data-table` figures use, so a caselet's grid looks the
+   * same whichever way the bank happened to encode it. This appends one block
+   * per piece, in order, and returns true when it drew anything -- the caller
+   * then skips its own paragraph loop rather than printing the bars as well. */
+  function appendPassageBlocks(passageText, container, isNumbered, fontSize, skipGrid) {
+    const lib = window.ORBIT_FIGURES;
+    if (!lib || typeof lib.splitPassageGrid !== 'function') return false;
+    const blocks = lib.splitPassageGrid(passageText);
+    if (!blocks || !blocks.length) return false;
+    let paraIndex = 0;
+    blocks.forEach((block) => {
+      const wrap = h('div', 'mx-passage-block');
+      if (block.kind === 'table') {
+        // A caselet that already carries its grid as a `data-table` figure must
+        // not print it twice. The passage text keeps the pipe rows because
+        // `tools/di_sets/verify.py` re-derives every key from them -- they are
+        // the machine-readable copy -- but on screen the drawn exhibit is the
+        // grid, and a second copy above it is the same numbers twice.
+        if (skipGrid) return;
+        // No paragraph number: a grid is not a ¶ of the passage, and numbering
+        // it would make a two-paragraph caselet read as three.
+        wrap.classList.add('mx-passage-block-table');
+        const node = window.ORBIT_FIGURES
+          && window.ORBIT_FIGURES.render('data-table', {
+            columns: block.columns,
+            rows: block.rows,
+            caption: '',
+          }, '');
+        if (node) wrap.append(node);
+      } else {
+        if (isNumbered) {
+          paraIndex += 1;
+          wrap.append(h('span', 'mx-passage-para-num', '¶ ' + paraIndex));
+        }
+        const text = h('p', 'mx-passage-para-text', block.text);
+        if (fontSize) text.style.fontSize = fontSize + 'px';
+        wrap.append(text);
+      }
+      container.append(wrap);
+    });
+    return true;
+  }
+
+  function renderPassage(passageText, container, isReview, kind, dataCaselet,
+                        figures, figureInPanel) {
     const head = h('div', 'mx-passage-header');
     const headLeft = h('div', 'mx-passage-head-left');
     // A data-interpretation caselet is shown through the same panel as a
@@ -194051,6 +194290,22 @@ window.initOrbitMocks = function (deps) {
     // made a two-line caselet look like a three-paragraph essay.
     const paras = (passageText || '').split(/\n\s*\n/).filter(p => p.trim());
     const numbered = !dataCaselet;
+    // A grid in the passage text is drawn as a grid. Everything else about the
+    // panel -- the heading, the zoom controls, the paragraph numbering -- is
+    // unchanged, because the blocks keep their order and the prose keeps its
+    // numbering. `return true` from here would exit renderPassage before the
+    // heading's zoom buttons could find anything to zoom, so the blocks are
+    // drawn and the paragraph loop is skipped instead.
+    // Where does the caselet's grid live? A caselet that carries a drawn
+    // `data-table` should show that grid in whichever pane the exhibit is going
+    // into, and its pipe-rows nowhere. On a wide screen the exhibit sits in this
+    // passage panel; on a phone it moves to the question box, so the panel draws
+    // the grid from the text instead -- otherwise the Passage tab for a data
+    // caselet would carry one introductory line and no data at all.
+    const gridAlreadyDrawn = dataCaselet && hasExhibit(figures) && figureInPanel !== false;
+    const drewBlocks = appendPassageBlocks(passageText, container, numbered,
+                                           passageFontSize, gridAlreadyDrawn);
+    if (drewBlocks) return;
     paras.forEach((pText, idx) => {
       const block = h('div', 'mx-passage-block');
       if (numbered) block.append(h('span', 'mx-passage-para-num', `¶ ${idx + 1}`));
@@ -194357,7 +194612,8 @@ window.initOrbitMocks = function (deps) {
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
       const dataCaselet = isDataPassage(item.q);
-      renderPassage(item.q.passage, pass, false, dataCaselet ? 'data' : 'text', dataCaselet);
+      renderPassage(item.q.passage, pass, false, dataCaselet ? 'data' : 'text',
+                    dataCaselet, item.q.figures, !isNarrowRunner());
       // A caselet's chart is read with the caselet, not with the question: on a
       // wide screen the two panes sit side by side and the student needs both
       // at once, and inside the panel the chart inherits the panel's zoom and
@@ -195185,7 +195441,11 @@ window.initOrbitMocks = function (deps) {
       // Prompt card
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
-        renderPassage(item.q.passage, passCard, true, isDataPassage(item.q) ? 'data' : 'text');
+        // The review screen always shows a caselet's exhibit in this panel, so
+        // the grid is never drawn twice there either.
+        renderPassage(item.q.passage, passCard, true,
+                      isDataPassage(item.q) ? 'data' : 'text',
+                      isDataPassage(item.q), item.q.figures, true);
         if (!isNarrowRunner()) appendFigures(item.q.figures, passCard, 'passage');
         revScroll.append(passCard);
       }
@@ -199562,7 +199822,34 @@ var qrcode = function() {
         const src = element('p', 'question-source', q.source);
         card.append(src);
       }
-      if (q.passage) card.append(element('p', '', q.passage));
+      // A caselet's grid sometimes arrives as pipe-separated rows inside the
+      // passage text. `src/figures.js` splits those out and draws them with the
+      // same table code the printed exhibits use, so the rows read as a table
+      // here exactly as they do in the exam runner; a passage with no grid is
+      // printed as one block, which is what it was before.
+      if (q.passage) {
+        const lib = window.ORBIT_FIGURES;
+        const blocks = lib && lib.splitPassageGrid ? lib.splitPassageGrid(q.passage) : null;
+        if (!blocks) {
+          card.append(element('p', '', q.passage));
+        } else {
+          blocks.forEach((block) => {
+            if (block.kind === 'table') {
+              const fig = lib.render('data-table', {
+                columns: block.columns, rows: block.rows, caption: '',
+              }, '');
+              if (fig) {
+                const wrap = element('div', 'question-passage-table');
+                wrap.append(fig);
+                card.append(wrap);
+              }
+            } else {
+              const p = element('p', 'question-passage-text', block.text);
+              card.append(p);
+            }
+          });
+        }
+      }
       card.append(element('h3', '', q.question));
       const feedback = element('div', 'answer-feedback');
       feedback.setAttribute('role', 'status');

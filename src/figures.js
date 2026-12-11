@@ -1032,5 +1032,82 @@
     return figure;
   }
 
-  window.ORBIT_FIGURES = { render, kinds: Object.keys(KINDS) };
+  /* ------------------------------------------------------------------ *
+   * A grid printed inside the passage text
+   * ------------------------------------------------------------------ */
+
+  /* Some caselets carry their grid as pipe-separated rows inside the passage
+   * string rather than as a `data-table` figure:
+   *
+   *     State | Actual | Normal | Reservoir | Sowing
+   *     M1 | 820 | 900 | 62 | 74
+   *
+   * Printed as prose that is unreadable. The bars run together with the
+   * numbers, and a phone -- which is where most of this is read -- wraps a
+   * five-column row into three lines, so M1's rainfall ends up sitting above
+   * M3's sowing and the question cannot be attempted at all. The same file
+   * already draws a grid for the figures, so the passage is split at those rows
+   * and the rows are handed to that drawing code.
+   *
+   * What counts as a grid is deliberately narrow, because a false positive
+   * would mangle the prose it is meant to rescue:
+   *
+   *   1. two or more CONSECUTIVE lines, each carrying at least one bar, and each
+   *      with the same number of cells. A single such line is a bullet that
+   *      separates its items with bars -- "Solar: ₹2.50 | Wind: ₹3.00" -- and it
+   *      stays prose: a one-row table would be a lie about it.
+   *   2. Every other line keeps its place and its order, so a passage of two
+   *      paragraphs round one table still reads as two paragraphs round one
+   *      table.
+   *
+   * Returns a list of {kind:'text'|'table'} blocks, or null when the passage
+   * carries no grid -- in which case the caller keeps the plain-text path. */
+  function splitPassageGrid(text) {
+    const lines = String(text == null ? '' : text).split(/\r?\n/);
+    const cells = (ln) => ln.split('|').map(c => c.trim());
+    const isRow = (ln) => ln.indexOf('|') !== -1 && ln.split('|').length >= 3;
+    let found = false;
+    for (let i = 0; i + 1 < lines.length; i += 1) {
+      if (isRow(lines[i]) && isRow(lines[i + 1])
+          && lines[i].split('|').length === lines[i + 1].split('|').length) {
+        found = true;
+        break;
+      }
+    }
+    if (!found) return null;
+
+    const blocks = [];
+    let prose = [];
+    const flush = () => {
+      // Blank runs are the passage's own paragraph breaks. They are collapsed
+      // here and re-made by the renderer, so a table sitting between two
+      // paragraphs does not open a third, empty one.
+      const joined = prose.join('\n').replace(/\n{2,}/g, '\n').trim();
+      if (joined) blocks.push({ kind: 'text', text: joined });
+      prose = [];
+    };
+    for (let i = 0; i < lines.length; i += 1) {
+      if (!isRow(lines[i])) { prose.push(lines[i]); continue; }
+      const width = lines[i].split('|').length;
+      let j = i;
+      while (j < lines.length && isRow(lines[j])
+             && lines[j].split('|').length === width) j += 1;
+      if (j - i < 2) { prose.push(lines[i]); continue; }
+      const grid = lines.slice(i, j).map(cells);
+      flush();
+      blocks.push({ kind: 'table', columns: grid[0], rows: grid.slice(1) });
+      i = j - 1;
+    }
+    flush();
+    return blocks;
+  }
+
+  /* Is there a grid here at all? The runners ask once, to decide whether the
+   * passage needs the block renderer or can go straight to a paragraph. */
+  function hasPassageGrid(text) {
+    return splitPassageGrid(text) !== null;
+  }
+
+  window.ORBIT_FIGURES = { render, kinds: Object.keys(KINDS),
+                           splitPassageGrid, hasPassageGrid };
 })(window);
