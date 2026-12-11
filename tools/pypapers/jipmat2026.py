@@ -58,11 +58,14 @@ PAPER = {
         "SIX VERBAL QUESTIONS SIT ON REBUILT PASSAGES: the passages behind "
         "VA-23 to VA-25 and VA-29 to VA-31 were missing from the response "
         "sheet for the same reason and were rebuilt the same way. Each says so.",
-        "SEVEN QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-05 and LR-06 are mirror and water images, LR-09 is three views of "
-        "a dice, LR-13 is a figure with an unknown, LR-17 is a triangle to "
-        "count, LR-20 is a set diagram and LR-22 asks to match four Venn "
-        "diagrams. The total is stated out of what can be scored, not 400.",
+        "FIVE QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "LR-05 and LR-06 are mirror and water images whose options are "
+        "drawings, LR-17 is a triangle to count, and LR-22 asks to match four "
+        "Venn diagrams. Three that used to be here are scored now: LR-09s three "
+        "views of a die are transcribed and drawn, LR-20s set diagram is drawn "
+        "with its fifteen numbered regions, and LR-13s figures are given as the "
+        "numbers the papers own solution reads out of them. The total is stated "
+        "out of what can be scored, not 400.",
     ],
 }
 
@@ -498,14 +501,23 @@ LR = [
                      "SALUTE cannot be formed. CONSTANT, NATION and STATION use "
                      "only letters the word has, in the quantities it has them: "
                      "two Ns, two Os, two Ts and a single S, C, U, L, A and I."),
-    dict(id="jip26-lr-13", topic="Puzzles", void=True,
-         prompt="What will be the value of x as per the following figures?\n(The "
-                "figures are printed as pictures and this source does not "
-                "describe them. Shown for completeness and not scored.)",
+    # The three figures are printed as pictures, but the paper's own solution
+    # reads them out number by number -- 8, 6, 7; then 5, 9, 4; then 11, 9, 10 --
+    # so the data the rule works on is known and is stated in the stem. The rule
+    # itself is not given, which is the question.
+    dict(id="jip26-lr-13", topic="Puzzles",
+         prompt="Each of the three figures carries three numbers outside it and "
+                "one inside. What will be the value of x, the number inside the "
+                "third figure?\n"
+                "First figure: 8, 6 and 7 outside, 21 inside.\n"
+                "Second figure: 5, 9 and 4 outside, 18 inside.\n"
+                "Third figure: 11, 9 and 10 outside, x inside.",
          options=["10", "20", "30", "40"], answer=2,
-         explanation="The key is 30, but the rule that produces it lives in "
-                     "figures this source does not describe. It is here because "
-                     "it was asked, and it earns nothing."),
+         explanation="Look for one rule that turns the outside numbers into the "
+                     "inside one, and test it on both figures that are complete.\n"
+                     "8 + 6 + 7 = 21, and 5 + 9 + 4 = 18. In both, the number "
+                     "inside is simply the sum of the three outside.\n"
+                     "So x = 11 + 9 + 10 = 30."),
     dict(id="jip26-lr-14", topic="Syllogism",
          prompt="Two statements are given below, followed by four conclusions "
                 "numbered I, II, III and IV. You have to take the given "
