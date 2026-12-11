@@ -62614,17 +62614,17 @@ window.ORBIT_CONFIG = {
       "topic": "Games & Tournaments",
       "qtype": "mcq",
       "difficulty": "Easy",
-      "prompt": "Four teams played a single round robin, so each pair met once. A win is worth 3 points and a draw 1. The results give this table:\n\nTeam | Won | Drawn | Lost | Goals for | Goals against | Points\n--- | --- | --- | --- | --- | --- | ---\nNeha | 2 | 1 | 0 | 6 | 2 | 7\nOjas | 1 | 0 | 2 | 3 | 6 | 3\nPooja | 1 | 1 | 1 | 5 | 3 | 4\nRavi | 1 | 0 | 2 | 3 | 6 | 3\n\nWhich team scored the most goals in the tournament?",
+      "prompt": "Four teams played a single round robin, so each pair met once. A win is worth 3 points and a draw 1. The results give this table:\n\nTeam | Won | Drawn | Lost | Goals for | Goals against | Points\n--- | --- | --- | --- | --- | --- | ---\nNeha | 0 | 1 | 2 | 4 | 6 | 1\nOjas | 2 | 0 | 1 | 7 | 5 | 6\nPooja | 2 | 1 | 0 | 6 | 4 | 7\nRavi | 1 | 0 | 2 | 5 | 7 | 3\n\nWhich team scored the most goals in the tournament?",
       "options": [
         "Pooja",
         "Ravi",
-        "Neha",
-        "Ojas"
+        "Ojas",
+        "Neha"
       ],
       "answer": 2,
-      "explanation": "Read the goals-for column: Neha scored 6, against Ojas 3, Pooja 5, Ravi 3. The points column is a different question -- the team that finished first is Neha, on 7 points, and a side can lead on points without scoring most goals.",
+      "explanation": "Read the goals-for column: Ojas scored 7, against Neha 4, Pooja 6, Ravi 5. The points column is a different question -- the team that finished first is Pooja, on 7 points, and a side can lead on points without scoring most goals.",
       "shortcut": "Points, not goals: the table's last column settles the ranking.",
-      "trap": "Giving Neha, who finished first on points, instead of the top scorer.",
+      "trap": "Giving Pooja, who finished first on points, instead of the top scorer.",
       "tags": [
         "Games & Tournaments"
       ],

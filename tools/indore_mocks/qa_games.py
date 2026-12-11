@@ -53,12 +53,19 @@ LEAGUES = [
     # three shipped mocks read entries 0, 1 and 2 and must keep doing so; the
     # fourth paper reads entry 3 through the explicit map below.
     {
+        # The one league whose top scorer is NOT the team that finished first,
+        # which is what makes paper 6's "most goals" question a real question
+        # rather than a restatement of "who finished first". In the first
+        # version of this table Neha led on both, so the item's stated trap --
+        # "giving the team that finished first instead of the top scorer" --
+        # named its own answer, and a candidate who fell for it scored the mark.
+        # Ojas scores most (7 goals); Pooja finishes first (7 points).
         "teams": ["Neha", "Ojas", "Pooja", "Ravi"],
         "goals": [
-            [0, 3, 1, 2],
-            [0, 0, 2, 1],
-            [1, 1, 0, 3],
-            [1, 2, 0, 0],
+            [0, 2, 0, 2],
+            [3, 0, 2, 2],
+            [0, 3, 0, 3],
+            [3, 0, 2, 0],
         ],
         "points": {"win": 3, "draw": 1, "loss": 0},
     },
