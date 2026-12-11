@@ -224,6 +224,8 @@ def main() -> int:
     # ones show an even number on top; the visible faces come from the paper's
     # own solution, which names them die by die.
     expected |= {"roh20-lr-04"}
+    # IPMAT Rohtak 2019's two-circle figure, behind QA-08 and QA-09.
+    expected |= {"roh19-qa-08", "roh19-qa-09"}
     # JIPMAT 2026's three positions of one die, behind LR-09.
     expected |= {"jip26-lr-09"}
     # JIPMAT 2026's numbered-region diagram behind LR-20: four outlines, fifteen
@@ -264,9 +266,10 @@ def main() -> int:
     # The eight kinds the papers print, plus `flow-steps`: a caselet whose data
     # is a run of parameters (a funnel, a supply chain) has no grid to draw, and
     # a one-column table of it would be a list of labels pretending to be one.
-    check(kinds == ["bar-chart", "circle-construction", "data-table",
-                    "dice-views", "flow-steps", "number-ring", "pie-chart",
-                    "polynomial-graph", "region-diagram", "venn-sets"],
+    check(kinds == ["bar-chart", "circle-construction", "circle-pair",
+                    "data-table", "dice-views", "flow-steps", "number-ring",
+                    "pie-chart", "polynomial-graph", "region-diagram",
+                    "venn-sets"],
           "the figures are the kinds the papers print", ", ".join(kinds))
     # A die question is answered by reading which numbers share a corner with the
     # asked one, so the answer has to fall out of the views that are drawn: every
@@ -789,6 +792,7 @@ def main() -> int:
                     # dropped, and QA-05's arithmetic does not reach any printed
                     # option. Both say in their working that they are not scored.
                     "roh19-qa-01": "not scored",
+                    "roh19-qa-08": "not scored",
                     "roh19-qa-05": "not scored",
                     "jip23-qa-19": "not scored",
                     # The 2026 data questions are not the paper's own print: the
@@ -1206,6 +1210,34 @@ def main() -> int:
         check(wed_down_speed == 22,
               "roh19-qa-04: Wednesday's downstream speed is the 22 kmph keyed",
               f"{float(wed_down_speed)} kmph")
+
+    print("\n8d. The two-circle figure answers the half of the set that it can")
+    # QA-09 is answerable whatever the small circles' measurements are: two of
+    # them fill K across, so K's radius is twice theirs and the ratio is 1 : 4.
+    # QA-08 is not, and the record says so -- this checks that it stays unscored
+    # rather than being quietly given a key the figure does not support.
+    for qid in ("roh19-qa-08", "roh19-qa-09"):
+        figs = as_list(bank[qid].get("figures"))
+        pair = [f for f in figs if f["kind"] == "circle-pair"]
+        check(len(pair) == 1, f"{qid}: it carries the two-circle figure",
+              str(len(pair)))
+        if not pair:
+            continue
+        spec = pair[0]["spec"]
+        outer, inner = spec.get("outer"), spec.get("inner")
+        check(outer and inner and outer > inner,
+              f"{qid}: the figure states K's size and the small circles' size",
+              f"outer {outer}, inner {inner}")
+        # K is twice a small circle across, on any reading of the drawing.
+        check(abs(outer - 4 * inner) < 1e-9 or abs(outer - 2 * inner) < 1e-9,
+              f"{qid}: K's diameter is made up of the two small circles' "
+              "diameters", f"outer {outer}, inner {inner}")
+    check(keyed(bank, "roh19-qa-09") == "1 : 4",
+          "roh19-qa-09: the keyed ratio is the 1 : 4 the figure gives",
+          keyed(bank, "roh19-qa-09"))
+    check(bool(bank["roh19-qa-08"].get("void")),
+          "roh19-qa-08: the area question stays unscored, because the figure "
+          "and its options do not agree", str(bank["roh19-qa-08"].get("void")))
 
     print("\n9. The JIPMAT 2024 figures agree with their own keys")
     j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}

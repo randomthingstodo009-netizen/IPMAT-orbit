@@ -110937,6 +110937,83 @@ window.ORBIT_MOCK_DATA = {
       "id": "roh19-qa-08",
       "section": "qa",
       "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Medium",
+      "prompt": "In the figure, circle K contains two equal circles, one above the other, each touching K and touching the other. The part of K outside the two small circles is shaded. What is the area of the shaded figure?",
+      "answer": 1,
+      "explanation": "This question is NOT SCORED, because the figure and the options disagree and the figure as reproduced does not say which reading it means.\nTake the small circles as having radius 15 ft. They sit one above the other and each touches K, so their diameters fill K: K's radius is 30 ft. The shaded area is then π × 30² − 2 × π × 15² = 900π − 450π = 450π.\nTake them as having diameter 15 ft instead. K's radius is 15 ft, and the shaded area is π × 15² − 2 × π × 7.5² = 225π − 112.5π = 112.5π, which is the keyed option.\nThe two readings give different answers and the printed options fit neither one cleanly: 450π is not offered at all, and 112.5π is only the shaded area on the second reading. The key is shown, and the question is excluded from the total.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Shaded area is the area of K less the two small circles, and K is twice a small circle across.",
+      "trap": null,
+      "passage": null,
+      "void": true,
+      "options": [
+        "56.25π square feet",
+        "112.5π square feet",
+        "225π square feet",
+        "337.4π square feet"
+      ],
+      "figures": {
+        "kind": "circle-pair",
+        "spec": {
+          "outer": 60,
+          "inner": 15,
+          "outerLabel": "K",
+          "topLabel": "L",
+          "bottomLabel": "M",
+          "innerText": "15 ft",
+          "shade": "#dfe4dc",
+          "alt": "A large circle K with two circles of radius 15 feet inside it, one above the other, each touching K and each other. The part of K outside the two small circles is shaded. K's diameter is 60 feet, so its radius is 30 feet.",
+          "caption": "Circle K, with circles L and M of radius 15 ft inside it, each touching K and each other. The shaded part is what is left of K.",
+          "size": 260
+        },
+        "caption": "Circle K, with circles L and M of radius 15 ft inside it, each touching K and each other. The shaded part is what is left of K."
+      }
+    },
+    "roh19-qa-09": {
+      "id": "roh19-qa-09",
+      "section": "qa",
+      "qtype": "mcq",
+      "topic": "Geometry",
+      "difficulty": "Easy",
+      "prompt": "In the same figure, what is the ratio of the area of circle M to the area of circle K?",
+      "answer": 1,
+      "explanation": "However the small circles are measured, they sit one above the other inside K and each touches it, so K's radius is twice the small circle's radius: two diameters make up K's diameter.\nAreas go as the square of the radius, so the ratio is 1² : 2² = 1 : 4 whichever reading of the figure you take. That is the keyed option, and this question does not depend on the ambiguity that makes QA-08 unanswerable.",
+      "tags": [
+        "Geometry"
+      ],
+      "shortcut": "Both areas are πr², and K's radius is twice a small circle's, on either reading of the figure.",
+      "trap": null,
+      "passage": null,
+      "options": [
+        "1 : 8",
+        "1 : 4",
+        "1 : 2",
+        "1 : 1"
+      ],
+      "figures": {
+        "kind": "circle-pair",
+        "spec": {
+          "outer": 60,
+          "inner": 15,
+          "outerLabel": "K",
+          "topLabel": "L",
+          "bottomLabel": "M",
+          "innerText": "15 ft",
+          "shade": "#dfe4dc",
+          "alt": "A large circle K with two circles of radius 15 feet inside it, one above the other, each touching K and each other. The part of K outside the two small circles is shaded. K's diameter is 60 feet, so its radius is 30 feet.",
+          "caption": "Circle K, with circles L and M of radius 15 ft inside it, each touching K and each other. The shaded part is what is left of K.",
+          "size": 260
+        },
+        "caption": "Circle K, with circles L and M of radius 15 ft inside it, each touching K and each other. The shaded part is what is left of K."
+      }
+    },
+    "roh19-qa-10": {
+      "id": "roh19-qa-10",
+      "section": "qa",
+      "qtype": "mcq",
       "topic": "Percentages",
       "difficulty": "Hard",
       "prompt": "If x% of y is equal to z then what percentage of z is x?",
@@ -110955,8 +111032,8 @@ window.ORBIT_MOCK_DATA = {
         "100²/x"
       ]
     },
-    "roh19-qa-09": {
-      "id": "roh19-qa-09",
+    "roh19-qa-11": {
+      "id": "roh19-qa-11",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
@@ -110977,8 +111054,8 @@ window.ORBIT_MOCK_DATA = {
         "90 km/hr"
       ]
     },
-    "roh19-qa-10": {
-      "id": "roh19-qa-10",
+    "roh19-qa-12": {
+      "id": "roh19-qa-12",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Profit & Loss",
@@ -110999,8 +111076,8 @@ window.ORBIT_MOCK_DATA = {
         "Rs 4000"
       ]
     },
-    "roh19-qa-11": {
-      "id": "roh19-qa-11",
+    "roh19-qa-13": {
+      "id": "roh19-qa-13",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Profit & Loss",
@@ -111021,8 +111098,8 @@ window.ORBIT_MOCK_DATA = {
         "Rs 30/dozen"
       ]
     },
-    "roh19-qa-12": {
-      "id": "roh19-qa-12",
+    "roh19-qa-14": {
+      "id": "roh19-qa-14",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Trigonometry",
@@ -111043,8 +111120,8 @@ window.ORBIT_MOCK_DATA = {
         "√3"
       ]
     },
-    "roh19-qa-13": {
-      "id": "roh19-qa-13",
+    "roh19-qa-15": {
+      "id": "roh19-qa-15",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Ratio, Proportion & Variation",
@@ -111065,8 +111142,8 @@ window.ORBIT_MOCK_DATA = {
         "4 hours"
       ]
     },
-    "roh19-qa-14": {
-      "id": "roh19-qa-14",
+    "roh19-qa-16": {
+      "id": "roh19-qa-16",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Quadratic Equations",
@@ -111087,8 +111164,8 @@ window.ORBIT_MOCK_DATA = {
         "no real value of a"
       ]
     },
-    "roh19-qa-15": {
-      "id": "roh19-qa-15",
+    "roh19-qa-17": {
+      "id": "roh19-qa-17",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Modulus",
@@ -111109,8 +111186,8 @@ window.ORBIT_MOCK_DATA = {
         "(√2, ∞)"
       ]
     },
-    "roh19-qa-16": {
-      "id": "roh19-qa-16",
+    "roh19-qa-18": {
+      "id": "roh19-qa-18",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Logical Sequence",
@@ -111131,8 +111208,8 @@ window.ORBIT_MOCK_DATA = {
         "None of these"
       ]
     },
-    "roh19-qa-17": {
-      "id": "roh19-qa-17",
+    "roh19-qa-19": {
+      "id": "roh19-qa-19",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Solids",
@@ -111153,8 +111230,8 @@ window.ORBIT_MOCK_DATA = {
         "2.5cm"
       ]
     },
-    "roh19-qa-18": {
-      "id": "roh19-qa-18",
+    "roh19-qa-20": {
+      "id": "roh19-qa-20",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Progression & Series",
@@ -111175,8 +111252,8 @@ window.ORBIT_MOCK_DATA = {
         "None of the above"
       ]
     },
-    "roh19-qa-19": {
-      "id": "roh19-qa-19",
+    "roh19-qa-21": {
+      "id": "roh19-qa-21",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Progression & Series",
@@ -111197,8 +111274,8 @@ window.ORBIT_MOCK_DATA = {
         "A is larger than B by 1"
       ]
     },
-    "roh19-qa-20": {
-      "id": "roh19-qa-20",
+    "roh19-qa-22": {
+      "id": "roh19-qa-22",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Circles",
@@ -111219,8 +111296,8 @@ window.ORBIT_MOCK_DATA = {
         "midpoint"
       ]
     },
-    "roh19-qa-21": {
-      "id": "roh19-qa-21",
+    "roh19-qa-23": {
+      "id": "roh19-qa-23",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Probability",
@@ -111241,8 +111318,8 @@ window.ORBIT_MOCK_DATA = {
         "2/35"
       ]
     },
-    "roh19-qa-22": {
-      "id": "roh19-qa-22",
+    "roh19-qa-24": {
+      "id": "roh19-qa-24",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Time & Work",
@@ -111263,8 +111340,8 @@ window.ORBIT_MOCK_DATA = {
         "200/27 hrs"
       ]
     },
-    "roh19-qa-23": {
-      "id": "roh19-qa-23",
+    "roh19-qa-25": {
+      "id": "roh19-qa-25",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Ratio, Proportion & Variation",
@@ -111285,8 +111362,8 @@ window.ORBIT_MOCK_DATA = {
         "1 : 5 : 7"
       ]
     },
-    "roh19-qa-24": {
-      "id": "roh19-qa-24",
+    "roh19-qa-26": {
+      "id": "roh19-qa-26",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Ratio, Proportion & Variation",
@@ -111307,8 +111384,8 @@ window.ORBIT_MOCK_DATA = {
         "None of these"
       ]
     },
-    "roh19-qa-25": {
-      "id": "roh19-qa-25",
+    "roh19-qa-27": {
+      "id": "roh19-qa-27",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Percentages",
@@ -111329,8 +111406,8 @@ window.ORBIT_MOCK_DATA = {
         "0.00025555...."
       ]
     },
-    "roh19-qa-26": {
-      "id": "roh19-qa-26",
+    "roh19-qa-28": {
+      "id": "roh19-qa-28",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Factorisation",
@@ -111351,8 +111428,8 @@ window.ORBIT_MOCK_DATA = {
         "7/1275"
       ]
     },
-    "roh19-qa-27": {
-      "id": "roh19-qa-27",
+    "roh19-qa-29": {
+      "id": "roh19-qa-29",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Percentages",
@@ -111373,8 +111450,8 @@ window.ORBIT_MOCK_DATA = {
         "25"
       ]
     },
-    "roh19-qa-28": {
-      "id": "roh19-qa-28",
+    "roh19-qa-30": {
+      "id": "roh19-qa-30",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Mathematical Operations",
@@ -111395,8 +111472,8 @@ window.ORBIT_MOCK_DATA = {
         "2838"
       ]
     },
-    "roh19-qa-29": {
-      "id": "roh19-qa-29",
+    "roh19-qa-31": {
+      "id": "roh19-qa-31",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Triangles",
@@ -111417,8 +111494,8 @@ window.ORBIT_MOCK_DATA = {
         "121√3 − 48π cm²"
       ]
     },
-    "roh19-qa-30": {
-      "id": "roh19-qa-30",
+    "roh19-qa-32": {
+      "id": "roh19-qa-32",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Linear Equation",
@@ -111439,8 +111516,8 @@ window.ORBIT_MOCK_DATA = {
         "11 years"
       ]
     },
-    "roh19-qa-31": {
-      "id": "roh19-qa-31",
+    "roh19-qa-33": {
+      "id": "roh19-qa-33",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Ratio, Proportion & Variation",
@@ -111461,8 +111538,8 @@ window.ORBIT_MOCK_DATA = {
         "12 Months"
       ]
     },
-    "roh19-qa-32": {
-      "id": "roh19-qa-32",
+    "roh19-qa-34": {
+      "id": "roh19-qa-34",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Time & Work",
@@ -111483,8 +111560,8 @@ window.ORBIT_MOCK_DATA = {
         "50 days"
       ]
     },
-    "roh19-qa-33": {
-      "id": "roh19-qa-33",
+    "roh19-qa-35": {
+      "id": "roh19-qa-35",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Time, Speed & Distance",
@@ -111505,8 +111582,8 @@ window.ORBIT_MOCK_DATA = {
         "1 hr 30 min"
       ]
     },
-    "roh19-qa-34": {
-      "id": "roh19-qa-34",
+    "roh19-qa-36": {
+      "id": "roh19-qa-36",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Indices",
@@ -111527,8 +111604,8 @@ window.ORBIT_MOCK_DATA = {
         "5 raised to the power 4.2"
       ]
     },
-    "roh19-qa-35": {
-      "id": "roh19-qa-35",
+    "roh19-qa-37": {
+      "id": "roh19-qa-37",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Miscellaneous",
@@ -111549,8 +111626,8 @@ window.ORBIT_MOCK_DATA = {
         "4"
       ]
     },
-    "roh19-qa-36": {
-      "id": "roh19-qa-36",
+    "roh19-qa-38": {
+      "id": "roh19-qa-38",
       "section": "qa",
       "qtype": "mcq",
       "topic": "HCF & LCM",
@@ -111571,8 +111648,8 @@ window.ORBIT_MOCK_DATA = {
         "8/27"
       ]
     },
-    "roh19-qa-37": {
-      "id": "roh19-qa-37",
+    "roh19-qa-39": {
+      "id": "roh19-qa-39",
       "section": "qa",
       "qtype": "mcq",
       "topic": "Progression & Series",
@@ -115136,16 +115213,16 @@ window.ORBIT_MOCK_DATA = {
       "patternKey": "rohtak",
       "exam": "IPMAT Rohtak — previous year",
       "title": "IPMAT Rohtak 2019 (partial)",
-      "subtitle": "Previous year paper · 109 of 120 questions · 120 minutes",
+      "subtitle": "Previous year paper · 111 of 120 questions · 120 minutes",
       "durationMin": 120,
-      "questionCount": 109,
+      "questionCount": 111,
       "sections": [
         {
           "key": "qa",
           "short": "QA",
           "label": "Quantitative Ability",
           "qtype": "mcq",
-          "count": 37,
+          "count": 39,
           "questionIds": [
             "roh19-qa-01",
             "roh19-qa-02",
@@ -115183,7 +115260,9 @@ window.ORBIT_MOCK_DATA = {
             "roh19-qa-34",
             "roh19-qa-35",
             "roh19-qa-36",
-            "roh19-qa-37"
+            "roh19-qa-37",
+            "roh19-qa-38",
+            "roh19-qa-39"
           ],
           "durationMin": 40
         },
@@ -115281,10 +115360,10 @@ window.ORBIT_MOCK_DATA = {
         }
       ],
       "notes": [
-        "PARTIAL PAPER. 37 of the 40 Quantitative Ability questions and 32 of the 40 Logical Reasoning questions are here; the Verbal Ability section is complete at 40. Nothing has been invented to fill a gap.",
-        "What is missing, and why. Three of the forty QA items were never in the source at all, two geometry items need a figure that survives only as a scanned image, and the paper's last QA item is a clock question the source cut off mid-sentence. In Logical Reasoning, two items are picture questions and six the source does not carry. Every one of the 13 is a question that cannot be printed as it was set, so it is left out rather than reconstructed by eye.",
-        "The boat-and-stream set (QA-01 to QA-05) is here in full. It was listed as missing in the first pass because its two pie charts and its stream table were thought to survive only as images; they were subsequently found in 2IIM's reproduction, and the questions are numbered by the paper's own numbering. Where the paper's own key does not follow from the data, the working says so on the question -- two of the five are questions the paper itself dropped, and they are shown but not scored.",
-        "The questions here are numbered as this paper numbers them where that is known, and by this edition where it is not, because the paper's own numbering runs over the 13 gaps. The counts are what matter: 37 + 32 + 40 = 109.",
+        "PARTIAL PAPER. 39 of the 40 Quantitative Ability questions and 32 of the 40 Logical Reasoning questions are here; the Verbal Ability section is complete at 40. Nothing has been invented to fill a gap.",
+        "What is missing, and why. Eight of the forty QA items were never in the source at all, and the paper's last QA item is a clock question the source cut off mid-sentence. In Logical Reasoning, two items are picture questions and six the source does not carry. Every one of the nine is a question that cannot be printed as it was set, so it is left out rather than reconstructed by eye.",
+        "Two sets that were listed as missing are now here in full, both found in 2IIM's reproduction of the 2019 paper. The boat-and-stream set (QA-01 to QA-05) brings its two pie charts and its stream table; one of its five is a question the paper itself dropped and is shown but not scored. The two-circle set (QA-08 and QA-09) brings its figure. Where the paper's own key does not follow from the data, the working says so on the question.",
+        "The questions here are numbered as this paper numbers them where that is known, and by this edition where it is not, because the paper's own numbering runs over the 13 gaps. The counts are what matter: 39 + 32 + 40 = 111.",
         "Section timings shown add up to the paper's 120 minutes, but the 2019 paper had no sectional lock. The split is a guide to how long to spend, not a rule the clock enforces.",
         "+4 correct, −1 wrong on every section.",
         "IIM Rohtak has not released its papers since 2020."

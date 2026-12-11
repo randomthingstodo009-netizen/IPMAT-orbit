@@ -1085,6 +1085,34 @@ BOAT_STREAM_SPEC = {
     "caption": "Speed of the stream on each day of the week.",
 }
 FIGURES_ROHTAK = {}
+
+# --- IPMAT Rohtak 2019, the two-circle geometry set (QA-08 and QA-09) --------
+#
+# The paper prints one larger circle K with two circles of 15 ft inside it --
+# circles L and M -- each touching K and touching each other, so the two inner
+# circles' diameters add up to K's and K's diameter is 60 ft, its radius 30 ft.
+# The shaded region is what is left of K. Transcribed from the figure the paper
+# prints; the radii are the ones written on it (15 H on each inner circle).
+CIRCLES_2019_SPEC = {
+    "outer": 60,          # diameter of K, in feet
+    "inner": 15,          # radius of L and M, in feet
+    "outerLabel": "K",
+    "topLabel": "L",
+    "bottomLabel": "M",
+    "innerText": "15 ft",
+    "shade": "#dfe4dc",
+    "alt": ("A large circle K with two circles of radius 15 feet inside it, one "
+            "above the other, each touching K and each other. The part of K "
+            "outside the two small circles is shaded. K's diameter is 60 feet, so "
+            "its radius is 30 feet."),
+    "caption": ("Circle K, with circles L and M of radius 15 ft inside it, each "
+                "touching K and each other. The shaded part is what is left of K."),
+    "size": 260,
+}
+for _qid in ("roh19-qa-08", "roh19-qa-09"):
+    FIGURES_ROHTAK[_qid] = {"kind": "circle-pair", "spec": CIRCLES_2019_SPEC,
+                            "caption": CIRCLES_2019_SPEC["caption"]}
+
 for _qid in ("roh19-qa-02", "roh19-qa-03", "roh19-qa-04", "roh19-qa-05"):
     FIGURES_ROHTAK[_qid] = [_pie(BOAT_UPSTREAM_SPEC),
                             _pie(BOAT_DOWNSTREAM_SPEC),

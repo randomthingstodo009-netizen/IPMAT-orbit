@@ -794,6 +794,59 @@
     return svg;
   }
 
+  /* Two circles inside a third, each touching it and each other: the figure a
+     "what is the shaded area" question is asked about. The two inner circles
+     carry their own radii, and the outer circle is drawn from them, so the
+     drawing cannot contradict the numbers the question is worked from. The
+     shaded part is everything in the outer circle that is in neither inner one
+     -- drawn as a ring filled first, then the two inner circles punched out with
+     their own fill, which is how the paper prints it. */
+  function circlePair(spec, size) {
+    const outer = Number(spec.outer || 0);
+    const inner = Number(spec.inner || 0);
+    if (!outer || !inner || 2 * inner > outer) return null;
+    const cx = size / 2, cy = size / 2;
+    const scale = (size / 2 - Math.max(18, size * 0.08)) / outer;
+    const R = outer * scale, r = inner * scale;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${size} ${size}`, width: size, height: size,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'Two circles inside a larger circle',
+    });
+    // The shaded remainder.
+    svg.append(svgEl('circle', { cx, cy, r: R, fill: spec.shade || '#dfe4dc',
+                                 stroke: '#2f4636', 'stroke-width': 1.8 }));
+    // The two inner circles, one above the other, meeting at the centre.
+    [['top', cy - r], ['bottom', cy + r]].forEach(([which, y]) => {
+      svg.append(svgEl('circle', { cx, cy: y, r, fill: '#ffffff',
+                                   stroke: '#2f4636', 'stroke-width': 1.6 }));
+    });
+    const t = (x, y, text, opts) => {
+      const el = svgEl('text', Object.assign({
+        x: x.toFixed(1), y: y.toFixed(1), 'font-size': Math.max(11, size * 0.05),
+        'font-weight': '700', fill: '#2f4636', 'text-anchor': 'middle',
+      }, opts || {}));
+      el.textContent = text;
+      svg.append(el);
+    };
+    if (spec.labels !== false) {
+      // The label of the outer circle sits clear of the inner pair.
+      t(cx - R * 0.72, cy + 4, spec.outerLabel || 'K', { 'text-anchor': 'end' });
+      t(cx - r * 0.55, cy - r, spec.topLabel || 'L');
+      t(cx - r * 0.55, cy + r, spec.bottomLabel || 'M');
+      // Each inner circle's size, printed where the paper prints it.
+      t(cx + r * 0.52, cy - r, spec.innerText || '', { 'text-anchor': 'start' });
+      t(cx + r * 0.52, cy + r, spec.innerText || '', { 'text-anchor': 'start' });
+    }
+    return svg;
+  }
+
+  function circlePairFigure(spec) {
+    const svg = circlePair(spec, Number(spec.size || 260));
+    return svg ? { svg, legend: null } : null;
+  }
+
   function diceFigure(spec) {
     const svg = diceViews(spec, Math.max(260, 100 * (spec.views || []).length));
     return svg ? { svg, legend: null } : null;
@@ -950,6 +1003,7 @@
     'region-diagram': regionFigure,
     'flow-steps': flowFigure,
     'dice-views': diceFigure,
+    'circle-pair': circlePairFigure,
     'polynomial-graph': polynomialFigure,
   };
 

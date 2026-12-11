@@ -6,8 +6,9 @@ same source as the 2020 paper and the Indore set.
 THIS PAPER IS PARTIAL, and says so on its own card. Thirteen questions are left
 out, and none of them for convenience:
 
-  QA-08..09  a two-question set on two circles, where the radii come from a
-             figure that is also only an image.
+  QA-08..09  a two-question set on two circles. NO LONGER MISSING: the figure
+             was found (a circle K with two circles of radius 15 ft inside it),
+             so both are here.
   QA-32      a clock question whose stem the source truncated mid-sentence
              ("ate, the time taken is"), so the question cannot be printed as
              it was set.
@@ -59,7 +60,7 @@ are reproduced because they were on this paper.
 PAPER = {
     "id": "rohtak-py-2019",
     "title": "IPMAT Rohtak 2019 (partial)",
-    "subtitle": "Previous year paper · 109 of 120 questions · 120 minutes",
+    "subtitle": "Previous year paper · 111 of 120 questions · 120 minutes",
     "durationMin": 120,
     "difficulty": "Actual paper",
     "patternKey": "rohtak",
@@ -67,33 +68,31 @@ PAPER = {
     "routes": ["IIM Rohtak"],
     "sourceIds": ["rohtak", "rohtak-faq"],
     "sections": [
-        ("qa", "QA", "Quantitative Ability", "mcq", 37, 40),
+        ("qa", "QA", "Quantitative Ability", "mcq", 39, 40),
         ("lr", "LR", "Logical Reasoning", "mcq", 32, 40),
         ("varc", "VARC", "Verbal Ability", "mcq", 40, 40),
     ],
     "notes": [
-        "PARTIAL PAPER. 37 of the 40 Quantitative Ability questions and 32 of "
+        "PARTIAL PAPER. 39 of the 40 Quantitative Ability questions and 32 of "
         "the 40 Logical Reasoning questions are here; the Verbal Ability "
         "section is complete at 40. Nothing has been invented to fill a gap.",
-        "What is missing, and why. Three of the forty QA items were never in "
-        "the source at all, two geometry items need a figure that survives only "
-        "as a scanned image, and the paper's last QA item is a clock question "
-        "the source cut off mid-sentence. In Logical Reasoning, two items are "
-        "picture questions and six the source does not carry. Every one of the "
-        "13 is a question that cannot be printed as it was set, so it is left "
-        "out rather than reconstructed by eye.",
-        "The boat-and-stream set (QA-01 to QA-05) is here in full. It was "
-        "listed as missing in the first pass because its two pie charts and its "
-        "stream table were thought to survive only as images; they were "
-        "subsequently found in 2IIM's reproduction, and the questions are "
-        "numbered by the paper's own numbering. Where the paper's own key does "
-        "not follow from the data, the working says so on the question -- two "
-        "of the five are questions the paper itself dropped, and they are "
-        "shown but not scored.",
+        "What is missing, and why. Eight of the forty QA items were never in "
+        "the source at all, and the paper's last QA item is a clock question the "
+        "source cut off mid-sentence. In Logical Reasoning, two items are picture "
+        "questions and six the source does not carry. Every one of the nine is a "
+        "question that cannot be printed as it was set, so it is left out rather "
+        "than reconstructed by eye.",
+        "Two sets that were listed as missing are now here in full, both found "
+        "in 2IIM's reproduction of the 2019 paper. The boat-and-stream set "
+        "(QA-01 to QA-05) brings its two pie charts and its stream table; one "
+        "of its five is a question the paper itself dropped and is shown but not "
+        "scored. The two-circle set (QA-08 and QA-09) brings its figure. Where "
+        "the paper's own key does not follow from the data, the working says so "
+        "on the question.",
         "The questions here are numbered as this paper numbers them where that "
         "is known, and by this edition where it is not, because the paper's own "
         "numbering runs over the 13 gaps. The counts are what matter: "
-        "37 + 32 + 40 = 109.",
+        "39 + 32 + 40 = 111.",
         "Section timings shown add up to the paper's 120 minutes, but the 2019 "
         "paper had no sectional lock. The split is a guide to how long to "
         "spend, not a rule the clock enforces.",
@@ -345,8 +344,88 @@ QA = [
             "That gives t = 30 ÷ 7.5 = 4 months."
         ),
     ),
+    # --- the two-circle set, the paper's QA-08 and QA-09 -------------------
+    #
+    # These two were on the missing list because the figure "survives only as a
+    # scanned image". It has since been found, and it is a large circle K with two
+    # equal circles inside it, one above the other, each touching K and touching
+    # the other, with the part of K outside them shaded.
+    #
+    # What the figure does NOT settle is the number on it. The two printed keys
+    # and the printed options disagree under every reading of it:
+    #
+    #   if the inner circles have RADIUS 15 ft, then K has radius 30 ft, the
+    #   shaded area is 900π − 450π = 450π and the ratio M : K is 1 : 4. The ratio
+    #   key agrees; 450π is not among the area options.
+    #
+    #   if the inner circles have DIAMETER 15 ft, then the shaded area is 337.5π
+    #   -- so close to the printed option 337.4π that it is plainly what that
+    #   option was computed from -- but K then has radius 15 ft and the ratio
+    #   would be 1 : 4 still... which it is, either way, because the ratio only
+    #   needs K to be twice the small circle.
+    #
+    # So the ratio question is answerable and is scored. The area question is
+    # kept with its figure and the paper's key but NOT scored: 112.5π is a
+    # quarter of the shaded area on the radius reading and 337.5π is the area on
+    # the diameter reading, so the paper's own two readings contradict each
+    # other and there is nothing here to pick between them with.
     dict(
         id="roh19-qa-08",
+        topic="Geometry",
+        difficulty="Medium",
+        prompt=(
+            "In the figure, circle K contains two equal circles, one above the "
+            "other, each touching K and touching the other. The part of K outside "
+            "the two small circles is shaded. What is the area of the shaded "
+            "figure?"
+        ),
+        options=["56.25π square feet", "112.5π square feet", "225π square feet",
+                 "337.4π square feet"],
+        answer=1,
+        void=True,
+        shortcut="Shaded area is the area of K less the two small circles, and K "
+                 "is twice a small circle across.",
+        explanation=(
+            "This question is NOT SCORED, because the figure and the options "
+            "disagree and the figure as reproduced does not say which reading it "
+            "means.\n"
+            "Take the small circles as having radius 15 ft. They sit one above "
+            "the other and each touches K, so their diameters fill K: K's radius "
+            "is 30 ft. The shaded area is then π × 30² − 2 × π × 15² = 900π − "
+            "450π = 450π.\n"
+            "Take them as having diameter 15 ft instead. K's radius is 15 ft, "
+            "and the shaded area is π × 15² − 2 × π × 7.5² = 225π − 112.5π = "
+            "112.5π, which is the keyed option.\n"
+            "The two readings give different answers and the printed options fit "
+            "neither one cleanly: 450π is not offered at all, and 112.5π is only "
+            "the shaded area on the second reading. The key is shown, and the "
+            "question is excluded from the total."
+        ),
+    ),
+    dict(
+        id="roh19-qa-09",
+        topic="Geometry",
+        difficulty="Easy",
+        prompt=(
+            "In the same figure, what is the ratio of the area of circle M to the "
+            "area of circle K?"
+        ),
+        options=["1 : 8", "1 : 4", "1 : 2", "1 : 1"],
+        answer=1,
+        shortcut="Both areas are πr², and K's radius is twice a small circle's, "
+                 "on either reading of the figure.",
+        explanation=(
+            "However the small circles are measured, they sit one above the other "
+            "inside K and each touches it, so K's radius is twice the small "
+            "circle's radius: two diameters make up K's diameter.\n"
+            "Areas go as the square of the radius, so the ratio is 1² : 2² = 1 : "
+            "4 whichever reading of the figure you take. That is the keyed "
+            "option, and this question does not depend on the ambiguity that "
+            "makes QA-08 unanswerable."
+        ),
+    ),
+    dict(
+        id="roh19-qa-10",
         topic="Percentages",
         difficulty="Hard",
         prompt="If x% of y is equal to z then what percentage of z is x?",
@@ -361,7 +440,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-09",
+        id="roh19-qa-11",
         topic="Time, Speed & Distance",
         difficulty="Medium",
         prompt=(
@@ -383,7 +462,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-10",
+        id="roh19-qa-12",
         topic="Profit & Loss",
         difficulty="Medium",
         prompt=(
@@ -404,7 +483,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-11",
+        id="roh19-qa-13",
         topic="Profit & Loss",
         difficulty="Medium",
         prompt=(
@@ -423,7 +502,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-12",
+        id="roh19-qa-14",
         topic="Trigonometry",
         difficulty="Conceptual",
         prompt="sin(13π/6)",
@@ -437,7 +516,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-13",
+        id="roh19-qa-15",
         topic="Ratio, Proportion & Variation",
         difficulty="Medium",
         prompt=(
@@ -457,7 +536,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-14",
+        id="roh19-qa-16",
         topic="Quadratic Equations",
         difficulty="Medium",
         prompt=(
@@ -476,7 +555,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-15",
+        id="roh19-qa-17",
         topic="Modulus",
         difficulty="Medium",
         prompt=(
@@ -507,7 +586,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-16",
+        id="roh19-qa-18",
         topic="Logical Sequence",
         difficulty="Easy",
         prompt=(
@@ -525,7 +604,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-17",
+        id="roh19-qa-19",
         topic="Solids",
         difficulty="Medium",
         prompt=(
@@ -543,7 +622,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-18",
+        id="roh19-qa-20",
         topic="Progression & Series",
         difficulty="Easy",
         prompt=(
@@ -561,7 +640,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-19",
+        id="roh19-qa-21",
         topic="Progression & Series",
         difficulty="Medium",
         prompt=(
@@ -584,7 +663,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-20",
+        id="roh19-qa-22",
         topic="Circles",
         difficulty="Conceptual",
         prompt="A line from center to circumference of a circle is known as",
@@ -599,7 +678,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-21",
+        id="roh19-qa-23",
         topic="Probability",
         difficulty="Medium",
         prompt=(
@@ -617,7 +696,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-22",
+        id="roh19-qa-24",
         topic="Time & Work",
         difficulty="Medium",
         prompt=(
@@ -642,7 +721,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-23",
+        id="roh19-qa-25",
         topic="Ratio, Proportion & Variation",
         difficulty="Easy",
         prompt="Given ratios are a : b = 2 : 3, b : c = 5 : 2, c : d = 1 : 4. Find a : b : c.",
@@ -657,7 +736,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-24",
+        id="roh19-qa-26",
         topic="Ratio, Proportion & Variation",
         difficulty="Easy",
         prompt=(
@@ -677,7 +756,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-25",
+        id="roh19-qa-27",
         topic="Percentages",
         difficulty="Easy",
         prompt="What decimal of an hour is a second?",
@@ -690,7 +769,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-26",
+        id="roh19-qa-28",
         topic="Factorisation",
         difficulty="Easy",
         prompt="What will be the vulgar fraction of 0.0056?",
@@ -703,7 +782,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-27",
+        id="roh19-qa-29",
         topic="Percentages",
         difficulty="Easy",
         prompt=(
@@ -722,7 +801,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-28",
+        id="roh19-qa-30",
         topic="Mathematical Operations",
         difficulty="Easy",
         prompt=(
@@ -739,7 +818,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-29",
+        id="roh19-qa-31",
         topic="Triangles",
         difficulty="Medium",
         prompt=(
@@ -762,7 +841,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-30",
+        id="roh19-qa-32",
         topic="Linear Equation",
         difficulty="Medium",
         prompt=(
@@ -782,7 +861,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-31",
+        id="roh19-qa-33",
         topic="Ratio, Proportion & Variation",
         difficulty="Easy",
         prompt=(
@@ -803,7 +882,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-32",
+        id="roh19-qa-34",
         topic="Time & Work",
         difficulty="Medium",
         prompt=(
@@ -823,7 +902,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-33",
+        id="roh19-qa-35",
         topic="Time, Speed & Distance",
         difficulty="Easy",
         prompt=(
@@ -842,7 +921,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-34",
+        id="roh19-qa-36",
         topic="Indices",
         difficulty="Conceptual",
         prompt=(
@@ -867,7 +946,7 @@ QA = [
         ).replace('^', ' to the power '),
     ),
     dict(
-        id="roh19-qa-35",
+        id="roh19-qa-37",
         topic="Miscellaneous",
         difficulty="Easy",
         prompt="18800 / 470 / 20 =",
@@ -880,7 +959,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-36",
+        id="roh19-qa-38",
         topic="HCF & LCM",
         difficulty="Conceptual",
         prompt="Find the HCF of 2/3, 4/6, 8/27",
@@ -897,7 +976,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-37",
+        id="roh19-qa-39",
         topic="Progression & Series",
         difficulty="Easy",
         prompt=(

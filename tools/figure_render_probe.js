@@ -66,7 +66,7 @@ setTimeout(() => {
       const table = node.querySelector('table');
       const drawing = ['pie-chart', 'bar-chart', 'number-ring', 'circle-construction',
                        'venn-sets', 'polynomial-graph', 'region-diagram',
-                       'flow-steps', 'dice-views'].includes(f.kind);
+                       'flow-steps', 'dice-views', 'circle-pair'].includes(f.kind);
       check(drawing ? !!svg : !!table,
         qid + ': a ' + f.kind + (drawing ? ' is drawn as SVG' : ' is a real table'));
       if (svg) {
