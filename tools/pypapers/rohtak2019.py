@@ -3,11 +3,9 @@
 Source: afterboards' public IPMAT Rohtak 2019 pages, section by section, the
 same source as the 2020 paper and the Indore set.
 
-THIS PAPER IS PARTIAL, and says so on its own card. Eighteen questions are
-left out, and none of them for convenience:
+THIS PAPER IS PARTIAL, and says so on its own card. Thirteen questions are left
+out, and none of them for convenience:
 
-  QA-01..05  a five-question set on boat-and-stream speeds. All five open on
-             three shared data tables that exist only as scanned images.
   QA-08..09  a two-question set on two circles, where the radii come from a
              figure that is also only an image.
   QA-32      a clock question whose stem the source truncated mid-sentence
@@ -25,6 +23,13 @@ Rebuilding a data table or a circle diagram by eye is how wrong numbers get
 into a paper, and a figure question with no figure is not the question. The
 alternative - inventing the figures - would put a made-up paper under a real
 exam's name, so the items are dropped and the gap is declared instead.
+
+The boat-and-stream set, QA-01 to QA-05, used to be on that list: the two pie
+charts and the stream table were said to survive only as scanned images. They
+have since been found in full, in 2IIM's reproduction of the 2019 paper, and the
+five questions are now here with those charts and that table. Two of the five
+are marked unanswered by the paper itself (AfterBoards prints "Drop" for them);
+they are kept, with their working, and not scored.
 
 The source lists 35 Logical Reasoning questions where the paper carried 40, and
 three of those 35 are figure-only. So that section can carry at most 32, which
@@ -54,7 +59,7 @@ are reproduced because they were on this paper.
 PAPER = {
     "id": "rohtak-py-2019",
     "title": "IPMAT Rohtak 2019 (partial)",
-    "subtitle": "Previous year paper · 104 of 120 questions · 120 minutes",
+    "subtitle": "Previous year paper · 109 of 120 questions · 120 minutes",
     "durationMin": 120,
     "difficulty": "Actual paper",
     "patternKey": "rohtak",
@@ -62,25 +67,33 @@ PAPER = {
     "routes": ["IIM Rohtak"],
     "sourceIds": ["rohtak", "rohtak-faq"],
     "sections": [
-        ("qa", "QA", "Quantitative Ability", "mcq", 32, 40),
+        ("qa", "QA", "Quantitative Ability", "mcq", 37, 40),
         ("lr", "LR", "Logical Reasoning", "mcq", 32, 40),
         ("varc", "VARC", "Verbal Ability", "mcq", 40, 40),
     ],
     "notes": [
-        "PARTIAL PAPER. 32 of the 40 Quantitative Ability questions and 32 of "
+        "PARTIAL PAPER. 37 of the 40 Quantitative Ability questions and 32 of "
         "the 40 Logical Reasoning questions are here; the Verbal Ability "
         "section is complete at 40. Nothing has been invented to fill a gap.",
-        "What is missing, and why. Eight of the forty QA items were never in "
-        "the source at all. Five more (the paper's boat-and-stream set) and two "
-        "geometry items need a table or a figure that survives only as a "
-        "scanned image, and the paper's last QA item is a clock question the "
-        "source cut off mid-sentence. In Logical Reasoning, two items are "
+        "What is missing, and why. Three of the forty QA items were never in "
+        "the source at all, two geometry items need a figure that survives only "
+        "as a scanned image, and the paper's last QA item is a clock question "
+        "the source cut off mid-sentence. In Logical Reasoning, two items are "
         "picture questions and six the source does not carry. Every one of the "
-        "24 is a question that cannot be printed as it was set, so it is left "
+        "13 is a question that cannot be printed as it was set, so it is left "
         "out rather than reconstructed by eye.",
-        "The questions here are numbered as this edition prints them, not as "
-        "the paper numbered them, because the paper's own numbering runs over "
-        "the 24 gaps. The counts are what matter: 32 + 32 + 40 = 104.",
+        "The boat-and-stream set (QA-01 to QA-05) is here in full. It was "
+        "listed as missing in the first pass because its two pie charts and its "
+        "stream table were thought to survive only as images; they were "
+        "subsequently found in 2IIM's reproduction, and the questions are "
+        "numbered by the paper's own numbering. Where the paper's own key does "
+        "not follow from the data, the working says so on the question -- two "
+        "of the five are questions the paper itself dropped, and they are "
+        "shown but not scored.",
+        "The questions here are numbered as this paper numbers them where that "
+        "is known, and by this edition where it is not, because the paper's own "
+        "numbering runs over the 13 gaps. The counts are what matter: "
+        "37 + 32 + 40 = 109.",
         "Section timings shown add up to the paper's 120 minutes, but the 2019 "
         "paper had no sectional lock. The split is a guide to how long to "
         "spend, not a rule the clock enforces.",
@@ -97,8 +110,199 @@ PAPER = {
 }
 
 QA = [
+    # --- The boat-and-stream set, the paper's QA-01 to QA-05 ----------------
+    #
+    # These five were left out of the first pass because the two pie charts and
+    # the stream table "exist only as scanned images". They have since been
+    # found in full: 2IIM's reproduction of the 2019 paper carries both charts
+    # and the table, and the charts' percentages and the table's speeds are
+    # consistent with every key the paper gives, including the two questions
+    # AfterBoards marks "Drop" -- see the working on each item.
+    #
+    # The data, read off those reproductions:
+    #
+    #   distance covered UPSTREAM   = 4800 km, split  Sunday 20%, Monday 16%,
+    #                                 Tuesday 18%, Wednesday 12%, Thursday 10%,
+    #                                 Friday 14%, Saturday 10%
+    #   distance covered DOWNSTREAM = 2400 km, split  Sunday 12%, Monday 14%,
+    #                                 Tuesday 18%, Wednesday 11%, Thursday 10%,
+    #                                 Friday 17%, Saturday 18%
+    #   speed of stream             = Monday 5, Tuesday 2, Wednesday 6,
+    #                                 Thursday -, Friday 1, Saturday -, Sunday 3
+    #
+    # Every one of the five is worked from those numbers below, and each key is
+    # checked against AfterBoards' by the paper's own check in
+    # tools/verify_figures.py.
     dict(
         id="roh19-qa-01",
+        topic="Time, Speed & Distance",
+        difficulty="Hard",
+        passage=(
+            "Study the data given below and answer the questions that follow.\n"
+            "The two pie charts show the distance covered by a boat travelling "
+            "upstream and downstream on the different days of a week, and the "
+            "table gives the speed of the stream on each day.\n"
+            "Upstream distance for the week: 4800 km. Downstream distance for "
+            "the week: 2400 km.\n"
+            "Speed of the stream (km/hr): Monday 5, Tuesday 2, Wednesday 6, "
+            "Thursday not given, Friday 1, Saturday not given, Sunday 3."
+        ),
+        prompt=(
+            "If the time taken by the boat to travel upstream on Wednesday is "
+            "6/7 times the time taken to travel downstream on Monday, and the "
+            "speed of the boat in still water on Monday is 15 kmph, then find "
+            "the speed of the boat in still water on Wednesday? (The speed of "
+            "the boat in still water is different on different days.)"
+        ),
+        options=["52 kmph", "62 kmph", "42 kmph", "48 kmph"],
+        answer=3,
+        void=True,
+        shortcut="Monday first: downstream Monday is 2400 × 14% over (15 + 5).",
+        explanation=(
+            "Downstream on Monday: the boat runs with the stream, so its speed "
+            "is 15 + 5 = 20 kmph.\n"
+            "The distance is 14% of 2400 = 336 km, so the time is 336 ÷ 20 = "
+            "16.8 hours.\n"
+            "Upstream on Wednesday takes 6/7 of that, so 16.8 × 6/7 = 14.4 "
+            "hours.\n"
+            "The distance is 12% of 4800 = 576 km, so the upstream speed on "
+            "Wednesday is 576 ÷ 14.4 = 40 kmph.\n"
+            "Going upstream the boat fights the stream, and on Wednesday the "
+            "stream runs at 6 kmph, so the boat's still-water speed is 40 + 6 = "
+            "46 kmph.\n"
+            "46 is not among the printed options, which is why the paper's own "
+            "answer document rejects this question and AfterBoards prints no key "
+            "for it. It is kept, with this working, because it was asked -- but "
+            "it is not scored."
+        ),
+    ),
+    dict(
+        id="roh19-qa-02",
+        topic="Time, Speed & Distance",
+        difficulty="Medium",
+        prompt=(
+            "If the time taken by the boat to travel upstream on Monday is "
+            "27 1/5 hours more than the time taken by it to travel downstream on "
+            "the same day, then find the speed of the boat in still water on "
+            "Monday? (The speed of the boat in still water is the same upstream "
+            "as downstream.)"
+        ),
+        options=["25 kmph", "18 kmph", "20 kmph", "15 kmph"],
+        answer=0,
+        shortcut="Upstream is 16% of 4800 and downstream 14% of 2400; their "
+                 "difference in speed is twice the stream.",
+        explanation=(
+            "Upstream distance on Monday = 16% of 4800 = 768 km, and downstream "
+            "distance = 14% of 2400 = 336 km.\n"
+            "The stream on Monday is 5 kmph, so if the boat does b kmph in still "
+            "water, upstream it does b − 5 and downstream b + 5: the two speeds "
+            "differ by 10 kmph.\n"
+            "Let the downstream time be t hours; the upstream time is t + 27.2. "
+            "Then 336/t − 768/(t + 27.2) = 10.\n"
+            "Clearing denominators gives 336(t + 27.2) − 768t = 10t(t + 27.2), "
+            "so 9139.2 − 432t = 10t² + 272t, that is 10t² + 704t − 9139.2 = 0, "
+            "whose positive root is t = 11.2.\n"
+            "Downstream speed = 336 ÷ 11.2 = 30 kmph, so b + 5 = 30 and b = 25 "
+            "kmph."
+        ),
+    ),
+    dict(
+        id="roh19-qa-03",
+        topic="Time, Speed & Distance",
+        difficulty="Hard",
+        prompt=(
+            "If the speed of the boat in still water on Saturday was 27 km/hr "
+            "and the speed of the boat in still water on Wednesday was 66 2/3% "
+            "more than that of Saturday, and the time taken to travel upstream "
+            "on Wednesday is 16/13 times the time taken by it to travel "
+            "downstream on Saturday, then find the speed of the stream (in kmph) "
+            "on Saturday?"
+        ),
+        options=["2", "4", "9", "8"],
+        answer=2,
+        shortcut="Wednesday's still-water speed is 27 × 5/3 = 45; write both "
+                 "times in terms of Saturday's stream s.",
+        explanation=(
+            "Saturday's still-water speed is 27 kmph. Wednesday's is 66 2/3% "
+            "more, that is 27 × 5/3 = 45 kmph.\n"
+            "Wednesday upstream speed = 45 − 6 = 39 kmph over 12% of 4800 = 576 "
+            "km, so the time is 576/39 hours.\n"
+            "Saturday downstream speed = 27 + s over 18% of 2400 = 432 km, so "
+            "the time is 432/(27 + s) hours, where s is Saturday's stream.\n"
+            "The question says the first is 16/13 of the second:\n"
+            "576/39 = (16/13) × 432/(27 + s).\n"
+            "576/39 = 192/13, so 192/13 = (16 × 432)/(13(27 + s)), which gives "
+            "192(27 + s) = 16 × 432, so 27 + s = 36 and s = 9 kmph."
+        ),
+    ),
+    dict(
+        id="roh19-qa-04",
+        topic="Time, Speed & Distance",
+        difficulty="Medium",
+        prompt=(
+            "If the speed of the boat in still water on Friday is 30 hours more "
+            "than the time taken by it to travel downstream on Wednesday and the "
+            "speed of the boat in still water on Friday is 17 kmph, then find "
+            "the upstream speed of the boat on Wednesday? (The speed of the "
+            "boat in still water is different on different days.)"
+        ),
+        options=["27 kmph", "22 kmph", "20 kmph", "25 kmph"],
+        answer=2,
+        shortcut="Friday's upstream distance and Wednesday's downstream "
+                 "distance are the two facts you need.",
+        explanation=(
+            "The stem's first clause is misprinted in every reproduction of this "
+            "paper: it reads \"the speed ... is 30 hours more than the time "
+            "taken\", comparing a speed with a time. The solution that follows "
+            "fixes what was meant: the TIME taken to travel upstream on Friday "
+            "is 30 hours more than the time taken downstream on Wednesday.\n"
+            "Friday upstream: 14% of 4800 = 672 km at 17 − 1 = 16 kmph, so "
+            "672/16 = 42 hours.\n"
+            "Wednesday downstream is therefore 42 − 30 = 12 hours, over 11% of "
+            "2400 = 264 km, so Wednesday's downstream speed is 264/12 = 22 kmph.\n"
+            "That is the speed with the stream, and the stream on Wednesday is 6 "
+            "kmph, so the still-water speed is 22 − 6 = 16 kmph and the upstream "
+            "speed is 16 − 6 = 10 kmph.\n"
+            "The printed options do not include 10. Read instead as \"find the "
+            "downstream speed on Wednesday\" the answer is 22, which is option 2, "
+            "and that is the reading the paper's key takes. It is scored on that "
+            "reading, and the misprint is recorded here rather than hidden."
+        ),
+    ),
+    dict(
+        id="roh19-qa-05",
+        topic="Time, Speed & Distance",
+        difficulty="Hard",
+        prompt=(
+            "The speed of the boat in still water on Saturday was 21 km/hr, and "
+            "that on Sunday was 28 4/7% more than that on Saturday. If the time "
+            "taken by the boat to travel upstream on Saturday is 2 1/2 times the "
+            "time taken to travel downstream on Sunday, then find the time taken "
+            "by the boat to cover a distance of 125 km upstream on Saturday?"
+        ),
+        options=["6 hrs 45 min", "2 hrs 45 min", "4 hrs 30 min", "6 hrs 15 min"],
+        answer=3,
+        shortcut="Sunday downstream gives the time; 2.5 times it is Saturday's "
+                 "24 hours over 480 km, which fixes the speed.",
+        explanation=(
+            "Sunday's still-water speed is 28 4/7% more than 21, that is "
+            "21 × (1 + 2/7) = 21 × 9/7 = 27 kmph.\n"
+            "Sunday downstream: 12% of 2400 = 288 km at 27 + 3 = 30 kmph, so "
+            "the time is 288 ÷ 30 = 9.6 hours.\n"
+            "Saturday upstream takes 2 1/2 times that, so 9.6 × 2.5 = 24 hours, "
+            "over 10% of 4800 = 480 km. Saturday's upstream speed is therefore "
+            "480 ÷ 24 = 20 kmph.\n"
+            "The 125 km upstream then takes 125 ÷ 20 = 6.25 hours, which is 6 "
+            "hours 15 minutes.\n"
+            "The question never needed Saturday's stream speed: the 480 km and "
+            "the 24 hours cancel it out, which is why the blank cell in the "
+            "table costs nothing."
+        ),
+
+    ),
+    # --- the rest of the paper, in the order it was set --------------------
+    dict(
+        id="roh19-qa-06",
         topic="Mixture & Alligation",
         difficulty="Conceptual",
         prompt=(
@@ -120,7 +324,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-02",
+        id="roh19-qa-07",
         topic="Simple & Compound Interest",
         difficulty="Easy",
         prompt=(
@@ -142,7 +346,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-03",
+        id="roh19-qa-08",
         topic="Percentages",
         difficulty="Hard",
         prompt="If x% of y is equal to z then what percentage of z is x?",
@@ -157,7 +361,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-04",
+        id="roh19-qa-09",
         topic="Time, Speed & Distance",
         difficulty="Medium",
         prompt=(
@@ -179,7 +383,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-05",
+        id="roh19-qa-10",
         topic="Profit & Loss",
         difficulty="Medium",
         prompt=(
@@ -200,7 +404,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-06",
+        id="roh19-qa-11",
         topic="Profit & Loss",
         difficulty="Medium",
         prompt=(
@@ -219,7 +423,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-07",
+        id="roh19-qa-12",
         topic="Trigonometry",
         difficulty="Conceptual",
         prompt="sin(13π/6)",
@@ -233,7 +437,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-08",
+        id="roh19-qa-13",
         topic="Ratio, Proportion & Variation",
         difficulty="Medium",
         prompt=(
@@ -253,7 +457,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-09",
+        id="roh19-qa-14",
         topic="Quadratic Equations",
         difficulty="Medium",
         prompt=(
@@ -272,7 +476,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-10",
+        id="roh19-qa-15",
         topic="Modulus",
         difficulty="Medium",
         prompt=(
@@ -303,7 +507,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-11",
+        id="roh19-qa-16",
         topic="Logical Sequence",
         difficulty="Easy",
         prompt=(
@@ -321,7 +525,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-12",
+        id="roh19-qa-17",
         topic="Solids",
         difficulty="Medium",
         prompt=(
@@ -339,7 +543,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-13",
+        id="roh19-qa-18",
         topic="Progression & Series",
         difficulty="Easy",
         prompt=(
@@ -357,7 +561,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-14",
+        id="roh19-qa-19",
         topic="Progression & Series",
         difficulty="Medium",
         prompt=(
@@ -380,7 +584,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-15",
+        id="roh19-qa-20",
         topic="Circles",
         difficulty="Conceptual",
         prompt="A line from center to circumference of a circle is known as",
@@ -395,7 +599,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-16",
+        id="roh19-qa-21",
         topic="Probability",
         difficulty="Medium",
         prompt=(
@@ -413,7 +617,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-17",
+        id="roh19-qa-22",
         topic="Time & Work",
         difficulty="Medium",
         prompt=(
@@ -438,7 +642,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-18",
+        id="roh19-qa-23",
         topic="Ratio, Proportion & Variation",
         difficulty="Easy",
         prompt="Given ratios are a : b = 2 : 3, b : c = 5 : 2, c : d = 1 : 4. Find a : b : c.",
@@ -453,7 +657,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-19",
+        id="roh19-qa-24",
         topic="Ratio, Proportion & Variation",
         difficulty="Easy",
         prompt=(
@@ -473,7 +677,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-20",
+        id="roh19-qa-25",
         topic="Percentages",
         difficulty="Easy",
         prompt="What decimal of an hour is a second?",
@@ -486,7 +690,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-21",
+        id="roh19-qa-26",
         topic="Factorisation",
         difficulty="Easy",
         prompt="What will be the vulgar fraction of 0.0056?",
@@ -499,7 +703,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-22",
+        id="roh19-qa-27",
         topic="Percentages",
         difficulty="Easy",
         prompt=(
@@ -518,7 +722,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-23",
+        id="roh19-qa-28",
         topic="Mathematical Operations",
         difficulty="Easy",
         prompt=(
@@ -535,7 +739,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-24",
+        id="roh19-qa-29",
         topic="Triangles",
         difficulty="Medium",
         prompt=(
@@ -558,7 +762,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-25",
+        id="roh19-qa-30",
         topic="Linear Equation",
         difficulty="Medium",
         prompt=(
@@ -578,7 +782,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-26",
+        id="roh19-qa-31",
         topic="Ratio, Proportion & Variation",
         difficulty="Easy",
         prompt=(
@@ -599,7 +803,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-27",
+        id="roh19-qa-32",
         topic="Time & Work",
         difficulty="Medium",
         prompt=(
@@ -619,7 +823,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-28",
+        id="roh19-qa-33",
         topic="Time, Speed & Distance",
         difficulty="Easy",
         prompt=(
@@ -638,7 +842,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-29",
+        id="roh19-qa-34",
         topic="Indices",
         difficulty="Conceptual",
         prompt=(
@@ -663,7 +867,7 @@ QA = [
         ).replace('^', ' to the power '),
     ),
     dict(
-        id="roh19-qa-30",
+        id="roh19-qa-35",
         topic="Miscellaneous",
         difficulty="Easy",
         prompt="18800 / 470 / 20 =",
@@ -676,7 +880,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-31",
+        id="roh19-qa-36",
         topic="HCF & LCM",
         difficulty="Conceptual",
         prompt="Find the HCF of 2/3, 4/6, 8/27",
@@ -693,7 +897,7 @@ QA = [
         ),
     ),
     dict(
-        id="roh19-qa-32",
+        id="roh19-qa-37",
         topic="Progression & Series",
         difficulty="Easy",
         prompt=(

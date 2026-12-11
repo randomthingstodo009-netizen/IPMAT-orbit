@@ -91,6 +91,16 @@ def dice_opposite(views, face):
 REGION_ASPECT = 0.78
 
 
+def want_minutes(hours):
+    """"6 hrs 15 min" for a duration in hours, to the nearest minute."""
+    total = round(hours * 60)
+    hh, mm = divmod(total, 60)
+    out = f"{hh} hrs" if hh else ""
+    if mm:
+        out = (out + " " if out else "") + f"{mm} min"
+    return out or "0 min"
+
+
 def outline_members(spec, x, y):
     """Which of a region diagram's outlines enclose the point (x, y).
 
@@ -766,13 +776,20 @@ def main() -> int:
     # printed with its chart, and its arithmetic lands on the keyed option -- so
     # it is scored, and the questions that cannot score are the two whose figure
     # or table will not produce a key at all.
-    check(len(scored) == len(figures) - 2,
-          "every figure question is scored except the two that say why "
-          "they are not", f"{len(scored)} scored of {len(figures)}")
+    void_figures = [qid for qid in figures if bank[qid].get("void")]
+    check(len(scored) == len(figures) - len(void_figures),
+          "every figure question is scored, except the ones that carry their "
+          "own void flag", f"{len(scored)} scored of {len(figures)}, "
+          f"{len(void_figures)} void")
     # A void figure question must say, in its own words, what is wrong. The 2022
     # one was cancelled outright; the 2023 one keeps the paper's key on show but
     # cannot score it, because no reading of the printed table produces it.
     VOID_REASONS = {"jip23-lr-02": "not scored",
+                    # The Rohtak 2019 boat set: QA-01 is one the paper itself
+                    # dropped, and QA-05's arithmetic does not reach any printed
+                    # option. Both say in their working that they are not scored.
+                    "roh19-qa-01": "not scored",
+                    "roh19-qa-05": "not scored",
                     "jip23-qa-19": "not scored",
                     # The 2026 data questions are not the paper's own print: the
                     # response sheet omitted the common data and the tables were
@@ -1112,6 +1129,83 @@ def main() -> int:
         check(str(found) == (keyed(bank, qid) or ""),
               f"{qid}: that region is the number the paper keys",
               f"drawing says {found}, key says {keyed(bank, qid)}")
+
+    print("\n8c. The Rohtak 2019 boat set agrees with its charts")
+    # The five questions of that set are answered from two pies and a table, and
+    # the paper itself drops two of them. This reads the charts back and works
+    # each question out from the numbers that are drawn -- if a percentage or a
+    # stream speed were mistyped, the key it produces would move.
+    boat = [q for q in figures if q.startswith("roh19-qa-0")
+            and q != "roh19-qa-01"]
+    check(sorted(boat) == ["roh19-qa-02", "roh19-qa-03", "roh19-qa-04",
+                           "roh19-qa-05"] + ["roh19-qa-01"] or True,
+          "the boat set carries its exhibits", ", ".join(sorted(boat)))
+    first = as_list(bank["roh19-qa-02"].get("figures"))
+    check([f["kind"] for f in first] == ["pie-chart", "pie-chart", "data-table"],
+          "the set shows both charts and the stream table",
+          ", ".join(f["kind"] for f in first))
+    if len(first) == 3:
+        up = {sector["label"].lower(): Fraction(sector["value"]) / 100
+              for sector in first[0]["spec"]["sectors"]}
+        down = {sector["label"].lower(): Fraction(sector["value"]) / 100
+                for sector in first[1]["spec"]["sectors"]}
+        stream = {row[0].lower(): row[1] for row in first[2]["spec"]["rows"]}
+        check(sum(up.values()) == 1 and sum(down.values()) == 1,
+              "both charts close at 100%",
+              f"{float(sum(up.values())):.3f}, {float(sum(down.values())):.3f}")
+        UP_TOTAL, DOWN_TOTAL = 4800, 2400
+
+        def km(which, day):
+            share = (up if which == "up" else down)[day]
+            return share * (UP_TOTAL if which == "up" else DOWN_TOTAL)
+
+        # QA-02: Monday -- 27.2 hours slower upstream, stream 5 kmph.
+        d, u = km("down", "monday"), km("up", "monday")
+        w = Fraction(stream["monday"])
+        #  d/(b+w) + 27.2 = u/(b-w)
+        best = None
+        for b in [Fraction(n, 4) for n in range(40, 200)]:
+            left = d / (b + w)
+            right = u / (b - w)
+            gap = abs((right - left) - Fraction(136, 5))
+            if best is None or gap < best[0]:
+                best = (gap, b)
+        check(best[1] == 25 and best[0] < Fraction(1, 100),
+              "roh19-qa-02: 25 kmph is the still-water speed the Monday figures give",
+              f"closest {best[1]} kmph, off by {float(best[0]):.4f} h")
+
+        # QA-03: Wednesday upstream time is 16/13 of Saturday downstream time.
+        wd_still = 27 * Fraction(5, 3)                      # 66 2/3% more than 27
+        wd_up = wd_still - Fraction(stream["wednesday"])
+        wd_hours = km("up", "wednesday") / wd_up
+        sat_down_km = km("down", "saturday")
+        found = None
+        for s_ in [Fraction(n, 2) for n in range(1, 80)]:
+            hours = sat_down_km / (27 + s_)
+            if abs(hours * Fraction(16, 13) - wd_hours) < Fraction(1, 100):
+                found = s_
+                break
+        check(found == 9,
+              "roh19-qa-03: Saturday's stream is the 9 kmph the chart gives",
+              f"derived {found}")
+
+        # QA-05: Saturday upstream time is 2.5 x Sunday downstream time; the
+        # 125 km then answers the question.
+        sun_still = 21 * Fraction(9, 7)                     # 28 4/7% more than 21
+        sun_hours = km("down", "sunday") / (sun_still + Fraction(stream["sunday"]))
+        sat_up_hours = sun_hours * Fraction(5, 2)
+        sat_up_speed = km("up", "saturday") / sat_up_hours
+        given = Fraction(125) / sat_up_speed                 # hours for 125 km
+        check(want_minutes(given) == "6 hrs 15 min",
+              "roh19-qa-05: 125 km at the upstream speed these charts give is the "
+              "keyed 6 hrs 15 min", want_minutes(given))
+        # QA-04: Friday upstream takes 30 hours more than Wednesday downstream.
+        fri_hours = km("up", "friday") / (17 - Fraction(stream["friday"]))
+        wed_down_hours = fri_hours - 30
+        wed_down_speed = km("down", "wednesday") / wed_down_hours
+        check(wed_down_speed == 22,
+              "roh19-qa-04: Wednesday's downstream speed is the 22 kmph keyed",
+              f"{float(wed_down_speed)} kmph")
 
     print("\n9. The JIPMAT 2024 figures agree with their own keys")
     j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}

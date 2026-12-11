@@ -1033,7 +1033,67 @@ ROHTAK_DICE_SPEC = {
     "caption": ("The odd-numbered dice, showing the faces the question's solution "
                 "reads. Opposite faces add to 7."),
 }
+# --- IPMAT Rohtak 2019, the boat-and-stream set -------------------------------
+#
+# The two pie charts and the stream table the paper prints for QA-01 to QA-05.
+# Read off 2IIM's reproduction of the 2019 paper; every percentage below is one
+# of the numbers printed in its charts, and the table's seven speeds are its
+# table. Nothing is inferred. The keys that two of the five questions carry fall
+# out of these numbers, and tools/verify_figures.py re-derives them from here.
+BOAT_UPSTREAM_SPEC = {
+    "total": 100,
+    "unit": "%",
+    "sectors": [
+        {"label": "Sunday", "value": 20},
+        {"label": "Monday", "value": 16},
+        {"label": "Tuesday", "value": 18},
+        {"label": "Wednesday", "value": 12},
+        {"label": "Thursday", "value": 10},
+        {"label": "Friday", "value": 14},
+        {"label": "Saturday", "value": 10},
+    ],
+    "alt": ("Pie chart of the distance the boat covered upstream on each day, "
+            "out of 4800 km: Sunday 20%, Monday 16%, Tuesday 18%, Wednesday 12%, "
+            "Thursday 10%, Friday 14%, Saturday 10%."),
+    "caption": ("Distance covered upstream, out of a weekly total of 4800 km."),
+}
+BOAT_DOWNSTREAM_SPEC = {
+    "total": 100,
+    "unit": "%",
+    "sectors": [
+        {"label": "Sunday", "value": 12},
+        {"label": "Monday", "value": 14},
+        {"label": "Tuesday", "value": 18},
+        {"label": "Wednesday", "value": 11},
+        {"label": "Thursday", "value": 10},
+        {"label": "Friday", "value": 17},
+        {"label": "Saturday", "value": 18},
+    ],
+    "alt": ("Pie chart of the distance the boat covered downstream on each day, "
+            "out of 2400 km: Sunday 12%, Monday 14%, Tuesday 18%, Wednesday 11%, "
+            "Thursday 10%, Friday 17%, Saturday 18%."),
+    "caption": ("Distance covered downstream, out of a weekly total of 2400 km."),
+}
+BOAT_STREAM_SPEC = {
+    "columns": ["Day", "Speed of stream (km/hr)"],
+    "rows": [["Monday", "5"], ["Tuesday", "2"], ["Wednesday", "6"],
+             ["Thursday", "-"], ["Friday", "1"], ["Saturday", "-"],
+             ["Sunday", "3"]],
+    "alt": ("Speed of the stream by day: Monday 5, Tuesday 2, Wednesday 6, "
+            "Thursday not given, Friday 1, Saturday not given, Sunday 3, in "
+            "km/hr."),
+    "caption": "Speed of the stream on each day of the week.",
+}
 FIGURES_ROHTAK = {}
+for _qid in ("roh19-qa-02", "roh19-qa-03", "roh19-qa-04", "roh19-qa-05"):
+    FIGURES_ROHTAK[_qid] = [_pie(BOAT_UPSTREAM_SPEC),
+                            _pie(BOAT_DOWNSTREAM_SPEC),
+                            _table(BOAT_STREAM_SPEC)]
+# QA-01 carries the passage, and every question of the set is answered from the
+# same three exhibits, so the passage question carries them too.
+FIGURES_ROHTAK["roh19-qa-01"] = [_pie(BOAT_UPSTREAM_SPEC),
+                                 _pie(BOAT_DOWNSTREAM_SPEC),
+                                 _table(BOAT_STREAM_SPEC)]
 FIGURES_ROHTAK["roh20-lr-04"] = _dice(ROHTAK_DICE_SPEC)
 
 # JIPMAT 2024 LR-22: four views of one die, transcribed from the paper's own
