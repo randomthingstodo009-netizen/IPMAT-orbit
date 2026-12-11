@@ -178,6 +178,18 @@ _OPTION_REF = re.compile(
 )
 
 
+# "That is option B", "which is exactly option A", "Option D precisely names
+# this" -- the same stale-letter hazard, but written with the word "option"
+# in front, which the predicate lookahead above never sees because the word
+# after the letter is a full stop or "precisely" rather than "is". Eleven items
+# in Mock 06 shipped pointing the reader at the wrong option this way: the key
+# and the quoted text were both right, and only the label had been left behind
+# by balance_positions rotating the list after the label was written. Caught
+# before rotation, the letter is still the author's, so quoting that option's
+# text here is correct and cannot drift afterwards.
+_NAMED_OPTION_REF = re.compile(r"\b(?:option|choice)\s+([A-D])\b", re.IGNORECASE)
+
+
 def _short_ref(text: str) -> str:
     """A recognisable fragment of an option, for quoting inside an explanation."""
     t = " ".join(str(text).split()).rstrip(".")
@@ -198,14 +210,24 @@ def name_options_instead_of_letters(items):
     for it in items:
         opts = it.get("options") or []
         expl = it.get("explanation") or ""
-        if len(opts) != 4 or not _OPTION_REF.search(expl):
+        if len(opts) != 4:
             continue
+        refs = list(_OPTION_REF.finditer(expl)) + list(
+            _NAMED_OPTION_REF.finditer(expl))
+        if not refs:
+            continue
+        # Rewrite left to right, and do not re-quote a letter that is already
+        # inside a quote the second pattern produced.
+        refs = sorted({(m.start(), m.end(), m.group(1).upper())
+                       for m in refs if len(m.groups()) == 1 or True})
         out, last = [], 0
-        for m in _OPTION_REF.finditer(expl):
-            idx = "ABCD".index(m.group(1))
-            out.append(expl[last:m.start()])
+        for start, end, letter in refs:
+            if start < last:
+                continue
+            idx = "ABCD".index(letter)
+            out.append(expl[last:start])
             out.append("\u201c" + _short_ref(opts[idx]) + "\u201d")
-            last = m.end()
+            last = end
         out.append(expl[last:])
         text = "".join(out)
         # "Option “X” follows" reads as though the word "option" were part of

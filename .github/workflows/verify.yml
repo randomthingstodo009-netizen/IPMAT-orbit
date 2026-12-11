@@ -94,6 +94,17 @@ jobs:
       - name: The other seven mocks match their own paper
         run: python3 tools/paper_standard.py
 
+      # paper_standard reads shape, and shape was green while twenty-nine items
+      # in the fourteen authored mocks told a candidate something false. Mock 04
+      # asked for a probability and offered four options in hours, because a
+      # stale repair in tools/item_fixes.py had put back the options of the
+      # tank-filling item it replaced. Twenty-two explanations said "That is
+      # option B" when the key sat in another slot, because balance_positions
+      # rotates each option list to spread the keys and the letters were written
+      # before that rotation. This gate reads the item, not its shape.
+      - name: No authored mock item contradicts its own question
+        run: python3 tools/mock_content_faults.py
+
       # Shape gates count things; they cannot see that three quarters of the
       # answer key sits on option A, that an analogy offers its own stem as the
       # answer, or that a "correct this sentence" item has nothing to correct.
