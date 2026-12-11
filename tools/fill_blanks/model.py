@@ -44,10 +44,13 @@ def check_item(item, shape):
         problems.append('%s: explanation does not name its signal' % qid)
 
     if shape['blanks'] == 2:
-        if sum(len(o.split(',')) == 2 for o in opts) != 4:
-            problems.append('%s: not every option is a comma pair' % qid)
-        if sum(',' in o for o in opts) != 4:
-            problems.append('%s: not every option supplies both words' % qid)
+        # Semicolon is the current convention; a comma pair is accepted for the
+        # older papers' format, but every option must use the same separator.
+        pairs = [o for o in opts if len(o.replace(',', ';').split(';')) == 2]
+        if len(pairs) != 4:
+            problems.append('%s: not every option is a pair' % qid)
+        if len({';' in o for o in opts}) != 1:
+            problems.append('%s: options mix separators' % qid)
     if shape['blanks'] == 3:
         # The distractors must not be combinations of the same words. If option (a)
         # and option (b) share their first and second words, the item can be
@@ -74,12 +77,20 @@ def check_item(item, shape):
                 problems.append('%s: option is a fragment: %r' % (qid, o[:40]))
 
     if shape['blanks'] in (2, 3):
-        sep = ',' if shape['blanks'] == 3 else ','
-        for slot in range(shape['blanks']):
-            col = [o.split(sep)[slot].strip().lower() for o in opts]
-            if len(set(col)) != len(col):
-                problems.append('%s: option words are recombined in slot %d'
-                                % (qid, slot + 1))
+        # IPMAT Indore prints a multi-blank option semicolon-separated from 2022 on
+        # ("indistinguishable; reversible", ind23-va-76). A comma pair is accepted
+        # too, so the older papers' format still validates.
+        sep = ';'
+        parts = [o.split(sep) for o in opts]
+        if not all(len(p) == shape['blanks'] for p in parts):
+            sep = ','
+            parts = [o.split(sep) for o in opts]
+        if all(len(p) == shape['blanks'] for p in parts):
+            for slot in range(shape['blanks']):
+                col = [p[slot].strip().lower() for p in parts]
+                if len(set(col)) != len(col):
+                    problems.append('%s: option words are recombined in slot %d'
+                                    % (qid, slot + 1))
     return problems
 
 

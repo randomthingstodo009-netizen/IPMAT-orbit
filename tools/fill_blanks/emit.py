@@ -20,6 +20,7 @@ OUT = ROOT / 'src' / 'varc-fill-blanks-3.js'
 sys.path.insert(0, str(HERE))
 import model  # noqa: E402
 import items_single  # noqa: E402
+import items_pair  # noqa: E402
 
 # One entry per shape: the file that holds its items, the sets it declares, and
 # the shape the probe will hold it to.
@@ -28,6 +29,7 @@ import items_single  # noqa: E402
 # twenty-five items, so a half-written set is never published.
 SHAPES = [
     ('single', items_single),
+    ('pair', items_pair),
 ]
 
 
