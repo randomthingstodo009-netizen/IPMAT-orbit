@@ -17,11 +17,14 @@ Nothing here is copied from a paper. The *device* is reused, the instance is not
 """
 
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'src' / 'lrdi-topics.js'
+# A scratch destination lets tools/lrdi_topics/check_reproducible.py run the
+# emitter without rewriting the tracked file it is checking.
+OUT = Path(os.environ.get('ORBIT_LRDI_OUT', ROOT / 'src' / 'lrdi-topics.js'))
 
 # shelf name -> blurb. The blurb is what a student reads above the two papers, so
 # it says what the papers drill rather than how they were built.
@@ -232,8 +235,12 @@ def main():
 
     body = _render(all_bank, papers)
     OUT.write_text(body, encoding='utf-8')
+    try:
+        shown = OUT.relative_to(ROOT)
+    except ValueError:
+        shown = OUT          # a scratch path from check_reproducible.py
     print('wrote %s: %d papers, %d questions, %d bytes'
-          % (OUT.relative_to(ROOT), len(papers), len(all_bank), len(body)))
+          % (shown, len(papers), len(all_bank), len(body)))
 
 
 def _render(bank, papers):

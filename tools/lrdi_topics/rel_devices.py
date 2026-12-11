@@ -92,7 +92,14 @@ def relation_item(fam, a, b, statement_text=''):
         chain = ('%s is %d generation%s below %s.'
                  % (a, anc_a[b], '' if anc_a[b] == 1 else 's', b))
     else:
-        best = min(common, key=lambda c: (anc_a[c] + anc_b[c], anc_a[c]))
+        # A tie between the two parents who sit at the same distance (Ram and
+        # Sita are both two above every grandchild) was resolved by `min` over a
+        # *set*, i.e. by Python's per-process string hash: the emitted file
+        # changed between runs of the same code. The tie-break is spelled out --
+        # nearest first, then the woman, then the name -- so the passage a
+        # candidate reads is the same on every build.
+        best = min(common, key=lambda c: (anc_a[c] + anc_b[c], anc_a[c],
+                                          fam.people[c].gender != 'f', c))
         # both people are *below* the common ancestor, so both counts are "up".
         # The earlier wording said "down to B", which is false whenever B also
         # sits below the ancestor -- which is every cousin, aunt and nephew case.
