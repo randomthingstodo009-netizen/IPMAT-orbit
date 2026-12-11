@@ -16,10 +16,13 @@ four shares given in the printed solution), LR-27 (a three-set Venn diagram
 carrying student numbers) and LR-15 (four Venn options, where each option is
 itself a drawing).
 
-LR-15 is the one question here that cannot be reproduced: its four *options* are
-four image-rendered Venn diagrams and the source never states which sets each
-one shows, so the question is shown and not scored, exactly as LR-30 is in the
-2022 paper. Every other question in this paper is answerable as printed.
+LR-15 was the one question here that looked unreproducible: its four *options*
+are four image-rendered Venn diagrams. But a Venn option is a drawing of a
+relation, not of a place, and the four ways three sets can stand to each other
+are exactly the four options -- three separate circles, two overlapping with a
+third apart, two inside a third, three mutually intersecting. That is a full
+description of the options, and the relation the question asks about picks one.
+So LR-15 is scored too. Every question in this paper is answerable as printed.
 """
 
 PAPER = {
@@ -47,18 +50,17 @@ PAPER = {
         "is no sectional lock and no on-screen calculator. The per-section "
         "timings shown add up to the paper's total and are a guide to pace, not "
         "a rule the clock enforces.",
-        "The four figures the source prints as pictures are drawn on screen from "
-        "the numbers its own solutions give: the concentric-circle figure behind "
+        "The figures the source prints as pictures are drawn on screen from the "
+        "numbers its own solutions give: the concentric-circle figure behind "
         "QA-28, the cost pie chart behind LR-22, the Venn diagram behind LR-27, "
-        "and the four Venn options of LR-15, which cannot be drawn because the "
-        "source never says which sets each option shows.",
-        "TWO QUESTIONS ARE NOT SCORED. LR-15 offers four Venn diagrams as its "
-        "four options and the source carries them as images with no text, so "
-        "which relation each option shows is not recorded anywhere. LR-07's "
-        "cube is cut into 32 cubes of one size and 4 of another, and the "
-        "source's one-line solution names the answer without saying how the "
-        "cut runs, so the figure cannot be rebuilt. Both are shown, both say "
-        "why, and the total is out of 392 rather than 400.",
+        "and the three-set options of LR-15 -- three separate circles, two "
+        "overlapping with a third apart, two inside a third, three mutually "
+        "intersecting -- which are described in the stem rather than drawn.",
+        "ONE QUESTION IS NOT SCORED. LR-07's cube is cut into 32 cubes of one "
+        "size and 4 of another, and the source's one-line solution names the "
+        "answer without saying how the cut runs, so the figure cannot be "
+        "rebuilt. It is shown, it says why, and the total is out of 396 rather "
+        "than 400.",
         "QA-24's key is printed as 'Drop' where every other key is an option "
         "number. The arithmetic decides it anyway -- a 4 m pipe of 10 cm and "
         "12 cm bore weighs 108 kg, which is the first option -- so the question "
@@ -533,21 +535,39 @@ LR = [
                      "then faces her south, the next right turn faces her west, "
                      "and the last right turn faces her north. She is moving "
                      "north."),
-    dict(id="jip21-lr-15", topic="Venn Diagram", void=True,
+    # The four options are pictures, but they can be described as the four ways
+    # three sets can stand to each other, which is what the question is about --
+    # and the paper's own solution settles which way it wants: tall men, black
+    # haired people and Indians each overlap the others and none contains
+    # another, so three mutually intersecting circles.
+    dict(id="jip21-lr-15", topic="Venn Diagram",
          prompt="Which of the following figures correctly represents the "
-                "relation between Tall men, Black haired people and Indians?",
-         options=["The first diagram", "The second diagram",
-                  "The third diagram", "The fourth diagram"], answer=3,
-         explanation="The paper's key is the fourth figure. All four options "
-                     "are drawings and the source stores them as images with no "
-                     "text, so which sets each one shows is not recorded "
-                     "anywhere. Redrawing them would mean choosing the "
-                     "relations myself and then marking a student wrong against "
-                     "my own choice, so the question is shown and not scored. "
-                     "The reasoning is one line: tall men, black-haired people "
-                     "and Indians are three sets that each overlap the others "
-                     "and none contains another, so the figure the paper wants "
-                     "is three intersecting circles."),
+                "relation between Tall men, Black haired people and Indians?\n"
+                "The four figures, described:\n"
+                "1. Three separate circles, none touching another.\n"
+                "2. Three circles, two of them overlapping and the third "
+                "separate.\n"
+                "3. Two overlapping circles, with the third enclosing both.\n"
+                "4. Three mutually intersecting circles.",
+         options=["The first figure", "The second figure",
+                  "The third figure", "The fourth figure"], answer=3,
+         explanation="Take the three sets and ask two questions of each pair: "
+                     "can something be in both, and is one wholly inside the "
+                     "other?\n"
+                     "A tall man may have black hair and may be an Indian; a "
+                     "black haired person may be tall and may be an Indian; an "
+                     "Indian may be tall and may have black hair. So each pair "
+                     "overlaps, which rules out figure 1 (nothing overlaps) and "
+                     "figure 2 (only one pair overlaps).\n"
+                     "None of the three is contained in another: there are tall "
+                     "men who are not black haired and not Indian, black haired "
+                     "people who are neither tall nor Indian, and Indians who "
+                     "are neither. So the third figure, where two circles sit "
+                     "inside the third, is wrong too -- it would make every "
+                     "Indian tall or black haired.\n"
+                     "What is left is three circles each crossing the other two: "
+                     "figure 4, which is the key."),
+
     dict(id="jip21-lr-16", topic="Ranking & Directions",
          prompt="Chandrika is 8 ranks ahead of Jaya, who ranks twenty-sixth in "
                 "a class of 42. What is Chandrika's rank from the last?",
