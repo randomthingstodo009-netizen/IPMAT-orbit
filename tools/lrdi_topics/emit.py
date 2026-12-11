@@ -43,6 +43,13 @@ TOPICS = {
                         'aunts read in both directions, in-laws, a four-generation '
                         'line, and the pairs where only one word is defensible. '
                         'Every key is a walk over the family tree.'),
+    'Ranking & Sequence': ('Ranking & Sequence \u2014 2 sets of 25',
+                           'Two 25-question sets on ranks and series: both-end '
+                           'totals, ranks from the far end, the gap between two '
+                           'places, a swap and a middle seat, then arithmetic, '
+                           'geometric, square-stepped, interleaved and letter '
+                           'series asked for the next term, a distant term, and '
+                           'the term that breaks the rule.'),
     'Directions': ('Directions \u2014 2 sets of 25',
                    'Two 25-question direction sets: three-leg walks answered by '
                    'direction, four-leg walks where opposite legs cancel, and '
@@ -95,7 +102,7 @@ def _passage_for(label, topic, paper_title, indices):
 # what a paper is made of, used in the subtitle
 _WORK = {'Calendar': 'calendar work', 'Clock': 'clock work',
          'Arrangement': 'seating', 'Blood Relations': 'family trees',
-         'Directions': 'walks'}
+         'Directions': 'walks', 'Ranking & Sequence': 'ranks and series'}
 
 
 def build_paper(spec, topic, paper_no, typed_slot):
@@ -206,6 +213,7 @@ def _arrangement_specs():
 
 def main():
     import cal_sets
+    import rank_sets
     import rel_sets
 
     papers = []
@@ -220,10 +228,11 @@ def main():
     specs += _arrangement_specs()
     # Blood relations and directions travel in the same shape as calendar: a
     # block is (label, items) or (label, items, passage).
-    for spec in rel_sets.PAPERS:
-        specs.append({'id': spec['id'], 'topic': spec['topic'],
-                      'title': spec['title'], 'note': spec.get('note', ''),
-                      'blocks': spec['blocks']})
+    for module in (rel_sets, rank_sets):
+        for spec in module.PAPERS:
+            specs.append({'id': spec['id'], 'topic': spec['topic'],
+                          'title': spec['title'], 'note': spec.get('note', ''),
+                          'blocks': spec['blocks']})
 
     for n, spec in enumerate(specs, start=1):
         bank, paper = build_paper(spec, spec['topic'], n, typed_slot=2)
@@ -231,7 +240,7 @@ def main():
         all_bank.update(bank)
         papers.append(paper)
 
-    assert len(all_bank) == 250, 'expected 250 questions, got %d' % len(all_bank)
+    assert len(all_bank) == 300, 'expected 300 questions, got %d' % len(all_bank)
 
     body = _render(all_bank, papers)
     OUT.write_text(body, encoding='utf-8')

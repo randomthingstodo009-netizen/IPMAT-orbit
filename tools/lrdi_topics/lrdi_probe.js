@@ -26,7 +26,7 @@ win.HTMLDialogElement.prototype.showModal = function () {};
 win.HTMLDialogElement.prototype.close = function () {};
 
 const EXPECTED_TOPICS = ['Calendar', 'Clock', 'Arrangement', 'Blood Relations',
-  'Directions'];
+  'Directions', 'Ranking & Sequence'];
 
 setTimeout(() => {
   const D = win.ORBIT_MOCK_DATA;
@@ -57,10 +57,10 @@ setTimeout(() => {
   // shelf from an earlier session, and a regex on the shelf name audited that
   // one instead of the papers under test.
   const myIds = ['cal-01', 'cal-02', 'clk-01', 'clk-02', 'arr-01', 'arr-02',
-    'blr-01', 'blr-02', 'dir-01', 'dir-02'];
+    'blr-01', 'blr-02', 'dir-01', 'dir-02', 'rnk-01', 'rnk-02'];
   const mine = [];
   groups.forEach(g => (g.items || []).forEach(it => { if (myIds.indexOf(it.id) >= 0) mine.push(it); }));
-  ok('all ten topic papers are on the LRDI practice shelves', mine.length === myIds.length,
+  ok('all twelve topic papers are on the LRDI practice shelves', mine.length === myIds.length,
      { found: mine.map(x => x.id), shelves: names });
   myIds.forEach(id => {
     const it = mine.find(x => x.id === id);
@@ -77,7 +77,7 @@ setTimeout(() => {
   const WORK = {
     'Calendar': 'calendar work', 'Clock': 'clock work',
     'Arrangement': 'seating', 'Blood Relations': 'family trees',
-    'Directions': 'walks'
+    'Directions': 'walks', 'Ranking & Sequence': 'ranks and series'
   };
   const wrongSub = [];
   mine.forEach(it => {
@@ -103,7 +103,7 @@ setTimeout(() => {
 
   // ---- every paper is well formed and every question it names exists ----
   const shelfItems = mine;
-  ok('ten topic papers audited', shelfItems.length === 10, shelfItems.length);
+  ok('twelve topic papers audited', shelfItems.length === 12, shelfItems.length);
 
   let badShape = [], missing = [], dupWithin = [], badBlocks = [];
   shelfItems.forEach(item => {
@@ -201,8 +201,8 @@ setTimeout(() => {
     .dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   const areaText = [...d.querySelectorAll('.mx-area-tile, [data-area]')]
     .map(e => e.textContent.trim());
-  ['Calendar', 'Clock', 'Seating Arrangement', 'Blood Relations', 'Directions']
-    .forEach(t => {
+  ['Calendar', 'Clock', 'Seating Arrangement', 'Blood Relations', 'Directions',
+   'Ranking & Sequence'].forEach(t => {
     ok('Practice -> LRDI lists a ' + t + ' area',
        areaText.some(x => new RegExp(t, 'i').test(x)), areaText.slice(0, 12));
   });
@@ -217,7 +217,8 @@ setTimeout(() => {
     'Clock': /^Clock/,
     'Seating Arrangement': /^Seating Arrangement/,
     'Blood Relations': /^Blood Relations/,
-    'Directions': /^Directions/
+    'Directions': /^Directions/,
+    'Ranking & Sequence': /^Ranking & Sequence/
   };
   const click = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
 
