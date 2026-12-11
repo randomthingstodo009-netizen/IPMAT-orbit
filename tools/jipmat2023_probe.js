@@ -99,12 +99,14 @@ check(!shares.some(x => brandPrompt.includes('is ' + x) || brandPrompt.includes(
   'jip23-lr-06: the stem does not recite the chart it is stood beside',
   brandPrompt.slice(0, 70));
 
-console.log('\n3. Exactly the three unreproducible questions are void');
+console.log('\n3. Exactly the one unreproducible question is void');
 const voided = ids.filter(q => (BANK[q] || {}).void).sort();
-check(JSON.stringify(voided) ===
-  JSON.stringify(['jip23-lr-02', 'jip23-lr-24', 'jip23-qa-19']),
-  'the void set is QA-19 (a graph the source leaves undescribed), LR-02 (a key its '
-  + 'own table cannot reach) and LR-24 (a seating puzzle that contradicts itself)',
+check(JSON.stringify(voided) === JSON.stringify(['jip23-lr-02']),
+  'the only void question is LR-02, whose key its own table cannot reach. LR-24 '
+  + 'is a seating puzzle with no drawing in it at all, and its clues do not '
+  + 'contradict each other -- they fix one cyclic order, in which Q is between U '
+  + 'and R -- so it is scored. QA-19 is scored too: its graph is drawn from the '
+  + 'three crossings the paper names',
   voided.join(', '));
 for (const q of voided) {
   const q8 = BANK[q] || {};

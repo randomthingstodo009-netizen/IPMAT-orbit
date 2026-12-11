@@ -68,12 +68,14 @@ if (m) {
     'the number of void questions the card names is the number void',
     stated + ' vs ' + voided.length);
 }
-// Two questions are not scored, and both for the paper's own reasons: LR-20 was
-// cancelled by the paper when the exam's total marks were revised, and LR-30's
-// four options are four drawings the source never prints as text. The other
-// four once-void questions are answered now, so if one of them goes void again
-// the card is describing a different paper from the one on the shelf.
-const expectedVoid = ['jip22-lr-20', 'jip22-lr-30'];
+// One question is not scored: LR-30's four options are four drawings the source
+// never prints as text, so there is nothing to choose between them with. LR-20
+// has since been answered -- its pie chart is drawn, its arithmetic lands on
+// the keyed option, and a question that is asked and printed with its chart is
+// a question a student can answer. The other four once-void questions are
+// answered too, so if one of them goes void again the card is describing a
+// different paper from the one on the shelf.
+const expectedVoid = ['jip22-lr-30'];
 check(JSON.stringify(voided.slice().sort()) === JSON.stringify(expectedVoid.slice().sort()),
   'the void questions are exactly the ones the page says cannot be reproduced',
   voided.join(', '));

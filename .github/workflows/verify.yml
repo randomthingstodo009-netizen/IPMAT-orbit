@@ -409,6 +409,15 @@ jobs:
       - name: Every figure renders, and says what its numbers say
         run: node tools/figure_render_probe.js
 
+      # A DI caselet's grid is printed twice: once as the drawn `data-table`
+      # exhibit, and once as pipe-separated rows inside the passage string,
+      # which is the copy `tools/di_sets/verify.py` re-parses to re-derive the
+      # keys. The bars used to reach the screen as prose -- unreadable on a
+      # phone, and misaligned with their own headings. This checks the grid
+      # reaches the page as a grid, exactly once, with the prose kept.
+      - name: A caselet's grid is drawn, not printed as bars
+        run: node tools/passage_grid_probe.js
+
       # The DI shelves: every caselet whose data is a grid has to SHOW that
       # grid. Three ways this went wrong and shipped green -- a caselet's table
       # left as pipe-delimited prose, a stem that said "the table is printed

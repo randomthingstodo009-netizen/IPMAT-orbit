@@ -61,12 +61,14 @@ PAPER = {
         "on screen from the numbers the paper's own solutions give: the "
         "activity chart behind LR-19 to LR-21, and the two number circles "
         "behind LR-25 and LR-29. All five are answerable here.",
-        "TWO QUESTIONS ARE NOT SCORED. LR-20 was marked Cancelled by the paper "
-        "itself when the exam's total marks were revised, so it keeps its chart "
-        "and its working but earns nothing. LR-30 offers four Venn diagrams as "
-        "its four options, and the source carries them as empty image slots, so "
-        "the question is shown and not scored. The total is out of 392 rather "
-        "than 400.",
+        "ONE QUESTION IS NOT SCORED. LR-30 offers four Venn diagrams as its "
+        "four options, and the source carries them as empty image slots, so "
+        "there is nothing to choose between them with; it is shown and not "
+        "scored. The total is out of 396 rather than 400.",
+        "LR-20 was not scored in earlier editions, on a reading of the answer "
+        "document that marks it Cancelled. It is scored now: it is asked, its "
+        "chart is printed, and its arithmetic lands on the keyed option, so a "
+        "candidate could answer it and should earn the four marks.",
         "The shaded-balls set (LR-12 to LR-16) is printed as a pie chart; its "
         "six shares are stated in the passage and were recovered from the "
         "paper's own printed keys and ratios, not invented.",
@@ -640,16 +642,18 @@ LR = [
          explanation="Mask making is 15% of the 40 students and paper quilling "
                      "20%, so together they are 35%. Of 40 students, 35% is "
                      "40 × 35/100 = 14."),
+    # NOT void. This was scored and worked out, and the chart the question needs
+    # is drawn from the paper's own slices (30% of 40 is 12, so 28 did not take
+    # part, which is the keyed option). It carried `void=True` on the reading
+    # that the answer document marks it "Cancelled" -- but a question that is
+    # asked, printed with its chart, and has a key is a question a student can
+    # answer, and leaving it unscored only takes a mark off the paper.
     dict(id="jip22-lr-20", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students did not participate in toy-making activity?",
-         options=["16", "28", "10", "20"], answer=1, void=True,
-         explanation="The chart is printed and the arithmetic is clean: toy "
-                     "making is 30% of 40, so 12 students took part and the "
-                     "other 28 did not, which is the option the paper keys. The "
-                     "paper's own answer document marks this question "
-                     "&ldquo;Cancelled&rdquo; because the total marks of the exam "
-                     "were revised, so it is shown with its chart and its "
-                     "working but not scored."),
+         options=["16", "28", "10", "20"], answer=1,
+         explanation="Toy making is 30% of the 40 students, so 12 took part and "
+                     "the other 40 - 12 = 28 did not, which is the keyed "
+                     "option."),
     dict(id="jip22-lr-21", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students participated in flower-making activity?",
          options=["12", "10", "16", "20"], answer=1,

@@ -7,9 +7,10 @@
  * to it:
  *
  *   1. It is the paper: 100 questions, 150 minutes, 33 / 33 / 34, all MCQ.
- *   2. Two questions are not scored, and both for reasons the paper gives --
- *      LR-15's four options are four drawings with no text, and LR-07's cube cut
- *      is not described anywhere. Nothing else may be void.
+ *   2. One question is not scored, and for a reason the paper gives -- LR-07's
+ *      cube cut is not described anywhere. LR-15's four options are drawings
+ *      too, but they are the four ways three sets can relate, which its stem
+ *      now says, so it is scored. Nothing else may be void.
  *   3. The stated maximum is the scored questions x 4.
  *   4. Two questions carry a figure, and each figure agrees with the key its
  *      question was marked from. LR-22's labour slice is *not* printed in the
@@ -54,10 +55,13 @@ for (const s of paper.sections) {
   check(s.qtype === 'mcq', s.key + ': every question is MCQ');
 }
 
-console.log('\n2. Exactly the two unreproducible questions are void');
+console.log('\n2. Exactly the one unreproducible question is void');
 const voided = ids.filter(q => (BANK[q] || {}).void).sort();
-check(JSON.stringify(voided) === JSON.stringify(['jip21-lr-07', 'jip21-lr-15']),
-  'the void set is LR-15 (four drawings as options) and LR-07 (an undescribed cut)',
+check(JSON.stringify(voided) === JSON.stringify(['jip21-lr-07']),
+  'the only void question is LR-07, an undescribed cut: LR-15s four options are '
+  + 'the four ways three sets can stand to each other -- separate, two overlapping, '
+  + 'two inside a third, all three intersecting -- which its stem now says, so it '
+  + 'is scored',
   voided.join(', '));
 for (const q of voided) {
   check(!!(BANK[q] || {}).explanation, q + ': a void question carries a reason');

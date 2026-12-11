@@ -65,12 +65,12 @@ PAPER = {
         "here: the family-expenditure table, the book-production pie chart, the "
         "railway traffic table, the GDP-growth table and the four matching "
         "lists, each above the questions that read it.",
-        "THREE QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-12 is four number-series figures the source never describes, LR-22 "
-        "is four views of a cube printed only as pictures, and LR-23 is a "
-        "subdivided triangle the count depends on. LR-26's set diagram is drawn "
-        "here with its numbers, so it is scored like the rest. The total is out "
-        "of 388 rather than 400.",
+        "ONE QUESTION IS NOT SCORED, and says why on itself: LR-23 is a "
+        "subdivided triangle the count depends on. Three that used to be here "
+        "are scored now -- LR-26's set diagram is drawn with its numbers, "
+        "LR-22's four cube views are transcribed and drawn, and LR-12's four "
+        "series are printed in the stem from the terms the paper's own solution "
+        "works them out from. The total is out of 396 rather than 400.",
         "JIPMAT is conducted by NTA and its papers are published, so this is the "
         "real paper rather than a reconstruction of its pattern.",
     ],
@@ -597,20 +597,32 @@ LR = [
                      "infections — respectively mycobacterium, corynebacterium "
                      "and salmonella. Measles is caused by a virus, so it is the "
                      "one that does not belong."),
-    dict(id="jip24-lr-12", topic="Logical Sequence", void=True,
-         prompt="Choose the correct answer from the options given below.",
+    # The four series are printed as pictures, but the paper's own solution works
+    # every one of them out term by term -- A from 149 through 175 and 203, B as
+    # the squares 9, 81, 6561, C as n cubed less one, D by adding successive
+    # squares -- so all four can be printed as the series they are. The pairing is
+    # then a matter of working them out, which is the question.
+    dict(id="jip24-lr-12", topic="Logical Sequence",
+         prompt="Match LIST-I (the series) with LIST-II (the missing term).\n"
+                "The series: A. 149, 175, 203, ? ; B. 3, 9, 81, 6561, ? ; "
+                "C. 0, 7, 26, ? ; D. 9, 13, 22, 38, ?\n"
+                "The missing terms: I. 63 ; II. 38 ; III. 9 ; IV. 233",
          options=["(A) - (IV), (B) - (III), (C) - (I), (D) - (II)",
                   "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
                   "(A) - (III), (B) - (IV), (C) - (II), (D) - (I)",
                   "(A) - (III), (B) - (IV), (C) - (I), (D) - (II)"], answer=0,
-         explanation="The question is four problem figures, each a small grid of "
-                     "numbers with one cell blank, and four missing terms to pair "
-                     "them with. The source prints the figures as pictures and "
-                     "describes neither the numbers in the cells nor which cell "
-                     "is the blank one, so the pairing cannot be rebuilt from "
-                     "anything it prints as text — a figure redrawn here would be "
-                     "my guess at the blank's position rather than the paper's "
-                     "figure. It is shown with the paper's key and not scored."),
+         explanation="Work each series out before pairing anything.\n"
+                     "A: 149 to 175 is +26, and 175 to 203 is +28, so the gap is "
+                     "growing by 2 and the next step is +30, giving 233. A goes "
+                     "with IV.\n"
+                     "B: the terms are 3, then 3² = 9, then 9² = 81, then 81² = "
+                     "6561 -- so the term after 3 is 9. B goes with III.\n"
+                     "C: 0 = 1³ − 1, 7 = 2³ − 1, 26 = 3³ − 1, so the next is "
+                     "4³ − 1 = 63. C goes with I.\n"
+                     "D: 9 + 2² = 13, 13 + 3² = 22, and 22 + 4² = 38, which is "
+                     "the term the series ends on, so D's missing term is 38. D "
+                     "goes with II.\n"
+                     "That leaves A - IV, B - III, C - I, D - II."),
     dict(id="jip24-lr-13", topic="Logical Sequence",
          prompt="Find the pair of numbers that can replace the question mark (?) "
                 "in the series given below:\n"
@@ -715,18 +727,22 @@ LR = [
                      "Their speeds are in the ratio 8 : 10, so Radha covers 8/18 "
                      "of 630 = 280 m from Q: 90 to P, 180 to S, 270 to R, and "
                      "then 10 m along RQ. That is QR, 10 m from R."),
-    dict(id="jip24-lr-22", topic="Arrangements", void=True,
+    # The four views are transcribed from the paper's own figure and drawn by
+    # `src/figures.js` as `dice-views`, so the question is scored.
+    dict(id="jip24-lr-22", topic="Arrangements",
          prompt="A cube has six numbers marked 1, 2, 3, 4, 5 and 6 on its faces. "
                 "Four views of the cube are shown below. What is the number on "
                 "the face opposite to the face showing 4?",
          options=["1", "6", "3", "5"], answer=3,
-         explanation="All four views of the cube are pictures, and the source "
-                     "prints neither the numbers showing in each view nor any "
-                     "description of them. Which number is opposite 4 can only be "
-                     "read off those four drawings, so redrawing them here would "
-                     "be my drawing and the answer would be read off it rather "
-                     "than off the paper. It is shown with the paper's key and "
-                     "not scored."),
+         explanation="In a corner view the three numbers shown all touch each "
+                     "other. Take 2: the third view shows it with 3 and 5, the "
+                     "fourth with 1 and 4, so 2 touches 3, 5, 1 and 4 and the "
+                     "only face left for it is 6 -- 2 and 6 are opposite. The "
+                     "same reading for 1: it appears with 6 and 5 in the first "
+                     "view and with 2 and 4 in the fourth, so 1 touches 6, 5, 2 "
+                     "and 4, leaving 3 -- 1 and 3 are opposite. Two of the three "
+                     "pairs are now used, so the remaining faces 4 and 5 must be "
+                     "opposite each other."),
     dict(id="jip24-lr-23", topic="Puzzles", void=True,
          prompt="Find the number of triangles in the following figure.",
          options=["19", "17", "21", "23"], answer=2,

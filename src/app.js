@@ -542,7 +542,34 @@
         const src = element('p', 'question-source', q.source);
         card.append(src);
       }
-      if (q.passage) card.append(element('p', '', q.passage));
+      // A caselet's grid sometimes arrives as pipe-separated rows inside the
+      // passage text. `src/figures.js` splits those out and draws them with the
+      // same table code the printed exhibits use, so the rows read as a table
+      // here exactly as they do in the exam runner; a passage with no grid is
+      // printed as one block, which is what it was before.
+      if (q.passage) {
+        const lib = window.ORBIT_FIGURES;
+        const blocks = lib && lib.splitPassageGrid ? lib.splitPassageGrid(q.passage) : null;
+        if (!blocks) {
+          card.append(element('p', '', q.passage));
+        } else {
+          blocks.forEach((block) => {
+            if (block.kind === 'table') {
+              const fig = lib.render('data-table', {
+                columns: block.columns, rows: block.rows, caption: '',
+              }, '');
+              if (fig) {
+                const wrap = element('div', 'question-passage-table');
+                wrap.append(fig);
+                card.append(wrap);
+              }
+            } else {
+              const p = element('p', 'question-passage-text', block.text);
+              card.append(p);
+            }
+          });
+        }
+      }
       card.append(element('h3', '', q.question));
       const feedback = element('div', 'answer-feedback');
       feedback.setAttribute('role', 'status');

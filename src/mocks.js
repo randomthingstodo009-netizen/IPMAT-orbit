@@ -1722,7 +1722,54 @@ window.initOrbitMocks = function (deps) {
     return true;
   }
 
-  function renderPassage(passageText, container, isReview, kind, dataCaselet) {
+  /* A grid that arrived as pipe-separated rows inside the passage text.
+   *
+   * `src/figures.js` splits the passage and draws the rows with the same table
+   * code the printed `data-table` figures use, so a caselet's grid looks the
+   * same whichever way the bank happened to encode it. This appends one block
+   * per piece, in order, and returns true when it drew anything -- the caller
+   * then skips its own paragraph loop rather than printing the bars as well. */
+  function appendPassageBlocks(passageText, container, isNumbered, fontSize, skipGrid) {
+    const lib = window.ORBIT_FIGURES;
+    if (!lib || typeof lib.splitPassageGrid !== 'function') return false;
+    const blocks = lib.splitPassageGrid(passageText);
+    if (!blocks || !blocks.length) return false;
+    let paraIndex = 0;
+    blocks.forEach((block) => {
+      const wrap = h('div', 'mx-passage-block');
+      if (block.kind === 'table') {
+        // A caselet that already carries its grid as a `data-table` figure must
+        // not print it twice. The passage text keeps the pipe rows because
+        // `tools/di_sets/verify.py` re-derives every key from them -- they are
+        // the machine-readable copy -- but on screen the drawn exhibit is the
+        // grid, and a second copy above it is the same numbers twice.
+        if (skipGrid) return;
+        // No paragraph number: a grid is not a ¶ of the passage, and numbering
+        // it would make a two-paragraph caselet read as three.
+        wrap.classList.add('mx-passage-block-table');
+        const node = window.ORBIT_FIGURES
+          && window.ORBIT_FIGURES.render('data-table', {
+            columns: block.columns,
+            rows: block.rows,
+            caption: '',
+          }, '');
+        if (node) wrap.append(node);
+      } else {
+        if (isNumbered) {
+          paraIndex += 1;
+          wrap.append(h('span', 'mx-passage-para-num', '¶ ' + paraIndex));
+        }
+        const text = h('p', 'mx-passage-para-text', block.text);
+        if (fontSize) text.style.fontSize = fontSize + 'px';
+        wrap.append(text);
+      }
+      container.append(wrap);
+    });
+    return true;
+  }
+
+  function renderPassage(passageText, container, isReview, kind, dataCaselet,
+                        figures, figureInPanel) {
     const head = h('div', 'mx-passage-header');
     const headLeft = h('div', 'mx-passage-head-left');
     // A data-interpretation caselet is shown through the same panel as a
@@ -1768,6 +1815,22 @@ window.initOrbitMocks = function (deps) {
     // made a two-line caselet look like a three-paragraph essay.
     const paras = (passageText || '').split(/\n\s*\n/).filter(p => p.trim());
     const numbered = !dataCaselet;
+    // A grid in the passage text is drawn as a grid. Everything else about the
+    // panel -- the heading, the zoom controls, the paragraph numbering -- is
+    // unchanged, because the blocks keep their order and the prose keeps its
+    // numbering. `return true` from here would exit renderPassage before the
+    // heading's zoom buttons could find anything to zoom, so the blocks are
+    // drawn and the paragraph loop is skipped instead.
+    // Where does the caselet's grid live? A caselet that carries a drawn
+    // `data-table` should show that grid in whichever pane the exhibit is going
+    // into, and its pipe-rows nowhere. On a wide screen the exhibit sits in this
+    // passage panel; on a phone it moves to the question box, so the panel draws
+    // the grid from the text instead -- otherwise the Passage tab for a data
+    // caselet would carry one introductory line and no data at all.
+    const gridAlreadyDrawn = dataCaselet && hasExhibit(figures) && figureInPanel !== false;
+    const drewBlocks = appendPassageBlocks(passageText, container, numbered,
+                                           passageFontSize, gridAlreadyDrawn);
+    if (drewBlocks) return;
     paras.forEach((pText, idx) => {
       const block = h('div', 'mx-passage-block');
       if (numbered) block.append(h('span', 'mx-passage-para-num', `¶ ${idx + 1}`));
@@ -2074,7 +2137,8 @@ window.initOrbitMocks = function (deps) {
     if (item.q.passage) {
       const pass = h('article', 'mx-passage');
       const dataCaselet = isDataPassage(item.q);
-      renderPassage(item.q.passage, pass, false, dataCaselet ? 'data' : 'text', dataCaselet);
+      renderPassage(item.q.passage, pass, false, dataCaselet ? 'data' : 'text',
+                    dataCaselet, item.q.figures, !isNarrowRunner());
       // A caselet's chart is read with the caselet, not with the question: on a
       // wide screen the two panes sit side by side and the student needs both
       // at once, and inside the panel the chart inherits the panel's zoom and
@@ -2902,7 +2966,11 @@ window.initOrbitMocks = function (deps) {
       // Prompt card
       if (item.q.passage) {
         const passCard = h('div', 'mx-rev-passage');
-        renderPassage(item.q.passage, passCard, true, isDataPassage(item.q) ? 'data' : 'text');
+        // The review screen always shows a caselet's exhibit in this panel, so
+        // the grid is never drawn twice there either.
+        renderPassage(item.q.passage, passCard, true,
+                      isDataPassage(item.q) ? 'data' : 'text',
+                      isDataPassage(item.q), item.q.figures, true);
         if (!isNarrowRunner()) appendFigures(item.q.figures, passCard, 'passage');
         revScroll.append(passCard);
       }

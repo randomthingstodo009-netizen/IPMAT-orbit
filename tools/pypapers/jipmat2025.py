@@ -66,13 +66,17 @@ PAPER = {
         "The bar chart and the pie chart the paper prints as pictures are drawn "
         "here: the five cities' appeared-and-qualified counts, and the "
         "expenditure pie whose six sectors close at 360 degrees.",
-        "EIGHT QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-02 is a figure to count squares in, LR-06 and LR-13 have pictures "
-        "where LIST-I should be, LR-07 is four views of a dice, LR-18, LR-19 "
-        "and LR-22 are a mirror image, a series of figures and a water image, "
-        "and LR-24 is a set diagram whose numbers live only in the picture. "
-        "Each is printed here because it was asked, and the total is stated "
-        "out of what can be scored rather than 400.",
+        "FOUR QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "LR-02 is a figure to count squares in, LR-18 and LR-22 are a mirror "
+        "image and a water image, and LR-19 is a series of figures. Four that "
+        "used to be here are scored now: LR-07s four views of a die are "
+        "transcribed and drawn, LR-24s set diagram is drawn with its numbers, "
+        "LR-13s LIST-II is described in words -- two separate circles inside a "
+        "third, and so on -- since that is what its own solution does with the "
+        "pictures, and LR-06s four figures are printed as the rows of numbers "
+        "its solution works them out from. Each unscoreable question is printed "
+        "because it was asked, and the total is stated out of what can be "
+        "scored rather than 400.",
         "JIPMAT is conducted by NTA and its papers are published, so this is "
         "the real paper rather than a reconstruction of its pattern.",
     ],
@@ -470,29 +474,55 @@ LR = [
                      "every car is a window: I follows, and since cars exist, "
                      "some windows are cars, so III follows. Nothing connects "
                      "dolls with cars, so II does not follow."),
-    dict(id="jip25-lr-06", topic="Logical Sequence", void=True,
-         prompt="Match the LIST-I with LIST-II\n"
-                "LIST-I (Problem Figure): A to D\n"
-                "LIST-II (Missing Number): I. 6; II. 12; III. 29; IV. 18\n"
-                "(Each problem figure in LIST-I is a picture with a number "
-                "missing, and this source prints no description of the four "
-                "figures. Shown for completeness and not scored.)",
+    # Each problem figure is a picture, but the paper's own solution works all
+    # four out number by number: A from 2, 3, 4, 5 and the pairs 2/3/4/5 then
+    # 5/6/3/2, B from 2, 5, 1, 3 and 5, 1, 4, 3, C from 15, 8, 10, 8 and 9, 5,
+    # 8, 6, D from 7, 4, 5, 3 and 8, 4, 9, 3, each with one blank. So every
+    # number in every figure is known and the figures can be printed as rows.
+    dict(id="jip25-lr-06", topic="Logical Sequence",
+         prompt="Match LIST-I with LIST-II.\n"
+                "LIST-I (problem figure), each a working row and a row with a "
+                "blank:\n"
+                "A. 2, 3, 4, 5, giving 12 ; then 5, 6, 3, 2, giving 18 ; then "
+                "5, 2, 9, 2 giving ?\n"
+                "B. 2, 5, 1, 3, giving 13 ; then 5, 1, 4, 3, giving 17 ; then "
+                "5, 1, 4, 6 giving ?\n"
+                "C. 15, 8, 10, 8, giving 14 ; then 9, 5, 8, 6, giving 8 ; then "
+                "11, 8, 6, 4 giving ?\n"
+                "D. 7, 4, 5, 3, giving 13 ; then 8, 4, 9, 3, giving 5 ; then "
+                "9, 4, 8, 3 giving ?\n"
+                "LIST-II (missing number): I. 6; II. 12; III. 29; IV. 18",
          options=["A-II, B-III, C-IV, D-I", "A-III, B-II, C-IV, D-I",
                   "A-IV, B-III, C-II, D-I", "A-IV, B-III, C-I, D-II"], answer=3,
-         explanation="The key is option 4, but the four missing numbers depend "
-                     "on four figures that are not described anywhere in this "
-                     "source. It is here because it was asked, and it earns "
-                     "nothing."),
-    dict(id="jip25-lr-07", topic="Dices & Cubes", void=True,
+         explanation="Each figure has four numbers on a row and one in the "
+                     "middle, and the two completed rows in a figure show how the "
+                     "four make the middle one.\n"
+                     "A: 2 × 3 × 4 × 5 = 120, and 12 is that over 10; likewise "
+                     "5 × 6 × 3 × 2 = 180, over 10 is 18. So 5 × 2 × 9 × 2 = 180 "
+                     "and the blank is 18. A goes with IV.\n"
+                     "B: (2 × 5) + (1 × 3) = 13 and (5 × 1) + (4 × 3) = 17, so "
+                     "(5 × 1) + (4 × 6) = 29. B goes with III.\n"
+                     "C: (15 − 8) × (10 − 8) = 14 and (9 − 5) × (8 − 6) = 8, so "
+                     "(11 − 8) × (6 − 4) = 6. C goes with I.\n"
+                     "D: (7 × 4) − (5 × 3) = 13 and (8 × 4) − (9 × 3) = 5, so "
+                     "(9 × 4) − (8 × 3) = 12. D goes with II.\n"
+                     "So A - IV, B - III, C - I, D - II."),
+    # The four views are transcribed from the paper's own figure and drawn by
+    # `src/figures.js` as `dice-views`, so the question is scored. What makes it
+    # answerable is that each view shows three faces meeting at a corner, and a
+    # face meeting 3 at a corner is adjacent to it -- so every number that
+    # appears beside 3 in any view is ruled out, and whatever is left is
+    # opposite.
+    dict(id="jip25-lr-07", topic="Dices & Cubes",
          prompt="If four different positions of a dice are shown below, then "
-                "what number is opposite 3?\n(The four positions are printed as "
-                "pictures, and this source does not describe them. Shown for "
-                "completeness and not scored.)",
+                "what number is opposite 3?",
          options=["6", "4", "3", "2"], answer=1,
-         explanation="The key is 4, which needs the four faces visible in the "
-                     "four views. Those views are not described here, so the "
-                     "question cannot be answered from what survives, and it "
-                     "earns nothing."),
+         explanation="Each view shows three faces meeting at one corner, so the "
+                     "two faces drawn beside the top one are both adjacent to "
+                     "it. In the four views: 3 shares a corner with 2 and 6; "
+                     "with 5 and 1; with 6 and 1; and with 5 and 1 again. So 1, "
+                     "2, 5 and 6 all touch 3, leaving only 4. The face opposite "
+                     "3 is 4."),
     dict(id="jip25-lr-08", topic="Logical Sequence",
          prompt="Match the LIST-I with LIST-II\n"
                 "LIST-I (Series): A. GJ, KM, NQ, RT, ? ; B. AI, BJ, CK, ? ; "
@@ -553,20 +583,40 @@ LR = [
                      "D, A, B and F — four of them — and D and A are the two "
                      "fathers. So A, B and C hold. D is wrong: F's father is A, "
                      "not D."),
-    dict(id="jip25-lr-13", topic="Venn Diagram", void=True,
-         prompt="Match the LIST-I with LIST-II\n"
-                "LIST-I (Group): A. Hospital, Nurse, Patient; B. Polygons, "
+    # The four diagrams are pictures, but the paper's own solution pairs each
+    # group with one and says what that one shows: two separate circles inside a
+    # third, three circles nested one in the next, one circle inside another with
+    # a separate circle beside them, and three circles standing apart. That is
+    # enough to describe LIST-II in words, which is the matching's whole work.
+    dict(id="jip25-lr-13", topic="Venn Diagram",
+         prompt="Match LIST-I with LIST-II.\n"
+                "LIST-I (group): A. Hospital, Nurse, Patient; B. Polygons, "
                 "Quadrilaterals, Rhombus; C. Engine, Piston, Wheel; D. Colour, "
                 "Cloth, Merchant\n"
-                "LIST-II (Venn Diagram): I to IV\n"
-                "(Every entry in LIST-II is a picture of a Venn diagram, and "
-                "this source does not describe the four diagrams. Shown for "
-                "completeness and not scored.)",
+                "LIST-II (Venn diagram), described:\n"
+                "I. Three circles, each one entirely inside the next.\n"
+                "II. One circle inside another, with a third circle beside them "
+                "and touching neither.\n"
+                "III. Two separate circles, both inside a third.\n"
+                "IV. Three circles, none touching another.",
          options=["A-I, B-III, C-II, D-IV", "A-III, B-I, C-II, D-IV",
                   "A-III, B-IV, C-I, D-II", "A-III, B-IV, C-II, D-I"], answer=2,
-         explanation="The key is option 3, but which diagram is which depends on "
-                     "four pictures that are not described here. It is here "
-                     "because it was asked, and it earns nothing."),
+         explanation="Ask of each group whether the members overlap, sit inside "
+                     "one another, or are simply unrelated.\n"
+                     "A. A nurse and a patient are different people, neither one "
+                     "the other, but both are found in a hospital: two separate "
+                     "circles inside a third. That is III.\n"
+                     "B. Every rhombus is a quadrilateral and every quadrilateral "
+                     "is a polygon -- but not the other way round, so the sets "
+                     "nest: three circles, each inside the next. That is IV.\n"
+                     "C. A piston is part of an engine, so Piston sits inside "
+                     "Engine; a wheel is a separate part, beside them. One circle "
+                     "inside another, a third beside them: that is I.\n"
+                     "D. A colour, a cloth and a merchant are three unrelated "
+                     "sorts of thing, so nothing contains or crosses anything: "
+                     "three circles apart. That is II.\n"
+                     "So A - III, B - IV, C - I, D - II."),
+
     dict(id="jip25-lr-14", topic="Directions",
          prompt="Mr. X starts walking straight towards east. After walking 75 "
                 "metres, he turns to the left and walks 25 metres straight. "
@@ -680,20 +730,25 @@ LR = [
                      "letters are o, i and a, so the order inside is Savage, "
                      "Saviour, Savour. Overall: Sausage, Savage, Saviour, "
                      "Savour."),
-    dict(id="jip25-lr-24", topic="Venn Diagram", void=True,
+    # The numbered diagram is transcribed from the paper's drawing and drawn by
+    # `src/figures.js` as `region-diagram`, so this question is scored. The
+    # transcription records which outlines enclose which number, and
+    # tools/verify_figures.py reads that membership back to get 10.
+    dict(id="jip25-lr-24", topic="Venn Diagram",
          prompt="In the given diagram, the circle represents businessmen, the "
                 "square represents dancers, the triangle represents musicians "
                 "and the rectangle represents Indians.\n"
                 "Who among the following is neither a dancer nor a musician but "
-                "is a businessman and not an Indian?\n(The diagram is a picture "
-                "with a number in each region, and this source does not describe "
-                "it. Shown for completeness and not scored.)",
+                "is a businessman and not an Indian?",
          options=["8", "11", "1", "10"], answer=3,
-         explanation="The key is 10, but which number sits in the region that is "
-                     "inside the circle and outside the square, triangle and "
-                     "rectangle depends on the picture, which is not described "
-                     "here. It is here because it was asked, and it earns "
-                     "nothing."),
+         explanation="Take the question one condition at a time. \"Neither a "
+                     "dancer nor a musician\" puts us outside the square and "
+                     "outside the triangle. \"A businessman\" puts us inside the "
+                     "circle. \"Not an Indian\" puts us outside the rectangle. "
+                     "So the region wanted is in the circle and in no other "
+                     "outline: that is the part of the circle lying clear of the "
+                     "triangle, the square and the rectangle, and the diagram "
+                     "numbers it 10."),
     dict(id="jip25-lr-25", topic="Clocks & Calendar",
          prompt="A watch is 1 minute slow at 1 p.m. on Tuesday and 2 minutes fast "
                 "at 1 p.m. on Thursday. When did it show the correct time?",

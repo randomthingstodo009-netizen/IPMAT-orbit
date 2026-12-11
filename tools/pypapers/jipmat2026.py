@@ -58,11 +58,16 @@ PAPER = {
         "SIX VERBAL QUESTIONS SIT ON REBUILT PASSAGES: the passages behind "
         "VA-23 to VA-25 and VA-29 to VA-31 were missing from the response "
         "sheet for the same reason and were rebuilt the same way. Each says so.",
-        "SEVEN QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-05 and LR-06 are mirror and water images, LR-09 is three views of "
-        "a dice, LR-13 is a figure with an unknown, LR-17 is a triangle to "
-        "count, LR-20 is a set diagram and LR-22 asks to match four Venn "
-        "diagrams. The total is stated out of what can be scored, not 400.",
+        "FOUR QUESTIONS ARE NOT SCORED, and each says why on the question: "
+        "LR-05 and LR-06 are mirror and water images whose options are "
+        "drawings, and LR-17 is a triangle to count. Four that used to be here "
+        "are scored now: LR-09s three views of a die are transcribed and drawn, "
+        "LR-20s set diagram is drawn with its fifteen numbered regions, LR-13s "
+        "figures are given as the numbers the papers own solution reads out of "
+        "them, and LR-22s four Venn diagrams are described in words -- two "
+        "overlapping circles inside a third, and so on -- which is all a "
+        "candidate needs to work the matching out. The total is stated "
+        "out of what can be scored, not 400.",
     ],
 }
 
@@ -443,16 +448,19 @@ LR = [
                      "eight cubes are uncoloured, not sixteen — and C is right, "
                      "because the two opposite faces of the big cube never meet, "
                      "so no small cube can carry both. B, C and D hold."),
-    dict(id="jip26-lr-09", topic="Dices & Cubes", void=True,
+    # The three views are transcribed from the paper's own figure and drawn by
+    # `src/figures.js` as `dice-views`, so the question is scored.
+    dict(id="jip26-lr-09", topic="Dices & Cubes",
          prompt="Three different positions of the same dice are given. The number "
-                "opposite to the number 2 is\n(The three positions are printed as "
-                "pictures and this source does not describe them. Shown for "
-                "completeness and not scored.)",
+                "opposite to the number 2 is",
          options=["6", "5", "3", "1"], answer=0,
-         explanation="The key is 6, which needs the faces visible in the three "
-                     "views. Those views are not described here, so the question "
-                     "cannot be answered from what survives, and it earns "
-                     "nothing."),
+         explanation="In each view the two faces drawn below the top one meet it "
+                     "at a corner, so all three faces shown touch each other. "
+                     "Read the faces that touch 6: in the first view 6 sits beside "
+                     "1 and 4, and in the second view 6 sits beside 3 and 5. So 6 "
+                     "touches 1, 4, 3 and 5 -- four of the five other faces -- and "
+                     "the only face left for it is 2. The face opposite 6 is "
+                     "therefore 2, and the face opposite 2 is 6."),
     dict(id="jip26-lr-10", topic="Puzzles",
          prompt="Six students A, B, C, D, E and F are sitting in a playground. A "
                 "and B are from Nehru hostel while the rest belong to Azad "
@@ -495,14 +503,23 @@ LR = [
                      "SALUTE cannot be formed. CONSTANT, NATION and STATION use "
                      "only letters the word has, in the quantities it has them: "
                      "two Ns, two Os, two Ts and a single S, C, U, L, A and I."),
-    dict(id="jip26-lr-13", topic="Puzzles", void=True,
-         prompt="What will be the value of x as per the following figures?\n(The "
-                "figures are printed as pictures and this source does not "
-                "describe them. Shown for completeness and not scored.)",
+    # The three figures are printed as pictures, but the paper's own solution
+    # reads them out number by number -- 8, 6, 7; then 5, 9, 4; then 11, 9, 10 --
+    # so the data the rule works on is known and is stated in the stem. The rule
+    # itself is not given, which is the question.
+    dict(id="jip26-lr-13", topic="Puzzles",
+         prompt="Each of the three figures carries three numbers outside it and "
+                "one inside. What will be the value of x, the number inside the "
+                "third figure?\n"
+                "First figure: 8, 6 and 7 outside, 21 inside.\n"
+                "Second figure: 5, 9 and 4 outside, 18 inside.\n"
+                "Third figure: 11, 9 and 10 outside, x inside.",
          options=["10", "20", "30", "40"], answer=2,
-         explanation="The key is 30, but the rule that produces it lives in "
-                     "figures this source does not describe. It is here because "
-                     "it was asked, and it earns nothing."),
+         explanation="Look for one rule that turns the outside numbers into the "
+                     "inside one, and test it on both figures that are complete.\n"
+                     "8 + 6 + 7 = 21, and 5 + 9 + 4 = 18. In both, the number "
+                     "inside is simply the sum of the three outside.\n"
+                     "So x = 11 + 9 + 10 = 30."),
     dict(id="jip26-lr-14", topic="Syllogism",
          prompt="Two statements are given below, followed by four conclusions "
                 "numbered I, II, III and IV. You have to take the given "
@@ -574,19 +591,20 @@ LR = [
                      "P, O, N, M, so next is L. Second letters rise by two: M, O, "
                      "Q, S, so next is U. Third letters fall by one: T, S, R, Q, "
                      "so next is P. The term is LUP."),
-    dict(id="jip26-lr-20", topic="Venn Diagram", void=True,
+    # The numbered diagram is transcribed from the paper's drawing and drawn by
+    # `src/figures.js` as `region-diagram`, so this question is scored.
+    dict(id="jip26-lr-20", topic="Venn Diagram",
          prompt="In the following figure, the circle represents sports persons, "
                 "the square represents unmarried persons, the triangle "
                 "represents women and the rectangle represents educated "
                 "persons.\nThe number which represents unmarried educated sports "
-                "women is\n(The diagram is a picture with a number in each "
-                "region, and this source does not describe it. Shown for "
-                "completeness and not scored.)",
+                "women is",
          options=["8", "11", "10", "9"], answer=1,
-         explanation="The key is 11, but which number sits in the region inside "
-                     "all four shapes depends on the picture, which is not "
-                     "described here. It is here because it was asked, and it "
-                     "earns nothing."),
+         explanation="Each word is one condition. \"Sports women\": inside the "
+                     "circle and inside the triangle. \"Unmarried\": inside the "
+                     "square. \"Educated\": inside the rectangle. All four "
+                     "together means the region common to every outline, and in "
+                     "the diagram that region is numbered 11."),
     dict(id="jip26-lr-21", topic="Analogy",
          prompt="Which of the following statements are correct?\n"
                 "A. Needle is related to thread in the same way as pen is "
@@ -605,19 +623,41 @@ LR = [
                      "where science is done as an observatory is where astronomy "
                      "is done. B fails, because a magistrate is not to a lawyer "
                      "what a patient is to a doctor."),
-    dict(id="jip26-lr-22", topic="Venn Diagram", void=True,
-         prompt="Match the LIST-I with LIST-II\n"
-                "LIST-I (Group): A. Bus, Car, Vehicle; B. Males, Fathers, "
+    # Every entry in LIST-II is a picture, but the paper's own solution says what
+    # each picture shows -- II is "separate categories, but both can contain
+    # white", III is "separate subsets of one larger set", I is "one subset of
+    # the other, with a third group overlapping" and IV is "one subset, with a
+    # third group separate" -- so the four diagrams can be described in words.
+    # That is what a candidate has to do with them anyway.
+    dict(id="jip26-lr-22", topic="Venn Diagram",
+         prompt="Match LIST-I with LIST-II.\n"
+                "LIST-I (group): A. Bus, Car, Vehicle; B. Males, Fathers, "
                 "Doctors; C. Flowers, Cloths, White; D. Furniture, Table, Books\n"
-                "LIST-II (Venn Diagram): I to IV\n"
-                "(Every entry in LIST-II is a picture of a Venn diagram and this "
-                "source does not describe the four diagrams. Shown for "
-                "completeness and not scored.)",
+                "LIST-II (Venn diagram), described:\n"
+                "I. Two overlapping circles, all inside a third.\n"
+                "II. Two overlapping circles, neither inside the other and no "
+                "circle round them both.\n"
+                "III. Two separate circles, both inside a third.\n"
+                "IV. Two circles, one inside the other, with nothing round "
+                "them both.",
          options=["A-IV, B-III, C-II, D-I", "A-III, B-IV, C-II, D-I",
                   "A-III, B-I, C-IV, D-II", "A-III, B-I, C-II, D-IV"], answer=3,
-         explanation="The key is option 4, but which diagram is which depends on "
-                     "four pictures that are not described here. It is here "
-                     "because it was asked, and it earns nothing."),
+         explanation="Take the groups one at a time and ask what the three words "
+                     "have to do with each other.\n"
+                     "A. Bus and Car are both Vehicles, and neither is the other: "
+                     "two separate circles inside a third. That is III.\n"
+                     "B. Every father is male, so Fathers sits inside Males; a "
+                     "doctor may be male or not, so Doctors crosses Males and is "
+                     "not inside anything else: two overlapping circles, all "
+                     "within a third. That is I.\n"
+                     "C. Flowers and cloths are separate sorts of thing, but both "
+                     "can be white, so a third circle for white crosses both, and "
+                     "there is no larger set containing them: that is II.\n"
+                     "D. A table is furniture, so Table sits inside Furniture; "
+                     "books are neither, and are not a kind of furniture: two "
+                     "circles, one inside the other, nothing else. That is IV.\n"
+                     "So A - III, B - I, C - II, D - IV."),
+
     dict(id="jip26-lr-23", topic="Blood Relations",
          prompt="All the six members of a family A, B, C, D, E and F are "
                 "travelling together. B is son of C but C is not mother of B. A "

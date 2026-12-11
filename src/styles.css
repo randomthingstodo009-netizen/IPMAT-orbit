@@ -16,7 +16,25 @@ html{font-size:16px}@media(min-width:1080px){html{font-size:clamp(16px,1.481481v
   line-height:1.3}
 .mock-menu .mock-option>span>span{font-size:0.6875rem;color:#99a08f;line-height:1.45}
 .mock-menu .mock-option>.icon{width:0.875rem;height:0.875rem;color:#899681;flex-shrink:0}
-.mock-option{margin-top:0.875rem;display:flex;align-items:center;gap:0.75rem;padding:0.6875rem 0.75rem;width:100%;min-height:3.6875rem;background:#fdfef9;border:0.0625rem solid #e7ebdc;border-radius:0.5rem;text-align:left;transition:background .2s}.mock-option:hover{background:#f3f6e9}.mock-option-icon{width:1.9375rem;height:1.9375rem;border-radius:0.25rem;display:grid;place-items:center;background:#edf1df;color:#819167;flex-shrink:0}.mock-option-icon .icon{width:1.1875rem;height:1.1875rem}.mock-option>span:nth-child(2){display:flex;flex-direction:column;gap:0.3125rem;flex:1;min-width:0}.mock-option strong{font-size:0.5625rem;font-weight:700;color:#637152}.mock-option>span:nth-child(2)>span{font-size:0.5rem;color:#a0a691}.mock-option>.icon{width:0.9375rem;height:0.9375rem;color:#8d9a7b}.mock-card .placeholder-note{margin-top:0.875rem}.selection-status{display:flex;align-items:center;gap:0.625rem;font-size:0.5625rem;color:#9aa18f;margin-top:1.9375rem;line-height:1.6}.selection-status>span:first-child{background:#e6ecda;border-radius:50%;width:1.25rem;height:1.25rem;display:grid;place-items:center;flex-shrink:0}.selection-status .icon{width:0.75rem;height:0.75rem;color:#748b60}.selection-status strong{font-weight:600;color:#69805a}.daily{margin-top:6.1875rem;background:var(--sage);border:0.0625rem solid #e2e7d4;border-radius:1rem;padding:2.125rem 2.5rem 1.875rem;display:grid;grid-template-columns:15.125rem 1fr 7.5rem;gap:2.125rem;align-items:center;min-height:18.5rem;overflow:hidden}.daily-art{width:16.25rem;height:13.875rem;position:relative;margin-left:-1.375rem}.orbit-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b7c1a4;stroke-width:.7;opacity:.65}.orbit-lines text{fill:#96a081;stroke:none;font-size:0.5625rem;font-family:var(--body);letter-spacing:0.0625rem}.daily-disc{position:absolute;width:6rem;height:6rem;left:calc(50% - 3rem);top:calc(50% - 3rem);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e0eab9,#d5e2a9);box-shadow:0.375rem 0.4375rem 0 #ccd8a4,0.5rem 0.6875rem 0.9375rem #89996721,inset 0.0625rem 0.0625rem 0.125rem #f1f5d9;color:#6b8053;transform:rotate(-9deg)}.daily-disc .icon{width:1.875rem;height:1.875rem;stroke-width:1.4}.daily-copy .eyebrow{font-size:0.5625rem;letter-spacing:0.090625rem;gap:0.5rem}.daily-copy .eyebrow .icon{width:0.875rem;height:0.875rem}.daily h2{font-size:2rem;font-weight:750;letter-spacing:-0.078125rem;line-height:1.3;margin-top:0.6875rem}.daily-description{font-size:0.75rem;line-height:1.8;color:#8b947e;margin-top:0.6875rem;max-width:28.125rem}.daily-actions{display:flex;gap:0.6875rem;margin-top:1.1875rem}.daily-actions button{display:flex;align-items:center;gap:0.8125rem;padding:0.5rem 0.75rem 0.5rem 0.5rem;min-height:2.5rem;background:#fdfef6;border:0.0625rem solid #d9dfcb;border-radius:0.4375rem;box-shadow:0 0.125rem 0.1875rem #4a5c2910;font-size:0.875rem;color:#5d6d50;transition:transform .2s,background .2s}.daily-actions button:hover{transform:translateY(-0.125rem);background:white}.daily-actions button>span{width:1.375rem;height:1.375rem;display:grid;place-items:center;background:#e2e9d0;border-radius:0.1875rem;font-size:0.5rem;color:#85966e}.daily-actions .icon{width:0.9375rem;height:0.9375rem;margin-left:0.1875rem}.daily .placeholder-note{margin-top:0.9375rem;font-size:0.5rem}.daily-quote{justify-self:end;align-self:center;text-align:left;font-size:0.75rem;line-height:1.85;color:#7d896e;padding-right:0.125rem}.daily-quote>span{display:block;width:1.75rem;height:0.125rem;background:#d4a284;margin-bottom:1.125rem}.ask-section{margin-top:2.125rem;background:#33604c;color:#f2f4e8;border-radius:0.9375rem;padding:2.8125rem 2.8125rem 2.625rem;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:3.4375rem;position:relative;overflow:hidden;min-height:17rem}.ask-section .eyebrow{color:#d0dcc8;font-size:0.5625rem;letter-spacing:0.09375rem;position:relative;z-index:1}.ask-section .eyebrow .icon{color:#c7d7b9;width:0.9375rem;height:0.9375rem}.ask-copy,.doubt-form{position:relative;z-index:1}.ask-section h2{font-size:2rem;line-height:1.3;letter-spacing:-0.0625rem;font-weight:650;margin-top:1.0625rem}.ask-copy>p:last-child{font-size:0.75rem;color:#b5c8b1;line-height:1.8;margin-top:0.875rem;max-width:22.8125rem}/* --- WhatsApp group: one way in, from the "stuck?" panel and the footer ---
+.mock-option{margin-top:0.875rem;display:flex;align-items:center;gap:0.75rem;padding:0.6875rem 0.75rem;width:100%;min-height:3.6875rem;background:#fdfef9;border:0.0625rem solid #e7ebdc;border-radius:0.5rem;text-align:left;transition:background .2s}.mock-option:hover{background:#f3f6e9}.mock-option-icon{width:1.9375rem;height:1.9375rem;border-radius:0.25rem;display:grid;place-items:center;background:#edf1df;color:#819167;flex-shrink:0}.mock-option-icon .icon{width:1.1875rem;height:1.1875rem}.mock-option>span:nth-child(2){display:flex;flex-direction:column;gap:0.3125rem;flex:1;min-width:0}.mock-option strong{font-size:0.5625rem;font-weight:700;color:#637152}.mock-option>span:nth-child(2)>span{font-size:0.5rem;color:#a0a691}.mock-option>.icon{width:0.9375rem;height:0.9375rem;color:#8d9a7b}.mock-card .placeholder-note{margin-top:0.875rem}.selection-status{display:flex;align-items:center;gap:0.625rem;font-size:0.5625rem;color:#9aa18f;margin-top:1.9375rem;line-height:1.6}.selection-status>span:first-child{background:#e6ecda;border-radius:50%;width:1.25rem;height:1.25rem;display:grid;place-items:center;flex-shrink:0}.selection-status .icon{width:0.75rem;height:0.75rem;color:#748b60}.selection-status strong{font-weight:600;color:#69805a}.daily{margin-top:6.1875rem;background:var(--sage);border:0.0625rem solid #e2e7d4;border-radius:1rem;padding:2.125rem 2.5rem 1.875rem;display:grid;grid-template-columns:15.125rem 1fr 7.5rem;gap:2.125rem;align-items:center;min-height:18.5rem;overflow:hidden}.daily-art{width:16.25rem;height:13.875rem;position:relative;margin-left:-1.375rem}.orbit-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b7c1a4;stroke-width:.7;opacity:.65}.orbit-lines text{fill:#96a081;stroke:none;font-size:0.5625rem;font-family:var(--body);letter-spacing:0.0625rem}.daily-disc{position:absolute;width:6rem;height:6rem;left:calc(50% - 3rem);top:calc(50% - 3rem);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e0eab9,#d5e2a9);box-shadow:0.375rem 0.4375rem 0 #ccd8a4,0.5rem 0.6875rem 0.9375rem #89996721,inset 0.0625rem 0.0625rem 0.125rem #f1f5d9;color:#6b8053;transform:rotate(-9deg)}.daily-disc .icon{width:1.875rem;height:1.875rem;stroke-width:1.4}.daily-copy .eyebrow{font-size:0.5625rem;letter-spacing:0.090625rem;gap:0.5rem}.daily-copy .eyebrow .icon{width:0.875rem;height:0.875rem}.daily h2{font-size:2rem;font-weight:750;letter-spacing:-0.078125rem;line-height:1.3;margin-top:0.6875rem}.daily-description{font-size:0.75rem;line-height:1.8;color:#8b947e;margin-top:0.6875rem;max-width:28.125rem}.daily-actions{display:flex;gap:0.6875rem;margin-top:1.1875rem}.daily-actions button{display:flex;align-items:center;gap:0.8125rem;padding:0.5rem 0.75rem 0.5rem 0.5rem;min-height:2.5rem;background:#fdfef6;border:0.0625rem solid #d9dfcb;border-radius:0.4375rem;box-shadow:0 0.125rem 0.1875rem #4a5c2910;font-size:0.875rem;color:#5d6d50;transition:transform .2s,background .2s}.daily-actions button:hover{transform:translateY(-0.125rem);background:white}.daily-actions button>span{width:1.375rem;height:1.375rem;display:grid;place-items:center;background:#e2e9d0;border-radius:0.1875rem;font-size:0.5rem;color:#85966e}.daily-actions .icon{width:0.9375rem;height:0.9375rem;margin-left:0.1875rem}.daily .placeholder-note{margin-top:0.9375rem;font-size:0.5rem}.daily-quote{justify-self:end;align-self:center;text-align:left;font-size:0.75rem;line-height:1.85;color:#7d896e;padding-right:0.125rem}.daily-quote>span{display:block;width:1.75rem;height:0.125rem;background:#d4a284;margin-bottom:1.125rem}.ask-section{margin-top:2.125rem;background:#33604c;color:#f2f4e8;border-radius:0.9375rem;padding:2.8125rem 2.8125rem 2.625rem;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:3.4375rem;position:relative;overflow:hidden;min-height:17rem}.ask-section .eyebrow{color:#d0dcc8;font-size:0.5625rem;letter-spacing:0.09375rem;position:relative;z-index:1}.ask-section .eyebrow .icon{color:#c7d7b9;width:0.9375rem;height:0.9375rem}.ask-copy,.doubt-form{position:relative;z-index:1}
+/* On a phone the panel is one column, and the copy block has to be allowed to
+   use it. The heading is set at 28px and its longest line -- "Let's work
+   through it." -- is wider than a 360px screen allows once the panel's padding
+   is taken off, so the line ran under the right edge and the sentence under it
+   ("Take your next step with...") was cut off mid-phrase. Nothing here shrinks
+   the type a student is meant to read: the heading wraps, the line under it
+   wraps, and the panel stops clipping its own content. */
+.ask-copy { min-width: 0; }
+.ask-copy h2 { overflow-wrap: break-word; }
+.ask-copy > p:last-child { max-width: 100%; }
+.doubt-form { min-width: 0; }
+
+@media (max-width: 42.5rem) {
+  .ask-section { grid-template-columns: minmax(0, 1fr); }
+  .ask-section h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.5px; }
+  .ask-copy > p:last-child { font-size: 12px; line-height: 1.7; }
+  .ask-whatsapp { max-width: 100%; }
+}.ask-section h2{font-size:2rem;line-height:1.3;letter-spacing:-0.0625rem;font-weight:650;margin-top:1.0625rem}.ask-copy>p:last-child{font-size:0.75rem;color:#b5c8b1;line-height:1.8;margin-top:0.875rem;max-width:22.8125rem}/* --- WhatsApp group: one way in, from the "stuck?" panel and the footer ---
    A real anchor rather than a script-driven button, so it works with no JS, it
    is reachable by keyboard, and it can be opened in a new tab without losing a
    half-finished paper. */
@@ -1940,6 +1958,106 @@ padding:0.1875rem 0.5rem;white-space:nowrap}
   color: #1e293b;
   margin: 0;
   letter-spacing: 0.01em;
+}
+
+/* A grid that arrived as pipe-separated rows inside the passage text.
+ *
+ * It is drawn by `src/figures.js` with the same table the printed exhibits use,
+ * and it sits in the same rule-bordered box, so a caselet's data looks the same
+ * whichever way the bank encoded it. The box scrolls instead of widening: a
+ * five-column grid of six-figure numbers is wider than a phone, and a page that
+ * scrolls sideways is a page where the question has been pushed off the screen
+ * -- which is the defect this replaces, where the bars wrapped and the numbers
+ * stopped lining up with their headings. */
+.mx-passage-block-table {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mx-passage-block-table .orbit-figure {
+  padding: 0;
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+.mx-passage-block-table .orbit-figure-art {
+  display: block;
+  justify-content: stretch;
+}
+
+.mx-passage-block-table .orbit-figure-table {
+  width: 100%;
+  min-width: 0;
+  background: #fdfef9;
+  border: 0.0625rem solid #e2e8d6;
+  border-radius: 0.5rem;
+}
+
+.mx-passage-block-table .orbit-figure-table th,
+.mx-passage-block-table .orbit-figure-table td {
+  padding: 0.4375rem 0.5rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The first column is the row's name, so it may wrap rather than widening the
+   table: "Natural Gas" is two words and its column should not be sized by it. */
+.mx-passage-block-table .orbit-figure-table th:first-child,
+.mx-passage-block-table .orbit-figure-table td:first-child,
+.mx-passage-block-table .orbit-figure-table th.orbit-figure-table-rowhead {
+  white-space: normal;
+  text-align: left;
+  min-width: 4.5rem;
+}
+
+@media (max-width: 42.5rem) {
+  .mx-passage-block-table .orbit-figure-table th,
+  .mx-passage-block-table .orbit-figure-table td {
+    padding: 0.375rem 0.4375rem;
+    font-size: 0.75rem;
+  }
+  .mx-passage-block-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mx-passage-block-table .orbit-figure-table {
+    min-width: 100%;
+    width: max-content;
+  }
+}
+
+/* The same grid in the practice runner, which is not the exam shell. */
+.question-passage-table {
+  margin: 0.5rem 0 0.75rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 0.0625rem solid #e0e7d5;
+  border-radius: 0.5rem;
+  background: #fdfef9;
+}
+
+.question-passage-table .orbit-figure {
+  padding: 0;
+  margin: 0;
+}
+
+.question-passage-table .orbit-figure-table th,
+.question-passage-table .orbit-figure-table td {
+  font-size: 0.8125rem;
+  padding: 0.4375rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.question-passage-table .orbit-figure-table th.orbit-figure-table-rowhead,
+.question-passage-table .orbit-figure-table td:first-child {
+  white-space: normal;
+  text-align: left;
+}
+
+.content-item .question-passage-text {
+  white-space: pre-wrap;
 }
 
 .mx-rev-passage {
@@ -6100,8 +6218,23 @@ html.has-motion .study-grid { perspective: 1400px; perspective-origin: 50% 40%; 
     #a8d29c2e, #a8d29c00 70%);
 }
 [data-spotlight].has-spot::before { opacity: 1; }
-/* Keep the panel's children above the light. */
-[data-spotlight] > * { position: relative; z-index: 1; }
+/* Keep the panel's children above the light.
+ *
+ * This used to be `[data-spotlight] > *`, which also caught the ask panel's
+ * decorative orbit ring: the rules that draw it are `.ask-orbits{position:
+ * absolute;...}`, and this selector has one class of specificity less, but it
+ * arrives later in the file, so `position: relative` won and the ring became a
+ * grid item. The panel is `display:grid` with two columns, so a third item
+ * pushed the copy into the narrow first column and the form into the second,
+ * and the ring itself -- 38rem wide by 24rem tall -- opened a grid row as tall
+ * as itself. That was the green expanse with the words crammed into it on a
+ * phone.
+ *
+ * Scoping it to the spotlight layer's own semantics rather than to every child
+ * is the fix: the light sits at z-index 0, so any child that is positioned, or
+ * that is a real content block, paints above it. A decorative layer opts out by
+ * carrying `aria-hidden` and `position:absolute`, and is left alone. */
+[data-spotlight] > :not([aria-hidden]) { position: relative; z-index: 1; }
 
 /* --- Magnetic primary buttons --------------------------------------------
    The lean is a few pixels. More than that reads as a broken button. */
