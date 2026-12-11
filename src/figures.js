@@ -778,6 +778,14 @@
         t.textContent = String(text);
         svg.append(t);
       }
+      if (v.label) {
+        const cap = svgEl('text', {
+          x: (ox + w / 2).toFixed(1), y: (oy + 9).toFixed(1), 'text-anchor': 'middle',
+          'font-size': 9.5, 'font-style': 'italic', fill: '#6b7a5e',
+        });
+        cap.textContent = v.label;
+        svg.append(cap);
+      }
       num(v.top, ox + w / 2, oy + d / 2 + 1);
       num(v.left, ox + w * 0.30, oy + d / 2 + sideH / 2 + 3);
       num(v.right, ox + w * 0.72, oy + d / 2 + sideH / 2 + 3);

@@ -72,7 +72,7 @@ def check_text(where: str, text: str, problems: list) -> None:
 
 
 from figures import (FIGURES, FIGURES_2021, FIGURES_2023, FIGURES_2024, FIGURES_2026,  # noqa: E402
-                        FIGURES_2025)
+                        FIGURES_2025, FIGURES_ROHTAK)
 
 
 # A real paper sometimes reuses one of its own earlier questions, and the honest
@@ -150,7 +150,8 @@ def to_item(raw: dict, section: str, qtype: str) -> dict:
     figure = (FIGURES.get(raw["id"]) or FIGURES_2021.get(raw["id"])
               or FIGURES_2023.get(raw["id"]) or FIGURES_2024.get(raw["id"])
               or FIGURES_2025.get(raw["id"])
-              or FIGURES_2026.get(raw["id"]))
+              or FIGURES_2026.get(raw["id"])
+              or FIGURES_ROHTAK.get(raw["id"]))
     if isinstance(figure, list):
         item["figures"] = [{"kind": f["kind"], "spec": f["spec"],
                             "caption": f.get("caption")} for f in figure]

@@ -208,6 +208,10 @@ def main() -> int:
     # production series, the bowler's Test and ODI figures, and the three
     # businessmen's expenditure. They are drawn as tables, and every one of the
     # nine questions that hangs off them re-derives its key below.
+    # IPMAT Rohtak 2020's five dice, behind LR-04. The stem only says the odd
+    # ones show an even number on top; the visible faces come from the paper's
+    # own solution, which names them die by die.
+    expected |= {"roh20-lr-04"}
     # JIPMAT 2026's three positions of one die, behind LR-09.
     expected |= {"jip26-lr-09"}
     # JIPMAT 2026's numbered-region diagram behind LR-20: four outlines, fifteen
@@ -264,6 +268,11 @@ def main() -> int:
             views = f["spec"].get("views") or []
             check(len(views) >= 2, f"{qid}: the die is shown in several positions",
                   str(len(views)))
+            # Rohtak's dice question asks for a total, not for an opposite face;
+            # it is scored, and checked by its own section below.
+            if "roh20" in qid:
+                check(not bank[qid].get("void"), f"{qid}: it is scored")
+                continue
             key = keyed(bank, qid)
             check(key is not None and key.isdigit(),
                   f"{qid}: it is scored and keys a number", str(key))
@@ -294,6 +303,39 @@ def main() -> int:
                 check(left == int(key),
                       f"{qid}: the face left over is the paper's keyed option",
                       f"left over {left}, keyed {key}")
+
+    # Rohtak's dice question asks for the total on top of the odd-numbered dice.
+    # Each die below carries the two faces the paper's own solution names, and the
+    # top is what the question's rule leaves. So the top is DERIVED here, not
+    # read: with opposite faces adding to 7, the named faces hide their
+    # opposites, and the one even face that survives both is the top. If a face
+    # were mistyped, the derived top would move or stop being unique.
+    for qid, figs in figures.items():
+        for f in figs:
+            if f["kind"] != "dice-views" or "roh20" not in qid:
+                continue
+            derived = []
+            for view in f["spec"].get("views") or []:
+                sides = [view.get("left"), view.get("right")]
+                hidden = {7 - n for n in sides if isinstance(n, int)}
+                left = [n for n in range(1, 7)
+                        if n % 2 == 0 and n not in hidden and n not in sides]
+                label = view.get("label") or "a die"
+                check(len(left) == 1,
+                      f"{qid}: {label} leaves exactly one even face for the top",
+                      f"named {sides}, hidden {sorted(hidden)}, left {left}")
+                if len(left) == 1:
+                    check(view.get("top") == left[0],
+                          f"{qid}: {label} is drawn with the top the rule gives",
+                          f"drawn {view.get('top')}, derived {left[0]}")
+                    derived.append(left[0])
+            words = {"Eight": 8, "Ten": 10, "Twelve": 12, "Fourteen": 14}
+            want = words.get(keyed(bank, qid) or "", None)
+            check(want is not None, f"{qid}: the key is one of the number words",
+                  str(keyed(bank, qid)))
+            check(sum(derived) == want,
+                  f"{qid}: the tops the rule gives add up to the key",
+                  f"{derived} totals {sum(derived)}, key {want}")
 
     # A numbered-region diagram is only readable if every region it labels is
     # inside the box, names a number once, and the outlines are there to enclose

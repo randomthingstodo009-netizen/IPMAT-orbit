@@ -588,21 +588,18 @@ LR = [
         ),
         options=["Eight", "Ten", "Twelve", "Fourteen"],
         answer=0,
-        void=True,
-        shortcut="Without the picture there is nothing to pin the top faces to.",
+        shortcut="Each visible face rules out its opposite; keep the even one.",
         explanation=(
-            "This question is VOID and is not scored.\n"
-            "It was printed with a picture of four dice in given orientations, "
-            "and that picture is not reproduced here. All the stem keeps is that "
-            "opposite faces sum to 7 and that the odd-numbered dice show an even "
+            "Opposite faces add to 7, so a face rules out its own opposite. "
+            "Work the odd-numbered dice one at a time, keeping only an even "
             "number on top.\n"
-            "Any of 2, 4 or 6 can be on top of the first die, and independently "
-            "any of 2, 4 or 6 on top of the third, so the total can be 4, 6, 8, "
-            "10 or 12. Five of those nine combinations are not 8, so 'Eight' is "
-            "not a deduction from what is printed.\n"
-            "The source's key is 8, which its picture may well support; without "
-            "the picture the question cannot be answered, so it stays in the "
-            "paper as it was set and is excluded from the total."
+            "Die (I) shows 3, so 4 is hidden; it shows 6, so 1 is hidden. That "
+            "rules out 4 and 1, leaving 2 on top.\n"
+            "Die (III) shows 6, hiding 1, and 4, hiding 3. With 1 and 3 out, 2 "
+            "is on top.\n"
+            "Die (V) shows 1, hiding 6, and 5, hiding 2. With 6 and 2 out, the "
+            "only even face left is 4.\n"
+            "The three tops are 2, 2 and 4, so the total is 8."
         ),
     ),
     dict(

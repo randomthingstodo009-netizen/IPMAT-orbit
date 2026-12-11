@@ -1000,6 +1000,42 @@ SPORTS_2026_SPEC = {
     "caption": ("Sports persons, unmarried persons, women and educated persons. "
                 "Each region is numbered."),
 }
+# IPMAT Rohtak 2020 LR-04: five dice, and the paper says only the ODD-numbered
+# ones have an even number of dots on top. The figure is a picture the source
+# does not reproduce, but its own worked solution states what each of those dice
+# shows:
+#
+#   "We can see 3 dots in Dice (I) ... And we can see 6 dots on the side, so
+#    that only leaves us with 2."
+#   Dice (III): "we can see 6 and 4 right there. That also leaves us with 2."
+#   Dice (V): "we can see 1 and 5."
+#
+# The answer is fixed by which faces are visible, not by the order they are drawn
+# in, so each die below carries exactly the faces the solution names (as one top
+# face and the faces beside it) and nothing is invented. Read off them: 7 - 3 = 4
+# and 7 - 6 = 1 are hidden, so 2 is on top; 7 - 6 = 1 and 7 - 4 = 3 are hidden,
+# so 2 is on top; 7 - 1 = 6 and 7 - 5 = 2 are hidden, so 4 is on top. 2 + 2 + 4
+# = 8, which is the key.
+ROHTAK_DICE_SPEC = {
+    # `left` and `right` are the faces the solution names; `top` is the even face
+    # that is left once their opposites are ruled out, which is the answer. The
+    # check in tools/verify_figures.py re-derives each top from the two sides and
+    # fails if it disagrees, so a mistyped face cannot pass unnoticed.
+    "views": [
+        {"top": 2, "left": 3, "right": 6, "label": "Die (I)"},
+        {"top": 2, "left": 6, "right": 4, "label": "Die (III)"},
+        {"top": 4, "left": 1, "right": 5, "label": "Die (V)"},
+    ],
+    "alt": ("Three odd-numbered dice, each showing the faces the paper's solution "
+            "names with an even number on top: die I shows 3 and 6 with 2 on top, "
+            "die III shows 6 and 4 with 2 on top, die V shows 1 and 5 with 4 on "
+            "top."),
+    "caption": ("The odd-numbered dice, showing the faces the question's solution "
+                "reads. Opposite faces add to 7."),
+}
+FIGURES_ROHTAK = {}
+FIGURES_ROHTAK["roh20-lr-04"] = _dice(ROHTAK_DICE_SPEC)
+
 # JIPMAT 2026 LR-09: three views of one die. Transcribed from the paper's own
 # drawing: (6, 1, 4), (5, 3, 6), (4, 1, 2). The face 6 shows up with 1 and 4 in
 # the first view and with 3 and 5 in the second, so it touches four of the five
