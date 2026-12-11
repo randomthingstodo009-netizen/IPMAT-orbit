@@ -89,6 +89,12 @@ def _passage_for(label, topic, paper_title, indices):
             % (indices[0], indices[1], label))
 
 
+# what a paper is made of, used in the subtitle
+_WORK = {'Calendar': 'calendar work', 'Clock': 'clock work',
+         'Arrangement': 'seating', 'Blood Relations': 'family trees',
+         'Directions': 'walks'}
+
+
 def build_paper(spec, topic, paper_no, typed_slot):
     """Turn one spec paper into (bank items, paper entry)."""
     bank = {}
@@ -142,8 +148,7 @@ def build_paper(spec, topic, paper_no, typed_slot):
         'id': spec['id'],
         'title': spec['title'],
         'subtitle': '%d blocks of %s | 25 questions | 40 minutes'
-                    % (len(sections), 'calendar work' if topic == 'Calendar' else
-                       'clock work' if topic == 'Clock' else 'seating'),
+                    % (len(sections), _WORK[topic]),
         'note': spec.get('note', ''),
         'topic': topic,
         'sections': sections,
@@ -151,12 +156,6 @@ def build_paper(spec, topic, paper_no, typed_slot):
         'durationMin': 40,
     }
     return bank, paper
-
-
-# what a paper is made of, used in the subtitle
-_WORK = {'Calendar': 'calendar work', 'Clock': 'clock work',
-         'Arrangement': 'seating', 'Blood Relations': 'family trees',
-         'Directions': 'walks'}
 
 
 def _roman(n):

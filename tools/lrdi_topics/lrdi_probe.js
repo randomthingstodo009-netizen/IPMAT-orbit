@@ -70,6 +70,26 @@ setTimeout(() => {
     ok('paper ' + id + ' is tagged to a topic',
        EXPECTED_TOPICS.indexOf(it.subtopicGroup) >= 0, it.subtopicGroup);
   });
+  // The card subtitle must describe its own paper. With the topic suffix applied
+  // as `... else 'seating'`, every new topic's card read "3 blocks of seating",
+  // and nothing caught it: the paper worked, only the sentence was wrong, which
+  // is the kind of error a key probe never sees.
+  const WORK = {
+    'Calendar': 'calendar work', 'Clock': 'clock work',
+    'Arrangement': 'seating', 'Blood Relations': 'family trees',
+    'Directions': 'walks'
+  };
+  const wrongSub = [];
+  mine.forEach(it => {
+    const want = WORK[it.subtopicGroup];
+    if (!want) { wrongSub.push(it.id + ':unknown-topic'); return; }
+    if (String(it.subtitle).indexOf('blocks of ' + want) < 0) {
+      wrongSub.push(it.id + ': ' + it.subtitle);
+    }
+  });
+  ok('every paper card describes its own kind of work', wrongSub.length === 0,
+     wrongSub.slice(0, 6));
+
   // Two papers per topic, and each topic on its own shelf.
   EXPECTED_TOPICS.forEach(topic => {
     const papers = mine.filter(x => x.subtopicGroup === topic);

@@ -3363,7 +3363,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Priya related to Mohan?",
   "answerText": "niece",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Priya, and 1 generation up from Mohan. So Priya is the niece of Mohan.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Priya, and 1 generation up from Mohan. So Priya is the niece of Mohan.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3387,7 +3387,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Amit related to Priya?",
   "answerText": "cousin",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Amit, and 2 generations up from Priya. So Amit is a cousin of Priya.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Amit, and 2 generations up from Priya. So Amit is a cousin of Priya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3411,7 +3411,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Amit related to Gita?",
   "answerText": "nephew",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Amit, and 1 generation up from Gita. So Amit is the nephew of Gita.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Amit, and 1 generation up from Gita. So Amit is the nephew of Gita.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3435,7 +3435,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Gita related to Amit?",
   "answerText": "aunt",
-  "explanation": "The nearest common ancestor is Ram: 1 generation up from Gita, and 2 generations up from Amit. So Gita is the aunt of Amit.",
+  "explanation": "The nearest common ancestor is Sita: 1 generation up from Gita, and 2 generations up from Amit. So Gita is the aunt of Amit.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3483,7 +3483,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Kavya related to Gita?",
   "answerText": "niece",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Kavya, and 1 generation up from Gita. So Kavya is the niece of Gita.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Kavya, and 1 generation up from Gita. So Kavya is the niece of Gita.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3507,7 +3507,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Mohan related to Ravi?",
   "answerText": "brother",
-  "explanation": "The nearest common ancestor is Ram: 1 generation up from Mohan, and 1 generation up from Ravi. So Mohan is the brother of Ravi.",
+  "explanation": "The nearest common ancestor is Sita: 1 generation up from Mohan, and 1 generation up from Ravi. So Mohan is the brother of Ravi.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3579,7 +3579,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Ravi related to Kavya?",
   "answerText": "uncle",
-  "explanation": "The nearest common ancestor is Ram: 1 generation up from Ravi, and 2 generations up from Kavya. So Ravi is the uncle of Kavya.",
+  "explanation": "The nearest common ancestor is Sita: 1 generation up from Ravi, and 2 generations up from Kavya. So Ravi is the uncle of Kavya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3603,7 +3603,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Manav related to Jaya?",
   "answerText": "nephew",
-  "explanation": "The nearest common ancestor is Uma: 2 generations up from Manav, and 1 generation up from Jaya. So Manav is the nephew of Jaya.",
+  "explanation": "The nearest common ancestor is Harish: 2 generations up from Manav, and 1 generation up from Jaya. So Manav is the nephew of Jaya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3651,7 +3651,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Jaya related to Nisha?",
   "answerText": "aunt",
-  "explanation": "The nearest common ancestor is Uma: 1 generation up from Jaya, and 2 generations up from Nisha. So Jaya is the aunt of Nisha.",
+  "explanation": "The nearest common ancestor is Harish: 1 generation up from Jaya, and 2 generations up from Nisha. So Jaya is the aunt of Nisha.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3699,7 +3699,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Ishan related to Jaya?",
   "answerText": "brother",
-  "explanation": "The nearest common ancestor is Uma: 1 generation up from Ishan, and 1 generation up from Jaya. So Ishan is the brother of Jaya.",
+  "explanation": "The nearest common ancestor is Harish: 1 generation up from Ishan, and 1 generation up from Jaya. So Ishan is the brother of Jaya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3747,7 +3747,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Nisha related to Jaya?",
   "answerText": "niece",
-  "explanation": "The nearest common ancestor is Uma: 2 generations up from Nisha, and 1 generation up from Jaya. So Nisha is the niece of Jaya.",
+  "explanation": "The nearest common ancestor is Harish: 2 generations up from Nisha, and 1 generation up from Jaya. So Nisha is the niece of Jaya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3963,7 +3963,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Mohan related to Priya?",
   "answerText": "uncle",
-  "explanation": "The nearest common ancestor is Ram: 1 generation up from Mohan, and 2 generations up from Priya. So Mohan is the uncle of Priya.",
+  "explanation": "The nearest common ancestor is Sita: 1 generation up from Mohan, and 2 generations up from Priya. So Mohan is the uncle of Priya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3987,7 +3987,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Priya related to Amit?",
   "answerText": "cousin",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Priya, and 2 generations up from Amit. So Priya is a cousin of Amit.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Priya, and 2 generations up from Amit. So Priya is a cousin of Amit.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4011,7 +4011,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Kavya related to Priya?",
   "answerText": "cousin",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Kavya, and 2 generations up from Priya. So Kavya is a cousin of Priya.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Kavya, and 2 generations up from Priya. So Kavya is a cousin of Priya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4035,7 +4035,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Ravi related to Amit?",
   "answerText": "uncle",
-  "explanation": "The nearest common ancestor is Ram: 1 generation up from Ravi, and 2 generations up from Amit. So Ravi is the uncle of Amit.",
+  "explanation": "The nearest common ancestor is Sita: 1 generation up from Ravi, and 2 generations up from Amit. So Ravi is the uncle of Amit.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4059,7 +4059,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Amit related to Ravi?",
   "answerText": "nephew",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Amit, and 1 generation up from Ravi. So Amit is the nephew of Ravi.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Amit, and 1 generation up from Ravi. So Amit is the nephew of Ravi.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4083,7 +4083,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Gita related to Priya?",
   "answerText": "aunt",
-  "explanation": "The nearest common ancestor is Ram: 1 generation up from Gita, and 2 generations up from Priya. So Gita is the aunt of Priya.",
+  "explanation": "The nearest common ancestor is Sita: 1 generation up from Gita, and 2 generations up from Priya. So Gita is the aunt of Priya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4107,7 +4107,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Priya related to Gita?",
   "answerText": "niece",
-  "explanation": "The nearest common ancestor is Ram: 2 generations up from Priya, and 1 generation up from Gita. So Priya is the niece of Gita.",
+  "explanation": "The nearest common ancestor is Sita: 2 generations up from Priya, and 1 generation up from Gita. So Priya is the niece of Gita.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4371,7 +4371,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Jaya related to Ishan?",
   "answerText": "sister",
-  "explanation": "The nearest common ancestor is Uma: 1 generation up from Jaya, and 1 generation up from Ishan. So Jaya is the sister of Ishan.",
+  "explanation": "The nearest common ancestor is Harish: 1 generation up from Jaya, and 1 generation up from Ishan. So Jaya is the sister of Ishan.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -6340,7 +6340,7 @@
  {
   "id": "blr-01",
   "title": "Blood Relations 01 \u2014 Cousins, Uncles and In-Laws",
-  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "subtitle": "3 blocks of family trees | 25 questions | 40 minutes",
   "note": "Two family passages plus a four-generation line. Every answer is walked out of the family tree, so \"uncle\" and \"nephew\" are never the wrong way round.",
   "topic": "Blood Relations",
   "sections": [
@@ -6409,7 +6409,7 @@
  {
   "id": "blr-02",
   "title": "Blood Relations 02 \u2014 Read From the Senior Generation",
-  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "subtitle": "3 blocks of family trees | 25 questions | 40 minutes",
   "note": "The same families asked from the other end: the senior relative first, and the links that pass through a marriage.",
   "topic": "Blood Relations",
   "sections": [
@@ -6478,7 +6478,7 @@
  {
   "id": "dir-01",
   "title": "Directions 01 \u2014 Three-Leg Walks, Distance and Facing",
-  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "subtitle": "3 blocks of walks | 25 questions | 40 minutes",
   "note": "Eight three-leg walks answered by direction, seven four-leg walks answered by distance and direction, ten asked for the final facing. Every key is the vector sum of the legs.",
   "topic": "Directions",
   "sections": [
@@ -6547,7 +6547,7 @@
  {
   "id": "dir-02",
   "title": "Directions 02 \u2014 Longer Walks and Reversals",
-  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "subtitle": "3 blocks of walks | 25 questions | 40 minutes",
   "note": "The same three shapes with longer legs and more reversals, so a walk that doubles back on itself has to be tracked rather than read off.",
   "topic": "Directions",
   "sections": [
