@@ -15090,47 +15090,81 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Average the Science column.",
       "trap": "Do not average each student’s total.",
       "passage": "Marks obtained by four students (out of 100 in each subject):",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "Math",
-            "Science",
-            "English"
-          ],
-          "rows": [
-            [
-              "A",
-              "72",
-              "80",
-              "68"
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Student",
+              "Math",
+              "Science",
+              "English",
+              "Total"
             ],
-            [
-              "B",
-              "85",
-              "70",
-              "75"
+            "rows": [
+              [
+                "A",
+                72,
+                80,
+                68,
+                220
+              ],
+              [
+                "B",
+                85,
+                70,
+                75,
+                230
+              ],
+              [
+                "C",
+                60,
+                90,
+                80,
+                230
+              ],
+              [
+                "D",
+                90,
+                65,
+                85,
+                240
+              ]
             ],
-            [
-              "C",
-              "60",
-              "90",
-              "80"
-            ],
-            [
-              "D",
-              "90",
-              "65",
-              "85"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , Math, Science, English. Every number in it is the one the question paper prints.",
-          "caption": "Marks obtained by four students (out of 100 in each subject):"
+            "alt": "Marks out of 100 in each of Math, Science and English for four students: A 72, 80, 68; B 85, 70, 75; C 60, 90, 80; D 90, 65, 85.",
+            "caption": "Marks obtained, out of 100 in each subject. The Total column is the three subjects added up."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Marks obtained by four students (out of 100 in each subject):"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 920,
+            "sectors": [
+              {
+                "label": "A",
+                "value": 220
+              },
+              {
+                "label": "B",
+                "value": 230
+              },
+              {
+                "label": "C",
+                "value": 230
+              },
+              {
+                "label": "D",
+                "value": 240
+              }
+            ],
+            "alt": "The same 920 marks as shares of the total: A 220, B 230, C 230, D 240.",
+            "caption": "Each student's 300-mark total as a share of the 920 marks the four of them scored."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-1-2": {
       "id": "di-jip-1-2",
@@ -15155,47 +15189,81 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Use total marks 300.",
       "trap": "Do not average the three percentages without weighting.",
       "passage": "Marks obtained by four students (out of 100 in each subject):",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "Math",
-            "Science",
-            "English"
-          ],
-          "rows": [
-            [
-              "A",
-              "72",
-              "80",
-              "68"
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Student",
+              "Math",
+              "Science",
+              "English",
+              "Total"
             ],
-            [
-              "B",
-              "85",
-              "70",
-              "75"
+            "rows": [
+              [
+                "A",
+                72,
+                80,
+                68,
+                220
+              ],
+              [
+                "B",
+                85,
+                70,
+                75,
+                230
+              ],
+              [
+                "C",
+                60,
+                90,
+                80,
+                230
+              ],
+              [
+                "D",
+                90,
+                65,
+                85,
+                240
+              ]
             ],
-            [
-              "C",
-              "60",
-              "90",
-              "80"
-            ],
-            [
-              "D",
-              "90",
-              "65",
-              "85"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , Math, Science, English. Every number in it is the one the question paper prints.",
-          "caption": "Marks obtained by four students (out of 100 in each subject):"
+            "alt": "Marks out of 100 in each of Math, Science and English for four students: A 72, 80, 68; B 85, 70, 75; C 60, 90, 80; D 90, 65, 85.",
+            "caption": "Marks obtained, out of 100 in each subject. The Total column is the three subjects added up."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Marks obtained by four students (out of 100 in each subject):"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 920,
+            "sectors": [
+              {
+                "label": "A",
+                "value": 220
+              },
+              {
+                "label": "B",
+                "value": 230
+              },
+              {
+                "label": "C",
+                "value": 230
+              },
+              {
+                "label": "D",
+                "value": 240
+              }
+            ],
+            "alt": "The same 920 marks as shares of the total: A 220, B 230, C 230, D 240.",
+            "caption": "Each student's 300-mark total as a share of the 920 marks the four of them scored."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-1-3": {
       "id": "di-jip-1-3",
@@ -15220,47 +15288,81 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Sum each subject column.",
       "trap": "Do not compare individual students.",
       "passage": "Marks obtained by four students (out of 100 in each subject):",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "Math",
-            "Science",
-            "English"
-          ],
-          "rows": [
-            [
-              "A",
-              "72",
-              "80",
-              "68"
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Student",
+              "Math",
+              "Science",
+              "English",
+              "Total"
             ],
-            [
-              "B",
-              "85",
-              "70",
-              "75"
+            "rows": [
+              [
+                "A",
+                72,
+                80,
+                68,
+                220
+              ],
+              [
+                "B",
+                85,
+                70,
+                75,
+                230
+              ],
+              [
+                "C",
+                60,
+                90,
+                80,
+                230
+              ],
+              [
+                "D",
+                90,
+                65,
+                85,
+                240
+              ]
             ],
-            [
-              "C",
-              "60",
-              "90",
-              "80"
-            ],
-            [
-              "D",
-              "90",
-              "65",
-              "85"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , Math, Science, English. Every number in it is the one the question paper prints.",
-          "caption": "Marks obtained by four students (out of 100 in each subject):"
+            "alt": "Marks out of 100 in each of Math, Science and English for four students: A 72, 80, 68; B 85, 70, 75; C 60, 90, 80; D 90, 65, 85.",
+            "caption": "Marks obtained, out of 100 in each subject. The Total column is the three subjects added up."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Marks obtained by four students (out of 100 in each subject):"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 920,
+            "sectors": [
+              {
+                "label": "A",
+                "value": 220
+              },
+              {
+                "label": "B",
+                "value": 230
+              },
+              {
+                "label": "C",
+                "value": 230
+              },
+              {
+                "label": "D",
+                "value": 240
+              }
+            ],
+            "alt": "The same 920 marks as shares of the total: A 220, B 230, C 230, D 240.",
+            "caption": "Each student's 300-mark total as a share of the 920 marks the four of them scored."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-1-4": {
       "id": "di-jip-1-4",
@@ -15285,47 +15387,81 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Drop the minimum per row, then average.",
       "trap": "Do not drop the lowest subject overall.",
       "passage": "Marks obtained by four students (out of 100 in each subject):",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "Math",
-            "Science",
-            "English"
-          ],
-          "rows": [
-            [
-              "A",
-              "72",
-              "80",
-              "68"
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Student",
+              "Math",
+              "Science",
+              "English",
+              "Total"
             ],
-            [
-              "B",
-              "85",
-              "70",
-              "75"
+            "rows": [
+              [
+                "A",
+                72,
+                80,
+                68,
+                220
+              ],
+              [
+                "B",
+                85,
+                70,
+                75,
+                230
+              ],
+              [
+                "C",
+                60,
+                90,
+                80,
+                230
+              ],
+              [
+                "D",
+                90,
+                65,
+                85,
+                240
+              ]
             ],
-            [
-              "C",
-              "60",
-              "90",
-              "80"
-            ],
-            [
-              "D",
-              "90",
-              "65",
-              "85"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , Math, Science, English. Every number in it is the one the question paper prints.",
-          "caption": "Marks obtained by four students (out of 100 in each subject):"
+            "alt": "Marks out of 100 in each of Math, Science and English for four students: A 72, 80, 68; B 85, 70, 75; C 60, 90, 80; D 90, 65, 85.",
+            "caption": "Marks obtained, out of 100 in each subject. The Total column is the three subjects added up."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Marks obtained by four students (out of 100 in each subject):"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 920,
+            "sectors": [
+              {
+                "label": "A",
+                "value": 220
+              },
+              {
+                "label": "B",
+                "value": 230
+              },
+              {
+                "label": "C",
+                "value": 230
+              },
+              {
+                "label": "D",
+                "value": 240
+              }
+            ],
+            "alt": "The same 920 marks as shares of the total: A 220, B 230, C 230, D 240.",
+            "caption": "Each student's 300-mark total as a share of the 920 marks the four of them scored."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-1-5": {
       "id": "di-jip-1-5",
@@ -15350,47 +15486,81 @@ window.ORBIT_MOCK_DATA = {
       "shortcut": "Use C’s score as the base.",
       "trap": "Do not use D’s score as the base.",
       "passage": "Marks obtained by four students (out of 100 in each subject):",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "Math",
-            "Science",
-            "English"
-          ],
-          "rows": [
-            [
-              "A",
-              "72",
-              "80",
-              "68"
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Student",
+              "Math",
+              "Science",
+              "English",
+              "Total"
             ],
-            [
-              "B",
-              "85",
-              "70",
-              "75"
+            "rows": [
+              [
+                "A",
+                72,
+                80,
+                68,
+                220
+              ],
+              [
+                "B",
+                85,
+                70,
+                75,
+                230
+              ],
+              [
+                "C",
+                60,
+                90,
+                80,
+                230
+              ],
+              [
+                "D",
+                90,
+                65,
+                85,
+                240
+              ]
             ],
-            [
-              "C",
-              "60",
-              "90",
-              "80"
-            ],
-            [
-              "D",
-              "90",
-              "65",
-              "85"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , Math, Science, English. Every number in it is the one the question paper prints.",
-          "caption": "Marks obtained by four students (out of 100 in each subject):"
+            "alt": "Marks out of 100 in each of Math, Science and English for four students: A 72, 80, 68; B 85, 70, 75; C 60, 90, 80; D 90, 65, 85.",
+            "caption": "Marks obtained, out of 100 in each subject. The Total column is the three subjects added up."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Marks obtained by four students (out of 100 in each subject):"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 920,
+            "sectors": [
+              {
+                "label": "A",
+                "value": 220
+              },
+              {
+                "label": "B",
+                "value": 230
+              },
+              {
+                "label": "C",
+                "value": 230
+              },
+              {
+                "label": "D",
+                "value": 240
+              }
+            ],
+            "alt": "The same 920 marks as shares of the total: A 220, B 230, C 230, D 240.",
+            "caption": "Each student's 300-mark total as a share of the 920 marks the four of them scored."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-2-1": {
       "id": "di-jip-2-1",
@@ -15414,7 +15584,97 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Use total yield divided by total area.",
       "trap": "Do not average the three yields per hectare.",
-      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nWheat: 2022 yield 180, area 60; 2023 yield 216, area 60\nRice: 2022 yield 240, area 80; 2023 yield 252, area 90\nMaize: 2022 yield 90, area 30; 2023 yield 120, area 40"
+      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nYield per hectare is a crop's yield divided by the area it was grown on.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Crop",
+              "2022 yield (t)",
+              "2022 area (ha)",
+              "2023 yield (t)",
+              "2023 area (ha)"
+            ],
+            "rows": [
+              [
+                "Wheat",
+                180,
+                60,
+                216,
+                60
+              ],
+              [
+                "Rice",
+                240,
+                80,
+                252,
+                90
+              ],
+              [
+                "Maize",
+                90,
+                30,
+                120,
+                40
+              ]
+            ],
+            "alt": "Yield in tonnes and cultivated area in hectares, by crop and year: Wheat 180 tonnes on 60 hectares in 2022, 216 on 60 in 2023; Rice 240 on 80, 252 on 90; Maize 90 on 30, 120 on 40.",
+            "caption": "Yield and the area it was grown on, for each crop and each year. Yield per hectare is yield divided by area."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Wheat",
+              "Rice",
+              "Maize"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  180,
+                  240,
+                  90
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  216,
+                  252,
+                  120
+                ]
+              }
+            ],
+            "unit": "tonnes",
+            "axis": "Yield in tonnes",
+            "rows": [
+              [
+                "Wheat",
+                180,
+                216
+              ],
+              [
+                "Rice",
+                240,
+                252
+              ],
+              [
+                "Maize",
+                90,
+                120
+              ]
+            ],
+            "alt": "Total yield by crop for the two years as bars: Wheat 180 then 216, Rice 240 then 252, Maize 90 then 120.",
+            "caption": "Total yield of each crop in 2022 and 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-2-2": {
       "id": "di-jip-2-2",
@@ -15438,7 +15698,97 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Compute yield per hectare first.",
       "trap": "Do not compare total yield growth.",
-      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nWheat: 2022 yield 180, area 60; 2023 yield 216, area 60\nRice: 2022 yield 240, area 80; 2023 yield 252, area 90\nMaize: 2022 yield 90, area 30; 2023 yield 120, area 40"
+      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nYield per hectare is a crop's yield divided by the area it was grown on.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Crop",
+              "2022 yield (t)",
+              "2022 area (ha)",
+              "2023 yield (t)",
+              "2023 area (ha)"
+            ],
+            "rows": [
+              [
+                "Wheat",
+                180,
+                60,
+                216,
+                60
+              ],
+              [
+                "Rice",
+                240,
+                80,
+                252,
+                90
+              ],
+              [
+                "Maize",
+                90,
+                30,
+                120,
+                40
+              ]
+            ],
+            "alt": "Yield in tonnes and cultivated area in hectares, by crop and year: Wheat 180 tonnes on 60 hectares in 2022, 216 on 60 in 2023; Rice 240 on 80, 252 on 90; Maize 90 on 30, 120 on 40.",
+            "caption": "Yield and the area it was grown on, for each crop and each year. Yield per hectare is yield divided by area."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Wheat",
+              "Rice",
+              "Maize"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  180,
+                  240,
+                  90
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  216,
+                  252,
+                  120
+                ]
+              }
+            ],
+            "unit": "tonnes",
+            "axis": "Yield in tonnes",
+            "rows": [
+              [
+                "Wheat",
+                180,
+                216
+              ],
+              [
+                "Rice",
+                240,
+                252
+              ],
+              [
+                "Maize",
+                90,
+                120
+              ]
+            ],
+            "alt": "Total yield by crop for the two years as bars: Wheat 180 then 216, Rice 240 then 252, Maize 90 then 120.",
+            "caption": "Total yield of each crop in 2022 and 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-2-3": {
       "id": "di-jip-2-3",
@@ -15462,7 +15812,97 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Use 2023 areas.",
       "trap": "Do not use yield values.",
-      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nWheat: 2022 yield 180, area 60; 2023 yield 216, area 60\nRice: 2022 yield 240, area 80; 2023 yield 252, area 90\nMaize: 2022 yield 90, area 30; 2023 yield 120, area 40"
+      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nYield per hectare is a crop's yield divided by the area it was grown on.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Crop",
+              "2022 yield (t)",
+              "2022 area (ha)",
+              "2023 yield (t)",
+              "2023 area (ha)"
+            ],
+            "rows": [
+              [
+                "Wheat",
+                180,
+                60,
+                216,
+                60
+              ],
+              [
+                "Rice",
+                240,
+                80,
+                252,
+                90
+              ],
+              [
+                "Maize",
+                90,
+                30,
+                120,
+                40
+              ]
+            ],
+            "alt": "Yield in tonnes and cultivated area in hectares, by crop and year: Wheat 180 tonnes on 60 hectares in 2022, 216 on 60 in 2023; Rice 240 on 80, 252 on 90; Maize 90 on 30, 120 on 40.",
+            "caption": "Yield and the area it was grown on, for each crop and each year. Yield per hectare is yield divided by area."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Wheat",
+              "Rice",
+              "Maize"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  180,
+                  240,
+                  90
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  216,
+                  252,
+                  120
+                ]
+              }
+            ],
+            "unit": "tonnes",
+            "axis": "Yield in tonnes",
+            "rows": [
+              [
+                "Wheat",
+                180,
+                216
+              ],
+              [
+                "Rice",
+                240,
+                252
+              ],
+              [
+                "Maize",
+                90,
+                120
+              ]
+            ],
+            "alt": "Total yield by crop for the two years as bars: Wheat 180 then 216, Rice 240 then 252, Maize 90 then 120.",
+            "caption": "Total yield of each crop in 2022 and 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-2-4": {
       "id": "di-jip-2-4",
@@ -15486,7 +15926,97 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Keep yield per hectare constant.",
       "trap": "Do not increase total yield by 20% from 2022.",
-      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nWheat: 2022 yield 180, area 60; 2023 yield 216, area 60\nRice: 2022 yield 240, area 80; 2023 yield 252, area 90\nMaize: 2022 yield 90, area 30; 2023 yield 120, area 40"
+      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nYield per hectare is a crop's yield divided by the area it was grown on.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Crop",
+              "2022 yield (t)",
+              "2022 area (ha)",
+              "2023 yield (t)",
+              "2023 area (ha)"
+            ],
+            "rows": [
+              [
+                "Wheat",
+                180,
+                60,
+                216,
+                60
+              ],
+              [
+                "Rice",
+                240,
+                80,
+                252,
+                90
+              ],
+              [
+                "Maize",
+                90,
+                30,
+                120,
+                40
+              ]
+            ],
+            "alt": "Yield in tonnes and cultivated area in hectares, by crop and year: Wheat 180 tonnes on 60 hectares in 2022, 216 on 60 in 2023; Rice 240 on 80, 252 on 90; Maize 90 on 30, 120 on 40.",
+            "caption": "Yield and the area it was grown on, for each crop and each year. Yield per hectare is yield divided by area."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Wheat",
+              "Rice",
+              "Maize"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  180,
+                  240,
+                  90
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  216,
+                  252,
+                  120
+                ]
+              }
+            ],
+            "unit": "tonnes",
+            "axis": "Yield in tonnes",
+            "rows": [
+              [
+                "Wheat",
+                180,
+                216
+              ],
+              [
+                "Rice",
+                240,
+                252
+              ],
+              [
+                "Maize",
+                90,
+                120
+              ]
+            ],
+            "alt": "Total yield by crop for the two years as bars: Wheat 180 then 216, Rice 240 then 252, Maize 90 then 120.",
+            "caption": "Total yield of each crop in 2022 and 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-2-5": {
       "id": "di-jip-2-5",
@@ -15510,7 +16040,97 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Average total yields, not yields per hectare.",
       "trap": "Do not divide by total area.",
-      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nWheat: 2022 yield 180, area 60; 2023 yield 216, area 60\nRice: 2022 yield 240, area 80; 2023 yield 252, area 90\nMaize: 2022 yield 90, area 30; 2023 yield 120, area 40"
+      "passage": "Crop yield (tonnes) and cultivated area (hectares):\nYield per hectare is a crop's yield divided by the area it was grown on.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Crop",
+              "2022 yield (t)",
+              "2022 area (ha)",
+              "2023 yield (t)",
+              "2023 area (ha)"
+            ],
+            "rows": [
+              [
+                "Wheat",
+                180,
+                60,
+                216,
+                60
+              ],
+              [
+                "Rice",
+                240,
+                80,
+                252,
+                90
+              ],
+              [
+                "Maize",
+                90,
+                30,
+                120,
+                40
+              ]
+            ],
+            "alt": "Yield in tonnes and cultivated area in hectares, by crop and year: Wheat 180 tonnes on 60 hectares in 2022, 216 on 60 in 2023; Rice 240 on 80, 252 on 90; Maize 90 on 30, 120 on 40.",
+            "caption": "Yield and the area it was grown on, for each crop and each year. Yield per hectare is yield divided by area."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Wheat",
+              "Rice",
+              "Maize"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  180,
+                  240,
+                  90
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  216,
+                  252,
+                  120
+                ]
+              }
+            ],
+            "unit": "tonnes",
+            "axis": "Yield in tonnes",
+            "rows": [
+              [
+                "Wheat",
+                180,
+                216
+              ],
+              [
+                "Rice",
+                240,
+                252
+              ],
+              [
+                "Maize",
+                90,
+                120
+              ]
+            ],
+            "alt": "Total yield by crop for the two years as bars: Wheat 180 then 216, Rice 240 then 252, Maize 90 then 120.",
+            "caption": "Total yield of each crop in 2022 and 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-3-1": {
       "id": "di-jip-3-1",
@@ -15534,43 +16154,77 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Compute profit per route, then sum.",
       "trap": "Do not subtract cost from total revenue only once.",
-      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "fare",
-            "passengers"
-          ],
-          "rows": [
-            [
-              "Route P",
-              "₹40",
-              "1200"
+      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route. Revenue on a route is its fare times its passengers.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Route",
+              "Fare",
+              "Passengers",
+              "Revenue"
             ],
-            [
-              "Route Q",
-              "₹55",
-              "900"
+            "rows": [
+              [
+                "P",
+                "₹40",
+                1200,
+                "₹48,000"
+              ],
+              [
+                "Q",
+                "₹55",
+                900,
+                "₹49,500"
+              ],
+              [
+                "R",
+                "₹30",
+                1500,
+                "₹45,000"
+              ],
+              [
+                "S",
+                "₹70",
+                600,
+                "₹42,000"
+              ]
             ],
-            [
-              "Route R",
-              "₹30",
-              "1500"
-            ],
-            [
-              "Route S",
-              "₹70",
-              "600"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , fare, passengers. Every number in it is the one the question paper prints.",
-          "caption": "Bus fares and passengers:"
+            "alt": "Bus fare and daily passengers on four routes: P ₹40 and 1,200; Q ₹55 and 900; R ₹30 and 1,500; S ₹70 and 600, with revenue as fare times passengers.",
+            "caption": "Fare and passengers on each route. Revenue is fare times passengers; operating cost is ₹25 a passenger on every route."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Bus fares and passengers:"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 4200,
+            "sectors": [
+              {
+                "label": "P",
+                "value": 1200
+              },
+              {
+                "label": "Q",
+                "value": 900
+              },
+              {
+                "label": "R",
+                "value": 1500
+              },
+              {
+                "label": "S",
+                "value": 600
+              }
+            ],
+            "alt": "The same 4,200 passengers as shares of the total: P 1,200, Q 900, R 1,500, S 600.",
+            "caption": "Passengers on each route as a share of the 4,200 carried in a day."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-3-2": {
       "id": "di-jip-3-2",
@@ -15594,43 +16248,77 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Revenue = fare × passengers.",
       "trap": "Do not compare fares alone.",
-      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "fare",
-            "passengers"
-          ],
-          "rows": [
-            [
-              "Route P",
-              "₹40",
-              "1200"
+      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route. Revenue on a route is its fare times its passengers.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Route",
+              "Fare",
+              "Passengers",
+              "Revenue"
             ],
-            [
-              "Route Q",
-              "₹55",
-              "900"
+            "rows": [
+              [
+                "P",
+                "₹40",
+                1200,
+                "₹48,000"
+              ],
+              [
+                "Q",
+                "₹55",
+                900,
+                "₹49,500"
+              ],
+              [
+                "R",
+                "₹30",
+                1500,
+                "₹45,000"
+              ],
+              [
+                "S",
+                "₹70",
+                600,
+                "₹42,000"
+              ]
             ],
-            [
-              "Route R",
-              "₹30",
-              "1500"
-            ],
-            [
-              "Route S",
-              "₹70",
-              "600"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , fare, passengers. Every number in it is the one the question paper prints.",
-          "caption": "Bus fares and passengers:"
+            "alt": "Bus fare and daily passengers on four routes: P ₹40 and 1,200; Q ₹55 and 900; R ₹30 and 1,500; S ₹70 and 600, with revenue as fare times passengers.",
+            "caption": "Fare and passengers on each route. Revenue is fare times passengers; operating cost is ₹25 a passenger on every route."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Bus fares and passengers:"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 4200,
+            "sectors": [
+              {
+                "label": "P",
+                "value": 1200
+              },
+              {
+                "label": "Q",
+                "value": 900
+              },
+              {
+                "label": "R",
+                "value": 1500
+              },
+              {
+                "label": "S",
+                "value": 600
+              }
+            ],
+            "alt": "The same 4,200 passengers as shares of the total: P 1,200, Q 900, R 1,500, S 600.",
+            "caption": "Passengers on each route as a share of the 4,200 carried in a day."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-3-3": {
       "id": "di-jip-3-3",
@@ -15654,43 +16342,77 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Multiply the factors.",
       "trap": "Do not add 10% and −20%.",
-      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "fare",
-            "passengers"
-          ],
-          "rows": [
-            [
-              "Route P",
-              "₹40",
-              "1200"
+      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route. Revenue on a route is its fare times its passengers.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Route",
+              "Fare",
+              "Passengers",
+              "Revenue"
             ],
-            [
-              "Route Q",
-              "₹55",
-              "900"
+            "rows": [
+              [
+                "P",
+                "₹40",
+                1200,
+                "₹48,000"
+              ],
+              [
+                "Q",
+                "₹55",
+                900,
+                "₹49,500"
+              ],
+              [
+                "R",
+                "₹30",
+                1500,
+                "₹45,000"
+              ],
+              [
+                "S",
+                "₹70",
+                600,
+                "₹42,000"
+              ]
             ],
-            [
-              "Route R",
-              "₹30",
-              "1500"
-            ],
-            [
-              "Route S",
-              "₹70",
-              "600"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , fare, passengers. Every number in it is the one the question paper prints.",
-          "caption": "Bus fares and passengers:"
+            "alt": "Bus fare and daily passengers on four routes: P ₹40 and 1,200; Q ₹55 and 900; R ₹30 and 1,500; S ₹70 and 600, with revenue as fare times passengers.",
+            "caption": "Fare and passengers on each route. Revenue is fare times passengers; operating cost is ₹25 a passenger on every route."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Bus fares and passengers:"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 4200,
+            "sectors": [
+              {
+                "label": "P",
+                "value": 1200
+              },
+              {
+                "label": "Q",
+                "value": 900
+              },
+              {
+                "label": "R",
+                "value": 1500
+              },
+              {
+                "label": "S",
+                "value": 600
+              }
+            ],
+            "alt": "The same 4,200 passengers as shares of the total: P 1,200, Q 900, R 1,500, S 600.",
+            "caption": "Passengers on each route as a share of the 4,200 carried in a day."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-3-4": {
       "id": "di-jip-3-4",
@@ -15714,43 +16436,77 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Weight by passengers.",
       "trap": "Do not average the four fares.",
-      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "fare",
-            "passengers"
-          ],
-          "rows": [
-            [
-              "Route P",
-              "₹40",
-              "1200"
+      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route. Revenue on a route is its fare times its passengers.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Route",
+              "Fare",
+              "Passengers",
+              "Revenue"
             ],
-            [
-              "Route Q",
-              "₹55",
-              "900"
+            "rows": [
+              [
+                "P",
+                "₹40",
+                1200,
+                "₹48,000"
+              ],
+              [
+                "Q",
+                "₹55",
+                900,
+                "₹49,500"
+              ],
+              [
+                "R",
+                "₹30",
+                1500,
+                "₹45,000"
+              ],
+              [
+                "S",
+                "₹70",
+                600,
+                "₹42,000"
+              ]
             ],
-            [
-              "Route R",
-              "₹30",
-              "1500"
-            ],
-            [
-              "Route S",
-              "₹70",
-              "600"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , fare, passengers. Every number in it is the one the question paper prints.",
-          "caption": "Bus fares and passengers:"
+            "alt": "Bus fare and daily passengers on four routes: P ₹40 and 1,200; Q ₹55 and 900; R ₹30 and 1,500; S ₹70 and 600, with revenue as fare times passengers.",
+            "caption": "Fare and passengers on each route. Revenue is fare times passengers; operating cost is ₹25 a passenger on every route."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Bus fares and passengers:"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 4200,
+            "sectors": [
+              {
+                "label": "P",
+                "value": 1200
+              },
+              {
+                "label": "Q",
+                "value": 900
+              },
+              {
+                "label": "R",
+                "value": 1500
+              },
+              {
+                "label": "S",
+                "value": 600
+              }
+            ],
+            "alt": "The same 4,200 passengers as shares of the total: P 1,200, Q 900, R 1,500, S 600.",
+            "caption": "Passengers on each route as a share of the 4,200 carried in a day."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jip-3-5": {
       "id": "di-jip-3-5",
@@ -15774,43 +16530,77 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Compare profit, not revenue.",
       "trap": "Do not ignore cost per passenger.",
-      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route.",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "fare",
-            "passengers"
-          ],
-          "rows": [
-            [
-              "Route P",
-              "₹40",
-              "1200"
+      "passage": "Bus fares and passengers:\nOperating cost per passenger is ₹25 on every route. Revenue on a route is its fare times its passengers.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Route",
+              "Fare",
+              "Passengers",
+              "Revenue"
             ],
-            [
-              "Route Q",
-              "₹55",
-              "900"
+            "rows": [
+              [
+                "P",
+                "₹40",
+                1200,
+                "₹48,000"
+              ],
+              [
+                "Q",
+                "₹55",
+                900,
+                "₹49,500"
+              ],
+              [
+                "R",
+                "₹30",
+                1500,
+                "₹45,000"
+              ],
+              [
+                "S",
+                "₹70",
+                600,
+                "₹42,000"
+              ]
             ],
-            [
-              "Route R",
-              "₹30",
-              "1500"
-            ],
-            [
-              "Route S",
-              "₹70",
-              "600"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , fare, passengers. Every number in it is the one the question paper prints.",
-          "caption": "Bus fares and passengers:"
+            "alt": "Bus fare and daily passengers on four routes: P ₹40 and 1,200; Q ₹55 and 900; R ₹30 and 1,500; S ₹70 and 600, with revenue as fare times passengers.",
+            "caption": "Fare and passengers on each route. Revenue is fare times passengers; operating cost is ₹25 a passenger on every route."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Bus fares and passengers:"
-      }
+        {
+          "kind": "pie-chart",
+          "spec": {
+            "unit": "value",
+            "total": 4200,
+            "sectors": [
+              {
+                "label": "P",
+                "value": 1200
+              },
+              {
+                "label": "Q",
+                "value": 900
+              },
+              {
+                "label": "R",
+                "value": 1500
+              },
+              {
+                "label": "S",
+                "value": 600
+              }
+            ],
+            "alt": "The same 4,200 passengers as shares of the total: P 1,200, Q 900, R 1,500, S 600.",
+            "caption": "Passengers on each route as a share of the 4,200 carried in a day."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jipd-1-1": {
       "id": "di-jipd-1-1",
@@ -15835,43 +16625,107 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Use percentage growth, not absolute increase.",
       "trap": "Do not compare absolute increases alone.",
-      "passage": "Library loans by category:",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "2022",
-            "2023"
-          ],
-          "rows": [
-            [
-              "Fiction",
-              "1,200",
-              "1,500"
+      "passage": "Library loans by category, 2022 and 2023:",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Category",
+              "2022",
+              "2023",
+              "Change"
             ],
-            [
-              "Non-fiction",
-              "800",
-              "1,000"
+            "rows": [
+              [
+                "Fiction",
+                "1,200",
+                "1,500",
+                "+300"
+              ],
+              [
+                "Non-fiction",
+                "800",
+                "1,000",
+                "+200"
+              ],
+              [
+                "Reference",
+                "400",
+                "300",
+                "−100"
+              ],
+              [
+                "Digital",
+                "600",
+                "1,200",
+                "+600"
+              ]
             ],
-            [
-              "Reference",
-              "400",
-              "300"
-            ],
-            [
-              "Digital",
-              "600",
-              "1,200"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , 2022, 2023. Every number in it is the one the question paper prints.",
-          "caption": "Library loans by category:"
+            "alt": "Library loans by category in 2022 and 2023: Fiction 1,200 to 1,500; Non-fiction 800 to 1,000; Reference 400 to 300; Digital 600 to 1,200.",
+            "caption": "Loans in each category over the two years, with the change."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Library loans by category:"
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Fiction",
+              "Non-fiction",
+              "Reference",
+              "Digital"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  1200,
+                  800,
+                  400,
+                  600
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  1500,
+                  1000,
+                  300,
+                  1200
+                ]
+              }
+            ],
+            "unit": "loans",
+            "axis": "Loans",
+            "rows": [
+              [
+                "Fiction",
+                1200,
+                1500
+              ],
+              [
+                "Non-fiction",
+                800,
+                1000
+              ],
+              [
+                "Reference",
+                400,
+                300
+              ],
+              [
+                "Digital",
+                600,
+                1200
+              ]
+            ],
+            "alt": "The same two years as bars: Fiction 1,200 then 1,500; Non-fiction 800 then 1,000; Reference 400 then 300; Digital 600 then 1,200.",
+            "caption": "Loans in each category, 2022 against 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jipd-1-2": {
       "id": "di-jipd-1-2",
@@ -15896,43 +16750,107 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Use the 2023 total as denominator.",
       "trap": "Do not use the 2022 total.",
-      "passage": "Library loans by category:",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "2022",
-            "2023"
-          ],
-          "rows": [
-            [
-              "Fiction",
-              "1,200",
-              "1,500"
+      "passage": "Library loans by category, 2022 and 2023:",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Category",
+              "2022",
+              "2023",
+              "Change"
             ],
-            [
-              "Non-fiction",
-              "800",
-              "1,000"
+            "rows": [
+              [
+                "Fiction",
+                "1,200",
+                "1,500",
+                "+300"
+              ],
+              [
+                "Non-fiction",
+                "800",
+                "1,000",
+                "+200"
+              ],
+              [
+                "Reference",
+                "400",
+                "300",
+                "−100"
+              ],
+              [
+                "Digital",
+                "600",
+                "1,200",
+                "+600"
+              ]
             ],
-            [
-              "Reference",
-              "400",
-              "300"
-            ],
-            [
-              "Digital",
-              "600",
-              "1,200"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , 2022, 2023. Every number in it is the one the question paper prints.",
-          "caption": "Library loans by category:"
+            "alt": "Library loans by category in 2022 and 2023: Fiction 1,200 to 1,500; Non-fiction 800 to 1,000; Reference 400 to 300; Digital 600 to 1,200.",
+            "caption": "Loans in each category over the two years, with the change."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Library loans by category:"
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Fiction",
+              "Non-fiction",
+              "Reference",
+              "Digital"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  1200,
+                  800,
+                  400,
+                  600
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  1500,
+                  1000,
+                  300,
+                  1200
+                ]
+              }
+            ],
+            "unit": "loans",
+            "axis": "Loans",
+            "rows": [
+              [
+                "Fiction",
+                1200,
+                1500
+              ],
+              [
+                "Non-fiction",
+                800,
+                1000
+              ],
+              [
+                "Reference",
+                400,
+                300
+              ],
+              [
+                "Digital",
+                600,
+                1200
+              ]
+            ],
+            "alt": "The same two years as bars: Fiction 1,200 then 1,500; Non-fiction 800 then 1,000; Reference 400 then 300; Digital 600 then 1,200.",
+            "caption": "Loans in each category, 2022 against 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jipd-1-3": {
       "id": "di-jipd-1-3",
@@ -15957,43 +16875,107 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Use the specified years.",
       "trap": "Do not compare same-year values.",
-      "passage": "Library loans by category:",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "2022",
-            "2023"
-          ],
-          "rows": [
-            [
-              "Fiction",
-              "1,200",
-              "1,500"
+      "passage": "Library loans by category, 2022 and 2023:",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Category",
+              "2022",
+              "2023",
+              "Change"
             ],
-            [
-              "Non-fiction",
-              "800",
-              "1,000"
+            "rows": [
+              [
+                "Fiction",
+                "1,200",
+                "1,500",
+                "+300"
+              ],
+              [
+                "Non-fiction",
+                "800",
+                "1,000",
+                "+200"
+              ],
+              [
+                "Reference",
+                "400",
+                "300",
+                "−100"
+              ],
+              [
+                "Digital",
+                "600",
+                "1,200",
+                "+600"
+              ]
             ],
-            [
-              "Reference",
-              "400",
-              "300"
-            ],
-            [
-              "Digital",
-              "600",
-              "1,200"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , 2022, 2023. Every number in it is the one the question paper prints.",
-          "caption": "Library loans by category:"
+            "alt": "Library loans by category in 2022 and 2023: Fiction 1,200 to 1,500; Non-fiction 800 to 1,000; Reference 400 to 300; Digital 600 to 1,200.",
+            "caption": "Loans in each category over the two years, with the change."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Library loans by category:"
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Fiction",
+              "Non-fiction",
+              "Reference",
+              "Digital"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  1200,
+                  800,
+                  400,
+                  600
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  1500,
+                  1000,
+                  300,
+                  1200
+                ]
+              }
+            ],
+            "unit": "loans",
+            "axis": "Loans",
+            "rows": [
+              [
+                "Fiction",
+                1200,
+                1500
+              ],
+              [
+                "Non-fiction",
+                800,
+                1000
+              ],
+              [
+                "Reference",
+                400,
+                300
+              ],
+              [
+                "Digital",
+                600,
+                1200
+              ]
+            ],
+            "alt": "The same two years as bars: Fiction 1,200 then 1,500; Non-fiction 800 then 1,000; Reference 400 then 300; Digital 600 then 1,200.",
+            "caption": "Loans in each category, 2022 against 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jipd-1-4": {
       "id": "di-jipd-1-4",
@@ -16018,43 +17000,107 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Average across categories.",
       "trap": "Do not average growth rates.",
-      "passage": "Library loans by category:",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "2022",
-            "2023"
-          ],
-          "rows": [
-            [
-              "Fiction",
-              "1,200",
-              "1,500"
+      "passage": "Library loans by category, 2022 and 2023:",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Category",
+              "2022",
+              "2023",
+              "Change"
             ],
-            [
-              "Non-fiction",
-              "800",
-              "1,000"
+            "rows": [
+              [
+                "Fiction",
+                "1,200",
+                "1,500",
+                "+300"
+              ],
+              [
+                "Non-fiction",
+                "800",
+                "1,000",
+                "+200"
+              ],
+              [
+                "Reference",
+                "400",
+                "300",
+                "−100"
+              ],
+              [
+                "Digital",
+                "600",
+                "1,200",
+                "+600"
+              ]
             ],
-            [
-              "Reference",
-              "400",
-              "300"
-            ],
-            [
-              "Digital",
-              "600",
-              "1,200"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , 2022, 2023. Every number in it is the one the question paper prints.",
-          "caption": "Library loans by category:"
+            "alt": "Library loans by category in 2022 and 2023: Fiction 1,200 to 1,500; Non-fiction 800 to 1,000; Reference 400 to 300; Digital 600 to 1,200.",
+            "caption": "Loans in each category over the two years, with the change."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Library loans by category:"
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Fiction",
+              "Non-fiction",
+              "Reference",
+              "Digital"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  1200,
+                  800,
+                  400,
+                  600
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  1500,
+                  1000,
+                  300,
+                  1200
+                ]
+              }
+            ],
+            "unit": "loans",
+            "axis": "Loans",
+            "rows": [
+              [
+                "Fiction",
+                1200,
+                1500
+              ],
+              [
+                "Non-fiction",
+                800,
+                1000
+              ],
+              [
+                "Reference",
+                400,
+                300
+              ],
+              [
+                "Digital",
+                600,
+                1200
+              ]
+            ],
+            "alt": "The same two years as bars: Fiction 1,200 then 1,500; Non-fiction 800 then 1,000; Reference 400 then 300; Digital 600 then 1,200.",
+            "caption": "Loans in each category, 2022 against 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jipd-1-5": {
       "id": "di-jipd-1-5",
@@ -16079,43 +17125,107 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Apply the fall to the latest value.",
       "trap": "Do not apply it to the 2022 value.",
-      "passage": "Library loans by category:",
-      "figures": {
-        "kind": "data-table",
-        "origin": "derived from the passage",
-        "spec": {
-          "columns": [
-            "",
-            "2022",
-            "2023"
-          ],
-          "rows": [
-            [
-              "Fiction",
-              "1,200",
-              "1,500"
+      "passage": "Library loans by category, 2022 and 2023:",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Category",
+              "2022",
+              "2023",
+              "Change"
             ],
-            [
-              "Non-fiction",
-              "800",
-              "1,000"
+            "rows": [
+              [
+                "Fiction",
+                "1,200",
+                "1,500",
+                "+300"
+              ],
+              [
+                "Non-fiction",
+                "800",
+                "1,000",
+                "+200"
+              ],
+              [
+                "Reference",
+                "400",
+                "300",
+                "−100"
+              ],
+              [
+                "Digital",
+                "600",
+                "1,200",
+                "+600"
+              ]
             ],
-            [
-              "Reference",
-              "400",
-              "300"
-            ],
-            [
-              "Digital",
-              "600",
-              "1,200"
-            ]
-          ],
-          "alt": "A table of 4 rows over the columns: , 2022, 2023. Every number in it is the one the question paper prints.",
-          "caption": "Library loans by category:"
+            "alt": "Library loans by category in 2022 and 2023: Fiction 1,200 to 1,500; Non-fiction 800 to 1,000; Reference 400 to 300; Digital 600 to 1,200.",
+            "caption": "Loans in each category over the two years, with the change."
+          },
+          "origin": "set with the caselet"
         },
-        "caption": "Library loans by category:"
-      }
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "Fiction",
+              "Non-fiction",
+              "Reference",
+              "Digital"
+            ],
+            "series": [
+              {
+                "name": "2022",
+                "values": [
+                  1200,
+                  800,
+                  400,
+                  600
+                ]
+              },
+              {
+                "name": "2023",
+                "values": [
+                  1500,
+                  1000,
+                  300,
+                  1200
+                ]
+              }
+            ],
+            "unit": "loans",
+            "axis": "Loans",
+            "rows": [
+              [
+                "Fiction",
+                1200,
+                1500
+              ],
+              [
+                "Non-fiction",
+                800,
+                1000
+              ],
+              [
+                "Reference",
+                400,
+                300
+              ],
+              [
+                "Digital",
+                600,
+                1200
+              ]
+            ],
+            "alt": "The same two years as bars: Fiction 1,200 then 1,500; Non-fiction 800 then 1,000; Reference 400 then 300; Digital 600 then 1,200.",
+            "caption": "Loans in each category, 2022 against 2023."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-jipd-2-1": {
       "id": "di-jipd-2-1",
@@ -17319,7 +18429,88 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Half of defects are scrapped.",
       "trap": "Do not scrap all defects.",
-      "passage": "Production line data:\nMachine A: 400 units/day, defect rate 2%\nMachine B: 600 units/day, defect rate 3%\nMachine C: 500 units/day, defect rate 4%\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit."
+      "passage": "Production line data:\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Machine",
+              "Units a day",
+              "Defect rate",
+              "Defective a day"
+            ],
+            "rows": [
+              [
+                "A",
+                400,
+                "2%",
+                8
+              ],
+              [
+                "B",
+                600,
+                "3%",
+                18
+              ],
+              [
+                "C",
+                500,
+                "4%",
+                20
+              ],
+              [
+                "Total",
+                1500,
+                "—",
+                46
+              ]
+            ],
+            "alt": "Three machines and their daily output: A 400 units a day at a 2% defect rate, B 600 at 3%, C 500 at 4%, giving 46 defective units a day in all.",
+            "caption": "Output and defect rate for each machine, with the defective units that follow. Defective units are the output times the rate; rework recovers half of them at ₹20 each and the rest are scrapped."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "A",
+              "B",
+              "C"
+            ],
+            "series": [
+              {
+                "name": "Units a day",
+                "values": [
+                  400,
+                  600,
+                  500
+                ]
+              }
+            ],
+            "unit": "units",
+            "axis": "Units a day",
+            "rows": [
+              [
+                "A",
+                400
+              ],
+              [
+                "B",
+                600
+              ],
+              [
+                "C",
+                500
+              ]
+            ],
+            "alt": "Units produced a day by machine: A 400, B 600, C 500.",
+            "caption": "Daily output of the three machines."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-koz-3-2": {
       "id": "di-koz-3-2",
@@ -17343,7 +18534,88 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Recovered units equal scrapped units here.",
       "trap": "Do not apply rework cost to all defects.",
-      "passage": "Production line data:\nMachine A: 400 units/day, defect rate 2%\nMachine B: 600 units/day, defect rate 3%\nMachine C: 500 units/day, defect rate 4%\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit."
+      "passage": "Production line data:\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Machine",
+              "Units a day",
+              "Defect rate",
+              "Defective a day"
+            ],
+            "rows": [
+              [
+                "A",
+                400,
+                "2%",
+                8
+              ],
+              [
+                "B",
+                600,
+                "3%",
+                18
+              ],
+              [
+                "C",
+                500,
+                "4%",
+                20
+              ],
+              [
+                "Total",
+                1500,
+                "—",
+                46
+              ]
+            ],
+            "alt": "Three machines and their daily output: A 400 units a day at a 2% defect rate, B 600 at 3%, C 500 at 4%, giving 46 defective units a day in all.",
+            "caption": "Output and defect rate for each machine, with the defective units that follow. Defective units are the output times the rate; rework recovers half of them at ₹20 each and the rest are scrapped."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "A",
+              "B",
+              "C"
+            ],
+            "series": [
+              {
+                "name": "Units a day",
+                "values": [
+                  400,
+                  600,
+                  500
+                ]
+              }
+            ],
+            "unit": "units",
+            "axis": "Units a day",
+            "rows": [
+              [
+                "A",
+                400
+              ],
+              [
+                "B",
+                600
+              ],
+              [
+                "C",
+                500
+              ]
+            ],
+            "alt": "Units produced a day by machine: A 400, B 600, C 500.",
+            "caption": "Daily output of the three machines."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-koz-3-3": {
       "id": "di-koz-3-3",
@@ -17367,7 +18639,88 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Use initial good units before rework.",
       "trap": "Do not compare production volumes alone.",
-      "passage": "Production line data:\nMachine A: 400 units/day, defect rate 2%\nMachine B: 600 units/day, defect rate 3%\nMachine C: 500 units/day, defect rate 4%\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit."
+      "passage": "Production line data:\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Machine",
+              "Units a day",
+              "Defect rate",
+              "Defective a day"
+            ],
+            "rows": [
+              [
+                "A",
+                400,
+                "2%",
+                8
+              ],
+              [
+                "B",
+                600,
+                "3%",
+                18
+              ],
+              [
+                "C",
+                500,
+                "4%",
+                20
+              ],
+              [
+                "Total",
+                1500,
+                "—",
+                46
+              ]
+            ],
+            "alt": "Three machines and their daily output: A 400 units a day at a 2% defect rate, B 600 at 3%, C 500 at 4%, giving 46 defective units a day in all.",
+            "caption": "Output and defect rate for each machine, with the defective units that follow. Defective units are the output times the rate; rework recovers half of them at ₹20 each and the rest are scrapped."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "A",
+              "B",
+              "C"
+            ],
+            "series": [
+              {
+                "name": "Units a day",
+                "values": [
+                  400,
+                  600,
+                  500
+                ]
+              }
+            ],
+            "unit": "units",
+            "axis": "Units a day",
+            "rows": [
+              [
+                "A",
+                400
+              ],
+              [
+                "B",
+                600
+              ],
+              [
+                "C",
+                500
+              ]
+            ],
+            "alt": "Units produced a day by machine: A 400, B 600, C 500.",
+            "caption": "Daily output of the three machines."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-koz-3-4": {
       "id": "di-koz-3-4",
@@ -17391,7 +18744,88 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Only half of defect reduction becomes scrap reduction.",
       "trap": "Do not reduce scrap by the full defect reduction.",
-      "passage": "Production line data:\nMachine A: 400 units/day, defect rate 2%\nMachine B: 600 units/day, defect rate 3%\nMachine C: 500 units/day, defect rate 4%\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit."
+      "passage": "Production line data:\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Machine",
+              "Units a day",
+              "Defect rate",
+              "Defective a day"
+            ],
+            "rows": [
+              [
+                "A",
+                400,
+                "2%",
+                8
+              ],
+              [
+                "B",
+                600,
+                "3%",
+                18
+              ],
+              [
+                "C",
+                500,
+                "4%",
+                20
+              ],
+              [
+                "Total",
+                1500,
+                "—",
+                46
+              ]
+            ],
+            "alt": "Three machines and their daily output: A 400 units a day at a 2% defect rate, B 600 at 3%, C 500 at 4%, giving 46 defective units a day in all.",
+            "caption": "Output and defect rate for each machine, with the defective units that follow. Defective units are the output times the rate; rework recovers half of them at ₹20 each and the rest are scrapped."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "A",
+              "B",
+              "C"
+            ],
+            "series": [
+              {
+                "name": "Units a day",
+                "values": [
+                  400,
+                  600,
+                  500
+                ]
+              }
+            ],
+            "unit": "units",
+            "axis": "Units a day",
+            "rows": [
+              [
+                "A",
+                400
+              ],
+              [
+                "B",
+                600
+              ],
+              [
+                "C",
+                500
+              ]
+            ],
+            "alt": "Units produced a day by machine: A 400, B 600, C 500.",
+            "caption": "Daily output of the three machines."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-koz-3-5": {
       "id": "di-koz-3-5",
@@ -17415,7 +18849,88 @@ window.ORBIT_MOCK_DATA = {
       ],
       "shortcut": "Weight by production volume.",
       "trap": "Do not average 2%, 3%, 4%.",
-      "passage": "Production line data:\nMachine A: 400 units/day, defect rate 2%\nMachine B: 600 units/day, defect rate 3%\nMachine C: 500 units/day, defect rate 4%\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit."
+      "passage": "Production line data:\nRework recovers 50% of defective units; the rest are scrapped. Rework cost is ₹20 per recovered unit.",
+      "figures": [
+        {
+          "kind": "data-table",
+          "spec": {
+            "columns": [
+              "Machine",
+              "Units a day",
+              "Defect rate",
+              "Defective a day"
+            ],
+            "rows": [
+              [
+                "A",
+                400,
+                "2%",
+                8
+              ],
+              [
+                "B",
+                600,
+                "3%",
+                18
+              ],
+              [
+                "C",
+                500,
+                "4%",
+                20
+              ],
+              [
+                "Total",
+                1500,
+                "—",
+                46
+              ]
+            ],
+            "alt": "Three machines and their daily output: A 400 units a day at a 2% defect rate, B 600 at 3%, C 500 at 4%, giving 46 defective units a day in all.",
+            "caption": "Output and defect rate for each machine, with the defective units that follow. Defective units are the output times the rate; rework recovers half of them at ₹20 each and the rest are scrapped."
+          },
+          "origin": "set with the caselet"
+        },
+        {
+          "kind": "bar-chart",
+          "spec": {
+            "categories": [
+              "A",
+              "B",
+              "C"
+            ],
+            "series": [
+              {
+                "name": "Units a day",
+                "values": [
+                  400,
+                  600,
+                  500
+                ]
+              }
+            ],
+            "unit": "units",
+            "axis": "Units a day",
+            "rows": [
+              [
+                "A",
+                400
+              ],
+              [
+                "B",
+                600
+              ],
+              [
+                "C",
+                500
+              ]
+            ],
+            "alt": "Units produced a day by machine: A 400, B 600, C 500.",
+            "caption": "Daily output of the three machines."
+          },
+          "origin": "set with the caselet"
+        }
+      ]
     },
     "di-koz-4-1": {
       "id": "di-koz-4-1",
