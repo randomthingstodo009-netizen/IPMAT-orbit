@@ -266,7 +266,7 @@ add("fb13-24",
 add("fb13-25",
     "The ____ of the lecture was its examples, the ____ was its length, and the ____ was "
     "that the examples arrived after the audience had stopped listening.",
-    ["strength, weakness, irony", "weakness, strength, difficulty",
+    ["power, weakness, paradox", "weakness, power, obscurity",
      "virtue, drawback, puzzle", "defect, asset, tragedy"], 2,
     "examples that arrive too late are a virtue undermined by the delay",
     "Good examples are what the lecture had, and its length is what lost the audience before they arrived, which makes the timing an irony rather than a plain fault. 'Virtue, drawback, irony' gives the three in the order the clauses give them.",
@@ -1171,7 +1171,7 @@ add("fb23-25",
     "The policy was ____ when written, ____ when debated and ____ when implemented, and each "
     "stage left less of it than the one before.",
     ["ambitious; narrowed; unrecognisable", "narrowed; ambitious; unaltered",
-     "vague; vague; vague", "cheap; costly; free"], 0,
+     "vague; vague; vague", "modest; ruinous; gratis"], 0,
     "each stage leaving less is a sequence, which the third blank has to complete",
     "A proposal that begins large, is trimmed in argument and arrives unrecognisable traces that loss across three stages; the triple runs ambitious, narrowed, unrecognisable.",
     "'Vague' three times gives no reduction, and 'cheap; costly; free' describes money rather than scope.")

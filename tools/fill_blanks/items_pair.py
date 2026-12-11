@@ -638,7 +638,7 @@ add("fb12-06",
 add("fb12-07",
     "The instruction is ____ rather than ____: it names the goal and leaves the method to "
     "you.",
-    ["directive; prescriptive", "prescriptive; directive", "vague; precise", "informal; formal"], 0,
+    ["directive; prescriptive", "prescriptive; directive", "approximate; measured", "informal; formal"], 0,
     "naming an end without a method is direction, not prescription",
     "An instruction that sets the goal and leaves the means open directs without prescribing; the frame takes 'directive; prescriptive' in order.",
     "'Prescriptive' would mean the method was laid down, which the colon denies, and 'precise' would supply the very detail the colon says is missing.")
@@ -678,7 +678,7 @@ add("fb12-12",
     "His account is ____ rather than ____: he describes what he saw and never says what it "
     "meant.",
     ["descriptive; interpretative", "interpretative; descriptive",
-     "detailed; impressionistic", "factual; inaccurate"], 0,
+     "detailed; impressionistic", "plain; false"], 0,
     "description without meaning is the distinction drawn",
     "An account that records what was seen and stops short of meaning is descriptive rather than interpretative; the frame takes them in order.",
     "'Interpretative' would mean he drew meaning, which the colon denies, and 'inaccurate' would be a fault rather than a mode.")
@@ -733,7 +733,7 @@ add("fb12-18",
 add("fb12-19",
     "The apology was ____ rather than ____: it named the harm and stopped short of naming "
     "who caused it.",
-    ["partial; full", "full; partial", "early; late", "written; spoken"], 0,
+    ["partial; full", "full; partial", "early; late", "recorded; dictated"], 0,
     "the missing part is the point the colon makes",
     "Naming a harm while declining to name its author covers part of what an apology should, so it is partial rather than full; the frame takes them in order.",
     "'Full' would say everything was covered, and 'early' and 'written' concern timing and medium.")
@@ -789,14 +789,14 @@ add("fb11-25",
 add("fb12-21",
     "The halt is ____ rather than ____: the trains stop and the track stays exactly where "
     "it is.",
-    ["temporary; permanent", "permanent; temporary", "sudden; gradual", "total; partial"], 0,
+    ["provisional; lasting", "permanent; temporary", "sudden; gradual", "total; partial"], 0,
     "stopping without removing anything is the distinction the colon draws",
     "If the trains stop but the track remains, the interruption can be undone, so it is temporary rather than permanent; the frame takes them in order.",
     "'Permanent' would mean the line was gone, and 'gradual' describes how the stop arrived rather than how long it lasts.")
 
 add("fb12-22",
     "The complaint is ____ rather than ____: it asks for a refund and blames nobody.",
-    ["procedural; personal", "personal; procedural", "urgent; routine", "written; verbal"], 0,
+    ["procedural; personal", "personal; procedural", "urgent; routine", "recorded; spoken"], 0,
     "a request for a remedy without blame is the distinction drawn",
     "An objection that seeks a remedy and assigns no fault is procedural rather than personal; the frame takes them in order.",
     "'Personal' is what the second clause denies, and 'urgent' and 'written' answer questions about priority and medium.")
@@ -812,7 +812,7 @@ add("fb12-23",
 add("fb12-24",
     "The obligation is ____ rather than ____: it binds the conscience but no court will "
     "enforce it.",
-    ["moral; legal", "legal; moral", "formal; informal", "mutual; one-sided"], 0,
+    ["moral; legal", "legal; moral", "official; unofficial", "mutual; one-sided"], 0,
     "bending the conscience while a court will not act is the distinction drawn",
     "A duty that binds in conscience but cannot be enforced is moral rather than legal; the frame takes them in order.",
     "'Legal' would mean a court would enforce it, which the second clause denies, and 'mutual' concerns who owes whom rather than what kind of duty it is.")
@@ -871,10 +871,10 @@ add("fb22-05",
 add("fb22-06",
     "The medicine is ____ against pain and ____ against inflammation, which is why the swelling "
     "remained while the patient slept.",
-    ["effective; useless", "useless; effective", "potent; potent", "harmless; costly"], 0,
+    ["remedial; futile", "futile; remedial", "potent; potent", "harmless; costly"], 0,
     "the swelling remaining while sleep arrives splits the two effects",
-    "Relief of pain with the swelling untouched is one effect working and the other not; 'effective; useless' names them in the order the sentence gives the symptoms in reverse.",
-    "Two 'potent' words would have reduced the swelling, and the reversed pair would have left the pain while treating the swelling, which is the opposite of what the clause reports.")
+    "Relief of pain with the swelling untouched is one effect working and the other not; 'remedial; futile' assigns the working half to the pain and the failure to the inflammation, in that order.",
+    "Two 'potent' words would have reduced the swelling, and the reversed pair would have left the pain untreated while the swelling subsided, which is the opposite of what the clause reports.")
 
 add("fb22-07",
     "The company's growth was ____ and its margins ____, which meant it was buying revenue with "
@@ -895,7 +895,7 @@ add("fb22-08",
 add("fb22-09",
     "The two accounts are ____ in their dates and ____ in their explanations, which is why "
     "historians use one for chronology and the other for interpretation.",
-    ["consistent; divergent", "divergent; consistent", "detailed; brief", "vague; precise"], 0,
+    ["consistent; divergent", "divergent; consistent", "exhaustive; summary", "sketchy; exact"], 0,
     "the two uses named in the last clause tell you which half each account is good for",
     "Agreement on dates and disagreement on causes sends historians to the accounts for different purposes; 'consistent; divergent' matches the two uses in order.",
     "The reversed pair makes the dates the disputed part and the explanations the settled one, which the uses contradict, and 'detailed' and 'brief' describe length rather than agreement.")
@@ -927,7 +927,7 @@ add("fb22-12",
 add("fb22-13",
     "The translation is ____ where the original is concrete and ____ where it is abstract, and "
     "the effect is a book that reads as though two people wrote it.",
-    ["weak; strong", "strong; weak", "literal; faithful", "careful; careless"], 0,
+    ["weak; strong", "forceful; feeble", "literal; faithful", "careful; careless"], 0,
     "two authors in one book is the effect the pair must produce",
     "A version that shines in one register and fails in the other reads as though two hands made it; 'weak; strong' puts the failure where the original is concrete and the success where it is abstract.",
     "The reversed pair describes the opposite distribution, and 'literal' and 'faithful' are both descriptions of a translator's policy rather than a contrast in quality.")
@@ -943,7 +943,7 @@ add("fb22-14",
 add("fb22-15",
     "The committee's report is ____ on the facts and ____ on the causes, and the second is why "
     "it has been quoted in three different arguments.",
-    ["specific; silent", "silent; specific", "long; short", "confident; tentative"], 0,
+    ["specific; silent", "silent; specific", "lengthy; curt", "confident; tentative"], 0,
     "being quotable by three sides follows from what the report does not say",
     "A document precise about what happened and quiet about why can be cited by anyone; 'specific; silent' gives the facts and the omission in order.",
     "'Long' and 'short' describe length rather than coverage, and the reversed pair would have the report silent on the facts, which three arguments could not use.")
@@ -983,7 +983,7 @@ add("fb22-19",
 add("fb22-20",
     "The infection is ____ in the young and ____ in the old, which is why the wards fill in "
     "one month and empty the next.",
-    ["mild; severe", "severe; mild", "common; rare", "brief; brief"], 0,
+    ["light; grave", "severe; mild", "common; rare", "brief; brief"], 0,
     "wards filling and emptying month by month is the pattern the pair must fit",
     "A disease that spares the young and strikes the old would not explain beds filling and emptying in alternate months, so the pair must describe a difference in severity across a population that turns over.",
     "'Brief; brief' gives no difference between the groups, and 'severe; mild' would concentrate the beds among the young, which the sentence's second clause does not support.")
@@ -1023,7 +1023,7 @@ add("fb22-24",
 add("fb22-25",
     "The policy was ____ when it was announced and ____ by the time it was implemented, and "
     "nobody could say which version the ministry had intended.",
-    ["generous; hollow", "hollow; generous", "popular; unpopular", "simple; complex"], 0,
+    ["generous; hollow", "hollow; generous", "welcome; resented", "plain; intricate"], 0,
     "the announcement and the implementation are different documents, which the pair must mark",
     "A promise that looked substantial at launch and arrived emptied out leaves no way to know which was meant; 'generous; hollow' traces that in the order the sentence gives.",
     "'Popular' and 'unpopular' describe reception rather than content, and the reversed pair would have the promise thin at the start and generous at delivery.")

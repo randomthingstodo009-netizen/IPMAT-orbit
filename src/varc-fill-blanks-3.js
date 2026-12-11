@@ -3454,7 +3454,7 @@
   "options": [
    "directive; prescriptive",
    "prescriptive; directive",
-   "vague; precise",
+   "approximate; measured",
    "informal; formal"
   ],
   "answer": 0,
@@ -3540,7 +3540,7 @@
    "interpretative; descriptive",
    "descriptive; interpretative",
    "detailed; impressionistic",
-   "factual; inaccurate"
+   "plain; false"
   ],
   "answer": 1,
   "explanation": "Signal: description without meaning is the distinction drawn.\nWhy the key fits: An account that records what was seen and stops short of meaning is descriptive rather than interpretative; the frame takes them in order.\nWhy the others fail: 'Interpretative' would mean he drew meaning, which the colon denies, and 'inaccurate' would be a fault rather than a mode.",
@@ -3659,7 +3659,7 @@
    "partial; full",
    "full; partial",
    "early; late",
-   "written; spoken"
+   "recorded; dictated"
   ],
   "answer": 0,
   "explanation": "Signal: the missing part is the point the colon makes.\nWhy the key fits: Naming a harm while declining to name its author covers part of what an apology should, so it is partial rather than full; the frame takes them in order.\nWhy the others fail: 'Full' would say everything was covered, and 'early' and 'written' concern timing and medium.",
@@ -3777,7 +3777,7 @@
   "options": [
    "sudden; gradual",
    "permanent; temporary",
-   "temporary; permanent",
+   "provisional; lasting",
    "total; partial"
   ],
   "answer": 2,
@@ -3792,7 +3792,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The complaint is ____ rather than ____: it asks for a refund and blames nobody.",
   "options": [
-   "written; verbal",
+   "recorded; spoken",
    "personal; procedural",
    "urgent; routine",
    "procedural; personal"
@@ -3828,7 +3828,7 @@
   "options": [
    "legal; moral",
    "moral; legal",
-   "formal; informal",
+   "official; unofficial",
    "mutual; one-sided"
   ],
   "answer": 1,
@@ -3945,13 +3945,13 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The medicine is ____ against pain and ____ against inflammation, which is why the swelling remained while the patient slept.",
   "options": [
-   "effective; useless",
-   "useless; effective",
+   "remedial; futile",
+   "futile; remedial",
    "potent; potent",
    "harmless; costly"
   ],
   "answer": 0,
-  "explanation": "Signal: the swelling remaining while sleep arrives splits the two effects.\nWhy the key fits: Relief of pain with the swelling untouched is one effect working and the other not; 'effective; useless' names them in the order the sentence gives the symptoms in reverse.\nWhy the others fail: Two 'potent' words would have reduced the swelling, and the reversed pair would have left the pain while treating the swelling, which is the opposite of what the clause reports.",
+  "explanation": "Signal: the swelling remaining while sleep arrives splits the two effects.\nWhy the key fits: Relief of pain with the swelling untouched is one effect working and the other not; 'remedial; futile' assigns the working half to the pain and the failure to the inflammation, in that order.\nWhy the others fail: Two 'potent' words would have reduced the swelling, and the reversed pair would have left the pain untreated while the swelling subsided, which is the opposite of what the clause reports.",
   "evidence": "the swelling remaining while sleep arrives splits the two effects",
   "passage": ""
  },
@@ -3996,9 +3996,9 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two accounts are ____ in their dates and ____ in their explanations, which is why historians use one for chronology and the other for interpretation.",
   "options": [
-   "vague; precise",
+   "sketchy; exact",
    "divergent; consistent",
-   "detailed; brief",
+   "exhaustive; summary",
    "consistent; divergent"
   ],
   "answer": 3,
@@ -4065,7 +4065,7 @@
   "prompt": "The translation is ____ where the original is concrete and ____ where it is abstract, and the effect is a book that reads as though two people wrote it.",
   "options": [
    "careful; careless",
-   "strong; weak",
+   "forceful; feeble",
    "literal; faithful",
    "weak; strong"
   ],
@@ -4100,7 +4100,7 @@
   "options": [
    "silent; specific",
    "specific; silent",
-   "long; short",
+   "lengthy; curt",
    "confident; tentative"
   ],
   "answer": 1,
@@ -4185,7 +4185,7 @@
   "options": [
    "common; rare",
    "severe; mild",
-   "mild; severe",
+   "light; grave",
    "brief; brief"
   ],
   "answer": 2,
@@ -4268,9 +4268,9 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The policy was ____ when it was announced and ____ by the time it was implemented, and nobody could say which version the ministry had intended.",
   "options": [
-   "simple; complex",
+   "plain; intricate",
    "hollow; generous",
-   "popular; unpopular",
+   "welcome; resented",
    "generous; hollow"
   ],
   "answer": 3,
@@ -4694,8 +4694,8 @@
   "prompt": "The ____ of the lecture was its examples, the ____ was its length, and the ____ was that the examples arrived after the audience had stopped listening.",
   "options": [
    "virtue, drawback, puzzle",
-   "weakness, strength, difficulty",
-   "strength, weakness, irony",
+   "weakness, power, obscurity",
+   "power, weakness, paradox",
    "defect, asset, tragedy"
   ],
   "answer": 0,
@@ -6396,7 +6396,7 @@
    "ambitious; narrowed; unrecognisable",
    "narrowed; ambitious; unaltered",
    "vague; vague; vague",
-   "cheap; costly; free"
+   "modest; ruinous; gratis"
   ],
   "answer": 0,
   "explanation": "Signal: each stage leaving less is a sequence, which the third blank has to complete.\nWhy the key fits: A proposal that begins large, is trimmed in argument and arrives unrecognisable traces that loss across three stages; the triple runs ambitious, narrowed, unrecognisable.\nWhy the others fail: 'Vague' three times gives no reduction, and 'cheap; costly; free' describes money rather than scope.",
@@ -6479,7 +6479,7 @@
   "prompt": "____ When the factory closed, four hundred people lost their jobs and the town was expected to empty. Instead, the wages that had gone into the factory began to go into small workshops, and within ten years the town had more employers than it had ever had. What the town lost was not work but the single employer it had depended on.",
   "options": [
    "The decline of manufacturing is often described in terms of jobs alone.",
-   "Deindustrialisation destroyed the economies of small towns, and the towns have not recovered since.",
+   "Small towns that lost their mills have been slow to attract any other employer since.",
    "Small workshops pay better than factories do.",
    "Government grants saved the town after the closure."
   ],
@@ -6495,7 +6495,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "____ A map is not a smaller copy of a place. It is a set of decisions about what to include, made by someone with a purpose. Two maps of the same city can differ in every line and both be correct, because each answers a different question. What looks like error in a map is often only a disagreement about the question.",
   "options": [
-   "Maps have become more accurate since satellites, and a good map says so in its legend.",
+   "Satellite images have made the coastline, the road and the field more exact than they ever were.",
    "Reading a map well means asking what it was drawn for.",
    "Paper maps are more reliable than digital ones.",
    "Cartography is a branch of mathematics."
@@ -6530,7 +6530,7 @@
   "prompt": "____ A language with a hundred speakers is not a small version of a language with a million. It has fewer speakers but the same grammar, the same capacity for new words and the same range of things it can say. What it lacks is not complexity but the number of people who will use it tomorrow. That is a fact about demography, not about the language.",
   "options": [
    "Endangered languages should be taught in schools.",
-   "Linguists disagree about how many languages exist, and the count is not a measure of complexity.",
+   "The number of speakers is one of the least informative facts that can be recorded about a language.",
    "Most languages have no written form.",
    "A language is not made simpler by having fewer speakers."
   ],
@@ -6565,7 +6565,7 @@
   "options": [
    "Experts are more accurate than novices in every field.",
    "Confidence is a poor guide to who knows what they are doing.",
-   "We trust expertise because we cannot check it ourselves, which is why the feeling persists in both directions.",
+   "A confident manner is cheap to acquire and expensive to test, which is what makes the error so durable.",
    "Professional training should include public speaking."
   ],
   "answer": 1,
@@ -6580,7 +6580,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Cities have always been unhealthy places to be poor, and the poor have always lived wherever the damage was cheapest. In the nineteenth century it was cholera in the water; a century later it was lead in the paint and asbestos in the walls. ____ The pattern is not that cities damage everyone, but that they damage whoever is least able to move away from the damage.",
   "options": [
-   "Industrial cities were far more dangerous than agricultural villages, and the difference is what the historian has to explain.",
+   "Cities have always hurt the poor first, and the mechanism has changed while the pattern has not.",
    "Today the same role is played by traffic and by air that cannot be breathed.",
    "In each case the harm was discovered only after decades of exposure.",
    "Public health improved steadily throughout the twentieth century."
@@ -6597,7 +6597,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The invention of the index is rarely credited with changing how people think, and it is rarely mentioned beside printing in any history of reading. ____ A book you can enter at any point, instead of reading from the beginning, is a book that can be argued with. Readers began to compare passages rather than to follow an author's sequence, and the practice of citation followed.",
   "options": [
-   "Indexing is a highly skilled and poorly paid occupation, and both of them changed who could read what.",
+   "Indexing is a skilled trade, badly paid, and it is one of the least visible forms of intellectual work.",
    "Most readers never use an index at all.",
    "Yet it did as much as the printing press to make reading selective.",
    "Medieval manuscripts were copied by hand."
@@ -6648,7 +6648,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The price of a thing is not a fact about the thing; it is a record of an argument, and arguments are settled by whoever has the most to lose. ____ When the argument changes, the price moves, and the movement is not information about value but about who has gained the power to insist. That is why a price can fall while nothing about the good itself has improved.",
   "options": [
-   "Prices are set by governments in most planned economies, and that agreement is the whole of the price.",
+   "In most planned economies the price is set by a ministry, and what it records is a decision rather than a bargain.",
    "Somebody had to want it, somebody had to supply it, and they had to agree.",
    "Inflation erodes the value of savings over time.",
    "Consumers rarely know what a good costs to make."
@@ -6668,7 +6668,7 @@
    "Archives are usually kept in the capital city.",
    "Most national archives are now digitised.",
    "Somebody decides what is worth keeping, and that decision is made in the present.",
-   "Historians disagree about how to date old documents, and the present is a poor place from which to judge it."
+   "Historians dating a document are working from the vocabulary of its own moment, not from the moment they read it."
   ],
   "answer": 2,
   "explanation": "Signal: the sentence after the blank explains in what sense the archive is not neutral.\nWhy the key fits: The paragraph's claim is that filing creates the citable past, so the blank must locate the bias in the act of selection rather than in the documents' accuracy. The sentence that follows then states the consequence for what can be cited at all.\nWhy the others fail: The first is a fact about location and the third about digitisation, neither of which bears on neutrality. The fourth is a technical dispute about dating, which concerns the documents' interpretation rather than which documents exist.",
@@ -6701,7 +6701,7 @@
   "options": [
    "What separates them is not the number of people repeating the claim.",
    "Social media has made rumours travel faster than ever.",
-   "Journalists are trained to verify claims before publishing, only the means by which the claim can be checked.",
+   "Journalists are trained to check a claim before printing it, and the training is what a rumour imitates.",
    "Most rumours turn out to be false."
   ],
   "answer": 0,
@@ -6718,7 +6718,7 @@
   "options": [
    "They were expensive and only the rich could own them.",
    "Their instructions assumed a kitchen, a fire and a hand that had watched the work.",
-   "Modern cookbooks contain far more detail than old ones, which is why they are so thin on quantities.",
+   "Modern cookbooks carry far more detail than the old ones, and the detail is there because the reader is assumed to know nothing.",
    "Cooking has become a hobby rather than a necessity."
   ],
   "answer": 1,
@@ -6736,7 +6736,7 @@
    "Most constitutions are shorter than ordinary statutes.",
    "Judges should have no say in constitutional interpretation.",
    "That difficulty is calibrated, and every generation argues about the calibration.",
-   "Countries without written constitutions manage perfectly well, and the argument is usually about who does the calibrating."
+   "Countries without a written constitution manage perfectly well, which is why the argument is about practice rather than text."
   ],
   "answer": 2,
   "explanation": "Signal: the third sentence names a difficulty and a danger, so the blank must have introduced difficulty as a deliberate quantity.\nWhy the key fits: The paragraph moves from difficulty as design to difficulty as hazard, and its last sentence says the interpretation displaces the text. The blank has to present the difficulty as something adjustable, which is what makes the following sentence's 'the point' and 'the danger' both apply.\nWhy the others fail: The first is about length rather than rigidity. The third is a proposal about judges, and the paragraph is describing a mechanism rather than appointing an authority, and the fourth compares systems the paragraph does not set against each other.",
@@ -6750,7 +6750,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "For twenty years the department measured its success by how many papers its staff published, and the number rose every single year without one new idea being tested anywhere in the department at all. Junior staff learnt that the fastest route to a published paper was to divide their work into the smallest possible units, and so they did. The number went up every year, and the thing the number was supposed to describe did not. ____",
   "options": [
-   "The department therefore became the most productive in the country, and the two measures pointed in opposite directions.",
+   "The department became the most productive in the country by the measure it had itself chosen.",
    "Peer review is a slow and unreliable process.",
    "What the measure counted was papers, and what the staffing had produced was fragments.",
    "Other departments soon copied the same method."
@@ -6767,7 +6767,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "When the city installed lights along the river path, the number of reported incidents fell sharply within a single month, for the first time in almost a decade of records. The police credited the lights. A later study found that the incidents had not stopped: people had stopped walking there after dark, so there was no one to report them. ____",
   "options": [
-   "Lighting is therefore the most cost-effective safety measure available, and the second is not the one that was claimed.",
+   "Lighting is now regarded as the most cost-effective safety measure a city can buy, on this evidence.",
    "Reported crime is always higher than actual crime.",
    "Cities should install more lights in their parks.",
    "The fall in reports measured the absence of pedestrians, not the absence of danger."
@@ -6801,7 +6801,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee interviewed forty candidates over three days, at the rate of one every twenty minutes, with no break of any kind, no second opinion and no notes taken by anyone present. By the last afternoon the members agreed that the final six had been markedly stronger than the first six, and they offered posts to all of them. The first candidate set a standard that the next five were quietly measured against. ____",
   "options": [
-   "The last six candidates were therefore the best of the forty, and the sequence did most of the work.",
+   "The last six candidates were placed highest, and nobody on the committee could say why they had been.",
    "The committee had been measuring the hour of the interview rather than the candidate.",
    "Interviews are an unreliable way to choose employees.",
    "Forty candidates was too many for three days."
@@ -6819,7 +6819,7 @@
   "prompt": "The telegraph made it possible to send a message faster than a person could carry it, and the first effect was not speed but separation, which neither the inventors nor the companies had designed. A merchant in one city could now instruct an agent in another by wire, which meant the agent could be told what to do without being told why. ____",
   "options": [
    "Telegraphy was quickly replaced by the telephone.",
-   "Merchants were the only people who could afford the new service, and the law has been catching up with that ever since.",
+   "Only merchants could afford the new service, and the law spent fifty years catching up with what they did with it.",
    "The message and the messenger had come apart, and trust had to be rebuilt around the message alone.",
    "Communication has grown faster with every century."
   ],
@@ -6837,7 +6837,7 @@
   "options": [
    "Trials of ten thousand people are too small to be useful.",
    "The second year was more successful than the first.",
-   "Vaccines are the most effective public health measure ever devised, and the second is the one the ministry was claiming.",
+   "Vaccines are the most effective public health measure ever devised, and the ministry was claiming a different kind of success.",
    "A result and its proof of scale are different achievements, and only the second changes a country."
   ],
   "answer": 3,
@@ -6853,7 +6853,7 @@
   "prompt": "The firm surveyed its customers every quarter for eleven years, at considerable cost, and changed nothing whatever as a result. The surveys were carefully designed, the response rates were high, and the reports were read by everyone who mattered. When the firm finally failed, the file of survey reports was complete and almost the only thing in the building that was. ____",
   "options": [
    "The firm had bought information and never bought a decision.",
-   "Customer surveys are usually poorly designed, and no amount of data would have changed that.",
+   "Customer surveys are usually competently designed, and a competently designed survey can still be useless.",
    "Firms fail most often in their second decade.",
    "The reports should have been shorter."
   ],
@@ -6889,7 +6889,7 @@
    "The engineer should have noticed earlier.",
    "Bridges rarely reach their design life.",
    "The record of care is not the care, and only one of them holds up a bridge.",
-   "Maintenance logs of this kind should have been computerised long ago, and the inspection was mistaken for the first."
+   "Logs of this kind should have been computerised decades ago, and the paper file was mistaken for the maintenance."
   ],
   "answer": 2,
   "explanation": "Signal: the paragraph ends by separating the paper from the structure, and the last sentence must name that gap.\nWhy the key fits: The account turns entirely on a doubling in the log that never happened on the bridge. A closing sentence that opposes the record to the thing it records states what the arithmetic has shown.\nWhy the others fail: The first is a judgement about the engineer that the paragraph does not support, since the discovery came at an inspection. The third is a claim about design life the example does not test, and the fourth is a remedy the paragraph has no occasion for.",
@@ -6904,7 +6904,7 @@
   "prompt": "The committee was asked whether the scheme had worked and reported that it had, because the targets had been met. The targets had been written by the same committee, in the first year, in consultation with the people who would be measured by them. The scheme had cost four times its estimate and served a fifth of the people it was meant for. ____",
   "options": [
    "The committee's report was therefore accurate.",
-   "The scheme should be extended to serve more people, and nobody at the ministry had asked which was which.",
+   "The scheme should be extended, on the ministry's figures, to reach four times as many people as it does.",
    "Cost overruns are common in public schemes.",
    "Meeting a target and succeeding are two things, and the first had been arranged to look like the second."
   ],
@@ -6922,7 +6922,7 @@
   "options": [
    "Samuel Johnson was the first person to write a dictionary.",
    "Most languages have never had a dictionary.",
-   "Dictionaries have always been more controversial than their compilers expected, and that origin explains the entries it still carries.",
+   "Dictionaries have always been more controversial than their compilers expected, and the controversy is about which words are let in.",
    "The dictionary began as a glossary of difficulties rather than a record of a language."
   ],
   "answer": 3,
@@ -6940,7 +6940,7 @@
    "That is a sample of one, and it arrives with no note saying so.",
    "Good advice is hard to find.",
    "Most businesses fail within five years.",
-   "Consultants charge more than they are worth, and the reader has no way of telling which case he is in."
+   "Consultants charge a great deal more than their advice is worth, and the reader has no way of telling a good one from a poor one."
   ],
   "answer": 0,
   "explanation": "Signal: the third sentence describes a cause that applied to one case only, which the blank must have set up.\nWhy the key fits: The paragraph's point is that a single success is offered as a general method. The blank has to name the missing caveat, and the following sentence then gives the instance of it, with the last sentence supplying the image of a case dressed as a rule.\nWhy the others fail: The first is a general complaint that does not name the problem the next sentence illustrates. The third is a statistic about failure rates, and the fourth is an aside about fees; neither explains why advice transfers badly.",
@@ -6954,7 +6954,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "A list of the ten best novels is a harmless amusement until it is used to decide what to teach. ____ The list was made by asking who had heard of what, and the answer describes the reading of the people who answered rather than the merit of the books. The teaching then reproduces that description, and the next list confirms it.",
   "options": [
-   "Lists of the best books are compiled by newspapers, and the books left off it stop being candidates at all.",
+   "Lists of the best books are compiled by newspapers every December, and the books left off them are the ones that stop being read.",
    "At that point a record of reputation becomes an instrument for making more of it.",
    "Students should read more canonical literature.",
    "Most lists of the best novels are compiled badly."
@@ -6971,7 +6971,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Most people who recover from an illness recover without treatment, and most people who take a treatment recover, which is why so many treatments are believed in, and why so many are useless. ____ The only way to tell the two groups apart is to compare those who took the treatment with those who did not, at the same time, by chance.",
   "options": [
-   "Doctors are trained to distrust their own experience, and the reasoning is sound at every step.",
+   "Doctors are trained to distrust their own experience, and the training is right even when the reasoning is sound.",
    "Modern medicine is based on experiment.",
    "The two facts together are enough to persuade a careful person of almost anything.",
    "Patients often refuse to take part in trials."
@@ -6988,7 +6988,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "An archive that grows without limit becomes, eventually, an archive of nothing in particular. ____ A collection assembled on the principle that everything might one day be useful has no way of telling a reader what it is for, and a reader with no way in will not look. The cost of keeping everything is paid in the difficulty of finding anything.",
   "options": [
-   "Archives should be digitised as a matter of urgency, and the distinction is not a quibble.",
+   "Archives should be digitised far more quickly than they are, and selection is a separate question from preservation.",
    "Most archived material is never consulted.",
    "Historians rely on archives more than they admit.",
    "Selection is not the enemy of a collection; it is what makes one."
@@ -7007,7 +7007,7 @@
   "options": [
    "It is nevertheless used as though it measured competence at the work itself.",
    "Interviews should be replaced by written tests.",
-   "Most interviewers make up their minds in the first minute, and the candidate cannot tell which question is being asked.",
+   "Most interviewers make up their minds in the first minute, and the rest of the hour is spent justifying that minute.",
    "Candidates dislike interviews more than employers do."
   ],
   "answer": 0,
@@ -7025,7 +7025,7 @@
    "Most of the world's languages have no written form.",
    "That distinction, between remembering a language and using one, is the whole of the problem.",
    "Schools are the best place to revive a language.",
-   "Linguists have recorded thousands of endangered languages, and it is the second that dies first."
+   "Linguists have recorded thousands of endangered languages, and a recording is not the same thing as a speaker."
   ],
   "answer": 1,
   "explanation": "Signal: the third sentence says a difference matters, so the blank must have named it.\nWhy the key fits: The paragraph separates domestic use from formal knowledge, and its last sentence draws the practical conclusion from that separation. The blank has to state the distinction as the problem, so that what follows can say what it means for action.\nWhy the others fail: The first is about writing systems, which the paragraph does not need since it speaks of reciting and of kitchens. The third is a policy suggestion, and the fourth is an achievement of the discipline; neither names the distinction the following sentence refers to.",
@@ -7042,7 +7042,7 @@
    "Economists disagree about how to define cost.",
    "Taxes are the usual way of closing the gap.",
    "What a thing costs includes what it uses up, and that is not always on anyone's bill.",
-   "Prices have risen faster than wages since 1980, and the gap is where most policy arguments go wrong."
+   "Prices have risen faster than wages since 1980, and what most policy arguments leave out is the part nobody is billed for."
   ],
   "answer": 2,
   "explanation": "Signal: the examples after the blank both turn on a cost that falls on the public rather than the user.\nWhy the key fits: The paragraph distinguishes cost from price, then illustrates a cost that no one is billed for, and ends by locating the allocation in power. The blank has to define cost as what is used up, so the two examples are instances of the same definition.\nWhy the others fail: The first is about definitions among economists, which does not supply a definition. The third is a mechanism for closing the gap that the paragraph does not endorse, and the fourth is a statistic about wages and prices that is about neither cost nor the allocation of it.",
@@ -7056,7 +7056,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The experiment worked, and then it did not. The first laboratory to try it reported a large effect, the second a smaller one, and the fourth no effect at all. ____ The first result was real. What was not real was the assumption that the next result would look like it, and a discipline that reports only striking findings will keep discovering effects that do not survive.",
   "options": [
-   "The first laboratory must have made a mistake, and the pattern is mistaken for a fact about the world.",
+   "The first laboratory must have made a mistake, which is what everyone concluded at the time and what the record now shows.",
    "Larger samples always produce smaller effects.",
    "Replication is a recent concern in science.",
    "The pattern is what a field looks like when only the loudest results get published."
@@ -7076,7 +7076,7 @@
    "They are two different instruments, one for the outside and one for the inside, and each is accurate in its place.",
    "Institutions should publish far fewer documents than they do at present.",
    "Staff gossip is a reliable source for journalists.",
-   "Most institutions are managed far worse than their own documents suggest, and the gap between them is where the trouble starts."
+   "Most institutions are managed far worse than their own documents suggest, and the documents are what the public has to judge them by."
   ],
   "answer": 0,
   "explanation": "Signal: the third sentence begins from 'the gap', so the blank must have established two accounts as parallel instruments.\nWhy the key fits: The paragraph says neither account is false and then explains what happens when one is used to police the other. The blank has to hold the two descriptions as differently purposed rather than as true and untrue, so that the closing sentence's account of widening has something to widen.\nWhy the others fail: The first is a proposal and the third an opinion about journalism, neither of which carries the paragraph's claim about accuracy. The fourth is a general judgement the account has no need of.",
@@ -7091,7 +7091,7 @@
   "prompt": "____ A vaccine is judged by whether it prevents disease in the people who receive it, and that is what the trials measured. But a person who is not infected cannot pass the infection on, so the protection of one body is felt in another. The benefit is real and it is not the one the trial set out to test.",
   "options": [
    "Vaccines are less effective than the public has been told.",
-   "Trials should be redesigned to measure transmission directly, and that is why the distinction matters to a parent.",
+   "Trials should be redesigned to measure transmission directly, which would answer the question this one could only gesture at.",
    "The idea of herd immunity is often invoked and rarely understood.",
    "Public health measures matter more than any single drug."
   ],
@@ -7108,7 +7108,7 @@
   "prompt": "____ Every insurance policy is a bet that the buyer hopes to lose. The buyer pays a sum that is certain in exchange for cover against a loss that is not. The company keeps the difference between what it collects and what it pays out, and it stays solvent only because it holds enough policies that the losses, taken together, are predictable.",
   "options": [
    "Governments should provide insurance where markets will not.",
-   "Insurance companies are among the most profitable firms in any economy, which is why both are regulated as forms of wagering.",
+   "Insurance companies are among the most profitable firms in any economy, which is what makes the resemblance to gambling worth arguing about.",
    "Most people buy more insurance than they need.",
    "The language of gambling and the language of insurance have always overlapped."
   ],
@@ -7127,7 +7127,7 @@
    "Counting a population is always an act of government rather than an act of description.",
    "Censuses have become more accurate with every decade.",
    "Some countries have stopped holding a census altogether.",
-   "Citizens should be allowed to refuse to answer census questions, and that is the part citizens tend to forget."
+   "Citizens should be allowed to refuse to answer census questions, which is a right that goes unmentioned when the form is explained."
   ],
   "answer": 0,
   "explanation": "Signal: the paragraph moves from two historical purposes to a general claim about the form itself.\nWhy the key fits: The paragraph gives two eras of counting, both with a purpose beyond description, and ends by saying a question on the form decides visibility. The opening must assert the governing claim the examples then support.\nWhy the others fail: The second is a claim about accuracy, and nothing here measures it. The third is a fact about some countries that would interrupt the argument, and the fourth is a right the paragraph does not discuss.",
@@ -7141,7 +7141,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "____ A river does not respect the map that divides it. Upstream withdrawals decide the flow that reaches a downstream city, and the city has no vote in the upstream district. The result is a set of arrangements in which each authority can do exactly as it likes within its own boundary and none can do anything about the water that arrives from beyond it.",
   "options": [
-   "Rivers should be managed by a single national authority, which is why the disputes are so hard to settle.",
+   "Rivers should be managed by a single national authority, which is the remedy most often proposed and least often achieved.",
    "Water is the clearest case of a problem that boundaries are designed not to solve.",
    "Cities consume far more water than rural districts do.",
    "Dams have made downstream flooding more likely."
@@ -7159,7 +7159,7 @@
   "prompt": "____ The first printed books copied the look of the manuscripts they replaced, down to the shape of the letters and the space left for a hand-painted initial. Nothing about the new process required this. It was done because a reader in 1470 trusted a page that looked like the pages he already knew, and it took two generations for printing to develop a page of its own.",
   "options": [
    "Scribes resisted the printing press and were right to.",
-   "Printed books were cheaper than manuscripts from the beginning, and the same was true of the telegraph and the cinema.",
+   "Printed books were cheaper than manuscripts almost from the beginning, and the same was true of the telegraph and the cinema.",
    "A new technology usually arrives wearing the clothes of the one it displaces.",
    "The invention of printing changed reading more than writing."
   ],
@@ -7175,7 +7175,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "____ A city that plants trees for shade finds after twenty years that it has also planted a maintenance bill, a set of roots under the pavement and a canopy that the next generation must decide whether to keep. None of this makes the planting a mistake. It makes it a decision with a horizon longer than the term of the council that took it.",
   "options": [
-   "Councils should stop planting trees they cannot maintain, and that is what makes the argument so difficult to close.",
+   "Councils should stop planting trees they cannot maintain, which is what most of them do in practice anyway.",
    "Trees are the cheapest way for a city to cool itself.",
    "Urban trees do more harm than good to pavements.",
    "Public goods are usually paid for by people other than the ones who choose them."
@@ -7193,7 +7193,7 @@
   "prompt": "____ A dictionary that records how a word is used and a dictionary that rules on how it ought to be used are doing different jobs, and the argument between them is old. The recording dictionary will enter a usage it dislikes because the usage exists; the ruling dictionary will leave it out because it should not. Neither is lying about the language, and neither can settle the question the other is asking.",
   "options": [
    "The dispute between descriptive and prescriptive dictionaries is a dispute about purpose, not about facts.",
-   "Dictionaries have become less reliable since they moved online, and both are right within their own terms.",
+   "Dictionaries have become less reliable since they moved online, which is a charge their editors answer by describing their method.",
    "Language changes too quickly for any dictionary to keep up.",
    "Schoolteachers are the real authors of standard English."
   ],
@@ -7226,7 +7226,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "____ A law that is obeyed because it is enforced and a law that is obeyed because it is believed are obeyed by the same people on the same days, and the difference shows only when enforcement is withdrawn. A tax collected by inspection and a tax collected by habit look identical in the accounts and behave very differently in a crisis.",
   "options": [
-   "Laws should be justified to citizens before they are enforced, and a state that cannot tell them apart is a fragile one.",
+   "Laws should be justified to citizens before they are enforced, which would make the test this paragraph describes unnecessary.",
    "Tax evasion is more common than official figures suggest.",
    "The strength of an institution is visible only when its coercion is removed.",
    "Modern states rely too heavily on surveillance."
@@ -7245,7 +7245,7 @@
   "options": [
    "Readers are less numerate than they were a generation ago.",
    "Forecasters are less accurate than they claim to be.",
-   "Statistics should never be reported without their margins of error, which is why corrections are so rarely believed.",
+   "Statistics should never be reported without their margins of error, which is a rule that would change the shape of most headlines.",
    "A qualification is the part of a statement least likely to survive being passed on."
   ],
   "answer": 3,
@@ -7263,7 +7263,7 @@
    "Charging no money for a thing does not make it free; it changes the currency.",
    "Queues are a sign that a service is badly managed.",
    "Subsidised services should always be rationed by price instead.",
-   "Waiting times are the fairest way to allocate scarce appointments, and the poor feel this more sharply than anyone else."
+   "Waiting times are the fairest way to allocate scarce appointments, and the poor feel the unfairness of a queue more sharply than anyone."
   ],
   "answer": 0,
   "explanation": "Signal: the paragraph converts a wait into a payment, which is what the opening must set up.\nWhy the key fits: The sentences say the wait is a price and that the exclusion happens in time instead of money. An opening that says the currency changed, rather than that the cost vanished, is what the last sentence's invisible charge depends on.\nWhy the others fail: The second reads the queue as a fault, which the paragraph's argument denies. The third recommends a policy the paragraph does not, and the fourth asserts fairness, which is a different claim from the one about what the wait is.",
@@ -7277,7 +7277,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "____ A photograph of a crowd and a count of the crowd can disagree without either being a lie. The photograph shows how dense the crowd looks from one position; the count shows how many people passed a line. A reader who compares them is comparing an impression with a measurement and concluding that one of the two must be false.",
   "options": [
-   "Photographs are more reliable evidence than official counts, and both will be believed by the side that prefers them.",
+   "Photographs are more reliable evidence than official counts, which is exactly the assumption that makes the disagreement so hard to settle.",
    "Two records of the same event can be accurate and still contradict each other.",
    "Crowd sizes are usually exaggerated by organisers.",
    "The police should publish their counting methods."
@@ -7312,7 +7312,7 @@
   "prompt": "____ A road built to reduce congestion attracts drivers who had been staying at home, and the traffic returns to its old level on a wider road. This is not a failure of engineering but a property of demand: the capacity created is used, because the thing being supplied is the ability to travel, which people had been going without. The extra lane fills, and the journey takes the same time it did before the road was widened.",
   "options": [
    "Traffic forecasts have consistently overestimated demand.",
-   "Public transport is the only lasting answer to congestion, and the same argument applies to every extra lane that is built.",
+   "Public transport is the only lasting answer to congestion, and the same argument has been made against every extra lane built since 1950.",
    "Roads should be priced according to how busy they are.",
    "Adding capacity to a crowded system can leave the system exactly as crowded as before."
   ],
@@ -7331,7 +7331,7 @@
    "How sure a person is of a memory is a poor guide to whether the memory is right.",
    "Eyewitness testimony should be abolished in criminal trials.",
    "Jurors are easily persuaded by confident witnesses.",
-   "Memory improves when an event is described soon after it happens, and the courts have paid for the confusion ever since."
+   "Memory improves when an event is described soon after it happens, and the courts have been slow to build that finding into their procedure."
   ],
   "answer": 0,
   "explanation": "Signal: the last clause separates confidence from accuracy, which is the distinction the opening must name.\nWhy the key fits: The paragraph lists what raises confidence and says none of it improves the memory, which is the point an opening has to make before the list means anything.\nWhy the others fail: The second goes further than the paragraph, which is describing a weakness rather than proposing abolition. The third is about jurors, who are not mentioned, and the fourth is a claim about timing the sentences do not address.",
@@ -7379,7 +7379,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The price of a thing is not a fact about the thing; it is a record of what someone was willing to pay at a moment. ____ Two identical chairs, one sold at an auction and one inherited, are the same chair and are not the same chair, because the price has attached a history to one of them that the other does not have.",
   "options": [
-   "Prices should reflect the labour that went into making a thing, which is why the two chairs are no longer interchangeable.",
+   "Prices should reflect the labour that went into making a thing, which is a principle the two chairs quietly disobey.",
    "That record then travels with the object and becomes part of what it is.",
    "Auction houses create value that does not exist outside them.",
    "Inherited objects are usually worth less than they appear."
@@ -7396,7 +7396,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Every measurement carries its instrument with it. ____ A thermometer is accurate to a tenth of a degree because of how it was made, and a survey that finds a difference of two points is reporting a difference twice the size of what its method can resolve. The figure is not wrong; it is more precise than the thing it measures.",
   "options": [
-   "Scientists should report their results as ranges rather than averages, and a table cannot tell you which of the two you have.",
+   "Scientists should report their results as ranges rather than averages, and a table of point values cannot tell you which of the two you have.",
    "Instruments have become far more accurate in the last century.",
    "What the instrument cannot resolve cannot be found by reading the number more closely.",
    "A thermometer is a simpler instrument than a survey."
@@ -7414,7 +7414,7 @@
   "prompt": "The first cookbooks were written for households that already knew how to cook. ____ What they recorded was the exception: the banquet dish, the preserve, the thing done once a year. The everyday was left out precisely because nobody needed to be told it, which is why the history of ordinary food is so much harder to write than the history of feasts.",
   "options": [
    "Recipes have changed less than cooking techniques.",
-   "They were written by professional chefs for other chefs, and they were not written for beginners at all.",
+   "They were written by professional chefs for other professional kitchens, and the assumption of prior knowledge was explicit.",
    "Most households in that period could not read.",
    "They assumed the reader had learned the ordinary dishes at a mother's side."
   ],
@@ -7447,7 +7447,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Nations keep archives of their own decisions, and the archive is never neutral. ____ What is filed becomes the record, what is not filed becomes a rumour, and the official who chose the filing rules has decided, without ever saying so, what the future will be able to prove. The filing rules are written by officials who have no idea what a historian will want in fifty years.",
   "options": [
-   "Archives should be opened to the public sooner than they are, and by then the decision has already been taken.",
+   "Archives should be opened to the public sooner, which would at least let historians see the decision while its reasons are still alive.",
    "The decision about what to keep is taken before anyone knows what will matter.",
    "Most government documents are destroyed within a decade.",
    "Historians rely too heavily on official sources."
@@ -7465,7 +7465,7 @@
   "prompt": "A rumour and a fact travel by the same route and arrive looking similar. ____ The fact carries a source that can be checked and the rumour carries the same source, cited second hand. The difference is invisible at the point of arrival and decisive at the point of checking, which is why corrections travel so much more slowly than the thing corrected.",
   "options": [
    "People believe rumours because they want them to be true.",
-   "Social media has made rumours travel faster than ever before, and by the time anyone checks, the damage is done.",
+   "Social media has made rumours travel faster than ever, and it has not made the difference between a rumour and a fact any easier to see.",
    "What separates them is not their appearance but what lies behind them.",
    "Newspapers should verify every claim before printing it."
   ],
@@ -7481,7 +7481,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The interview is a test of how a person behaves in an interview, which is a narrow skill and a real one. ____ A candidate who is fluent under questioning may be fluent and wrong, and a candidate who is slow may be slow and careful. The interview measures performance under the conditions of an interview and is then read as a measure of the person.",
   "options": [
-   "Fluency is a better predictor of success than qualifications, and the confusion is expensive for everyone involved.",
+   "Fluency is a better predictor of success than qualifications, which is a claim the two candidates in this paragraph are here to test.",
    "Interviews should be replaced by work samples.",
    "Interviewers are biased towards candidates like themselves.",
    "The trouble begins when that skill is taken as a sign of the others."
@@ -7499,7 +7499,7 @@
   "prompt": "A language dies when the last people who speak it at home stop doing so, and the last people are usually a handful of elderly speakers in one place. ____ A grammar written down after that point is a description of a system nobody used, and a dictionary of it records words that were correct and had stopped being said. What can be preserved is the record, not the language.",
   "options": [
    "The loss is therefore a matter of a few households rather than of a generation.",
-   "Governments should fund bilingual education in every region, and the two are not the same kind of thing at all.",
+   "Governments should fund bilingual education in every region, which is a policy that addresses the speakers rather than the record.",
    "Languages have always died and always will.",
    "Recording a language is more valuable than teaching it."
   ],
@@ -7517,7 +7517,7 @@
   "options": [
    "Digital storage has removed the need to discard anything.",
    "The choice between keeping and discarding is made whether or not it is acknowledged.",
-   "Archivists should be trained as historians rather than librarians, and the second archive is the more honest for saying so.",
+   "Archivists should be trained as historians rather than librarians, and the smaller archive is usually the better staffed of the two.",
    "Most archives are consulted by almost nobody."
   ],
   "answer": 1,
@@ -7532,7 +7532,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The cost of a thing and the price of a thing are not the same, and the gap between them is where most arguments about policy go wrong. ____ A factory that discharges into a river has a low price and a high cost, and the cost is paid by people who were not party to the sale. Getting the two to agree is not a matter of morality but of accounting.",
   "options": [
-   "Factories should be required to publish their emissions, and the accounting is what a regulator is for.",
+   "Factories should be required to publish what they discharge, which is the sort of disclosure that makes the accounting possible.",
    "Prices have risen faster than wages for forty years.",
    "What the buyer pays need not include what the making took from anyone else.",
    "Consumers care more about price than about cost."
@@ -7569,7 +7569,7 @@
    "Before it, finding a passage meant remembering where the passage was.",
    "Indexes were invented by printers rather than by authors.",
    "Most books published today have inadequate indexes.",
-   "Reading in order was once considered the only proper way to read, which is why a concordance was such an event."
+   "Reading in order was once considered the only proper way to read, and a concordance was an event for the same reason an index was."
   ],
   "answer": 0,
   "explanation": "Signal: the contrast between consulting and reading in order is what the blank must supply a cause for.\nWhy the key fits: The paragraph's claim is that the index changed the possible uses of a book, and its closing sentence describes a reader who could not have existed before. The blank must name the older difficulty.\nWhy the others fail: The second is an attribution the argument does not need. The third is a complaint about contemporary publishing, and the fourth is about propriety rather than about the mechanics of finding a passage.",
@@ -7617,7 +7617,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "When the city installed lights along the river path, the number of reported incidents fell by a third in the first year. ____ The fall was taken as evidence that the lights worked, and the budget for the following year was approved on the strength of it, though nobody had counted the incidents that went unreported before the lights arrived. The count was taken from the same reports that the lighting was meant to encourage, which nobody thought to mention.",
   "options": [
-   "The lights were installed at a cost well above the estimate, and the count moved for that reason as much as any other.",
+   "The lights were installed at a cost well above the estimate, and the money was the only part of the scheme anyone measured.",
    "What also changed was the number of people willing to walk there and report what happened.",
    "Crime in the city centre rose over the same period.",
    "Residents had asked for the lights for several years."
@@ -7635,7 +7635,7 @@
   "prompt": "The library kept every book that was ever borrowed and discarded none, so its catalogue records the reading of a town for ninety years. ____ The shelves hold what was asked for, and the requests that were refused, the books bought and never borrowed, and the readers who never came are all outside the record, which is why a history written from it reads as a history of demand.",
   "options": [
    "Most of the books were novels borrowed once.",
-   "The library was funded by a single charitable trust, and that is the difference the catalogue cannot record.",
+   "The library was funded by a single charitable trust, which is why the record it kept was never sold or dispersed.",
    "A record of what was used is not a record of what was wanted.",
    "The building was extended twice in that period."
   ],
@@ -7669,7 +7669,7 @@
   "prompt": "The telegraph made it possible to send a message faster than a person could travel, and the first effect was not speed but separation. ____ A message and its bearer had always arrived together, so a claim and the person making it could be examined at the same time; after the telegraph, they could not. Speed was the advertised advantage, and it was real, but it was not the change that mattered most.",
   "options": [
    "For the first time the words arrived without anyone standing behind them.",
-   "The telegraph was expensive and used mainly by businesses, and the change was felt in courts and in markets first.",
+   "The telegraph was expensive and used mainly by businesses, and the change it made was felt first in courts and markets.",
    "Railways spread more slowly than the telegraph did.",
    "Governments quickly took control of the new network."
   ],
@@ -7685,7 +7685,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The vaccine was tested in a trial of ten thousand people across four countries, and the result was clear enough to stop the trial early. ____ What the trial could not say was how the vaccine would behave in the people it had excluded: the very old, the very sick and those taking other medicines, who are usually a large share of the patients a doctor actually sees.",
   "options": [
-   "The vaccine was approved in six countries within a year, and the gap is where most prescriptions are actually written.",
+   "The vaccine was approved in six countries within a year, and the approval rested on a population this trial had deliberately excluded.",
    "The people in it were chosen to be as unlike patients in general as a trial can manage.",
    "Trials of this size are expensive and rarely repeated.",
    "The four countries had similar health systems."
@@ -7703,7 +7703,7 @@
   "prompt": "The firm surveyed its customers every quarter for eleven years, at considerable expense, and acted on the results twice. ____ The survey was well designed, the samples were large and the reports were read, and the number of changes it produced in eleven years was two, which is the number one would expect from a survey designed to produce none. The reports were circulated to every department and read in the meetings where nothing was decided.",
   "options": [
    "The survey was conducted by an outside agency.",
-   "Customers were paid a small sum for taking part, and the results were presented as if they could.",
+   "Customers were paid a small sum for taking part, and the reports were written as though the payments had no bearing on the answers.",
    "The questions were chosen so that no answer could require a decision.",
    "Most customers did not remember taking part."
   ],
@@ -7737,7 +7737,7 @@
   "prompt": "The bridge was designed to last a hundred years and was inspected every year for sixty of them. ____ The inspections recorded the condition of the parts that had failed before, and the part that failed in the sixtieth year had never failed, so there was no record to compare it with and nothing in the file to suggest it was worth looking at.",
   "options": [
    "The list of things to inspect was drawn from the list of things that had gone wrong.",
-   "The bridge carried far more traffic than it was designed for, and the part with no history was therefore invisible.",
+   "The bridge carried far more traffic than it was designed for, and the inspection never looked at the part that had no history.",
    "The inspecting engineers changed three times.",
    "Maintenance was suspended during two budget crises."
   ],
@@ -7770,7 +7770,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The first cookbooks assumed a reader who already knew how to cook, and the first dictionaries assumed a reader who already knew most of the language. ____ Both were records of the difficult case, and both became, in time, the place where a beginner looks for the ordinary, which is why a modern dictionary contains the word 'the' and a modern cookbook explains how to boil water.",
   "options": [
-   "Both were compiled by a single author over many years, and the inversion happened so slowly that nobody noticed.",
+   "Both were compiled by a single author over many years, which is why the ordinary case is missing from both.",
    "Both were expensive and owned by few households.",
    "Each was written for the exception rather than for the rule.",
    "Neither was intended for use in schools."
@@ -7788,7 +7788,7 @@
   "prompt": "The experiment worked, and then it did not. ____ The first laboratory to try it reported a large effect, the next three reported none, and the field concluded that the first was wrong. It is at least as likely that the first was right and the effect is real in one setting and absent in the others, which is a finding about scope rather than about error.",
   "options": [
    "The original paper was never formally retracted.",
-   "The first laboratory was better funded than the others, and that reading closed off the more interesting question.",
+   "The first laboratory was better funded than the others, which is the explanation the field settled on and the one this paragraph doubts.",
    "Replication is the foundation of all good science.",
    "The second result was read as a refutation rather than as a boundary."
   ],
@@ -7821,7 +7821,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The orchestra played the same programme in the same hall for three nights and the reviews were progressively warmer. ____ The players were not told which night each critic attended, and the critics wrote as though they had heard three different performances, which in the sense that matters to a reader they had. The critics did not compare notes before filing, and each of them believed he had heard what he described.",
   "options": [
-   "The hall's acoustics were improved between the first and second nights, and the reviews were written as if it had.",
+   "The hall's acoustics were improved between the first and second nights, which is the explanation the critics themselves rejected.",
    "Nothing about the performance changed except the audience and the expectation.",
    "The soloist was unwell on the first night.",
    "Ticket prices were reduced for the third night."
@@ -7858,7 +7858,7 @@
    "Restaurants fail more often than most new businesses.",
    "A business learns from its mistakes and from almost nothing else.",
    "Customer loyalty is worth more than customer acquisition.",
-   "Small firms are better at retaining customers than large ones, and the cost of the lesson is what makes it stick."
+   "Small firms retain customers better than large ones, and the lesson is one that only the customers can teach."
   ],
   "answer": 1,
   "explanation": "Signal: the closing sentence makes knowledge a purchase with a price, which the two restaurants illustrate.\nWhy the key fits: The paragraph's claim is that understanding comes from having been wrong, and the two extremes show a firm that has never been tested. The opening must state that learning comes from error.\nWhy the others fail: The second is a statistic the argument does not need. The third and fourth are claims about retention and firm size, neither of which is the point about what a failure buys.",
@@ -7923,7 +7923,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The best evidence that a policy worked is a comparison with what would have happened without it, and that comparison is never available. ____ A fall in the rate after a new law is consistent with the law working and with the rate having been about to fall anyway, and no amount of data from after the law can settle which of the two it was.",
   "options": [
-   "Policies are usually evaluated by the departments that introduced them, and no subsequent observation can supply the missing half.",
+   "Policies are usually evaluated by the departments that introduced them, which is one reason the comparison is never commissioned.",
    "What is observed is the world after the change and not the world instead of it.",
    "Randomised trials should be used for all public policy.",
    "Most laws are passed without any evaluation at all."
@@ -7975,7 +7975,7 @@
   "prompt": "The word 'natural' does most of its work in arguments about food, and it does the work by being unclear. ____ A substance can be natural and lethal, synthetic and safe, and the label will be read as a claim about safety by everyone who sees it, whatever the writer intended. A word that names an origin is heard as a word that delivers a verdict, and the two meanings are not the same.",
   "options": [
    "What it names is an origin, and what it is heard as is a verdict.",
-   "Natural foods are usually more expensive than processed ones, and the gap between them is doing the persuading.",
+   "Natural foods are usually more expensive than processed ones, which has nothing to do with the gap this paragraph is describing.",
    "Regulators should ban the word from packaging.",
    "Most consumers cannot define the word when asked."
   ],
@@ -7993,7 +7993,7 @@
   "options": [
    "Referees should be replaced by technology wherever possible.",
    "What it has done is replace a scarcity of evidence with an excess of it.",
-   "Video reviews take longer than most spectators will tolerate, and the argument has moved rather than ended.",
+   "Video reviews take longer than most spectators will tolerate, which is a complaint about the new argument rather than about the old one.",
    "Camera angles can be more misleading than a referee's view."
   ],
   "answer": 1,
@@ -8027,7 +8027,7 @@
   "options": [
    "The first timetables were printed by private companies.",
    "Railway travel was dangerous in its first decades.",
-   "Freight remained more profitable than passengers for a century, and the carriage followed the assumption rather than the reverse.",
+   "Freight remained more profitable than passengers for a century, which is why the carriage was such a long time arriving.",
    "What changed was not the vehicle but the assumption about who the customer was."
   ],
   "answer": 3,
@@ -8061,7 +8061,7 @@
   "options": [
    "Most municipal records are now kept electronically.",
    "What is preserved is what was once auditable, not what is now interesting.",
-   "Cities employ more record-keepers than they did a century ago, and the two requirements have drifted apart since.",
+   "Cities employ more record-keepers than they did a century ago, and the records they keep are of a different kind.",
    "Records are frequently lost when administrations change."
   ],
   "answer": 1,
@@ -8076,7 +8076,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The advice column and the medical textbook answer different questions and are read by people who cannot always tell them apart. ____ The column tells one reader what to do on Tuesday; the textbook tells no one in particular what is true on average, and the reader who applies the average to himself has made a category mistake with consequences. The column answers a question the reader has; the textbook answers a question the reader may not yet be able to ask.",
   "options": [
-   "Newspapers should employ qualified doctors to write their columns, and the consequences fall on the reader who confuses them.",
+   "Newspapers should employ qualified doctors to write their columns, which would improve the advice and not the confusion about what kind it is.",
    "Advice columns are more widely read than textbooks.",
    "One speaks to a person in a situation and the other speaks about a population.",
    "Most medical advice in newspapers is inaccurate."
@@ -8093,7 +8093,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The trouble with advice is that it is usually given by someone for whom it worked, which is the one qualification it cannot have. ____ The survivor of a risky career recommends the risk, and the thousand who took it and did not survive are not writing columns, so the recommendation is a selection and not a finding. The advice is sincere, and its sincerity is exactly what makes it hard to argue with.",
   "options": [
-   "Advice should be based on evidence rather than on experience, and the selection is invisible from the inside.",
+   "Advice should be based on evidence rather than on experience, which is easy to say and hard to do in a column about one's own life.",
    "Most advice is ignored and that is usually for the best.",
    "Successful people are poor judges of their own success.",
    "What the adviser knows is his own case and not the class of cases he belongs to."
@@ -8112,7 +8112,7 @@
   "options": [
    "A medium of communication carries a social demand as well as a content.",
    "Letters are taken more seriously than telephone calls.",
-   "The telephone was initially considered rude to use in company, and the demand is felt before anything is read.",
+   "The telephone was initially considered rude to use in company, which is a judgement about the demand rather than about the words.",
    "Written records are more reliable than spoken ones."
   ],
   "answer": 0,
@@ -8129,7 +8129,7 @@
   "options": [
    "Queues are more efficient than appointments.",
    "It is a decision that has been arranged to look like an absence of decision.",
-   "People dislike waiting more than they dislike being refused, and the pretence is what keeps it usable.",
+   "People dislike waiting more than they dislike being refused, which is why the queue survives as a way of refusing them.",
    "Queues form wherever demand exceeds supply."
   ],
   "answer": 1,
@@ -8147,7 +8147,7 @@
    "Two lodgers were common in households of that size.",
    "The census was conducted in the winter of that year.",
    "What the form could not record was the shape of the household.",
-   "The enumerator was paid by the return rather than by the visit, and the category was doing the work the enumerator could not."
+   "The enumerator was paid by the return rather than by the visit, and the return was complete by the standard it was paid against."
   ],
   "answer": 2,
   "explanation": "Signal: the closing clause calls the return complete by the form's own standard, which the blank must explain.\nWhy the key fits: The paragraph's irony is a count that is right by its own rule and wrong about the world, and the shed is the demonstration. The blank must locate the limit in the category rather than in the enumerator.\nWhy the others fail: The second and third are circumstances the argument does not use, and the third in particular would explain the household rather than the record. The fourth blames the enumerator, whom the last clause exonerates.",
@@ -8179,7 +8179,7 @@
   "prompt": "Every forecast is a statement about a range and every headline is a statement about a point. ____ The range is what the forecaster published and the point is what the reader remembers, and the reader then blames the forecaster for the point he never wrote. A range and a point are different objects, and only one of them fits in a headline.",
   "options": [
    "The distance between the two is where most of the argument about forecasts takes place.",
-   "Forecasters are usually more accurate than the public believes, and the blame crosses it every time.",
+   "Forecasters are usually more accurate than the public believes, which is a defence that does not answer the question of the range.",
    "Newspapers should print the full range in every report.",
    "Public understanding of statistics has declined."
   ],
@@ -8197,8 +8197,8 @@
   "options": [
    "The map was redrawn by a different agency twenty years later.",
    "What it could not show was the flood that had not arrived.",
-   "Insurance companies refused to cover the new houses.",
-   "The flood plain had been drained for farming in the previous century, and the trust did not notice the difference."
+   "Lenders grew nervous about the new streets and raised the premium on every one of them.",
+   "The flood plain had been drained for farming in the previous century, which is why the older record showed no flood there at all."
   ],
   "answer": 1,
   "explanation": "Signal: the closing clause is about a record's silence on the future, which the blank must name.\nWhy the key fits: The paragraph's explanation is that a record can only bound what it has seen, and the houses show the consequence. The blank must state that limit.\nWhy the others fail: The second is a change of author that leaves the limit intact. The third is a consequence the paragraph does not follow, and the fourth is a piece of history that would not explain the error.",
@@ -8212,10 +8212,10 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "A library that bought only what its readers asked for would slowly stop being useful. ____ The request comes from someone who already knows the book exists, so a collection built from requests is a collection built from what its readers have already heard of, and each purchase teaches them what is available and nothing in the process teaches them what is not there at all.",
   "options": [
-   "Most readers ask for novels rather than for reference works.",
+   "The novels are what disappear from the shelves while the reference works sit untouched.",
    "Libraries should survey their readers every year.",
    "Somebody has to buy the book that nobody has asked for.",
-   "Interlibrary loans have made local collections less important, and the shrinking is slow enough to go unnoticed."
+   "Interlibrary loans have made local collections less important, which is a separate argument from the one about the unfamiliar book."
   ],
   "answer": 2,
   "explanation": "Signal: the closing clause says nothing teaches the reader what is not there, which the blank must have named as the gap.\nWhy the key fits: The paragraph's argument is that demand cannot produce the unfamiliar, and the last clause describes the shrinking that follows. The blank must supply the missing function.\nWhy the others fail: The second strengthens the mechanism the paragraph is criticising. The third is a claim about which subjects readers request, and the fourth about loans; neither addresses the unfamiliar.",
@@ -8230,7 +8230,7 @@
   "prompt": "The referee saw one incident and the camera saw all of them. ____ The camera has not settled the argument; it has moved it from whether something happened to which of forty replays counts, and the second question is harder because it has no natural end. More evidence is not the same thing as less argument, and the paragraph below is about the difference.",
   "options": [
    "Camera angles can mislead more than a referee's view.",
-   "Referees should be replaced by technology wherever it is available, and the new question has no end to it.",
+   "Referees should be replaced by technology wherever it is available, which is the conclusion the paragraph is at pains to avoid.",
    "Video reviews take longer than most spectators will tolerate.",
    "What it changed was the kind of disagreement rather than the amount of it."
   ],
@@ -8247,7 +8247,7 @@
   "prompt": "The first clinical trial that stopped early did so because the result was too good to continue withholding the treatment. ____ Every later trial that stopped early did so for the same reason, and the published record is now a record of trials that stopped early, which is not the same thing as a record of treatments that work. The rule is right and its consequence for the literature is not, and the two facts sit together awkwardly.",
   "options": [
    "That is a rule about ethics, and it has an effect on what gets published.",
-   "Early stopping is always the correct decision in a trial, and nobody has decided what to do about it.",
+   "Early stopping is always the correct decision in a trial, which is true of the trial and has consequences for the literature.",
    "Most trials run to their planned end without incident.",
    "Patients in trials are usually paid for taking part."
   ],
@@ -8263,7 +8263,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The city had counted the number of reported crimes for thirty years and the number had fallen every year for the last ten. ____ The count came from reports, the reports came from callers, and the number of callers had fallen faster than the number of crimes, which nobody had thought to check because the figure was the only one available.",
   "options": [
-   "The police had been given more resources over the same period, and the figure answered a question nobody had asked.",
+   "The police had been given more resources over the same period, which is the explanation the city reached for and the one the paragraph doubts.",
    "Nobody had asked what the numerator was a proportion of.",
    "Crime is falling in most comparable cities.",
    "Reporting a crime has become easier since the telephone."
@@ -8281,7 +8281,7 @@
   "prompt": "Every institution has a published account of itself and a working account its staff use with each other. ____ Neither is a lie, and the distance between them grows whenever the published account is used to judge the staff, because then the only safe thing to say in public is the published account. The published account is written for the outside and the working account is written for the inside, and each is true where it is used.",
   "options": [
    "Staff should be encouraged to speak more openly.",
-   "The published account is usually written by the communications department, and the pressure is what turns the distance into a silence.",
+   "The published account is usually written by the communications department, which is a fact about authorship and not about the gap.",
    "They are two instruments with different jobs, and each is accurate in its own place.",
    "Most institutions publish more than they need to."
   ],
@@ -8298,8 +8298,8 @@
   "prompt": "The interview measures how a person behaves in an interview, which is a narrow skill and a real one. ____ A candidate who is fluent under questioning may be fluent and wrong, and a candidate who is slow may be slow and careful. The interview is then read as a measure of the person. The candidate who does well under questioning is being measured on the thing the interview can see.",
   "options": [
    "Fluency predicts success better than qualifications do.",
-   "Interviews should be replaced by work samples.",
-   "Interviewers are biased towards candidates like themselves, and the two candidates are the demonstration.",
+   "A work sample would measure the thing the interview is being credited with measuring.",
+   "Interviewers are biased towards candidates like themselves, which is a different fault from the one the two candidates illustrate.",
    "The mistake is in what is inferred from it, not in what it measures."
   ],
   "answer": 3,
@@ -8315,9 +8315,9 @@
   "prompt": "A word that names an origin is heard as a word that delivers a verdict. ____ A substance can be natural and lethal, synthetic and safe, and the label will be read as a claim about safety by everyone who sees it, whatever the writer intended. The word names where a thing came from and it is heard as a statement about whether the thing is good for you.",
   "options": [
    "The gap between the two is what does the persuading.",
-   "Natural foods are usually more expensive than processed ones, and the gap is doing the persuading.",
-   "Regulators should ban the word from packaging.",
-   "Most consumers cannot define the word when asked."
+   "Natural foods are usually more expensive than processed ones, which is a fact about price and not about what the word is heard to mean.",
+   "The word should be struck from the packet and the ingredient named instead.",
+   "Ask a shopper what the word means and the answer describes a feeling rather than an origin."
   ],
   "answer": 0,
   "explanation": "Signal: the closing clause separates what a writer intended from what a reader hears, which the blank must set up.\nWhy the key fits: The paragraph's claim is a gap between the word's content and its received meaning, and the lethal-and-safe example demonstrates it. The blank must name that gap as the source of the effect.\nWhy the others fail: The second is a price comparison the argument does not need. The third is a proposal, and the fourth is about definitions rather than about what the word is heard to mean.",
@@ -8331,10 +8331,10 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The archive kept every file its departments were required to keep, and the requirement was written when the departments kept a dozen files a year. ____ The file that would explain a decision survives as a note in somebody's drawer, and the file that was required records that the decision was taken, which was never in doubt. The requirement was written to make spending auditable, and auditability is not the same as explanation.",
   "options": [
-   "Most municipal records are now kept electronically.",
+   "The registers are digital now, and the requirement that governs them is still written for paper.",
    "What is preserved is what was once auditable rather than what is now interesting.",
-   "Cities employ more record-keepers than they did a century ago, and the two requirements have drifted apart since.",
-   "Records are frequently lost when administrations change."
+   "Cities employ more record-keepers than they did a century ago, and the requirement has never been rewritten to say what any of them are for.",
+   "Every change of administration takes a box of files with it and returns none of them."
   ],
   "answer": 1,
   "explanation": "Signal: the last clause sets a record of a decision against an explanation of it, which the blank must have divided.\nWhy the key fits: The paragraph's point is that a system preserves the trace it was designed to audit rather than the reason anyone would want. The blank must name that mismatch.\nWhy the others fail: The second is about media and changes nothing here. The third is about staffing, and the fourth about loss rather than about what survives.",
@@ -8349,9 +8349,9 @@
   "prompt": "The two costs had moved together for most of a century, and nobody had thought of them as separate things. ____ The change is not that messages became cheaper but that the receiver stopped paying, and an inbox that costs the sender nothing is a different institution from a postbox that costs the sender a stamp. The sender had paid and the receiver had paid, and the two payments were part of the same bargain.",
   "options": [
    "People now receive more messages than they can read.",
-   "Postal services were nationalised in most countries during that century, and the institutions built on each are not interchangeable.",
+   "Postal services were nationalised in most countries during that century, which is a fact about ownership and not about who paid for the message.",
    "Then they came apart, and the sender's fell faster than the receiver's.",
-   "Cheap communication has made writing worse."
+   "The volume of writing has risen enormously and the standard of it has not risen with the volume."
   ],
   "answer": 2,
   "explanation": "Signal: the closing clause contrasts a sender who pays nothing with one who pays a stamp, which the blank must have separated.\nWhy the key fits: The paragraph's subject is the divergence of two costs that had travelled together, and its last sentence compares two institutions built on different payers. The blank must record the split.\nWhy the others fail: The second is a fact about ownership the argument does not use. The third is an effect the paragraph explains rather than asserts, and the fourth is a judgement about quality.",
@@ -8365,9 +8365,9 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "A recommendation can be ignored and a boundary cannot. ____ A list of ten good novels is harmless until it decides what is taught, and then the books left off it do not merely go unread; they stop being candidates for anybody at all. A list that is only a recommendation can be argued with, and a list that decides what is taught cannot be argued with at all.",
   "options": [
-   "Most novels on such lists were written in the nineteenth century, and the change is a change of function rather than of content.",
+   "Most novels on such lists were written in the nineteenth century, which is a fact about their contents and not about their function.",
    "Lists of this kind are usually compiled by critics.",
-   "Students should read widely rather than from a fixed list.",
+   "A syllabus built from a list teaches the list rather than the habit of reading.",
    "What changes when a list is adopted is its function, not its contents."
   ],
   "answer": 3,
@@ -8383,9 +8383,9 @@
   "prompt": "A diagnosis names a category, and the category decides the treatment, and both decisions are made under uncertainty that does not disappear when the name is given. ____ The patient who is told he has a condition hears a fact; the doctor who has just assigned a probability to a set of symptoms has told him a decision. A category is a decision that has been given the grammar of a fact, and the grammar is what the patient hears.",
   "options": [
    "The name sounds like a discovery and works as a choice.",
-   "Diagnostic errors are more common than most doctors admit.",
-   "Patients should be told the probability rather than the name, and the patient hears only the first half of that.",
-   "Medical categories are revised every few years."
+   "The error rate in diagnosis is higher than the profession's own figures allow for.",
+   "Patients should be told the probability rather than the name, which is a proposal that presupposes everything this paragraph is arguing.",
+   "The categories in the manual are rewritten on a cycle of roughly a decade."
   ],
   "answer": 0,
   "explanation": "Signal: the closing clause contrasts a fact heard with a decision given, which the blank must have set up.\nWhy the key fits: The paragraph's claim is that a label is classification read as discovery, and its last sentence states both sides. The blank must name the mismatch.\nWhy the others fail: The second is a claim about error rates the sentences do not make. The third is a communication recommendation, and the fourth is about revision; neither is the point about what a name is.",
@@ -8399,10 +8399,10 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The advice column and the medical textbook answer different questions, and are read by people who cannot always tell them apart. ____ The column tells one reader what to do on Tuesday; the textbook tells no one in particular what is true on average, and the reader who applies the average to himself has made a category mistake. The column answers a question the reader has; the textbook answers a question the reader may not yet be able to ask.",
   "options": [
-   "Advice columns are more widely read than textbooks.",
+   "The column reaches a million readers and the textbook reaches the students in one course.",
    "One speaks to a person in a situation, the other about a population.",
-   "Newspapers should employ qualified doctors to write their columns, and the consequences fall on the reader who confuses them.",
-   "Most medical advice in newspapers is inaccurate."
+   "Newspapers should employ qualified doctors to write their columns, which would not change the difference between the two kinds of answer.",
+   "The medical claims in the popular press are wrong more often than they are right."
   ],
   "answer": 1,
   "explanation": "Signal: the closing clause contrasts one reader with no one in particular, which the blank must name.\nWhy the key fits: The paragraph's distinction is between the particular and the general as objects of advice, and the closing clause states the cost of confusing them. The blank must supply the contrast.\nWhy the others fail: The second is about circulation and the third about qualifications, neither of which is the distinction. The fourth is a claim about accuracy the paragraph does not make; its point is about kind.",
@@ -8416,10 +8416,10 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The trouble with advice is that it comes from someone for whom it worked, which is the one qualification it cannot carry. ____ The survivor of a risky career recommends the risk, and the thousand who took it and did not survive are not writing columns, so the recommendation is a selection and not a finding. The advice is sincere, and its sincerity is what makes it hard to argue with.",
   "options": [
-   "Successful people are poor judges of their own success.",
+   "The people who did well cannot see the ones who did the same thing and did not.",
    "Most advice is ignored, which is usually for the best.",
    "What the adviser knows is his own case, not the class of cases he belongs to.",
-   "Advice should rest on evidence rather than on experience, and the selection is invisible from the inside."
+   "Advice should rest on evidence rather than on experience, which is a rule the adviser in this paragraph cannot possibly follow."
   ],
   "answer": 2,
   "explanation": "Signal: the closing clause calls the recommendation a selection, which the blank must set up.\nWhy the key fits: The paragraph's point is a selection effect, and the closing clause names it. The blank must say what the adviser has access to, which is a single case.\nWhy the others fail: The second is about how advice is received rather than given. The third asserts a judgement about people instead of about what they can know, and the fourth is a recommendation the paragraph stops short of making.",
@@ -8433,9 +8433,9 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "A building is designed for the climate of the year it goes up and stands for eighty years. ____ The glass that kept a south-facing office warm in 1970 makes it uninhabitable in a summer fifty years later, and the correction is not a window but a different building. Nobody designs a building for the climate of 2060, and nobody pulls one down because the climate of 2020 came early.",
   "options": [
-   "Most buildings are demolished long before eighty years.",
-   "Modern buildings are cheaper to cool than older ones.",
-   "Architects should design for the worst case rather than the average, and the bill arrives long after the architect has gone.",
+   "The average commercial building is pulled down in under forty years.",
+   "The newer stock is better sealed and costs less to keep at a steady temperature.",
+   "Architects should design for the worst case rather than the average, which is a rule that has nothing to say about a climate that moves.",
    "The assumptions it was designed around will be wrong for most of its life."
   ],
   "answer": 3,
@@ -8450,10 +8450,10 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The first railways carried coal, and the passengers were carried in the trucks because the trucks were going that way. ____ The carriage with windows, seats and a timetable was invented when it became clear that the people were not a by-product of the freight but a business of their own. The trucks were built to carry coal, and the people rode in them because the trucks were going that way in any case.",
   "options": [
-   "What changed was not the vehicle but the assumption about who the customer was.",
-   "Railway travel was dangerous in its first decades.",
-   "Freight remained more profitable than passengers for a century, and the carriage followed the assumption rather than the reverse.",
-   "The first timetables were printed by private companies."
+   "The rolling stock was the same and the idea of a passenger was not.",
+   "The early lines killed a great many people, and the safety record improved only slowly.",
+   "Freight remained more profitable than passengers for a century, which is why nobody built a carriage until the passengers became a business.",
+   "The companies printed their own schedules and sold them at the station door."
   ],
   "answer": 0,
   "explanation": "Signal: the closing clause distinguishes a by-product from a business, which the blank must name as the change.\nWhy the key fits: The paragraph's subject is a shift in who the customer was taken to be, and the closing clause states it. The blank must locate the change in the assumption rather than the equipment.\nWhy the others fail: The second and third are facts about safety and profitability the argument does not use. The fourth is a detail the paragraph's claim does not rest on.",
@@ -8467,10 +8467,10 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The best evidence that a policy worked is a comparison with what would have happened without it, and that comparison is never available. ____ A fall in the rate after a new law is consistent with the law working and with the rate having been about to fall anyway. A rate that falls after a law is passed has fallen in a world where the law exists, and that is the only world anyone can see.",
   "options": [
-   "Policies are usually evaluated by the departments that introduced them, and no amount of later data can supply the missing half.",
+   "Policies are usually evaluated by the departments that introduced them, which is a fact about who is looking and not about the counterfactual.",
    "What is observed is the world after the change, never the world instead of it.",
-   "Randomised trials should be used for all public policy.",
-   "Most laws are passed without any evaluation at all."
+   "Every policy should be tested by random assignment before it is rolled out nationally.",
+   "The great majority of statutes are never assessed for whether they did what they claimed."
   ],
   "answer": 1,
   "explanation": "Signal: the closing clause sets two readings against each other, which the blank must explain the impossibility of separating.\nWhy the key fits: The paragraph's subject is a missing counterfactual, and the last clause shows that later observation cannot supply it. The blank must say exactly what was not observed.\nWhy the others fail: The second is about who evaluates, which is a different problem. The third is a recommendation, and the fourth a complaint about practice rather than about what can be known.",
@@ -8487,7 +8487,7 @@
    "Tendering is a costly process for small firms.",
    "The firm was the cheapest of the four that tendered.",
    "What made the outcome predictable was the vocabulary rather than the dealing.",
-   "The contract should have been put out again the following year, and the wording is what made the winner visible to everyone who read it."
+   "The contract should have been put out again the following year, which would have been a remedy applied after the wording had done its work."
   ],
   "answer": 2,
   "explanation": "Signal: the closing clause says the document described the job rather than the contractor, which the blank must build on.\nWhy the key fits: The paragraph's claim is that a fair process can have a foregone outcome because of how the requirement was worded. The blank must locate the prediction in the language.\nWhy the others fail: The second is about price and would explain the award differently. The third is about cost to bidders, and the fourth is a recommendation the paragraph does not make.",
@@ -8501,7 +8501,7 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two histories agree about what happened, differ about why, and contradict each other about what it meant. ____ A reader who wants the sequence can use either, a reader who wants the cause must choose, and a reader who wants the lesson has to decide which of the two he believes about the cause first. A history can be right about the sequence, uncertain about the cause and wrong about the lesson, all at once.",
   "options": [
-   "Readers should be given the documents and left to judge, and the division is what makes both of them usable.",
+   "Readers should be given the documents and left to judge, which is a proposal that ignores how much of the sequence the documents settle.",
    "Historians rarely agree about anything for long.",
    "The later history is the more reliable of the two.",
    "That division of labour is what makes both of them usable rather than one of them wrong."
@@ -8520,8 +8520,8 @@
   "options": [
    "What the file measured was the history of failure and not the risk of it.",
    "The bridge carried far more traffic than it was designed for.",
-   "The inspecting engineers changed three times over those years, and the design was sound within its own terms.",
-   "Maintenance was suspended during two budget crises."
+   "The inspecting engineers changed three times over those years, and each of them inherited the file exactly as the last had left it.",
+   "Two rounds of cuts stopped the work for eighteen months and the file records neither."
   ],
   "answer": 0,
   "explanation": "Signal: the closing clause describes a file silent about the one part with no history, which the blank must explain.\nWhy the key fits: The paragraph's explanation is that the inspection regime was derived from the record of what had gone wrong. The blank must name that derivation as the limit.\nWhy the others fail: The second would explain a failure but not the blindness to it. The third and fourth concern continuity of staff and funding, neither of which explains why the file said nothing.",
