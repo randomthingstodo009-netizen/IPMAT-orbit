@@ -110,12 +110,11 @@ for (const kind of kinds) {
 
 console.log('\n3. Exactly the four unreproducible questions are void');
 const voided = ids.filter(q => (BANK[q] || {}).void).sort();
-check(JSON.stringify(voided) ===
-  JSON.stringify(['jip24-lr-12', 'jip24-lr-23']),
-  'the void set is LR-12 (four number-series figures) and LR-23 (a triangle to '
-  + 'count), both printed as pictures. LR-26 is now drawn as a region diagram '
-  + 'with its numbers, and LR-22s four cube views are transcribed and drawn, so '
-  + 'both are scored',
+check(JSON.stringify(voided) === JSON.stringify(['jip24-lr-23']),
+  'the only void question left is LR-23, a triangle to count. LR-26 is drawn as '
+  + 'a region diagram with its numbers, LR-22s four cube views are transcribed '
+  + 'and drawn, and LR-12s four series are printed in its stem from the numbers '
+  + 'the papers solution works them out from, so all three are scored',
   voided.join(', '));
 for (const q of voided) {
   const item = BANK[q] || {};
@@ -130,7 +129,7 @@ for (const q of voided) {
 }
 // Every other question is scored, and every scored question is answerable.
 const scoredIds = ids.filter(q => !(BANK[q] || {}).void);
-check(scoredIds.length === 98, 'ninety-eight of the hundred questions are scored',
+check(scoredIds.length === 99, 'ninety-nine of the hundred questions are scored',
   String(scoredIds.length));
 
 console.log('\n4. The stated maximum is the scored questions x 4');
@@ -143,8 +142,8 @@ if (m) {
   check(stated === voided.length, 'the number it names is the number void',
     stated + ' vs ' + voided.length);
 }
-check(/LR-12/.test(notes) && /LR-23/.test(notes),
-  'the card names the two questions it does not score', notes.slice(0, 120));
+check(/LR-23/.test(notes), 'the card names the question it does not score',
+  notes.slice(0, 120));
 const pattern = DATA.patterns.jipmat || {};
 const scored = scoredIds.length * (pattern.correct || 4);
 const totalNote = (paper.notes || []).find(n => /\bout of \d+/.test(n));

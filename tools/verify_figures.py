@@ -1458,8 +1458,10 @@ def main() -> int:
     # printed picture. They have since been transcribed and drawn, so the
     # question is scored and is checked with the other region diagrams instead.
     # LR-22 has left this list: its four views have since been transcribed and
-    # drawn, so it is scored and checked with the other dice above.
-    for qid in ("jip24-lr-12", "jip24-lr-23"):
+    # drawn, so it is scored and checked with the other dice above. LR-12 has
+    # left it too, for a different reason: its four series are stated in the
+    # paper's own solution, so no drawing was needed -- the stem now prints them.
+    for qid in ("jip24-lr-23",):
         check(qid not in figures,
               f"{qid}: a question void for want of a figure is not given a "
               "figure it cannot honestly have")
