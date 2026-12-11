@@ -87,10 +87,13 @@ Do not build it as the hardest part of the paper.
 
 ## 6. Where each paper stands
 
-- **Exam Mock 03, 04 and 05 (`indore-exam-05/06/07`)** — the three shipped papers. All
-  built by `tools/indore_mocks/build_papers.py` from `qa_engine.py`, `varc_engine.py`,
-  `sa_shapes.py`, `qa_mcq_extra.py`, `varc_words.py` and `varc_rc_extra.py`, and all
-  passing `tools/exam_standard.py`.
+- **Exam Mocks 03, 04, 05 and 06 (`indore-exam-05/06/07/08`)** — the four shipped
+  papers. All built by `tools/indore_mocks/build_papers.py` from `qa_engine.py`,
+  `varc_engine.py`, `sa_shapes.py`, `qa_mcq_extra.py`, `varc_words.py`,
+  `varc_rc_extra.py` and `varc_set_d.py`, and all passing `tools/exam_standard.py`.
+  Mock 06 is the fourth paper and the one built on verbal set D; its three
+  predecessors were rebuilt from source afterwards and diffed against the bank, and
+  all 270 of their item records came out byte-identical.
 - **Withdrawn: Exam Mock 01 and 02 (`indore-exam-03/04`)** — they were built from the
   hand-written modules under `tools/fl_indore/`. Their verbal section was the same 45
   items as Mock 03 and Mock 04 (three complete verbal sets exist, and five papers need
@@ -103,7 +106,23 @@ Do not build it as the hardest part of the paper.
   written before the real papers were read item by item; ran sections in a different
   order, carried no data-interpretation caselet and no typed jumbles.
 
-The three exam mocks are the whole of the Indore pattern shelf, and the shelf is
+The four exam mocks are the whole of the Indore pattern shelf, and the shelf is
 generated rather than hand-assembled: change a builder, run the builder, run the gate.
-A fourth mock needs a fourth written verbal set of 45 items, not another copy of one of
-these three.
+A fifth mock needs a fifth written verbal set of 45 items, not another copy of one of
+these four.
+
+Three traps a fourth paper walked into, worth knowing before a fifth:
+
+1. **The duplicate check has to see the bank.** The engine shifted its seed on a
+   repeated stem, but only against stems from the current run, so it could never
+   avoid the committed bank; and `qa_engine._norm_prompt` stripped punctuation
+   differently from `build_papers.norm`, so an avoid-list would not have matched
+   anyway. `build_qa`/`build_items` now take `avoid=`.
+2. **`(paper - 1) % len(table)` is not an address.** It re-points every paper when
+   the table grows, and it wrapped a fourth paper back onto the first paper's row.
+   Appending rows is only safe with an explicit paper-to-row map. The seating
+   question is worse: its index is `2 * paper + 1`, so no table length makes a
+   modulo work.
+3. **A gate that names its papers certifies nothing about a new one.**
+   `indore_level_gate.py` listed three mocks, so paper 08 would have passed every
+   gate by not being looked at.

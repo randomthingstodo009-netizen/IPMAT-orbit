@@ -1,6 +1,6 @@
 # The standard these Indore mocks are built to
 
-Three papers, 90 questions each, 360 marks, 120 minutes, in the order IIM Indore
+Four papers, 90 questions each, 360 marks, 120 minutes, in the order IIM Indore
 runs them: QA (Short Answer) → QA (MCQ) → Verbal Ability, 40 minutes a section,
 locked.
 
@@ -15,7 +15,7 @@ change can be judged against the paper rather than against the last version.
 | 2020–2021 | 60 | 90 | 10 QA-SA, 20 QA-MCQ, 30 VA |
 | 2022–2026 | 90 | 120 | 15 QA-SA, 30 QA-MCQ, 45 VA |
 
-Only the last five papers are the paper a candidate actually sits. The three
+Only the last five papers are the paper a candidate actually sits. The four
 mocks are built to the **2026** shape, not to an average of the eight.
 
 Marking: +4 correct; −1 for a wrong MCQ; **no penalty** for a wrong short
