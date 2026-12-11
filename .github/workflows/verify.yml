@@ -485,6 +485,14 @@ jobs:
       - name: LRDI topic item shape (options, vocabulary, no placeholders)
         run: python3 tools/lrdi_topics/rel_sets.py
 
+      # The shelf is a generated file, so two runs of the same code must produce
+      # the same bytes. They did not until a tie between Ram and Sita was broken
+      # by Python's per-process string hash; the committed file was then a
+      # coin-flip rather than a build product. This also fails on a committed
+      # file that the emitter would no longer produce.
+      - name: LRDI topic shelf is reproducible and current
+        run: python3 tools/lrdi_topics/check_reproducible.py
+
       - name: LRDI topic sets probe
         run: node tools/lrdi_topics/lrdi_probe.js
 

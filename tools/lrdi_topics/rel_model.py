@@ -114,7 +114,11 @@ class Family:
         common = set(anc_a) & set(anc_b)
         if not common:
             raise AssertionError('%s and %s are unrelated in this family' % (a, b))
-        best = min(common, key=lambda c: (anc_a[c] + anc_b[c], anc_a[c]))
+        # Explicit tie-break: two parents at the same distance (Ram and Sita are
+        # both two above every grandchild) must resolve the same way every run.
+        # `min` over a set alone resolves by string hash, which varies per
+        # process and silently rewrote the emitted file between builds.
+        best = min(common, key=lambda c: (anc_a[c] + anc_b[c], anc_a[c], c))
         ua, ub = anc_a[best], anc_b[best]
         if ua == 0 or ub == 0:
             raise AssertionError('common ancestor search failed for %s/%s' % (a, b))

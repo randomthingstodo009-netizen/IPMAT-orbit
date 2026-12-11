@@ -3603,7 +3603,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Manav related to Jaya?",
   "answerText": "nephew",
-  "explanation": "The nearest common ancestor is Harish: 2 generations up from Manav, and 1 generation up from Jaya. So Manav is the nephew of Jaya.",
+  "explanation": "The nearest common ancestor is Uma: 2 generations up from Manav, and 1 generation up from Jaya. So Manav is the nephew of Jaya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3651,7 +3651,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Jaya related to Nisha?",
   "answerText": "aunt",
-  "explanation": "The nearest common ancestor is Harish: 1 generation up from Jaya, and 2 generations up from Nisha. So Jaya is the aunt of Nisha.",
+  "explanation": "The nearest common ancestor is Uma: 1 generation up from Jaya, and 2 generations up from Nisha. So Jaya is the aunt of Nisha.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3699,7 +3699,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Ishan related to Jaya?",
   "answerText": "brother",
-  "explanation": "The nearest common ancestor is Harish: 1 generation up from Ishan, and 1 generation up from Jaya. So Ishan is the brother of Jaya.",
+  "explanation": "The nearest common ancestor is Uma: 1 generation up from Ishan, and 1 generation up from Jaya. So Ishan is the brother of Jaya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3723,7 +3723,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Manav related to Nisha?",
   "answerText": "brother",
-  "explanation": "The nearest common ancestor is Ishan: 1 generation up from Manav, and 1 generation up from Nisha. So Manav is the brother of Nisha.",
+  "explanation": "The nearest common ancestor is Lata: 1 generation up from Manav, and 1 generation up from Nisha. So Manav is the brother of Nisha.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -3747,7 +3747,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Nisha related to Jaya?",
   "answerText": "niece",
-  "explanation": "The nearest common ancestor is Harish: 2 generations up from Nisha, and 1 generation up from Jaya. So Nisha is the niece of Jaya.",
+  "explanation": "The nearest common ancestor is Uma: 2 generations up from Nisha, and 1 generation up from Jaya. So Nisha is the niece of Jaya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4155,7 +4155,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Kavya related to Amit?",
   "answerText": "sister",
-  "explanation": "The nearest common ancestor is Mohan: 1 generation up from Kavya, and 1 generation up from Amit. So Kavya is the sister of Amit.",
+  "explanation": "The nearest common ancestor is Neha: 1 generation up from Kavya, and 1 generation up from Amit. So Kavya is the sister of Amit.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4179,7 +4179,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Amit related to Kavya?",
   "answerText": "brother",
-  "explanation": "The nearest common ancestor is Mohan: 1 generation up from Amit, and 1 generation up from Kavya. So Amit is the brother of Kavya.",
+  "explanation": "The nearest common ancestor is Neha: 1 generation up from Amit, and 1 generation up from Kavya. So Amit is the brother of Kavya.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4203,7 +4203,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Nisha related to Manav?",
   "answerText": "sister",
-  "explanation": "The nearest common ancestor is Ishan: 1 generation up from Nisha, and 1 generation up from Manav. So Nisha is the sister of Manav.",
+  "explanation": "The nearest common ancestor is Lata: 1 generation up from Nisha, and 1 generation up from Manav. So Nisha is the sister of Manav.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [
@@ -4371,7 +4371,7 @@
   "difficulty": "IPMAT Indore level - exam standard",
   "prompt": "How is Jaya related to Ishan?",
   "answerText": "sister",
-  "explanation": "The nearest common ancestor is Harish: 1 generation up from Jaya, and 1 generation up from Ishan. So Jaya is the sister of Ishan.",
+  "explanation": "The nearest common ancestor is Uma: 1 generation up from Jaya, and 1 generation up from Ishan. So Jaya is the sister of Ishan.",
   "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
   "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
   "tags": [

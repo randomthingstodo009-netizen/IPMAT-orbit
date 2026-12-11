@@ -95,7 +95,8 @@ def relationship(a, b):
     common = set(anc_a) & set(anc_b)
     if not common:
         return None
-    best = min(common, key=lambda c: (anc_a[c] + anc_b[c], anc_a[c]))
+    # sorted tie-break, so the verifier is repeatable too
+    best = min(common, key=lambda c: (anc_a[c] + anc_b[c], anc_a[c], c))
     ua, ub = anc_a[best], anc_b[best]
     if ua == ub:
         return 'brother' if (ua == 1 and ga == 'm') else \
