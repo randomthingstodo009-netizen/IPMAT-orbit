@@ -68,6 +68,19 @@ PAPERS = {
     },
 }
 
+PAPERS[6] = {
+    "id": "indore-exam-08",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 06",
+    "subtitle": (
+        "The fourth paper in the set, and the one held to the whole of the 2026 "
+        "analysis: a repair-and-maintenance passage and one on standardisation, "
+        "a six-question design-review transcript, seven sentence completions, "
+        "six word items, five error corrections, four completions and five typed "
+        "jumbles; fifteen short answers from banking to the arrangement set; "
+        "thirty MCQs ending in the five-question caselet."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -211,8 +224,15 @@ def name_options_instead_of_letters(items):
     return changed
 
 
-def build_items(paper: int):
-    qa = qa_engine.build_qa(paper)
+def build_items(paper: int, avoid=None):
+    """Build one paper. `avoid` is the set of stems already committed to the bank.
+
+    Handing it to the engine is what makes the duplicate gate a backstop rather
+    than the primary defence: the generators get a chance to shift their seeds
+    and produce a genuinely new stem instead of the whole paper being refused
+    once the last collision is found.
+    """
+    qa = qa_engine.build_qa(paper, avoid=avoid)
     varc = varc_engine.build_varc(paper)
     # Do this BEFORE anything rotates the options.
     name_options_instead_of_letters(varc)
@@ -525,7 +545,10 @@ def main() -> int:
             failures.append(f"paper id {PAPERS[paper]['id']} already exists "
                             f"(pass --replace to rebuild it)")
             continue
-        items = balance_positions(build_items(paper), paper)
+        items = balance_positions(
+            build_items(paper, avoid={k for k in existing_prompts
+                                      if k not in drop_prompts} | accepted_prompts),
+            paper)
         # `accepted_prompts` carries the stems of papers already accepted in
         # this run, so two papers built in one invocation cannot share a
         # prompt. It was missing, and five mocks shipped with 67 repeated stems.

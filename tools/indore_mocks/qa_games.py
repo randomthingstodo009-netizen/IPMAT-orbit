@@ -49,6 +49,19 @@ LEAGUES = [
         ],
         "points": {"win": 3, "draw": 0, "loss": 0},
     },
+    # A fourth league, appended so the first three keep their positions. The
+    # three shipped mocks read entries 0, 1 and 2 and must keep doing so; the
+    # fourth paper reads entry 3 through the explicit map below.
+    {
+        "teams": ["Neha", "Ojas", "Pooja", "Ravi"],
+        "goals": [
+            [0, 3, 1, 2],
+            [0, 0, 2, 1],
+            [1, 1, 0, 3],
+            [1, 2, 0, 0],
+        ],
+        "points": {"win": 3, "draw": 1, "loss": 0},
+    },
 ]
 
 
@@ -91,7 +104,10 @@ def _table_text(league, stats):
 
 def games_item(paper: int):
     """One games-and-tournaments MCQ for the given paper (1-based)."""
-    league = LEAGUES[(paper - 1) % len(LEAGUES)]
+    # An explicit map, not a modulo: papers 1, 2 and 3 read entries 0, 1 and 2
+    # and that is what shipped, so a fourth paper has to be routed to entry 3 by
+    # hand. A modulo alone wrapped it back onto entry 0.
+    league = LEAGUES[{1: 0, 2: 1, 3: 2, 6: 3}[paper]]
     stats = _table(league)
     teams = league["teams"]
     table = _table_text(league, stats)
@@ -107,8 +123,12 @@ def games_item(paper: int):
     import itertools
     drew = sum(1 for i in range(len(teams)) for j in range(i + 1, len(teams))
                if league["goals"][i][j] == league["goals"][j][i])
-    shape = ("points" if paper % 3 == 1 else
-             "leader" if paper % 3 == 2 else
+    # Explicit, not a rotation. Papers 1, 2 and 3 ask "points won by the leaders",
+    # "which team finished first" and "how many matches were drawn". Paper 6 asks
+    # "which side scored most": a different column of the same table, and the one
+    # question none of the three shipped papers puts to the candidate.
+    shape = ({1: "points", 2: "leader", 3: "draws", 6: "goals"}[paper]
+             if paper in (1, 2, 3, 6) else
              ("draws" if drew else "leader"))
     if shape == "points":
         key = stats[top]["points"]
@@ -138,6 +158,27 @@ def games_item(paper: int):
                 f". Goal difference only separates teams level on points, and "
                 f"no two teams here are level.")
         trap = "Ranking by goals for instead of points."
+        topic = "Games & Tournaments"
+        difficulty = "Easy"
+    elif shape == "goals":
+        # Which side scored most across the round robin. The goals-for column
+        # answers it; the points column does not, and a side can top one without
+        # topping the other -- which is what makes this a different question from
+        # paper 2's "which team finished first", not a rephrasing of it.
+        key = max(teams, key=lambda t: stats[t]["gf"])
+        prompt = (f"Four teams played a single round robin, so each pair met "
+                  f"once. A win is worth {w} points and a draw 1. The results "
+                  f"give this table:\n\n{table}\n\nWhich team scored the "
+                  f"most goals in the tournament?")
+        dists = [t for t in teams if t != key]
+        assert len(dists) == 3, (key, dists)
+        expl = (f"Read the goals-for column: {key} scored {stats[key]['gf']}, "
+                f"against " + ", ".join(f"{t} {stats[t]['gf']}" for t in teams
+                                        if t != key) +
+                f". The points column is a different question -- the team that "
+                f"finished first is {top}, on {stats[top]['points']} points, and "
+                f"a side can lead on points without scoring most goals.")
+        trap = f"Giving {top}, who finished first on points, instead of the top scorer."
         topic = "Games & Tournaments"
         difficulty = "Easy"
     else:
@@ -184,8 +225,12 @@ def statsset(paper: int):
         [11, 12, 14, 15, 15, 15, 18, 20],
         [21, 22, 24, 25, 25, 25, 28, 30],
         [31, 32, 34, 35, 35, 35, 38, 40],
+        # A fourth set, appended after the three that shipped. Paper 6 used to
+        # land back on the first one, so its mean-and-median pair reprinted the
+        # stems of paper 1's pair word for word.
+        [41, 42, 44, 45, 45, 45, 48, 50],
     ]
-    base = SETS[(paper - 1) % len(SETS)]
+    base = SETS[{1: 0, 2: 1, 3: 2, 6: 3}[paper]]
     data = sorted(base)
     n = len(data)
     total = sum(data)
