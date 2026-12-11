@@ -205,33 +205,40 @@ REGION_SPEC = {
         # Women: the square. Educated: the circle inside it. Government service:
         # the triangle on the right. Private sector: the rectangle across the
         # bottom.
-        {"type": "rect", "x": 0.28, "y": 0.18, "w": 0.34, "h": 0.46,
-         "stroke": "#54789c", "label": "Women", "labelAt": [0.45, 0.10]},
-        {"type": "circle", "cx": 0.24, "cy": 0.40, "r": 0.17,
-         "stroke": "#6f9d6b", "label": "Educated", "labelAt": [0.08, 0.20]},
-        {"type": "polygon", "points": [[0.62, 0.12], [0.82, 0.74], [0.50, 0.74]],
-         "stroke": "#b06a86", "label": "Government service", "labelAt": [0.88, 0.30]},
-        {"type": "rect", "x": 0.10, "y": 0.50, "w": 0.52, "h": 0.34,
-         "stroke": "#c9a349", "label": "Private sector", "labelAt": [0.30, 0.90]},
+        {"type": "rect", "x": 0.30, "y": 0.13, "w": 0.42, "h": 0.47,
+         "stroke": "#54789c", "label": "Women", "labelAt": [0.44, 0.10]},
+        {"type": "circle", "cx": 0.42, "cy": 0.45, "r": 0.21,
+         "stroke": "#6f9d6b", "label": "Educated", "labelAt": [0.12, 0.20]},
+        {"type": "polygon", "points": [[0.62, 0.02], [0.50, 0.80], [0.95, 0.80]],
+         "stroke": "#b06a86", "label": "Government service", "labelAt": [0.86, 0.06]},
+        {"type": "rect", "x": 0.02, "y": 0.48, "w": 0.86, "h": 0.47,
+         "stroke": "#c9a349", "label": "Private sector", "labelAt": [0.06, 0.93]},
     ],
+    # Transcribed from the paper's own drawing. `members` is the fact the
+    # question is answered from -- which outlines enclose each number -- and
+    # tools/verify_figures.py checks that each point below really does fall
+    # inside exactly those outlines. It then reads the membership back and
+    # requires the region the question names to come out as the paper's key.
     "regions": [
-        {"value": 1, "at": [0.40, 0.22]},
-        {"value": 2, "at": [0.30, 0.28]},
-        {"value": 3, "at": [0.46, 0.40]},
-        {"value": 4, "at": [0.58, 0.30]},
-        {"value": 5, "at": [0.36, 0.47]},
-        {"value": 6, "at": [0.47, 0.47]},
-        {"value": 7, "at": [0.14, 0.29]},
-        {"value": 8, "at": [0.20, 0.60]},
-        {"value": 9, "at": [0.52, 0.47]},
-        {"value": 10, "at": [0.41, 0.55]},
-        {"value": 11, "at": [0.45, 0.76]},
-        {"value": 12, "at": [0.55, 0.64]},
-        {"value": 13, "at": [0.78, 0.44]},
+        {"value": 1, "at": [0.440, 0.208], "members": ["Women"]},
+        {"value": 2, "at": [0.408, 0.368], "members": ["Educated", "Women"]},
+        {"value": 3, "at": [0.580, 0.440], "members": ["Educated", "Government service", "Women"]},
+        {"value": 4, "at": [0.680, 0.300], "members": ["Government service", "Women"]},
+        {"value": 5, "at": [0.400, 0.520], "members": ["Educated", "Private sector", "Women"]},
+        {"value": 6, "at": [0.568, 0.528], "members": ["Educated", "Government service", "Private sector", "Women"]},
+        {"value": 7, "at": [0.260, 0.440], "members": ["Educated"]},
+        {"value": 8, "at": [0.320, 0.616], "members": ["Educated", "Private sector"]},
+        {"value": 9, "at": [0.700, 0.520], "members": ["Government service", "Private sector", "Women"]},
+        {"value": 10, "at": [0.520, 0.672], "members": ["Government service", "Private sector"]},
+        {"value": 11, "at": [0.504, 0.772], "members": ["Private sector"]},
+        {"value": 12, "at": [0.880, 0.600], "members": ["Private sector"]},
+        {"value": 13, "at": [0.760, 0.352], "members": ["Government service"]},
     ],
     "alt": ("Four overlapping outlines -- a square for women, a circle for "
             "educated, a triangle for government service and a rectangle for the "
-            "private sector -- with the numbers 1 to 13 written in the regions."),
+            "private sector -- with the numbers 1 to 13 written in the regions. 9 "
+            "is inside the square, the triangle and the rectangle but outside the "
+            "circle."),
     "caption": "Women, educated persons, government service and the private "
                "sector. Each region is numbered.",
 }
@@ -772,6 +779,92 @@ EXPENDITURE_SPEC = {
 }
 
 FIGURES_2025 = {}
+
+# JIPMAT 2025 LR-07: four views of one die, the figure the paper prints and the
+# question cannot be asked without. Transcribed from the paper's own drawing --
+# each view is a corner, showing a top face and the two faces meeting it -- so
+# the sets of numbers that touch 3 are exactly the paper's. Read off the four
+# views: (2, 3, 6), (5, 2, 4), (6, 3, 1), (3, 5, 1).
+DICE_2025_SPEC = {
+    "views": [
+        {"top": 2, "left": 3, "right": 6},
+        {"top": 5, "left": 2, "right": 4},
+        {"top": 6, "left": 3, "right": 1},
+        {"top": 3, "left": 5, "right": 1},
+    ],
+    "alt": ("Four views of the same die, each showing a top face and the two "
+            "faces meeting it: top 2 with 3 and 6; top 5 with 2 and 4; top 6 "
+            "with 3 and 1; top 3 with 5 and 1."),
+    "caption": ("Four positions of the die. In each, the three numbers shown "
+                "meet at one corner, so they are three faces that touch."),
+}
+
+
+def _dice(spec):
+    return {"kind": "dice-views", "spec": spec, "caption": spec["caption"]}
+
+
+FIGURES_2025["jip25-lr-07"] = _dice(DICE_2025_SPEC)
+
+# JIPMAT 2025 LR-24: circle businessmen, square dancers, triangle musicians,
+# rectangle Indians, eleven numbered regions. Transcribed from the paper's own
+# drawing. Every region was read off that drawing and its membership is what the
+# question turns on, so the two the question needs are written down here:
+#
+#   region  1  triangle alone            musician only
+#   region  2  triangle + rectangle      musician, Indian
+#   region  3  triangle + circle         musician, businessman
+#   region  4  triangle + rectangle + square       musician, Indian, dancer
+#   region  5  triangle + circle + rectangle + square   all four
+#   region  6  triangle + square         musician, dancer
+#   region  7  circle + square           businessman, dancer
+#   region  8  triangle + square         musician, dancer
+#   region  9  square alone              dancer only
+#   region 10  circle alone              businessman only
+#   region 11  rectangle alone           Indian only
+#
+# The question asks for "neither dancer nor musician, but a businessman and not
+# an Indian": circle, not square, not triangle, not rectangle -- region 10, the
+# circle on its own. tools/verify_figures.py reads the membership back and
+# checks it against the key rather than trusting this comment.
+VENN_2025_SPEC = {
+    "shapes": [
+        {"type": "polygon", "points": [[0.44, 0.04], [0.10, 0.86], [0.78, 0.86]],
+         "stroke": "#b06a86", "label": "Musicians", "labelAt": [0.44, 0.02]},
+        {"type": "circle", "cx": 0.70, "cy": 0.46, "r": 0.24,
+         "stroke": "#6f9d6b", "label": "Businessmen", "labelAt": [0.90, 0.24]},
+        {"type": "rect", "x": 0.02, "y": 0.30, "w": 0.54, "h": 0.30,
+         "stroke": "#c9a349", "label": "Indians", "labelAt": [0.06, 0.27]},
+        {"type": "rect", "x": 0.38, "y": 0.44, "w": 0.36, "h": 0.38,
+         "stroke": "#54789c", "label": "Dancers", "labelAt": [0.30, 0.90]},
+    ],
+    "regions": [
+        {"value": 1, "at": [0.440, 0.200], "members": ["Musicians"]},
+        {"value": 2, "at": [0.300, 0.400], "members": ["Indians", "Musicians"]},
+        {"value": 3, "at": [0.524, 0.380], "members": ["Businessmen", "Indians",
+                                                       "Musicians"]},
+        {"value": 4, "at": [0.420, 0.500], "members": ["Dancers", "Indians",
+                                                       "Musicians"]},
+        {"value": 5, "at": [0.520, 0.520], "members": ["Businessmen", "Dancers",
+                                                       "Indians", "Musicians"]},
+        {"value": 6, "at": [0.440, 0.680], "members": ["Dancers", "Musicians"]},
+        {"value": 7, "at": [0.600, 0.640], "members": ["Businessmen", "Dancers",
+                                                       "Musicians"]},
+        {"value": 8, "at": [0.240, 0.720], "members": ["Musicians"]},
+        {"value": 9, "at": [0.728, 0.720], "members": ["Dancers"]},
+        {"value": 10, "at": [0.860, 0.460], "members": ["Businessmen"]},
+        {"value": 11, "at": [0.100, 0.448], "members": ["Indians"]},
+    ],
+    "alt": ("Four overlapping outlines -- a triangle for musicians, a circle for "
+            "businessmen, a rectangle for Indians and a square for dancers -- "
+            "with the numbers 1 to 11 written in the regions."),
+    "caption": ("Businessmen, dancers, musicians and Indians. Each region is "
+                "numbered."),
+}
+FIGURES_2025["jip25-lr-24"] = {"kind": "region-diagram",
+                               "spec": VENN_2025_SPEC,
+                               "caption": VENN_2025_SPEC["caption"]}
+
 for _qid in ("jip25-lr-27", "jip25-lr-28", "jip25-lr-29"):
     FIGURES_2025[_qid] = _bars(STUDENTS_SPEC)
 # The faculties table behind LR-32 and LR-33. The paper prints it in full; the
@@ -866,6 +959,68 @@ for _qid in ("jip26-lr-28", "jip26-lr-29", "jip26-lr-30"):
     FIGURES_2026[_qid] = _table(BOWLER_SPEC)
 for _qid in ("jip26-lr-31", "jip26-lr-32", "jip26-lr-33"):
     FIGURES_2026[_qid] = _bars(BUSINESS_SPEC)
+
+# JIPMAT 2026 LR-20: circle sports persons, square unmarried persons, triangle
+# women, rectangle educated persons, fifteen numbered regions. Transcribed from
+# the paper's own drawing. The question asks for "unmarried educated sports
+# women" -- all four at once -- and the only region inside every outline is 11,
+# which is the key. tools/verify_figures.py reads that membership back off the
+# geometry rather than trusting this note.
+SPORTS_2026_SPEC = {
+    "shapes": [
+        {"type": "circle", "cx": 0.46, "cy": 0.36, "r": 0.28,
+         "stroke": "#6f9d6b", "label": "Sports persons", "labelAt": [0.46, 0.04]},
+        {"type": "rect", "x": 0.53, "y": 0.10, "w": 0.45, "h": 0.62,
+         "stroke": "#54789c", "label": "Unmarried", "labelAt": [0.95, 0.08]},
+        {"type": "rect", "x": 0.02, "y": 0.29, "w": 0.81, "h": 0.24,
+         "stroke": "#c9a349", "label": "Educated", "labelAt": [0.10, 0.26]},
+        {"type": "polygon", "points": [[0.11, 0.37], [0.78, 0.37], [0.44, 0.95]],
+         "stroke": "#b06a86", "label": "Women", "labelAt": [0.44, 0.96]},
+    ],
+    "regions": [
+        {"value": 1, "at": [0.072, 0.420], "members": ["Educated"]},
+        {"value": 2, "at": [0.208, 0.420], "members": ["Educated", "Women"]},
+        {"value": 3, "at": [0.440, 0.420], "members": ["Educated", "Sports persons", "Women"]},
+        {"value": 4, "at": [0.448, 0.600], "members": ["Sports persons", "Women"]},
+        {"value": 5, "at": [0.440, 0.320], "members": ["Educated", "Sports persons"]},
+        {"value": 6, "at": [0.448, 0.200], "members": ["Sports persons"]},
+        {"value": 7, "at": [0.560, 0.200], "members": ["Sports persons", "Unmarried"]},
+        {"value": 8, "at": [0.560, 0.320], "members": ["Educated", "Sports persons", "Unmarried"]},
+        {"value": 9, "at": [0.808, 0.420], "members": ["Educated", "Unmarried"]},
+        {"value": 10, "at": [0.700, 0.420], "members": ["Educated", "Unmarried", "Women"]},
+        {"value": 11, "at": [0.580, 0.420], "members": ["Educated", "Sports persons", "Unmarried", "Women"]},
+        {"value": 12, "at": [0.868, 0.148], "members": ["Unmarried"]},
+        {"value": 14, "at": [0.548, 0.700], "members": ["Unmarried", "Women"]},
+        {"value": 15, "at": [0.548, 0.600], "members": ["Sports persons", "Unmarried", "Women"]},
+    ],
+    "alt": ("Four overlapping outlines -- a circle for sports persons, a square "
+            "for unmarried persons, a triangle for women and a rectangle for "
+            "educated persons -- with the numbers 1 to 12 and 14 to 15 in the "
+            "regions. 11 lies inside all four."),
+    "caption": ("Sports persons, unmarried persons, women and educated persons. "
+                "Each region is numbered."),
+}
+# JIPMAT 2026 LR-09: three views of one die. Transcribed from the paper's own
+# drawing: (6, 1, 4), (5, 3, 6), (4, 1, 2). The face 6 shows up with 1 and 4 in
+# the first view and with 3 and 5 in the second, so it touches four of the five
+# other faces and only 2 is left -- which is why the key is 6.
+DICE_2026_SPEC = {
+    "views": [
+        {"top": 6, "left": 1, "right": 4},
+        {"top": 5, "left": 3, "right": 6},
+        {"top": 4, "left": 1, "right": 2},
+    ],
+    "alt": ("Three views of the same die, each showing a top face and the two "
+            "faces meeting it: top 6 with 1 and 4; top 5 with 3 and 6; top 4 "
+            "with 1 and 2."),
+    "caption": ("Three positions of the die. In each, the three numbers shown "
+                "meet at one corner, so they are three faces that touch."),
+}
+FIGURES_2026["jip26-lr-09"] = _dice(DICE_2026_SPEC)
+
+FIGURES_2026["jip26-lr-20"] = {"kind": "region-diagram",
+                               "spec": SPORTS_2026_SPEC,
+                               "caption": SPORTS_2026_SPEC["caption"]}
 
 FIGURES_2024 = {}
 for _qid in ("jip24-lr-18", "jip24-lr-19", "jip24-lr-20"):

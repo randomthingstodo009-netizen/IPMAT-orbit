@@ -65,7 +65,8 @@ setTimeout(() => {
       const svg = node.querySelector('svg');
       const table = node.querySelector('table');
       const drawing = ['pie-chart', 'bar-chart', 'number-ring', 'circle-construction',
-                       'venn-sets', 'polynomial-graph', 'region-diagram'].includes(f.kind);
+                       'venn-sets', 'polynomial-graph', 'region-diagram',
+                       'flow-steps', 'dice-views'].includes(f.kind);
       check(drawing ? !!svg : !!table,
         qid + ': a ' + f.kind + (drawing ? ' is drawn as SVG' : ' is a real table'));
       if (svg) {
@@ -79,6 +80,65 @@ setTimeout(() => {
   });
   check(w.ORBIT_FIGURES.kinds.includes('bar-chart'),
     'the renderer knows a bar chart', w.ORBIT_FIGURES.kinds.join(', '));
+
+  console.log('\n1b. A die is drawn as faces, and every number sits in its own face');
+  // A "which number is opposite" question is only answerable if each view shows
+  // three numbers on three faces that meet at a corner -- a number that slips
+  // into the neighbouring face, or two numbers crowding one face, would change
+  // which faces touch which and could flip the answer. So each number is tested
+  // against the face polygons: one face per number, three distinct faces per
+  // view, and the top number in the rhombus.
+  seen.forEach(({ qid, f }) => {
+    if (f.kind !== 'dice-views') return;
+    const node = w.ORBIT_FIGURES.render(f.kind, f.spec, f.caption);
+    const svg = node && node.querySelector('svg');
+    if (!svg) return;
+    const views = f.spec.views || [];
+    check(views.length >= 2, qid + ': the die is shown in more than one position',
+      String(views.length));
+    const pts = d => String(d).trim().split(/[MLZ]/).map(t => t.trim())
+      .filter(Boolean).map(t => t.split(/\s+/).map(Number));
+    const inside = (px, py, poly) => {
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, yi] = poly[i]; const [xj, yj] = poly[j];
+        if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
+    const faces = [...svg.querySelectorAll('path')].map(p => pts(p.getAttribute('d')));
+    check(faces.length === views.length * 3,
+      qid + ': every view has three faces drawn', faces.length + ' for ' + views.length + ' views');
+    const texts = [...svg.querySelectorAll('text')].map(t => ({
+      v: t.textContent, x: Number(t.getAttribute('x')), y: Number(t.getAttribute('y')),
+    }));
+    check(texts.length === views.length * 3,
+      qid + ': every view prints three numbers', String(texts.length));
+    let stray = 0;
+    texts.forEach(t => {
+      const hits = faces.filter(poly => inside(t.x, t.y, poly)).length;
+      if (hits !== 1) stray += 1;
+    });
+    check(stray === 0, qid + ': every number sits inside exactly one face',
+      stray + ' number(s) on a border or two faces');
+    let crowd = 0;
+    for (let v = 0; v < views.length; v += 1) {
+      const mine = texts.slice(v * 3, v * 3 + 3);
+      const used = new Set();
+      mine.forEach(t => {
+        faces.forEach((poly, i) => { if (inside(t.x, t.y, poly)) used.add(i); });
+      });
+      if (used.size !== 3) crowd += 1;
+    }
+    check(crowd === 0, qid + ': three numbers, three different faces, in every view',
+      crowd + ' view(s) with a shared face');
+    // The numbers drawn are the spec's numbers, in the spec's order.
+    const want = [];
+    views.forEach(v => want.push(String(v.top), String(v.left), String(v.right)));
+    check(texts.map(t => t.v).join(',') === want.join(','),
+      qid + ': the faces are numbered as the question gives them',
+      texts.map(t => t.v).join(',') + ' vs ' + want.join(','));
+  });
 
   console.log('\n2. A label never states the wrong unit');
   seen.forEach(({ qid, f }) => {
@@ -234,10 +294,11 @@ setTimeout(() => {
   // The caselets that are deliberately prose, by id with the reason -- the same
   // list `tools/di_tables/extract.py` keeps, and `gate.py` fails if the two
   // drift apart. Nothing is waved through by a wildcard.
+  // Caselets set as PROSE on purpose. The election and expedition grids are the
+  // puzzle itself, so drawing them would print the answers above the questions.
+  // Nothing else is on this list: a parameter list is not prose, it is a flow.
   const PROSE = ['ind24-mc-41',                      // the election grid is the puzzle
-                 'ind25-sa-02',                      // the expedition grid is the puzzle
-                 'di-dbe-3-1',                       // parameters, not a grid
-                 'di-koz-4-1'];                      // six metrics, six units
+                 'ind25-sa-02'];                     // the expedition grid is the puzzle
   const proseText = new Set();
   Object.keys(bank).forEach(qid => {
     if (PROSE.includes(qid)) proseText.add(String(bank[qid].passage || '').trim());

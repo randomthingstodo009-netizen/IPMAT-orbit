@@ -615,6 +615,187 @@
     return svg ? { svg, legend: null } : null;
   }
 
+  /* A flow of quantities, read top to bottom: the funnel a campaign runs
+     through, or the chain a stock position moves along. Not every DI caselet
+     is a grid -- a marketing funnel states impressions, a click rate and an
+     order value, and drawing those as a one-column table would be a list of
+     labels pretending to be a grid. What the paper puts in front of the student
+     is the flow itself, so that is what this draws.
+
+     A step may state `value` (a quantity the caselet gives) or `rate` (a factor
+     applied to the step above it). A rate step's quantity is COMPUTED here, in
+     the same order a candidate would work it out, so the drawing cannot
+     disagree with the arithmetic the answer key uses. */
+  function flowSteps(spec, width) {
+    const steps = (spec.steps || []).filter(s => s && s.label);
+    if (steps.length < 2) return null;
+
+    const padL = 16, padR = width - 16, rowH = 62, boxH = 38;
+    const h = steps.length * rowH + 12;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${width} ${h}`, width, height: h,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'A flow of quantities',
+    });
+
+    // Work the quantities out first: a rate applies to the step above it.
+    const values = [];
+    steps.forEach((s, i) => {
+      if (s.value != null) {
+        values.push(Number(s.value));
+      } else if (s.rate != null) {
+        const base = i > 0 ? values[i - 1] : null;
+        values.push(base == null ? null : base * Number(s.rate));
+      } else {
+        values.push(null);
+      }
+    });
+
+    function fmt(value) {
+      if (value == null) return '\u2014';
+      const rounded = Math.round(value * 100) / 100;
+      return String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    // Draw from the bottom up so the last step sits at the top of the funnel
+    // width? No: the paper reads top down, and so does this.
+    steps.forEach((s, i) => {
+      const y = 8 + i * rowH;
+      const isRate = s.value == null && s.rate != null;
+
+      // The box. A rate step is drawn as a dashed band: it is not a count, it
+      // is a factor, and a solid box beside a solid count would say otherwise.
+      svg.append(svgEl('rect', {
+        x: padL, y, width: padR - padL, height: boxH, rx: 6,
+        fill: isRate ? '#f4f6ef' : '#ffffff',
+        stroke: isRate ? '#9aa88c' : '#2f4636',
+        'stroke-width': isRate ? 1 : 1.4,
+        'stroke-dasharray': isRate ? '5 4' : null,
+      }));
+
+      const label = svgEl('text', {
+        x: padL + 12, y: y + boxH / 2 + 4,
+        'font-size': 12, 'font-weight': '600', fill: '#2f4636',
+      });
+      label.textContent = s.label;
+      svg.append(label);
+
+      const shown = svgEl('text', {
+        x: padR - 12, y: y + boxH / 2 + 4, 'text-anchor': 'end',
+        'font-size': 12.5, 'font-weight': '700',
+        fill: isRate ? '#6b7a5e' : '#1f3327',
+      });
+      // A rate step shows BOTH: the factor it applies and the quantity that
+      // falls out of it. The quantity is the point -- it is what the questions
+      // ask for -- and the factor alone would make the chart a list of
+      // multipliers. The count goes on the right, as every other step's does.
+      shown.textContent = isRate
+        ? `${fmt(values[i])}${s.unit ? ' ' + s.unit : ''}`
+        : `${fmt(values[i])}${s.unit ? ' ' + s.unit : ''}`;
+      if (isRate) {
+        const factor = svgEl('text', {
+          x: padR - 12, y: y + boxH / 2 - 8, 'text-anchor': 'end',
+          'font-size': 10, 'font-style': 'italic', fill: '#8a9780',
+        });
+        factor.textContent = `at \u00d7 ${fmt(s.rate)}`;
+        svg.append(factor);
+      }
+      svg.append(shown);
+
+      // The arrow to the next step, with the rate it applies written beside it.
+      if (i < steps.length - 1) {
+        const ax = (padL + padR) / 2;
+        const ay = y + boxH;
+        const by = y + rowH - 6;
+        svg.append(svgEl('line', {
+          x1: ax, y1: ay, x2: ax, y2: by - 4,
+          stroke: '#9aa88c', 'stroke-width': 1.3,
+        }));
+        const head = svgEl('path', {
+          d: `M ${ax - 4} ${by - 5} L ${ax} ${by} L ${ax + 4} ${by - 5}`,
+          fill: 'none', stroke: '#9aa88c', 'stroke-width': 1.3,
+        });
+        svg.append(head);
+        // The rate that turns this step into the next, if the next one is a
+        // rate step, is already written in that step's own box.
+      }
+    });
+
+    return svg;
+  }
+
+  /* The four views of one die that a "which number is opposite 3" question
+     turns on. Each view shows three faces meeting at a corner -- the top, the
+     left front and the right front -- and the question is answered by reading
+     which numbers are ADJACENT to the asked one, so the drawing has to carry
+     those three numbers per view and nothing else. A die cannot be drawn with
+     its real faces; what the paper prints is the corner view, so that is what
+     this draws. */
+  function diceViews(spec, width) {
+    const views = (spec.views || []).filter(v => v && v.top != null);
+    if (!views.length) return null;
+    const boxW = width / views.length;
+    // Height chosen so the die is centred: the top margin above the rhombus and
+    // the bottom margin below the front faces come out equal.
+    const h = 120, margin = 12;
+
+    const svg = svgEl('svg', {
+      viewBox: `0 0 ${width} ${h}`, width, height: h,
+      role: 'img', 'class': 'orbit-figure-svg',
+      'aria-label': spec.alt || 'Views of a die',
+    });
+
+    views.forEach((v, i) => {
+      const ox = i * boxW + 8, oy = margin;
+      const w = boxW - 20, d = w * 0.42;
+      const sideH = h - 2 * margin - d / 2;
+
+      // Top face, a rhombus.
+      svg.append(svgEl('path', {
+        d: `M ${ox} ${oy + d / 2} L ${ox + w / 2} ${oy} L ${ox + w} ${oy + d / 2} ` +
+           `L ${ox + w / 2} ${oy + d} Z`,
+        fill: '#ffffff', stroke: '#2f4636', 'stroke-width': 1.3,
+      }));
+      // Left front and right front.
+      svg.append(svgEl('path', {
+        d: `M ${ox} ${oy + d / 2} L ${ox + w / 2} ${oy + d} ` +
+           `L ${ox + w / 2} ${oy + d / 2 + sideH} L ${ox} ${oy + d / 2 + sideH} Z`,
+        fill: '#fbfcf8', stroke: '#2f4636', 'stroke-width': 1.3,
+      }));
+      svg.append(svgEl('path', {
+        d: `M ${ox + w} ${oy + d / 2} L ${ox + w / 2} ${oy + d} ` +
+           `L ${ox + w / 2} ${oy + d / 2 + sideH} L ${ox + w} ${oy + d / 2 + sideH} Z`,
+        fill: '#f4f6ef', stroke: '#2f4636', 'stroke-width': 1.3,
+      }));
+
+      function num(text, x, y) {
+        const t = svgEl('text', {
+          x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': 'middle',
+          'dominant-baseline': 'middle', 'font-size': 14, 'font-weight': '700',
+          fill: '#1f3327',
+        });
+        t.textContent = String(text);
+        svg.append(t);
+      }
+      num(v.top, ox + w / 2, oy + d / 2 + 1);
+      num(v.left, ox + w * 0.30, oy + d / 2 + sideH / 2 + 3);
+      num(v.right, ox + w * 0.72, oy + d / 2 + sideH / 2 + 3);
+    });
+
+    return svg;
+  }
+
+  function diceFigure(spec) {
+    const svg = diceViews(spec, Math.max(260, 100 * (spec.views || []).length));
+    return svg ? { svg, legend: null } : null;
+  }
+
+  function flowFigure(spec) {
+    const svg = flowSteps(spec, 340);
+    return svg ? { svg, legend: null } : null;
+  }
+
   function circleFigure(spec) {
     return { svg: circleConstruction(spec, 260), legend: null };
   }
@@ -759,6 +940,8 @@
     'circle-construction': circleFigure,
     'venn-sets': vennFigure,
     'region-diagram': regionFigure,
+    'flow-steps': flowFigure,
+    'dice-views': diceFigure,
     'polynomial-graph': polynomialFigure,
   };
 

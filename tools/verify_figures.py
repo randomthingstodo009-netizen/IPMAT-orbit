@@ -63,6 +63,85 @@ def as_list(value):
     return value if isinstance(value, list) else [value]
 
 
+def dice_opposite(views, face):
+    """The face opposite `face`, read off corner views of one die.
+
+    A view shows the faces meeting at a corner, so the two numbers drawn beside
+    the top one both touch it. Collect every number that shares a view with the
+    asked face, and whatever of 1..6 is left is opposite it -- provided exactly
+    one is left, which is the condition that makes the question answerable.
+    """
+    touches = set()
+    for view in views:
+        shown = [view.get(k) for k in ("top", "left", "right")]
+        if face not in shown:
+            continue
+        # All three faces in a view meet at one corner, so every one of them
+        # touches the other two -- not only the top face.
+        touches.update(n for n in shown if n != face)
+    left = sorted(set(range(1, 7)) - ({face} | touches))
+    return left[0] if len(left) == 1 else None
+
+
+# A region diagram is drawn into a box that is `size` wide and 0.78 * size tall,
+# and a circle in it is drawn at a radius of `r * min(w, h)` -- a true circle on
+# screen, not an oval. So in the record's 0..1 box a circle spans r * 0.78 in x
+# but r in y, and membership has to be read the same way the shape is drawn.
+# Reading it any other way checks a diagram that is not on the page.
+REGION_ASPECT = 0.78
+
+
+def outline_members(spec, x, y):
+    """Which of a region diagram's outlines enclose the point (x, y).
+
+    The shapes live in a 0..1 box, so this needs no pixels -- it reads the same
+    record the drawing is made from, under the same aspect the renderer uses.
+    """
+    def in_polygon(points):
+        inside = False
+        for i in range(len(points)):
+            x1, y1 = points[i]
+            x2, y2 = points[i - 1]
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                inside = not inside
+        return inside
+
+    out = []
+    for shape in spec.get("shapes") or []:
+        kind = shape.get("type")
+        name = shape.get("label") or ""
+        if kind == "rect":
+            hit = (shape["x"] <= x <= shape["x"] + shape["w"]
+                   and shape["y"] <= y <= shape["y"] + shape["h"])
+        elif kind == "circle":
+            dx = (x - shape["cx"]) / REGION_ASPECT
+            dy = y - shape["cy"]
+            hit = dx * dx + dy * dy <= shape["r"] ** 2
+        elif kind == "polygon":
+            hit = in_polygon(shape["points"])
+        else:
+            hit = False
+        if hit:
+            out.append(name)
+    return out
+
+
+def spec_asks_face(figure, bank, qid):
+    """The face a die question asks about, taken from its own wording.
+
+    Used to prove the face being reasoned about is one of the faces drawn: a
+    question asking about 5 while the views show only 1, 2, 3, 4 and 6 would be
+    a question the picture cannot answer.
+    """
+    text = " ".join([str(bank[qid].get("prompt") or ""),
+                     str(figure.get("caption") or "")])
+    found = re.findall(
+        r"opposite(?:\s+to)?(?:\s+the\s+number)?(?:\s+the\s+face\s+showing)?"
+        r"\s+(\d)",
+        text, re.I)
+    return int(found[0]) if found else None
+
+
 def figured_questions(data):
     """{qid: [figure]} for every question that carries at least one."""
     return {qid: as_list(item.get("figures"))
@@ -122,10 +201,18 @@ def main() -> int:
     # LR-31, drawn from its six degrees.
     expected |= {"jip25-lr-27", "jip25-lr-28", "jip25-lr-29",
                  "jip25-lr-30", "jip25-lr-31"}
+    # JIPMAT 2025's four positions of one die, behind LR-07. Printed as a
+    # picture; transcribed as the four corner views and drawn as `dice-views`.
+    expected |= {"jip25-lr-07", "jip25-lr-24"}
     # JIPMAT 2026 prints three data sets the response sheet left out: the steel
     # production series, the bowler's Test and ODI figures, and the three
     # businessmen's expenditure. They are drawn as tables, and every one of the
     # nine questions that hangs off them re-derives its key below.
+    # JIPMAT 2026's three positions of one die, behind LR-09.
+    expected |= {"jip26-lr-09"}
+    # JIPMAT 2026's numbered-region diagram behind LR-20: four outlines, fifteen
+    # regions, and 11 inside all four.
+    expected |= {"jip26-lr-20"}
     expected |= {"jip26-lr-25", "jip26-lr-26", "jip26-lr-27",
                  "jip26-lr-28", "jip26-lr-29", "jip26-lr-30",
                  "jip26-lr-31", "jip26-lr-32", "jip26-lr-33"}
@@ -158,10 +245,56 @@ def main() -> int:
           "every exhibit the papers print is drawn",
           ", ".join(sorted(missing)) or "")
     kinds = sorted({f["kind"] for figs in figures.values() for f in figs})
+    # The eight kinds the papers print, plus `flow-steps`: a caselet whose data
+    # is a run of parameters (a funnel, a supply chain) has no grid to draw, and
+    # a one-column table of it would be a list of labels pretending to be one.
     check(kinds == ["bar-chart", "circle-construction", "data-table",
-                    "number-ring", "pie-chart", "polynomial-graph",
-                    "region-diagram", "venn-sets"],
-          "the figures are the eight kinds the papers print", ", ".join(kinds))
+                    "dice-views", "flow-steps", "number-ring", "pie-chart",
+                    "polynomial-graph", "region-diagram", "venn-sets"],
+          "the figures are the kinds the papers print", ", ".join(kinds))
+    # A die question is answered by reading which numbers share a corner with the
+    # asked one, so the answer has to fall out of the views that are drawn: every
+    # number that touches the asked face is ruled out, and the one that is left
+    # is opposite it. This re-derives the key rather than trusting the note
+    # beside it -- if a view were mistyped, the leftover would stop matching.
+    for qid, figs in figures.items():
+        for f in figs:
+            if f["kind"] != "dice-views":
+                continue
+            views = f["spec"].get("views") or []
+            check(len(views) >= 2, f"{qid}: the die is shown in several positions",
+                  str(len(views)))
+            key = keyed(bank, qid)
+            check(key is not None and key.isdigit(),
+                  f"{qid}: it is scored and keys a number", str(key))
+            asked_face = spec_asks_face(f, bank, qid)
+            check(asked_face is not None,
+                  f"{qid}: the question names the face it asks about",
+                  str(asked_face))
+            if asked_face is None:
+                continue
+            shown = {v.get(k) for v in views for k in ("top", "left", "right")}
+            check(asked_face in shown,
+                  f"{qid}: the face it asks about is one the picture shows",
+                  f"{asked_face} not among {sorted(n for n in shown if n)}")
+            # Being opposite is symmetric, so the answer may be pinned from
+            # either end. Reading the asked face's neighbours settles it when it
+            # can; otherwise a face whose neighbours rule out everything but the
+            # asked one settles it just as well, because then the two must face
+            # each other.
+            left = dice_opposite(views, asked_face)
+            if left is None:
+                left = next((f for f in range(1, 7)
+                             if f != asked_face
+                             and dice_opposite(views, f) == asked_face), None)
+                check(left is not None,
+                      f"{qid}: {asked_face}'s opposite can be pinned from one "
+                      "end of the pair", "no face is opposite it in any reading")
+            if left is not None and key and key.isdigit():
+                check(left == int(key),
+                      f"{qid}: the face left over is the paper's keyed option",
+                      f"left over {left}, keyed {key}")
+
     # A numbered-region diagram is only readable if every region it labels is
     # inside the box, names a number once, and the outlines are there to enclose
     # them: a label outside its outlines answers a different question.
@@ -178,6 +311,19 @@ def main() -> int:
             values = [str(r.get("value")) for r in regions]
             check(len(set(values)) == len(values),
                   f"{qid}: no region number is printed twice", ", ".join(values))
+            # A region number is a claim about which outlines enclose it. Where
+            # the record states that claim (`members`), it is checked against
+            # the geometry: the printed point must fall inside exactly those
+            # outlines. Without this a number can drift one region across while
+            # the drawing still looks right and the key it produces is wrong.
+            for r in regions:
+                if "members" not in r:
+                    continue
+                got = sorted(outline_members(spec, r["at"][0], r["at"][1]))
+                want = sorted(r["members"])
+                check(got == want,
+                      f"{qid}: region {r['value']} is enclosed by the outlines it "
+                      "claims", f"claims {want}, drawn inside {got}")
             check(all(0 <= r["at"][0] <= 1 and 0 <= r["at"][1] <= 1 for r in regions),
                   f"{qid}: every region number is inside the frame")
             check(all(s.get("type") in ("rect", "circle", "polygon") for s in shapes),
@@ -571,14 +717,18 @@ def main() -> int:
     # The figure set grew when the caselet tables were drawn, so the count is
     # stated as the relation it is: every figure question is scored except the
     # ones this check goes on to read a reason from.
-    check(len(scored) == len(figures) - 3,
-          "every figure question is scored except the three that say why "
+    # Two, not three: the 2022 pie question that stood here was marked
+    # "Cancelled" on a reading of the answer document, but it is asked, it is
+    # printed with its chart, and its arithmetic lands on the keyed option -- so
+    # it is scored, and the questions that cannot score are the two whose figure
+    # or table will not produce a key at all.
+    check(len(scored) == len(figures) - 2,
+          "every figure question is scored except the two that say why "
           "they are not", f"{len(scored)} scored of {len(figures)}")
     # A void figure question must say, in its own words, what is wrong. The 2022
     # one was cancelled outright; the 2023 one keeps the paper's key on show but
     # cannot score it, because no reading of the printed table produces it.
-    VOID_REASONS = {"jip22-lr-20": "cancelled",
-                    "jip23-lr-02": "not scored",
+    VOID_REASONS = {"jip23-lr-02": "not scored",
                     "jip23-qa-19": "not scored",
                     # The 2026 data questions are not the paper's own print: the
                     # response sheet omitted the common data and the tables were
@@ -880,6 +1030,44 @@ def main() -> int:
     check((keyed(bank, "jip23-lr-33") or "").startswith("A-(IV)"),
           "jip23-lr-33: that pairing is the option the paper keys",
           keyed(bank, "jip23-lr-33"))
+
+    print("\n8b. A numbered-region diagram answers the question it is drawn for")
+    # The diagram is only honest if the region the question describes is the
+    # region the paper keys. So each question's wording is turned into the set of
+    # outlines it asks for, that set is matched against the membership read off
+    # the drawing, and the number found there must be the keyed option.
+    #
+    #   jip24-lr-26  uneducated women with a government job and a private job
+    #                -> women, government service, private sector, NOT educated
+    #   jip25-lr-24  neither dancer nor musician, but a businessman, not Indian
+    #                -> businessmen, NOT dancers, NOT musicians, NOT Indians
+    REGION_QUESTIONS = {
+        "jip24-lr-26": (["Women", "Government service", "Private sector"],
+                        ["Educated"]),
+        "jip25-lr-24": (["Businessmen"], ["Dancers", "Musicians", "Indians"]),
+        "jip26-lr-20": (["Sports persons", "Unmarried", "Women", "Educated"], []),
+    }
+    for qid, (inside, outside) in REGION_QUESTIONS.items():
+        diagrams = [f for f in as_list(bank[qid].get("figures"))
+                    if f.get("kind") == "region-diagram"]
+        check(len(diagrams) == 1, f"{qid}: it is drawn as one numbered diagram",
+              str(len(diagrams)))
+        if len(diagrams) != 1:
+            continue
+        spec = diagrams[0]["spec"]
+        found = None
+        for region in spec.get("regions") or []:
+            members = outline_members(spec, region["at"][0], region["at"][1])
+            if (set(inside) <= set(members)
+                    and not (set(outside) & set(members))):
+                found = region["value"]
+                break
+        check(found is not None,
+              f"{qid}: the region the question describes is in the drawing",
+              f"inside {inside}, outside {outside}")
+        check(str(found) == (keyed(bank, qid) or ""),
+              f"{qid}: that region is the number the paper keys",
+              f"drawing says {found}, key says {keyed(bank, qid)}")
 
     print("\n9. The JIPMAT 2024 figures agree with their own keys")
     j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}

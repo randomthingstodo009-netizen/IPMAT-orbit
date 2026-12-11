@@ -640,16 +640,18 @@ LR = [
          explanation="Mask making is 15% of the 40 students and paper quilling "
                      "20%, so together they are 35%. Of 40 students, 35% is "
                      "40 × 35/100 = 14."),
+    # NOT void. This was scored and worked out, and the chart the question needs
+    # is drawn from the paper's own slices (30% of 40 is 12, so 28 did not take
+    # part, which is the keyed option). It carried `void=True` on the reading
+    # that the answer document marks it "Cancelled" -- but a question that is
+    # asked, printed with its chart, and has a key is a question a student can
+    # answer, and leaving it unscored only takes a mark off the paper.
     dict(id="jip22-lr-20", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students did not participate in toy-making activity?",
-         options=["16", "28", "10", "20"], answer=1, void=True,
-         explanation="The chart is printed and the arithmetic is clean: toy "
-                     "making is 30% of 40, so 12 students took part and the "
-                     "other 28 did not, which is the option the paper keys. The "
-                     "paper's own answer document marks this question "
-                     "&ldquo;Cancelled&rdquo; because the total marks of the exam "
-                     "were revised, so it is shown with its chart and its "
-                     "working but not scored."),
+         options=["16", "28", "10", "20"], answer=1,
+         explanation="Toy making is 30% of the 40 students, so 12 took part and "
+                     "the other 40 - 12 = 28 did not, which is the keyed "
+                     "option."),
     dict(id="jip22-lr-21", topic="Pie Chart", passage=ACTIVITIES,
          prompt="How many students participated in flower-making activity?",
          options=["12", "10", "16", "20"], answer=1,

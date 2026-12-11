@@ -48,18 +48,12 @@ NOT_A_TABLE = {
     # (The Indore 2024 election set and the Indore 2025 expedition set used to
     # sit here. The papers print a scaffold grid for both -- blank body, totals
     # given -- so they are drawn from tools/pypapers/figures.py instead.)
-    # A list of parameters ("lead time: 10 days, demand: 200 units, holding
-    # cost: Rs 2 per unit per day") is not a grid: every line names a different
-    # quantity with a different unit, and no two of them share a column. Drawn
-    # as a table it would be a single column of unrelated figures.
-    "di-dbe-3-1": "the caselet states its parameters in a list, not as a table "
-                  "-- every line is a different quantity in a different unit",
-    # Same shape, six lines: impressions, a click-through rate, a conversion
-    # rate, an order value, a return rate and a cost per click. No two of them
-    # share a column, and a one-column "table" of them would be a list of
-    # parameters under a heading the paper never prints.
-    "di-koz-4-1": "the caselet lists six campaign metrics, each in its own unit "
-                  "-- a parameter list, not a grid",
+    # (The supply chain at di-dbe-3 and the marketing funnel at di-koz-4 used to
+    # sit here, and the reason given was right: their parameters share no column,
+    # so a one-column table of them would be a list of labels pretending to be a
+    # grid. But a parameter list is not prose either -- it is a FLOW, and a flow
+    # is what a paper draws. Both are set with a `flow-steps` exhibit now, from
+    # tools/di_tables/exhibits.py.)
 }
 
 

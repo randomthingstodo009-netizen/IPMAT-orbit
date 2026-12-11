@@ -509,6 +509,78 @@ TELECOM = {
 }
 
 # --------------------------------------------------------------------------- #
+# Two caselets whose data is a run of parameters, not a grid: the supply chain
+# and the marketing funnel. They were left as prose because a one-column table
+# of them would be a list of labels pretending to be a grid -- which is what
+# `NOT_A_TABLE` said, and it was right. What those caselets actually are is a
+# FLOW, and a flow is what a paper draws: impressions down through clicks and
+# orders to net revenue; a lead time and a demand down to a reorder point.
+#
+# A rate step's quantity is computed by the renderer from the step above it, in
+# the same order a candidate works it out, so the drawing cannot disagree with
+# the arithmetic of the key.
+# --------------------------------------------------------------------------- #
+
+SUPPLY_CHAIN = {
+    "source": ("Supply chain for a product:\n"
+               "Supplier lead time: 10 days\nDaily demand: 200 units\n"
+               "Safety stock: 500 units\nOrder quantity: 3,000 units\n"
+               "Holding cost: \u20b92 per unit per day\n"
+               "Stockout cost: \u20b950 per unit short"),
+    "dropped": [],
+    "passage": None,   # the paper states the parameters; they are not the exhibit
+    "figures": [
+        {
+            "kind": "flow-steps",
+            "spec": {
+                "steps": [
+                    {"label": "Daily demand", "value": 200, "unit": "units"},
+                    {"label": "Lead time", "value": 10, "unit": "days"},
+                    {"label": "Demand over the lead time", "rate": 10, "unit": "units"},
+                    {"label": "Safety stock", "value": 500, "unit": "units"},
+                ],
+                "alt": ("The supply chain's figures in the order they are used: demand 200 units "
+                        "a day over a 10-day lead time, and a safety stock of 500 units, which "
+                        "together set the reorder point."),
+                "caption": ("What the paper states, laid out in the order it is used. The reorder "
+                            "point is the demand over the lead time plus the safety stock; the "
+                            "order quantity of 3,000 units is held half at a time on average."),
+            },
+        },
+    ],
+}
+
+FUNNEL = {
+    "source": ("Marketing funnel for a campaign:\nImpressions: 1,000,000\n"
+               "Click-through rate: 2%\nConversion rate from clicks: 5%\n"
+               "Average order value: \u20b91,200\nReturn rate: 10%\n"
+               "Cost per click: \u20b910"),
+    "dropped": [],
+    "passage": None,
+    "figures": [
+        {
+            "kind": "flow-steps",
+            "spec": {
+                "steps": [
+                    {"label": "Impressions", "value": 1000000},
+                    {"label": "Clicks", "rate": 0.02},
+                    {"label": "Orders", "rate": 0.05},
+                    {"label": "Net revenue", "rate": 0.9, "unit": "\u20b9"},
+                ],
+                "alt": ("The campaign funnel: 1,000,000 impressions at a 2% click rate give the "
+                        "clicks; 5% of those click through to an order; at \u20b91,200 an order "
+                        "with a 10% return rate, the net revenue follows."),
+                "caption": ("The funnel the caselet describes, each stage worked out from the one "
+                            "above it: impressions \u2192 clicks at 2% \u2192 orders at 5% of "
+                            "clicks \u2192 net revenue at \u20b91,200 an order less the 10% "
+                            "returned. Ad cost is the clicks at \u20b910 each."),
+            },
+        },
+    ],
+}
+
+
+# --------------------------------------------------------------------------- #
 # The caselets, by the id their questions share.
 # --------------------------------------------------------------------------- #
 
@@ -522,6 +594,8 @@ CASELETS = {
     "jip2-di-2": METRO,
     "jip2-dilr-di-1": HOSPITALS,
     "jip2-dilr-di-2": TELECOM,
+    "di-dbe-3": SUPPLY_CHAIN,
+    "di-koz-4": FUNNEL,
 }
 
 
@@ -585,7 +659,15 @@ def check():
         stated = {float(n.replace(",", ""))
                   for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
         figs = case["figures"]
-        if len(figs) < 2:
+        # A caselet is owed the two cuts a paper sets -- UNLESS its data is a
+        # flow. A flow has one reading: impressions down to revenue. There is no
+        # second cut to take, and a second exhibit would draw the same thing
+        # twice.
+        is_flow = all(f["kind"] == "flow-steps" for f in figs)
+        if is_flow and len(figs) != 1:
+            bad.append(f"{head}: a flow has one reading, but {len(figs)} exhibits "
+                       f"are set for it")
+        elif not is_flow and len(figs) < 2:
             bad.append(f"{head}: one exhibit is a table, not the two cuts a paper sets")
         # The data leaves the passage ONLY for the lines recorded as dropped: a
         # caselet that draws its table and also prints its rows is one exhibit
@@ -603,7 +685,7 @@ def check():
         cuts = []
         for f in figs:
             kind, spec = f["kind"], f["spec"]
-            if kind not in ("data-table", "pie-chart", "bar-chart"):
+            if kind not in ("data-table", "pie-chart", "bar-chart", "flow-steps"):
                 bad.append(f"{head}: {kind} is not a data exhibit")
             if not spec.get("alt"):
                 bad.append(f"{head}: the {kind} has no description for a screen reader")
@@ -625,6 +707,21 @@ def check():
                 if not spec.get("rows"):
                     bad.append(f"{head}: the bars keep no rows for a screen reader")
                 cuts.append(tuple(cats))
+            elif kind == "flow-steps":
+                steps = spec.get("steps") or []
+                if len(steps) < 2:
+                    bad.append(f"{head}: a flow of one step is not a flow")
+                # A step must carry a figure: a value it states or a rate to
+                # apply. A step with neither draws an em dash and says nothing.
+                for k, st in enumerate(steps):
+                    if st.get("value") is None and st.get("rate") is None:
+                        bad.append(f"{head}: flow step {k + 1} carries no figure")
+                # A rate step applies to the step above it, so the first step
+                # cannot be one.
+                if steps and steps[0].get("value") is None:
+                    bad.append(f"{head}: the flow starts on a rate, which has "
+                               f"nothing to apply to")
+                cuts.append(tuple(st.get("label") for st in steps))
             else:
                 cuts.append(tuple(spec.get("columns") or []))
                 if any(len(r) != len(spec["columns"]) for r in spec["rows"]):

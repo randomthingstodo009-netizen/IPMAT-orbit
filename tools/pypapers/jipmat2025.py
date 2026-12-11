@@ -483,16 +483,22 @@ LR = [
                      "on four figures that are not described anywhere in this "
                      "source. It is here because it was asked, and it earns "
                      "nothing."),
-    dict(id="jip25-lr-07", topic="Dices & Cubes", void=True,
+    # The four views are transcribed from the paper's own figure and drawn by
+    # `src/figures.js` as `dice-views`, so the question is scored. What makes it
+    # answerable is that each view shows three faces meeting at a corner, and a
+    # face meeting 3 at a corner is adjacent to it -- so every number that
+    # appears beside 3 in any view is ruled out, and whatever is left is
+    # opposite.
+    dict(id="jip25-lr-07", topic="Dices & Cubes",
          prompt="If four different positions of a dice are shown below, then "
-                "what number is opposite 3?\n(The four positions are printed as "
-                "pictures, and this source does not describe them. Shown for "
-                "completeness and not scored.)",
+                "what number is opposite 3?",
          options=["6", "4", "3", "2"], answer=1,
-         explanation="The key is 4, which needs the four faces visible in the "
-                     "four views. Those views are not described here, so the "
-                     "question cannot be answered from what survives, and it "
-                     "earns nothing."),
+         explanation="Each view shows three faces meeting at one corner, so the "
+                     "two faces drawn beside the top one are both adjacent to "
+                     "it. In the four views: 3 shares a corner with 2 and 6; "
+                     "with 5 and 1; with 6 and 1; and with 5 and 1 again. So 1, "
+                     "2, 5 and 6 all touch 3, leaving only 4. The face opposite "
+                     "3 is 4."),
     dict(id="jip25-lr-08", topic="Logical Sequence",
          prompt="Match the LIST-I with LIST-II\n"
                 "LIST-I (Series): A. GJ, KM, NQ, RT, ? ; B. AI, BJ, CK, ? ; "
@@ -680,20 +686,25 @@ LR = [
                      "letters are o, i and a, so the order inside is Savage, "
                      "Saviour, Savour. Overall: Sausage, Savage, Saviour, "
                      "Savour."),
-    dict(id="jip25-lr-24", topic="Venn Diagram", void=True,
+    # The numbered diagram is transcribed from the paper's drawing and drawn by
+    # `src/figures.js` as `region-diagram`, so this question is scored. The
+    # transcription records which outlines enclose which number, and
+    # tools/verify_figures.py reads that membership back to get 10.
+    dict(id="jip25-lr-24", topic="Venn Diagram",
          prompt="In the given diagram, the circle represents businessmen, the "
                 "square represents dancers, the triangle represents musicians "
                 "and the rectangle represents Indians.\n"
                 "Who among the following is neither a dancer nor a musician but "
-                "is a businessman and not an Indian?\n(The diagram is a picture "
-                "with a number in each region, and this source does not describe "
-                "it. Shown for completeness and not scored.)",
+                "is a businessman and not an Indian?",
          options=["8", "11", "1", "10"], answer=3,
-         explanation="The key is 10, but which number sits in the region that is "
-                     "inside the circle and outside the square, triangle and "
-                     "rectangle depends on the picture, which is not described "
-                     "here. It is here because it was asked, and it earns "
-                     "nothing."),
+         explanation="Take the question one condition at a time. \"Neither a "
+                     "dancer nor a musician\" puts us outside the square and "
+                     "outside the triangle. \"A businessman\" puts us inside the "
+                     "circle. \"Not an Indian\" puts us outside the rectangle. "
+                     "So the region wanted is in the circle and in no other "
+                     "outline: that is the part of the circle lying clear of the "
+                     "triangle, the square and the rectangle, and the diagram "
+                     "numbers it 10."),
     dict(id="jip25-lr-25", topic="Clocks & Calendar",
          prompt="A watch is 1 minute slow at 1 p.m. on Tuesday and 2 minutes fast "
                 "at 1 p.m. on Thursday. When did it show the correct time?",

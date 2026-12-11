@@ -443,16 +443,19 @@ LR = [
                      "eight cubes are uncoloured, not sixteen — and C is right, "
                      "because the two opposite faces of the big cube never meet, "
                      "so no small cube can carry both. B, C and D hold."),
-    dict(id="jip26-lr-09", topic="Dices & Cubes", void=True,
+    # The three views are transcribed from the paper's own figure and drawn by
+    # `src/figures.js` as `dice-views`, so the question is scored.
+    dict(id="jip26-lr-09", topic="Dices & Cubes",
          prompt="Three different positions of the same dice are given. The number "
-                "opposite to the number 2 is\n(The three positions are printed as "
-                "pictures and this source does not describe them. Shown for "
-                "completeness and not scored.)",
+                "opposite to the number 2 is",
          options=["6", "5", "3", "1"], answer=0,
-         explanation="The key is 6, which needs the faces visible in the three "
-                     "views. Those views are not described here, so the question "
-                     "cannot be answered from what survives, and it earns "
-                     "nothing."),
+         explanation="In each view the two faces drawn below the top one meet it "
+                     "at a corner, so all three faces shown touch each other. "
+                     "Read the faces that touch 6: in the first view 6 sits beside "
+                     "1 and 4, and in the second view 6 sits beside 3 and 5. So 6 "
+                     "touches 1, 4, 3 and 5 -- four of the five other faces -- and "
+                     "the only face left for it is 2. The face opposite 6 is "
+                     "therefore 2, and the face opposite 2 is 6."),
     dict(id="jip26-lr-10", topic="Puzzles",
          prompt="Six students A, B, C, D, E and F are sitting in a playground. A "
                 "and B are from Nehru hostel while the rest belong to Azad "
@@ -574,19 +577,20 @@ LR = [
                      "P, O, N, M, so next is L. Second letters rise by two: M, O, "
                      "Q, S, so next is U. Third letters fall by one: T, S, R, Q, "
                      "so next is P. The term is LUP."),
-    dict(id="jip26-lr-20", topic="Venn Diagram", void=True,
+    # The numbered diagram is transcribed from the paper's drawing and drawn by
+    # `src/figures.js` as `region-diagram`, so this question is scored.
+    dict(id="jip26-lr-20", topic="Venn Diagram",
          prompt="In the following figure, the circle represents sports persons, "
                 "the square represents unmarried persons, the triangle "
                 "represents women and the rectangle represents educated "
                 "persons.\nThe number which represents unmarried educated sports "
-                "women is\n(The diagram is a picture with a number in each "
-                "region, and this source does not describe it. Shown for "
-                "completeness and not scored.)",
+                "women is",
          options=["8", "11", "10", "9"], answer=1,
-         explanation="The key is 11, but which number sits in the region inside "
-                     "all four shapes depends on the picture, which is not "
-                     "described here. It is here because it was asked, and it "
-                     "earns nothing."),
+         explanation="Each word is one condition. \"Sports women\": inside the "
+                     "circle and inside the triangle. \"Unmarried\": inside the "
+                     "square. \"Educated\": inside the rectangle. All four "
+                     "together means the region common to every outline, and in "
+                     "the diagram that region is numbered 11."),
     dict(id="jip26-lr-21", topic="Analogy",
          prompt="Which of the following statements are correct?\n"
                 "A. Needle is related to thread in the same way as pen is "
