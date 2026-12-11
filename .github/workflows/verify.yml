@@ -469,13 +469,21 @@ jobs:
       # 25-question papers each. Every calendar and clock key is re-derived from
       # `datetime` and a brute-force minute scan rather than from the generator
       # that produced it; every seating key is re-derived by sweeping all
-      # permutations. The probe then boots the built page and asserts the six
-      # papers are on Practice -> LRDI and can be started.
+      # permutations; blood relations and directions are re-derived from the
+      # printed passage and the printed walk. The probe then boots the built page
+      # and asserts all ten papers are on Practice -> LRDI, that every topic area
+      # opens its two cards, and that a card reaches a real paper.
       - name: LRDI topic key verification (clock and calendar)
         run: python3 tools/lrdi_topics/verify_cal.py
 
       - name: LRDI topic key verification (seating arrangements)
         run: python3 tools/lrdi_topics/verify_arrange.py
+
+      - name: LRDI topic key verification (blood relations and directions)
+        run: python3 tools/lrdi_topics/verify_rel.py
+
+      - name: LRDI topic item shape (options, vocabulary, no placeholders)
+        run: python3 tools/lrdi_topics/rel_sets.py
 
       - name: LRDI topic sets probe
         run: node tools/lrdi_topics/lrdi_probe.js

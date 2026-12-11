@@ -25,7 +25,8 @@ const win = dom.window;
 win.HTMLDialogElement.prototype.showModal = function () {};
 win.HTMLDialogElement.prototype.close = function () {};
 
-const EXPECTED_TOPICS = ['Calendar', 'Clock', 'Arrangement'];
+const EXPECTED_TOPICS = ['Calendar', 'Clock', 'Arrangement', 'Blood Relations',
+  'Directions'];
 
 setTimeout(() => {
   const D = win.ORBIT_MOCK_DATA;
@@ -55,10 +56,11 @@ setTimeout(() => {
   // a mistake once already: the repo already held an "Arrangements & ranking"
   // shelf from an earlier session, and a regex on the shelf name audited that
   // one instead of the papers under test.
-  const myIds = ['cal-01', 'cal-02', 'clk-01', 'clk-02', 'arr-01', 'arr-02'];
+  const myIds = ['cal-01', 'cal-02', 'clk-01', 'clk-02', 'arr-01', 'arr-02',
+    'blr-01', 'blr-02', 'dir-01', 'dir-02'];
   const mine = [];
   groups.forEach(g => (g.items || []).forEach(it => { if (myIds.indexOf(it.id) >= 0) mine.push(it); }));
-  ok('all six topic papers are on the LRDI practice shelves', mine.length === myIds.length,
+  ok('all ten topic papers are on the LRDI practice shelves', mine.length === myIds.length,
      { found: mine.map(x => x.id), shelves: names });
   myIds.forEach(id => {
     const it = mine.find(x => x.id === id);
@@ -66,11 +68,10 @@ setTimeout(() => {
     if (!it) return;
     ok('paper ' + id + ' has 25 questions', it.questionCount === 25, it.questionCount);
     ok('paper ' + id + ' is tagged to a topic',
-       ['Calendar', 'Clock', 'Arrangement'].indexOf(it.subtopicGroup) >= 0,
-       it.subtopicGroup);
+       EXPECTED_TOPICS.indexOf(it.subtopicGroup) >= 0, it.subtopicGroup);
   });
   // Two papers per topic, and each topic on its own shelf.
-  ['Calendar', 'Clock', 'Arrangement'].forEach(topic => {
+  EXPECTED_TOPICS.forEach(topic => {
     const papers = mine.filter(x => x.subtopicGroup === topic);
     ok('two ' + topic + ' papers', papers.length === 2, papers.map(x => x.id));
     const shelves = new Set();
@@ -82,7 +83,7 @@ setTimeout(() => {
 
   // ---- every paper is well formed and every question it names exists ----
   const shelfItems = mine;
-  ok('six topic papers audited', shelfItems.length === 6, shelfItems.length);
+  ok('ten topic papers audited', shelfItems.length === 10, shelfItems.length);
 
   let badShape = [], missing = [], dupWithin = [], badBlocks = [];
   shelfItems.forEach(item => {
@@ -180,29 +181,95 @@ setTimeout(() => {
     .dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
   const areaText = [...d.querySelectorAll('.mx-area-tile, [data-area]')]
     .map(e => e.textContent.trim());
-  ['Calendar', 'Clock', 'Seating Arrangement'].forEach(t => {
+  ['Calendar', 'Clock', 'Seating Arrangement', 'Blood Relations', 'Directions']
+    .forEach(t => {
     ok('Practice -> LRDI lists a ' + t + ' area',
        areaText.some(x => new RegExp(t, 'i').test(x)), areaText.slice(0, 12));
   });
 
-  // ---- route 2: open the Calendar area and reach a paper ----
-  try {
-    const tile = [...d.querySelectorAll('.mx-area-tile')]
-      .find(e => /^Calendar/.test(e.textContent.trim()));
-    ok('the Calendar area tile is clickable', !!tile,
-       [...d.querySelectorAll('.mx-area-tile')].map(e => e.textContent.slice(0, 20)));
-    if (tile) {
-      tile.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  // ---- route 2: open each topic area and reach one of its papers ----
+  // The earlier version only opened the Calendar area. That proved the shelf
+  // existed but not that a student could get into the newer ones, so every topic
+  // now has to render its two paper cards, offer Start paper, open the
+  // instruction page, and actually begin the paper.
+  const AREA = {
+    'Calendar': /^Calendar/,
+    'Clock': /^Clock/,
+    'Seating Arrangement': /^Seating Arrangement/,
+    'Blood Relations': /^Blood Relations/,
+    'Directions': /^Directions/
+  };
+  const click = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+
+  // Back to the top of the LRDI catalogue before each topic: the dialog keeps
+  // whichever page it was last showing, so "the tile is missing" would mean
+  // "we were still inside the previous topic".
+  function resetCatalogue() {
+    d.querySelector('[data-mode=practice][data-subject=LRDI]')
+      .dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
+  }
+
+  Object.keys(AREA).forEach(topic => {
+    try {
+      resetCatalogue();
+      const tiles = [...d.querySelectorAll('.mx-area-tile')];
+      const tile = tiles.find(e => AREA[topic].test(e.textContent.trim()));
+      ok('the ' + topic + ' area tile is clickable', !!tile,
+         tiles.map(e => e.textContent.trim().slice(0, 22)));
+      if (!tile) return;
+      click(tile);
+
       const cards = [...d.querySelectorAll('.mx-card')]
-        .filter(c => /Calendar 0/.test(c.textContent));
-      ok('the Calendar area lists both papers', cards.length === 2, cards.length);
+        .filter(c => c.textContent.indexOf(topic) >= 0);
+      ok('the ' + topic + ' area lists both papers', cards.length === 2,
+         cards.map(c => c.textContent.trim().slice(0, 40)));
       const start = cards.length && [...cards[0].querySelectorAll('button')]
         .find(b => /Start paper/i.test(b.textContent));
-      ok('a Calendar paper offers Start paper', !!start);
+      ok('a ' + topic + ' paper offers Start paper', !!start,
+         cards.length ? cards[0].textContent.trim().slice(0, 60) : null);
+      if (!start) return;
+
+      const title = (cards[0].querySelector('.mx-pc-title') || {}).textContent
+        || cards[0].textContent.trim().slice(0, 40);
+      click(start);
+
+      // A guest is stopped at the sign-in gate by design, and that gate names the
+      // paper they reached for. Either outcome proves the card is wired to a real
+      // paper; an unnamed dialog would prove only that *something* opened, which
+      // is exactly the failure that made a dead card look alive before.
+      const auth = d.querySelector('#auth-dialog');
+      const authTitle = (d.querySelector('#auth-title') || {}).textContent || '';
+      const authShown = auth && (auth.open || /Sign in|sign in/i.test(authTitle));
+      const modal = d.querySelector('#mock-dialog');
+      const modalText = (modal || d.body).textContent || '';
+      const instructions = /INSTRUCTIONS/i.test(modalText) && /Max marks/i.test(modalText);
+
+      if (authShown) {
+        console.log('    [gate] ' + topic + ' -> ' + authTitle);
+        ok('a ' + topic + ' paper reaches the sign-in gate, naming the paper',
+           authTitle.indexOf(title.slice(0, 25)) >= 0, { authTitle, title });
+        return;
+      }
+      ok('a ' + topic + ' paper opens its instructions', instructions,
+         modalText.slice(0, 90));
+      if (!instructions) return;
+
+      // The instruction page gates Begin test behind the checkbox.
+      const cb = d.querySelector('#mx-agree');
+      ok('a ' + topic + ' paper asks the candidate to confirm the rules', !!cb);
+      if (cb) { cb.checked = true; cb.dispatchEvent(new win.Event('change', { bubbles: true })); }
+      const begin = [...(modal || d).querySelectorAll('button')]
+        .find(b => /Begin test/i.test(b.textContent));
+      ok('a ' + topic + ' paper enables Begin test', !!begin && !begin.disabled);
+      if (!begin || begin.disabled) return;
+      click(begin);
+      const after = (modal || d.body).textContent || '';
+      ok('a ' + topic + ' paper starts into the exam',
+         /Question\s*1\b|Save & Next|Mark for Review/i.test(after), after.slice(0, 90));
+    } catch (e) {
+      ok('the ' + topic + ' area renders', false, e.message);
     }
-  } catch (e) {
-    ok('the Calendar area renders', false, e.message);
-  }
+  });
 
   report();
 

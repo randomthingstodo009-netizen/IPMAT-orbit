@@ -3354,6 +3354,2406 @@
   ],
   "passage": "Directions for questions 23 to 25: Study the information given below and answer the questions that follow.\n\nStandalone items: each carries its own question.\n\n1. Pallavi scored higher than Neel.\n2. Neel scored higher than Ojas.\n3. Rohan was ranked immediately above Sana.",
   "block": 5
+ },
+ "blr-01-q01": {
+  "id": "blr-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Priya related to Mohan?",
+  "answerText": "niece",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Priya, and 1 generation up from Mohan. So Priya is the niece of Mohan.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "sister",
+   "son",
+   "father"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q02": {
+  "id": "blr-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Amit related to Priya?",
+  "answerText": "cousin",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Amit, and 2 generations up from Priya. So Amit is a cousin of Priya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "cousin",
+   "nephew",
+   "aunt"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q03": {
+  "id": "blr-01-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Amit related to Gita?",
+  "answerText": "nephew",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Amit, and 1 generation up from Gita. So Amit is the nephew of Gita.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "brother",
+   "sister",
+   "nephew"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q04": {
+  "id": "blr-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Gita related to Amit?",
+  "answerText": "aunt",
+  "explanation": "The nearest common ancestor is Ram: 1 generation up from Gita, and 2 generations up from Amit. So Gita is the aunt of Amit.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "brother",
+   "sister",
+   "aunt"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q05": {
+  "id": "blr-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Ram related to Kavya?",
+  "answerText": "grandfather",
+  "explanation": "Ram is 2 generations above Kavya. So Ram is the grandfather of Kavya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "nephew",
+   "niece",
+   "grandfather"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q06": {
+  "id": "blr-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Kavya related to Gita?",
+  "answerText": "niece",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Kavya, and 1 generation up from Gita. So Kavya is the niece of Gita.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "father",
+   "mother",
+   "niece",
+   "son"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q07": {
+  "id": "blr-01-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Mohan related to Ravi?",
+  "answerText": "brother",
+  "explanation": "The nearest common ancestor is Ram: 1 generation up from Mohan, and 1 generation up from Ravi. So Mohan is the brother of Ravi.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "cousin",
+   "uncle",
+   "aunt",
+   "brother"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q08": {
+  "id": "blr-01-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Priya related to Ram?",
+  "answerText": "granddaughter",
+  "explanation": "Priya is 2 generations below Ram. So Priya is the granddaughter of Ram.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "granddaughter",
+   "daughter",
+   "niece",
+   "cousin"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q09": {
+  "id": "blr-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Sita related to Amit?",
+  "answerText": "grandmother",
+  "explanation": "Sita is 2 generations above Amit. So Sita is the grandmother of Amit.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "uncle",
+   "nephew",
+   "niece",
+   "grandmother"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q10": {
+  "id": "blr-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Ravi related to Kavya?",
+  "answerText": "uncle",
+  "explanation": "The nearest common ancestor is Ram: 1 generation up from Ravi, and 2 generations up from Kavya. So Ravi is the uncle of Kavya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "cousin",
+   "father",
+   "uncle"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-01-q11": {
+  "id": "blr-01-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Manav related to Jaya?",
+  "answerText": "nephew",
+  "explanation": "The nearest common ancestor is Uma: 2 generations up from Manav, and 1 generation up from Jaya. So Manav is the nephew of Jaya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "nephew",
+   "father",
+   "mother",
+   "niece"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q12": {
+  "id": "blr-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Nisha related to Harish?",
+  "answerText": "granddaughter",
+  "explanation": "Nisha is 2 generations below Harish. So Nisha is the granddaughter of Harish.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "cousin",
+   "uncle",
+   "granddaughter"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q13": {
+  "id": "blr-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Jaya related to Nisha?",
+  "answerText": "aunt",
+  "explanation": "The nearest common ancestor is Uma: 1 generation up from Jaya, and 2 generations up from Nisha. So Jaya is the aunt of Nisha.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "father",
+   "uncle",
+   "aunt",
+   "daughter"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q14": {
+  "id": "blr-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Uma related to Nisha?",
+  "answerText": "grandmother",
+  "explanation": "Uma is 2 generations above Nisha. So Uma is the grandmother of Nisha.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "daughter",
+   "father",
+   "grandfather",
+   "grandmother"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q15": {
+  "id": "blr-01-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Ishan related to Jaya?",
+  "answerText": "brother",
+  "explanation": "The nearest common ancestor is Uma: 1 generation up from Ishan, and 1 generation up from Jaya. So Ishan is the brother of Jaya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "mother",
+   "sister",
+   "brother",
+   "father"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q16": {
+  "id": "blr-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Manav related to Nisha?",
+  "answerText": "brother",
+  "explanation": "The nearest common ancestor is Ishan: 1 generation up from Manav, and 1 generation up from Nisha. So Manav is the brother of Nisha.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "sister",
+   "brother",
+   "father",
+   "mother"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q17": {
+  "id": "blr-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Nisha related to Jaya?",
+  "answerText": "niece",
+  "explanation": "The nearest common ancestor is Uma: 2 generations up from Nisha, and 1 generation up from Jaya. So Nisha is the niece of Jaya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "nephew",
+   "niece",
+   "father",
+   "mother"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q18": {
+  "id": "blr-01-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Harish related to Manav?",
+  "answerText": "grandfather",
+  "explanation": "Harish is 2 generations above Manav. So Harish is the grandfather of Manav.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "uncle",
+   "cousin",
+   "aunt",
+   "grandfather"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q19": {
+  "id": "blr-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Manav related to Harish?",
+  "answerText": "grandson",
+  "explanation": "Manav is 2 generations below Harish. So Manav is the grandson of Harish.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "cousin",
+   "uncle",
+   "grandson",
+   "nephew"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q20": {
+  "id": "blr-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Pooja related to Omkar?",
+  "answerText": "daughter",
+  "explanation": "Pooja is 1 generation below Omkar. So Pooja is the daughter of Omkar.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "daughter",
+   "mother",
+   "son"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-01-q21": {
+  "id": "blr-01-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Hem related to Bhim?",
+  "answerText": "great-grandson",
+  "explanation": "Hem is 3 generations below Bhim. So Hem is the great-grandson of Bhim.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "great-grandson",
+   "cousin",
+   "uncle"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-01-q22": {
+  "id": "blr-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Eela related to Hem?",
+  "answerText": "grandmother",
+  "explanation": "Eela is 2 generations above Hem. So Eela is the grandmother of Hem.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "daughter",
+   "father",
+   "grandmother",
+   "son"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-01-q23": {
+  "id": "blr-01-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Gauri related to Hem?",
+  "answerText": "mother",
+  "explanation": "Gauri is 1 generation above Hem. So Gauri is the mother of Hem.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "mother",
+   "nephew",
+   "niece",
+   "brother"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-01-q24": {
+  "id": "blr-01-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Hem related to Dev?",
+  "answerText": "grandson",
+  "explanation": "Hem is 2 generations below Dev. So Hem is the grandson of Dev.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "niece",
+   "brother",
+   "grandson"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-01-q25": {
+  "id": "blr-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Farid related to Hem?",
+  "answerText": "father",
+  "explanation": "Farid is 1 generation above Hem. So Farid is the father of Hem.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "mother",
+   "father",
+   "son",
+   "daughter"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-02-q01": {
+  "id": "blr-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Mohan related to Priya?",
+  "answerText": "uncle",
+  "explanation": "The nearest common ancestor is Ram: 1 generation up from Mohan, and 2 generations up from Priya. So Mohan is the uncle of Priya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "son",
+   "daughter",
+   "uncle",
+   "sister"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q02": {
+  "id": "blr-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Priya related to Amit?",
+  "answerText": "cousin",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Priya, and 2 generations up from Amit. So Priya is a cousin of Amit.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "niece",
+   "cousin",
+   "nephew"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q03": {
+  "id": "blr-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Kavya related to Priya?",
+  "answerText": "cousin",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Kavya, and 2 generations up from Priya. So Kavya is a cousin of Priya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "cousin",
+   "sister",
+   "son",
+   "daughter"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q04": {
+  "id": "blr-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Ravi related to Amit?",
+  "answerText": "uncle",
+  "explanation": "The nearest common ancestor is Ram: 1 generation up from Ravi, and 2 generations up from Amit. So Ravi is the uncle of Amit.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "son",
+   "daughter",
+   "mother",
+   "uncle"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q05": {
+  "id": "blr-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Amit related to Ravi?",
+  "answerText": "nephew",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Amit, and 1 generation up from Ravi. So Amit is the nephew of Ravi.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "daughter",
+   "father",
+   "mother",
+   "nephew"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q06": {
+  "id": "blr-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Gita related to Priya?",
+  "answerText": "aunt",
+  "explanation": "The nearest common ancestor is Ram: 1 generation up from Gita, and 2 generations up from Priya. So Gita is the aunt of Priya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "sister",
+   "son",
+   "daughter"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q07": {
+  "id": "blr-02-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Priya related to Gita?",
+  "answerText": "niece",
+  "explanation": "The nearest common ancestor is Ram: 2 generations up from Priya, and 1 generation up from Gita. So Priya is the niece of Gita.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "sister",
+   "son",
+   "father",
+   "niece"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q08": {
+  "id": "blr-02-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Mohan related to Amit?",
+  "answerText": "father",
+  "explanation": "Mohan is 1 generation above Amit. So Mohan is the father of Amit.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "cousin",
+   "aunt",
+   "nephew",
+   "father"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q09": {
+  "id": "blr-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Kavya related to Amit?",
+  "answerText": "sister",
+  "explanation": "The nearest common ancestor is Mohan: 1 generation up from Kavya, and 1 generation up from Amit. So Kavya is the sister of Amit.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "sister",
+   "uncle",
+   "nephew"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q10": {
+  "id": "blr-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Amit related to Kavya?",
+  "answerText": "brother",
+  "explanation": "The nearest common ancestor is Mohan: 1 generation up from Amit, and 1 generation up from Kavya. So Amit is the brother of Kavya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "brother",
+   "aunt",
+   "nephew",
+   "niece"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.\n\nRam and Sita are married and have three children: Mohan, Ravi and Gita. Mohan is married to Neha and they have two children, Amit and Kavya. Ravi is married to Asha and they have one daughter, Priya. Gita is unmarried.",
+  "block": 1
+ },
+ "blr-02-q11": {
+  "id": "blr-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Nisha related to Manav?",
+  "answerText": "sister",
+  "explanation": "The nearest common ancestor is Ishan: 1 generation up from Nisha, and 1 generation up from Manav. So Nisha is the sister of Manav.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "mother",
+   "brother",
+   "sister",
+   "father"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q12": {
+  "id": "blr-02-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Lata related to Manav?",
+  "answerText": "mother",
+  "explanation": "Lata is 1 generation above Manav. So Lata is the mother of Manav.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "nephew",
+   "niece",
+   "brother",
+   "mother"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q13": {
+  "id": "blr-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Ishan related to Nisha?",
+  "answerText": "father",
+  "explanation": "Ishan is 1 generation above Nisha. So Ishan is the father of Nisha.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "father",
+   "sister",
+   "son",
+   "daughter"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q14": {
+  "id": "blr-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Uma related to Manav?",
+  "answerText": "grandmother",
+  "explanation": "Uma is 2 generations above Manav. So Uma is the grandmother of Manav.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "father",
+   "grandfather",
+   "grandmother",
+   "daughter"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q15": {
+  "id": "blr-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Manav related to Uma?",
+  "answerText": "grandson",
+  "explanation": "Manav is 2 generations below Uma. So Manav is the grandson of Uma.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "grandson",
+   "father",
+   "mother",
+   "granddaughter"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q16": {
+  "id": "blr-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Nisha related to Uma?",
+  "answerText": "granddaughter",
+  "explanation": "Nisha is 2 generations below Uma. So Nisha is the granddaughter of Uma.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "grandson",
+   "granddaughter",
+   "father",
+   "mother"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q17": {
+  "id": "blr-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Harish related to Jaya?",
+  "answerText": "father",
+  "explanation": "Harish is 1 generation above Jaya. So Harish is the father of Jaya.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "father",
+   "niece",
+   "brother",
+   "sister"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q18": {
+  "id": "blr-02-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Jaya related to Ishan?",
+  "answerText": "sister",
+  "explanation": "The nearest common ancestor is Uma: 1 generation up from Jaya, and 1 generation up from Ishan. So Jaya is the sister of Ishan.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "father",
+   "mother",
+   "brother",
+   "sister"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q19": {
+  "id": "blr-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Omkar related to Pooja?",
+  "answerText": "father",
+  "explanation": "Omkar is 1 generation above Pooja. So Omkar is the father of Pooja.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "mother",
+   "uncle",
+   "father",
+   "daughter"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q20": {
+  "id": "blr-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Manav related to Ishan?",
+  "answerText": "son",
+  "explanation": "Manav is 1 generation below Ishan. So Manav is the son of Ishan.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "sister",
+   "father",
+   "mother",
+   "son"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.\n\nHarish and Uma are married and have two children, Ishan and Jaya. Ishan is married to Lata and they have a son Manav and a daughter Nisha. Jaya is unmarried. Omkar is the father of Pooja, whose mother is Rekha; neither Omkar nor Pooja is related to the others.",
+  "block": 2
+ },
+ "blr-02-q21": {
+  "id": "blr-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Champa related to Hem?",
+  "answerText": "great-grandmother",
+  "explanation": "Champa is 3 generations above Hem. So Champa is the great-grandmother of Hem.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "daughter",
+   "father",
+   "great-grandmother",
+   "son"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-02-q22": {
+  "id": "blr-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Dev related to Hem?",
+  "answerText": "grandfather",
+  "explanation": "Dev is 2 generations above Hem. So Dev is the grandfather of Hem.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "niece",
+   "brother",
+   "grandfather",
+   "nephew"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-02-q23": {
+  "id": "blr-02-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Hem related to Champa?",
+  "answerText": "great-grandson",
+  "explanation": "Hem is 3 generations below Champa. So Hem is the great-grandson of Champa.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "great-grandson",
+   "daughter",
+   "father",
+   "mother"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-02-q24": {
+  "id": "blr-02-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Farid related to Bhim?",
+  "answerText": "grandson",
+  "explanation": "Farid is 2 generations below Bhim. So Farid is the grandson of Bhim.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "brother",
+   "sister",
+   "grandson",
+   "niece"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "blr-02-q25": {
+  "id": "blr-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Blood Relations",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "How is Bhim related to Hem?",
+  "answerText": "great-grandfather",
+  "explanation": "Bhim is 3 generations above Hem. So Bhim is the great-grandfather of Hem.",
+  "shortcut": "Walk up to the nearest common ancestor, then count the steps down. The gender of the person asked about decides the word.",
+  "trap": "Counting the generations on one side only. A cousin needs two steps up and two down, an uncle one up and one down.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "aunt",
+   "great-grandfather",
+   "cousin",
+   "uncle"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.\n\nBhim and Champa have one son, Dev, who is married to Eela. Dev and Eela have one son, Farid, who is married to Gauri. Farid and Gauri have one son, Hem.",
+  "block": 3
+ },
+ "dir-01-q01": {
+  "id": "dir-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 3 km, then turns right, walks 6 km, then turns left, walks 5 km. In which direction is the person now from the starting point?",
+  "answerText": "North-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (6, 8), which is 6 east and 8 north of the start. That puts the finishing point North-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-West",
+   "South-East",
+   "South",
+   "North-East"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q02": {
+  "id": "dir-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 4 km, then turns left, walks 8 km, then turns right, walks 3 km. In which direction is the person now from the starting point?",
+  "answerText": "South-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (8, -7), which is 8 east and 7 south of the start. That puts the finishing point South-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-East",
+   "South-West",
+   "North-East",
+   "East"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q03": {
+  "id": "dir-01-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 5 km, then turns right, walks 12 km, then turns left, walks 4 km. In which direction is the person now from the starting point?",
+  "answerText": "South-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (9, -12), which is 9 east and 12 south of the start. That puts the finishing point South-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "South",
+   "South-East",
+   "South-West"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q04": {
+  "id": "dir-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 6 km, then turns left, walks 8 km, then turns right, walks 9 km. In which direction is the person now from the starting point?",
+  "answerText": "South-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-15, -8), which is 15 west and 8 south of the start. That puts the finishing point South-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-West",
+   "East",
+   "South-West",
+   "South-East"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q05": {
+  "id": "dir-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 7 km, then turns right, walks 3 km, then turns right, walks 6 km. In which direction is the person now from the starting point?",
+  "answerText": "North-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (3, 1), which is 3 east and 1 north of the start. That puts the finishing point North-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "North-West",
+   "South-East",
+   "West"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q06": {
+  "id": "dir-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 9 km, then turns left, walks 8 km, then turns right, walks 6 km. In which direction is the person now from the starting point?",
+  "answerText": "North-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (15, 8), which is 15 east and 8 north of the start. That puts the finishing point North-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-West",
+   "South-East",
+   "North",
+   "North-East"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q07": {
+  "id": "dir-01-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 12 km, then turns right, walks 5 km, then turns left, walks 9 km. In which direction is the person now from the starting point?",
+  "answerText": "South-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-5, -21), which is 5 west and 21 south of the start. That puts the finishing point South-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "South-West",
+   "South-East",
+   "North-West"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q08": {
+  "id": "dir-01-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 3 km, then turns right, walks 15 km, then turns left, walks 8 km. In which direction is the person now from the starting point?",
+  "answerText": "North-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-11, 15), which is 11 west and 15 north of the start. That puts the finishing point North-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-West",
+   "West",
+   "North-West",
+   "North-East"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-01-q09": {
+  "id": "dir-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 80 metres, then turns right, walks 80 metres, then turns left, walks 60 metres, then turns left, walks 80 metres. How far is the person from the starting point, and in which direction?",
+  "answerText": "140 metres, South",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, -140), which is 140 metres due South.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "140 metres, North",
+   "140 metres, North-West",
+   "140 metres, North-East",
+   "140 metres, South"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q10": {
+  "id": "dir-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns left, walks 5 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "9 km, East",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (9, 0), which is 9 km due East.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9 km, West",
+   "9 km, North-East",
+   "9 km, North",
+   "9 km, East"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q11": {
+  "id": "dir-01-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns left, walks 5 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "9 km, South",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, -9), which is 9 km due South.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9 km, East",
+   "9 km, North-East",
+   "9 km, South",
+   "9 km, North"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q12": {
+  "id": "dir-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns left, walks 5 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "9 km, West",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (-9, 0), which is 9 km due West.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9 km, North",
+   "9 km, West",
+   "9 km, East",
+   "9 km, South"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q13": {
+  "id": "dir-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns left, walks 5 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "9 km, North",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, 9), which is 9 km due North.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9 km, North-West",
+   "9 km, North-East",
+   "9 km, North",
+   "9 km, South"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q14": {
+  "id": "dir-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns right, walks 9 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "5 km, West",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (-5, 0), which is 5 km due West.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5 km, North",
+   "5 km, North-East",
+   "5 km, West",
+   "5 km, East"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q15": {
+  "id": "dir-01-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 3 km, then turns left, walks 4 km, then turns left, walks 3 km, then turns left, walks 9 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "5 km, South",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, -5), which is 5 km due South.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5 km, South-West",
+   "5 km, North-East",
+   "5 km, South",
+   "5 km, North"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-01-q16": {
+  "id": "dir-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 10 km, then turns left, walks 10 km, then turns left, walks 10 km. In which direction is the person facing at the end?",
+  "answerText": "South",
+  "explanation": "Only turns move the facing, never distances: this walk has 2 turns, which is a net half-turn. Starting from North, that leaves the person facing South.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North",
+   "North-West",
+   "North-East",
+   "South"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q17": {
+  "id": "dir-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 6 km, then turns right, walks 6 km, then turns right, walks 6 km. In which direction is the person facing at the end?",
+  "answerText": "West",
+  "explanation": "Only turns move the facing, never distances: this walk has 2 turns, which is a net half-turn. Starting from East, that leaves the person facing West.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "West",
+   "North",
+   "South",
+   "North-East"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q18": {
+  "id": "dir-01-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 5 km, then turns left, walks 5 km, then turns right, walks 5 km. In which direction is the person facing at the end?",
+  "answerText": "South",
+  "explanation": "Only turns move the facing, never distances: this walk has 2 turns, which is a net zero quarter-turns (the turns cancel). Starting from South, that leaves the person facing South.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North",
+   "South-East",
+   "North-East",
+   "South"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q19": {
+  "id": "dir-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 8 km, then turns right, walks 8 km, then turns right, walks 8 km, then turns right, walks 8 km. In which direction is the person facing at the end?",
+  "answerText": "South",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from West, that leaves the person facing South.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-West",
+   "North-East",
+   "South",
+   "North"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q20": {
+  "id": "dir-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 4 km, then turns left, walks 4 km, then turns left, walks 4 km, then turns left, walks 4 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the right. Starting from North, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "East",
+   "North",
+   "South"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q21": {
+  "id": "dir-01-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 7 km, then turns right, walks 7 km, then turns left, walks 7 km, then turns left, walks 7 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from South, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "East",
+   "North",
+   "South",
+   "North-East"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q22": {
+  "id": "dir-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 9 km, then turns left, walks 9 km, then turns left, walks 9 km, then turns right, walks 9 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from East, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "North",
+   "South",
+   "South-West"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q23": {
+  "id": "dir-01-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 3 km, then turns right, walks 3 km, then turns left, walks 3 km, then turns right, walks 3 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the right. Starting from West, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-East",
+   "North-East",
+   "North",
+   "South"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q24": {
+  "id": "dir-01-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 12 km, then turns right, walks 5 km, then turns left, walks 7 km, then turns right, walks 4 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the right. Starting from North, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "East",
+   "North",
+   "South",
+   "South-East"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-01-q25": {
+  "id": "dir-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 6 km, then turns left, walks 6 km, then turns right, walks 6 km, then turns left, walks 6 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from South, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North",
+   "South",
+   "South-East",
+   "East"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q01": {
+  "id": "dir-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 9 km, then turns right, walks 6 km, then turns left, walks 7 km. In which direction is the person now from the starting point?",
+  "answerText": "South-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-6, -16), which is 6 west and 16 south of the start. That puts the finishing point South-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-East",
+   "North-West",
+   "South",
+   "South-West"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q02": {
+  "id": "dir-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 6 km, then turns right, walks 9 km, then turns left, walks 4 km. In which direction is the person now from the starting point?",
+  "answerText": "South-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (10, -9), which is 10 east and 9 south of the start. That puts the finishing point South-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "East",
+   "South-East",
+   "South-West"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q03": {
+  "id": "dir-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 4 km, then turns left, walks 12 km, then turns right, walks 5 km. In which direction is the person now from the starting point?",
+  "answerText": "North-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-12, 9), which is 12 west and 9 north of the start. That puts the finishing point North-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-West",
+   "North-East",
+   "South-West",
+   "South"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q04": {
+  "id": "dir-02-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 5 km, then turns right, walks 15 km, then turns left, walks 12 km. In which direction is the person now from the starting point?",
+  "answerText": "North-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-17, 15), which is 17 west and 15 north of the start. That puts the finishing point North-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-West",
+   "West",
+   "North-West",
+   "North-East"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q05": {
+  "id": "dir-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 8 km, then turns left, walks 6 km, then turns right, walks 8 km. In which direction is the person now from the starting point?",
+  "answerText": "South-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (6, -16), which is 6 east and 16 south of the start. That puts the finishing point South-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-West",
+   "North-East",
+   "West",
+   "South-East"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q06": {
+  "id": "dir-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 12 km, then turns left, walks 7 km, then turns right, walks 3 km. In which direction is the person now from the starting point?",
+  "answerText": "North-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (15, 7), which is 15 east and 7 north of the start. That puts the finishing point North-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-West",
+   "North-East",
+   "North-West",
+   "South-East"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q07": {
+  "id": "dir-02-q07",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 6 km, then turns right, walks 10 km, then turns left, walks 8 km. In which direction is the person now from the starting point?",
+  "answerText": "North-East",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (10, 14), which is 10 east and 14 north of the start. That puts the finishing point North-East of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "East",
+   "North-East",
+   "North-West",
+   "South-East"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q08": {
+  "id": "dir-02-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 9 km, then turns left, walks 4 km, then turns right, walks 6 km. In which direction is the person now from the starting point?",
+  "answerText": "South-West",
+  "explanation": "Add the legs as vectors rather than measuring the path: the net displacement is (-15, -4), which is 15 west and 4 south of the start. That puts the finishing point South-West of the start.",
+  "shortcut": "Track one (east, north) pair. A right turn from north is east; from south it is west.",
+  "trap": "Adding the distances instead of the directions. Two 5 km legs in opposite directions cancel.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-West",
+   "South",
+   "South-West",
+   "South-East"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+  "block": 1
+ },
+ "dir-02-q09": {
+  "id": "dir-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns right, walks 9 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "5 km, East",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (5, 0), which is 5 km due East.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5 km, East",
+   "5 km, West",
+   "5 km, South-East",
+   "5 km, North"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q10": {
+  "id": "dir-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 3 km, then turns right, walks 4 km, then turns right, walks 3 km, then turns right, walks 9 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "5 km, South",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, -5), which is 5 km due South.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5 km, South",
+   "5 km, North",
+   "5 km, West",
+   "5 km, North-East"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q11": {
+  "id": "dir-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 3 km, then turns right, walks 4 km, then turns left, walks 5 km, then turns left, walks 4 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "8 km, North",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, 8), which is 8 km due North.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8 km, South",
+   "8 km, East",
+   "8 km, North-East",
+   "8 km, North"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q12": {
+  "id": "dir-02-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 3 km, then turns right, walks 4 km, then turns left, walks 5 km, then turns left, walks 4 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "8 km, South",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, -8), which is 8 km due South.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8 km, North-East",
+   "8 km, South",
+   "8 km, North",
+   "8 km, South-West"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q13": {
+  "id": "dir-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 3 km, then turns right, walks 4 km, then turns left, walks 5 km, then turns left, walks 4 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "8 km, East",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (8, 0), which is 8 km due East.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8 km, East",
+   "8 km, West",
+   "8 km, North-East",
+   "8 km, North"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q14": {
+  "id": "dir-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 3 km, then turns left, walks 4 km, then turns right, walks 5 km, then turns right, walks 4 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "8 km, West",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (-8, 0), which is 8 km due West.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8 km, East",
+   "8 km, North",
+   "8 km, North-East",
+   "8 km, West"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q15": {
+  "id": "dir-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 3 km, then turns left, walks 4 km, then turns right, walks 5 km, then turns right, walks 4 km. How far is the person from the starting point, and in which direction?",
+  "answerText": "8 km, North",
+  "explanation": "The legs cancel along one axis and add along the other: the net displacement is (0, 8), which is 8 km due North.",
+  "shortcut": "Watch for a pair of legs in opposite directions: once they cancel, only the remaining axis has to be measured.",
+  "trap": "Reporting the distance walked. Opposite legs cancel, so the distance from the start is smaller than the total walked.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8 km, South",
+   "8 km, South-East",
+   "8 km, North-East",
+   "8 km, North"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+  "block": 2
+ },
+ "dir-02-q16": {
+  "id": "dir-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 5 km, then turns left, walks 5 km, then turns left, walks 5 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 2 turns, which is a net half-turn. Starting from West, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South",
+   "North-West",
+   "East",
+   "North"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q17": {
+  "id": "dir-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 9 km, then turns right, walks 9 km, then turns right, walks 9 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 2 turns, which is a net half-turn. Starting from South, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South-West",
+   "North-East",
+   "North",
+   "South"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q18": {
+  "id": "dir-02-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 7 km, then turns left, walks 7 km, then turns right, walks 7 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 2 turns, which is a net zero quarter-turns (the turns cancel). Starting from North, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "East",
+   "North",
+   "South",
+   "North-East"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q19": {
+  "id": "dir-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 4 km, then turns right, walks 4 km, then turns right, walks 4 km, then turns right, walks 4 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from East, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "North",
+   "South",
+   "South-West"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q20": {
+  "id": "dir-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 6 km, then turns left, walks 6 km, then turns left, walks 6 km, then turns left, walks 6 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the right. Starting from West, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South",
+   "North-East",
+   "East",
+   "North"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q21": {
+  "id": "dir-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 8 km, then turns right, walks 8 km, then turns left, walks 8 km, then turns right, walks 8 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the right. Starting from North, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "East",
+   "North",
+   "South",
+   "South-East"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q22": {
+  "id": "dir-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing south and walks 10 km, then turns left, walks 10 km, then turns left, walks 10 km, then turns right, walks 10 km. In which direction is the person facing at the end?",
+  "answerText": "East",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from South, that leaves the person facing East.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North",
+   "South",
+   "West",
+   "East"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q23": {
+  "id": "dir-02-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing east and walks 3 km, then turns right, walks 3 km, then turns left, walks 3 km, then turns left, walks 3 km. In which direction is the person facing at the end?",
+  "answerText": "North",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from East, that leaves the person facing North.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "South",
+   "South-West",
+   "North-East",
+   "North"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q24": {
+  "id": "dir-02-q24",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing west and walks 11 km, then turns left, walks 6 km, then turns right, walks 5 km, then turns left, walks 4 km. In which direction is the person facing at the end?",
+  "answerText": "South",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from West, that leaves the person facing South.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North-East",
+   "East",
+   "South",
+   "North"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
+ },
+ "dir-02-q25": {
+  "id": "dir-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Directions",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A person starts facing north and walks 5 km, then turns right, walks 5 km, then turns right, walks 5 km, then turns right, walks 5 km. In which direction is the person facing at the end?",
+  "answerText": "West",
+  "explanation": "Only turns move the facing, never distances: this walk has 3 turns, which is a net quarter-turn to the left. Starting from North, that leaves the person facing West.",
+  "shortcut": "Only the number and side of the turns matter for facing; distances never do.",
+  "trap": "Following the path instead of the turns. Distances cannot change facing.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "North",
+   "South",
+   "North-West",
+   "West"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 25: walks asked for the final facing.",
+  "block": 3
  }
 };
 
@@ -3936,6 +6336,282 @@
   ],
   "questionCount": 25,
   "durationMin": 40
+ },
+ {
+  "id": "blr-01",
+  "title": "Blood Relations 01 \u2014 Cousins, Uncles and In-Laws",
+  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "note": "Two family passages plus a four-generation line. Every answer is walked out of the family tree, so \"uncle\" and \"nephew\" are never the wrong way round.",
+  "topic": "Blood Relations",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "the family of Ram and Sita",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "blr-01-q01",
+     "blr-01-q02",
+     "blr-01-q03",
+     "blr-01-q04",
+     "blr-01-q05",
+     "blr-01-q06",
+     "blr-01-q07",
+     "blr-01-q08",
+     "blr-01-q09",
+     "blr-01-q10"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "the family of Harish and Uma",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "blr-01-q11",
+     "blr-01-q12",
+     "blr-01-q13",
+     "blr-01-q14",
+     "blr-01-q15",
+     "blr-01-q16",
+     "blr-01-q17",
+     "blr-01-q18",
+     "blr-01-q19",
+     "blr-01-q20"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a family four generations deep",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "blr-01-q21",
+     "blr-01-q22",
+     "blr-01-q23",
+     "blr-01-q24",
+     "blr-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "blr-02",
+  "title": "Blood Relations 02 \u2014 Read From the Senior Generation",
+  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "note": "The same families asked from the other end: the senior relative first, and the links that pass through a marriage.",
+  "topic": "Blood Relations",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "the family of Ram and Sita",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 10: Study the information given below and answer the questions that follow.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "blr-02-q01",
+     "blr-02-q02",
+     "blr-02-q03",
+     "blr-02-q04",
+     "blr-02-q05",
+     "blr-02-q06",
+     "blr-02-q07",
+     "blr-02-q08",
+     "blr-02-q09",
+     "blr-02-q10"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "the family of Harish and Uma",
+    "qtype": "mixed",
+    "direction": "Directions for questions 11 to 20: Study the information given below and answer the questions that follow.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "blr-02-q11",
+     "blr-02-q12",
+     "blr-02-q13",
+     "blr-02-q14",
+     "blr-02-q15",
+     "blr-02-q16",
+     "blr-02-q17",
+     "blr-02-q18",
+     "blr-02-q19",
+     "blr-02-q20"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a family four generations deep",
+    "qtype": "mixed",
+    "direction": "Directions for questions 21 to 25: Study the information given below and answer the questions that follow.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "blr-02-q21",
+     "blr-02-q22",
+     "blr-02-q23",
+     "blr-02-q24",
+     "blr-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "dir-01",
+  "title": "Directions 01 \u2014 Three-Leg Walks, Distance and Facing",
+  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "note": "Eight three-leg walks answered by direction, seven four-leg walks answered by distance and direction, ten asked for the final facing. Every key is the vector sum of the legs.",
+  "topic": "Directions",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "a three-leg walk, asked for its direction",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+    "count": 8,
+    "durationMin": 16,
+    "questionIds": [
+     "dir-01-q01",
+     "dir-01-q02",
+     "dir-01-q03",
+     "dir-01-q04",
+     "dir-01-q05",
+     "dir-01-q06",
+     "dir-01-q07",
+     "dir-01-q08"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a four-leg walk, asked how far and which way",
+    "qtype": "mixed",
+    "direction": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+    "count": 7,
+    "durationMin": 14,
+    "questionIds": [
+     "dir-01-q09",
+     "dir-01-q10",
+     "dir-01-q11",
+     "dir-01-q12",
+     "dir-01-q13",
+     "dir-01-q14",
+     "dir-01-q15"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "walks asked for the final facing",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 25: walks asked for the final facing.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "dir-01-q16",
+     "dir-01-q17",
+     "dir-01-q18",
+     "dir-01-q19",
+     "dir-01-q20",
+     "dir-01-q21",
+     "dir-01-q22",
+     "dir-01-q23",
+     "dir-01-q24",
+     "dir-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "dir-02",
+  "title": "Directions 02 \u2014 Longer Walks and Reversals",
+  "subtitle": "3 blocks of seating | 25 questions | 40 minutes",
+  "note": "The same three shapes with longer legs and more reversals, so a walk that doubles back on itself has to be tracked rather than read off.",
+  "topic": "Directions",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "a three-leg walk, asked for its direction",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 8: a three-leg walk, asked for its direction.",
+    "count": 8,
+    "durationMin": 16,
+    "questionIds": [
+     "dir-02-q01",
+     "dir-02-q02",
+     "dir-02-q03",
+     "dir-02-q04",
+     "dir-02-q05",
+     "dir-02-q06",
+     "dir-02-q07",
+     "dir-02-q08"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "a four-leg walk, asked how far and which way",
+    "qtype": "mixed",
+    "direction": "Directions for questions 9 to 15: a four-leg walk, asked how far and which way.",
+    "count": 7,
+    "durationMin": 14,
+    "questionIds": [
+     "dir-02-q09",
+     "dir-02-q10",
+     "dir-02-q11",
+     "dir-02-q12",
+     "dir-02-q13",
+     "dir-02-q14",
+     "dir-02-q15"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "walks asked for the final facing",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 25: walks asked for the final facing.",
+    "count": 10,
+    "durationMin": 20,
+    "questionIds": [
+     "dir-02-q16",
+     "dir-02-q17",
+     "dir-02-q18",
+     "dir-02-q19",
+     "dir-02-q20",
+     "dir-02-q21",
+     "dir-02-q22",
+     "dir-02-q23",
+     "dir-02-q24",
+     "dir-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
  }
 ];
 
@@ -3970,14 +6646,18 @@
     return made;
   }
 
-  var shelfCalendar = shelfFor("Calendar \u2014 2 sets of 25", "Two 25-question calendar sets: weekday of a date, odd days, calendar repeats, the century rule, leap counts, and a birth date narrowed by two remembered windows. Every key computed from the Gregorian cycle.");
-  var shelfClock = shelfFor("Clock \u2014 2 sets of 25", "Two 25-question clock sets: angles between the hands, coincidence and right-angle times, degree sweeps back to a reading, mirror times, and watches that lose or gain uniformly.");
-  var shelfArrangement = shelfFor("Seating Arrangement \u2014 2 sets of 25", "Two 25-question arrangement sets: linear rows, circular tables facing the centre, floors, and stacking. Every key is the property of the whole set of valid arrangements, so \"cannot be determined\" is proved rather than assumed.");
+  var shelf_Calendar = shelfFor("Calendar \u2014 2 sets of 25", "Two 25-question calendar sets: weekday of a date, odd days, calendar repeats, the century rule, leap counts, and a birth date narrowed by two remembered windows. Every key computed from the Gregorian cycle.");
+  var shelf_Clock = shelfFor("Clock \u2014 2 sets of 25", "Two 25-question clock sets: angles between the hands, coincidence and right-angle times, degree sweeps back to a reading, mirror times, and watches that lose or gain uniformly.");
+  var shelf_Blood_Relations = shelfFor("Blood Relations \u2014 2 sets of 25", "Two 25-question blood-relation sets: cousins, uncles and aunts read in both directions, in-laws, a four-generation line, and the pairs where only one word is defensible. Every key is a walk over the family tree.");
+  var shelf_Directions = shelfFor("Directions \u2014 2 sets of 25", "Two 25-question direction sets: three-leg walks answered by direction, four-leg walks where opposite legs cancel, and walks asked for the final facing. Every key is the vector sum of the legs.");
+  var shelf_Arrangement = shelfFor("Seating Arrangement \u2014 2 sets of 25", "Two 25-question arrangement sets: linear rows, circular tables facing the centre, floors, and stacking. Every key is the property of the whole set of valid arrangements, so \"cannot be determined\" is proved rather than assumed.");
 
   var SHELVES = {
-    'Calendar': shelfCalendar,
-    'Clock': shelfClock,
-    'Arrangement': shelfArrangement
+    'Calendar': shelf_Calendar,
+    'Clock': shelf_Clock,
+    'Blood Relations': shelf_Blood_Relations,
+    'Directions': shelf_Directions,
+    'Arrangement': shelf_Arrangement
   };
 
   PAPERS.forEach(function (paper) {
