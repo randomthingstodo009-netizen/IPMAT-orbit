@@ -268,6 +268,7 @@ def build():
         '/*__VARC_CLOZE__*/': 'src/varc-cloze.js',
         '/*__DI_SETS__*/': 'src/di-sets.js',
         '/*__LR_SETS__*/': 'src/lr-sets.js',
+        '/*__LRDI_TOPICS__*/': 'src/lrdi-topics.js',
         '/*__CONTENT__*/': 'src/content.js',
         '/*__QA_FORMULAS__*/': 'src/qa-formulas.js',
         '/*__TEX__*/': 'src/tex.js',
