@@ -15,22 +15,23 @@ out, and none of them for convenience:
   LR-01      a paper-folding question answered from a diagram of the net.
   LR-08      a mirror-image question whose four options are pictures.
   LR-21      "which Venn diagram" - the answer is one of four drawn figures.
-  LR six     six Logical Reasoning items the source does not carry at all: it
-             lists 35 where the paper set 40, and even that 35 includes unusable
-             ones. What is here is every logically reconstructable item, and
-             the count below is 32, not 40.
+  LR six     six Logical Reasoning items the source does not carry at all. It
+             lists 35 where the paper set 40, and three of those 35 are the
+             picture questions above, so 32 is every item the source carries
+             that can be printed and scored.
 
 Rebuilding a data table or a circle diagram by eye is how wrong numbers get
 into a paper, and a figure question with no figure is not the question. The
 alternative - inventing the figures - would put a made-up paper under a real
 exam's name, so the items are dropped and the gap is declared instead.
 
-The boat-and-stream set, QA-01 to QA-05, used to be on that list: the two pie
-charts and the stream table were said to survive only as scanned images. They
-have since been found in full, in 2IIM's reproduction of the 2019 paper, and the
-five questions are now here with those charts and that table. Two of the five
-are marked unanswered by the paper itself (AfterBoards prints "Drop" for them);
-they are kept, with their working, and not scored.
+The boat-and-stream set, QA-01 to QA-05, and the two-circle set, QA-08 and
+QA-09, used to be on that list: the two pie charts, the stream table and the
+circles were all said to survive only as scanned images. They have since been
+found in 2IIM's reproduction of the 2019 paper, and all seven questions are now
+here with their exhibits. Two of them are not scored, and for reasons that are
+on the questions themselves: the paper's own answer document drops QA-01, and
+QA-08's figure and its options disagree.
 
 The source lists 35 Logical Reasoning questions where the paper carried 40, and
 three of those 35 are figure-only. So that section can carry at most 32, which
