@@ -48,6 +48,10 @@ def collect():
                 problems.append('%s: duplicate id across shapes' % item['id'])
             bank[item['id']] = item
         sets += mod.SETS
+    # The shelf is numbered in step order: 01-04 are the four shapes, then each
+    # round adds one more set of each. Shapes are registered in blocks, so sort
+    # by id rather than trusting the order the shape files happen to be listed in.
+    sets.sort(key=lambda st: st['id'])
     return bank, sets, problems
 
 

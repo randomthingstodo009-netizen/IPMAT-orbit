@@ -825,6 +825,209 @@ add("fb12-25",
     "Material drawn from a few interviews and used to illustrate rather than to prove is anecdotal rather than statistical; the frame takes them in order.",
     "'Statistical' would mean a sample large enough to measure, and 'weak' is a verdict on strength rather than a description of what kind of evidence it is.")
 
+# --- Set 22: two blanks, the relations the papers use most -------------------
+# A two-blank item is a pair of words one relation holds together: cause and
+# effect, a distinction drawn twice, a definition split across the two halves.
+# Each option below is an independent pair; none is a recombination of another.
+add("fb22-01",
+    "The bridge was ____ for sixty years and ____ only once, in the year it was widened.",
+    ["maintained; inspected", "inspected; maintained", "repaired; designed", "neglected; rebuilt"], 0,
+    "'only once' attaches to the second blank, and a routine act is named first",
+    "Upkeep over sixty years is maintenance, and the single event in the widening year is an inspection; 'maintained; inspected' puts the routine first and the one-off second.",
+    "'Inspected; maintained' reverses the frequency the sentence gives, and 'repaired' or 'rebuilt' would be events rather than the sixty years of care the first half describes.")
+
+add("fb22-02",
+    "The professor was ____ in the lecture theatre and ____ in the seminar room, and the same "
+    "students avoided him in one and sought him out in the other.",
+    ["stilted; expansive", "expansive; stilted", "tedious; tedious", "formal; remote"], 0,
+    "the students' two responses tell you which room got which manner",
+    "A manner students avoid in one room and seek out in the other must differ in the two rooms, and 'stilted; expansive' is a contrast that explains both reactions in order.",
+    "'Formal; remote' would have them avoiding him in both rooms, and 'tedious' twice leaves the different reactions unexplained.")
+
+add("fb22-03",
+    "The manuscript's argument is ____ but its apparatus is ____: the case is made in the "
+    "first forty pages and the remaining three hundred are notes.",
+    ["compact; sprawling", "sprawling; compact", "clear; lucid", "dense; rigorous"], 0,
+    "forty pages of case against three hundred of notes is the ratio the pair must match",
+    "An argument carried in a tenth of the book and buried under nine times as much annotation is compact in itself and sprawling in its apparatus; 'compact; sprawling' gives that shape.",
+    "'Clear' and 'lucid' name the same virtue twice, which the contrast in 'but' forbids, and the reversed pair would put the argument in the notes.")
+
+add("fb22-04",
+    "The scheme was ____ by the ministry and ____ by the districts that had to carry it out, "
+    "which is why it existed on paper for six years.",
+    ["approved; resisted", "resisted; approved", "funded; praised", "drafted; welcomed"], 0,
+    "existence on paper without delivery is the outcome the pair must explain",
+    "A scheme assented to at the top and obstructed where it had to be executed survives only as a document, which is what 'approved; resisted' describes.",
+    "'Funded' and 'praised' would have produced delivery, and 'welcomed' at the district level leaves the six years on paper unexplained.")
+
+add("fb22-05",
+    "The witness was ____ and the recording ____, so the court admitted both and believed "
+    "neither entirely.",
+    ["fluent; audible", "audible; fluent", "hostile; edited", "credible; damaged"], 0,
+    "admission requires competence and belief requires something else",
+    "Admitted but doubted means each was formally sound and substantively weak: a fluent witness and an audible recording pass the first test and fail the second.",
+    "'Edited' and 'damaged' would raise a question of admissibility rather than belief, and the reversed pair gives the audible quality to the witness, which is not a property a witness has.")
+
+add("fb22-06",
+    "The medicine is ____ against pain and ____ against inflammation, which is why the swelling "
+    "remained while the patient slept.",
+    ["effective; useless", "useless; effective", "potent; potent", "harmless; costly"], 0,
+    "the swelling remaining while sleep arrives splits the two effects",
+    "Relief of pain with the swelling untouched is one effect working and the other not; 'effective; useless' names them in the order the sentence gives the symptoms in reverse.",
+    "Two 'potent' words would have reduced the swelling, and the reversed pair would have left the pain while treating the swelling, which is the opposite of what the clause reports.")
+
+add("fb22-07",
+    "The company's growth was ____ and its margins ____, which meant it was buying revenue with "
+    "its own capital.",
+    ["rapid; thin", "thin; rapid", "slow; healthy", "steady; expanding"], 0,
+    "buying revenue with capital is a description of a trade-off the pair must supply",
+    "Revenue that grows while margins compress is revenue bought at a cost; 'rapid; thin' gives the growth and the price of it in order.",
+    "'Healthy' and 'expanding' margins would mean the growth was profitable, which the last clause denies, and 'thin; rapid' reverses which measure moved which way.")
+
+add("fb22-08",
+    "The evidence was ____ but the inference ____, and the paper is still cited for the first "
+    "and not the second.",
+    ["sound; hasty", "hasty; sound", "slight; careful", "ample; cautious"], 0,
+    "citation for one half and not the other separates what survived from what did not",
+    "Data that hold up and a conclusion drawn too quickly is what earns citation for the data alone; 'sound; hasty' gives the two in the order the sentence credits them.",
+    "'Careful' and 'cautious' inferences would still be cited, and 'hasty; sound' would mean the inference was what lasted.")
+
+add("fb22-09",
+    "The two accounts are ____ in their dates and ____ in their explanations, which is why "
+    "historians use one for chronology and the other for interpretation.",
+    ["consistent; divergent", "divergent; consistent", "detailed; brief", "vague; precise"], 0,
+    "the two uses named in the last clause tell you which half each account is good for",
+    "Agreement on dates and disagreement on causes sends historians to the accounts for different purposes; 'consistent; divergent' matches the two uses in order.",
+    "The reversed pair makes the dates the disputed part and the explanations the settled one, which the uses contradict, and 'detailed' and 'brief' describe length rather than agreement.")
+
+add("fb22-10",
+    "The town was ____ in 1900 and ____ in 2000, and the census figures describe a place that "
+    "grew and then stopped.",
+    ["industrial; derelict", "derelict; industrial", "prosperous; affluent", "rural; suburban"], 0,
+    "growth followed by stoppage is the curve the pair must trace",
+    "A century that ends in stagnation runs from a working economy to a decayed one; 'industrial; derelict' traces that in the order the dates are given.",
+    "Two prosperous words would describe continued growth, and 'derelict; industrial' puts the decline before the industry.")
+
+add("fb22-11",
+    "The lecturer was ____ in his claims and ____ in his evidence, and the audience left "
+    "convinced and unable to say why.",
+    ["bold; thin", "thin; bold", "cautious; ample", "modest; detailed"], 0,
+    "conviction without articulable grounds is the effect the pair must produce",
+    "Large claims resting on little are what persuade a room and leave it without a reason; 'bold; thin' supplies the claims and their support in order.",
+    "'Cautious' with 'ample' evidence would leave the audience able to say why, and the reversed pair describes weak claims strongly supported.")
+
+add("fb22-12",
+    "The scheme is ____ to the ministry and ____ to the districts, and neither will pay for "
+    "the other's share.",
+    ["attractive; costly", "costly; attractive", "familiar; novel", "central; peripheral"], 0,
+    "the split between who benefits and who pays is what the refusal turns on",
+    "A scheme whose benefits accrue at the top and whose costs fall below is one each party wants the other to fund; 'attractive; costly' names the two positions in order.",
+    "'Familiar' and 'novel' do not describe a payment dispute, and the reversed pair puts the cost at the ministry, which would have it paying.")
+
+add("fb22-13",
+    "The translation is ____ where the original is concrete and ____ where it is abstract, and "
+    "the effect is a book that reads as though two people wrote it.",
+    ["weak; strong", "strong; weak", "literal; faithful", "careful; careless"], 0,
+    "two authors in one book is the effect the pair must produce",
+    "A version that shines in one register and fails in the other reads as though two hands made it; 'weak; strong' puts the failure where the original is concrete and the success where it is abstract.",
+    "The reversed pair describes the opposite distribution, and 'literal' and 'faithful' are both descriptions of a translator's policy rather than a contrast in quality.")
+
+add("fb22-14",
+    "The cure was ____ and the disease ____, which is why nobody has been able to tell whether "
+    "the treatment works.",
+    ["slow; intermittent", "intermittent; slow", "quick; fatal", "mild; severe"], 0,
+    "not being able to tell is the epistemic consequence the pair must explain",
+    "A remedy that acts over years against an illness that comes and goes leaves no way to attribute a change to the drug; 'slow; intermittent' supplies both timescales in order.",
+    "'Quick' and 'fatal' would make the outcome obvious, and the reversed pair gives the intermittency to the remedy rather than to the disease.")
+
+add("fb22-15",
+    "The committee's report is ____ on the facts and ____ on the causes, and the second is why "
+    "it has been quoted in three different arguments.",
+    ["specific; silent", "silent; specific", "long; short", "confident; tentative"], 0,
+    "being quotable by three sides follows from what the report does not say",
+    "A document precise about what happened and quiet about why can be cited by anyone; 'specific; silent' gives the facts and the omission in order.",
+    "'Long' and 'short' describe length rather than coverage, and the reversed pair would have the report silent on the facts, which three arguments could not use.")
+
+add("fb22-16",
+    "He was ____ in his ambitions and ____ in his methods, and the combination made him "
+    "difficult to dismiss and impossible to trust.",
+    ["grand; petty", "petty; grand", "modest; careful", "vague; direct"], 0,
+    "difficult to dismiss and impossible to trust pull in different directions",
+    "Aims on a large scale pursued by small means is what makes a person both hard to wave away and unsafe to rely on; 'grand; petty' supplies the two in the sentence's order.",
+    "'Modest' and 'careful' would make him both dismissible and trustworthy, and the reversed pair gives him small ambitions and large methods.")
+
+add("fb22-17",
+    "The data are ____ and the analysis ____, and the conclusion is therefore stronger than "
+    "either of them.",
+    ["noisy; ingenious", "ingenious; noisy", "clean; routine", "sparse; absent"], 0,
+    "a conclusion stronger than its parts is what a good method on poor material produces",
+    "Untidy measurements worked on by a clever method can yield more than either alone; 'noisy; ingenious' puts the material first and the treatment second.",
+    "'Clean' and 'routine' would make the conclusion no stronger than its evidence, and 'sparse' with 'absent' would leave no conclusion at all.")
+
+add("fb22-18",
+    "The building is ____ to look at and ____ to be in, and the photographs never show the "
+    "second.",
+    ["striking; oppressive", "oppressive; striking", "plain; comfortable", "modern; cheap"], 0,
+    "photographs capture appearance and not the experience of being inside",
+    "A structure that photographs well and feels heavy to occupy is striking outside and oppressive within; 'striking; oppressive' gives them in the order the sentence's two clauses take.",
+    "'Comfortable' would leave nothing for the photographs to hide, and the reversed pair makes the interior the photogenic half.")
+
+add("fb22-19",
+    "The apology was ____ in its wording and ____ in its timing, and it was read as neither an "
+    "apology nor a delay.",
+    ["careful; accidental", "accidental; careful", "warm; prompt", "formal; late"], 0,
+    "read as neither is the odd outcome the pair must produce",
+    "Wording that sounds rehearsed and timing that looks like an accident leaves a reader unable to classify the act; 'careful; accidental' is that combination in order.",
+    "'Warm' and 'prompt' would be read as an apology, and 'formal' and 'late' as a calculation rather than an accident.")
+
+add("fb22-20",
+    "The infection is ____ in the young and ____ in the old, which is why the wards fill in "
+    "one month and empty the next.",
+    ["mild; severe", "severe; mild", "common; rare", "brief; brief"], 0,
+    "wards filling and emptying month by month is the pattern the pair must fit",
+    "A disease that spares the young and strikes the old would not explain beds filling and emptying in alternate months, so the pair must describe a difference in severity across a population that turns over.",
+    "'Brief; brief' gives no difference between the groups, and 'severe; mild' would concentrate the beds among the young, which the sentence's second clause does not support.")
+
+add("fb22-21",
+    "The proposal was ____ in its scope and ____ in its ambition, and the two were never "
+    "reconciled.",
+    ["vast; modest", "modest; vast", "clear; precise", "narrow; cautious"], 0,
+    "scope and ambition are different measures, and the sentence says they did not fit",
+    "A plan covering a great deal while aiming at very little is one whose reach and its purpose pull apart; 'vast; modest' names both in order.",
+    "'Clear' and 'precise' describe the document rather than its extent, and 'narrow' with 'cautious' makes them agree instead of clashing.")
+
+add("fb22-22",
+    "The archive is ____ to scholars and ____ to the public, and the two catalogues describe "
+    "different collections.",
+    ["open; closed", "closed; open", "useful; useless", "large; small"], 0,
+    "two catalogues describing different collections means two different kinds of access",
+    "One audience admitted and another shut out, with a catalogue for each, is 'open; closed' in the order the sentence gives the audiences.",
+    "'Useful' and 'useless' describe value rather than access, and the reversed pair would shut out the scholars who are said to use it.")
+
+add("fb22-23",
+    "The remedy was ____ and the diagnosis ____, and the patient improved for reasons nobody "
+    "has been able to explain.",
+    ["inert; wrong", "wrong; inert", "effective; correct", "cheap; obvious"], 0,
+    "unexplained improvement follows from two things both being useless",
+    "A treatment with no active effect given for a condition the patient did not have leaves the recovery unaccounted for; 'inert; wrong' puts the remedy first as the sentence does.",
+    "'Effective' and 'correct' would explain the improvement, and 'cheap' and 'obvious' describe cost and clarity rather than efficacy.")
+
+add("fb22-24",
+    "The novel is ____ in its first half and ____ in its second, and readers who finish it "
+    "remember only the first.",
+    ["assured; uncertain", "uncertain; assured", "long; longer", "quiet; quieter"], 0,
+    "remembering only the first half means the two halves differ in quality and the reader keeps the better one",
+    "A confident opening and a faltering close is what leaves readers remembering the beginning; 'assured; uncertain' gives the halves in order.",
+    "The reversed pair would have readers remembering the weaker half, and 'long' and 'longer' describe length rather than the quality the sentence reports.")
+
+add("fb22-25",
+    "The policy was ____ when it was announced and ____ by the time it was implemented, and "
+    "nobody could say which version the ministry had intended.",
+    ["generous; hollow", "hollow; generous", "popular; unpopular", "simple; complex"], 0,
+    "the announcement and the implementation are different documents, which the pair must mark",
+    "A promise that looked substantial at launch and arrived emptied out leaves no way to know which was meant; 'generous; hollow' traces that in the order the sentence gives.",
+    "'Popular' and 'unpopular' describe reception rather than content, and the reversed pair would have the promise thin at the start and generous at delivery.")
+
 SETS = [
     {'id': 'fill-blank-09', 'title': 'Two Blanks 09',
      'subtitle': 'Two clauses, one relation',
@@ -846,6 +1049,12 @@ SETS = [
      'note': 'Twenty-five more on the same relation, narrowed to a single opposition of kind: \u2018functional rather than decorative\u2019, \u2018temporary rather than permanent\u2019. The colon then gives a concrete test of which side the item falls on.',
      'durationMin': 18,
      'ids': ['fb12-%02d' % i for i in range(1, 26)]},
+
+    {'id': 'fill-blank-22', 'title': 'Two Blanks 22',
+     'subtitle': 'A pair held together by one relation',
+     'note': 'Twenty-five two-blank items, semicolon-separated as the papers have printed them since 2022. Each sentence supplies the relation that ties the two words \u2014 cause and effect, a cost found where it was not expected, a virtue set against its opposite \u2014 so the pair has to be read as a pair rather than word by word.',
+     'durationMin': 18,
+     'ids': ['fb22-%02d' % i for i in range(1, 26)]},
 ]
 
 # Deal the keys round A-D once every set is written.

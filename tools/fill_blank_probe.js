@@ -87,19 +87,30 @@ setTimeout(() => {
       (w.ORBIT_FILL_BLANKS_3 ? w.ORBIT_FILL_BLANKS_3.questions : 0) === contributed,
     JSON.stringify([w.ORBIT_FILL_BLANKS, w.ORBIT_FILL_BLANKS_2, w.ORBIT_FILL_BLANKS_3]));
 
-  // The shape every set must hold to, by its position on the shelf. Sets 05-08
-  // are single blank, 09-12 two, 13-16 three, 17-20 paragraph: five of each.
+  // The shape every set must hold to. The shelf grew in blocks -- sets 05-08
+  // single, 09-12 two, 13-16 three, 17-20 paragraph -- and then in a round of one
+  // more of each, so a set's position no longer implies its shape. Its own title
+  // does, and taking the shape from there is what stops a two-blank set being
+  // checked against a three-blank rule when the numbering changes.
+  const SHAPE_OF_TITLE = (title) => {
+    if (/^Single Blank/i.test(title)) return 'single';
+    if (/^Two Blanks/i.test(title)) return 'two';
+    if (/^Three Blanks/i.test(title)) return 'three';
+    if (/^Paragraph/i.test(title)) return 'paragraph';
+    return null;
+  };
   const SHAPE = {};
-  // Sets 01-04 are the four shapes in order; after that the shelf grows in blocks
-  // of four sets per shape, so set number 05-08 is single, 09-12 two, and so on.
-  const ORDER = ['single', 'two', 'three', 'paragraph'];
   shelf.items.forEach((it, i) => {
-    const shape = i < 4 ? ORDER[i] : ORDER[Math.floor((i - 4) / 4) % 4];
+    const shape = SHAPE_OF_TITLE(it.title || '') ||
+      (i < 4 ? ['single', 'two', 'three', 'paragraph'][i] : 'single');
     SHAPE[it.id] = {
       blanks: shape === 'two' ? 2 : shape === 'three' ? 3 : 1,
       mode: shape === 'paragraph' ? 'paragraph' : 'sentence',
     };
   });
+  check('every set declares a shape its title names',
+    shelf.items.every((it) => !!SHAPE_OF_TITLE(it.title || '')),
+    shelf.items.filter((it) => !SHAPE_OF_TITLE(it.title || '')).map((it) => it.id).join(','));
   check('the shelf sets are in step order',
     shelf.items.map((it) => it.id).join(',') ===
       shelf.items.map((_, i) => 'fill-blank-' + String(i + 1).padStart(2, '0')).join(','),

@@ -35,12 +35,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Deepak is an unpleasant person, but we all ____ because his sister is a close friend of ours.",
   "options": [
+   "put him down",
    "put up with him",
    "put him aside",
-   "put him down",
    "put him off"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: 'but' asks for tolerating someone unpleasant for a reason outside him.\nWhy the key fits: The clause after 'but' explains why the speaker endures him in spite of what he is, and 'put up with' is the fixed expression for tolerating something unwelcome. The verb 'put' is the same in all four options; the particle decides the meaning.\nWhy the others fail: 'Put him down' is to criticise or to kill an animal, and neither fits; 'put him aside' is to set something aside for later; 'put him off' is to discourage someone. Only 'put up with' takes a person as its object and means to bear them.",
   "evidence": "'but' asks for tolerating someone unpleasant for a reason outside him",
   "passage": ""
@@ -53,11 +53,11 @@
   "prompt": "We hope that the government's new policies will ____ a period of economic growth.",
   "options": [
    "set in",
-   "usher in",
    "turn up",
+   "usher in",
    "set forth"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: policies begin an era, so the verb needs the sense of inaugurating.\nWhy the key fits: 'Usher in' is the fixed expression for being the beginning of a period. The sentence makes policies the agent of a new era, which only this phrase allows.\nWhy the others fail: 'Set in' is used of something unwelcome starting and takes no object, so it cannot take 'a period of growth' after it; 'turn up' means to arrive, usually of a person; 'set forth' means to begin a journey or to explain at length, and it cannot be done by policies.",
   "evidence": "policies begin an era, so the verb needs the sense of inaugurating",
   "passage": ""
@@ -71,10 +71,10 @@
   "options": [
    "pass most errors",
    "past muster",
-   "pass muster",
-   "pass in review"
+   "pass in review",
+   "pass muster"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: the idiom is 'pass muster' — the preposition-less noun form is the test here.\nWhy the key fits: 'Pass muster' means to reach an acceptable standard, which is exactly what high standards make difficult. The expression is fixed: 'muster' is a noun after 'pass', and no preposition belongs between them.\nWhy the others fail: 'Past muster' uses the wrong part of speech, since 'past' is a preposition; 'pass most errors' invents a phrase; 'pass in review' is a military parade term for troops being inspected, not for meeting a standard.",
   "evidence": "the idiom is 'pass muster' — the preposition-less noun form is the test here",
   "passage": ""
@@ -86,12 +86,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "After all the alliances and arithmetic, the party is likely to ____ a majority in the assembly election.",
   "options": [
+   "scrape together",
    "scrape through",
-   "shape together",
    "tape together",
-   "scrape together"
+   "shape together"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the object is 'a majority' — the party must assemble one, not survive something.\nWhy the key fits: A majority cobbled from alliances is assembled with difficulty, and 'scrape together' is the expression for gathering something in short supply. The object after the blank is the clue: it is a quantity being collected.\nWhy the others fail: 'Scrape through' takes no object and means barely to survive a test; 'tape together' and 'shape together' are not idioms at all, though they borrow the sound of the real one.",
   "evidence": "the object is 'a majority' — the party must assemble one, not survive something",
   "passage": ""
@@ -103,12 +103,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "We have no agenda for the meeting, so we shall have to ____.",
   "options": [
-   "play it by ear",
    "face the music",
+   "play it by ear",
    "break the ice",
    "call the tune"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: no agenda means improvising as the meeting goes.\nWhy the key fits: 'Play it by ear' is the expression for deciding how to proceed as you go, which is what the absence of an agenda forces. The phrase keeps the sense of acting without a plan.\nWhy the others fail: 'Face the music' means to accept unpleasant consequences; 'break the ice' means to ease initial awkwardness between strangers; 'call the tune' means to be the one who decides, which the missing agenda rules out.",
   "evidence": "no agenda means improvising as the meeting goes",
   "passage": ""
@@ -120,12 +120,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The minister had been warned that the report would be hostile, and he decided to ____ rather than send an assistant.",
   "options": [
+   "make the music",
    "break the news",
    "face the music",
-   "make the music",
    "face the tune"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: 'rather than send an assistant' makes this about attending to something unpleasant in person.\nWhy the key fits: 'Face the music' is to meet the unpleasant consequences of one's actions directly, which is what attending in person amounts to. The 'rather than' sets his decision against the easier course.\nWhy the others fail: 'Break the news' means to tell someone something bad, and he is not telling it; 'make the music' and 'face the tune' are malformed -- the expression has 'face' with 'music', and no other pairing.",
   "evidence": "'rather than send an assistant' makes this about attending to something unpleasant in person",
   "passage": ""
@@ -137,12 +137,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Nobody at the table knew anyone else, so the host told a joke to ____.",
   "options": [
-   "melt the ice",
+   "crack the ice",
    "break the news",
-   "break the ice",
-   "crack the ice"
+   "melt the ice",
+   "break the ice"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: a room of strangers and a host's joke — the situation names the expression.\nWhy the key fits: A remark made to get strangers talking is 'breaking the ice', the fixed expression for dissolving the awkwardness of a first meeting.\nWhy the others fail: 'Break the news' means to announce something bad; 'crack the ice' and 'melt the ice' are not English idioms, though both keep the image and so sound plausible.",
   "evidence": "a room of strangers and a host's joke — the situation names the expression",
   "passage": ""
@@ -154,12 +154,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "She had put aside a small ____ from every salary, and it was that money which paid for the operation.",
   "options": [
-   "nestled eggs",
+   "nest egg",
    "nests and eggs",
    "bird's nest",
-   "nest egg"
+   "nestled eggs"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: money saved gradually against a future need is the definition of the expression.\nWhy the key fits: 'Nest egg' is the fixed term for savings put by for a future purpose, and the sentence supplies both halves of its meaning: small regular amounts, and a use that arrives later.\nWhy the others fail: 'Nests and eggs' is not an expression; 'bird's nest' is a real thing but not a term for savings; 'nestled eggs' takes the sound of the real phrase and means nothing.",
   "evidence": "money saved gradually against a future need is the definition of the expression",
   "passage": ""
@@ -171,12 +171,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The introduction ran to four pages, so the editor asked the author to ____ and reach the argument.",
   "options": [
-   "cut to the chase",
    "cut the chase",
+   "cut to the chase",
    "curb the chase",
    "cut to the case"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: reach the argument — the expression means coming to the point.\nWhy the key fits: 'Cut to the chase' means to get to the point without preamble, which is what an editor asks for when the introduction has run long.\nWhy the others fail: 'Cut the chase' drops the preposition that the expression needs; 'curb the chase' and 'cut to the case' substitute a similar-sounding word for the real one.",
   "evidence": "reach the argument — the expression means coming to the point",
   "passage": ""
@@ -188,12 +188,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "He let ____ that the firm was about to be sold, and by lunchtime half the office knew.",
   "options": [
+   "the cats out of bags",
    "the cat from the bag",
    "the cat out of the bag",
-   "the cats out of bags",
    "the bag out of the cat"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: a secret escaping to everyone is the situation the expression names.\nWhy the key fits: 'Let the cat out of the bag' means to reveal a secret carelessly, and the second clause is the evidence: half the office knew by lunchtime.\nWhy the others fail: 'The cats out of bags' and 'the bag out of the cat' scramble the two nouns; the article and the preposition in 'the cat from the bag' are equally part of the expression, and changing any one of them produces a phrase no English speaker uses.",
   "evidence": "a secret escaping to everyone is the situation the expression names",
   "passage": ""
@@ -205,12 +205,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The board knew the decision would cost them their bonuses, and they decided to ____ and approve the closure anyway.",
   "options": [
-   "bite the bait",
+   "bite the bullet down",
    "bite the dust",
-   "bite the bullet",
-   "bite the bullet down"
+   "bite the bait",
+   "bite the bullet"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: doing something unpleasant because it must be done is what the expression means.\nWhy the key fits: 'Bite the bullet' is to accept an unavoidable unpleasantness and act, which is what approving the closure is. The 'and approve ... anyway' shows the act following the resolve.\nWhy the others fail: 'Bite the dust' means to fail or to die, which reverses the sentence; 'bite the bait' is not an idiom; 'bite the bullet down' adds a particle the expression does not have.",
   "evidence": "doing something unpleasant because it must be done is what the expression means",
   "passage": ""
@@ -222,12 +222,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "When asked whether the merger had failed, the chairman ____ for ten minutes and never answered.",
   "options": [
+   "beat around the bush",
    "beat about the bush",
-   "beat up the bush",
    "beat the bush about",
-   "beat around the bush"
+   "beat up the bush"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the expression has a fixed form, and the sentence says he avoided the point.\nWhy the key fits: To 'beat about the bush' is to avoid coming to the point. The sentence's 'and never answered' is the definition of it. Either 'about' or 'around' is used in English, and of the two only 'around' is offered in a well-formed phrase here.\nWhy the others fail: 'Beat up the bush' changes the verb's particle, and 'beat the bush about' puts the preposition after the noun where no English speaker puts it; 'beat about the bush' is a genuine variant that the sentence supports no better than the standard 'around', which is the key.",
   "evidence": "the expression has a fixed form, and the sentence says he avoided the point",
   "passage": ""
@@ -239,12 +239,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "She ____ for three weeks before the deadline, and the report was finished with an hour to spare.",
   "options": [
-   "burned the midnight oil",
    "burned the midday oil",
+   "burned the midnight oil",
    "burnt the candle both sides",
    "burned the night lamp"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: working late over a long stretch is the situation, and the expression has fixed words.\nWhy the key fits: 'Burn the midnight oil' means to work late into the night, which is what three weeks before a deadline produces. The tense of 'burn' may vary; the noun may not.\nWhy the others fail: 'Midday oil' contradicts the sense of working at night; 'burn the candle at both ends' is a real idiom but not the one offered, and 'burn the night lamp' is an invention that keeps the image.",
   "evidence": "working late over a long stretch is the situation, and the expression has fixed words",
   "passage": ""
@@ -256,12 +256,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Asked why sales had fallen, the analyst ____: she named the distribution change and the price rise in one sentence.",
   "options": [
+   "hit the head on the nail",
    "hit the nail in the head",
    "hit the nail on the head",
-   "hit the head on the nail",
    "hit the hammer on the nail"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: one sentence that names the real causes is what the expression praises.\nWhy the key fits: 'Hit the nail on the head' means to identify exactly the right thing, and the colon supplies the evidence: two causes named in one sentence.\nWhy the others fail: 'Hit the nail in the head' and 'hit the head on the nail' move the phrase to a different position, and 'hit the hammer on the nail' swaps the noun; the idiom's precision lies in the particle and the collocation.",
   "evidence": "one sentence that names the real causes is what the expression praises",
   "passage": ""
@@ -273,12 +273,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "He visits his parents ____ now that he works in another city, perhaps twice a year.",
   "options": [
-   "once in blue moon",
+   "once on a blue moon",
    "once in a blue sky",
-   "once in a blue moon",
-   "once on a blue moon"
+   "once in blue moon",
+   "once in a blue moon"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: 'perhaps twice a year' is the gloss the expression needs.\nWhy the key fits: 'Once in a blue moon' means very rarely, which 'perhaps twice a year' confirms. The article is part of the expression, and so is 'in'.\nWhy the others fail: 'Once in blue moon' drops the article; 'once in a blue sky' and 'once on a blue moon' change the fixed noun and preposition.",
   "evidence": "'perhaps twice a year' is the gloss the expression needs",
   "passage": ""
@@ -290,12 +290,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The inspector had noticed the missing records for months and chose to ____, because the officer was retiring.",
   "options": [
-   "turn the blind eye",
+   "turn a blind eye",
    "turn a blind eye to",
    "turn blind eyes",
-   "turn a blind eye"
+   "turn the blind eye"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: no object follows the blank, so the expression must stand without a preposition.\nWhy the key fits: To 'turn a blind eye' is to choose not to notice something, which is exactly what the sentence says he did for months, and the phrase stops at the blank with no object after it.\nWhy the others fail: 'Turn a blind eye to' needs an object it does not get here; 'blind eyes' changes the fixed singular; 'the blind eye' changes the article, which is part of the expression.",
   "evidence": "no object follows the blank, so the expression must stand without a preposition",
   "passage": ""
@@ -307,12 +307,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "It took him a fortnight to ____ the new software, but he now works faster than anyone in the team.",
   "options": [
-   "get the hang of",
    "get the hang on",
+   "get the hang of",
    "get a hang of",
    "catch the hang of"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: 'it took a fortnight' implies learning by practice, which is what the expression means.\nWhy the key fits: 'Get the hang of' means to learn how to use something through practice, and the fortnight is the practice it takes.\nWhy the others fail: 'Get the hang on' changes the particle; 'get a hang of' changes the article; 'catch the hang of' swaps the verb -- all three are the same trick of one altered word.",
   "evidence": "'it took a fortnight' implies learning by practice, which is what the expression means",
   "passage": ""
@@ -324,12 +324,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The audit ____ several payments that had been recorded twice, and the practice was stopped at once.",
   "options": [
+   "brought in light",
    "brought to the light",
    "brought to light",
-   "brought in light",
    "brought out light"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: the audit revealed something hidden, and the expression is fixed at 'light'.\nWhy the key fits: 'Bring to light' means to make something known that was concealed, which is what an audit does to duplicated payments.\nWhy the others fail: 'Brought to the light' adds an article the expression does not take; 'brought in light' and 'brought out light' swap the particle and lose the sense of disclosure.",
   "evidence": "the audit revealed something hidden, and the expression is fixed at 'light'",
   "passage": ""
@@ -341,12 +341,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "It is late and nothing more will be decided today, so let us ____.",
   "options": [
-   "call a day",
+   "call the day off",
    "call it the day",
-   "call it a day",
-   "call the day off"
+   "call a day",
+   "call it a day"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: stopping work because nothing more can be done is the expression's sense.\nWhy the key fits: 'Call it a day' means to stop working for the day, which follows directly from 'nothing more will be decided today'.\nWhy the others fail: 'Call it the day' changes the article; 'call a day' drops 'it', which the idiom needs; 'call the day off' means something different, since you call off an event.",
   "evidence": "stopping work because nothing more can be done is the expression's sense",
   "passage": ""
@@ -358,12 +358,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The witness was plainly hostile to the accused, so the jury was told to take her evidence with a ____.",
   "options": [
-   "grain of truth",
+   "grain of salt",
    "grain of sand",
    "pinch of salt",
-   "grain of salt"
+   "grain of truth"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: doubt about a witness's reliability is what the expression expresses.\nWhy the key fits: 'Take something with a grain of salt' means to receive it with scepticism, which is what a hostile witness's evidence warrants.\nWhy the others fail: 'Grain of sand' and 'pinch of salt' alter the fixed noun or its measure; 'grain of truth' belongs to a different expression, about a small amount of accuracy in an otherwise false account.",
   "evidence": "doubt about a witness's reliability is what the expression expresses",
   "passage": ""
@@ -375,12 +375,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The staff were kept completely ____ about the sale until the papers were signed.",
   "options": [
-   "in the dark",
    "in the darkness",
+   "in the dark",
    "on the dark",
    "at the dark"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: the expression for being deliberately uninformed takes 'in the dark'.\nWhy the key fits: 'Keep someone in the dark' means to withhold information from them, which is what happened until the signing.\nWhy the others fail: 'In the darkness' is a literal phrase about light, not about information; 'on the dark' and 'at the dark' are not English.",
   "evidence": "the expression for being deliberately uninformed takes 'in the dark'",
   "passage": ""
@@ -392,12 +392,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee has still not decided whether to approve the plan; it remains ____.",
   "options": [
+   "over the fence",
    "on a fence",
    "on the fence",
-   "over the fence",
    "at the fence"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: undecided between two positions is the image the expression carries.\nWhy the key fits: 'Sit on the fence', and 'be on the fence', mean to remain undecided between two sides. The semicolon clause states exactly that.\nWhy the others fail: 'On a fence' changes the article the expression fixes; 'over the fence' and 'at the fence' lose the sense of sitting between two options.",
   "evidence": "undecided between two positions is the image the expression carries",
   "passage": ""
@@ -409,12 +409,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The manager ____ about the proposal, praising it in the morning and rejecting it after lunch.",
   "options": [
-   "blew cold and hot",
+   "blowed hot and cold",
    "blew hot and warm",
-   "blew hot and cold",
-   "blowed hot and cold"
+   "blew cold and hot",
+   "blew hot and cold"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: the two clauses give one reversal, and the expression's order is fixed.\nWhy the key fits: To 'blow hot and cold' is to keep changing one's attitude, which the praising-then-rejecting in one day demonstrates. The order, hot then cold, is fixed.\nWhy the others fail: 'Hot and warm' is not a contrast; 'cold and hot' reverses the fixed order; 'blowed' is not the past tense of 'blow'.",
   "evidence": "the two clauses give one reversal, and the expression's order is fixed",
   "passage": ""
@@ -426,12 +426,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The publication of the private letters only ____: the quarrel that had been dying down became a public feud.",
   "options": [
-   "added fuel on the fire",
+   "added fuel to the fire",
    "added fuel to the flame",
    "added fire to the fuel",
-   "added fuel to the fire"
+   "added fuel on the fire"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the colon shows the effect — a quarrel made worse.\nWhy the key fits: 'Add fuel to the fire' means to make a bad situation worse, which is what the letters did to a quarrel already dying down. The colon is the evidence.\nWhy the others fail: 'The flame' changes the fixed noun; 'fire to the fuel' reverses the two; 'on the fire' changes the preposition -- each is one word away from the real expression.",
   "evidence": "the colon shows the effect — a quarrel made worse",
   "passage": ""
@@ -443,12 +443,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The deal ____ at the last minute when the lender withdrew, and the factory was never built.",
   "options": [
-   "fell through",
    "fell down",
+   "fell through",
    "fell out",
    "fell off"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: an agreement that never completes is what the expression describes.\nWhy the key fits: 'Fall through' is used of a plan or arrangement that fails to be completed, which is what happened when the lender withdrew.\nWhy the others fail: 'Fall down' is used of buildings and arguments; 'fall out' means to quarrel, and here it is the deal rather than the parties; 'fall off' means to decrease or to drop from a surface.",
   "evidence": "an agreement that never completes is what the expression describes",
   "passage": ""
@@ -460,12 +460,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Both sides had been arguing for hours over the wording, and it was the junior clerk who finally ____ by proposing a phrase nobody had considered.",
   "options": [
+   "broke the ice",
    "broke the lock",
    "broke the deadlock",
-   "broke the ice",
    "broke the silence"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: a stalled negotiation and a proposal that moves it is a deadlock being broken.\nWhy the key fits: 'Break the deadlock' is the fixed expression for ending a standstill in a negotiation, and the junior clerk's proposal is what ended it.\nWhy the others fail: 'Break the lock' is literal; 'break the ice' is about a first meeting's awkwardness, not a long argument; 'break the silence' means to speak after quiet, which does not carry the sense of ending the standstill.",
   "evidence": "a stalled negotiation and a proposal that moves it is a deadlock being broken",
   "passage": ""
@@ -477,12 +477,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "He was offered the post in a city he disliked, and after a week of hesitation he decided to ____ and accept it.",
   "options": [
-   "take the jump",
+   "take the fall",
    "take the dive",
-   "take the plunge",
-   "take the fall"
+   "take the jump",
+   "take the plunge"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: a hesitation followed by a commitment is the situation the expression describes.\nWhy the key fits: 'Take the plunge' means to commit to something after hesitating, which is what a week of hesitation and then acceptance amounts to.\nWhy the others fail: 'Take the dive' and 'take the jump' are not expressions; 'take the fall' means to accept blame for others, which is a different act altogether.",
   "evidence": "a hesitation followed by a commitment is the situation the expression describes",
   "passage": ""
@@ -494,12 +494,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two brothers ran the firm together for thirty years and never once ____ over money.",
   "options": [
-   "fell down",
+   "fell out",
    "fell off",
    "fell through",
-   "fell out"
+   "fell down"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: a quarrel between two people is what the expression means.\nWhy the key fits: 'Fall out with someone' means to quarrel, and the sentence's 'never once' attaches it to two people over thirty years.\nWhy the others fail: 'Fall through' is used of plans, not people; 'fall off' and 'fall down' describe physical movement and cannot take 'over money' as their ground of dispute.",
   "evidence": "a quarrel between two people is what the expression means",
   "passage": ""
@@ -511,12 +511,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The plan looked sound on paper, but ____ when the costing came in at twice the estimate.",
   "options": [
-   "fell apart",
    "fell away",
+   "fell apart",
    "fell in",
    "fell over"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: the costing destroys the plan, so the expression must mean collapse.\nWhy the key fits: 'Fall apart' means to break into pieces or to collapse, which is what a plan does when its cost doubles.\nWhy the others fail: 'Fall away' means to diminish gradually; 'fall in' means to form ranks, or of a roof, to collapse inward; 'fall over' means to topple and is used of people and objects, not of plans.",
   "evidence": "the costing destroys the plan, so the expression must mean collapse",
   "passage": ""
@@ -528,12 +528,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The lecturer ____ the point three times because the class had not understood it the first time.",
   "options": [
+   "went into",
    "went through",
    "went over",
-   "went into",
    "went by"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: explaining something again because it was missed is the expression's sense.\nWhy the key fits: 'Go over' means to explain or examine something again, which is what three repetitions amount to.\nWhy the others fail: 'Go through' means to examine in order or to experience; 'go into' means to discuss in detail once; 'go by' means to pass or to be guided by -- none of them carries repetition.",
   "evidence": "explaining something again because it was missed is the expression's sense",
   "passage": ""
@@ -545,12 +545,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "She had been ____ the figures for an hour and still could not find the discrepancy.",
   "options": [
-   "looking up",
+   "looking out",
    "looking after",
-   "looking over",
-   "looking out"
+   "looking up",
+   "looking over"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: examining a set of figures in search of an error is the sense required.\nWhy the key fits: 'Look over' means to examine, which is what an hour with the figures in search of a discrepancy is.\nWhy the others fail: 'Look after' means to care for; 'look up' means to search for a word or a fact, or for conditions to improve; 'look out' means to be watchful for danger.",
   "evidence": "examining a set of figures in search of an error is the sense required",
   "passage": ""
@@ -562,12 +562,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The company had to ____ the launch because the regulator had not yet given approval.",
   "options": [
-   "put by",
+   "put off",
    "put out",
    "put on",
-   "put off"
+   "put by"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: a launch delayed pending approval is a postponement.\nWhy the key fits: 'Put off' means to postpone, which is what a missing approval forces.\nWhy the others fail: 'Put out' means to extinguish or to inconvenience; 'put on' means to stage or to wear; 'put by' means to save money -- the launch is delayed, not cancelled, saved or staged.",
   "evidence": "a launch delayed pending approval is a postponement",
   "passage": ""
@@ -579,12 +579,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The investigation was ____ after the chief witness withdrew and no other evidence could be found.",
   "options": [
-   "called off",
    "called out",
+   "called off",
    "called up",
    "called for"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: an investigation ending without a result is a cancellation.\nWhy the key fits: 'Call off' means to cancel, which is what the loss of the only witness produces.\nWhy the others fail: 'Call out' means to summon someone or to criticise publicly; 'call up' means to telephone or to summon to service; 'call for' means to require -- the investigation is ended, not required.",
   "evidence": "an investigation ending without a result is a cancellation",
   "passage": ""
@@ -596,12 +596,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The firm had to ____ two hundred jobs when the export order was cancelled.",
   "options": [
+   "do up",
    "do without",
    "do away with",
-   "do up",
    "do over completely"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: abolishing posts is what the expression means.\nWhy the key fits: 'Do away with' means to abolish, which is what happens to jobs when an order is cancelled.\nWhy the others fail: 'Do without' means to manage in the absence of something; 'do up' means to fasten or renovate; 'do over' means to repeat or redecorate.",
   "evidence": "abolishing posts is what the expression means",
   "passage": ""
@@ -613,12 +613,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee will ____ the complaint at its next sitting and report within a month.",
   "options": [
-   "look to",
+   "look on",
    "look after",
-   "look into",
-   "look on"
+   "look to",
+   "look into"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: examining a complaint in order to report on it is an investigation.\nWhy the key fits: 'Look into' means to investigate, which is what a committee does with a complaint before reporting.\nWhy the others fail: 'Look after' means to care for; 'look to' means to rely on or to attend to; 'look on' means to watch without taking part -- none of them ends in a report.",
   "evidence": "examining a complaint in order to report on it is an investigation",
   "passage": ""
@@ -630,12 +630,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "He had agreed to speak at the conference but ____ at the last minute, pleading illness.",
   "options": [
-   "backed off",
+   "backed out",
    "backed up",
    "backed down",
-   "backed out"
+   "backed off"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: withdrawing from an agreement already made is the sense required.\nWhy the key fits: 'Back out' means to withdraw from an arrangement, which is what a late withdrawal from a speaking engagement is.\nWhy the others fail: 'Back up' means to support or to reverse a vehicle; 'back down' means to concede a point in an argument; 'back off' means to retreat from confrontation -- none names withdrawing from a commitment.",
   "evidence": "withdrawing from an agreement already made is the sense required",
   "passage": ""
@@ -647,12 +647,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "She ____ the offer of a transfer because it would have meant moving her children mid-year.",
   "options": [
-   "turned down",
    "turned off",
+   "turned down",
    "turned out",
    "turned over"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: refusing an offer for a stated reason is a rejection.\nWhy the key fits: 'Turn down' means to reject an offer, which is what she did for the sake of her children's schooling.\nWhy the others fail: 'Turn off' means to switch off or to repel; 'turn out' means to prove to be or to attend; 'turn over' means to hand over or to rotate.",
   "evidence": "refusing an offer for a stated reason is a rejection",
   "passage": ""
@@ -664,12 +664,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two governments have finally ____ an agreement on sharing the river's water.",
   "options": [
+   "drawn in",
    "drawn on",
    "drawn up",
-   "drawn in",
    "drawn out"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: composing a document is the sense required.\nWhy the key fits: 'Draw up' means to prepare a document or agreement in writing, which is what the two governments have finally done.\nWhy the others fail: 'Draw on' means to make use of a resource; 'draw in' means to involve someone, or of days, to grow shorter; 'draw out' means to prolong or to extract.",
   "evidence": "composing a document is the sense required",
   "passage": ""
@@ -681,12 +681,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "It took the teacher a term to ____ the idea to a class that had never met algebra.",
   "options": [
-   "get by",
+   "get round",
    "get over",
-   "get across",
-   "get round"
+   "get by",
+   "get across"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: making an idea understood by others is the sense the sentence needs.\nWhy the key fits: 'Get across' means to make something understood, which is what a whole term with a new class amounts to.\nWhy the others fail: 'Get over' means to recover from, or to overcome; 'get by' means to manage with limited means; 'get round' means to avoid an obstacle -- only one of the four concerns being understood.",
   "evidence": "making an idea understood by others is the sense the sentence needs",
   "passage": ""
@@ -698,12 +698,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "In this dialect the word ____ something quite different from what it means in the standard language.",
   "options": [
-   "stands out",
+   "stands for",
    "stands by",
    "stands in",
-   "stands for"
+   "stands out"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: what a word means is what the expression has to say.\nWhy the key fits: 'Stand for' is used of a word or symbol and means to represent or mean, which is exactly what the sentence is about.\nWhy the others fail: 'Stand by' means to support or to wait ready; 'stand in' means to substitute for someone; 'stand out' means to be conspicuous -- none of them can be done by a word to a meaning.",
   "evidence": "what a word means is what the expression has to say",
   "passage": ""
@@ -715,12 +715,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The twins are not alike in temperament, though the younger ____ the father in appearance.",
   "options": [
-   "takes after",
    "takes to",
+   "takes after",
    "takes on",
    "takes up again"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: resemblance to a parent is the sense required.\nWhy the key fits: 'Take after' means to resemble a parent or older relative, which is what the sentence says about appearance while denying similarity of temperament.\nWhy the others fail: 'Take to' means to develop a liking for, and 'take up' means to begin a hobby or to occupy space; 'take on' means to assume or to employ. None of the three can be done to a parent in the sense of resembling one, which is what 'takes after' does.",
   "evidence": "resemblance to a parent is the sense required",
   "passage": ""
@@ -732,12 +732,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The car ____ on the motorway and we spent two hours waiting for a recovery vehicle.",
   "options": [
+   "broke in",
    "broke up",
    "broke down",
-   "broke in",
    "broke right off"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: a vehicle stopping through a fault is what the expression means.\nWhy the key fits: 'Break down' is used of machines and means to stop working, which is why a recovery vehicle was needed.\nWhy the others fail: 'Break up' means to disperse or to end a relationship; 'break in' means to enter by force; 'break off' means to end abruptly, as talks -- a car does none of these.",
   "evidence": "a vehicle stopping through a fault is what the expression means",
   "passage": ""
@@ -749,12 +749,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "Rising input costs ____ most of the increase in the price of bread.",
   "options": [
-   "account on",
+   "account of it",
    "account to",
-   "account for",
-   "account of it"
+   "account on",
+   "account for"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: explaining a proportion of a change is what the expression means.\nWhy the key fits: 'Account for' means to constitute or to explain, which is what input costs do to the price of bread.\nWhy the others fail: 'Account to' appears only in the phrase 'account to someone for something', which needs both a person and a second preposition, and 'account on' and 'account of it' are not expressions in English at all -- none of them can be what rising costs do to the price of bread.",
   "evidence": "explaining a proportion of a change is what the expression means",
   "passage": ""
@@ -766,12 +766,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee ____ with the proposal after the third review and sent it forward unchanged.",
   "options": [
-   "came up",
+   "came round",
    "came across",
    "came by",
-   "came round"
+   "came up"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: 'with the proposal' fixes the particle, and the change of position is in the third review.\nWhy the key fits: 'Come round to' means to change one's mind and agree after resistance, which is what three reviews produced before the proposal went forward.\nWhy the others fail: 'Come up with' would mean inventing a proposal, not accepting one; 'came across' means found by chance; 'came by' means obtained or visited -- all three would leave the third review with nothing to explain.",
   "evidence": "'with the proposal' fixes the particle, and the change of position is in the third review",
   "passage": ""
@@ -783,12 +783,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The scheme was ____ because the land it depended on had been sold to a developer.",
   "options": [
-   "abandoned",
    "postponed",
+   "abandoned",
    "revised",
    "defended"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: land sold to someone else removes the basis of the scheme entirely.\nWhy the key fits: If the land is gone the scheme cannot be built at all, so the only outcome the sentence allows is that it was given up. 'Abandoned' states that.\nWhy the others fail: 'Postponed' would imply the land might still be available; 'revised' would imply the scheme could be adapted around the loss, which selling the land prevents; 'defended' is what one does to a scheme under attack, and no attack is mentioned.",
   "evidence": "land sold to someone else removes the basis of the scheme entirely",
   "passage": ""
@@ -800,12 +800,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two accounts of the meeting ____ on every important point, which is why the historian trusts neither.",
   "options": [
+   "echo each other",
    "corroborate each other",
    "contradict each other",
-   "echo each other",
    "repeat each other"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: distrust follows from disagreement, so the verb must name it.\nWhy the key fits: A historian who trusts neither account is responding to accounts that cannot both be right. Only a verb of disagreement explains that distrust.\nWhy the others fail: 'Corroborate', 'echo' and 'repeat' all describe agreement, which would give the historian a reason to trust them rather than a reason not to.",
   "evidence": "distrust follows from disagreement, so the verb must name it",
   "passage": ""
@@ -817,12 +817,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The report was ____ to the ministry, which then sat on it for eight months.",
   "options": [
-   "addressed to",
+   "copied",
    "withdrawn",
-   "submitted",
-   "copied"
+   "addressed to",
+   "submitted"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: a document sitting in a ministry's hands must first have reached it.\nWhy the key fits: For the ministry to sit on the report, it must have received it, and 'submitted' is the verb for sending a report to the body that commissioned it.\nWhy the others fail: 'Withdrawn' would mean it never reached them; 'addressed to' is grammatically impossible before 'to the ministry', since 'to' is already in the option; 'copied' would mean the ministry had a copy rather than the report itself.",
   "evidence": "a document sitting in a ministry's hands must first have reached it",
   "passage": ""
@@ -834,12 +834,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The lecturer ____ the same example three times, each time from a different angle.",
   "options": [
-   "returned at",
+   "returned to",
    "returned from",
    "returned with",
-   "returned to"
+   "returned at"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: coming back to a topic is what the sentence describes.\nWhy the key fits: 'Return to' means to come back to a subject, which is what three approaches to one example amount to.\nWhy the others fail: 'Returned from' names a place one has left; 'returned with' names something brought back; 'returned at' is not a construction the verb takes.",
   "evidence": "coming back to a topic is what the sentence describes",
   "passage": ""
@@ -851,12 +851,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The bank ____ the loan application because the collateral was worth less than the amount requested.",
   "options": [
-   "turned down",
    "turned up",
+   "turned down",
    "turned away",
    "turned over"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: a reason of insufficient security explains a refusal.\nWhy the key fits: Insufficient collateral is a reason for refusing a loan, and 'turn down' is the verb for refusing an application.\nWhy the others fail: 'Turn up' means to arrive or to be found; 'turn away' means to refuse entry to a person, which is close but takes people rather than applications; 'turn over' means to hand over or to rotate.",
   "evidence": "a reason of insufficient security explains a refusal",
   "passage": ""
@@ -868,12 +868,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two firms had been ____ a merger for a year before either board would admit it.",
   "options": [
+   "refusing",
    "denying",
    "discussing",
-   "refusing",
    "cancelling"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: a year of talks that neither board would admit to is what the sentence describes.\nWhy the key fits: The boards' reluctance to admit it means talks were going on privately, so the blank needs a word for holding discussions. 'Discussing' supplies it and makes the year of secrecy the sentence's point.\nWhy the others fail: 'Denying' and 'refusing' would make the boards' admission the opposite of the truth, and 'cancelling' would mean there was nothing left to admit; the sentence's 'before either board would admit it' requires an activity that was real but unacknowledged.",
   "evidence": "a year of talks that neither board would admit to is what the sentence describes",
   "passage": ""
@@ -886,11 +886,11 @@
   "prompt": "Ever since Girish won the prestigious prize, he has been behaving ____, as though his colleagues were now his subordinates.",
   "options": [
    "ambitiously",
+   "controversially",
    "cautiously",
-   "condescendingly",
-   "controversially"
+   "condescendingly"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: the clause after the comma defines the manner — treating equals as subordinates.\nWhy the key fits: Treating colleagues as subordinates is behaving as if one were superior, which is what 'condescendingly' names. The sentence's second clause is a gloss on the first.\nWhy the others fail: 'Ambitiously' concerns what he wants rather than how he treats people; 'cautiously' is the opposite of the described manner; 'controversially' describes how his behaviour was received, not what it was.",
   "evidence": "the clause after the comma defines the manner — treating equals as subordinates",
   "passage": ""
@@ -902,12 +902,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The judge's remarks were ____: he praised the witness's honesty and then doubted every fact she had given.",
   "options": [
+   "contradictory",
    "consistent",
-   "technical",
    "generous",
-   "contradictory"
+   "technical"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the colon gives two halves that cannot both be held together.\nWhy the key fits: Praising a witness's honesty and then doubting all her facts pulls in two directions at once, which is what 'contradictory' names. The colon is the evidence for it.\nWhy the others fail: 'Consistent' would need the two halves to support each other, and they do not; 'generous' would describe only the praise; 'technical' would describe the vocabulary of the remarks, not their internal relation.",
   "evidence": "the colon gives two halves that cannot both be held together",
   "passage": ""
@@ -919,12 +919,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The scheme's benefits were ____: money was promised in the first year and has not yet arrived in the fourth.",
   "options": [
-   "elusive",
    "substantial",
+   "elusive",
    "immediate",
    "documented"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: promised repeatedly and never delivered is the sense the colon gives.\nWhy the key fits: A benefit promised in year one and still missing in year four is one that keeps escaping, which is what 'elusive' means. The colon supplies the evidence of a thing continually not arriving.\nWhy the others fail: 'Substantial' concerns size, and nothing in the colon measures it; 'immediate' is contradicted by the years that have passed; 'documented' concerns paperwork, and the complaint is about delivery.",
   "evidence": "promised repeatedly and never delivered is the sense the colon gives",
   "passage": ""
@@ -936,12 +936,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The novel's prose is ____ rather than ornate: the sentences are short, the verbs are active, and no image is used twice.",
   "options": [
+   "modern",
    "careless",
    "plain",
-   "modern",
    "dense"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: 'rather than ornate' plus a colon listing bare, active writing.\nWhy the key fits: Short sentences, active verbs and no repeated imagery describe the austere manner of writing, and the contrast with 'ornate' fixes the term the sentence wants.\nWhy the others fail: 'Dense' is the opposite of what short active sentences produce; 'careless' is a fault, and the list describes a deliberate style; 'modern' names a period and the colon gives no date.",
   "evidence": "'rather than ornate' plus a colon listing bare, active writing",
   "passage": ""
@@ -954,11 +954,11 @@
   "prompt": "The witness's evidence was ____: she could not say who had been present, when the meeting began, or what was decided.",
   "options": [
    "irrelevant",
+   "detailed",
    "hostile",
-   "vague",
-   "detailed"
+   "vague"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: three questions left unanswered are the marks of imprecision, not of irrelevance.\nWhy the key fits: A witness unable to give any of the three particulars the sentence asks for is giving evidence without precision, which is what 'vague' means.\nWhy the others fail: 'Irrelevant' would mean the questions did not matter, and they plainly do; 'hostile' names an attitude she is not shown to have; 'detailed' contradicts the three failures.",
   "evidence": "three questions left unanswered are the marks of imprecision, not of irrelevance",
   "passage": ""
@@ -970,12 +970,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The government's response was ____: it announced a review and set no date for reporting.",
   "options": [
+   "evasive",
    "decisive",
-   "prompt",
    "generous",
-   "evasive"
+   "prompt"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: an announcement that commits to nothing is the pattern the colon shows.\nWhy the key fits: A review with no reporting date is a way of appearing to act while avoiding a commitment, which is what 'evasive' names.\nWhy the others fail: 'Decisive' would require a decision, and none is taken; 'generous' concerns what was given; 'prompt' concerns speed, and the sentence is about what the announcement withheld.",
   "evidence": "an announcement that commits to nothing is the pattern the colon shows",
   "passage": ""
@@ -987,12 +987,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two reports are ____: one puts the loss at forty lives and the other at four hundred.",
   "options": [
-   "irreconcilable",
    "compatible",
+   "irreconcilable",
    "identical",
    "incomplete"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: a factor of ten between two counts of the same event.\nWhy the key fits: Two counts of the same loss that differ tenfold cannot both be right and cannot be combined, which is what 'irreconcilable' means.\nWhy the others fail: 'Compatible' would mean both could stand together; 'identical' is contradicted by the figures; 'incomplete' concerns missing information rather than disagreement between accounts.",
   "evidence": "a factor of ten between two counts of the same event",
   "passage": ""
@@ -1005,11 +1005,11 @@
   "prompt": "The instructions were ____ enough to be read in a minute and detailed enough to answer every question the class raised.",
   "options": [
    "vague",
-   "concise",
    "verbose",
+   "concise",
    "technical"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: 'enough to be read in a minute' values brevity, and the second half conserves the content.\nWhy the key fits: Something read in a minute that still answers every question is short without losing anything, which is what 'concise' means.\nWhy the others fail: 'Vague' would fail the second half; 'verbose' would fail the first; 'technical' concerns vocabulary, not length.",
   "evidence": "'enough to be read in a minute' values brevity, and the second half conserves the content",
   "passage": ""
@@ -1022,11 +1022,11 @@
   "prompt": "The museum's account of the painting's history is ____: three previous owners are named and a fourth, documented in the sale catalogue, is left out.",
   "options": [
    "exhaustive",
+   "recent",
    "convoluted",
-   "selective",
-   "recent"
+   "selective"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: a documented owner omitted from an account is the mark of a choice about what to include.\nWhy the key fits: An account that names three owners and drops a fourth that is in the record is one that has picked its material, which is what 'selective' means.\nWhy the others fail: 'Exhaustive' is exactly what the omission denies; 'convoluted' concerns how the account is written; 'recent' concerns when it was written.",
   "evidence": "a documented owner omitted from an account is the mark of a choice about what to include",
   "passage": ""
@@ -1038,12 +1038,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The economist's forecast was ____: she gave a single figure and refused to state a range.",
   "options": [
+   "categorical",
    "tentative",
-   "cautious",
    "hedged",
-   "categorical"
+   "cautious"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: one figure and a refusal to give a range is the mark of an unqualified claim.\nWhy the key fits: A single figure with no range and no qualification is a claim stated without reservation, which is what 'categorical' means.\nWhy the others fail: 'Tentative', 'hedged' and 'cautious' all describe a forecast that softens itself, which is the opposite of what the colon describes.",
   "evidence": "one figure and a refusal to give a range is the mark of an unqualified claim",
   "passage": ""
@@ -1055,12 +1055,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee's minutes are ____: they record the decisions and say nothing about how they were reached.",
   "options": [
-   "partial",
    "verbatim",
+   "partial",
    "signed",
    "lengthy"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: decisions kept and reasoning dropped is a record of part of the meeting.\nWhy the key fits: A record that keeps the outcomes and drops the arguments covers only part of what happened, which is what 'partial' means in its sense of incomplete.\nWhy the others fail: 'Verbatim' would mean every word was recorded, which the omissions deny; 'signed' and 'lengthy' are properties the colon neither states nor implies.",
   "evidence": "decisions kept and reasoning dropped is a record of part of the meeting",
   "passage": ""
@@ -1073,11 +1073,11 @@
   "prompt": "The village's decline was ____: the mill closed in 1974, the school in 1991 and the last shop in 2008.",
   "options": [
    "sudden",
-   "gradual",
    "reversible",
+   "gradual",
    "recent"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: three closures spread over thirty-four years is the pace the colon establishes.\nWhy the key fits: Losses at intervals of seventeen years over a generation are not sudden, and the sentence is measuring pace. 'Gradual' names it.\nWhy the others fail: 'Sudden' is contradicted by the dates; 'reversible' is a claim about the future the sentence does not make; 'recent' would place the decline in the last few years, and the first closure is fifty years back.",
   "evidence": "three closures spread over thirty-four years is the pace the colon establishes",
   "passage": ""
@@ -1090,11 +1090,11 @@
   "prompt": "The two theories are ____: every experiment that confirms one also confirms the other, and no test yet devised separates them.",
   "options": [
    "incompatible",
+   "incomplete",
    "contradictory",
-   "equivalent",
-   "incomplete"
+   "equivalent"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: identical predictions with no separating test is the relation the colon describes.\nWhy the key fits: When no experiment can distinguish two theories, they stand in the same evidential position, which is what 'equivalent' names.\nWhy the others fail: 'Incompatible' and 'contradictory' would mean the theories conflict, and the sentence says they agree on every test; 'incomplete' would describe each theory rather than their relation.",
   "evidence": "identical predictions with no separating test is the relation the colon describes",
   "passage": ""
@@ -1106,12 +1106,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The clerk's error was ____: the same figure appears wrongly in eleven separate entries.",
   "options": [
+   "systematic",
    "random",
-   "deliberate",
    "trivial",
-   "systematic"
+   "deliberate"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: eleven appearances of one mistake is a pattern, not a slip.\nWhy the key fits: A mistake repeated in eleven entries is produced by something in the method rather than by chance, which is what 'systematic' means.\nWhy the others fail: 'Random' would mean the errors fell differently each time; 'trivial' concerns importance rather than pattern; 'deliberate' would require intention, and nothing in the sentence shows it.",
   "evidence": "eleven appearances of one mistake is a pattern, not a slip",
   "passage": ""
@@ -1123,12 +1123,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "His apology was ____: he named the harm, the people affected and the date, and left out any expression of regret.",
   "options": [
-   "partial",
    "fulsome",
+   "partial",
    "prompt",
    "sincere"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: the details are all there and the regret is missing.\nWhy the key fits: An apology that supplies every particular and withholds the regret covers some of what an apology is, which is what 'partial' means.\nWhy the others fail: 'Fulsome' means excessive and insincere in flattery, which is not at issue; 'prompt' concerns timing; 'sincere' is what the missing regret rules out.",
   "evidence": "the details are all there and the regret is missing",
   "passage": ""
@@ -1141,11 +1141,11 @@
   "prompt": "The evidence is ____: no witness saw the meeting, but three letters place both men in the same town that week.",
   "options": [
    "direct",
-   "circumstantial",
    "documentary",
+   "circumstantial",
    "conclusive"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: facts from which the meeting is inferred are the definition the colon gives.\nWhy the key fits: Letters establishing opportunity are facts from which the meeting is concluded rather than facts that show it, which is the definition of circumstantial evidence.\nWhy the others fail: 'Direct' would require someone who saw it, and the sentence says nobody did; 'documentary' describes the material, not the kind of inference; 'conclusive' would mean the question was settled, and inference from opportunity does not settle it.",
   "evidence": "facts from which the meeting is inferred are the definition the colon gives",
   "passage": ""
@@ -1157,12 +1157,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The young poet's style is ____: it borrows its imagery from Auden, its line breaks from Larkin and its tone from nobody at all.",
   "options": [
-   "mature",
+   "spare",
    "original",
-   "derivative",
-   "spare"
+   "mature",
+   "derivative"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: two borrowed features and one that is nobody's is the balance the colon strikes.\nWhy the key fits: A style assembled from two identifiable sources is derived from them, which is what 'derivative' means, and the third clause keeps the judgement from being absolute.\nWhy the others fail: 'Original' is what the borrowings deny; 'mature' and 'spare' describe qualities of the writing, and the colon is about where its features come from.",
   "evidence": "two borrowed features and one that is nobody's is the balance the colon strikes",
   "passage": ""
@@ -1174,12 +1174,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The scheme is ____: it has run for three years and nobody has been able to say what it was for.",
   "options": [
+   "pointless",
    "transparent",
-   "ambitious",
    "expensive",
-   "pointless"
+   "ambitious"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: three years without an answer to what it was for is the sentence's verdict.\nWhy the key fits: A scheme that nobody can justify after three years has no discernible purpose, which is what 'pointless' means.\nWhy the others fail: 'Transparent' would mean its purpose was obvious; 'expensive' concerns cost, which the sentence does not mention; 'ambitious' would imply a purpose too large rather than absent.",
   "evidence": "three years without an answer to what it was for is the sentence's verdict",
   "passage": ""
@@ -1191,12 +1191,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The minister's reply was ____: it answered a question she had not been asked and left the one she had been asked untouched.",
   "options": [
-   "evasive",
    "forthright",
+   "evasive",
    "concise",
    "technical"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: answering something else is the standard shape of avoidance.\nWhy the key fits: Substituting a question of one's own for the one asked is a way of not answering, which is what 'evasive' means.\nWhy the others fail: 'Forthright' would describe a direct answer, which this is not; 'concise' concerns length; 'technical' concerns vocabulary.",
   "evidence": "answering something else is the standard shape of avoidance",
   "passage": ""
@@ -1209,11 +1209,11 @@
   "prompt": "The archive is ____: the letters are catalogued by date, the photographs by photographer, and the maps not at all.",
   "options": [
    "complete",
-   "uneven",
    "accessible",
+   "uneven",
    "organised"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: two schemes of arrangement and one absence is a difference in treatment.\nWhy the key fits: A collection sorted two ways and a third part left unsorted has been treated inconsistently, which is what 'uneven' means.\nWhy the others fail: 'Complete' would mean everything was catalogued, and the maps are not; 'accessible' concerns who may use it; 'organised' is too favourable, given the third part.",
   "evidence": "two schemes of arrangement and one absence is a difference in treatment",
   "passage": ""
@@ -1226,11 +1226,11 @@
   "prompt": "The treaty's wording was ____: each side has read the disputed clause in a way that supports its own position.",
   "options": [
    "precise",
+   "lengthy",
    "final",
-   "ambiguous",
-   "lengthy"
+   "ambiguous"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: a clause that supports two opposite readings is the definition of the term.\nWhy the key fits: A clause both sides can read in their own favour admits more than one meaning, which is what 'ambiguous' means.\nWhy the others fail: 'Precise' is what two rival readings deny; 'final' concerns whether it can still change; 'lengthy' concerns length.",
   "evidence": "a clause that supports two opposite readings is the definition of the term",
   "passage": ""
@@ -1242,12 +1242,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee's questioning was ____: members returned to the same discrepancy five times and accepted no answer.",
   "options": [
+   "persistent",
    "desultory",
-   "brief",
    "hostile",
-   "persistent"
+   "brief"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: five returns to one point is the behaviour the colon reports.\nWhy the key fits: Coming back to the same discrepancy five times until an answer is given is dogged repetition, which is what 'persistent' means.\nWhy the others fail: 'Desultory' means lacking method or skipping about, which is the opposite of returning five times; 'hostile' names a manner the sentence does not describe; 'brief' is contradicted by five rounds.",
   "evidence": "five returns to one point is the behaviour the colon reports",
   "passage": ""
@@ -1259,12 +1259,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The data are ____: the survey covers only households with a telephone line.",
   "options": [
-   "skewed",
    "representative",
+   "skewed",
    "abundant",
    "recent"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: one class of household only is a bias in who was counted.\nWhy the key fits: A sample drawn only from households with a telephone line leaves out those without one, which distorts the picture: 'skewed' names that distortion.\nWhy the others fail: 'Representative' is what the restriction rules out; 'abundant' concerns quantity; 'recent' concerns date, and the sentence is about who was included.",
   "evidence": "one class of household only is a bias in who was counted",
   "passage": ""
@@ -1277,11 +1277,11 @@
   "prompt": "The novelist's later work is ____: the same three characters appear under new names in each of the last four books.",
   "options": [
    "varied",
-   "repetitive",
    "experimental",
+   "repetitive",
    "autobiographical"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: one set of characters returning four times is what the colon reports.\nWhy the key fits: The same figures reappearing under different names book after book is a pattern that repeats itself, which is what 'repetitive' means.\nWhy the others fail: 'Varied' is contradicted by the reappearance; 'experimental' would imply formal novelty; 'autobiographical' would require the characters to be the author's own, which the sentence does not say.",
   "evidence": "one set of characters returning four times is what the colon reports",
   "passage": ""
@@ -1295,10 +1295,10 @@
   "options": [
    "lenient",
    "nominal",
-   "maximal",
-   "suspended"
+   "suspended",
+   "maximal"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: the maximum imposed is the fact the colon gives.\nWhy the key fits: A sentence equal to the maximum the law allows is the fullest sentence available, which is what 'maximal' means.\nWhy the others fail: 'Lenient' would mean less than the offence deserved; 'nominal' means token or in name only, which is the opposite of seven years; 'suspended' means not served, and the sentence says nothing of the kind.",
   "evidence": "the maximum imposed is the fact the colon gives",
   "passage": ""
@@ -1310,12 +1310,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The manager's instructions were ____: he told the team what had to be achieved and left every decision about method to them.",
   "options": [
+   "permissive",
    "prescriptive",
-   "detailed",
    "vague",
-   "permissive"
+   "detailed"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the outcome is fixed and the method is not — the blank names the second half.\nWhy the key fits: An instruction that sets the aim and leaves the method open gives the team latitude, which is what 'permissive' names. The colon states what was given and what was withheld.\nWhy the others fail: 'Prescriptive' would mean the method was laid down, which the colon denies; 'vague' would mean the aim was unclear, and it is stated; 'detailed' concerns how much was said, not what was left to the team.",
   "evidence": "the outcome is fixed and the method is not — the blank names the second half",
   "passage": ""
@@ -1327,12 +1327,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "His account of the meeting was ____: he described who spoke and in what order and never said what anyone meant.",
   "options": [
-   "literal",
    "annotated",
+   "literal",
    "partisan",
    "speculative"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: order of speaking kept and meaning omitted is the distinction the colon draws.\nWhy the key fits: A record of who spoke and when, with no reading of intent, stays with the surface of what happened, which is what 'literal' means here.\nWhy the others fail: 'Annotated' would mean he added commentary, which the colon denies; 'partisan' would mean he took a side; 'speculative' is the opposite of the plain record given.",
   "evidence": "order of speaking kept and meaning omitted is the distinction the colon draws",
   "passage": ""
@@ -1345,11 +1345,11 @@
   "prompt": "The charity's accounts were ____: every rupee was recorded twice and an independent auditor checked the ledger each quarter.",
   "options": [
    "opaque",
-   "meticulous",
    "generous",
+   "meticulous",
    "provisional"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: double recording and quarterly audit is care taken over detail.\nWhy the key fits: Two records of every rupee and a quarterly independent check is attention of the closest kind, which is what 'meticulous' means.\nWhy the others fail: 'Opaque' is what the double entry and audit rule out; 'generous' concerns how much was given; 'provisional' would mean the accounts were not final, and they have been audited.",
   "evidence": "double recording and quarterly audit is care taken over detail",
   "passage": ""
@@ -1361,12 +1361,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two versions of the story are ____ in every particular that can be checked and differ only in what neither can prove.",
   "options": [
-   "divergent",
+   "unverifiable",
    "irreconcilable",
-   "identical",
-   "unverifiable"
+   "divergent",
+   "identical"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: agreement on everything checkable is the fact the sentence states.\nWhy the key fits: Two accounts that agree wherever a check is possible and part only where neither can be tested are identical in the verifiable part. 'Identical' names that agreement.\nWhy the others fail: 'Irreconcilable' and 'divergent' would mean the accounts conflict, and the sentence says they agree on everything checkable; 'unverifiable' describes the part that cannot be checked rather than the versions themselves.",
   "evidence": "agreement on everything checkable is the fact the sentence states",
   "passage": ""
@@ -1378,12 +1378,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The professor's objection was ____: she accepted the data, the method and the conclusion and disputed only the title of the paper.",
   "options": [
+   "peripheral",
    "fundamental",
-   "sustained",
    "hostile",
-   "peripheral"
+   "sustained"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: everything substantive accepted and a title disputed is the measure of the objection's weight.\nWhy the key fits: A dispute confined to a title, with data, method and conclusion all accepted, is an objection at the edge of the work, which is what 'peripheral' names.\nWhy the others fail: 'Fundamental' would mean the objection struck at the foundations, which the colon denies; 'hostile' describes a manner; 'sustained' describes how long an objection is pressed, not how central it is.",
   "evidence": "everything substantive accepted and a title disputed is the measure of the objection's weight",
   "passage": ""
@@ -1395,12 +1395,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The scheme was ____ from the outset: it required a technology that had not been demonstrated and a market that did not yet exist.",
   "options": [
-   "stillborn",
    "viable",
+   "stillborn",
    "ambitious",
    "controversial"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: two conditions that cannot be met make the scheme dead at birth.\nWhy the key fits: A plan resting on two things that do not exist cannot begin, and 'stillborn' is the word for something that fails at the moment of starting, which 'from the outset' confirms.\nWhy the others fail: 'Ambitious' would leave the outcome open; 'controversial' would mean people disagreed about it; 'viable' is the opposite of what the colon establishes.",
   "evidence": "two conditions that cannot be met make the scheme dead at birth",
   "passage": ""
@@ -1413,11 +1413,11 @@
   "prompt": "The witness's testimony was ____: it was consistent with itself across three interviews and contradicted by two other witnesses.",
   "options": [
    "reliable",
+   "corroborated",
    "problematic",
-   "unimpeachable",
-   "corroborated"
+   "unimpeachable"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: self-consistency plus contradiction by others is the combination the colon gives.\nWhy the key fits: Testimony that holds together internally but conflicts with everyone else cannot simply be accepted, which is what 'problematic' names. The sentence is careful to give one point in its favour and one against.\nWhy the others fail: 'Reliable' and 'unimpeachable' would ignore the two contradicting witnesses; 'corroborated' is the opposite of what other witnesses did, since they contradicted it.",
   "evidence": "self-consistency plus contradiction by others is the combination the colon gives",
   "passage": ""
@@ -1430,11 +1430,11 @@
   "prompt": "The book's argument is ____: each chapter is convincing and the chapters do not add up to the conclusion announced on the cover.",
   "options": [
    "rigorous",
+   "polemical",
    "accessible",
-   "disjointed",
-   "polemical"
+   "disjointed"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: convincing parts that do not assemble into the whole is a failure of joining.\nWhy the key fits: Chapters that persuade one by one and fail to support the advertised conclusion are pieces that do not connect, which is what 'disjointed' means.\nWhy the others fail: 'Rigorous' would address the quality of each argument, and the complaint is about how they join; 'accessible' concerns difficulty; 'polemical' concerns the book's stance.",
   "evidence": "convincing parts that do not assemble into the whole is a failure of joining",
   "passage": ""
@@ -1446,12 +1446,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The old bridge is ____: it has carried traffic for a century and no engineer will now certify it.",
   "options": [
-   "sturdy",
+   "unsafe",
    "historic",
-   "protected",
-   "unsafe"
+   "sturdy",
+   "protected"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: 'no engineer will now certify it' is the operative clause, and 'and' makes it the point.\nWhy the key fits: Long service is offered against the refusal to certify, and the refusal is what the sentence has been building to. The blank must name the present condition, which is that it cannot be declared fit.\nWhy the others fail: 'Sturdy' reads only the century of use and ignores the engineers; 'historic' is a status rather than a safety judgement; 'protected' would mean someone had listed it, which is not said.",
   "evidence": "'no engineer will now certify it' is the operative clause, and 'and' makes it the point",
   "passage": ""
@@ -1463,12 +1463,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee's report is ____: it was completed in March, submitted in June and released to the public in December.",
   "options": [
-   "delayed",
    "prompt",
+   "delayed",
    "confidential",
    "thorough"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: three dates nine months apart is the lapse the colon measures.\nWhy the key fits: A report finished in March and released in December has been held back, and the sequence of dates is what shows it. 'Delayed' names the lapse.\nWhy the others fail: 'Prompt' is contradicted by the nine months; 'confidential' describes its status while it was held, not the fact that it was eventually released; 'thorough' concerns its content.",
   "evidence": "three dates nine months apart is the lapse the colon measures",
   "passage": ""
@@ -1481,11 +1481,11 @@
   "prompt": "Her criticism of the paper was ____: she named the exact table that was wrong and showed the arithmetic that contradicted it.",
   "options": [
    "diffuse",
-   "devastating",
    "courteous",
+   "devastating",
    "tentative at first"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: an identified error with the arithmetic to prove it is a criticism that cannot be answered.\nWhy the key fits: A specific table, a demonstrated contradiction in the arithmetic: the objection is one the paper cannot survive, which is what 'devastating' means.\nWhy the others fail: 'Diffuse' means spread out and unfocused, the opposite of an exact table; 'courteous' describes her manner, not the force of the objection; 'tentative' is contradicted by the arithmetic shown.",
   "evidence": "an identified error with the arithmetic to prove it is a criticism that cannot be answered",
   "passage": ""
@@ -1499,10 +1499,10 @@
   "options": [
    "certain",
    "fraudulent",
-   "provisional",
-   "quite irrelevant"
+   "quite irrelevant",
+   "provisional"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: strong physical evidence and one thin document is the balance the colon sets.\nWhy the key fits: A match of palette and period supports the attribution, but a single dealer's note is too little documentary backing to close the question. 'Provisional' names a conclusion held pending more.\nWhy the others fail: 'Certain' overstates what one note can establish; 'fraudulent' would require bad faith; 'irrelevant' describes the evidence's bearing rather than the attribution's standing.",
   "evidence": "strong physical evidence and one thin document is the balance the colon sets",
   "passage": ""
@@ -1514,12 +1514,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two companies' accounts of the negotiation are ____: each concedes the same three points and disputes the same one.",
   "options": [
+   "convergent",
    "contradictory",
-   "incomplete",
    "self-serving",
-   "convergent"
+   "incomplete"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the same concessions and the same single dispute on both sides is agreement about the shape.\nWhy the key fits: Two accounts that agree on three points and contest one are moving towards each other, which is what 'convergent' names.\nWhy the others fail: 'Contradictory' would mean the accounts conflict throughout, and the sentence says they agree on three of four; 'self-serving' would explain a bias, not a pattern of agreement.",
   "evidence": "the same concessions and the same single dispute on both sides is agreement about the shape",
   "passage": ""
@@ -1531,12 +1531,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The teacher's correction was ____: she wrote the rule beside the error and the page number of the rule's statement.",
   "options": [
-   "exemplary",
    "peremptory",
+   "exemplary",
    "perfunctory",
    "harsh"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: a rule, a page reference and the error together are a model of what a correction can be.\nWhy the key fits: Naming the error, the rule it broke and where the rule is stated is a correction that could serve as a pattern for others, which is what 'exemplary' means.\nWhy the others fail: 'Perfunctory' and 'peremptory' both describe a correction done without care, which the page reference contradicts; 'harsh' describes severity, and supplying the rule is the opposite.",
   "evidence": "a rule, a page reference and the error together are a model of what a correction can be",
   "passage": ""
@@ -1548,12 +1548,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The results are ____: the effect held in four of the five trials and disappeared entirely in the fifth.",
   "options": [
+   "negligible",
    "robust",
    "inconclusive",
-   "negligible",
    "conclusive in part"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: four holds and one disappearance on the same protocol leaves the question open.\nWhy the key fits: An effect that fails in one trial out of five under the same conditions has not been established, which is what 'inconclusive' means.\nWhy the others fail: 'Robust' would mean the effect survived every trial; 'conclusive' is what the fifth trial prevents; 'negligible' concerns size, and the sentence concerns consistency.",
   "evidence": "four holds and one disappearance on the same protocol leaves the question open",
   "passage": ""
@@ -1566,11 +1566,11 @@
   "prompt": "The translator's preface is ____: it explains why she chose free verse and says nothing about her choice of words.",
   "options": [
    "comprehensive",
+   "learned",
    "hostile",
-   "one-sided",
-   "learned"
+   "one-sided"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: one choice explained and another left out is the account's coverage.\nWhy the key fits: A preface that justifies one decision and passes over another presents only part of the translator's reasoning, which is what 'one-sided' means.\nWhy the others fail: 'Comprehensive' is denied by the omission; 'hostile' names a tone; 'learned' concerns how much scholarship is on show, not what was covered.",
   "evidence": "one choice explained and another left out is the account's coverage",
   "passage": ""
@@ -1582,12 +1582,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The village's account of the flood is ____: it names eight houses that were lost and does not mention the two that were never rebuilt.",
   "options": [
+   "selective",
    "exhaustive",
-   "recent",
    "confused",
-   "selective"
+   "recent"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: a documented omission is a choice about what to include.\nWhy the key fits: An account that lists some losses and leaves out others that are known has chosen its contents, which is what 'selective' means.\nWhy the others fail: 'Exhaustive' is contradicted by the two omitted houses; 'confused' would mean the account contradicts itself, not that it omits; 'recent' concerns date.",
   "evidence": "a documented omission is a choice about what to include",
   "passage": ""
@@ -1599,12 +1599,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The firm's explanation was ____: it blamed the weather for the delay and had purchased the components three months late.",
   "options": [
-   "disingenuous",
    "coherent",
+   "disingenuous",
    "technical",
    "belated"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: a stated cause undercut by the firm's own conduct is a claim not to be trusted.\nWhy the key fits: Weather is offered as the cause while the late purchase is the firm's own doing, which makes the explanation one that knows better, and 'disingenuous' names that.\nWhy the others fail: 'Coherent' would mean the explanation held together, and the two clauses pull it apart; 'technical' concerns its vocabulary; 'belated' concerns when it was given.",
   "evidence": "a stated cause undercut by the firm's own conduct is a claim not to be trusted",
   "passage": ""
@@ -1617,11 +1617,11 @@
   "prompt": "The lecture was ____: two of the four case studies were drawn from the same firm under two different names.",
   "options": [
    "representative",
-   "flawed",
    "energetic",
+   "flawed",
    "advanced"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: one firm counted twice in a small sample is a defect in the evidence.\nWhy the key fits: Two of four cases turning out to be the same firm means the material is not what it appears, which is what 'flawed' names.\nWhy the others fail: 'Representative' is what the duplication undermines; 'energetic' describes delivery; 'advanced' describes level.",
   "evidence": "one firm counted twice in a small sample is a defect in the evidence",
   "passage": ""
@@ -1634,11 +1634,11 @@
   "prompt": "The apology was ____: it was issued within the hour and named nobody who had been harmed.",
   "options": [
    "belated",
+   "fulness of feeling",
    "grudging",
-   "incomplete",
-   "fulness of feeling"
+   "incomplete"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: promptness satisfied and the substance missing is the balance the sentence strikes.\nWhy the key fits: An apology that arrives at once but names none of the people affected has done half its work, which is what 'incomplete' means.\nWhy the others fail: 'Belated' is contradicted by the hour; 'grudging' would need evidence of reluctance, and speed suggests the opposite; 'fulsome' means excessive and flattering, which this apology is not.",
   "evidence": "promptness satisfied and the substance missing is the balance the sentence strikes",
   "passage": ""
@@ -1650,12 +1650,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The judge's reasoning is ____: it is careful and it rests on a statute that was repealed before the case began.",
   "options": [
+   "defective",
    "sound",
-   "generous",
    "terse",
-   "defective"
+   "generous"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: careful form on a repealed authority is a reasoning that fails in substance.\nWhy the key fits: Care taken over an argument whose foundation has been repealed produces reasoning that cannot stand, which is what 'defective' names.\nWhy the others fail: 'Sound' is denied by the repealed statute; 'terse' concerns length, and the reasoning is called careful; 'generous' describes a disposition, not an argument.",
   "evidence": "careful form on a repealed authority is a reasoning that fails in substance",
   "passage": ""
@@ -1667,12 +1667,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The data are ____: the sample is large, the collection was supervised, and the questionnaire changed halfway through.",
   "options": [
-   "compromised",
    "uniform",
+   "compromised",
    "abundant",
    "recent"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: a mid-study change of instrument undermines comparability.\nWhy the key fits: A questionnaire altered partway means the earlier and later responses were not gathered the same way, which damages the data's comparability: 'compromised' names that.\nWhy the others fail: 'Abundant' is already established by the large sample and misses the problem; 'uniform' is exactly what the change destroys; 'recent' concerns date.",
   "evidence": "a mid-study change of instrument undermines comparability",
   "passage": ""
@@ -1684,12 +1684,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The witness's manner was ____: she answered every question in the same flat tone, whether it was about her own safety or the weather.",
   "options": [
+   "evasive",
    "agitated",
    "impassive",
-   "evasive",
    "courteous"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: one tone for danger and trivia is the absence of visible feeling.\nWhy the key fits: The same flat tone for a question about her safety and one about the weather is a manner that shows nothing, which is what 'impassive' means.\nWhy the others fail: 'Agitated' is what the flatness denies; 'evasive' would mean she dodged questions, and the sentence says she answered them; 'courteous' concerns politeness.",
   "evidence": "one tone for danger and trivia is the absence of visible feeling",
   "passage": ""
@@ -1702,11 +1702,11 @@
   "prompt": "The proposal is ____: it asks for the whole budget in the first year and promises results in the fifth.",
   "options": [
    "prudent",
+   "reversible later",
    "modest",
-   "front-loaded",
-   "reversible later"
+   "front-loaded"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: spending at the start and reward at the end is the shape the colon describes.\nWhy the key fits: A budget drawn down entirely in year one with returns only in year five is arranged with the cost at the front, which is what 'front-loaded' names.\nWhy the others fail: 'Prudent' would imply a spreading of risk, and the shape described is the opposite; 'modest' is contradicted by the whole budget; 'reversible' concerns whether it can be undone.",
   "evidence": "spending at the start and reward at the end is the shape the colon describes",
   "passage": ""
@@ -1718,14 +1718,439 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The historian's use of sources is ____: she quotes the accounts that undermine her thesis at greater length than those that support it.",
   "options": [
+   "scrupulous",
    "partisan",
-   "economical",
    "haphazard",
-   "scrupulous"
+   "economical"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: giving the opposing evidence more room than one's own is the mark of care.\nWhy the key fits: Quoting hostile accounts at greater length than friendly ones is a discipline that works against the writer's own case, which is what 'scrupulous' means.\nWhy the others fail: 'Partisan' is the opposite of what longer quotation of hostile sources shows; 'haphazard' would mean no principle governed the choice; 'economical' would mean she quoted less, and she quotes the opposition more.",
   "evidence": "giving the opposing evidence more room than one's own is the mark of care",
+  "passage": ""
+ },
+ "fb21-01": {
+  "id": "fb21-01",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The clerk had been passed over twice, so when the promotion came he was in no ____ to argue about the terms.",
+  "options": [
+   "mood",
+   "mind",
+   "temper",
+   "spirit"
+  ],
+  "answer": 0,
+  "explanation": "Signal: 'in no ____ to' is a fixed frame, and only one noun of the four fills it.\nWhy the key fits: The idiom is 'in no mood to do something', meaning disinclined. The promotion arriving after two snubs explains the disinclination exactly.\nWhy the others fail: 'In no mind to' is not an idiom, 'temper' would need 'in a temper' without the negative frame, and 'spirit' belongs to 'in good spirits', which is a state rather than a willingness.",
+  "evidence": "'in no ____ to' is a fixed frame, and only one noun of the four fills it",
+  "passage": ""
+ },
+ "fb21-02": {
+  "id": "fb21-02",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The minister's answer was so ____ that the committee could not tell whether he had accepted the recommendation or rejected it.",
+  "options": [
+   "verbose",
+   "equivocal",
+   "deferential",
+   "categorical"
+  ],
+  "answer": 1,
+  "explanation": "Signal: 'could not tell whether' is the definition the sentence supplies.\nWhy the key fits: An answer that leaves the committee unable to say which way it went is equivocal, which is to say deliberately open to both readings.\nWhy the others fail: 'Categorical' is the opposite, an answer with no doubt in it. 'Verbose' is about length and 'deferential' about manner, and neither explains why the committee could not tell.",
+  "evidence": "'could not tell whether' is the definition the sentence supplies",
+  "passage": ""
+ },
+ "fb21-03": {
+  "id": "fb21-03",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "For years the two departments had worked at ____ purposes, one trying to cut costs and the other to spend the budget before the year ended.",
+  "options": [
+   "shared",
+   "odd",
+   "cross",
+   "opposite"
+  ],
+  "answer": 2,
+  "explanation": "Signal: the two aims named in the second half are opposed, and the frame is a fixed one.\nWhy the key fits: 'At cross purposes' means working towards ends that defeat each other, which is what cutting costs and spending down a budget do.\nWhy the others fail: 'At odds' would fit the meaning but the noun here must take 'at ____ purposes', and 'shared' and 'opposite' would both need different prepositions to work.",
+  "evidence": "the two aims named in the second half are opposed, and the frame is a fixed one",
+  "passage": ""
+ },
+ "fb21-04": {
+  "id": "fb21-04",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The inspector's report was ____ about the cause of the fire, naming three possibilities and committing to none of them.",
+  "options": [
+   "scathing",
+   "circumspect",
+   "definite",
+   "reticent"
+  ],
+  "answer": 3,
+  "explanation": "Signal: naming three and committing to none is the behaviour the word must describe.\nWhy the key fits: An account that lists possibilities and settles on none is being reticent about the cause, holding back the judgement the reader wants.\nWhy the others fail: 'Definite' is contradicted by the three possibilities, and 'scathing' is a tone the sentence never reports; 'circumspect' would describe care rather than the withholding the three unnamed possibilities show.",
+  "evidence": "naming three and committing to none is the behaviour the word must describe",
+  "passage": ""
+ },
+ "fb21-05": {
+  "id": "fb21-05",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two firms had been ____ horns over the contract for a year before either of them noticed that a third firm had won it.",
+  "options": [
+   "locking",
+   "butting",
+   "crossing",
+   "taking"
+  ],
+  "answer": 0,
+  "explanation": "Signal: '____ horns' is the fixed expression, and 'over the contract' names the dispute.\nWhy the key fits: 'Lock horns' means to become locked in argument, which is what a year of contest over one contract is.\nWhy the others fail: 'Butt' takes 'heads' rather than horns, 'cross swords' takes swords, and 'take horns' is not an expression at all; the distractors are the malformed variants the exam builds.",
+  "evidence": "'____ horns' is the fixed expression, and 'over the contract' names the dispute",
+  "passage": ""
+ },
+ "fb21-06": {
+  "id": "fb21-06",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "Her account of the meeting was ____ in every particular, and the two colleagues who had been present confirmed each detail without prompting.",
+  "options": [
+   "plausible",
+   "accurate",
+   "partial",
+   "vague"
+  ],
+  "answer": 1,
+  "explanation": "Signal: independent confirmation of each detail is the test the sentence applies.\nWhy the key fits: An account confirmed detail by detail by two people who were there is accurate in every particular.\nWhy the others fail: 'Plausible' would be the word for an account that merely sounds right, which the confirmations make unnecessary. 'Partial' and 'vague' are contradicted by 'every particular'.",
+  "evidence": "independent confirmation of each detail is the test the sentence applies",
+  "passage": ""
+ },
+ "fb21-07": {
+  "id": "fb21-07",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The old caretaker knew the building's ____ better than any plan did, and could say which wall was load-bearing without looking at it.",
+  "options": [
+   "outlay",
+   "output",
+   "layout",
+   "outlook"
+  ],
+  "answer": 2,
+  "explanation": "Signal: which wall bears weight is a question about how the building is arranged.\nWhy the key fits: The internal arrangement of a building is its layout, and knowing which wall carries the load is knowing the arrangement rather than the appearance.\nWhy the others fail: 'Outlay' is money spent, 'outlook' is a view or a prospect, and 'output' is what a system produces; none of them is a property a building has.",
+  "evidence": "which wall bears weight is a question about how the building is arranged",
+  "passage": ""
+ },
+ "fb21-08": {
+  "id": "fb21-08",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The committee's language was deliberately ____, using words that each member could read as agreeing with the position that member already held.",
+  "options": [
+   "blunt",
+   "slippery",
+   "precise",
+   "studied"
+  ],
+  "answer": 3,
+  "explanation": "Signal: words that each reader can take as agreement are words chosen to be elastic.\nWhy the key fits: Language that lets every member hear their own view endorsed is slippery, and 'deliberately' says the slipperiness was chosen rather than accidental.\nWhy the others fail: 'Precise' and 'blunt' close meanings down where the sentence needs them left open. 'Studied' describes care and deliberation, not the effect of the wording on the members.",
+  "evidence": "words that each reader can take as agreement are words chosen to be elastic",
+  "passage": ""
+ },
+ "fb21-09": {
+  "id": "fb21-09",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "He had a ____ escape when the ladder gave way, catching the gutter with one hand as he fell.",
+  "options": [
+   "narrow",
+   "close",
+   "near",
+   "tight"
+  ],
+  "answer": 0,
+  "explanation": "Signal: 'a ____ escape' is a fixed frame, and the catch by one hand is the margin.\nWhy the key fits: 'A narrow escape' means to come very close to harm and avoid it, which catching the gutter as he fell describes.\nWhy the others fail: 'Close' overlaps in meaning but 'a close escape' is not the established form; 'near' belongs to 'a near miss', which is the opposite outcome, and 'tight' takes 'corner' rather than escape.",
+  "evidence": "'a ____ escape' is a fixed frame, and the catch by one hand is the margin",
+  "passage": ""
+ },
+ "fb21-10": {
+  "id": "fb21-10",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The lecturer's digressions were so ____ that the audience lost the thread within ten minutes and never recovered it.",
+  "options": [
+   "fertile",
+   "frequent",
+   "relevant",
+   "circuitous"
+  ],
+  "answer": 1,
+  "explanation": "Signal: the thread is lost once and never picked up, which points at how far the talk wandered.\nWhy the key fits: Digressions that carry a listener away from the argument and leave them unable to return are circuitous, which is a matter of route rather than of number.\nWhy the others fail: 'Relevant' contradicts the loss of the thread, 'fertile' is a compliment the sentence does not pay, and 'frequent' counts the digressions rather than describing where they took the audience.",
+  "evidence": "the thread is lost once and never picked up, which points at how far the talk wandered",
+  "passage": ""
+ },
+ "fb21-11": {
+  "id": "fb21-11",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two witnesses had been ____ at each other in the corridor, and the usher had to separate them before the hearing resumed.",
+  "options": [
+   "barking",
+   "snapping",
+   "hissing",
+   "glaring"
+  ],
+  "answer": 2,
+  "explanation": "Signal: the usher's intervention shows an exchange rather than a look.\nWhy the key fits: 'Hissing at each other' names a low, hostile exchange of words, which is what requires an usher to step between two people.\nWhy the others fail: 'Glaring' is silent and would not need separating, and 'snapping' and 'barking' take 'at' but describe a single utterance rather than a sustained exchange.",
+  "evidence": "the usher's intervention shows an exchange rather than a look",
+  "passage": ""
+ },
+ "fb21-12": {
+  "id": "fb21-12",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The scheme was ____ from the start: the funding arrived after the deadline it was meant to meet, and the staff were hired after the work had been done.",
+  "options": [
+   "ambitious",
+   "delayed",
+   "flawed",
+   "doomed"
+  ],
+  "answer": 3,
+  "explanation": "Signal: funds after the deadline and staff after the work are failures the sentence treats as fatal.\nWhy the key fits: A scheme whose money and its people arrive after the moment they were needed has no path to success, which is what 'doomed from the start' asserts.\nWhy the others fail: 'Delayed' understates two failures that are sequential and terminal, and 'ambitious' and 'flawed' name a scale and a judgement the two clauses do not support.",
+  "evidence": "funds after the deadline and staff after the work are failures the sentence treats as fatal",
+  "passage": ""
+ },
+ "fb21-13": {
+  "id": "fb21-13",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The apprentice had been taken under the master's ____ and was expected to copy every joint before he was allowed to cut one himself.",
+  "options": [
+   "wing",
+   "arm",
+   "hand",
+   "care"
+  ],
+  "answer": 0,
+  "explanation": "Signal: 'taken under the ____' is a fixed frame for a person being mentored, and copying joints is what that mentorship looks like.\nWhy the key fits: 'Taken under someone's wing' means taken into their protection and guidance, which is what an apprentice copying joints before cutting one is.\nWhy the others fail: 'Under someone's hand' means under their control rather than their teaching, 'arm' is not used in this frame at all, and 'care' would need 'in the care of' rather than 'under the care'.",
+  "evidence": "'taken under the ____' is a fixed frame for a person being mentored, and copying joints is what that mentorship looks like",
+  "passage": ""
+ },
+ "fb21-14": {
+  "id": "fb21-14",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The evidence was ____, resting on one receipt and the recollection of a single clerk.",
+  "options": [
+   "sparse",
+   "thin",
+   "narrow",
+   "slender"
+  ],
+  "answer": 1,
+  "explanation": "Signal: one receipt and one recollection is the whole of it, which the word must measure.\nWhy the key fits: Evidence that amounts to a single receipt and a single memory is thin, which is a statement about how much of it there is.\nWhy the others fail: 'Slender' is close but collocates with 'hope' and 'majority' rather than evidence in this register, 'narrow' describes scope rather than quantity, and 'sparse' is used of distributions rather than of a case.",
+  "evidence": "one receipt and one recollection is the whole of it, which the word must measure",
+  "passage": ""
+ },
+ "fb21-15": {
+  "id": "fb21-15",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two accounts had been ____ together so often that the error had become the version everyone repeated.",
+  "options": [
+   "patched",
+   "cobbled",
+   "pieced",
+   "strung"
+  ],
+  "answer": 2,
+  "explanation": "Signal: an error surviving repetition means the accounts were joined into one narrative.\nWhy the key fits: 'Cobbled together' means assembled roughly from whatever was at hand, which is how an error gets built into a story before it becomes the received version.\nWhy the others fail: 'Pieced together' implies care and would not explain the error, 'patched' takes 'up' and describes repair, and 'strung together' is used of words or excuses rather than accounts.",
+  "evidence": "an error surviving repetition means the accounts were joined into one narrative",
+  "passage": ""
+ },
+ "fb21-16": {
+  "id": "fb21-16",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The report's recommendations were ____ enough to be adopted by a committee that had rejected three more radical proposals that year.",
+  "options": [
+   "expensive",
+   "vague",
+   "urgent",
+   "modest"
+  ],
+  "answer": 3,
+  "explanation": "Signal: adoption by a committee that has already refused radical proposals points at scale.\nWhy the key fits: Recommendations a cautious committee will accept after refusing radical ones are modest in scope, which is what made them adoptable rather than what made them good.\nWhy the others fail: 'Urgent' and 'expensive' describe pressure and cost, neither of which the contrast with radical proposals supplies, and 'vague' would explain adoption for a different reason than the sentence's own.",
+  "evidence": "adoption by a committee that has already refused radical proposals points at scale",
+  "passage": ""
+ },
+ "fb21-17": {
+  "id": "fb21-17",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The evidence was entirely ____, and the case rested on the order in which the events had been written down rather than on any of them.",
+  "options": [
+   "circumstantial",
+   "hearsay",
+   "documentary",
+   "direct"
+  ],
+  "answer": 0,
+  "explanation": "Signal: 'rested on the order in which the events had been written down' is the definition the sentence supplies.\nWhy the key fits: A case built on the sequence of events rather than on the events themselves is circumstantial: it invites an inference instead of establishing a fact.\nWhy the others fail: 'Documentary' would name the medium and the sentence is describing the kind of inference, 'direct' is what the sentence denies, and 'hearsay' is a rule about who said it rather than about what the order proves.",
+  "evidence": "'rested on the order in which the events had been written down' is the definition the sentence supplies",
+  "passage": ""
+ },
+ "fb21-18": {
+  "id": "fb21-18",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The village had been ____ by the flood for three days, and the first lorry of supplies reached it on the fourth.",
+  "options": [
+   "cut up",
+   "cut off",
+   "cut in",
+   "cut out"
+  ],
+  "answer": 1,
+  "explanation": "Signal: 'by the flood' plus three days without supplies is the effect the particle must produce.\nWhy the key fits: 'Cut off' means isolated from what surrounds it, which is what a flood does to a village before a lorry can reach it.\nWhy the others fail: 'Cut up' means upset, 'cut in' means interrupt, and 'cut out' means remove; the exam builds exactly these one-particle distractors.",
+  "evidence": "'by the flood' plus three days without supplies is the effect the particle must produce",
+  "passage": ""
+ },
+ "fb21-19": {
+  "id": "fb21-19",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The argument was ____ enough to persuade the board and weak enough to fall apart the moment the auditors read it.",
+  "options": [
+   "detailed",
+   "plausible",
+   "cogent",
+   "confident"
+  ],
+  "answer": 2,
+  "explanation": "Signal: the two halves pull against each other, so the word must name the strength that failed.\nWhy the key fits: A case strong enough to carry a board and not strong enough to survive scrutiny is cogent on its surface, which is what makes the second half a surprise rather than a contradiction.\nWhy the others fail: 'Plausible' is the weaker claim and would make the board's persuasion puzzling; 'detailed' and 'confident' describe the presentation rather than the reasoning.",
+  "evidence": "the two halves pull against each other, so the word must name the strength that failed",
+  "passage": ""
+ },
+ "fb21-20": {
+  "id": "fb21-20",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The tenants had been ____ over the repairs for two years, and the landlord had answered none of the letters.",
+  "options": [
+   "wrangling",
+   "quarrelling",
+   "bargaining",
+   "haggling"
+  ],
+  "answer": 3,
+  "explanation": "Signal: 'over the repairs' with unanswered letters names a dispute rather than a negotiation.\nWhy the key fits: 'Wrangling over' means arguing at length and without resolution, which is what two years of unanswered letters describes.\nWhy the others fail: 'Bargaining' and 'haggling' both imply a price being settled, which repairs are not, and 'quarrelling' would take 'about' rather than 'over the repairs' in this idiom.",
+  "evidence": "'over the repairs' with unanswered letters names a dispute rather than a negotiation",
+  "passage": ""
+ },
+ "fb21-21": {
+  "id": "fb21-21",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The manuscript's marginal notes were ____ to the historian, since they recorded the reactions of a reader who had known the author.",
+  "options": [
+   "invaluable",
+   "valueless",
+   "worthless",
+   "negligible"
+  ],
+  "answer": 0,
+  "explanation": "Signal: a reader who knew the author gives the notes a worth the sentence is measuring.\nWhy the key fits: Notes by a reader who knew the author are invaluable, which means beyond price rather than without price.\nWhy the others fail: 'Valueless' and 'worthless' are the trap, since they differ from 'invaluable' by one letter; 'negligible' is a quantity too small to matter, which the sentence's interest denies.",
+  "evidence": "a reader who knew the author gives the notes a worth the sentence is measuring",
+  "passage": ""
+ },
+ "fb21-22": {
+  "id": "fb21-22",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The department's figures had been ____ with the regional office's for a decade, and nobody had noticed that the two sets counted different things.",
+  "options": [
+   "collated",
+   "compared",
+   "conflated",
+   "contrasted"
+  ],
+  "answer": 1,
+  "explanation": "Signal: two sets counting different things were treated as one, which the verb must name.\nWhy the key fits: Numbers treated as though they measured the same thing when they did not have been conflated, which is exactly the error nobody noticed.\nWhy the others fail: 'Compared' and 'contrasted' both keep the two sets apart, which is what would have exposed the difference. 'Collated' means gathered in order and does not carry the mistake.",
+  "evidence": "two sets counting different things were treated as one, which the verb must name",
+  "passage": ""
+ },
+ "fb21-23": {
+  "id": "fb21-23",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The play's second act was ____ with incident and the third with none, and the audience left arguing about which half was worse.",
+  "options": [
+   "brimming",
+   "rife",
+   "teeming",
+   "thick"
+  ],
+  "answer": 2,
+  "explanation": "Signal: 'with incident' takes one of these and the framework is a fixed collocation.\nWhy the key fits: 'Teeming with' means full of, and it is the form used of a text or a place crowded with things, which is what the second act is.\nWhy the others fail: 'Rife with' is used of something bad spreading, such as rumour or corruption, and would not be said of incident; 'brimming' takes 'with' but implies a container about to overflow, and 'thick with' is used of smoke or foliage.",
+  "evidence": "'with incident' takes one of these and the framework is a fixed collocation",
+  "passage": ""
+ },
+ "fb21-24": {
+  "id": "fb21-24",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two theories make the same predictions and differ only in their ____, which is why no experiment has separated them.",
+  "options": [
+   "funding",
+   "methods",
+   "authors",
+   "assumptions"
+  ],
+  "answer": 3,
+  "explanation": "Signal: 'same predictions' and 'no experiment' locate the difference in what each begins from.\nWhy the key fits: Theories that predict identically while starting from different premises differ in their assumptions, which is the only difference an experiment could not detect.\nWhy the others fail: 'Methods' and 'authors' are not properties a theory's predictions could be identical across, and 'funding' is not a part of a theory at all.",
+  "evidence": "'same predictions' and 'no experiment' locate the difference in what each begins from",
+  "passage": ""
+ },
+ "fb21-25": {
+  "id": "fb21-25",
+  "topic": "Verbal Ability — One Blank",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The letter had been ____ so many times that the signature was the only thing on it that anyone could read.",
+  "options": [
+   "photocopied",
+   "transcribed",
+   "drafted",
+   "circulated"
+  ],
+  "answer": 0,
+  "explanation": "Signal: a signature surviving while the text does not is the signature of repeated copying.\nWhy the key fits: Text that fades while a signature remains is what repeated photocopying leaves behind, since each copy loses a little of the original.\nWhy the others fail: 'Transcribed' would improve legibility rather than destroy it, 'drafted' is the first version and not a later one, and 'circulated' describes distribution without loss.",
+  "evidence": "a signature surviving while the text does not is the signature of repeated copying",
   "passage": ""
  },
  "fb9-01": {
@@ -1735,12 +2160,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The scheme was ____ in design and ____ in execution: the plan was sound and the delivery was a shambles.",
   "options": [
-   "haphazard; slipshod",
+   "sound; chaotic",
    "flawed; assured",
    "impeccable; meticulous",
-   "sound; chaotic"
+   "haphazard; slipshod"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the colon gives one half to each blank, in the order the blanks appear.\nWhy the key fits: The colon says the plan was sound and the delivery a shambles, so the first blank must be a virtue and the second a vice. 'Sound; chaotic' keeps that order exactly.\nWhy the others fail: 'Flawed' contradicts the soundness the colon states, 'assured' contradicts the shambles, and 'impeccable' with 'meticulous' or 'haphazard' with 'slipshod' gives two virtues or two vices where the colon describes a plan that was good and an execution that was not.",
   "evidence": "the colon gives one half to each blank, in the order the blanks appear",
   "passage": ""
@@ -1752,12 +2177,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "One who is ____ keeps working through obstacles, while one who is ____ gives up at the first setback.",
   "options": [
-   "assiduous; querulous",
    "querulous; assiduous",
+   "assiduous; querulous",
    "dogged; sullen",
    "listless; stubborn"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: 'while' sets two opposed characters, and 'keeps working' fixes the first.\nWhy the key fits: A person who works through obstacles is assiduous, and the contrasting figure who complains and quits is querulous. The 'while' promises opposition, and only one pair supplies a virtue and its opposite.\nWhy the others fail: The reversed pair attaches the complaining character to the clause about persistence, and 'sullen' and 'listless' describe moods rather than the persistence the first clause names.",
   "evidence": "'while' sets two opposed characters, and 'keeps working' fixes the first",
   "passage": ""
@@ -1769,12 +2194,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The evidence was ____ and the prose ____, so the report was read by everyone and quoted by nobody.",
   "options": [
+   "ample; turgid",
    "slight; opaque",
    "thin; lucid",
-   "ample; turgid",
    "copious; leaden"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: 'read by everyone' needs readable prose, and 'quoted by nobody' needs nothing worth quoting.\nWhy the key fits: The two effects split: everyone read it, so the prose was clear, and nobody quoted it, so the substance was thin. 'Thin; lucid' is the only pair that explains both halves of the outcome.\nWhy the others fail: 'Opaque' and 'leaden' prose would explain a report nobody read, and 'ample' or 'copious' evidence would explain one that was quoted; 'slight' at least leaves the prose unexplained, so each of the others accounts for one effect and contradicts the other.",
   "evidence": "'read by everyone' needs readable prose, and 'quoted by nobody' needs nothing worth quoting",
   "passage": ""
@@ -1786,12 +2211,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The lecturer was ____ but ____: the hall was full and half of it had left before the end.",
   "options": [
-   "celebrated; brisk",
+   "obscure; gripping",
    "tedious; popular",
-   "popular; tedious",
-   "obscure; gripping"
+   "celebrated; brisk",
+   "popular; tedious"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: 'but' sets the full hall against the emptying one, so the two blanks pull apart.\nWhy the key fits: A full hall shows popularity and an emptying one shows boredom; the 'but' requires one of each, in that order.\nWhy the others fail: The reversed pair makes the lecturer dull yet draws a full hall, which the second clause contradicts, and 'brisk' and 'gripping' would not empty a room.",
   "evidence": "'but' sets the full hall against the emptying one, so the two blanks pull apart",
   "passage": ""
@@ -1803,12 +2228,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two accounts are ____ in their conclusions and ____ in their reasoning, which is why the reviewer read one and skimmed the other.",
   "options": [
-   "divergent; sound",
+   "identical; different",
    "different; identical",
    "matching; parallel",
-   "identical; different"
+   "divergent; sound"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: the reviewer's two treatments imply the accounts differed in one respect only.\nWhy the key fits: Reading one and skimming the other means the second added nothing except its working; the conclusions were the same and the argument was not. 'Identical; different' gives that asymmetry.\nWhy the others fail: Matching pairs would leave no reason to treat the two accounts differently, and the reversed pair makes the reasoning the same and the conclusions different, which is exactly what would have made both worth reading.",
   "evidence": "the reviewer's two treatments imply the accounts differed in one respect only",
   "passage": ""
@@ -1820,12 +2245,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The translation is ____ with the original's argument and ____ with its jokes, which is why it is used in philosophy seminars and not in the theatre.",
   "options": [
-   "faithful; careless",
    "careless; faithful",
+   "faithful; careless",
    "scrupulous; boisterous",
    "sloppy; witty"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: the two settings in the second half tell you which half was preserved.\nWhy the key fits: Use in philosophy seminars shows the argument was carried over, and its absence from the theatre shows the humour was not. 'Faithful; careless' assigns the two in that order.\nWhy the others fail: 'Careless' with the argument would keep the translation out of seminars, and a pair that is 'witty' towards the jokes would have made it stageable.",
   "evidence": "the two settings in the second half tell you which half was preserved",
   "passage": ""
@@ -1837,12 +2262,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The witness was ____ but ____, so the court believed the account and doubted the identification.",
   "options": [
+   "convincing; certain",
    "hesitant; credible",
    "credible; hesitant",
-   "convincing; certain",
    "doubtful; assured"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: belief and doubt are attached to different things in the second half.\nWhy the key fits: The court believed one part of the evidence and doubted another, so the blanks must split: the account was credible and the identification hesitant. Only that order supports both halves of the consequence.\nWhy the others fail: A wholly 'convincing' or wholly 'doubtful' witness leaves one half of the court's response unexplained, and the reversed pair attaches the doubt to the account the court believed.",
   "evidence": "belief and doubt are attached to different things in the second half",
   "passage": ""
@@ -1854,12 +2279,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The building is ____ and its fittings are ____, so the photographs flatter it and the residents complain.",
   "options": [
-   "imposing; luxurious",
+   "drab; sturdy",
    "shoddy; handsome",
-   "handsome; shoddy",
-   "drab; sturdy"
+   "imposing; luxurious",
+   "handsome; shoddy"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: photographs flatter what is seen and residents suffer what is used.\nWhy the key fits: A structure that photographs well and is complained about by those living in it must be attractive in appearance and poor in its fittings. 'Handsome; shoddy' assigns the two in the order the sentence needs.\nWhy the others fail: 'Shoddy' would not flatter in a photograph, and 'luxurious' fittings would leave the residents nothing to complain about.",
   "evidence": "photographs flatter what is seen and residents suffer what is used",
   "passage": ""
@@ -1871,12 +2296,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The plan was ____ but not ____: it named every step and set no date for any of them.",
   "options": [
-   "broad; timed",
+   "detailed; scheduled",
    "scheduled; detailed",
    "thorough; costed",
-   "detailed; scheduled"
+   "broad; timed"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: 'but not' with a colon separating content from timing.\nWhy the key fits: Every step named is detail; no date for any is the absence of scheduling. The 'but not' frame asks for a quality and the further quality it lacks, in that order.\nWhy the others fail: 'Scheduled' would claim the dates the colon denies, and 'costed' or 'timed' leave the first blank describing something other than the content the sentence supplies.",
   "evidence": "'but not' with a colon separating content from timing",
   "passage": ""
@@ -1888,12 +2313,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The committee was ____ in its findings and ____ in its tone: it named the failures plainly and apologised for none of them.",
   "options": [
-   "forthcoming; unsparing",
    "unsparing; forthcoming",
+   "forthcoming; unsparing",
    "reticent; apologetic",
    "guarded; contrite"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: the colon shows candour in content and no softening in manner.\nWhy the key fits: Naming failures plainly is candour, and apologising for none is the absence of softening; both halves are severe. 'Forthcoming; unsparing' supplies frankness and severity in order.\nWhy the others fail: 'Apologetic' and 'contrite' are what the second clause denies, and 'reticent' is what plainly naming the failures rules out.",
   "evidence": "the colon shows candour in content and no softening in manner",
   "passage": ""
@@ -1905,12 +2330,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The data were ____ and the analysis ____, so the paper was accepted and later withdrawn.",
   "options": [
+   "solid; impeccable",
    "flawed; sound",
    "sound; flawed",
-   "solid; impeccable",
    "shaky; careful"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: acceptance followed by withdrawal needs something that passed one check and failed another.\nWhy the key fits: The paper got past review and then failed afterwards, which means one half was defensible and the other was not. 'Sound; flawed' gives the data the review could accept and the analysis the later check could not.\nWhy the others fail: Two of a kind would make either the acceptance or the withdrawal hard to explain, and the reversed pair would have the review accept flawed data while the analysis was sound.",
   "evidence": "acceptance followed by withdrawal needs something that passed one check and failed another",
   "passage": ""
@@ -1922,12 +2347,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The speech was ____ but ____: it ran for two hours and made a single point.",
   "options": [
-   "brief; dense",
+   "polished; moving",
    "thin; long",
-   "long; thin",
-   "polished; moving"
+   "brief; dense",
+   "long; thin"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: 'but' sets length against substance, in that order.\nWhy the key fits: Two hours is length, and a single point in two hours is a lack of substance; the 'but' requires the two blanks to measure different things. 'Long; thin' does that.\nWhy the others fail: The reversed pair would call the speech short and substantial, which the colon denies, and 'dense' or 'moving' would supply a second merit instead of a contrast.",
   "evidence": "'but' sets length against substance, in that order",
   "passage": ""
@@ -1939,12 +2364,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The proposal was ____ enough to be funded and ____ enough to be abandoned, which is why it survived for a year and then vanished.",
   "options": [
-   "modest; concrete",
+   "plausible; vague",
    "vague; plausible",
    "credible; rigorous",
-   "plausible; vague"
+   "modest; concrete"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: survival then collapse needs the qualities that make each stage possible.\nWhy the key fits: It had to look credible to be funded and be loose enough to fall apart once examined; 'plausible; vague' supplies those in the order of the two stages.\nWhy the others fail: A wholly 'rigorous' proposal would not have collapsed, and a wholly 'vague' one would not have been funded; the reversed pair attaches plausibility to the stage of collapse.",
   "evidence": "survival then collapse needs the qualities that make each stage possible",
   "passage": ""
@@ -1956,12 +2381,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The reviewer was ____ about the book and ____ about its author, which is why the publisher took the criticism quietly.",
   "options": [
-   "harsh; generous",
    "generous; harsh",
+   "harsh; generous",
    "scathing; scathing",
    "lavish; rapturous"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: the publisher's calm shows one half was softened.\nWhy the key fits: Criticism the publisher could take quietly usually spares the person while attacking the work, so the book's verdict was severe and the author's treatment kind. 'Harsh; generous' gives that order.\nWhy the others fail: 'Generous' about the book would give the publisher nothing to take quietly, and 'rapturous' praise would not read as criticism at all.",
   "evidence": "the publisher's calm shows one half was softened",
   "passage": ""
@@ -1973,12 +2398,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The theory is ____ in its predictions and ____ in its assumptions, which is why it is used and distrusted at once.",
   "options": [
+   "exact; elegant",
    "arbitrary; precise",
    "precise; arbitrary",
-   "exact; elegant",
    "wobbly; ornate"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: use and distrust attach to different halves of the theory.\nWhy the key fits: Accuracy where it can be tested earns its use, and assumptions that were simply chosen explain the distrust; 'precise; arbitrary' splits the two in order.\nWhy the others fail: 'Elegant' assumptions would be a virtue and so would not explain the distrust, 'ornate' is not an assumption a theory makes about its predictions, and the reversed pair makes a theory whose predictions are arbitrary.",
   "evidence": "use and distrust attach to different halves of the theory",
   "passage": ""
@@ -1990,12 +2415,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The room was ____ but ____, so it photographed well and nobody wanted to work in it.",
   "options": [
-   "airy; spacious",
+   "dim; draughty",
    "cramped; light",
-   "light; cramped",
-   "dim; draughty"
+   "airy; spacious",
+   "light; cramped"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: photographs register what the eye sees and not what the body feels.\nWhy the key fits: A room that looks good in a photograph and is unwelcome to work in must be bright and too small. 'Light; cramped' assigns each to its blank in order.\nWhy the others fail: 'Cramped' would not photograph well, and 'spacious' rooms would leave nobody a reason to refuse to work in them.",
   "evidence": "photographs register what the eye sees and not what the body feels",
   "passage": ""
@@ -2007,12 +2432,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The report was ____ where the evidence was strong and ____ where it was thin, which is the reverse of what one expects.",
   "options": [
-   "tentative; assured",
+   "cautious; bold",
    "bold; cautious",
    "confident; hesitant",
-   "cautious; bold"
+   "tentative; assured"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: 'the reverse of what one expects' fixes the inversion.\nWhy the key fits: The expectation is boldness where the evidence is strong and caution where it is thin; the report does the opposite. 'Cautious; bold' is the inversion, in that order.\nWhy the others fail: 'Bold; cautious' is the ordinary pattern, and the sentence says this report reverses it; 'confident; hesitant' describes the expected order, not the reported one.",
   "evidence": "'the reverse of what one expects' fixes the inversion",
   "passage": ""
@@ -2024,12 +2449,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The scheme is ____ in principle and ____ in practice, which is why it is praised in seminars and ignored in offices.",
   "options": [
-   "elegant; unwieldy",
    "unwieldy; elegant",
+   "elegant; unwieldy",
    "simple; graceful",
    "baroque; seamless"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: praise in seminars and neglect in offices attach to different halves.\nWhy the key fits: A scheme admired in the abstract and unusable at work is neat in conception and hard to handle in use. 'Elegant; unwieldy' supplies both in the order the sentence gives.\nWhy the others fail: 'Unwieldy' in principle would not earn seminar praise, and a scheme that was 'graceful' or 'seamless' in practice would not be ignored in offices.",
   "evidence": "praise in seminars and neglect in offices attach to different halves",
   "passage": ""
@@ -2041,12 +2466,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The witness was ____ about the times and ____ about the faces, which is why her statement was believed in part.",
   "options": [
+   "exact; reliable",
    "vague; precise",
    "precise; vague",
-   "exact; reliable",
    "mistaken; alert"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: belief in part means one half of the statement held up.\nWhy the key fits: A statement believed in part rests on a part that was firm, so the times must have been precise and the faces not. 'Precise; vague' gives that order.\nWhy the others fail: A witness who was 'reliable' about the faces would be believed on both counts, and 'mistaken' would give nothing to believe.",
   "evidence": "belief in part means one half of the statement held up",
   "passage": ""
@@ -2058,12 +2483,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The festival was ____ and its organisation ____, which is why it was well attended and widely criticised.",
   "options": [
-   "lavish; meticulous",
+   "modest; efficient",
    "chaotic; popular",
-   "popular; chaotic",
-   "modest; efficient"
+   "lavish; meticulous",
+   "popular; chaotic"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: attendance and criticism attach to different aspects of the festival.\nWhy the key fits: A festival that drew crowds and was criticised for its running had appeal and poor management; 'popular; chaotic' assigns those in order.\nWhy the others fail: Two chaotic words would not explain the crowds, and 'meticulous' organisation would leave nothing to criticise.",
   "evidence": "attendance and criticism attach to different aspects of the festival",
   "passage": ""
@@ -2075,12 +2500,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The editor was ____ with the writing and ____ with the writer, which is why the manuscript came back covered in notes and not in red ink.",
   "options": [
-   "indulgent; patient",
+   "severe; gentle",
    "gentle; severe",
    "harsh; cutting",
-   "severe; gentle"
+   "indulgent; patient"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: many notes and no red ink separate the judgement from the manner.\nWhy the key fits: Covered in notes means hard criticism of the text; no red ink means it was not delivered harshly. 'Severe; gentle' gives that pairing.\nWhy the others fail: Two gentle words would leave few notes, and 'cutting' or 'indulgent' collapse the distinction the red ink draws.",
   "evidence": "many notes and no red ink separate the judgement from the manner",
   "passage": ""
@@ -2092,12 +2517,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The two essays reach ____ conclusions by ____ routes, which is why they are printed together.",
   "options": [
-   "similar; different",
    "different; similar",
+   "similar; different",
    "opposite; parallel",
    "rival; separate"
   ],
-  "answer": 0,
+  "answer": 1,
   "explanation": "Signal: printing two essays together is worth doing when the journey differs.\nWhy the key fits: Two pieces worth putting side by side usually arrive at the same place by different paths; 'similar; different' supplies that in order.\nWhy the others fail: Two different conclusions would make the pairing a debate rather than a comparison, and two similar routes would make the second essay redundant.",
   "evidence": "printing two essays together is worth doing when the journey differs",
   "passage": ""
@@ -2109,12 +2534,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The town is ____ in summer and ____ in winter, which is why the hotels close in October.",
   "options": [
+   "thriving; brisk",
    "deserted; crowded",
    "crowded; deserted",
-   "thriving; brisk",
    "sleepy; cheerful"
   ],
-  "answer": 1,
+  "answer": 2,
   "explanation": "Signal: closing in October follows from a summer peak and a winter trough.\nWhy the key fits: Hotels that shut after the season depend on a busy summer and an empty winter, so the town must be full in summer and empty in winter. 'Crowded; deserted' gives that order.\nWhy the others fail: The reversed pair makes the town empty in summer and full in winter, and 'thriving; brisk' describes two busy seasons, which would keep the hotels open.",
   "evidence": "closing in October follows from a summer peak and a winter trough",
   "passage": ""
@@ -2126,12 +2551,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The medicine is ____ against the fever and ____ against the cause, which is why the patient improves and relapses.",
   "options": [
-   "potent; curative",
+   "feeble; decisive",
    "useless; effective",
-   "effective; useless",
-   "feeble; decisive"
+   "potent; curative",
+   "effective; useless"
   ],
-  "answer": 2,
+  "answer": 3,
   "explanation": "Signal: improvement followed by relapse needs a treatment that works on one thing only.\nWhy the key fits: A drug that brings the fever down and lets the illness return works on the symptom and not on what produces it: 'effective; useless' in that order.\nWhy the others fail: Two useless words would not explain the improvement, and 'curative' would have prevented the relapse.",
   "evidence": "improvement followed by relapse needs a treatment that works on one thing only",
   "passage": ""
@@ -2143,12 +2568,12 @@
   "difficulty": "IPMAT Indore · exam standard",
   "prompt": "The argument is ____ in its premises and ____ in its conclusion, which is why it persuades nobody who reads it twice.",
   "options": [
-   "steady; unanswerable",
+   "sound; unsupported",
    "unsupported; sound",
    "flawed; valid",
-   "sound; unsupported"
+   "steady; unanswerable"
   ],
-  "answer": 3,
+  "answer": 0,
   "explanation": "Signal: a reader who returns to the argument finds the join, not the parts, at fault.\nWhy the key fits: Premises that hold with a conclusion they do not carry produce an argument that fails on a second reading; 'sound; unsupported' gives that shape.\nWhy the others fail: Unsupported premises would fail a first reading, and 'unanswerable' would leave the second reading with nothing to find.",
   "evidence": "a reader who returns to the argument finds the join, not the parts, at fault",
   "passage": ""
@@ -3426,6 +3851,431 @@
   "answer": 2,
   "explanation": "Signal: a few interviews offered as illustration are the first term.\nWhy the key fits: Material drawn from a few interviews and used to illustrate rather than to prove is anecdotal rather than statistical; the frame takes them in order.\nWhy the others fail: 'Statistical' would mean a sample large enough to measure, and 'weak' is a verdict on strength rather than a description of what kind of evidence it is.",
   "evidence": "a few interviews offered as illustration are the first term",
+  "passage": ""
+ },
+ "fb22-01": {
+  "id": "fb22-01",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The bridge was ____ for sixty years and ____ only once, in the year it was widened.",
+  "options": [
+   "neglected; rebuilt",
+   "inspected; maintained",
+   "repaired; designed",
+   "maintained; inspected"
+  ],
+  "answer": 3,
+  "explanation": "Signal: 'only once' attaches to the second blank, and a routine act is named first.\nWhy the key fits: Upkeep over sixty years is maintenance, and the single event in the widening year is an inspection; 'maintained; inspected' puts the routine first and the one-off second.\nWhy the others fail: 'Inspected; maintained' reverses the frequency the sentence gives, and 'repaired' or 'rebuilt' would be events rather than the sixty years of care the first half describes.",
+  "evidence": "'only once' attaches to the second blank, and a routine act is named first",
+  "passage": ""
+ },
+ "fb22-02": {
+  "id": "fb22-02",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The professor was ____ in the lecture theatre and ____ in the seminar room, and the same students avoided him in one and sought him out in the other.",
+  "options": [
+   "stilted; expansive",
+   "expansive; stilted",
+   "tedious; tedious",
+   "formal; remote"
+  ],
+  "answer": 0,
+  "explanation": "Signal: the students' two responses tell you which room got which manner.\nWhy the key fits: A manner students avoid in one room and seek out in the other must differ in the two rooms, and 'stilted; expansive' is a contrast that explains both reactions in order.\nWhy the others fail: 'Formal; remote' would have them avoiding him in both rooms, and 'tedious' twice leaves the different reactions unexplained.",
+  "evidence": "the students' two responses tell you which room got which manner",
+  "passage": ""
+ },
+ "fb22-03": {
+  "id": "fb22-03",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The manuscript's argument is ____ but its apparatus is ____: the case is made in the first forty pages and the remaining three hundred are notes.",
+  "options": [
+   "sprawling; compact",
+   "compact; sprawling",
+   "clear; lucid",
+   "dense; rigorous"
+  ],
+  "answer": 1,
+  "explanation": "Signal: forty pages of case against three hundred of notes is the ratio the pair must match.\nWhy the key fits: An argument carried in a tenth of the book and buried under nine times as much annotation is compact in itself and sprawling in its apparatus; 'compact; sprawling' gives that shape.\nWhy the others fail: 'Clear' and 'lucid' name the same virtue twice, which the contrast in 'but' forbids, and the reversed pair would put the argument in the notes.",
+  "evidence": "forty pages of case against three hundred of notes is the ratio the pair must match",
+  "passage": ""
+ },
+ "fb22-04": {
+  "id": "fb22-04",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The scheme was ____ by the ministry and ____ by the districts that had to carry it out, which is why it existed on paper for six years.",
+  "options": [
+   "funded; praised",
+   "resisted; approved",
+   "approved; resisted",
+   "drafted; welcomed"
+  ],
+  "answer": 2,
+  "explanation": "Signal: existence on paper without delivery is the outcome the pair must explain.\nWhy the key fits: A scheme assented to at the top and obstructed where it had to be executed survives only as a document, which is what 'approved; resisted' describes.\nWhy the others fail: 'Funded' and 'praised' would have produced delivery, and 'welcomed' at the district level leaves the six years on paper unexplained.",
+  "evidence": "existence on paper without delivery is the outcome the pair must explain",
+  "passage": ""
+ },
+ "fb22-05": {
+  "id": "fb22-05",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The witness was ____ and the recording ____, so the court admitted both and believed neither entirely.",
+  "options": [
+   "credible; damaged",
+   "audible; fluent",
+   "hostile; edited",
+   "fluent; audible"
+  ],
+  "answer": 3,
+  "explanation": "Signal: admission requires competence and belief requires something else.\nWhy the key fits: Admitted but doubted means each was formally sound and substantively weak: a fluent witness and an audible recording pass the first test and fail the second.\nWhy the others fail: 'Edited' and 'damaged' would raise a question of admissibility rather than belief, and the reversed pair gives the audible quality to the witness, which is not a property a witness has.",
+  "evidence": "admission requires competence and belief requires something else",
+  "passage": ""
+ },
+ "fb22-06": {
+  "id": "fb22-06",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The medicine is ____ against pain and ____ against inflammation, which is why the swelling remained while the patient slept.",
+  "options": [
+   "effective; useless",
+   "useless; effective",
+   "potent; potent",
+   "harmless; costly"
+  ],
+  "answer": 0,
+  "explanation": "Signal: the swelling remaining while sleep arrives splits the two effects.\nWhy the key fits: Relief of pain with the swelling untouched is one effect working and the other not; 'effective; useless' names them in the order the sentence gives the symptoms in reverse.\nWhy the others fail: Two 'potent' words would have reduced the swelling, and the reversed pair would have left the pain while treating the swelling, which is the opposite of what the clause reports.",
+  "evidence": "the swelling remaining while sleep arrives splits the two effects",
+  "passage": ""
+ },
+ "fb22-07": {
+  "id": "fb22-07",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The company's growth was ____ and its margins ____, which meant it was buying revenue with its own capital.",
+  "options": [
+   "thin; rapid",
+   "rapid; thin",
+   "slow; healthy",
+   "steady; expanding"
+  ],
+  "answer": 1,
+  "explanation": "Signal: buying revenue with capital is a description of a trade-off the pair must supply.\nWhy the key fits: Revenue that grows while margins compress is revenue bought at a cost; 'rapid; thin' gives the growth and the price of it in order.\nWhy the others fail: 'Healthy' and 'expanding' margins would mean the growth was profitable, which the last clause denies, and 'thin; rapid' reverses which measure moved which way.",
+  "evidence": "buying revenue with capital is a description of a trade-off the pair must supply",
+  "passage": ""
+ },
+ "fb22-08": {
+  "id": "fb22-08",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The evidence was ____ but the inference ____, and the paper is still cited for the first and not the second.",
+  "options": [
+   "slight; careful",
+   "hasty; sound",
+   "sound; hasty",
+   "ample; cautious"
+  ],
+  "answer": 2,
+  "explanation": "Signal: citation for one half and not the other separates what survived from what did not.\nWhy the key fits: Data that hold up and a conclusion drawn too quickly is what earns citation for the data alone; 'sound; hasty' gives the two in the order the sentence credits them.\nWhy the others fail: 'Careful' and 'cautious' inferences would still be cited, and 'hasty; sound' would mean the inference was what lasted.",
+  "evidence": "citation for one half and not the other separates what survived from what did not",
+  "passage": ""
+ },
+ "fb22-09": {
+  "id": "fb22-09",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two accounts are ____ in their dates and ____ in their explanations, which is why historians use one for chronology and the other for interpretation.",
+  "options": [
+   "vague; precise",
+   "divergent; consistent",
+   "detailed; brief",
+   "consistent; divergent"
+  ],
+  "answer": 3,
+  "explanation": "Signal: the two uses named in the last clause tell you which half each account is good for.\nWhy the key fits: Agreement on dates and disagreement on causes sends historians to the accounts for different purposes; 'consistent; divergent' matches the two uses in order.\nWhy the others fail: The reversed pair makes the dates the disputed part and the explanations the settled one, which the uses contradict, and 'detailed' and 'brief' describe length rather than agreement.",
+  "evidence": "the two uses named in the last clause tell you which half each account is good for",
+  "passage": ""
+ },
+ "fb22-10": {
+  "id": "fb22-10",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The town was ____ in 1900 and ____ in 2000, and the census figures describe a place that grew and then stopped.",
+  "options": [
+   "industrial; derelict",
+   "derelict; industrial",
+   "prosperous; affluent",
+   "rural; suburban"
+  ],
+  "answer": 0,
+  "explanation": "Signal: growth followed by stoppage is the curve the pair must trace.\nWhy the key fits: A century that ends in stagnation runs from a working economy to a decayed one; 'industrial; derelict' traces that in the order the dates are given.\nWhy the others fail: Two prosperous words would describe continued growth, and 'derelict; industrial' puts the decline before the industry.",
+  "evidence": "growth followed by stoppage is the curve the pair must trace",
+  "passage": ""
+ },
+ "fb22-11": {
+  "id": "fb22-11",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The lecturer was ____ in his claims and ____ in his evidence, and the audience left convinced and unable to say why.",
+  "options": [
+   "thin; bold",
+   "bold; thin",
+   "cautious; ample",
+   "modest; detailed"
+  ],
+  "answer": 1,
+  "explanation": "Signal: conviction without articulable grounds is the effect the pair must produce.\nWhy the key fits: Large claims resting on little are what persuade a room and leave it without a reason; 'bold; thin' supplies the claims and their support in order.\nWhy the others fail: 'Cautious' with 'ample' evidence would leave the audience able to say why, and the reversed pair describes weak claims strongly supported.",
+  "evidence": "conviction without articulable grounds is the effect the pair must produce",
+  "passage": ""
+ },
+ "fb22-12": {
+  "id": "fb22-12",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The scheme is ____ to the ministry and ____ to the districts, and neither will pay for the other's share.",
+  "options": [
+   "familiar; novel",
+   "costly; attractive",
+   "attractive; costly",
+   "central; peripheral"
+  ],
+  "answer": 2,
+  "explanation": "Signal: the split between who benefits and who pays is what the refusal turns on.\nWhy the key fits: A scheme whose benefits accrue at the top and whose costs fall below is one each party wants the other to fund; 'attractive; costly' names the two positions in order.\nWhy the others fail: 'Familiar' and 'novel' do not describe a payment dispute, and the reversed pair puts the cost at the ministry, which would have it paying.",
+  "evidence": "the split between who benefits and who pays is what the refusal turns on",
+  "passage": ""
+ },
+ "fb22-13": {
+  "id": "fb22-13",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The translation is ____ where the original is concrete and ____ where it is abstract, and the effect is a book that reads as though two people wrote it.",
+  "options": [
+   "careful; careless",
+   "strong; weak",
+   "literal; faithful",
+   "weak; strong"
+  ],
+  "answer": 3,
+  "explanation": "Signal: two authors in one book is the effect the pair must produce.\nWhy the key fits: A version that shines in one register and fails in the other reads as though two hands made it; 'weak; strong' puts the failure where the original is concrete and the success where it is abstract.\nWhy the others fail: The reversed pair describes the opposite distribution, and 'literal' and 'faithful' are both descriptions of a translator's policy rather than a contrast in quality.",
+  "evidence": "two authors in one book is the effect the pair must produce",
+  "passage": ""
+ },
+ "fb22-14": {
+  "id": "fb22-14",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The cure was ____ and the disease ____, which is why nobody has been able to tell whether the treatment works.",
+  "options": [
+   "slow; intermittent",
+   "intermittent; slow",
+   "quick; fatal",
+   "mild; severe"
+  ],
+  "answer": 0,
+  "explanation": "Signal: not being able to tell is the epistemic consequence the pair must explain.\nWhy the key fits: A remedy that acts over years against an illness that comes and goes leaves no way to attribute a change to the drug; 'slow; intermittent' supplies both timescales in order.\nWhy the others fail: 'Quick' and 'fatal' would make the outcome obvious, and the reversed pair gives the intermittency to the remedy rather than to the disease.",
+  "evidence": "not being able to tell is the epistemic consequence the pair must explain",
+  "passage": ""
+ },
+ "fb22-15": {
+  "id": "fb22-15",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The committee's report is ____ on the facts and ____ on the causes, and the second is why it has been quoted in three different arguments.",
+  "options": [
+   "silent; specific",
+   "specific; silent",
+   "long; short",
+   "confident; tentative"
+  ],
+  "answer": 1,
+  "explanation": "Signal: being quotable by three sides follows from what the report does not say.\nWhy the key fits: A document precise about what happened and quiet about why can be cited by anyone; 'specific; silent' gives the facts and the omission in order.\nWhy the others fail: 'Long' and 'short' describe length rather than coverage, and the reversed pair would have the report silent on the facts, which three arguments could not use.",
+  "evidence": "being quotable by three sides follows from what the report does not say",
+  "passage": ""
+ },
+ "fb22-16": {
+  "id": "fb22-16",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "He was ____ in his ambitions and ____ in his methods, and the combination made him difficult to dismiss and impossible to trust.",
+  "options": [
+   "modest; careful",
+   "petty; grand",
+   "grand; petty",
+   "vague; direct"
+  ],
+  "answer": 2,
+  "explanation": "Signal: difficult to dismiss and impossible to trust pull in different directions.\nWhy the key fits: Aims on a large scale pursued by small means is what makes a person both hard to wave away and unsafe to rely on; 'grand; petty' supplies the two in the sentence's order.\nWhy the others fail: 'Modest' and 'careful' would make him both dismissible and trustworthy, and the reversed pair gives him small ambitions and large methods.",
+  "evidence": "difficult to dismiss and impossible to trust pull in different directions",
+  "passage": ""
+ },
+ "fb22-17": {
+  "id": "fb22-17",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The data are ____ and the analysis ____, and the conclusion is therefore stronger than either of them.",
+  "options": [
+   "sparse; absent",
+   "ingenious; noisy",
+   "clean; routine",
+   "noisy; ingenious"
+  ],
+  "answer": 3,
+  "explanation": "Signal: a conclusion stronger than its parts is what a good method on poor material produces.\nWhy the key fits: Untidy measurements worked on by a clever method can yield more than either alone; 'noisy; ingenious' puts the material first and the treatment second.\nWhy the others fail: 'Clean' and 'routine' would make the conclusion no stronger than its evidence, and 'sparse' with 'absent' would leave no conclusion at all.",
+  "evidence": "a conclusion stronger than its parts is what a good method on poor material produces",
+  "passage": ""
+ },
+ "fb22-18": {
+  "id": "fb22-18",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The building is ____ to look at and ____ to be in, and the photographs never show the second.",
+  "options": [
+   "striking; oppressive",
+   "oppressive; striking",
+   "plain; comfortable",
+   "modern; cheap"
+  ],
+  "answer": 0,
+  "explanation": "Signal: photographs capture appearance and not the experience of being inside.\nWhy the key fits: A structure that photographs well and feels heavy to occupy is striking outside and oppressive within; 'striking; oppressive' gives them in the order the sentence's two clauses take.\nWhy the others fail: 'Comfortable' would leave nothing for the photographs to hide, and the reversed pair makes the interior the photogenic half.",
+  "evidence": "photographs capture appearance and not the experience of being inside",
+  "passage": ""
+ },
+ "fb22-19": {
+  "id": "fb22-19",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The apology was ____ in its wording and ____ in its timing, and it was read as neither an apology nor a delay.",
+  "options": [
+   "accidental; careful",
+   "careful; accidental",
+   "warm; prompt",
+   "formal; late"
+  ],
+  "answer": 1,
+  "explanation": "Signal: read as neither is the odd outcome the pair must produce.\nWhy the key fits: Wording that sounds rehearsed and timing that looks like an accident leaves a reader unable to classify the act; 'careful; accidental' is that combination in order.\nWhy the others fail: 'Warm' and 'prompt' would be read as an apology, and 'formal' and 'late' as a calculation rather than an accident.",
+  "evidence": "read as neither is the odd outcome the pair must produce",
+  "passage": ""
+ },
+ "fb22-20": {
+  "id": "fb22-20",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The infection is ____ in the young and ____ in the old, which is why the wards fill in one month and empty the next.",
+  "options": [
+   "common; rare",
+   "severe; mild",
+   "mild; severe",
+   "brief; brief"
+  ],
+  "answer": 2,
+  "explanation": "Signal: wards filling and emptying month by month is the pattern the pair must fit.\nWhy the key fits: A disease that spares the young and strikes the old would not explain beds filling and emptying in alternate months, so the pair must describe a difference in severity across a population that turns over.\nWhy the others fail: 'Brief; brief' gives no difference between the groups, and 'severe; mild' would concentrate the beds among the young, which the sentence's second clause does not support.",
+  "evidence": "wards filling and emptying month by month is the pattern the pair must fit",
+  "passage": ""
+ },
+ "fb22-21": {
+  "id": "fb22-21",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The proposal was ____ in its scope and ____ in its ambition, and the two were never reconciled.",
+  "options": [
+   "narrow; cautious",
+   "modest; vast",
+   "clear; precise",
+   "vast; modest"
+  ],
+  "answer": 3,
+  "explanation": "Signal: scope and ambition are different measures, and the sentence says they did not fit.\nWhy the key fits: A plan covering a great deal while aiming at very little is one whose reach and its purpose pull apart; 'vast; modest' names both in order.\nWhy the others fail: 'Clear' and 'precise' describe the document rather than its extent, and 'narrow' with 'cautious' makes them agree instead of clashing.",
+  "evidence": "scope and ambition are different measures, and the sentence says they did not fit",
+  "passage": ""
+ },
+ "fb22-22": {
+  "id": "fb22-22",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The archive is ____ to scholars and ____ to the public, and the two catalogues describe different collections.",
+  "options": [
+   "open; closed",
+   "closed; open",
+   "useful; useless",
+   "large; small"
+  ],
+  "answer": 0,
+  "explanation": "Signal: two catalogues describing different collections means two different kinds of access.\nWhy the key fits: One audience admitted and another shut out, with a catalogue for each, is 'open; closed' in the order the sentence gives the audiences.\nWhy the others fail: 'Useful' and 'useless' describe value rather than access, and the reversed pair would shut out the scholars who are said to use it.",
+  "evidence": "two catalogues describing different collections means two different kinds of access",
+  "passage": ""
+ },
+ "fb22-23": {
+  "id": "fb22-23",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The remedy was ____ and the diagnosis ____, and the patient improved for reasons nobody has been able to explain.",
+  "options": [
+   "wrong; inert",
+   "inert; wrong",
+   "effective; correct",
+   "cheap; obvious"
+  ],
+  "answer": 1,
+  "explanation": "Signal: unexplained improvement follows from two things both being useless.\nWhy the key fits: A treatment with no active effect given for a condition the patient did not have leaves the recovery unaccounted for; 'inert; wrong' puts the remedy first as the sentence does.\nWhy the others fail: 'Effective' and 'correct' would explain the improvement, and 'cheap' and 'obvious' describe cost and clarity rather than efficacy.",
+  "evidence": "unexplained improvement follows from two things both being useless",
+  "passage": ""
+ },
+ "fb22-24": {
+  "id": "fb22-24",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The novel is ____ in its first half and ____ in its second, and readers who finish it remember only the first.",
+  "options": [
+   "long; longer",
+   "uncertain; assured",
+   "assured; uncertain",
+   "quiet; quieter"
+  ],
+  "answer": 2,
+  "explanation": "Signal: remembering only the first half means the two halves differ in quality and the reader keeps the better one.\nWhy the key fits: A confident opening and a faltering close is what leaves readers remembering the beginning; 'assured; uncertain' gives the halves in order.\nWhy the others fail: The reversed pair would have readers remembering the weaker half, and 'long' and 'longer' describe length rather than the quality the sentence reports.",
+  "evidence": "remembering only the first half means the two halves differ in quality and the reader keeps the better one",
+  "passage": ""
+ },
+ "fb22-25": {
+  "id": "fb22-25",
+  "topic": "Verbal Ability — Two Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The policy was ____ when it was announced and ____ by the time it was implemented, and nobody could say which version the ministry had intended.",
+  "options": [
+   "simple; complex",
+   "hollow; generous",
+   "popular; unpopular",
+   "generous; hollow"
+  ],
+  "answer": 3,
+  "explanation": "Signal: the announcement and the implementation are different documents, which the pair must mark.\nWhy the key fits: A promise that looked substantial at launch and arrived emptied out leaves no way to know which was meant; 'generous; hollow' traces that in the order the sentence gives.\nWhy the others fail: 'Popular' and 'unpopular' describe reception rather than content, and the reversed pair would have the promise thin at the start and generous at delivery.",
+  "evidence": "the announcement and the implementation are different documents, which the pair must mark",
   "passage": ""
  },
  "fb13-01": {
@@ -5128,6 +5978,431 @@
   "evidence": "the missing parts are what the colon lists",
   "passage": ""
  },
+ "fb23-01": {
+  "id": "fb23-01",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The treaty was ____ in its promises, ____ in its enforcement and ____ in its drafting, which is why it is still cited and no longer applied.",
+  "options": [
+   "generous; weak; precise",
+   "weak; generous; vague",
+   "vague; precise; generous",
+   "modest; firm; hasty"
+  ],
+  "answer": 0,
+  "explanation": "Signal: a document can be cited for what it says and ignored for what it does, which the three blanks must divide between them.\nWhy the key fits: Promises that read well, no machinery behind them and careful wording is a treaty lawyers can quote and nobody can use; the triple runs generous, weak, precise.\nWhy the others fail: 'Vague' drafting would leave nothing quotable, 'firm' enforcement leaves no reason for its falling out of use, and 'hasty' contradicts the precision the citation depends on.",
+  "evidence": "a document can be cited for what it says and ignored for what it does, which the three blanks must divide between them",
+  "passage": ""
+ },
+ "fb23-02": {
+  "id": "fb23-02",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The animal is ____ in the north and ____ in the south, and the two populations are now ____ enough to be counted as separate.",
+  "options": [
+   "abundant; scarce; identical",
+   "scarce; abundant; distinct",
+   "common; common; threatened",
+   "absent; present; merged"
+  ],
+  "answer": 1,
+  "explanation": "Signal: being counted as separate requires both a difference in numbers and a difference in kind.\nWhy the key fits: A species that thins in one region and thickens in another, with the two groups no longer interbreeding, is scarce, abundant and distinct; the third blank is the consequence the first two make possible.\nWhy the others fail: 'Identical' populations could not be counted as separate, and 'absent; present' would make the southern group a different species rather than a separate population.",
+  "evidence": "being counted as separate requires both a difference in numbers and a difference in kind",
+  "passage": ""
+ },
+ "fb23-03": {
+  "id": "fb23-03",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The lecture was ____ enough for a first-year audience and ____ enough for a specialist one, and the fact that it was ____ in both is why it is still shown to students.",
+  "options": [
+   "technical; vague; excellent",
+   "simple; shallow; tolerable",
+   "clear; substantial; adequate",
+   "elementary; trivial; praised"
+  ],
+  "answer": 2,
+  "explanation": "Signal: two audiences with different needs, and a third blank judging the fit to both.\nWhy the key fits: Clarity for beginners and substance for specialists, with each audience served, is a talk worth reusing; the triple runs clear, substantial, adequate.\nWhy the others fail: 'Shallow' and 'trivial' fail the specialist audience, and 'technical' fails the first-year one, so neither could be adequate for both.",
+  "evidence": "two audiences with different needs, and a third blank judging the fit to both",
+  "passage": ""
+ },
+ "fb23-04": {
+  "id": "fb23-04",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The measure was ____ to the ministry and ____ to the districts, and the cost fell on the ____ of the two.",
+  "options": [
+   "urgent; optional; smaller",
+   "unattractive; attractive; richer",
+   "familiar; novel; larger",
+   "attractive; unattractive; poorer"
+  ],
+  "answer": 3,
+  "explanation": "Signal: the split between who wants a measure and who pays for it is the sentence's whole subject.\nWhy the key fits: A scheme that benefits the centre, costs the periphery and lands on the poorer of the two is one the rich can propose and the poor must fund; the triple runs attractive, unattractive, poorer.\nWhy the others fail: 'Richer' would put the cost where it can be borne, which removes the complaint, and 'urgent' with 'optional' does not describe a division of benefit and burden.",
+  "evidence": "the split between who wants a measure and who pays for it is the sentence's whole subject",
+  "passage": ""
+ },
+ "fb23-05": {
+  "id": "fb23-05",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The witness was ____ about the afternoon and ____ about the evening, and the court found the second account ____ enough to act on.",
+  "options": [
+   "precise; vague; solid",
+   "wordy; intense; faint",
+   "silent; muddled; confused",
+   "confident; silent; doubtful"
+  ],
+  "answer": 0,
+  "explanation": "Signal: the third blank judges one of the two accounts, so the first two must locate the good one.\nWhy the key fits: A firm account of one period and a hazy account of the other, with the firm one acted upon, is precise, vague and solid in the order the sentence gives them.\nWhy the others fail: 'Silent' would leave nothing for the court to act on, and 'confident; silent; doubtful' puts the doubt in the wrong place.",
+  "evidence": "the third blank judges one of the two accounts, so the first two must locate the good one",
+  "passage": ""
+ },
+ "fb23-06": {
+  "id": "fb23-06",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The archive is ____ to researchers and ____ to the public, and the ____ between them is the subject of the report.",
+  "options": [
+   "closed; open; symmetry",
+   "open; closed; asymmetry",
+   "useful; useless; resemblance",
+   "large; small; difference"
+  ],
+  "answer": 1,
+  "explanation": "Signal: one door open and one shut is itself the finding, which is what the third blank names.\nWhy the key fits: Access granted to one audience and refused to another, with that difference made the object of study, is open, closed and asymmetric; the triple runs open, closed, asymmetry.\nWhy the others fail: 'Symmetry' contradicts one door being open and the other shut, and 'resemblance' does not name a difference at all.",
+  "evidence": "one door open and one shut is itself the finding, which is what the third blank names",
+  "passage": ""
+ },
+ "fb23-07": {
+  "id": "fb23-07",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The medicine is ____ against the symptom and ____ against the cause, and the ____ is a patient who improves and relapses.",
+  "options": [
+   "potent; potent; precaution",
+   "useless; effective; exception",
+   "effective; useless; result",
+   "mild; severe; complication"
+  ],
+  "answer": 2,
+  "explanation": "Signal: improvement followed by relapse is an outcome, not an exception.\nWhy the key fits: A drug that works on what is felt and not on what produces it yields a recovery that does not hold; the triple runs effective, useless, result.\nWhy the others fail: 'Exception' would make the relapse rare, which a treatment that never touches the cause would not, and two 'potent' words leave nothing to explain.",
+  "evidence": "improvement followed by relapse is an outcome, not an exception",
+  "passage": ""
+ },
+ "fb23-08": {
+  "id": "fb23-08",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two accounts agree about the ____, differ about the ____ and contradict each other about the ____, which is why both were accepted.",
+  "options": [
+   "verdicts; date; origins",
+   "order; origins; verdicts",
+   "lessons; sequence; causes",
+   "sequence; causes; lessons"
+  ],
+  "answer": 3,
+  "explanation": "Signal: contradiction about conclusions is compatible with agreement about facts.\nWhy the key fits: Histories that agree on what happened, differ on why and disagree about what follows can both stand; the triple runs sequence, causes, lessons.\nWhy the others fail: 'Causes; sequence; lessons' would put the contradiction before the disagreement, and three 'dates' gives no difference at all.",
+  "evidence": "contradiction about conclusions is compatible with agreement about facts",
+  "passage": ""
+ },
+ "fb23-09": {
+  "id": "fb23-09",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The scheme was ____ when it was announced, ____ while it was funded and ____ by the time it was evaluated.",
+  "options": [
+   "bold; cautious; invisible",
+   "cautious; bold; audible",
+   "visible; invisible; bold",
+   "cheap; costly; free"
+  ],
+  "answer": 0,
+  "explanation": "Signal: three stages and a traceable change across them, which the third blank must complete.\nWhy the key fits: Announcements are bold, funding makes a scheme careful and evaluation finds it has left no mark; the triple runs bold, cautious, invisible.\nWhy the others fail: 'Cautious; bold; invisible' reverses the first two stages, and a scheme cheap at the start and at the end would not need the middle blank.",
+  "evidence": "three stages and a traceable change across them, which the third blank must complete",
+  "passage": ""
+ },
+ "fb23-10": {
+  "id": "fb23-10",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The teacher was ____ with the able pupils and ____ with the others, and the gap between them was ____ by the end of the year.",
+  "options": [
+   "impatient; patient; narrower",
+   "patient; impatient; wider",
+   "kind; kind; constant",
+   "strict; lenient; milder"
+  ],
+  "answer": 1,
+  "explanation": "Signal: a gap that changes over a year is the consequence of how the two groups were treated.\nWhy the key fits: Attention going to one group and not the other widens a difference that was already there; the triple runs patient, impatient, wider.\nWhy the others fail: 'Narrower' follows from the opposite treatment, which the first two blanks would then have to reverse; 'unchanged' removes the effect the sentence is describing.",
+  "evidence": "a gap that changes over a year is the consequence of how the two groups were treated",
+  "passage": ""
+ },
+ "fb23-11": {
+  "id": "fb23-11",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The novel is ____ about its own cleverness, ____ about its characters and ____ in its last hundred pages, and the reviews were divided on which of the three mattered.",
+  "options": [
+   "wry; meticulous; brisk",
+   "earnest; diligent; steady",
+   "coy; careless; hurried",
+   "arch; indifferent; patient"
+  ],
+  "answer": 2,
+  "explanation": "Signal: a divided reception follows from several distinct faults rather than one.\nWhy the key fits: A book that plays with the reader, neglects its people and rushes its ending gives reviewers three grounds to disagree about; the triple runs coy, careless, hurried.\nWhy the others fail: 'Earnest' and 'careful' would leave nothing for the reviews to divide over, and 'careful' in the second slot contradicts the fault the sentence is listing.",
+  "evidence": "a divided reception follows from several distinct faults rather than one",
+  "passage": ""
+ },
+ "fb23-12": {
+  "id": "fb23-12",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The evidence was ____ and the reasoning ____, and the conclusion, though ____, has survived every attempt to overturn it.",
+  "options": [
+   "scanty; careful; reckless",
+   "weak; rigorous; overdue",
+   "ample; sloppy; sketchy",
+   "thin; sound; hasty"
+  ],
+  "answer": 3,
+  "explanation": "Signal: a conclusion that survives is one whose support was better than its speed suggests.\nWhy the key fits: Little evidence handled well can produce a durable conclusion reached faster than the material warranted; the triple runs thin, sound, hasty.\nWhy the others fail: 'Sound' evidence with thin reasoning would not survive scrutiny, and 'ample' with 'careful' leaves nothing for 'though' to concede.",
+  "evidence": "a conclusion that survives is one whose support was better than its speed suggests",
+  "passage": ""
+ },
+ "fb23-13": {
+  "id": "fb23-13",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The city is ____ to walk and ____ to drive, and the ____ has been the argument at every election since.",
+  "options": [
+   "easy; hard; tension",
+   "tough; simple; consensus",
+   "kind; cruel; agreement",
+   "flat; steep; dispute"
+  ],
+  "answer": 0,
+  "explanation": "Signal: a standing election argument needs something the city cannot be good at twice.\nWhy the key fits: A place pleasant on foot and hostile in a car poses a choice every candidate has to take a side on; the triple runs easy, hard, tension.\nWhy the others fail: 'Agreement' would end the argument, and 'hard; hard' gives no choice to divide anyone over.",
+  "evidence": "a standing election argument needs something the city cannot be good at twice",
+  "passage": ""
+ },
+ "fb23-14": {
+  "id": "fb23-14",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The translator was ____ with the argument and ____ with the idiom, and the version that reached the reader was ____ in both.",
+  "options": [
+   "ruthless; faithful; weak",
+   "faithful; ruthless; strong",
+   "literal; loose; identical",
+   "careless; careless; careful"
+  ],
+  "answer": 1,
+  "explanation": "Signal: a good result in both places follows from two different kinds of care.\nWhy the key fits: Fidelity to argument and severity towards idiom, with the result strong in both, is a translator who knew which to serve; the triple runs faithful, ruthless, strong.\nWhy the others fail: 'Literal; loose; identical' contradicts itself, and 'careless' twice cannot produce a version strong in both.",
+  "evidence": "a good result in both places follows from two different kinds of care",
+  "passage": ""
+ },
+ "fb23-15": {
+  "id": "fb23-15",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The policy was ____ at the centre and ____ at the edges, and the ____ between the two is what the report was commissioned to explain.",
+  "options": [
+   "popular; popular; agreement",
+   "muddled; clear; void",
+   "clear; muddled; gap",
+   "cheap; costly; similarity"
+  ],
+  "answer": 2,
+  "explanation": "Signal: a difference worth explaining is the third blank's job.\nWhy the key fits: A rule understood by those who wrote it and misunderstood by those who apply it leaves a gap that needs explaining; the triple runs clear, muddled, gap.\nWhy the others fail: 'Agreement' would leave nothing to explain, and 'similarity' names the absence of a gap.",
+  "evidence": "a difference worth explaining is the third blank's job",
+  "passage": ""
+ },
+ "fb23-16": {
+  "id": "fb23-16",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The drug is ____ in trials and ____ in practice, and the ____ is what the regulator now has to account for.",
+  "options": [
+   "cheap; expensive; saving",
+   "disappointing; effective; agreement",
+   "safe; unsafe; hazard",
+   "effective; disappointing; discrepancy"
+  ],
+  "answer": 3,
+  "explanation": "Signal: a regulator accounting for something has found a difference it did not expect.\nWhy the key fits: Results in a controlled trial and results in the world seldom match, and the mismatch is what has to be explained; the triple runs effective, disappointing, discrepancy.\nWhy the others fail: 'Similarity' is the absence of the problem, and 'cheap; expensive; economy' is about price rather than effect.",
+  "evidence": "a regulator accounting for something has found a difference it did not expect",
+  "passage": ""
+ },
+ "fb23-17": {
+  "id": "fb23-17",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The memoir is ____ where the events are large and ____ where they are small, and the ____ is the wrong way round for a reader who wants the opposite.",
+  "options": [
+   "vivid; vague; distribution",
+   "vague; vivid; omission",
+   "honest; honest; distortion",
+   "brief; lengthy; selection"
+  ],
+  "answer": 0,
+  "explanation": "Signal: a distribution that runs against expectation is what the third blank names.\nWhy the key fits: Attention given to small occasions and withheld from large ones is the wrong way round, and that shape is a distribution; the triple runs vivid, vague, distribution.\nWhy the others fail: 'Distortion' names a change in the facts rather than in where the attention falls, and 'vague; vivid' is the arrangement a reader would want.",
+  "evidence": "a distribution that runs against expectation is what the third blank names",
+  "passage": ""
+ },
+ "fb23-18": {
+  "id": "fb23-18",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The witness was ____ and the record ____, and the ____ was never resolved before the hearing closed.",
+  "options": [
+   "assured; patchy; deadlock",
+   "confident; incomplete; conflict",
+   "hesitant; thorough; agreement",
+   "silent; talkative; accord"
+  ],
+  "answer": 1,
+  "explanation": "Signal: something left unresolved at the close of a hearing is a conflict, not an agreement.\nWhy the key fits: A sure witness against a partial record leaves a contradiction outstanding; the triple runs confident, incomplete, conflict.\nWhy the others fail: 'Agreement' would have been resolved by definition, and 'silent; talkative' describes willingness rather than the state of the evidence.",
+  "evidence": "something left unresolved at the close of a hearing is a conflict, not an agreement",
+  "passage": ""
+ },
+ "fb23-19": {
+  "id": "fb23-19",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The scheme was ____ to the districts that ran it and ____ to the ministry that paid for it, and the ____ of the two is why it survived.",
+  "options": [
+   "popular; unpopular; absence",
+   "expensive; cheap; imbalance",
+   "cheap; expensive; balance",
+   "simple; complex; stalemate"
+  ],
+  "answer": 2,
+  "explanation": "Signal: a scheme surviving is a settlement between two parties, which the third blank must name.\nWhy the key fits: Costs borne by the centre and delivered by the periphery is a bargain that holds while the balance is acceptable to both; the triple runs cheap, expensive, balance.\nWhy the others fail: 'Absence' of a relationship would not explain survival, and 'simple; complex' describes design rather than the bargain.",
+  "evidence": "a scheme surviving is a settlement between two parties, which the third blank must name",
+  "passage": ""
+ },
+ "fb23-20": {
+  "id": "fb23-20",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The data are ____ and the method ____, and the ____ is a result that neither would have produced alone.",
+  "options": [
+   "clean; routine; accident",
+   "sharp; noisy; by-product",
+   "sparse; absent; failure",
+   "noisy; sharp; product"
+  ],
+  "answer": 3,
+  "explanation": "Signal: something neither part could produce alone is what the third blank has to name.\nWhy the key fits: Untidy measurements and a precise method together yield something better than either; the triple runs noisy, sharp, product.\nWhy the others fail: 'Failure' contradicts a result the sentence presents as an achievement, and 'sparse; absent' leaves no method to work with the data.",
+  "evidence": "something neither part could produce alone is what the third blank has to name",
+  "passage": ""
+ },
+ "fb23-21": {
+  "id": "fb23-21",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The building is ____ to look at, ____ to be in and ____ to maintain, and the council has now discovered all three.",
+  "options": [
+   "striking; oppressive; expensive",
+   "oppressive; striking; cheap",
+   "plain; comfortable; economical",
+   "modern; airless; costly"
+  ],
+  "answer": 0,
+  "explanation": "Signal: a building's three separate costs, discovered in the order the sentence gives them.\nWhy the key fits: Good photographs, a heavy interior and a large bill is a catalogue of three disappointments; the triple runs striking, oppressive, expensive.\nWhy the others fail: 'Plain; comfortable; cheap' gives a building with nothing to discover, and the reversed pair makes the interior the photogenic part.",
+  "evidence": "a building's three separate costs, discovered in the order the sentence gives them",
+  "passage": ""
+ },
+ "fb23-22": {
+  "id": "fb23-22",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The speech was ____ at the start, ____ in the middle and ____ by the end, and the audience could not tell which of the three was the real man.",
+  "options": [
+   "expansive; guarded; abrupt",
+   "guarded; expansive; silent",
+   "warm; warm; warm",
+   "brief; long; brisk"
+  ],
+  "answer": 1,
+  "explanation": "Signal: three different manners leave the audience unable to fix one, which the third blank must complete.\nWhy the key fits: A speaker who begins carefully, opens up and then withdraws entirely leaves no single impression behind; the triple runs guarded, expansive, silent.\nWhy the others fail: 'Warm' three times would give a single impression, and 'brief; long; brief' describes length rather than manner.",
+  "evidence": "three different manners leave the audience unable to fix one, which the third blank must complete",
+  "passage": ""
+ },
+ "fb23-23": {
+  "id": "fb23-23",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The disease is ____ in its early stage, ____ in its late stage and ____ in between, which is why it is found by accident.",
+  "options": [
+   "mild; severe; harmless",
+   "obvious; silent; dormant",
+   "silent; obvious; infectious",
+   "fatal; mild; latent"
+  ],
+  "answer": 2,
+  "explanation": "Signal: being found by accident follows from the stages being unlike each other in a particular way.\nWhy the key fits: An illness that shows nothing, then passes between people, then announces itself is one that no screening catches early; the triple runs silent, obvious, infectious.\nWhy the others fail: 'Harmless' would give no reason for concern at the middle stage, and 'fatal; mild' puts the severity before the mildness.",
+  "evidence": "being found by accident follows from the stages being unlike each other in a particular way",
+  "passage": ""
+ },
+ "fb23-24": {
+  "id": "fb23-24",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The translation is ____ in its notes and ____ in its text, and the ____ has kept it in print for a century.",
+  "options": [
+   "long; short; balance",
+   "sparing; generous; arrangement",
+   "absent; present; gap",
+   "generous; sparing; combination"
+  ],
+  "answer": 3,
+  "explanation": "Signal: keeping a book in print for a century is the effect of how two parts work together.\nWhy the key fits: Heavy annotation and light revision of the prose is a division of labour that has lasted; the triple runs generous, sparing, combination.\nWhy the others fail: 'Absence' of notes would leave nothing to explain the book's survival, and the reversed pair gives the generosity to the text.",
+  "evidence": "keeping a book in print for a century is the effect of how two parts work together",
+  "passage": ""
+ },
+ "fb23-25": {
+  "id": "fb23-25",
+  "topic": "Verbal Ability — Three Blanks",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The policy was ____ when written, ____ when debated and ____ when implemented, and each stage left less of it than the one before.",
+  "options": [
+   "ambitious; narrowed; unrecognisable",
+   "narrowed; ambitious; unaltered",
+   "vague; vague; vague",
+   "cheap; costly; free"
+  ],
+  "answer": 0,
+  "explanation": "Signal: each stage leaving less is a sequence, which the third blank has to complete.\nWhy the key fits: A proposal that begins large, is trimmed in argument and arrives unrecognisable traces that loss across three stages; the triple runs ambitious, narrowed, unrecognisable.\nWhy the others fail: 'Vague' three times gives no reduction, and 'cheap; costly; free' describes money rather than scope.",
+  "evidence": "each stage leaving less is a sequence, which the third blank has to complete",
+  "passage": ""
+ },
  "fb17-01": {
   "id": "fb17-01",
   "topic": "Verbal Ability — Paragraph Completion",
@@ -6827,6 +8102,431 @@
   "explanation": "Signal: the closing clause calls the recommendation a selection, which the blank must set up.\nWhy the key fits: The paragraph's point is a selection effect, and the closing clause names it. The blank must say what the adviser has access to, which is a single case rather than the class.\nWhy the others fail: The second is a claim about how advice is received, not given. The third is close but asserts a judgement about people rather than about what they can know, and the fourth is a recommendation the paragraph stops short of making.",
   "evidence": "the closing clause calls the recommendation a selection, which the blank must set up",
   "passage": ""
+ },
+ "fb24-01": {
+  "id": "fb24-01",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "____ A telephone call and a letter carry the same words and are not the same message. The call obliges both parties to be present, which makes it a claim on the other person's time; the letter obliges nobody, which is why it can be put aside and taken up again later. The medium has decided the obligation before a word is spoken or written.",
+  "options": [
+   "A medium of communication carries a social demand as well as a content.",
+   "Letters are taken more seriously than telephone calls.",
+   "The telephone was initially considered rude to use in company, and the demand is felt before anything is read.",
+   "Written records are more reliable than spoken ones."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the closing sentence locates the obligation in the medium rather than in the words.\nWhy the key fits: The paragraph's claim is that the channel fixes what one party owes the other, and the call and the letter are the demonstration. The opening must name that second thing a medium carries.\nWhy the others fail: The second ranks the two rather than distinguishing them, and the third reports a historical etiquette that the paragraph never mentions. The fourth is about reliability, which is a different property from obligation.",
+  "evidence": "the closing sentence locates the obligation in the medium rather than in the words",
+  "passage": ""
+ },
+ "fb24-02": {
+  "id": "fb24-02",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "A queue is a way of allocating a scarce thing without deciding who deserves it. ____ The queue settles the question by accident of arrival and lets everyone pretend that nobody chose, which is why it survives in places where an explicit rule would be rejected on sight. Nobody is refused and nobody is chosen, which is the whole of its political appeal.",
+  "options": [
+   "Queues are more efficient than appointments.",
+   "It is a decision that has been arranged to look like an absence of decision.",
+   "People dislike waiting more than they dislike being refused, and the pretence is what keeps it usable.",
+   "Queues form wherever demand exceeds supply."
+  ],
+  "answer": 1,
+  "explanation": "Signal: the closing clause contrasts an accident of arrival with a choice somebody made, which the blank must set up.\nWhy the key fits: An allocation that pretends not to be one, and so survives where a rule would not, is what the four sentences describe. The blank must name the disguise.\nWhy the others fail: The second is a comparison the paragraph does not make. The third is a claim about preferences, and the fourth is the condition for a queue rather than an account of what a queue does.",
+  "evidence": "the closing clause contrasts an accident of arrival with a choice somebody made, which the blank must set up",
+  "passage": ""
+ },
+ "fb24-03": {
+  "id": "fb24-03",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The census asked how many people lived in the house and the answers were entered as a number. ____ The household of eleven was recorded as nine because two lodgers were sleeping in the shed, and the return was complete and accurate by the standard the form set. The form asked one question and the household had several answers to it.",
+  "options": [
+   "Two lodgers were common in households of that size.",
+   "The census was conducted in the winter of that year.",
+   "What the form could not record was the shape of the household.",
+   "The enumerator was paid by the return rather than by the visit, and the category was doing the work the enumerator could not."
+  ],
+  "answer": 2,
+  "explanation": "Signal: the closing clause calls the return complete by the form's own standard, which the blank must explain.\nWhy the key fits: The paragraph's irony is a count that is right by its own rule and wrong about the world, and the shed is the demonstration. The blank must locate the limit in the category rather than in the enumerator.\nWhy the others fail: The second and third are circumstances the argument does not use, and the third in particular would explain the household rather than the record. The fourth blames the enumerator, whom the last clause exonerates.",
+  "evidence": "the closing clause calls the return complete by the form's own standard, which the blank must explain",
+  "passage": ""
+ },
+ "fb24-04": {
+  "id": "fb24-04",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two reports describe the same fire and disagree about the floor it began on. ____ Neither witness was lying, and the question each was asked was where the smoke was when they first saw it, which is a question about where each of them was standing at the time. Two accounts of one event can be honest and irreconcilable at the same time.",
+  "options": [
+   "The fire service report should have settled the question.",
+   "The building's floor plan was inaccurate.",
+   "One witness was closer to the building than the other.",
+   "What each of them recorded was an observation taken from a position."
+  ],
+  "answer": 3,
+  "explanation": "Signal: the closing clause turns on where each witness was standing, which the blank must make the point.\nWhy the key fits: The paragraph's explanation is positional rather than moral, and the closing clause says so. The blank must convert the disagreement into a record of position.\nWhy the others fail: The second is about the plan rather than the accounts, and the third explains a difference in view by distance rather than by position. The fourth is a remedy for a question the paragraph is showing cannot be answered that way.",
+  "evidence": "the closing clause turns on where each witness was standing, which the blank must make the point",
+  "passage": ""
+ },
+ "fb24-05": {
+  "id": "fb24-05",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "Every forecast is a statement about a range and every headline is a statement about a point. ____ The range is what the forecaster published and the point is what the reader remembers, and the reader then blames the forecaster for the point he never wrote. A range and a point are different objects, and only one of them fits in a headline.",
+  "options": [
+   "The distance between the two is where most of the argument about forecasts takes place.",
+   "Forecasters are usually more accurate than the public believes, and the blame crosses it every time.",
+   "Newspapers should print the full range in every report.",
+   "Public understanding of statistics has declined."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the last clause separates what was published from what was remembered, which the blank must set up.\nWhy the key fits: The paragraph's subject is the gap between a range and a point, and its closing clause describes the blame that crosses it. The blank must name that gap as the place where the disagreement happens.\nWhy the others fail: The second is a defence of forecasters that the paragraph is not making. The third is a rule for newspapers, and the fourth is a claim about the public that the sentences do not test.",
+  "evidence": "the last clause separates what was published from what was remembered, which the blank must set up",
+  "passage": ""
+ },
+ "fb24-06": {
+  "id": "fb24-06",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The map showed the flood plain as it had been in the wettest year on record. ____ The houses built inside it in the fifth decade were outside the area the record described, because a record of what has happened contains nothing about what has not happened yet. A map drawn from memory is a map of the past and is trusted as a map of the future.",
+  "options": [
+   "The map was redrawn by a different agency twenty years later.",
+   "What it could not show was the flood that had not arrived.",
+   "Insurance companies refused to cover the new houses.",
+   "The flood plain had been drained for farming in the previous century, and the trust did not notice the difference."
+  ],
+  "answer": 1,
+  "explanation": "Signal: the closing clause is about a record's silence on the future, which the blank must name.\nWhy the key fits: The paragraph's explanation is that a record can only bound what it has seen, and the houses show the consequence. The blank must state that limit.\nWhy the others fail: The second is a change of author that leaves the limit intact. The third is a consequence the paragraph does not follow, and the fourth is a piece of history that would not explain the error.",
+  "evidence": "the closing clause is about a record's silence on the future, which the blank must name",
+  "passage": ""
+ },
+ "fb24-07": {
+  "id": "fb24-07",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "A library that bought only what its readers asked for would slowly stop being useful. ____ The request comes from someone who already knows the book exists, so a collection built from requests is a collection built from what its readers have already heard of, and each purchase teaches them what is available and nothing in the process teaches them what is not there at all.",
+  "options": [
+   "Most readers ask for novels rather than for reference works.",
+   "Libraries should survey their readers every year.",
+   "Somebody has to buy the book that nobody has asked for.",
+   "Interlibrary loans have made local collections less important, and the shrinking is slow enough to go unnoticed."
+  ],
+  "answer": 2,
+  "explanation": "Signal: the closing clause says nothing teaches the reader what is not there, which the blank must have named as the gap.\nWhy the key fits: The paragraph's argument is that demand cannot produce the unfamiliar, and the last clause describes the shrinking that follows. The blank must supply the missing function.\nWhy the others fail: The second strengthens the mechanism the paragraph is criticising. The third is a claim about which subjects readers request, and the fourth about loans; neither addresses the unfamiliar.",
+  "evidence": "the closing clause says nothing teaches the reader what is not there, which the blank must have named as the gap",
+  "passage": ""
+ },
+ "fb24-08": {
+  "id": "fb24-08",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The referee saw one incident and the camera saw all of them. ____ The camera has not settled the argument; it has moved it from whether something happened to which of forty replays counts, and the second question is harder because it has no natural end. More evidence is not the same thing as less argument, and the paragraph below is about the difference.",
+  "options": [
+   "Camera angles can mislead more than a referee's view.",
+   "Referees should be replaced by technology wherever it is available, and the new question has no end to it.",
+   "Video reviews take longer than most spectators will tolerate.",
+   "What it changed was the kind of disagreement rather than the amount of it."
+  ],
+  "answer": 3,
+  "explanation": "Signal: the closing clause names a change of kind rather than a reduction, which the blank must state.\nWhy the key fits: The paragraph's point is that more evidence produced a different problem rather than an easier one, and the last clause says so. The blank must supply that substitution.\nWhy the others fail: The second is a proposal the paragraph does not make. The third is about duration, and the fourth contradicts the claim that the camera sees every incident.",
+  "evidence": "the closing clause names a change of kind rather than a reduction, which the blank must state",
+  "passage": ""
+ },
+ "fb24-09": {
+  "id": "fb24-09",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The first clinical trial that stopped early did so because the result was too good to continue withholding the treatment. ____ Every later trial that stopped early did so for the same reason, and the published record is now a record of trials that stopped early, which is not the same thing as a record of treatments that work. The rule is right and its consequence for the literature is not, and the two facts sit together awkwardly.",
+  "options": [
+   "That is a rule about ethics, and it has an effect on what gets published.",
+   "Early stopping is always the correct decision in a trial, and nobody has decided what to do about it.",
+   "Most trials run to their planned end without incident.",
+   "Patients in trials are usually paid for taking part."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the closing clause turns an ethical rule into a bias in the published record, which the blank must connect.\nWhy the key fits: The paragraph traces one rule to its consequence for what the literature contains, and its last clause names the difference. The blank must hold the ethics and the bias together.\nWhy the others fail: The second overstates a claim the paragraph is qualifying. The third describes trials that do not appear in the record the paragraph is discussing, and the fourth is irrelevant to it.",
+  "evidence": "the closing clause turns an ethical rule into a bias in the published record, which the blank must connect",
+  "passage": ""
+ },
+ "fb24-10": {
+  "id": "fb24-10",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The city had counted the number of reported crimes for thirty years and the number had fallen every year for the last ten. ____ The count came from reports, the reports came from callers, and the number of callers had fallen faster than the number of crimes, which nobody had thought to check because the figure was the only one available.",
+  "options": [
+   "The police had been given more resources over the same period, and the figure answered a question nobody had asked.",
+   "Nobody had asked what the numerator was a proportion of.",
+   "Crime is falling in most comparable cities.",
+   "Reporting a crime has become easier since the telephone."
+  ],
+  "answer": 1,
+  "explanation": "Signal: the closing clause says the figure was the only one available, which the blank must explain the need for.\nWhy the key fits: The paragraph's complaint is a count without a denominator, and the callers show why the numerator moved. The blank must name the missing comparison rather than the missing data.\nWhy the others fail: The second would explain a fall rather than the measurement of it. The third is a comparison between cities the paragraph does not make, and the fourth is about the means of reporting rather than the rate.",
+  "evidence": "the closing clause says the figure was the only one available, which the blank must explain the need for",
+  "passage": ""
+ },
+ "fb24-11": {
+  "id": "fb24-11",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "Every institution has a published account of itself and a working account its staff use with each other. ____ Neither is a lie, and the distance between them grows whenever the published account is used to judge the staff, because then the only safe thing to say in public is the published account. The published account is written for the outside and the working account is written for the inside, and each is true where it is used.",
+  "options": [
+   "Staff should be encouraged to speak more openly.",
+   "The published account is usually written by the communications department, and the pressure is what turns the distance into a silence.",
+   "They are two instruments with different jobs, and each is accurate in its own place.",
+   "Most institutions publish more than they need to."
+  ],
+  "answer": 2,
+  "explanation": "Signal: the closing clause measures a distance between two accounts, which the blank must establish as normal.\nWhy the key fits: The paragraph is about a gap between two accurate accounts and what pressure does to it. The blank must present them as instruments rather than as truth and falsehood.\nWhy the others fail: The second explains nothing about the gap. The third is a recommendation, and the fourth a claim about volume; neither sets up the widening.",
+  "evidence": "the closing clause measures a distance between two accounts, which the blank must establish as normal",
+  "passage": ""
+ },
+ "fb24-12": {
+  "id": "fb24-12",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The interview measures how a person behaves in an interview, which is a narrow skill and a real one. ____ A candidate who is fluent under questioning may be fluent and wrong, and a candidate who is slow may be slow and careful. The interview is then read as a measure of the person. The candidate who does well under questioning is being measured on the thing the interview can see.",
+  "options": [
+   "Fluency predicts success better than qualifications do.",
+   "Interviews should be replaced by work samples.",
+   "Interviewers are biased towards candidates like themselves, and the two candidates are the demonstration.",
+   "The mistake is in what is inferred from it, not in what it measures."
+  ],
+  "answer": 3,
+  "explanation": "Signal: the closing clause describes an inference, which the blank must locate as the fault.\nWhy the key fits: The paragraph grants the interview its real measurement and objects to what is read from it, and the two candidates show fluency and care coming apart. The blank must name the inference.\nWhy the others fail: The second is a remedy for a fault the paragraph has not yet named. The third is a claim about bias, and the fourth asserts what the examples are designed to deny.",
+  "evidence": "the closing clause describes an inference, which the blank must locate as the fault",
+  "passage": ""
+ },
+ "fb24-13": {
+  "id": "fb24-13",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "A word that names an origin is heard as a word that delivers a verdict. ____ A substance can be natural and lethal, synthetic and safe, and the label will be read as a claim about safety by everyone who sees it, whatever the writer intended. The word names where a thing came from and it is heard as a statement about whether the thing is good for you.",
+  "options": [
+   "The gap between the two is what does the persuading.",
+   "Natural foods are usually more expensive than processed ones, and the gap is doing the persuading.",
+   "Regulators should ban the word from packaging.",
+   "Most consumers cannot define the word when asked."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the closing clause separates what a writer intended from what a reader hears, which the blank must set up.\nWhy the key fits: The paragraph's claim is a gap between the word's content and its received meaning, and the lethal-and-safe example demonstrates it. The blank must name that gap as the source of the effect.\nWhy the others fail: The second is a price comparison the argument does not need. The third is a proposal, and the fourth is about definitions rather than about what the word is heard to mean.",
+  "evidence": "the closing clause separates what a writer intended from what a reader hears, which the blank must set up",
+  "passage": ""
+ },
+ "fb24-14": {
+  "id": "fb24-14",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The archive kept every file its departments were required to keep, and the requirement was written when the departments kept a dozen files a year. ____ The file that would explain a decision survives as a note in somebody's drawer, and the file that was required records that the decision was taken, which was never in doubt. The requirement was written to make spending auditable, and auditability is not the same as explanation.",
+  "options": [
+   "Most municipal records are now kept electronically.",
+   "What is preserved is what was once auditable rather than what is now interesting.",
+   "Cities employ more record-keepers than they did a century ago, and the two requirements have drifted apart since.",
+   "Records are frequently lost when administrations change."
+  ],
+  "answer": 1,
+  "explanation": "Signal: the last clause sets a record of a decision against an explanation of it, which the blank must have divided.\nWhy the key fits: The paragraph's point is that a system preserves the trace it was designed to audit rather than the reason anyone would want. The blank must name that mismatch.\nWhy the others fail: The second is about media and changes nothing here. The third is about staffing, and the fourth about loss rather than about what survives.",
+  "evidence": "the last clause sets a record of a decision against an explanation of it, which the blank must have divided",
+  "passage": ""
+ },
+ "fb24-15": {
+  "id": "fb24-15",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two costs had moved together for most of a century, and nobody had thought of them as separate things. ____ The change is not that messages became cheaper but that the receiver stopped paying, and an inbox that costs the sender nothing is a different institution from a postbox that costs the sender a stamp. The sender had paid and the receiver had paid, and the two payments were part of the same bargain.",
+  "options": [
+   "People now receive more messages than they can read.",
+   "Postal services were nationalised in most countries during that century, and the institutions built on each are not interchangeable.",
+   "Then they came apart, and the sender's fell faster than the receiver's.",
+   "Cheap communication has made writing worse."
+  ],
+  "answer": 2,
+  "explanation": "Signal: the closing clause contrasts a sender who pays nothing with one who pays a stamp, which the blank must have separated.\nWhy the key fits: The paragraph's subject is the divergence of two costs that had travelled together, and its last sentence compares two institutions built on different payers. The blank must record the split.\nWhy the others fail: The second is a fact about ownership the argument does not use. The third is an effect the paragraph explains rather than asserts, and the fourth is a judgement about quality.",
+  "evidence": "the closing clause contrasts a sender who pays nothing with one who pays a stamp, which the blank must have separated",
+  "passage": ""
+ },
+ "fb24-16": {
+  "id": "fb24-16",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "A recommendation can be ignored and a boundary cannot. ____ A list of ten good novels is harmless until it decides what is taught, and then the books left off it do not merely go unread; they stop being candidates for anybody at all. A list that is only a recommendation can be argued with, and a list that decides what is taught cannot be argued with at all.",
+  "options": [
+   "Most novels on such lists were written in the nineteenth century, and the change is a change of function rather than of content.",
+   "Lists of this kind are usually compiled by critics.",
+   "Students should read widely rather than from a fixed list.",
+   "What changes when a list is adopted is its function, not its contents."
+  ],
+  "answer": 3,
+  "explanation": "Signal: the closing clause describes a change of function, which the blank must name.\nWhy the key fits: The paragraph's argument is about a document acquiring authority rather than about what is on it, and the last clause states the consequence. The blank must make function the subject.\nWhy the others fail: The second is an attribution the argument does not need. The third is a curricular recommendation, and the fourth is a claim about contents rather than use.",
+  "evidence": "the closing clause describes a change of function, which the blank must name",
+  "passage": ""
+ },
+ "fb24-17": {
+  "id": "fb24-17",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "A diagnosis names a category, and the category decides the treatment, and both decisions are made under uncertainty that does not disappear when the name is given. ____ The patient who is told he has a condition hears a fact; the doctor who has just assigned a probability to a set of symptoms has told him a decision. A category is a decision that has been given the grammar of a fact, and the grammar is what the patient hears.",
+  "options": [
+   "The name sounds like a discovery and works as a choice.",
+   "Diagnostic errors are more common than most doctors admit.",
+   "Patients should be told the probability rather than the name, and the patient hears only the first half of that.",
+   "Medical categories are revised every few years."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the closing clause contrasts a fact heard with a decision given, which the blank must have set up.\nWhy the key fits: The paragraph's claim is that a label is classification read as discovery, and its last sentence states both sides. The blank must name the mismatch.\nWhy the others fail: The second is a claim about error rates the sentences do not make. The third is a communication recommendation, and the fourth is about revision; neither is the point about what a name is.",
+  "evidence": "the closing clause contrasts a fact heard with a decision given, which the blank must have set up",
+  "passage": ""
+ },
+ "fb24-18": {
+  "id": "fb24-18",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The advice column and the medical textbook answer different questions, and are read by people who cannot always tell them apart. ____ The column tells one reader what to do on Tuesday; the textbook tells no one in particular what is true on average, and the reader who applies the average to himself has made a category mistake. The column answers a question the reader has; the textbook answers a question the reader may not yet be able to ask.",
+  "options": [
+   "Advice columns are more widely read than textbooks.",
+   "One speaks to a person in a situation, the other about a population.",
+   "Newspapers should employ qualified doctors to write their columns, and the consequences fall on the reader who confuses them.",
+   "Most medical advice in newspapers is inaccurate."
+  ],
+  "answer": 1,
+  "explanation": "Signal: the closing clause contrasts one reader with no one in particular, which the blank must name.\nWhy the key fits: The paragraph's distinction is between the particular and the general as objects of advice, and the closing clause states the cost of confusing them. The blank must supply the contrast.\nWhy the others fail: The second is about circulation and the third about qualifications, neither of which is the distinction. The fourth is a claim about accuracy the paragraph does not make; its point is about kind.",
+  "evidence": "the closing clause contrasts one reader with no one in particular, which the blank must name",
+  "passage": ""
+ },
+ "fb24-19": {
+  "id": "fb24-19",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The trouble with advice is that it comes from someone for whom it worked, which is the one qualification it cannot carry. ____ The survivor of a risky career recommends the risk, and the thousand who took it and did not survive are not writing columns, so the recommendation is a selection and not a finding. The advice is sincere, and its sincerity is what makes it hard to argue with.",
+  "options": [
+   "Successful people are poor judges of their own success.",
+   "Most advice is ignored, which is usually for the best.",
+   "What the adviser knows is his own case, not the class of cases he belongs to.",
+   "Advice should rest on evidence rather than on experience, and the selection is invisible from the inside."
+  ],
+  "answer": 2,
+  "explanation": "Signal: the closing clause calls the recommendation a selection, which the blank must set up.\nWhy the key fits: The paragraph's point is a selection effect, and the closing clause names it. The blank must say what the adviser has access to, which is a single case.\nWhy the others fail: The second is about how advice is received rather than given. The third asserts a judgement about people instead of about what they can know, and the fourth is a recommendation the paragraph stops short of making.",
+  "evidence": "the closing clause calls the recommendation a selection, which the blank must set up",
+  "passage": ""
+ },
+ "fb24-20": {
+  "id": "fb24-20",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "A building is designed for the climate of the year it goes up and stands for eighty years. ____ The glass that kept a south-facing office warm in 1970 makes it uninhabitable in a summer fifty years later, and the correction is not a window but a different building. Nobody designs a building for the climate of 2060, and nobody pulls one down because the climate of 2020 came early.",
+  "options": [
+   "Most buildings are demolished long before eighty years.",
+   "Modern buildings are cheaper to cool than older ones.",
+   "Architects should design for the worst case rather than the average, and the bill arrives long after the architect has gone.",
+   "The assumptions it was designed around will be wrong for most of its life."
+  ],
+  "answer": 3,
+  "explanation": "Signal: the glass example is an assumption that was right and became wrong, which the blank must generalise.\nWhy the key fits: The paragraph's claim is about the ratio between a structure's life and the life of the conditions it was built for. The blank must state that the assumptions will not hold.\nWhy the others fail: The second is a comparison the paragraph does not make. The third is a design rule that would not answer a changing climate, and the fourth contradicts the eighty years.",
+  "evidence": "the glass example is an assumption that was right and became wrong, which the blank must generalise",
+  "passage": ""
+ },
+ "fb24-21": {
+  "id": "fb24-21",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The first railways carried coal, and the passengers were carried in the trucks because the trucks were going that way. ____ The carriage with windows, seats and a timetable was invented when it became clear that the people were not a by-product of the freight but a business of their own. The trucks were built to carry coal, and the people rode in them because the trucks were going that way in any case.",
+  "options": [
+   "What changed was not the vehicle but the assumption about who the customer was.",
+   "Railway travel was dangerous in its first decades.",
+   "Freight remained more profitable than passengers for a century, and the carriage followed the assumption rather than the reverse.",
+   "The first timetables were printed by private companies."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the closing clause distinguishes a by-product from a business, which the blank must name as the change.\nWhy the key fits: The paragraph's subject is a shift in who the customer was taken to be, and the closing clause states it. The blank must locate the change in the assumption rather than the equipment.\nWhy the others fail: The second and third are facts about safety and profitability the argument does not use. The fourth is a detail the paragraph's claim does not rest on.",
+  "evidence": "the closing clause distinguishes a by-product from a business, which the blank must name as the change",
+  "passage": ""
+ },
+ "fb24-22": {
+  "id": "fb24-22",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The best evidence that a policy worked is a comparison with what would have happened without it, and that comparison is never available. ____ A fall in the rate after a new law is consistent with the law working and with the rate having been about to fall anyway. A rate that falls after a law is passed has fallen in a world where the law exists, and that is the only world anyone can see.",
+  "options": [
+   "Policies are usually evaluated by the departments that introduced them, and no amount of later data can supply the missing half.",
+   "What is observed is the world after the change, never the world instead of it.",
+   "Randomised trials should be used for all public policy.",
+   "Most laws are passed without any evaluation at all."
+  ],
+  "answer": 1,
+  "explanation": "Signal: the closing clause sets two readings against each other, which the blank must explain the impossibility of separating.\nWhy the key fits: The paragraph's subject is a missing counterfactual, and the last clause shows that later observation cannot supply it. The blank must say exactly what was not observed.\nWhy the others fail: The second is about who evaluates, which is a different problem. The third is a recommendation, and the fourth a complaint about practice rather than about what can be known.",
+  "evidence": "the closing clause sets two readings against each other, which the blank must explain the impossibility of separating",
+  "passage": ""
+ },
+ "fb24-23": {
+  "id": "fb24-23",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The contract was awarded to the firm that had done the work before, and the tender had been written by someone who knew the firm's methods. ____ Nothing improper had happened, and the document had been drafted to describe the job rather than the contractor, which is a distinction that survives only if nobody already knows who will win. The tender was written by an engineer who had spent a decade working alongside the firm that went on to win it.",
+  "options": [
+   "Tendering is a costly process for small firms.",
+   "The firm was the cheapest of the four that tendered.",
+   "What made the outcome predictable was the vocabulary rather than the dealing.",
+   "The contract should have been put out again the following year, and the wording is what made the winner visible to everyone who read it."
+  ],
+  "answer": 2,
+  "explanation": "Signal: the closing clause says the document described the job rather than the contractor, which the blank must build on.\nWhy the key fits: The paragraph's claim is that a fair process can have a foregone outcome because of how the requirement was worded. The blank must locate the prediction in the language.\nWhy the others fail: The second is about price and would explain the award differently. The third is about cost to bidders, and the fourth is a recommendation the paragraph does not make.",
+  "evidence": "the closing clause says the document described the job rather than the contractor, which the blank must build on",
+  "passage": ""
+ },
+ "fb24-24": {
+  "id": "fb24-24",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The two histories agree about what happened, differ about why, and contradict each other about what it meant. ____ A reader who wants the sequence can use either, a reader who wants the cause must choose, and a reader who wants the lesson has to decide which of the two he believes about the cause first. A history can be right about the sequence, uncertain about the cause and wrong about the lesson, all at once.",
+  "options": [
+   "Readers should be given the documents and left to judge, and the division is what makes both of them usable.",
+   "Historians rarely agree about anything for long.",
+   "The later history is the more reliable of the two.",
+   "That division of labour is what makes both of them usable rather than one of them wrong."
+  ],
+  "answer": 3,
+  "explanation": "Signal: the three uses in the closing sentence divide the two books by what they can supply.\nWhy the key fits: The paragraph shows a division of labour across three questions and then allocates readers to them. The blank must present that division as the reason both books stand.\nWhy the others fail: The second is a general remark the paragraph is refining. The third ranks the two, which the closing clause declines to do, and the fourth is a proposal about publishing.",
+  "evidence": "the three uses in the closing sentence divide the two books by what they can supply",
+  "passage": ""
+ },
+ "fb24-25": {
+  "id": "fb24-25",
+  "topic": "Verbal Ability — Paragraph Completion",
+  "qtype": "mcq",
+  "difficulty": "IPMAT Indore · exam standard",
+  "prompt": "The inspection recorded the condition of the parts that had failed before, and it did so consistently for sixty years. ____ The part that failed in the sixtieth year had never failed, so there was no record to compare it with and nothing in the file to suggest it was worth looking at. The inspection was designed around the record of what had gone wrong, and it was thorough within that design.",
+  "options": [
+   "What the file measured was the history of failure and not the risk of it.",
+   "The bridge carried far more traffic than it was designed for.",
+   "The inspecting engineers changed three times over those years, and the design was sound within its own terms.",
+   "Maintenance was suspended during two budget crises."
+  ],
+  "answer": 0,
+  "explanation": "Signal: the closing clause describes a file silent about the one part with no history, which the blank must explain.\nWhy the key fits: The paragraph's explanation is that the inspection regime was derived from the record of what had gone wrong. The blank must name that derivation as the limit.\nWhy the others fail: The second would explain a failure but not the blindness to it. The third and fourth concern continuity of staff and funding, neither of which explains why the file said nothing.",
+  "evidence": "the closing clause describes a file silent about the one part with no history, which the blank must explain",
+  "passage": ""
  }
 }
 ;
@@ -7374,6 +9074,142 @@
    "fb20-23",
    "fb20-24",
    "fb20-25"
+  ]
+ },
+ {
+  "id": "fill-blank-21",
+  "title": "Single Blank 21",
+  "subtitle": "The three one-blank registers, mixed",
+  "note": "Twenty-five one-blank items in the order a paper presents them rather than in blocks: a fixed expression whose particle decides it, a vocabulary item the sentence defines in its own words, and a phrasal verb naming what a situation calls for.",
+  "durationMin": 20,
+  "ids": [
+   "fb21-01",
+   "fb21-02",
+   "fb21-03",
+   "fb21-04",
+   "fb21-05",
+   "fb21-06",
+   "fb21-07",
+   "fb21-08",
+   "fb21-09",
+   "fb21-10",
+   "fb21-11",
+   "fb21-12",
+   "fb21-13",
+   "fb21-14",
+   "fb21-15",
+   "fb21-16",
+   "fb21-17",
+   "fb21-18",
+   "fb21-19",
+   "fb21-20",
+   "fb21-21",
+   "fb21-22",
+   "fb21-23",
+   "fb21-24",
+   "fb21-25"
+  ]
+ },
+ {
+  "id": "fill-blank-22",
+  "title": "Two Blanks 22",
+  "subtitle": "A pair held together by one relation",
+  "note": "Twenty-five two-blank items, semicolon-separated as the papers have printed them since 2022. Each sentence supplies the relation that ties the two words — cause and effect, a cost found where it was not expected, a virtue set against its opposite — so the pair has to be read as a pair rather than word by word.",
+  "durationMin": 18,
+  "ids": [
+   "fb22-01",
+   "fb22-02",
+   "fb22-03",
+   "fb22-04",
+   "fb22-05",
+   "fb22-06",
+   "fb22-07",
+   "fb22-08",
+   "fb22-09",
+   "fb22-10",
+   "fb22-11",
+   "fb22-12",
+   "fb22-13",
+   "fb22-14",
+   "fb22-15",
+   "fb22-16",
+   "fb22-17",
+   "fb22-18",
+   "fb22-19",
+   "fb22-20",
+   "fb22-21",
+   "fb22-22",
+   "fb22-23",
+   "fb22-24",
+   "fb22-25"
+  ]
+ },
+ {
+  "id": "fill-blank-23",
+  "title": "Three Blanks 23",
+  "subtitle": "Three clauses, three obligations",
+  "note": "Twenty-five three-blank items in the semicolon format the papers have used since 2022. Each blank is settled by a different clause, and the third usually depends on the first two being right, so a candidate who settles two words has not yet reached the answer.",
+  "durationMin": 22,
+  "ids": [
+   "fb23-01",
+   "fb23-02",
+   "fb23-03",
+   "fb23-04",
+   "fb23-05",
+   "fb23-06",
+   "fb23-07",
+   "fb23-08",
+   "fb23-09",
+   "fb23-10",
+   "fb23-11",
+   "fb23-12",
+   "fb23-13",
+   "fb23-14",
+   "fb23-15",
+   "fb23-16",
+   "fb23-17",
+   "fb23-18",
+   "fb23-19",
+   "fb23-20",
+   "fb23-21",
+   "fb23-22",
+   "fb23-23",
+   "fb23-24",
+   "fb23-25"
+  ]
+ },
+ {
+  "id": "fill-blank-24",
+  "title": "Paragraph Completion 24",
+  "subtitle": "The five sets the shape needs",
+  "note": "Twenty-five paragraphs of about eighty words with the blank falling wherever the argument needs it. Each distractor is a true statement about the same subject that makes a different move, so the item turns on the job the missing sentence has to do.",
+  "durationMin": 25,
+  "ids": [
+   "fb24-01",
+   "fb24-02",
+   "fb24-03",
+   "fb24-04",
+   "fb24-05",
+   "fb24-06",
+   "fb24-07",
+   "fb24-08",
+   "fb24-09",
+   "fb24-10",
+   "fb24-11",
+   "fb24-12",
+   "fb24-13",
+   "fb24-14",
+   "fb24-15",
+   "fb24-16",
+   "fb24-17",
+   "fb24-18",
+   "fb24-19",
+   "fb24-20",
+   "fb24-21",
+   "fb24-22",
+   "fb24-23",
+   "fb24-24",
+   "fb24-25"
   ]
  }
 ];

@@ -824,6 +824,210 @@ add("fb8-25",
 # The shelf's own set records. Titles and notes follow the first four sets, which
 # this module's sets continue: "Single Blank 05" and so on, with a note saying what
 # the twenty-five items in that set are testing.
+# --- Set 21: one blank, the exam's three one-blank families mixed ------------
+# 2019-2026 ask one blank 8-11 times a paper, in three registers: a fixed
+# expression whose particle decides it, a vocabulary item the sentence defines,
+# and a phrasal verb naming what a situation calls for. This set mixes all three
+# so the shape is met in the order a paper presents it rather than in blocks.
+add("fb21-01",
+    "The clerk had been passed over twice, so when the promotion came he was in no ____ to "
+    "argue about the terms.",
+    ["mood", "mind", "temper", "spirit"], 0,
+    "'in no ____ to' is a fixed frame, and only one noun of the four fills it",
+    "The idiom is 'in no mood to do something', meaning disinclined. The promotion arriving after two snubs explains the disinclination exactly.",
+    "'In no mind to' is not an idiom, 'temper' would need 'in a temper' without the negative frame, and 'spirit' belongs to 'in good spirits', which is a state rather than a willingness.")
+
+add("fb21-02",
+    "The minister's answer was so ____ that the committee could not tell whether he had "
+    "accepted the recommendation or rejected it.",
+    ["equivocal", "verbose", "deferential", "categorical"], 0,
+    "'could not tell whether' is the definition the sentence supplies",
+    "An answer that leaves the committee unable to say which way it went is equivocal, which is to say deliberately open to both readings.",
+    "'Categorical' is the opposite, an answer with no doubt in it. 'Verbose' is about length and 'deferential' about manner, and neither explains why the committee could not tell.")
+
+add("fb21-03",
+    "For years the two departments had worked at ____ purposes, one trying to cut costs and "
+    "the other to spend the budget before the year ended.",
+    ["cross", "odd", "shared", "opposite"], 0,
+    "the two aims named in the second half are opposed, and the frame is a fixed one",
+    "'At cross purposes' means working towards ends that defeat each other, which is what cutting costs and spending down a budget do.",
+    "'At odds' would fit the meaning but the noun here must take 'at ____ purposes', and 'shared' and 'opposite' would both need different prepositions to work.")
+
+add("fb21-04",
+    "The inspector's report was ____ about the cause of the fire, naming three possibilities "
+    "and committing to none of them.",
+    ["reticent", "circumspect", "definite", "scathing"], 0,
+    "naming three and committing to none is the behaviour the word must describe",
+    "An account that lists possibilities and settles on none is being reticent about the cause, holding back the judgement the reader wants.",
+    "'Definite' is contradicted by the three possibilities, and 'scathing' is a tone the sentence never reports; 'circumspect' would describe care rather than the withholding the three unnamed possibilities show.")
+
+add("fb21-05",
+    "The two firms had been ____ horns over the contract for a year before either of them "
+    "noticed that a third firm had won it.",
+    ["locking", "butting", "crossing", "taking"], 0,
+    "'____ horns' is the fixed expression, and 'over the contract' names the dispute",
+    "'Lock horns' means to become locked in argument, which is what a year of contest over one contract is.",
+    "'Butt' takes 'heads' rather than horns, 'cross swords' takes swords, and 'take horns' is not an expression at all; the distractors are the malformed variants the exam builds.")
+
+add("fb21-06",
+    "Her account of the meeting was ____ in every particular, and the two colleagues who had "
+    "been present confirmed each detail without prompting.",
+    ["accurate", "plausible", "partial", "vague"], 0,
+    "independent confirmation of each detail is the test the sentence applies",
+    "An account confirmed detail by detail by two people who were there is accurate in every particular.",
+    "'Plausible' would be the word for an account that merely sounds right, which the confirmations make unnecessary. 'Partial' and 'vague' are contradicted by 'every particular'.")
+
+add("fb21-07",
+    "The old caretaker knew the building's ____ better than any plan did, and could say which "
+    "wall was load-bearing without looking at it.",
+    ["layout", "output", "outlay", "outlook"], 0,
+    "which wall bears weight is a question about how the building is arranged",
+    "The internal arrangement of a building is its layout, and knowing which wall carries the load is knowing the arrangement rather than the appearance.",
+    "'Outlay' is money spent, 'outlook' is a view or a prospect, and 'output' is what a system produces; none of them is a property a building has.")
+
+add("fb21-08",
+    "The committee's language was deliberately ____, using words that each member could read "
+    "as agreeing with the position that member already held.",
+    ["studied", "slippery", "precise", "blunt"], 0,
+    "words that each reader can take as agreement are words chosen to be elastic",
+    "Language that lets every member hear their own view endorsed is slippery, and 'deliberately' says the slipperiness was chosen rather than accidental.",
+    "'Precise' and 'blunt' close meanings down where the sentence needs them left open. 'Studied' describes care and deliberation, not the effect of the wording on the members.")
+
+add("fb21-09",
+    "He had a ____ escape when the ladder gave way, catching the gutter with one hand as he "
+    "fell.",
+    ["narrow", "close", "near", "tight"], 0,
+    "'a ____ escape' is a fixed frame, and the catch by one hand is the margin",
+    "'A narrow escape' means to come very close to harm and avoid it, which catching the gutter as he fell describes.",
+    "'Close' overlaps in meaning but 'a close escape' is not the established form; 'near' belongs to 'a near miss', which is the opposite outcome, and 'tight' takes 'corner' rather than escape.")
+
+add("fb21-10",
+    "The lecturer's digressions were so ____ that the audience lost the thread within ten "
+    "minutes and never recovered it.",
+    ["frequent", "fertile", "relevant", "circuitous"], 0,
+    "the thread is lost once and never picked up, which points at how far the talk wandered",
+    "Digressions that carry a listener away from the argument and leave them unable to return are circuitous, which is a matter of route rather than of number.",
+    "'Relevant' contradicts the loss of the thread, 'fertile' is a compliment the sentence does not pay, and 'frequent' counts the digressions rather than describing where they took the audience.")
+
+add("fb21-11",
+    "The two witnesses had been ____ at each other in the corridor, and the usher had to "
+    "separate them before the hearing resumed.",
+    ["hissing", "snapping", "barking", "glaring"], 0,
+    "the usher's intervention shows an exchange rather than a look",
+    "'Hissing at each other' names a low, hostile exchange of words, which is what requires an usher to step between two people.",
+    "'Glaring' is silent and would not need separating, and 'snapping' and 'barking' take 'at' but describe a single utterance rather than a sustained exchange.")
+
+add("fb21-12",
+    "The scheme was ____ from the start: the funding arrived after the deadline it was meant "
+    "to meet, and the staff were hired after the work had been done.",
+    ["doomed", "delayed", "flawed", "ambitious"], 0,
+    "funds after the deadline and staff after the work are failures the sentence treats as fatal",
+    "A scheme whose money and its people arrive after the moment they were needed has no path to success, which is what 'doomed from the start' asserts.",
+    "'Delayed' understates two failures that are sequential and terminal, and 'ambitious' and 'flawed' name a scale and a judgement the two clauses do not support.")
+
+add("fb21-13",
+    "The apprentice had been taken under the master's ____ and was expected to copy every "
+    "joint before he was allowed to cut one himself.",
+    ["wing", "arm", "hand", "care"], 0,
+    "'taken under the ____' is a fixed frame for a person being mentored, and copying joints is what that mentorship looks like",
+    "'Taken under someone's wing' means taken into their protection and guidance, which is what an apprentice copying joints before cutting one is.",
+    "'Under someone's hand' means under their control rather than their teaching, 'arm' is not used in this frame at all, and 'care' would need 'in the care of' rather than 'under the care'.")
+
+add("fb21-14",
+    "The evidence was ____, resting on one receipt and the recollection of a single clerk.",
+    ["thin", "sparse", "narrow", "slender"], 0,
+    "one receipt and one recollection is the whole of it, which the word must measure",
+    "Evidence that amounts to a single receipt and a single memory is thin, which is a statement about how much of it there is.",
+    "'Slender' is close but collocates with 'hope' and 'majority' rather than evidence in this register, 'narrow' describes scope rather than quantity, and 'sparse' is used of distributions rather than of a case.")
+
+add("fb21-15",
+    "The two accounts had been ____ together so often that the error had become the version "
+    "everyone repeated.",
+    ["pieced", "cobbled", "patched", "strung"], 0,
+    "an error surviving repetition means the accounts were joined into one narrative",
+    "'Cobbled together' means assembled roughly from whatever was at hand, which is how an error gets built into a story before it becomes the received version.",
+    "'Pieced together' implies care and would not explain the error, 'patched' takes 'up' and describes repair, and 'strung together' is used of words or excuses rather than accounts.")
+
+add("fb21-16",
+    "The report's recommendations were ____ enough to be adopted by a committee that had "
+    "rejected three more radical proposals that year.",
+    ["modest", "vague", "urgent", "expensive"], 0,
+    "adoption by a committee that has already refused radical proposals points at scale",
+    "Recommendations a cautious committee will accept after refusing radical ones are modest in scope, which is what made them adoptable rather than what made them good.",
+    "'Urgent' and 'expensive' describe pressure and cost, neither of which the contrast with radical proposals supplies, and 'vague' would explain adoption for a different reason than the sentence's own.")
+
+add("fb21-17",
+    "The evidence was entirely ____, and the case rested on the order in which the events had "
+    "been written down rather than on any of them.",
+    ["circumstantial", "hearsay", "documentary", "direct"], 0,
+    "'rested on the order in which the events had been written down' is the definition the sentence supplies",
+    "A case built on the sequence of events rather than on the events themselves is circumstantial: it invites an inference instead of establishing a fact.",
+    "'Documentary' would name the medium and the sentence is describing the kind of inference, 'direct' is what the sentence denies, and 'hearsay' is a rule about who said it rather than about what the order proves.")
+
+add("fb21-18",
+    "The village had been ____ by the flood for three days, and the first lorry of supplies "
+    "reached it on the fourth.",
+    ["cut off", "cut up", "cut in", "cut out"], 0,
+    "'by the flood' plus three days without supplies is the effect the particle must produce",
+    "'Cut off' means isolated from what surrounds it, which is what a flood does to a village before a lorry can reach it.",
+    "'Cut up' means upset, 'cut in' means interrupt, and 'cut out' means remove; the exam builds exactly these one-particle distractors.")
+
+add("fb21-19",
+    "The argument was ____ enough to persuade the board and weak enough to fall apart the "
+    "moment the auditors read it.",
+    ["cogent", "plausible", "detailed", "confident"], 0,
+    "the two halves pull against each other, so the word must name the strength that failed",
+    "A case strong enough to carry a board and not strong enough to survive scrutiny is cogent on its surface, which is what makes the second half a surprise rather than a contradiction.",
+    "'Plausible' is the weaker claim and would make the board's persuasion puzzling; 'detailed' and 'confident' describe the presentation rather than the reasoning.")
+
+add("fb21-20",
+    "The tenants had been ____ over the repairs for two years, and the landlord had answered "
+    "none of the letters.",
+    ["haggling", "quarrelling", "bargaining", "wrangling"], 0,
+    "'over the repairs' with unanswered letters names a dispute rather than a negotiation",
+    "'Wrangling over' means arguing at length and without resolution, which is what two years of unanswered letters describes.",
+    "'Bargaining' and 'haggling' both imply a price being settled, which repairs are not, and 'quarrelling' would take 'about' rather than 'over the repairs' in this idiom.")
+
+add("fb21-21",
+    "The manuscript's marginal notes were ____ to the historian, since they recorded the "
+    "reactions of a reader who had known the author.",
+    ["invaluable", "valueless", "worthless", "negligible"], 0,
+    "a reader who knew the author gives the notes a worth the sentence is measuring",
+    "Notes by a reader who knew the author are invaluable, which means beyond price rather than without price.",
+    "'Valueless' and 'worthless' are the trap, since they differ from 'invaluable' by one letter; 'negligible' is a quantity too small to matter, which the sentence's interest denies.")
+
+add("fb21-22",
+    "The department's figures had been ____ with the regional office's for a decade, and "
+    "nobody had noticed that the two sets counted different things.",
+    ["compared", "collated", "conflated", "contrasted"], 0,
+    "two sets counting different things were treated as one, which the verb must name",
+    "Numbers treated as though they measured the same thing when they did not have been conflated, which is exactly the error nobody noticed.",
+    "'Compared' and 'contrasted' both keep the two sets apart, which is what would have exposed the difference. 'Collated' means gathered in order and does not carry the mistake.")
+
+add("fb21-23",
+    "The play's second act was ____ with incident and the third with none, and the audience "
+    "left arguing about which half was worse.",
+    ["teeming", "rife", "brimming", "thick"], 0,
+    "'with incident' takes one of these and the framework is a fixed collocation",
+    "'Teeming with' means full of, and it is the form used of a text or a place crowded with things, which is what the second act is.",
+    "'Rife with' is used of something bad spreading, such as rumour or corruption, and would not be said of incident; 'brimming' takes 'with' but implies a container about to overflow, and 'thick with' is used of smoke or foliage.")
+
+add("fb21-24",
+    "The two theories make the same predictions and differ only in their ____, which is why "
+    "no experiment has separated them.",
+    ["assumptions", "methods", "authors", "funding"], 0,
+    "'same predictions' and 'no experiment' locate the difference in what each begins from",
+    "Theories that predict identically while starting from different premises differ in their assumptions, which is the only difference an experiment could not detect.",
+    "'Methods' and 'authors' are not properties a theory's predictions could be identical across, and 'funding' is not a part of a theory at all.")
+
+add("fb21-25",
+    "The letter had been ____ so many times that the signature was the only thing on it that "
+    "anyone could read.",
+    ["photocopied", "transcribed", "drafted", "circulated"], 0,
+    "a signature surviving while the text does not is the signature of repeated copying",
+    "Text that fades while a signature remains is what repeated photocopying leaves behind, since each copy loses a little of the original.",
+    "'Transcribed' would improve legibility rather than destroy it, 'drafted' is the first version and not a later one, and 'circulated' describes distribution without loss.")
+
 SETS = [
     {'id': 'fill-blank-05', 'title': 'Single Blank 05',
      'subtitle': 'Fixed expressions: one preposition decides it',
@@ -845,6 +1049,12 @@ SETS = [
      'note': 'Twenty-five more, where every option belongs to the right register and the sentence decides between them on a distinction of degree, scope or direction rather than on meaning alone.',
      'durationMin': 20,
      'ids': ['fb8-%02d' % i for i in range(1, 26)]},
+
+    {'id': 'fill-blank-21', 'title': 'Single Blank 21',
+     'subtitle': 'The three one-blank registers, mixed',
+     'note': 'Twenty-five one-blank items in the order a paper presents them rather than in blocks: a fixed expression whose particle decides it, a vocabulary item the sentence defines in its own words, and a phrasal verb naming what a situation calls for.',
+     'durationMin': 20,
+     'ids': ['fb21-%02d' % i for i in range(1, 26)]},
 ]
 
 # Deal the keys round A-D once every set is written.

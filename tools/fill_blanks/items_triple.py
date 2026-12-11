@@ -950,6 +950,232 @@ add("fb16-25",
     "An apology that names the injury, declines to name the author and pays nothing covers part of what an apology should; the triple runs partial, full, no.",
     "'Generous' and 'some' contradict the incompleteness, and 'early', 'late', 'written' and 'spoken' describe timing and medium rather than what was left out.")
 
+# --- Set 23: three blanks, the paper's own construction, one pass more -------
+# The three-blank item is a sentence with three words removed that each have to
+# satisfy a different clause. The papers settle the third blank with a fact the
+# first two have set up, which is what makes two right words insufficient.
+add("fb23-01",
+    "The treaty was ____ in its promises, ____ in its enforcement and ____ in its drafting, "
+    "which is why it is still cited and no longer applied.",
+    ["generous; weak; precise", "weak; generous; vague", "vague; precise; generous",
+     "modest; firm; hasty"], 0,
+    "a document can be cited for what it says and ignored for what it does, which the three blanks must divide between them",
+    "Promises that read well, no machinery behind them and careful wording is a treaty lawyers can quote and nobody can use; the triple runs generous, weak, precise.",
+    "'Vague' drafting would leave nothing quotable, 'firm' enforcement leaves no reason for its falling out of use, and 'hasty' contradicts the precision the citation depends on.")
+
+add("fb23-02",
+    "The animal is ____ in the north and ____ in the south, and the two populations are now "
+    "____ enough to be counted as separate.",
+    ["scarce; abundant; distinct", "abundant; scarce; identical", "common; common; threatened",
+     "absent; present; merged"], 0,
+    "being counted as separate requires both a difference in numbers and a difference in kind",
+    "A species that thins in one region and thickens in another, with the two groups no longer interbreeding, is scarce, abundant and distinct; the third blank is the consequence the first two make possible.",
+    "'Identical' populations could not be counted as separate, and 'absent; present' would make the southern group a different species rather than a separate population.")
+
+add("fb23-03",
+    "The lecture was ____ enough for a first-year audience and ____ enough for a specialist "
+    "one, and the fact that it was ____ in both is why it is still shown to students.",
+    ["clear; substantial; adequate", "simple; shallow; tolerable",
+     "technical; vague; excellent", "elementary; trivial; praised"], 0,
+    "two audiences with different needs, and a third blank judging the fit to both",
+    "Clarity for beginners and substance for specialists, with each audience served, is a talk worth reusing; the triple runs clear, substantial, adequate.",
+    "'Shallow' and 'trivial' fail the specialist audience, and 'technical' fails the first-year one, so neither could be adequate for both.")
+
+add("fb23-04",
+    "The measure was ____ to the ministry and ____ to the districts, and the cost fell on the "
+    "____ of the two.",
+    ["attractive; unattractive; poorer", "unattractive; attractive; richer",
+     "familiar; novel; larger", "urgent; optional; smaller"], 0,
+    "the split between who wants a measure and who pays for it is the sentence's whole subject",
+    "A scheme that benefits the centre, costs the periphery and lands on the poorer of the two is one the rich can propose and the poor must fund; the triple runs attractive, unattractive, poorer.",
+    "'Richer' would put the cost where it can be borne, which removes the complaint, and 'urgent' with 'optional' does not describe a division of benefit and burden.")
+
+add("fb23-05",
+    "The witness was ____ about the afternoon and ____ about the evening, and the court found "
+    "the second account ____ enough to act on.",
+    ["precise; vague; solid", "wordy; intense; faint",
+     "silent; muddled; confused", "confident; silent; doubtful"], 0,
+    "the third blank judges one of the two accounts, so the first two must locate the good one",
+    "A firm account of one period and a hazy account of the other, with the firm one acted upon, is precise, vague and solid in the order the sentence gives them.",
+    "'Silent' would leave nothing for the court to act on, and 'confident; silent; doubtful' puts the doubt in the wrong place.")
+
+add("fb23-06",
+    "The archive is ____ to researchers and ____ to the public, and the ____ between them is "
+    "the subject of the report.",
+    ["open; closed; asymmetry", "closed; open; symmetry",
+     "useful; useless; resemblance", "large; small; difference"], 0,
+    "one door open and one shut is itself the finding, which is what the third blank names",
+    "Access granted to one audience and refused to another, with that difference made the object of study, is open, closed and asymmetric; the triple runs open, closed, asymmetry.",
+    "'Symmetry' contradicts one door being open and the other shut, and 'resemblance' does not name a difference at all.")
+
+add("fb23-07",
+    "The medicine is ____ against the symptom and ____ against the cause, and the ____ is a "
+    "patient who improves and relapses.",
+    ["effective; useless; result", "useless; effective; exception",
+     "potent; potent; precaution", "mild; severe; complication"], 0,
+    "improvement followed by relapse is an outcome, not an exception",
+    "A drug that works on what is felt and not on what produces it yields a recovery that does not hold; the triple runs effective, useless, result.",
+    "'Exception' would make the relapse rare, which a treatment that never touches the cause would not, and two 'potent' words leave nothing to explain.")
+
+add("fb23-08",
+    "The two accounts agree about the ____, differ about the ____ and contradict each other "
+    "about the ____, which is why both were accepted.",
+    ["sequence; causes; lessons", "order; origins; verdicts",
+     "lessons; sequence; causes", "verdicts; date; origins"], 0,
+    "contradiction about conclusions is compatible with agreement about facts",
+    "Histories that agree on what happened, differ on why and disagree about what follows can both stand; the triple runs sequence, causes, lessons.",
+    "'Causes; sequence; lessons' would put the contradiction before the disagreement, and three 'dates' gives no difference at all.")
+
+add("fb23-09",
+    "The scheme was ____ when it was announced, ____ while it was funded and ____ by the time "
+    "it was evaluated.",
+    ["bold; cautious; invisible", "cautious; bold; audible",
+     "visible; invisible; bold", "cheap; costly; free"], 0,
+    "three stages and a traceable change across them, which the third blank must complete",
+    "Announcements are bold, funding makes a scheme careful and evaluation finds it has left no mark; the triple runs bold, cautious, invisible.",
+    "'Cautious; bold; invisible' reverses the first two stages, and a scheme cheap at the start and at the end would not need the middle blank.")
+
+add("fb23-10",
+    "The teacher was ____ with the able pupils and ____ with the others, and the gap between "
+    "them was ____ by the end of the year.",
+    ["patient; impatient; wider", "impatient; patient; narrower",
+     "kind; kind; constant", "strict; lenient; milder"], 0,
+    "a gap that changes over a year is the consequence of how the two groups were treated",
+    "Attention going to one group and not the other widens a difference that was already there; the triple runs patient, impatient, wider.",
+    "'Narrower' follows from the opposite treatment, which the first two blanks would then have to reverse; 'unchanged' removes the effect the sentence is describing.")
+
+add("fb23-11",
+    "The novel is ____ about its own cleverness, ____ about its characters and ____ in its "
+    "last hundred pages, and the reviews were divided on which of the three mattered.",
+    ["coy; careless; hurried", "earnest; diligent; steady",
+     "wry; meticulous; brisk", "arch; indifferent; patient"], 0,
+    "a divided reception follows from several distinct faults rather than one",
+    "A book that plays with the reader, neglects its people and rushes its ending gives reviewers three grounds to disagree about; the triple runs coy, careless, hurried.",
+    "'Earnest' and 'careful' would leave nothing for the reviews to divide over, and 'careful' in the second slot contradicts the fault the sentence is listing.")
+
+add("fb23-12",
+    "The evidence was ____ and the reasoning ____, and the conclusion, though ____, has "
+    "survived every attempt to overturn it.",
+    ["thin; sound; hasty", "weak; rigorous; overdue", "ample; sloppy; sketchy", "scanty; careful; reckless"], 0,
+    "a conclusion that survives is one whose support was better than its speed suggests",
+    "Little evidence handled well can produce a durable conclusion reached faster than the material warranted; the triple runs thin, sound, hasty.",
+    "'Sound' evidence with thin reasoning would not survive scrutiny, and 'ample' with 'careful' leaves nothing for 'though' to concede.")
+
+add("fb23-13",
+    "The city is ____ to walk and ____ to drive, and the ____ has been the argument at every "
+    "election since.",
+    ["easy; hard; tension", "tough; simple; consensus", "kind; cruel; agreement", "flat; steep; dispute"], 0,
+    "a standing election argument needs something the city cannot be good at twice",
+    "A place pleasant on foot and hostile in a car poses a choice every candidate has to take a side on; the triple runs easy, hard, tension.",
+    "'Agreement' would end the argument, and 'hard; hard' gives no choice to divide anyone over.")
+
+add("fb23-14",
+    "The translator was ____ with the argument and ____ with the idiom, and the version that "
+    "reached the reader was ____ in both.",
+    ["faithful; ruthless; strong", "ruthless; faithful; weak",
+     "literal; loose; identical", "careless; careless; careful"], 0,
+    "a good result in both places follows from two different kinds of care",
+    "Fidelity to argument and severity towards idiom, with the result strong in both, is a translator who knew which to serve; the triple runs faithful, ruthless, strong.",
+    "'Literal; loose; identical' contradicts itself, and 'careless' twice cannot produce a version strong in both.")
+
+add("fb23-15",
+    "The policy was ____ at the centre and ____ at the edges, and the ____ between the two is "
+    "what the report was commissioned to explain.",
+    ["clear; muddled; gap", "muddled; clear; void",
+     "popular; popular; agreement", "cheap; costly; similarity"], 0,
+    "a difference worth explaining is the third blank's job",
+    "A rule understood by those who wrote it and misunderstood by those who apply it leaves a gap that needs explaining; the triple runs clear, muddled, gap.",
+    "'Agreement' would leave nothing to explain, and 'similarity' names the absence of a gap.")
+
+add("fb23-16",
+    "The drug is ____ in trials and ____ in practice, and the ____ is what the regulator now "
+    "has to account for.",
+    ["effective; disappointing; discrepancy", "disappointing; effective; agreement",
+     "safe; unsafe; hazard", "cheap; expensive; saving"], 0,
+    "a regulator accounting for something has found a difference it did not expect",
+    "Results in a controlled trial and results in the world seldom match, and the mismatch is what has to be explained; the triple runs effective, disappointing, discrepancy.",
+    "'Similarity' is the absence of the problem, and 'cheap; expensive; economy' is about price rather than effect.")
+
+add("fb23-17",
+    "The memoir is ____ where the events are large and ____ where they are small, and the ____ "
+    "is the wrong way round for a reader who wants the opposite.",
+    ["vivid; vague; distribution", "vague; vivid; omission",
+     "honest; honest; distortion", "brief; lengthy; selection"], 0,
+    "a distribution that runs against expectation is what the third blank names",
+    "Attention given to small occasions and withheld from large ones is the wrong way round, and that shape is a distribution; the triple runs vivid, vague, distribution.",
+    "'Distortion' names a change in the facts rather than in where the attention falls, and 'vague; vivid' is the arrangement a reader would want.")
+
+add("fb23-18",
+    "The witness was ____ and the record ____, and the ____ was never resolved before the "
+    "hearing closed.",
+    ["confident; incomplete; conflict", "assured; patchy; deadlock", "hesitant; thorough; agreement", "silent; talkative; accord"], 0,
+    "something left unresolved at the close of a hearing is a conflict, not an agreement",
+    "A sure witness against a partial record leaves a contradiction outstanding; the triple runs confident, incomplete, conflict.",
+    "'Agreement' would have been resolved by definition, and 'silent; talkative' describes willingness rather than the state of the evidence.")
+
+add("fb23-19",
+    "The scheme was ____ to the districts that ran it and ____ to the ministry that paid for "
+    "it, and the ____ of the two is why it survived.",
+    ["cheap; expensive; balance", "expensive; cheap; imbalance",
+     "popular; unpopular; absence", "simple; complex; stalemate"], 0,
+    "a scheme surviving is a settlement between two parties, which the third blank must name",
+    "Costs borne by the centre and delivered by the periphery is a bargain that holds while the balance is acceptable to both; the triple runs cheap, expensive, balance.",
+    "'Absence' of a relationship would not explain survival, and 'simple; complex' describes design rather than the bargain.")
+
+add("fb23-20",
+    "The data are ____ and the method ____, and the ____ is a result that neither would have "
+    "produced alone.",
+    ["noisy; sharp; product", "sharp; noisy; by-product",
+     "sparse; absent; failure", "clean; routine; accident"], 0,
+    "something neither part could produce alone is what the third blank has to name",
+    "Untidy measurements and a precise method together yield something better than either; the triple runs noisy, sharp, product.",
+    "'Failure' contradicts a result the sentence presents as an achievement, and 'sparse; absent' leaves no method to work with the data.")
+
+add("fb23-21",
+    "The building is ____ to look at, ____ to be in and ____ to maintain, and the council has "
+    "now discovered all three.",
+    ["striking; oppressive; expensive", "oppressive; striking; cheap",
+     "plain; comfortable; economical", "modern; airless; costly"], 0,
+    "a building's three separate costs, discovered in the order the sentence gives them",
+    "Good photographs, a heavy interior and a large bill is a catalogue of three disappointments; the triple runs striking, oppressive, expensive.",
+    "'Plain; comfortable; cheap' gives a building with nothing to discover, and the reversed pair makes the interior the photogenic part.")
+
+add("fb23-22",
+    "The speech was ____ at the start, ____ in the middle and ____ by the end, and the audience "
+    "could not tell which of the three was the real man.",
+    ["guarded; expansive; silent", "expansive; guarded; abrupt",
+     "warm; warm; warm", "brief; long; brisk"], 0,
+    "three different manners leave the audience unable to fix one, which the third blank must complete",
+    "A speaker who begins carefully, opens up and then withdraws entirely leaves no single impression behind; the triple runs guarded, expansive, silent.",
+    "'Warm' three times would give a single impression, and 'brief; long; brief' describes length rather than manner.")
+
+add("fb23-23",
+    "The disease is ____ in its early stage, ____ in its late stage and ____ in between, which "
+    "is why it is found by accident.",
+    ["silent; obvious; infectious", "obvious; silent; dormant",
+     "mild; severe; harmless", "fatal; mild; latent"], 0,
+    "being found by accident follows from the stages being unlike each other in a particular way",
+    "An illness that shows nothing, then passes between people, then announces itself is one that no screening catches early; the triple runs silent, obvious, infectious.",
+    "'Harmless' would give no reason for concern at the middle stage, and 'fatal; mild' puts the severity before the mildness.")
+
+add("fb23-24",
+    "The translation is ____ in its notes and ____ in its text, and the ____ has kept it in "
+    "print for a century.",
+    ["generous; sparing; combination", "sparing; generous; arrangement",
+     "absent; present; gap", "long; short; balance"], 0,
+    "keeping a book in print for a century is the effect of how two parts work together",
+    "Heavy annotation and light revision of the prose is a division of labour that has lasted; the triple runs generous, sparing, combination.",
+    "'Absence' of notes would leave nothing to explain the book's survival, and the reversed pair gives the generosity to the text.")
+
+add("fb23-25",
+    "The policy was ____ when written, ____ when debated and ____ when implemented, and each "
+    "stage left less of it than the one before.",
+    ["ambitious; narrowed; unrecognisable", "narrowed; ambitious; unaltered",
+     "vague; vague; vague", "cheap; costly; free"], 0,
+    "each stage leaving less is a sequence, which the third blank has to complete",
+    "A proposal that begins large, is trimmed in argument and arrives unrecognisable traces that loss across three stages; the triple runs ambitious, narrowed, unrecognisable.",
+    "'Vague' three times gives no reduction, and 'cheap; costly; free' describes money rather than scope.")
+
 SETS = [
     {'id': 'fill-blank-13', 'title': 'Three Blanks 13',
      'subtitle': 'One who is \u2026 while one who is \u2026',
@@ -971,6 +1197,12 @@ SETS = [
      'note': 'Twenty-five more, where the third blank carries a fact the first two set up: what the contract did not lead to, what the market did next, what the survivors began to ask. Two words right is not enough, which is the standard the papers hold.',
      'durationMin': 22,
      'ids': ['fb16-%02d' % i for i in range(1, 26)]},
+
+    {'id': 'fill-blank-23', 'title': 'Three Blanks 23',
+     'subtitle': 'Three clauses, three obligations',
+     'note': 'Twenty-five three-blank items in the semicolon format the papers have used since 2022. Each blank is settled by a different clause, and the third usually depends on the first two being right, so a candidate who settles two words has not yet reached the answer.',
+     'durationMin': 22,
+     'ids': ['fb23-%02d' % i for i in range(1, 26)]},
 ]
 
 # Deal the keys round A-D once every set is written.
