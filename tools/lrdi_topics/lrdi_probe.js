@@ -26,7 +26,7 @@ win.HTMLDialogElement.prototype.showModal = function () {};
 win.HTMLDialogElement.prototype.close = function () {};
 
 const EXPECTED_TOPICS = ['Calendar', 'Clock', 'Arrangement', 'Blood Relations',
-  'Directions', 'Ranking & Sequence', 'Coding\u2013Decoding'];
+  'Directions', 'Ranking & Sequence', 'Coding\u2013Decoding', 'Dice & Cubes'];
 
 setTimeout(() => {
   const D = win.ORBIT_MOCK_DATA;
@@ -58,10 +58,10 @@ setTimeout(() => {
   // one instead of the papers under test.
   const myIds = ['cal-01', 'cal-02', 'clk-01', 'clk-02', 'arr-01', 'arr-02',
     'blr-01', 'blr-02', 'dir-01', 'dir-02', 'rnk-01', 'rnk-02',
-    'cod-01', 'cod-02'];
+    'cod-01', 'cod-02', 'dce-01', 'dce-02'];
   const mine = [];
   groups.forEach(g => (g.items || []).forEach(it => { if (myIds.indexOf(it.id) >= 0) mine.push(it); }));
-  ok('all fourteen topic papers are on the LRDI practice shelves', mine.length === myIds.length,
+  ok('all sixteen topic papers are on the LRDI practice shelves', mine.length === myIds.length,
      { found: mine.map(x => x.id), shelves: names });
   myIds.forEach(id => {
     const it = mine.find(x => x.id === id);
@@ -79,7 +79,7 @@ setTimeout(() => {
     'Calendar': 'calendar work', 'Clock': 'clock work',
     'Arrangement': 'seating', 'Blood Relations': 'family trees',
     'Directions': 'walks', 'Ranking & Sequence': 'ranks and series',
-    'Coding\u2013Decoding': 'ciphers'
+    'Coding\u2013Decoding': 'ciphers', 'Dice & Cubes': 'dice and cubes'
   };
   const wrongSub = [];
   mine.forEach(it => {
@@ -105,7 +105,7 @@ setTimeout(() => {
 
   // ---- every paper is well formed and every question it names exists ----
   const shelfItems = mine;
-  ok('fourteen topic papers audited', shelfItems.length === 14, shelfItems.length);
+  ok('sixteen topic papers audited', shelfItems.length === 16, shelfItems.length);
 
   let badShape = [], missing = [], dupWithin = [], badBlocks = [];
   shelfItems.forEach(item => {
@@ -204,7 +204,7 @@ setTimeout(() => {
   const areaText = [...d.querySelectorAll('.mx-area-tile, [data-area]')]
     .map(e => e.textContent.trim());
   ['Calendar', 'Clock', 'Seating Arrangement', 'Blood Relations', 'Directions',
-   'Ranking & Sequence', 'Coding\u2013Decoding'].forEach(t => {
+   'Ranking & Sequence', 'Coding\u2013Decoding', 'Dice & Cubes'].forEach(t => {
     ok('Practice -> LRDI lists a ' + t + ' area',
        areaText.some(x => new RegExp(t, 'i').test(x)), areaText.slice(0, 12));
   });
@@ -221,7 +221,7 @@ setTimeout(() => {
     'Blood Relations': /^Blood Relations/,
     'Directions': /^Directions/,
     'Ranking & Sequence': /^Ranking & Sequence/,
-    'Coding\u2013Decoding': /^Coding/
+    'Coding\u2013Decoding': /^Coding/, 'Dice & Cubes': /^Dice/
   };
   const click = el => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
 

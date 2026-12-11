@@ -49,6 +49,11 @@ TOPICS = {
                               'digit codes and letter-value codes, each '
                               'established by an example and then applied. Every '
                               'key is a real cipher run on the word.'),
+    'Dice & Cubes': ('Dice & Cubes \u2014 2 sets of 25',
+                      'Two 25-question sets on dice and cubes: opposite faces, '
+                      'the third face of a die from two given ones, cubes '
+                      'painted and cut, and the faces hidden in a row of dice. '
+                      'Every answer is read off the die or counted cube by cube.'),
     'Ranking & Sequence': ('Ranking & Sequence \u2014 2 sets of 25',
                            'Two 25-question sets on ranks and series: both-end '
                            'totals, ranks from the far end, the gap between two '
@@ -109,7 +114,7 @@ def _passage_for(label, topic, paper_title, indices):
 _WORK = {'Calendar': 'calendar work', 'Clock': 'clock work',
          'Arrangement': 'seating', 'Blood Relations': 'family trees',
          'Directions': 'walks', 'Ranking & Sequence': 'ranks and series',
-         'Coding\u2013Decoding': 'ciphers'}
+         'Coding\u2013Decoding': 'ciphers', 'Dice & Cubes': 'dice and cubes'}
 
 
 def build_paper(spec, topic, paper_no, typed_slot):
@@ -221,6 +226,7 @@ def _arrangement_specs():
 def main():
     import cal_sets
     import code_sets
+    import dice_sets
     import rank_sets
     import rel_sets
 
@@ -236,7 +242,7 @@ def main():
     specs += _arrangement_specs()
     # Blood relations and directions travel in the same shape as calendar: a
     # block is (label, items) or (label, items, passage).
-    for module in (rel_sets, rank_sets, code_sets):
+    for module in (rel_sets, rank_sets, code_sets, dice_sets):
         for spec in module.PAPERS:
             specs.append({'id': spec['id'], 'topic': spec['topic'],
                           'title': spec['title'], 'note': spec.get('note', ''),
@@ -248,7 +254,7 @@ def main():
         all_bank.update(bank)
         papers.append(paper)
 
-    assert len(all_bank) == 350, 'expected 350 questions, got %d' % len(all_bank)
+    assert len(all_bank) == 400, 'expected 400 questions, got %d' % len(all_bank)
 
     body = _render(all_bank, papers)
     OUT.write_text(body, encoding='utf-8')

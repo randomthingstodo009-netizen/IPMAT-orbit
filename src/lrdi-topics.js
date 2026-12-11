@@ -8112,6 +8112,1129 @@
   "answer": 2,
   "passage": "Directions for questions 21 to 25: letter values, a second set.",
   "block": 7
+ },
+ "dce-01-q01": {
+  "id": "dce-01-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 3 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "4",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 3 = 4.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "5",
+   "2",
+   "4",
+   "3"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q02": {
+  "id": "dce-01-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 6 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "1",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 6 = 1.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "2",
+   "3",
+   "1",
+   "6"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q03": {
+  "id": "dce-01-q03",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 2 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "5",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 2 = 5.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q04": {
+  "id": "dce-01-q04",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "On a standard die, which of these pairs of numbers is guaranteed to be on opposite faces?",
+  "answerText": "1 and 6",
+  "explanation": "A standard die always has opposite faces summing to 7, so the three pairs are 1-6, 2-5 and 3-4. Only 1 and 6 is such a pair.",
+  "shortcut": "The pairs that sum to 7 are the opposite pairs. Any other pair either shares a corner or a face.",
+  "trap": "Choosing a pair that merely sums to 7 by another route: 2 and 4 sum to 6, 3 and 5 sum to 8, and neither is an opposite pair.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1 and 3",
+   "1 and 6",
+   "2 and 4",
+   "3 and 5"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 4: one die on a table.",
+  "block": 1
+ },
+ "dce-01-q05": {
+  "id": "dce-01-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 2 is on the top face and 3 faces the observer. Which number is on the right face?",
+  "answerText": "1",
+  "explanation": "With 2 on top and 3 in front, the four numbers left are 1, 6. The pairs opposite 2 and 3 are fixed, which leaves 1 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1",
+   "6",
+   "2",
+   "3"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q06": {
+  "id": "dce-01-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 1 is on the top face and 2 faces the observer. Which number is on the right face?",
+  "answerText": "3",
+  "explanation": "With 1 on top and 2 in front, the four numbers left are 3, 4. The pairs opposite 1 and 2 are fixed, which leaves 3 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q07": {
+  "id": "dce-01-q07",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 1 on top and 2 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "6",
+  "explanation": "The visible faces are 1 on top, 2 in front and 3 on the right, which is 1 + 2 + 3 = 6. The three hidden faces are their opposites, and those sum to 21 - 6.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q08": {
+  "id": "dce-01-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 4 on top and 6 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "12",
+  "explanation": "The visible faces are 4 on top, 6 in front and 2 on the right, which is 4 + 6 + 2 = 12. The three hidden faces are their opposites, and those sum to 21 - 12.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "10",
+   "11",
+   "12",
+   "9"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+  "block": 2
+ },
+ "dce-01-q09": {
+  "id": "dce-01-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 3 painted faces?",
+  "answerText": "8",
+  "explanation": "A small cube has 3 painted faces exactly when it sits a corner of the big cube, so three of its faces were painted. A corner cube sits where three painted faces meet. Every cube has exactly 8 corners, so the count is 8 however big the cube is. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted the 12 edges of the big cube instead of its 8 corners, or answered 12 because an edge sounds like a corner.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "54",
+   "12",
+   "8",
+   "36"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q10": {
+  "id": "dce-01-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 2 painted faces?",
+  "answerText": "36",
+  "explanation": "A small cube has 2 painted faces exactly when it sits along an edge but not at a corner, so two of its faces were painted. Each of the 12 edges carries n - 2 cubes that are not corners, so the count is 12(n - 2) = 12 x 3 = 36. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted every cube on an edge including the two corners at each end, which belong to the three-face class.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "27",
+   "48",
+   "36",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q11": {
+  "id": "dce-01-q11",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "54",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 3^2 = 54. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q12": {
+  "id": "dce-01-q12",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces and then cut into 125 unit cubes. How many of the small cubes have exactly 0 painted faces?",
+  "answerText": "27",
+  "explanation": "A small cube has 0 painted faces exactly when it sits inside the big cube, so none of its faces was painted. The unpainted cubes form a cube of side n - 2, so the count is (n - 2)^3 = 3^3 = 27. The four classes together account for all 125 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by took one layer off one side only, which leaves a cube of side n - 1 rather than n - 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "36",
+   "64",
+   "27",
+   "54"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+  "block": 3
+ },
+ "dce-01-q13": {
+  "id": "dce-01-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "64",
+  "explanation": "The big cube is 4 unit cubes wide, 4 deep and 4 high, so it holds 4 x 4 x 4 = 64 unit cubes. 4 cubed is 64.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "16",
+   "12",
+   "48",
+   "64"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q14": {
+  "id": "dce-01-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "96",
+  "explanation": "Each face is 4 by 4, which is 16 square cm. There are 6 faces, so the paint covers 6 x 16 = 96 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "96",
+   "64",
+   "16",
+   "90"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q15": {
+  "id": "dce-01-q15",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on the outside and cut into unit cubes. How many of the small cubes have no paint on them at all?",
+  "answerText": "8",
+  "explanation": "A small cube has no paint only if it never touches the outside. Those cubes form a smaller cube of side 2, so there are 2 x 2 x 2 = 8.",
+  "shortcut": "Strip one layer off every face: what is left has side n - 2, and its volume is the count.",
+  "trap": "Answering n^3 minus the painted cubes. That subtraction is right, but only if every painted cube is counted the right number of times, and the direct count is what avoids that.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q16": {
+  "id": "dce-01-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on all six faces and then cut into 64 unit cubes. How many of the small cubes have exactly 3 painted faces?",
+  "answerText": "8",
+  "explanation": "A small cube has 3 painted faces exactly when it sits a corner of the big cube, so three of its faces were painted. A corner cube sits where three painted faces meet. Every cube has exactly 8 corners, so the count is 8 however big the cube is. The four classes together account for all 64 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted the 12 edges of the big cube instead of its 8 corners, or answered 12 because an edge sounds like a corner.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "24",
+   "12",
+   "7",
+   "8"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q17": {
+  "id": "dce-01-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 4 cm is painted on all six faces and then cut into 64 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "24",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 2^2 = 24. The four classes together account for all 64 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8",
+   "54",
+   "23",
+   "24"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q18": {
+  "id": "dce-01-q18",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "150",
+  "explanation": "Each face is 5 by 5, which is 25 square cm. There are 6 faces, so the paint covers 6 x 25 = 150 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "150",
+   "125",
+   "25",
+   "144"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-01-q19": {
+  "id": "dce-01-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on the outside and cut into unit cubes. How many of the small cubes have no paint on them at all?",
+  "answerText": "1",
+  "explanation": "A small cube has no paint only if it never touches the outside. Those cubes form a smaller cube of side 1, so there are 1 x 1 x 1 = 1.",
+  "shortcut": "Strip one layer off every face: what is left has side n - 2, and its volume is the count.",
+  "trap": "Answering n^3 minus the painted cubes. That subtraction is right, but only if every painted cube is counted the right number of times, and the direct count is what avoids that.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "0",
+   "1",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-01-q20": {
+  "id": "dce-01-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "125",
+  "explanation": "The big cube is 5 unit cubes wide, 5 deep and 5 high, so it holds 5 x 5 x 5 = 125 unit cubes. 5 cubed is 125.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "25",
+   "20",
+   "100",
+   "125"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-01-q21": {
+  "id": "dce-01-q21",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "54",
+  "explanation": "Each face is 3 by 3, which is 9 square cm. There are 6 faces, so the paint covers 6 x 9 = 54 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-01-q22": {
+  "id": "dce-01-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "3 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "7",
+  "explanation": "Every die shows 6 faces totalling 21, so 3 dice total 63. The faces that cannot be seen are the one on the table and the two that touch at each join: 3 + 4 = 7.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "4",
+   "7",
+   "56",
+   "3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-01-q23": {
+  "id": "dce-01-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "4 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "10",
+  "explanation": "Every die shows 6 faces totalling 21, so 4 dice total 84. The faces that cannot be seen are the one on the table and the two that touch at each join: 4 + 6 = 10.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "10",
+   "74",
+   "4",
+   "6"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-01-q24": {
+  "id": "dce-01-q24",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "5 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "8",
+  "explanation": "A straight line of 5 dice has 4 joins between neighbours. At each join one face of each die is covered, so 4 x 2 = 8 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-01-q25": {
+  "id": "dce-01-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "3 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "4",
+  "explanation": "A straight line of 3 dice has 2 joins between neighbours. At each join one face of each die is covered, so 2 x 2 = 4 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 22 to 25: dice in a line on a table.",
+  "block": 6
+ },
+ "dce-02-q01": {
+  "id": "dce-02-q01",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "On a standard die, which of these pairs of numbers is guaranteed to be on opposite faces?",
+  "answerText": "2 and 5",
+  "explanation": "A standard die has opposite faces summing to 7, so its three opposite pairs are 1-6, 2-5 and 3-4. Only 2 and 5 is one of them.",
+  "shortcut": "Opposite pairs sum to 7. Two numbers that are not a 7-pair share either a corner or an edge, so they can both be seen at once.",
+  "trap": "Picking a pair whose sum happens to be 7 in another way. The only pairs that sum to 7 are 1-6, 2-5 and 3-4, so check the numbers, not the total.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1 and 4",
+   "2 and 5",
+   "1 and 2",
+   "1 and 3"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 1 to 1: which pair is opposite.",
+  "block": 1
+ },
+ "dce-02-q02": {
+  "id": "dce-02-q02",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 5 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "2",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 5 = 2.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "3",
+   "1",
+   "2",
+   "5"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 2 to 4: one die on a table, a second set.",
+  "block": 2
+ },
+ "dce-02-q03": {
+  "id": "dce-02-q03",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 4 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "3",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 4 = 3.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 2 to 4: one die on a table, a second set.",
+  "block": 2
+ },
+ "dce-02-q04": {
+  "id": "dce-02-q04",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is resting with 1 on its top face. Which number is on the bottom face, touching the table?",
+  "answerText": "6",
+  "explanation": "On a standard die the opposite faces always add to 7. The bottom face is opposite the top one, so it shows 7 - 1 = 6.",
+  "shortcut": "Every pair of opposite faces sums to 7: 1-6, 2-5 and 3-4. Learn the three pairs and every such question is subtraction.",
+  "trap": "Giving the number on a neighbouring face. The question asks for the opposite face, which is the one that cannot be seen from the top.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 2 to 4: one die on a table, a second set.",
+  "block": 2
+ },
+ "dce-02-q05": {
+  "id": "dce-02-q05",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 1 is on the top face and 3 faces the observer. Which number is on the right face?",
+  "answerText": "5",
+  "explanation": "With 1 on top and 3 in front, the four numbers left are 2, 5. The pairs opposite 1 and 3 are fixed, which leaves 5 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "4",
+   "6",
+   "5",
+   "2"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q06": {
+  "id": "dce-02-q06",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 3 is on the top face and 5 faces the observer. Which number is on the right face?",
+  "answerText": "1",
+  "explanation": "With 3 on top and 5 in front, the four numbers left are 1, 6. The pairs opposite 3 and 5 are fixed, which leaves 1 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "options": [
+   "1",
+   "6",
+   "2",
+   "3"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q07": {
+  "id": "dce-02-q07",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "Two views of the same standard die are combined: 4 is on the top face and 2 faces the observer. Which number is on the right face?",
+  "answerText": "1",
+  "explanation": "With 4 on top and 2 in front, the four numbers left are 1, 6. The pairs opposite 4 and 2 are fixed, which leaves 1 for the right face.",
+  "shortcut": "A die is fixed by any two adjacent faces. Find the two opposite pairs first; whatever is left fills the last two positions.",
+  "trap": "Placing the remaining numbers in any free order. Which one goes on the right is decided by the geometry of the die, not by elimination alone.",
+  "tags": [
+   "DEDUCE"
+  ],
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q08": {
+  "id": "dce-02-q08",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 2 on top and 3 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "6",
+  "explanation": "The visible faces are 2 on top, 3 in front and 1 on the right, which is 2 + 3 + 1 = 6. The three hidden faces are their opposites, and those sum to 21 - 6.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "6",
+   "15",
+   "5",
+   "7"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q09": {
+  "id": "dce-02-q09",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A standard die is placed with 5 on top and 1 facing the observer, and is viewed from the corner where those two faces meet the right face. What is the total of the dots on the three faces that can be seen?",
+  "answerText": "9",
+  "explanation": "The visible faces are 5 on top, 1 in front and 3 on the right, which is 5 + 1 + 3 = 9. The three hidden faces are their opposites, and those sum to 21 - 9.",
+  "shortcut": "All six faces sum to 21, so the hidden three sum to 21 minus the visible three. Either count gets the answer.",
+  "trap": "Adding a face that is turned away. From one corner exactly three faces can be seen, and no two of them are opposite.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "12",
+   "6",
+   "8",
+   "9"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 5 to 9: two faces given, a second set.",
+  "block": 3
+ },
+ "dce-02-q10": {
+  "id": "dce-02-q10",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 3 painted faces?",
+  "answerText": "8",
+  "explanation": "A small cube has 3 painted faces exactly when it sits a corner of the big cube, so three of its faces were painted. A corner cube sits where three painted faces meet. Every cube has exactly 8 corners, so the count is 8 however big the cube is. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted the 12 edges of the big cube instead of its 8 corners, or answered 12 because an edge sounds like a corner.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "12",
+   "6",
+   "7",
+   "8"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q11": {
+  "id": "dce-02-q11",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 2 painted faces?",
+  "answerText": "12",
+  "explanation": "A small cube has 2 painted faces exactly when it sits along an edge but not at a corner, so two of its faces were painted. Each of the 12 edges carries n - 2 cubes that are not corners, so the count is 12(n - 2) = 12 x 1 = 12. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted every cube on an edge including the two corners at each end, which belong to the three-face class.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "1",
+   "24",
+   "12",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q12": {
+  "id": "dce-02-q12",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "6",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 1^2 = 6. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q13": {
+  "id": "dce-02-q13",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces and then cut into 27 unit cubes. How many of the small cubes have exactly 0 painted faces?",
+  "answerText": "1",
+  "explanation": "A small cube has 0 painted faces exactly when it sits inside the big cube, so none of its faces was painted. The unpainted cubes form a cube of side n - 2, so the count is (n - 2)^3 = 1^3 = 1. The four classes together account for all 27 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by took one layer off one side only, which leaves a cube of side n - 1 rather than n - 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "1",
+   "6",
+   "12",
+   "8"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q14": {
+  "id": "dce-02-q14",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "27",
+  "explanation": "The big cube is 3 unit cubes wide, 3 deep and 3 high, so it holds 3 x 3 x 3 = 27 unit cubes. 3 cubed is 27.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "9",
+   "6",
+   "18",
+   "27"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q15": {
+  "id": "dce-02-q15",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 3 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "54",
+  "explanation": "Each face is 3 by 3, which is 9 square cm. There are 6 faces, so the paint covers 6 x 9 = 54 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "54",
+   "27",
+   "9",
+   "48"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+  "block": 4
+ },
+ "dce-02-q16": {
+  "id": "dce-02-q16",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces and then cut into 216 unit cubes. How many of the small cubes have exactly 2 painted faces?",
+  "answerText": "48",
+  "explanation": "A small cube has 2 painted faces exactly when it sits along an edge but not at a corner, so two of its faces were painted. Each of the 12 edges carries n - 2 cubes that are not corners, so the count is 12(n - 2) = 12 x 4 = 48. The four classes together account for all 216 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by counted every cube on an edge including the two corners at each end, which belong to the three-face class.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "64",
+   "60",
+   "48",
+   "8"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q17": {
+  "id": "dce-02-q17",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces and then cut into 216 unit cubes. How many of the small cubes have exactly 1 painted face?",
+  "answerText": "96",
+  "explanation": "A small cube has 1 painted face exactly when it sits in the middle of a face but not on an edge, so one face was painted. Each of the 6 faces loses its border, leaving (n - 2)^2 cubes, so the count is 6 x 4^2 = 96. The four classes together account for all 216 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by kept the whole face at n by n, or shrank only one of the two directions instead of both.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "8",
+   "48",
+   "150",
+   "96"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q18": {
+  "id": "dce-02-q18",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces and then cut into 216 unit cubes. How many of the small cubes have exactly 0 painted faces?",
+  "answerText": "64",
+  "explanation": "A small cube has 0 painted faces exactly when it sits inside the big cube, so none of its faces was painted. The unpainted cubes form a cube of side n - 2, so the count is (n - 2)^3 = 4^3 = 64. The four classes together account for all 216 small cubes, which is the check that the count is complete.",
+  "shortcut": "Split the cube by position: corners (3 faces), edges without corners (2), face centres without edges (1), and the inside (0). The four counts must add up to n cubed, which is a free check.",
+  "trap": "The count slipped by took one layer off one side only, which leaves a cube of side n - 1 rather than n - 2.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q19": {
+  "id": "dce-02-q19",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is cut into unit cubes. How many small cubes are there in all?",
+  "answerText": "216",
+  "explanation": "The big cube is 6 unit cubes wide, 6 deep and 6 high, so it holds 6 x 6 x 6 = 216 unit cubes. 6 cubed is 216.",
+  "shortcut": "Volume of unit cubes is the side cubed. Count the rows, then the rows of rows, then the layers.",
+  "trap": "Squaring instead of cubing. n squared counts the cubes visible on one slice, not the whole block.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "36",
+   "30",
+   "180",
+   "216"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q20": {
+  "id": "dce-02-q20",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 6 cm is painted on all six faces. How many square centimetres of paint were used?",
+  "answerText": "216",
+  "explanation": "Each face is 6 by 6, which is 36 square cm. There are 6 faces, so the paint covers 6 x 36 = 216 square cm.",
+  "shortcut": "Surface area of a cube is 6a^2. Paint is area, so it is the square that gets counted, not the cube.",
+  "trap": "Cubing the side to get paint. The cube of the side is the volume, which is how many unit cubes there are inside.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "216",
+   "36",
+   "210",
+   "215"
+  ],
+  "answer": 0,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q21": {
+  "id": "dce-02-q21",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "A cube of side 5 cm is painted on the outside and cut into unit cubes. How many of the small cubes have no paint on them at all?",
+  "answerText": "27",
+  "explanation": "A small cube has no paint only if it never touches the outside. Those cubes form a smaller cube of side 3, so there are 3 x 3 x 3 = 27.",
+  "shortcut": "Strip one layer off every face: what is left has side n - 2, and its volume is the count.",
+  "trap": "Answering n^3 minus the painted cubes. That subtraction is right, but only if every painted cube is counted the right number of times, and the direct count is what avoids that.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "35",
+   "26",
+   "27",
+   "64"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+  "block": 5
+ },
+ "dce-02-q22": {
+  "id": "dce-02-q22",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "5 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "13",
+  "explanation": "Every die shows 6 faces totalling 21, so 5 dice total 105. The faces that cannot be seen are the one on the table and the two that touch at each join: 5 + 8 = 13.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "92",
+   "5",
+   "8",
+   "13"
+  ],
+  "answer": 3,
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "dce-02-q23": {
+  "id": "dce-02-q23",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "2 standard dice are placed in a straight line on a table, each touching the next. What is the total of the dots on the faces that cannot be seen at all?",
+  "answerText": "4",
+  "explanation": "Every die shows 6 faces totalling 21, so 2 dice total 42. The faces that cannot be seen are the one on the table and the two that touch at each join: 2 + 2 = 4.",
+  "shortcut": "All six faces of a die sum to 21. Count the dice, multiply, then subtract exactly the faces that are covered.",
+  "trap": "Counting only the table faces. Every place two dice meet hides one face of each, so a join hides two faces, not one.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "2",
+   "3",
+   "4",
+   "38"
+  ],
+  "answer": 2,
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "dce-02-q24": {
+  "id": "dce-02-q24",
+  "section": "QADI",
+  "qtype": "sa",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "6 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "10",
+  "explanation": "A straight line of 6 dice has 5 joins between neighbours. At each join one face of each die is covered, so 5 x 2 = 10 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
+ },
+ "dce-02-q25": {
+  "id": "dce-02-q25",
+  "section": "QADI",
+  "qtype": "mcq",
+  "topic": "Dice & Cubes",
+  "difficulty": "IPMAT Indore level - exam standard",
+  "prompt": "4 standard dice are glued in a straight line, each touching the next. How many faces of the dice are hidden by the joins alone?",
+  "answerText": "6",
+  "explanation": "A straight line of 4 dice has 3 joins between neighbours. At each join one face of each die is covered, so 3 x 2 = 6 faces disappear.",
+  "shortcut": "A line of n dice has n - 1 joins, and each join costs two faces.",
+  "trap": "Counting faces instead of joins. Each join hides two faces -- one on each side of it.",
+  "tags": [
+   "COUNT"
+  ],
+  "options": [
+   "5",
+   "6",
+   "3",
+   "8"
+  ],
+  "answer": 1,
+  "passage": "Directions for questions 22 to 25: dice in a line, a second set.",
+  "block": 6
  }
 };
 
@@ -9312,6 +10435,210 @@
   ],
   "questionCount": 25,
   "durationMin": 40
+ },
+ {
+  "id": "dce-01",
+  "title": "Dice & Cubes \u2014 Paper 1",
+  "subtitle": "6 blocks of dice and cubes | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Dice & Cubes",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "one die on a table",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 4: one die on a table.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q01",
+     "dce-01-q02",
+     "dce-01-q03",
+     "dce-01-q04"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "two faces given, the rest of the die follows",
+    "qtype": "mixed",
+    "direction": "Directions for questions 5 to 8: two faces given, the rest of the die follows.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q05",
+     "dce-01-q06",
+     "dce-01-q07",
+     "dce-01-q08"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "a 5 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 9 to 12: a 5 cm cube, painted and cut.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q09",
+     "dce-01-q10",
+     "dce-01-q11",
+     "dce-01-q12"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a 4 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 13 to 18: a 4 cm cube, painted and cut.",
+    "count": 6,
+    "durationMin": 12,
+    "questionIds": [
+     "dce-01-q13",
+     "dce-01-q14",
+     "dce-01-q15",
+     "dce-01-q16",
+     "dce-01-q17",
+     "dce-01-q18"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a 3 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 19 to 21: a 3 cm cube, painted and cut.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "dce-01-q19",
+     "dce-01-q20",
+     "dce-01-q21"
+    ]
+   },
+   {
+    "key": "b6",
+    "short": "Block VI",
+    "label": "dice in a line on a table",
+    "qtype": "mixed",
+    "direction": "Directions for questions 22 to 25: dice in a line on a table.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-01-q22",
+     "dce-01-q23",
+     "dce-01-q24",
+     "dce-01-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
+ },
+ {
+  "id": "dce-02",
+  "title": "Dice & Cubes \u2014 Paper 2",
+  "subtitle": "6 blocks of dice and cubes | 25 questions | 40 minutes",
+  "note": "",
+  "topic": "Dice & Cubes",
+  "sections": [
+   {
+    "key": "b1",
+    "short": "Block I",
+    "label": "which pair is opposite",
+    "qtype": "mixed",
+    "direction": "Directions for questions 1 to 1: which pair is opposite.",
+    "count": 1,
+    "durationMin": 2,
+    "questionIds": [
+     "dce-02-q01"
+    ]
+   },
+   {
+    "key": "b2",
+    "short": "Block II",
+    "label": "one die on a table, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 2 to 4: one die on a table, a second set.",
+    "count": 3,
+    "durationMin": 6,
+    "questionIds": [
+     "dce-02-q02",
+     "dce-02-q03",
+     "dce-02-q04"
+    ]
+   },
+   {
+    "key": "b3",
+    "short": "Block III",
+    "label": "two faces given, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 5 to 9: two faces given, a second set.",
+    "count": 5,
+    "durationMin": 10,
+    "questionIds": [
+     "dce-02-q05",
+     "dce-02-q06",
+     "dce-02-q07",
+     "dce-02-q08",
+     "dce-02-q09"
+    ]
+   },
+   {
+    "key": "b4",
+    "short": "Block IV",
+    "label": "a 3 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 10 to 15: a 3 cm cube, painted and cut.",
+    "count": 6,
+    "durationMin": 12,
+    "questionIds": [
+     "dce-02-q10",
+     "dce-02-q11",
+     "dce-02-q12",
+     "dce-02-q13",
+     "dce-02-q14",
+     "dce-02-q15"
+    ]
+   },
+   {
+    "key": "b5",
+    "short": "Block V",
+    "label": "a 6 cm cube, painted and cut",
+    "qtype": "mixed",
+    "direction": "Directions for questions 16 to 21: a 6 cm cube, painted and cut.",
+    "count": 6,
+    "durationMin": 12,
+    "questionIds": [
+     "dce-02-q16",
+     "dce-02-q17",
+     "dce-02-q18",
+     "dce-02-q19",
+     "dce-02-q20",
+     "dce-02-q21"
+    ]
+   },
+   {
+    "key": "b6",
+    "short": "Block VI",
+    "label": "dice in a line, a second set",
+    "qtype": "mixed",
+    "direction": "Directions for questions 22 to 25: dice in a line, a second set.",
+    "count": 4,
+    "durationMin": 8,
+    "questionIds": [
+     "dce-02-q22",
+     "dce-02-q23",
+     "dce-02-q24",
+     "dce-02-q25"
+    ]
+   }
+  ],
+  "questionCount": 25,
+  "durationMin": 40
  }
 ];
 
@@ -9350,6 +10677,7 @@
   var shelf_Clock = shelfFor("Clock \u2014 2 sets of 25", "Two 25-question clock sets: angles between the hands, coincidence and right-angle times, degree sweeps back to a reading, mirror times, and watches that lose or gain uniformly.");
   var shelf_Blood_Relations = shelfFor("Blood Relations \u2014 2 sets of 25", "Two 25-question blood-relation sets: cousins, uncles and aunts read in both directions, in-laws, a four-generation line, and the pairs where only one word is defensible. Every key is a walk over the family tree.");
   var shelf_Coding_Decoding = shelfFor("Coding\u2013Decoding \u2014 2 sets of 25", "Two 25-question coding sets: fixed letter shifts, positional codes, reversals, keyboard neighbours, digit codes and letter-value codes, each established by an example and then applied. Every key is a real cipher run on the word.");
+  var shelf_Dice___Cubes = shelfFor("Dice & Cubes \u2014 2 sets of 25", "Two 25-question sets on dice and cubes: opposite faces, the third face of a die from two given ones, cubes painted and cut, and the faces hidden in a row of dice. Every answer is read off the die or counted cube by cube.");
   var shelf_Ranking___Sequence = shelfFor("Ranking & Sequence \u2014 2 sets of 25", "Two 25-question sets on ranks and series: both-end totals, ranks from the far end, the gap between two places, a swap and a middle seat, then arithmetic, geometric, square-stepped, interleaved and letter series asked for the next term, a distant term, and the term that breaks the rule.");
   var shelf_Directions = shelfFor("Directions \u2014 2 sets of 25", "Two 25-question direction sets: three-leg walks answered by direction, four-leg walks where opposite legs cancel, and walks asked for the final facing. Every key is the vector sum of the legs.");
   var shelf_Arrangement = shelfFor("Seating Arrangement \u2014 2 sets of 25", "Two 25-question arrangement sets: linear rows, circular tables facing the centre, floors, and stacking. Every key is the property of the whole set of valid arrangements, so \"cannot be determined\" is proved rather than assumed.");
@@ -9359,6 +10687,7 @@
     'Clock': shelf_Clock,
     'Blood Relations': shelf_Blood_Relations,
     'Coding–Decoding': shelf_Coding_Decoding,
+    'Dice & Cubes': shelf_Dice___Cubes,
     'Ranking & Sequence': shelf_Ranking___Sequence,
     'Directions': shelf_Directions,
     'Arrangement': shelf_Arrangement
