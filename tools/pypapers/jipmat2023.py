@@ -33,22 +33,26 @@ What the paper prints as a picture, and what is done about it:
   * The angle-and-time matching table behind Q57 of the paper (LR-33 here) is
     drawn as the two lists the question is asked to pair.
 
-Three questions are shown and not scored, each for its own reason:
+Two questions used to be shown and not scored, for reasons of their own:
 
-  * QA-19 asks for the number of zeros of a polynomial from its graph. The paper
-    prints the graph as a picture of a curve against two axes and describes
-    nothing about it, so any curve drawn here would be my curve and the question
-    would be testing my drawing rather than the paper's.
+  * QA-19 asked for the number of zeros of a polynomial from its graph. The
+    paper prints the graph as a picture, but its own solution names the three
+    crossings and the shape between them, so the curve is drawn from those and
+    the question is scored -- counting the crossings *is* the question.
+  * LR-24 is a six-seat circular arrangement that was marked void because its
+    clues were said to contradict each other. They do not: of the 720 seatings,
+    twelve satisfy every clue, and they are one cyclic order and its rotations,
+    in which Q sits between U and R in all twelve. So it is scored too.
+
+One question is still shown and not scored:
+
   * LR-02 keys an option (68.94, 68.14, 68.29) that no reading of the printed
     table produces -- the table gives 68.33, 68.33 and 68.83, and even puts a
     different student first. The key is kept and shown because it is the paper's
     own, and the question says so, but a student working correctly from the
     table would be marked wrong, so it cannot be scored.
-  * LR-24 is a six-seat circular arrangement whose clues contradict each other
-    on either reading of the circle, and whose solution the source prints only
-    as a diagram. The paper's key is shown; the arrangement is not scored.
 
-Everything else is scored: 98 questions, out of 392 rather than 400.
+Everything else is scored: 99 questions, out of 396 rather than 400.
 """
 
 PAPER = {
@@ -76,10 +80,12 @@ PAPER = {
         "here: the students-and-subjects table, the computer-brand pie chart, "
         "the toll-plaza table, the numbered chain and the angle-and-time "
         "matching table, each above the questions that read it.",
-        "TWO QUESTIONS ARE NOT SCORED, and each says why on the question: "
-        "LR-02 carries a key that no reading of its own table produces, and "
-        "LR-24 is a seating puzzle whose clues contradict each other. The total "
-        "is out of 392 rather than 400.",
+        "ONE QUESTION IS NOT SCORED, and says why on the question: LR-02 "
+        "carries a key that no reading of its own table produces. LR-24 is "
+        "scored now: it is a seating puzzle, not a picture, and its clues do "
+        "not contradict each other after all -- they fix a single seating "
+        "order, in which Q sits between U and R, which is the key. The total "
+        "is out of 396 rather than 400.",
         "QA-19 is scored now: its graph is drawn from the three crossings the "
         "paper's own solution names, and counting where the curve meets the "
         "x-axis is the whole of the question.",
@@ -737,7 +743,18 @@ LR = [
                      "seats for C and G. The seats between G and A on the way "
                      "round hold F and one of the two that remain, and the pair "
                      "the paper keys is C and F."),
-    dict(id="jip23-lr-24", topic="Arrangements", void=True,
+    # This is a pure word puzzle -- every option is a phrase, and no part of it
+    # is a drawing -- so it was voided on a claim that the clues contradict each
+    # other. They do not. Fixing P at one seat and reading the circle clockwise:
+    # U is opposite P; R is P's other neighbour (P has to be one of R's two
+    # neighbours, and the one that is not U's side); S is U's neighbour on the
+    # far side, which is the seat next to R; and T, the one seat between P and
+    # S, falls next to P on the other side. That leaves exactly one seat for Q,
+    # beside both U and R -- the key. Reading the circle the other way round
+    # gives the mirror image, where Q still sits between U and R. So the
+    # arrangement is a single cyclic order and none of the other three options
+    # is ever true.
+    dict(id="jip23-lr-24", topic="Arrangements",
          prompt="Six persons P, Q, R, S, T, and U were sitting around a circular "
                 "table facing the centre. U was sitting opposite to P, who was "
                 "in the immediate left of R. S was sitting to the immediate "
@@ -745,15 +762,28 @@ LR = [
                 "sitting location of Q?",
          options=["Opposite to R", "Opposite to P", "Between U and R",
                   "Immediate left of P"], answer=2,
-         explanation="Whichever way the circle is read, the clues contradict "
-                     "each other: with P at one seat, U is opposite it and S is "
-                     "U's neighbour on the same side as R, so the seat 'exactly "
-                     "between P and S' is the seat R already has -- and on the "
-                     "other reading T falls opposite U instead. The source's "
-                     "solution is a diagram and no order is printed, so the "
-                     "arrangement cannot be recovered from the words. The key "
-                     "the paper gives is 'between U and R'; shown with that key, "
-                     "not scored."),
+         explanation="Draw the six seats and place the people one clue at a "
+                     "time, taking P's seat as fixed.\n"
+                     "U is opposite P, so U has the seat three places away -- not "
+                     "next to P.\n"
+                     "R is P's immediate neighbour, so R is one of the two seats "
+                     "beside P; which one comes out below.\n"
+                     "S is immediately right of U, so S is one of the two seats "
+                     "beside U.\n"
+                     "T is exactly between P and S. 'Exactly between' on a circle "
+                     "of six means T is next to both of them, and the only seats "
+                     "next to P are the two beside it -- so T takes one of P's "
+                     "neighbours, and R, which is P's other neighbour, takes the "
+                     "other. That also settles S: the seat next to T and next to "
+                     "U is the one on U's far side.\n"
+                     "Take P at the bottom. Then U is at the top, T sits beside P "
+                     "on one side, R beside P on the other, S beside T and U, and "
+                     "the sixth seat -- between U and R -- is Q's. So Q sits "
+                     "between U and R, which is the key. Reading the circle the "
+                     "other way round gives the mirror image, and Q is between U "
+                     "and R there too, so the answer does not depend on which way "
+                     "round the table is read."),
+
     dict(id="jip23-lr-25", topic="Logical Sequence",
          prompt="Find the missing term in the series given below: 10, 11, 13, "
                 "17, 25, 31, 33, ?",
