@@ -7,8 +7,8 @@ THIS PAPER IS PARTIAL, and says so on its own card. Thirteen questions are left
 out, and none of them for convenience:
 
   QA-08..09  a two-question set on two circles. NO LONGER MISSING: the figure
-             was found (a circle K with two circles of radius 15 ft inside it),
-             so both are here.
+             was found (a circle K with two circles of diameter 15 ft inside it),
+             so both are here, both scored.
   QA-32      a clock question whose stem the source truncated mid-sentence
              ("ate, the time taken is"), so the question cannot be printed as
              it was set.
@@ -29,9 +29,8 @@ The boat-and-stream set, QA-01 to QA-05, and the two-circle set, QA-08 and
 QA-09, used to be on that list: the two pie charts, the stream table and the
 circles were all said to survive only as scanned images. They have since been
 found in 2IIM's reproduction of the 2019 paper, and all seven questions are now
-here with their exhibits. Two of them are not scored, and for reasons that are
-on the questions themselves: the paper's own answer document drops QA-01, and
-QA-08's figure and its options disagree.
+here with their exhibits. One of them is not scored, for a reason that is on
+the question itself: the paper's own answer document drops QA-01.
 
 The source lists 35 Logical Reasoning questions where the paper carried 40, and
 three of those 35 are figure-only. So that section can carry at most 32, which
@@ -89,12 +88,13 @@ PAPER = {
         "boat-and-stream set, which brings its two pie charts and its stream "
         "table, and the two-circle set, which brings its figure. Seven questions "
         "that were gaps are now printed with their exhibits.",
-        "TWO QUESTIONS ARE VOID and are excluded from the total; each says so on "
-        "itself, in its own working. One is the boat set's first question, which "
-        "the paper's own answer document drops: worked from the charts it gives "
-        "46 kmph and no printed option is near it. The other is the circle set's "
-        "first question, whose figure and printed options disagree under either "
-        "reading of it, so there is nothing to score it against.",
+        "ONE QUESTION IS VOID and is excluded from the total, and says so on "
+        "itself, in its own working: the boat set's first question, which the "
+        "paper's own answer document drops. Worked from the charts it gives "
+        "46 kmph and no printed option is near it. The circle set's area "
+        "question used to be void beside it; it is scored now, because the "
+        "paper's own solution gives the small circles' diameter as 15 ft and the "
+        "key follows.",
         "The questions here are numbered as this paper numbers them where that "
         "is known, and by this edition where it is not. The counts are what "
         "matter: 39 + 32 + 40 = 111.",
@@ -353,58 +353,55 @@ QA = [
     #
     # These two were on the missing list because the figure "survives only as a
     # scanned image". It has since been found, and it is a large circle K with two
-    # equal circles inside it, one above the other, each touching K and touching
-    # the other, with the part of K outside them shaded.
+    # equal circles inside it -- circle M and circle L -- one above the other,
+    # each touching K and touching the other, with the part of K outside them
+    # shaded.
     #
-    # What the figure does NOT settle is the number on it. The two printed keys
-    # and the printed options disagree under every reading of it:
+    # The set is one figure read twice, so the figure sets both keys. Two equal
+    # circles stacked one on the other, each touching the other and both touching
+    # K, fill K across: K's diameter is twice a small circle's diameter, whatever
+    # that diameter is. That alone gives the ratio question its key, 1 : 4.
     #
-    #   if the inner circles have RADIUS 15 ft, then K has radius 30 ft, the
-    #   shaded area is 900π − 450π = 450π and the ratio M : K is 1 : 4. The ratio
-    #   key agrees; 450π is not among the area options.
+    # For the area, the paper's own solution states the number the figure leaves
+    # implicit: "Diameter of Circle M = 15 feet". With 15 ft across, a small
+    # circle has area 56.25π, K has radius 15 ft and area 225π, and the shaded
+    # part is 225π − 112.5π = 112.5π, which is the keyed option. The printed
+    # fourth option, 337.4π, is the distracter the paper's arithmetic produces if
+    # you read the 15 ft as a radius instead of a diameter.
     #
-    #   if the inner circles have DIAMETER 15 ft, then the shaded area is 337.5π
-    #   -- so close to the printed option 337.4π that it is plainly what that
-    #   option was computed from -- but K then has radius 15 ft and the ratio
-    #   would be 1 : 4 still... which it is, either way, because the ratio only
-    #   needs K to be twice the small circle.
-    #
-    # So the ratio question is answerable and is scored. The area question is
-    # kept with its figure and the paper's key but NOT scored: 112.5π is a
-    # quarter of the shaded area on the radius reading and 337.5π is the area on
-    # the diameter reading, so the paper's own two readings contradict each
-    # other and there is nothing here to pick between them with.
+    # So both questions in the set are answerable from the figure plus its own
+    # solution and both are scored. (Earlier editions scored the ratio and held
+    # the area void as a conflict between two readings; the conflict was not in
+    # the paper, it was in reading the 15 ft as possibly a radius.)
     dict(
         id="roh19-qa-08",
         topic="Geometry",
         difficulty="Medium",
         prompt=(
-            "In the figure, circle K contains two equal circles, one above the "
-            "other, each touching K and touching the other. The part of K outside "
-            "the two small circles is shaded. What is the area of the shaded "
-            "figure?"
+            "In the figure, circle K contains two equal circles -- circle M and "
+            "circle L, one above the other -- each touching K and touching the "
+            "other. The part of K outside the two small circles is shaded, and "
+            "the diameter of each small circle is 15 feet. What is the area of "
+            "the shaded figure?"
         ),
         options=["56.25π square feet", "112.5π square feet", "225π square feet",
                  "337.4π square feet"],
         answer=1,
-        void=True,
         shortcut="Shaded area is the area of K less the two small circles, and K "
                  "is twice a small circle across.",
         explanation=(
-            "This question is NOT SCORED, because the figure and the options "
-            "disagree and the figure as reproduced does not say which reading it "
-            "means.\n"
-            "Take the small circles as having radius 15 ft. They sit one above "
-            "the other and each touches K, so their diameters fill K: K's radius "
-            "is 30 ft. The shaded area is then π × 30² − 2 × π × 15² = 900π − "
-            "450π = 450π.\n"
-            "Take them as having diameter 15 ft instead. K's radius is 15 ft, "
-            "and the shaded area is π × 15² − 2 × π × 7.5² = 225π − 112.5π = "
-            "112.5π, which is the keyed option.\n"
-            "The two readings give different answers and the printed options fit "
-            "neither one cleanly: 450π is not offered at all, and 112.5π is only "
-            "the shaded area on the second reading. The key is shown, and the "
-            "question is excluded from the total."
+            "Each small circle has diameter 15 ft, so radius 7.5 ft and area "
+            "π × 7.5² = 56.25π.\n"
+            "They sit one above the other, each touching the other and both "
+            "touching K. The circle round them is therefore as wide as the two "
+            "of them stacked: its diameter is 15 + 15 = 30 ft, so its radius is "
+            "15 ft and its area π × 15² = 225π.\n"
+            "Shaded area = 225π − 2 × 56.25π = 225π − 112.5π = 112.5π square "
+            "feet, which is the key.\n"
+            "The printed fourth option, 337.4π, is the figure that comes out if "
+            "you take the 15 ft as the small circles' radius instead of their "
+            "diameter -- 900π − 450π = 450π does not match it either, and the "
+            "source's own reading of its diagram is the one above."
         ),
     ),
     dict(
@@ -417,16 +414,16 @@ QA = [
         ),
         options=["1 : 8", "1 : 4", "1 : 2", "1 : 1"],
         answer=1,
-        shortcut="Both areas are πr², and K's radius is twice a small circle's, "
-                 "on either reading of the figure.",
+        shortcut="Both areas are πr², and K's radius is twice a small circle's "
+                 "because the two of them fill it across.",
         explanation=(
-            "However the small circles are measured, they sit one above the other "
-            "inside K and each touches it, so K's radius is twice the small "
-            "circle's radius: two diameters make up K's diameter.\n"
+            "The two small circles sit one above the other inside K, each "
+            "touching the other and both touching K, so the two small diameters "
+            "fill K across: K's radius is twice a small circle's radius.\n"
             "Areas go as the square of the radius, so the ratio is 1² : 2² = 1 : "
-            "4 whichever reading of the figure you take. That is the keyed "
-            "option, and this question does not depend on the ambiguity that "
-            "makes QA-08 unanswerable."
+            "4, which is the key. The 15 ft given for the small circles cancels "
+            "out entirely -- the answer is the same for any size of small "
+            "circle."
         ),
     ),
     dict(

@@ -137,9 +137,25 @@ async function openPaper(d, w, match) {
     ok('and names what was left out',
       /What is missing, and why/i.test(p19.notes.join(' ')) &&
       /boat-and-stream/i.test(p19.notes.join(' ')));
-    ok('it carries no figure-dependent items', !Object.keys(DATA3.bank)
+    // The 2019 paper used to be declared free of figure-dependent items. It is
+    // not: the boat set brings two pie charts and a stream table, and QA-08/09
+    // share a circle figure. What matters is that every figure-dependent item
+    // carries its figure and is scored -- nothing is asked about a picture that
+    // is not on the page.
+    const figdeps = Object.keys(DATA3.bank)
       .filter((k) => k.startsWith('roh19-'))
-      .some((k) => /diagram|figure shows/i.test(JSON.stringify(DATA3.bank[k]))));
+      .filter((k) => /\bIn the figure\b|from the (two )?(pie )?charts?/i.test(
+        String(DATA3.bank[k].prompt)));
+    const hasFigure = (q) => {
+      const f = q.figures;
+      return Array.isArray(f) ? f.length > 0 : !!f;
+    };
+    ok('every 2019 question that reads a figure carries one',
+      figdeps.every((k) => hasFigure(DATA3.bank[k]) ||
+        /table/i.test(String(DATA3.bank[k].passage || ''))),
+      figdeps.filter((k) => !hasFigure(DATA3.bank[k])).join(', '));
+    ok('and none of them is void for want of its drawing',
+      figdeps.every((k) => !DATA3.bank[k].void), figdeps.join(', '));
   }
   const p20 = DATA3.papers.find((x) => x.id === 'rohtak-py-2020');
   ok('the 2020 paper is complete, not partial', !!p20 && !/\(partial\)/.test(p20.title),

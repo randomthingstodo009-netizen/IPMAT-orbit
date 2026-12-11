@@ -792,7 +792,6 @@ def main() -> int:
                     # dropped, and QA-05's arithmetic does not reach any printed
                     # option. Both say in their working that they are not scored.
                     "roh19-qa-01": "not scored",
-                    "roh19-qa-08": "not scored",
                     "roh19-qa-05": "not scored",
                     # The 2026 data questions are not the paper's own print: the
                     # response sheet omitted the common data and the tables were
@@ -1210,11 +1209,13 @@ def main() -> int:
               "roh19-qa-04: Wednesday's downstream speed is the 22 kmph keyed",
               f"{float(wed_down_speed)} kmph")
 
-    print("\n8d. The two-circle figure answers the half of the set that it can")
+    print("\n8d. The two-circle figure answers both halves of its set")
     # QA-09 is answerable whatever the small circles' measurements are: two of
     # them fill K across, so K's radius is twice theirs and the ratio is 1 : 4.
-    # QA-08 is not, and the record says so -- this checks that it stays unscored
-    # rather than being quietly given a key the figure does not support.
+    # QA-08 is answerable from the number the paper writes on the small circles
+    # (their diameter, 15 ft), which fixes K at 30 ft across. Both are scored, and
+    # the check below derives the area from the figure's own spec rather than
+    # trusting the stored key.
     for qid in ("roh19-qa-08", "roh19-qa-09"):
         figs = as_list(bank[qid].get("figures"))
         pair = [f for f in figs if f["kind"] == "circle-pair"]
@@ -1227,16 +1228,33 @@ def main() -> int:
         check(outer and inner and outer > inner,
               f"{qid}: the figure states K's size and the small circles' size",
               f"outer {outer}, inner {inner}")
-        # K is twice a small circle across, on any reading of the drawing.
-        check(abs(outer - 4 * inner) < 1e-9 or abs(outer - 2 * inner) < 1e-9,
-              f"{qid}: K's diameter is made up of the two small circles' "
-              "diameters", f"outer {outer}, inner {inner}")
+        # K's diameter is the two small diameters laid end to end: the spec
+        # stores diameters, so outer should be exactly 2 * inner.
+        check(abs(outer - 2 * inner) < 1e-9,
+              f"{qid}: K's diameter is the two small circles' diameters added up",
+              f"outer {outer}, inner {inner}")
+        # And the area that follows: πR² − 2πr², which is the keyed 112.5π.
+        import math as _m
+        r_out, r_in = outer / 2.0, inner / 2.0
+        area = _m.pi * r_out ** 2 - 2 * _m.pi * r_in ** 2
+        check(abs(area / _m.pi - 112.5) < 1e-9,
+              f"{qid}: the shaded area the figure gives is 112.5π sq ft",
+              f"{area / _m.pi:.4f}π")
     check(keyed(bank, "roh19-qa-09") == "1 : 4",
           "roh19-qa-09: the keyed ratio is the 1 : 4 the figure gives",
           keyed(bank, "roh19-qa-09"))
-    check(bool(bank["roh19-qa-08"].get("void")),
-          "roh19-qa-08: the area question stays unscored, because the figure "
-          "and its options do not agree", str(bank["roh19-qa-08"].get("void")))
+    # QA-08 used to be void here, on the grounds that the figure could be read
+    # two ways and the options fitted neither. The paper itself settles it: its
+    # solution states the small circles' diameter as 15 ft, and two equal circles
+    # stacked inside a circle that touches both fix the outer diameter at 30 ft.
+    # The area is then 225π − 112.5π = 112.5π, which is the key, so it is scored.
+    check(not bank["roh19-qa-08"].get("void"),
+          "roh19-qa-08: the area question is scored, since the paper gives the "
+          "small circles' diameter and the key follows from it",
+          str(bank["roh19-qa-08"].get("void")))
+    check(keyed(bank, "roh19-qa-08") == "112.5π square feet",
+          "roh19-qa-08: the key is the shaded area, 225π less two 56.25π",
+          keyed(bank, "roh19-qa-08"))
 
     print("\n9. The JIPMAT 2024 figures agree with their own keys")
     j24 = {qid: figs for qid, figs in figures.items() if qid.startswith("jip24-")}

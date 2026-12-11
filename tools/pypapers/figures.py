@@ -1088,24 +1088,25 @@ FIGURES_ROHTAK = {}
 
 # --- IPMAT Rohtak 2019, the two-circle geometry set (QA-08 and QA-09) --------
 #
-# The paper prints one larger circle K with two circles of 15 ft inside it --
-# circles L and M -- each touching K and touching each other, so the two inner
-# circles' diameters add up to K's and K's diameter is 60 ft, its radius 30 ft.
-# The shaded region is what is left of K. Transcribed from the figure the paper
-# prints; the radii are the ones written on it (15 H on each inner circle).
+# The paper prints one larger circle K with two equal circles of 15 ft across
+# inside it -- circles L and M -- one above the other, each touching K and
+# touching each other. The paper's own solution states their diameter as 15 ft:
+# so K's diameter is 15 + 15 = 30 ft, its radius 15 ft, and the shaded region is
+# what is left of K after the two small circles are taken out. Transcribed from
+# the figure the paper prints and the numbers its solution gives.
 CIRCLES_2019_SPEC = {
-    "outer": 60,          # diameter of K, in feet
-    "inner": 15,          # radius of L and M, in feet
+    "outer": 30,          # diameter of K, in feet
+    "inner": 15,          # diameter of L and M, in feet
     "outerLabel": "K",
     "topLabel": "L",
     "bottomLabel": "M",
     "innerText": "15 ft",
     "shade": "#dfe4dc",
-    "alt": ("A large circle K with two circles of radius 15 feet inside it, one "
+    "alt": ("A large circle K with two circles of diameter 15 feet inside it, one "
             "above the other, each touching K and each other. The part of K "
-            "outside the two small circles is shaded. K's diameter is 60 feet, so "
-            "its radius is 30 feet."),
-    "caption": ("Circle K, with circles L and M of radius 15 ft inside it, each "
+            "outside the two small circles is shaded. K's diameter is 30 feet, so "
+            "its radius is 15 feet."),
+    "caption": ("Circle K, with circles L and M of diameter 15 ft inside it, each "
                 "touching K and each other. The shaded part is what is left of K."),
     "size": 260,
 }
