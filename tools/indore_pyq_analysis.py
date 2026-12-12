@@ -109,6 +109,110 @@ def canon(t):
     if head in SUB: return SUB[head]
     return SUB.get(k,'UNMAPPED')
 
+# --------------------------------------------------------------------------- #
+# VARC: a second canon, because the verbal labels are not the quant ones
+# --------------------------------------------------------------------------- #
+# `canon()` folds a QA topic into one of five maths families. The VARC section has
+# a different vocabulary entirely -- "Vocabulary in Context", "Para Jumbles",
+# "Conversation Analysis" -- and NONE of those labels exists in `SUB`, so `canon()`
+# returned UNMAPPED for every VARC item in the bank.
+#
+# That mattered twice over. The document table that was supposed to show the
+# verbal composition printed 0% for every real paper and 0% for ours, because a
+# counter of UNMAPPED is not a measurement; and the `--check` gate then declared
+# VARC fine on the strength of a comparison in which both sides were zero. A
+# vacuous check reports success, which is worse than having no check, because it
+# is quoted as evidence. This canon exists so that cannot happen again, and
+# `varc_canon()` raises on an unmapped label rather than folding it silently into
+# a bucket nobody reads.
+#
+# The six buckets are the ones the papers actually set, and the split follows the
+# bank's own labels rather than a tidier taxonomy: "Idioms & Phrases" and
+# "Phrasal Verbs" are one device, "Sentence Correction" and "Error Correction" are
+# another, and "Word Usage" is vocabulary in context by another name -- the real
+# papers use both names in the same year, so treating them as different topics
+# would split one device's share in half and hide it.
+VARC_FAMILIES = ('Reading Comprehension', 'Vocabulary in Context', 'Idioms & Phrases',
+                 'Para Jumbles', 'Sentence Correction', 'Completion',
+                 'Grammar & Structure', 'Conversation Analysis')
+
+VARC_SUB = {
+    'reading comprehension': 'Reading Comprehension',
+    'vocabulary in context': 'Vocabulary in Context',
+    'word usage': 'Vocabulary in Context',
+    'vocabulary': 'Vocabulary in Context',
+    'confusing words': 'Vocabulary in Context',
+    'synonym': 'Vocabulary in Context',
+    'antonym': 'Vocabulary in Context',
+    'one word substitution': 'Vocabulary in Context',
+    'spelling': 'Vocabulary in Context',
+    'idioms': 'Idioms & Phrases',
+    'idioms & phrases': 'Idioms & Phrases',
+    'idioms & phrasal verbs': 'Idioms & Phrases',
+    'phrasal verbs': 'Idioms & Phrases',
+    'phrases': 'Idioms & Phrases',
+    'vocabulary & idioms': 'Idioms & Phrases',
+    'para jumbles': 'Para Jumbles',
+    'para-jumbles': 'Para Jumbles',
+    'parajumbles': 'Para Jumbles',
+    'para-jumbles & critical reasoning': 'Para Jumbles',
+    'sentence correction': 'Sentence Correction',
+    'error correction': 'Sentence Correction',
+    'error spotting': 'Sentence Correction',
+    'grammatical error': 'Sentence Correction',
+    'sentence completion': 'Completion',
+    'paragraph completion': 'Completion',
+    'paragraph cloze': 'Completion',
+    'paragraph summary': 'Completion',
+    'conversation analysis': 'Conversation Analysis',
+    'grammar': 'Grammar & Structure',
+    'grammar & usage': 'Grammar & Structure',
+    'parts of speech': 'Grammar & Structure',
+    'active & passive': 'Grammar & Structure',
+    'active & passive voice': 'Grammar & Structure',
+    'direct & indirect': 'Grammar & Structure',
+    'direct & indirect speech': 'Grammar & Structure',
+    'subject verb agreement': 'Grammar & Structure',
+    'tenses': 'Grammar & Structure',
+    'punctuation': 'Grammar & Structure',
+    'punctuations': 'Grammar & Structure',
+    'figures of speech': 'Grammar & Structure',
+    'verbal ability': 'Grammar & Structure',
+    'critical reasoning': 'Grammar & Structure',
+}
+
+# The three buckets the guidance is stated in. Kept explicit because the gate
+# below is written against these and a rename must not silently widen it.
+VARC_VOCAB = ('Vocabulary in Context', 'Idioms & Phrases')
+VARC_READING = ('Reading Comprehension',)
+
+
+def varc_canon(t):
+    """A VARC topic label as one of VARC_FAMILIES. Raises on anything unknown."""
+    k = re.sub(r'\s+', ' ', (t or '').strip().lower()).replace('\u2014', '-').replace('\u2013', '-')
+    if k in VARC_SUB:
+        return VARC_SUB[k]
+    # The papers capitalise inconsistently ("Sentence completion" and "Sentence
+    # Completion" both appear, in the same paper), which the lowercasing above
+    # already folds; a trailing qualifier is the only other shape in the bank.
+    head = re.split(r'\s+-\s+|\s*-\s*', k)[0].strip()
+    if head in VARC_SUB:
+        return VARC_SUB[head]
+    raise KeyError(f"VARC topic label not mapped: {t!r}. Add it to VARC_SUB rather "
+                   f"than letting it fall into a bucket nothing reads.")
+
+
+def varc_mix(ids, source=None):
+    """Counts by VARC family for a set of question ids, and the vocabulary and
+    reading shares the guidance is stated in."""
+    source = source if source is not None else bank
+    c = collections.Counter(varc_canon(source[q]['topic']) for q in ids)
+    n = sum(c.values())
+    return dict(n=n, fam=c,
+                vocab=sum(c[k] for k in VARC_VOCAB) / n,
+                reading=sum(c[k] for k in VARC_READING) / n)
+
+
 TARGET_YEARS = ('2022', '2023', '2024', '2025', '2026')
 SHARE_TOLERANCE = 0.12      # absolute percentage points
 
@@ -270,7 +374,43 @@ w("`tools/indore_modern.py` supplies the modern-maths items the old papers were 
   "short of; and a")
 w("reproducibility gate in verify.yml fails if the committed payload stops "
   "matching the builder.\n")
-w("## 6. What this does *not* establish\n")
+# --------------------------------------------------------------------------- #
+# The VARC section, measured the same way
+# --------------------------------------------------------------------------- #
+# This section did not exist. The document covered the QA half of the paper in
+# five tables and never once showed the verbal half, in a paper where the verbal
+# half is 45 of 90 questions. A candidate reading it would have concluded, wrongly,
+# that nothing was known about VARC.
+w("## 6. The VARC section, year by year\n")
+w("Counted with `varc_canon()`. A topic label that is not in `VARC_SUB` raises")
+w("rather than folding into an unmapped bucket, because the first version of this")
+w("measurement used the QA canon -- in which no verbal label exists -- and printed")
+w("0% for every paper and every mock. Both sides of that comparison were zero, so")
+w("it reported agreement.\n")
+w("| Paper | VARC questions | Vocabulary | Reading | Jumbles | Grammar |")
+w("|---|---|---|---|---|---|")
+_vs = {}
+for p_ in ind:
+    _ids = ids_of(p_, 'varc')
+    _vm = varc_mix(_ids)
+    _vs[p_['id']] = _vm
+    _v = _vm['fam']
+    w(f"| {p_['id']} | {_vm['n']} | {_vm['vocab']:.0%} | "
+      f"{_v.get('Reading Comprehension', 0)} | {_v.get('Para Jumbles', 0)} | "
+      f"{_v.get('Grammar & Structure', 0)} |")
+w("")
+w("**The verbal section changed shape in 2025.** Through 2024 the papers put")
+w("40-60% of VARC on vocabulary and idioms; from 2025 it is 13-16%, with the")
+w("difference moved into paragraph completion, sentence completion and the")
+w("conversation-analysis block. A mock built to the 2019-2024 weighting is not")
+w("wrong for 2019-2024, but it is a rehearsal for a paper that is no longer set.")
+w("`--check` gates this one-sidedly: a paper may sit anywhere between the newest")
+w("and the oldest regime, and may not exceed the oldest.\n")
+_target_varc = varc_mix([q for p_ in ind if p_['id'][-4:] in TARGET_YEARS
+                         for q in ids_of(p_, 'varc')])
+w(f"Pooled 2022-2026: {_target_varc['n']} VARC questions, vocabulary "
+  f"{_target_varc['vocab']:.0%}, reading {_target_varc['reading']:.0%}.\n")
+w("## 7. What this does *not* establish\n")
 w("- Section **durations** in the sectional tab (30 questions, 40 minutes) are ours, not")
 w("  copied from a real section; Indore does not publish per-section timing.")
 w("- The eight papers are the ones held in this repository. If a paper is added, the")
@@ -299,6 +439,15 @@ print(f"wrote {DOC}")
 # mock actually exhibits: arithmetic creeping above a third of the paper because
 # it is the easiest to write, and difficulty creeping down because hard items
 # take longer to author. Both were true of these six papers.
+# How far a VARC sectional may exceed the real papers' vocabulary share. This is
+# one-sided, and deliberately so: the regime shift is real (the 2019-2024 papers
+# put 40-60% of the VARC section on vocabulary, the 2025-2026 papers put 13-16%,
+# because what was one word-and-idiom block is now mostly paragraph completion and
+# conversation analysis). A mock may follow either regime, but it may not carry
+# more vocabulary than the OLDEST regime did, because that is not calibration to
+# any paper that exists -- it is a drill wearing a paper's shape. The upper figure
+# is the 2022-2024 mean of 44% rounded to the tolerance.
+VARC_VOCAB_TOLERANCE = 0.20
 RIGOR_FLOOR = 7.0           # real pooled median is 8.0
 HARD_FLOOR = 0.15           # real pooled hard share is 24%
 
@@ -332,6 +481,15 @@ def _surface_ids():
                    for q in s.get("questionIds") or [] if q in bank]
             if ids:
                 out.append((f"full mock {pid}", ids, "qa"))
+            # The VARC half of a full mock is 45 of its 90 questions and used to
+            # go entirely unmeasured: the surface was registered once, under "qa",
+            # so the verbal block was invisible to every check here. A paper can
+            # have a perfect QA mix and a verbal section made of nothing but
+            # reading comprehension.
+            vids = [q for s in p_["sections"] if str(s.get("key", "")).startswith("varc")
+                    for q in s.get("questionIds") or [] if q in bank]
+            if vids:
+                out.append((f"full mock {pid} VARC", vids, "varc"))
 
     # The VARC sectionals are not in src/mock-data.js: they live in
     # src/varc-sectionals.js, which registers itself onto the same global after
@@ -424,9 +582,20 @@ def check() -> int:
     have_hard = sum(1 for q in sec
                     if RS.is_hard(RS.hardness_label(bank[q], 'qa'))) / n_have
 
+    # The VARC target, measured over the same window and with the same discipline:
+    # Indore papers only, `indore-py-2022`..`2026`, no other institute pooled in.
+    real_varc_ids = [q for p_ in ind if p_['id'][-4:] in TARGET_YEARS
+                     for q in ids_of(p_, 'varc')]
+    varc_target = varc_mix(real_varc_ids)
+    assert varc_target['n'] >= 200, (
+        f"only {varc_target['n']} real VARC questions in the target window; the "
+        f"VARC target would be too small to gate anything")
+
     problems = []
     print(f"real 2022-2026: {n_target} QA questions | "
           f"median rigor {target_rig:.1f} | hard {target_hard:.0%}")
+    print(f"                {varc_target['n']} VARC questions | "
+          f"vocabulary {varc_target['vocab']:.0%} | reading {varc_target['reading']:.0%}")
     print(f"our sectionals: {n_have} questions | "
           f"median rigor {have_rig:.1f} | hard {have_hard:.0%}")
     print()
@@ -467,27 +636,43 @@ def check() -> int:
           f"{'Arit':>5s} {'Numb':>5s} {'Alge':>5s} {'Geom':>5s} {'Mode':>5s}")
     for name, ids, section in _surface_ids():
         m = _measure(ids, section)
-        fams = ""
-        if section == "qa":
+
+        # ---- print the surface, in the columns that fit it ------------------ #
+        if section == "varc":
+            vm = varc_mix(ids, varc_bank)
+            parts = " ".join(f"{k.split()[0][:5]} {v}" for k, v in vm['fam'].most_common(4))
+            print(f"{name:42s} {m['n']:4d} {m['rig']:6.1f} {m['hard']:5.0%}  "
+                  f"vocab {vm['vocab']:4.0%}  {parts}")
+        else:
             fams = " ".join(f"{m['fam'][k] / m['n']:5.0%}" for k in
                             ('Arithmetic', 'Number System', 'Algebra',
                              'Geometry', 'Modern Maths'))
-            arit = m['fam']['Arithmetic'] / m['n']
-            if arit - target['Arithmetic'] / n_target > SHARE_TOLERANCE:
-                problems.append(
-                    f"{name}: arithmetic is {arit:.0%} of it against "
-                    f"{target['Arithmetic'] / n_target:.0%} of the real paper")
-        print(f"{name:42s} {m['n']:4d} {m['rig']:6.1f} {m['hard']:5.0%}  {fams}")
-        # A VARC item's rigor is measured off its passage and its question, so the
-        # QA floor of 7.0 is the wrong yardstick for it; `rohtak_standard.py` sets
-        # the verbal hard cut at 3. What is gated for VARC is that the paper is a
-        # whole section at all -- 25+ questions, every id present in its bank --
-        # because those are the failures that would reach a candidate.
+            print(f"{name:42s} {m['n']:4d} {m['rig']:6.1f} {m['hard']:5.0%}  {fams}")
+
+        # ---- then gate it --------------------------------------------------- #
+        # Printing and gating are separate passes on purpose. The first version
+        # of this loop printed the VARC composition and then `continue`d, so the
+        # composition check below it was unreachable; a mutation that made the
+        # tolerance impossible to satisfy still printed OK, which is how it was
+        # found. A gate nobody can fail is not a gate.
         if section == "varc":
-            if m['n'] < 25:
+            if m["n"] < 25:
                 problems.append(f"{name}: only {m['n']} questions; not a whole section")
+                continue
+            # A VARC item's rigor is measured off its passage and its question, so
+            # the QA floor of 7.0 is the wrong yardstick -- `rohtak_standard.py`
+            # puts the verbal hard cut at 3. What is gated is the composition,
+            # one-sidedly: see VARC_VOCAB_TOLERANCE.
+            vm = varc_mix(ids, varc_bank)
+            surplus = vm["vocab"] - varc_target["vocab"]
+            if surplus > VARC_VOCAB_TOLERANCE:
+                problems.append(
+                    f"{name}: vocabulary is {vm['vocab']:.0%} of it against "
+                    f"{varc_target['vocab']:.0%} of the real 2022-2026 papers "
+                    f"({surplus:+.0%}, allowed +{VARC_VOCAB_TOLERANCE:.0%})")
             continue
-        if m['rig'] < RIGOR_FLOOR:
+
+        if m["rig"] < RIGOR_FLOOR:
             problems.append(
                 f"{name}: median rigor {m['rig']:.1f} against a floor of {RIGOR_FLOOR:.1f}")
 
