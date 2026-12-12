@@ -886,3 +886,9 @@ jobs:
 
       - name: Re-derive every SA sectional key from scratch
         run: python3 tools/new_topics/verify_sa.py
+      # The two papers built to the measured short-answer mix carry their own
+      # check: every key re-derived by a second method, the mix held to the
+      # real block's per-paper counts, and the difficulty held to its own
+      # median and hard share rather than to the full paper's.
+      - name: Sectionals 07 and 08 match the measured short-answer block
+        run: python3 tools/new_topics/verify_sa_07_08.py

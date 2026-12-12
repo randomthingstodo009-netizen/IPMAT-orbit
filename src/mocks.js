@@ -1053,6 +1053,27 @@ window.initOrbitMocks = function (deps) {
         intro.append(iwhere);
         grid.append(intro);
 
+        // "Number System 1  |  Algebra 5  |  ..." in the order the real paper
+        // names the families, read off the paper's own section question ids.
+        const mixLine = (paper) => {
+          const ids = ((paper.sections || [])[0] || {}).questionIds || [];
+          const counts = {};
+          ids.forEach((qid) => {
+            const q = (DATA.bank || {})[qid];
+            if (!q) return;
+            const t = String(q.topic || '').trim();
+            if (t) counts[t] = (counts[t] || 0) + 1;
+          });
+          const order = ['Number System', 'Algebra', 'Geometry', 'Arithmetic', 'Modern Maths'];
+          const parts = order.filter((k) => counts[k]).map((k) => k + ' ' + counts[k]);
+          // Any family outside the five (none today) is still printed rather
+          // than dropped, so the line can never under-report a paper's mix.
+          Object.keys(counts).sort().forEach((k) => {
+            if (!order.includes(k)) parts.push(k + ' ' + counts[k]);
+          });
+          return parts.join('  |  ');
+        };
+
         papers.forEach(paper => {
           const pat = patternFor(paper);
           const pc = h('article', 'mx-card');
@@ -1070,8 +1091,13 @@ window.initOrbitMocks = function (deps) {
           m.append(h('span', '', '+' + fmtScore(pat.correct) + ' · no negative'));
           pc.append(m);
           if (paper.note) pc.append(h('p', 'mx-sub', paper.note));
-          pc.append(h('p', 'mx-sections',
-            'Number System 3  |  Algebra 3  |  Geometry 3  |  Arithmetic 3  |  Modern Maths 3'));
+          // The mix line has to describe THIS paper. It used to be a hardcoded
+          // "Number System 3 | ... | Modern Maths 3" on every SA card, which was
+          // true of papers 01-06 and false of the two built to the measured
+          // short-answer mix: card 07 would have advertised three number-system
+          // questions for a paper holding one. Drawn from the card's own record
+          // instead, and printed by the family name the paper actually uses.
+          pc.append(h('p', 'mx-sections', mixLine(paper)));
           const actions = h('div', 'mx-row');
           const resume = saved && saved.paperId === paper.id && !saved.finished;
           actions.append(btn(resume ? 'Resume attempt' : 'Start paper', 'solid-button',

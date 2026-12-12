@@ -400,7 +400,7 @@ const overlayButton = (re) => {
     sectionCard ? text(sectionCard).slice(0, 90) : '<no card>');
   const saCards = Array.from(body().querySelectorAll('.mx-card'))
     .filter((c) => /SA Sectional/i.test(text(c)));
-  check('six SA sectionals listed', saCards.length === 6, String(saCards.length));
+  check('eight SA sectionals listed', saCards.length === 8, String(saCards.length));
   const startSa = saCards.length && buttonByText(saCards[0], /Start paper/);
   check('SA paper can be started', !!startSa);
   click(startSa);

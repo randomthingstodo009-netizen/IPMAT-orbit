@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import sa_papers  # noqa: E402
+import sa_07_08  # noqa: E402
 import sa_recipes  # noqa: E402
 from lib import skeleton  # noqa: E402
 
@@ -97,11 +98,37 @@ def build_items():
                 it["topic"] = FAMILY_NAMES[fi]
                 entries.append(it)
         papers[pi] = entries
+    # The two papers built to the measured mix. Their per-family counts differ
+    # from the flat blueprint above by design, and their own verifier holds them
+    # to the real block's figures item by item.
+    for pi, build in sa_07_08.PAPERS.items():
+        papers[pi - 1] = build()
     return papers
 
 
+# Cards for the two papers built to the measured mix. Their blurb says what is
+# actually different about them -- the mix and the interleaving -- rather than
+# claiming a difficulty the real papers do not set.
+MEASURED_CARDS = {
+    6: ("M07", "Mixed to Measure",
+        "The real short-answer mix, item for item: 5 algebra, 4 modern maths, 3 "
+        "arithmetic, 2 geometry, 1 number system",
+        "Built to the composition measured over indore-py-2022 to 2026, not to a "
+        "flat fifth per family, with the families interleaved as the real block "
+        "interleaves them."),
+    7: ("M08", "Mixed to Measure, Second Set",
+        "The same measured mix with a different question in every slot",
+        "The second paper on the measured blueprint: same five-family mix, no "
+        "question repeated, and the hardest single items are in different "
+        "families from paper 7's."),
+}
+
+
 def paper_record(index, entries, bank_version):
-    code, flavour, emphasis, blurb = sa_papers.PAPERS[index]
+    if index in MEASURED_CARDS:
+        code, flavour, emphasis, blurb = MEASURED_CARDS[index]
+    else:
+        code, flavour, emphasis, blurb = sa_papers.PAPERS[index]
     pid = f"indore-sa-{index + 1:02d}"
     covered = ", ".join(sorted({e["topic"] for e in entries}))
     return {
@@ -124,6 +151,11 @@ def paper_record(index, entries, bank_version):
         "sourceIds": ["indore"],
         "blueprint": {
             "main": (
+                f"5 algebra + 4 modern maths + 3 arithmetic + 2 geometry + 1 number "
+                f"system ({covered}), the mix measured over indore-py-2022 to 2026. "
+                f"Every key is a positive integer computed from the question, not "
+                f"chosen in advance."
+                if index in MEASURED_CARDS else
                 f"3 number system + 3 algebra + 3 geometry + 3 arithmetic + 3 modern maths "
                 f"({covered}). Every key is a positive integer computed from the question, "
                 f"not chosen in advance."
@@ -166,9 +198,16 @@ def validate(bank, papers, existing_ids, existing_prompts, existing_skeletons):
                 problems.append(f"{e['id']}: unknown topic {e['topic']!r}")
             else:
                 per_family[e["topic"]] += 1
-        for name, n in per_family.items():
-            if n != 3:
-                problems.append(f"paper {pi + 1}: {n} items from {name}, expected 3")
+        # Papers 01-06 use the flat three-per-family blueprint. Papers 07-08 are
+        # built to the *measured* short-answer mix instead (see
+        # tools/new_topics/sa_07_08.py), where the real block sets about 4.8
+        # algebra and 1.0 number system per paper -- holding those two to a
+        # fifth each would be checking them against a figure the real papers
+        # contradict. They carry their own expected mix.
+        if pi + 1 not in sa_07_08.PAPERS:
+            for name, n in per_family.items():
+                if n != 3:
+                    problems.append(f"paper {pi + 1}: {n} items from {name}, expected 3")
         keys = [e["answerText"] for e in entries]
         if len(set(keys)) != len(keys):
             dup = sorted({k for k in keys if keys.count(k) > 1})

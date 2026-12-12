@@ -34,14 +34,14 @@ Pooled over the five papers in the current shape (2022-2026, 225 QA questions).
 |---|---|---|---|---|
 | Arithmetic | 32 | 14.2% | 46 | 13.3% |
 | Number System | 18 | 8.0% | 32 | 9.3% |
-| Algebra | 66 | 29.3% | 101 | 29.3% |
+| Algebra | 67 | 29.8% | 102 | 29.6% |
 | Geometry | 38 | 16.9% | 61 | 17.7% |
 | Modern Maths | 70 | 31.1% | 104 | 30.1% |
 
 **This is the finding that contradicts what the sectional generator assumed.** That
 docstring says "arithmetic carries the most weight … then number system, then
 algebra, then modern maths and geometry". Measured, arithmetic is the *smallest* of
-the five, at 14%, and modern maths and algebra together are 60% of the QA section.
+the five, at 14%, and modern maths and algebra together are 61% of the QA section.
 The real paper is an algebra-and-counting paper that happens to contain some
 arithmetic, not an arithmetic paper.
 
@@ -100,9 +100,9 @@ Pooled 2022-2026: **median rigor 8.0, hard share 24% of 225 questions**.
 
 | Measure | Real 2022-2026 | Our sectionals | Verdict |
 |---|---|---|---|
-| Arithmetic share | 14% | 15% | close |
+| Arithmetic share | 14% | 14% | close |
 | Number System share | 8% | 8% | close |
-| Algebra share | 29% | 30% | close |
+| Algebra share | 30% | 30% | close |
 | Geometry share | 17% | 16% | close |
 | Modern Maths share | 31% | 32% | close |
 | Median rigor | 8.0 | 8.0 | at or above |

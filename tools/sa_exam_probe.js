@@ -1,7 +1,7 @@
 /*
  * Probe for the short-answer exam interface.
  *
- * Asserts what the user asked for: the six SA sectionals open in the real exam
+ * Asserts what the user asked for: the eight SA sectionals open in the real exam
  * shell, answers go in on an on-screen number pad, there is no candidate name
  * anywhere, and scoring follows the Indore SA rules (+4, no negative marking).
  */
@@ -72,7 +72,7 @@ setTimeout(() => {
     // ---- 1. the bank really carries the six papers -----------------------
     const DATA = w.ORBIT_MOCK_DATA;
     const sa = (DATA.topics || []).filter(p => p.id.startsWith('indore-sa-'));
-    ok('six SA sectionals in the data', sa.length === 6, String(sa.length));
+    ok('eight SA sectionals in the data', sa.length === 8, String(sa.length));
     ok('every SA sectional is 15 questions', sa.every(p => p.questionCount === 15 && p.sections[0].count === 15));
     ok('every SA answer is a plain positive integer', sa.every(p =>
       p.sections[0].questionIds.every(id => /^[1-9]\d*$/.test(DATA.bank[id].answerText))));
@@ -92,7 +92,7 @@ setTimeout(() => {
     click($('#tab-section'));
     const mbody = $('#mock-dialog-body');
     const cards = [...mbody.querySelectorAll('.mx-card')].filter(c => /SA Sectional/i.test(c.textContent));
-    ok('sectional tab lists six papers', cards.length === 6, String(cards.length));
+    ok('sectional tab lists eight papers', cards.length === 8, String(cards.length));
 
     const start = [...cards[0].querySelectorAll('button')].find(b => /Start paper/i.test(b.textContent));
     click(start);
