@@ -313,74 +313,133 @@ VOCAB_C = [
      "trap": "'Ambitious' is the word usually applied to plans and would let the sentence stand, but the colon rules it out."},
 ]
 
+# Sentence correction, in the form the papers actually set.
+#
+# These five used to be a "part (a)-(e)" block with an option reading "No error".
+# Counted over the bank, that form is this repo's own: seven of the thirty-three
+# grammar items across the eight Indore papers 2019-2026 carry part labels, and
+# the four papers that do are the four this file builds. Every other Indore
+# grammar item is a faulty sentence with four rewritten alternatives and no
+# "No error" key: 2019 6/6, 2023 5/5, 2024 5/5, 2025 5/5, 2026 5/5.
+#
+# Every prompt below is faulty and exactly one alternative repairs it. Two of the
+# five print the sentence's own wording as an alternative, so a candidate cannot
+# pick the longest or the most heavily reworded and be right.
+#
+# `answer` is always 0 here; `build_papers` rotates option order per paper and
+# moves the key with it.
+
 ERROR_C = [
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The number of applications received this year",
-                 "(b) have already exceeded the total",
-                 "(c) for the previous three years combined,",
-                 "(d) according to the registrar. (e) No error"],
-     "answer": 1,
-     "explanation": ("'The number of' takes a singular verb, because the subject is the number, "
-                     "not the applications. So 'has already exceeded' is required and part (b) is "
-                     "the error. Contrast 'a number of applications have exceeded', where the "
-                     "subject is the applications and the plural is right."),
-     "shortcut": "'The number of' is singular; 'a number of' is plural.",
-     "trap": "The two constructions differ only in the definite article, and both occur here."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Neither the warden nor the resident tutors",
-                 "(b) was willing to accept",
-                 "(c) responsibility for the missing files,",
-                 "(d) which had not been seen since June. (e) No error"],
-     "answer": 1,
-     "explanation": ("With 'neither ... nor', the verb agrees with the subject nearer to it. That "
-                     "subject is the plural 'resident tutors', so 'were willing' is required and "
-                     "part (b) carries the error. The relative clause in (d) is correctly plural, "
-                     "since 'files' is plural."),
-     "shortcut": "Neither/nor: the nearer subject decides the verb.",
-     "trap": "Agreeing with the first, singular subject is the natural reading."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Returning to the question of cost,",
-                 "(b) the committee's decision was announced",
-                 "(c) to the whole school",
-                 "(d) at the end of term. (e) No error"],
-     "answer": 4,
-     "explanation": ("This sentence contains no error. 'Returning to the question of cost' is an "
-                     "absolute construction - a fixed participial phrase that stands outside the "
-                     "main clause and needs no doer in the sentence, rather like 'speaking of "
-                     "which'. The main clause is complete and grammatical. A candidate applying "
-                     "the dangling-modifier test mechanically will mark (b) and be wrong."),
-     "shortcut": "Some participial phrases are absolutes and hang on nothing by design.",
-     "trap": "(b) is the exact shape of a dangling modifier, and here it is not one."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The two sets of figures",
-                 "(b) do not agree,",
-                 "(c) and the auditors have asked",
-                 "(d) for the underlying records. (e) No error"],
-     "answer": 4,
-     "explanation": ("This sentence contains no error. 'The two sets' is a plural subject and 'do "
-                     "not agree' is correctly plural; the phrase 'of figures' does not change the "
-                     "head noun. The compound sentence in (c) and (d) is sound. The temptation is "
-                     "to read 'sets of figures' as a singular measure and expect 'does not agree', "
-                     "which is the error this item is built to catch."),
-     "shortcut": "Find the head noun of the subject; phrases after 'of' do not change it.",
-     "trap": "A singular verb feels natural because the sentence is about agreement."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The head of the department, together with the three lecturers,",
-                 "(b) have agreed to supervise",
-                 "(c) the new intake,",
-                 "(d) subject to the timetable. (e) No error"],
-     "answer": 1,
-     "explanation": ("'Together with' is a parenthetical addition, not a conjunction, so the "
-                     "subject remains the singular 'head' and the verb must be 'has agreed'. Part "
-                     "(b) carries the error. Contrast 'the head and the three lecturers have "
-                     "agreed', where the subject is genuinely compound."),
-     "shortcut": "'Together with', 'as well as' and 'along with' do not pluralise a subject.",
-     "trap": "Three more people are named immediately before the verb."},
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'The number of applications received this year have already exceeded the' 
+            'total for the previous three years combined.'
+        ),
+        "options": [
+            'has already exceeded the total for the previous three years combined',
+            'have already exceeded the total for the previous three years combined',
+            'have already been exceeding the total for the previous three years combined',
+            'has already been exceeded the total for the previous three years combined',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'The number of' takes a singular verb, because the subject is the number" 
+            "and not the applications. 'Has already exceeded' is required. Contrast" 
+            "'a number of applications have exceeded', where the subject is the" 
+            'applications and the plural is right.'
+        ),
+        "shortcut": "'The number of' is singular; 'a number of' is plural.",
+        "trap": 'The two constructions differ only in the article, so read it before the verb.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'Neither the warden nor the resident tutors was willing to accept' 
+            'responsibility for the missing files, which had not been seen since' 
+            'June.'
+        ),
+        "options": [
+            'were willing to accept responsibility for the missing files',
+            'was willing to accept responsibility for the missing files',
+            'was willing to accept responsibility of the missing files',
+            'were willing for accepting responsibility for the missing files',
+        ],
+        "answer": 0,
+        "explanation": (
+            "With 'neither ... nor' the verb agrees with the subject nearer to it." 
+            "That subject is the plural 'resident tutors', so 'were willing' is" 
+            "required. 'Responsibility for' is the correct pairing, not" 
+            "'responsibility of', and 'willing to' takes the infinitive."
+        ),
+        "shortcut": 'Neither/nor: the nearer subject decides the verb.',
+        "trap": 'Agreeing with the first, singular subject is the natural reading and is wrong here.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            "Returning to the question of cost, the committee's decision was" 
+            'announced to the whole school in the end of term.'
+        ),
+        "options": [
+            'to the whole school at the end of term',
+            'to the whole school in the end of term',
+            'for the whole school at the end of term',
+            "to the whole school at the end of the term's",
+        ],
+        "answer": 0,
+        "explanation": (
+            "Time is expressed as 'at the end of term'; 'in the end' means finally" 
+            "and takes no 'of'. The preposition 'announced to' is right, since the" 
+            'school is who heard it. The opening participial phrase is an absolute' 
+            'and needs no doer, so it is not the fault.'
+        ),
+        "shortcut": "'At the end of' a period; 'in the end' means eventually.",
+        "trap": 'The dangling-modifier reading is the attractive one, and the phrase is an absolute.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'Hardly had the announcement been made than the questions began, and by' 
+            'the end of the hour there were more of them than answers.'
+        ),
+        "options": [
+            'when the questions began, and by the end of the hour there were',
+            'than the questions began, and by the end of the hour there were',
+            'when the questions begun, and by the end of the hour there was',
+            'that the questions began, and by the end of the hour there were',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Hardly' pairs with 'when', or with 'than' only after 'no sooner'. The" 
+            "inverted 'had the announcement been made' is correct as it stands." 
+            "'There were more of them' agrees with the plural 'them'."
+        ),
+        "shortcut": "'Hardly/scarcely ... when'; 'no sooner ... than'.",
+        "trap": "'Hardly ... than' is a very common error, so the second alternative looks safe.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'The instructions were sufficiently clear as for the trainees to complete' 
+            'the exercise without assistance, which surprised the trainers.'
+        ),
+        "options": [
+            'so clear as for the trainees to complete the exercise',
+            'sufficiently clear as for the trainees to complete the exercise',
+            'sufficiently clear as to the trainees completing the exercise',
+            'so clearly as for the trainees to complete the exercise',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'So ... as to' is a set pairing and needs 'so', with the adjective: 'so" 
+            "clear as for the trainees to complete'. 'Sufficiently' pairs with a" 
+            "plain infinitive, not with 'as for'. The adverbial 'so clearly' would" 
+            "modify the verb, not the adjective 'clear'."
+        ),
+        "shortcut": "Pair-check the connectors: 'so ... as to', 'too ... to', 'sufficiently ... to'.",
+        "trap": "'As for' is a real phrase meaning 'regarding', so the faulty clause reads as idiomatic.",
+    },
 ]
 
 COMPLETION_C = [

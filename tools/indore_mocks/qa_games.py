@@ -223,8 +223,13 @@ def games_item(paper: int):
 def statsset(paper: int):
     """Three short answers on one small data set: mean, median, and a shift.
 
-    The 2026 short-answer section opened with a three-question set on mean and
-    median, sharing one data set. Every answer is computed from the numbers.
+    Retained as stock: the three-question set the mocks print is `setsset`
+    below, which is the 2026 form. This function's data sets are still sound and
+    its answers still compute, but its docstring used to claim the 2026 paper
+    opened the section with mean and median, and that paper has no mean or median
+    question at all -- its only linked set is the friends-and-activities puzzle
+    at positions 2, 8 and 9, tagged "Sets and counting". Kept rather than
+    deleted so the statement about the paper sits next to the code that made it.
     """
     # Three data sets, one per paper, each with an integer mean and an integer
     # median so the answers are typeable rather than fractions.
@@ -300,4 +305,145 @@ def statsset(paper: int):
         "trap": f"Adding the full {delta} to the mean instead of {delta}/{n}.",
     })
     assert Fraction(new_total, n).denominator == 1, (new_total, n)
+    return items
+
+
+# --------------------------------------------------------------------------- #
+# The short-answer linked set, in the 2026 form
+# --------------------------------------------------------------------------- #
+# The three questions are a shared data set plus two ("same set-up as Q2") that
+# add conditions to it. That is the shape the 2026 paper used for the only
+# three-question set it set in the short-answer section: five friends, three
+# activities, every friend liking a different number of activities, and three
+# questions asking (i) one count off the base data, (ii) a count that two extra
+# conditions fix, and (iii) a total.
+#
+# It replaces a mean/median/shift set on one list of eight readings. The comment
+# that used to sit here said the 2026 paper opened the section with mean and
+# median, and it did not: every one of the 2026 paper's fifteen short answers is
+# single-topic except two, the friends-and-activities set at positions 2, 8 and 9
+# tagged "Sets and counting". Mean and median are not named anywhere in it. The
+# sets form is also the better set to rehearse, because it deducts rather than
+# averaging, and its three questions are checkable against each other.
+
+
+
+def setsset(paper: int):
+    """Three short answers on one shared sets data set, in the 2026 form.
+
+    Five friends, three activities, every friend liking a different non-empty
+    combination, and stated counts. The base paragraph fixes three friends; the
+    counts and the distinctness then force the other two, because three
+    activities have exactly three two-element combinations and the three
+    two-likers must take one each. Every answer below is read off the forced
+    assignment, and an assertion refuses to build the item if the assignment is
+    not unique -- a set whose questions have two answers is worse than no set.
+    """
+    import itertools
+
+    ROSTERS = [
+        (("Cricket", "Music", "Debate"), "Debate",
+         ("Anita", "Bilal", "Chetan", "Dev", "Esha")),
+        (("Badminton", "Reading", "Drama"), "Drama",
+         ("Meera", "Nikhil", "Om", "Priya", "Rahul")),
+        (("Chess", "Painting", "Quiz"), "Quiz",
+         ("Sana", "Tarun", "Uma", "Vikram", "Wasim")),
+        (("Hockey", "Gardening", "Theatre"), "Theatre",
+         ("Zoya", "Arjun", "Bela", "Chirag", "Diya")),
+    ]
+    acts, single, names = ROSTERS[{1: 0, 2: 1, 3: 2, 6: 3}[paper]]
+    a, b, c = acts
+    first, second, third, soloist, keen = names
+    # Counts the paragraph states: three friends like two activities, one likes
+    # one, one likes all three. Three two-element combinations exist, so the
+    # three two-likers take one each and the whole assignment is forced.
+    counts = {first: 2, second: 2, third: 2, soloist: 1, keen: 3}
+    solutions = []
+    subsets = [frozenset(x) for n in (1, 2, 3)
+               for x in itertools.combinations(acts, n)]
+    for combo in itertools.product(subsets, repeat=5):
+        assign = dict(zip(names, combo))
+        if any(len(assign[n]) != counts[n] for n in names):
+            continue
+        if len(set(combo)) != 5:
+            continue
+        # The paragraph's fixed placements.
+        if assign[first] != frozenset((a, b)):
+            continue
+        if assign[second] != frozenset((b, c)):
+            continue
+        if assign[soloist] != frozenset((single,)):
+            continue
+        solutions.append(assign)
+    assert len(solutions) == 1, (
+        f"paper {paper}: the set has {len(solutions)} assignments, not one")
+    assign = solutions[0]
+
+    both = sum(1 for v in assign.values() if {a, b} <= v)
+    likes_third = sum(1 for v in assign.values() if c in v)
+    total = sum(len(v) for v in assign.values())
+    assert total == sum(counts.values())
+
+    shared = (f"{', '.join(names[:-1])} and {names[-1]} each like a different "
+              f"combination of {a}, {b} and {c}. Every friend likes at least one "
+              f"of the three and no two friends like the same combination. "
+              f"{first} likes {a} and {b}, {second} likes {b} and {c}, and "
+              f"{soloist} likes {single} alone. {first}, {second} and {third} "
+              f"like exactly two activities each, {soloist} likes exactly one, "
+              f"and {keen} likes all three.")
+
+    third_combo = assign[third]
+    remaining = sorted(set(acts) - set(third_combo))
+    items = [
+        {
+            "topic": "Set Theory — Sets & Counting",
+            "difficulty": "Easy",
+            "prompt": ("(Same set-up as Q2.) The number of friends who like both "
+                       f"{a} and {b} is ____"),
+            "answerText": str(both),
+            "explanation": (f"The paragraph places {first} in both {a} and {b}. "
+                            f"{second} is placed in {b} with {c} and not {a}, and "
+                            f"{soloist} likes {single} alone. Nobody else can like "
+                            f"both, because no two friends may share a combination "
+                            f"and the two-activity slots are already taken. So the "
+                            f"count is {both}."),
+            "shortcut": "Read the fixed placements first; this needs no deduction.",
+            "trap": "Counting every friend who likes either activity, which gives "
+                    "the count of friends who like at least one and reads larger.",
+        },
+        {
+            "topic": "Set Theory — Sets & Counting",
+            "difficulty": "Hard",
+            "prompt": ("(Same set-up as Q2.) The number of friends who like "
+                       f"{c} is ____"),
+            "answerText": str(likes_third),
+            "explanation": (f"Three activities have only three two-activity "
+                            f"combinations. {first} takes {a} with {b} and "
+                            f"{second} takes {b} with {c}, so {third}, who likes "
+                            f"exactly two, must take the one that is left, which "
+                            f"is {' with '.join(remaining)}. {keen} likes all "
+                            f"three, so {c} is liked by {second}, {third} and "
+                            f"{keen}: {likes_third} friends."),
+            "shortcut": "Count the combinations, not the friends: three activities "
+                        "give three pairs and the pairs are shared out one each.",
+            "trap": "Giving the third friend a combination another friend already "
+                    "has, which makes the count one too high.",
+        },
+        {
+            "topic": "Set Theory — Sets & Counting",
+            "difficulty": "Moderate",
+            "prompt": ("(Same set-up as Q2.) The total number of likes recorded "
+                       f"by the five friends across {a}, {b} and {c} is ____"),
+            "answerText": str(total),
+            "explanation": (f"The counts are stated, so the total needs no "
+                            f"deduction: {counts[first]} + {counts[second]} + "
+                            f"{counts[third]} + {counts[soloist]} + {counts[keen]} "
+                            f"= {total}. The combinations themselves do not change "
+                            f"it, which is what makes this a checking question: a "
+                            f"candidate who derived a total other than {total} "
+                            f"has contradicted the data set."),
+            "shortcut": "Add the stated counts; the combinations do not change the total.",
+            "trap": "Adding the distinct combinations rather than the likes.",
+        },
+    ]
     return items

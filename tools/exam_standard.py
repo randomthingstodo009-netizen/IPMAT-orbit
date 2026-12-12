@@ -86,24 +86,24 @@ REFERENCE = {
         "Modern Math": (5, 11),
         "Data Interpretation": (4, 6),
     },
-    # Verbal. Three passages of six from 2025 onwards, and the word-based
-    # blocks add up to 12 however they are labelled: 3 phrasal verbs, 3 idioms
-    # and 6 fillers. The paper's own analysis files the fillers under
-    # vocabulary, so both headings are checked, and the two together must
-    # reach 12.
-    # The published split names the twelve word items directly: 3 phrasal
-    # verbs, 3 idioms and 6 double-or-triple-blank fillers. The fillers are
-    # labelled 'Vocabulary in Context' because that is what they test; the
-    # point of the check is that all three blocks are present and add to 12.
+    # Verbal. THREE passages of six is the 2025 shape; the 2026 paper prints two
+    # passages of six, and that is the split a mock sat in December has to
+    # match. The word-based blocks add up to 13 however they are labelled: 3
+    # phrasal verbs, 3 idioms and 7 single-or-multi-blank fillers.
     # 2026 block split, from the question-by-question tagging of that paper:
     # RC 12, Sentence Completion 7, Vocabulary 6 (3 phrasal + 3 idioms),
-    # Conversation Analysis 6, Sentence Correction 5, Parajumbles 5,
-    # Paracompletion 4. Sums to 45.
+    # Conversation Analysis 6, Error Correction 5, Parajumbles 5, Paragraph
+    # Completion 4. Sums to 45.
     #
-    # The ranges here were previously centred on RC 18 and 12 word items, which
-    # is the 2025 shape. The 2026 paper moved six questions out of the reading
-    # block and into a conversation-analysis block, and it is the newer paper
-    # that a mock sat now should rehearse.
+    # These ranges were previously centred on RC 18 and 12 word items, which is
+    # the 2025 shape, and the docstring above them said so; the 2026 paper moved
+    # six questions out of the reading block and into a conversation-analysis
+    # block, and it is the newer paper a mock sat now has to rehearse. RC is an
+    # exact 12 on purpose rather than a range: it is the one block whose size
+    # the paper changed, so a mock drifting back towards three passages of six
+    # is the regression worth failing on. `para_jumbles` keep their own row
+    # because the 2026 paper still prints five of them, typed as a 5-digit
+    # order.
     "varc_blocks": {
         "Reading Comprehension": (12, 12),
         "Sentence Completion": (6, 8),

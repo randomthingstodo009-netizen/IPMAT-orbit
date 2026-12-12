@@ -872,4 +872,7 @@
     }
   }
   window.__orbitMocks = window.initOrbitMocks({ storage, openDialog, element, icon, toast, $, $$ });
+  // The marking rule under test. Reachable from a probe without driving a paper
+  // through three locked sections to find out what a typed answer costs.
+  window.__orbitTypedMarking = window.__orbitMocks.typedMarking;
 })();

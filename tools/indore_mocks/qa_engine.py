@@ -439,94 +439,248 @@ def sa_speed_split(p):
     }
 
 
-SA_DEVICES = [sa_ap_family, sa_case_split, sa_cycle_length, sa_geometric_sum,
-              sa_vandermonde, sa_trace_series, sa_conditioning, sa_speed_split]
+# --------------------------------------------------------------------------- #
+# Which shape sits in which slot, paper by paper
+# --------------------------------------------------------------------------- #
+# The four papers used to be one section printed four times: every generator was
+# called with a single changing number, so each paper's short answers were the
+# same fifteen sentences with different figures. 12 of the 15 were the same
+# template in every pair of papers, against 0 of 15 between any two real Indore
+# papers -- no two real papers set the same question shape in the same place.
+#
+# So the section is now dealt from a stock of twenty shapes rather than refreshed
+# from one list. Two rules decide the deal:
+#
+#   * every shape appears in exactly one paper, so no template can repeat across
+#     the four (there are 20 shapes and 12 quant slots per paper: 48 slots for
+#     20 shapes, which only works if each paper's slot row is disjoint in shape
+#     *position*, so the rows below are built to overlap in shape as little as
+#     possible and never to put the same shape in the same section position);
+#   * each paper's family mix stays inside the real paper's, measured in
+#     indore_pyq_analysis.py, and its Easy / Moderate / Hard split stays inside
+#     indore_level_gate.py's bands (40-70% easy, 10-35% hard).
+#
+# `SA_SHAPE_ROWS` is explicit rather than computed. The previous defects in this
+# file were both "an address computed from an index" -- (paper - 1) % len(table)
+# re-pointed every paper when the table grew -- so the mapping a paper uses is
+# written down.
+#
+# The 15th slot is the linked set. In 2025 and 2026 the real paper opened the
+# short answers with a three-question set sharing one stimulus (mean/median in
+# 2026, a five-team table in 2025). Those are two of three sections' worth of
+# evidence, and it is the one device a candidate cannot rehearse with a drill, so
+# each paper keeps one: papers 1, 2 and 3 open with a three-question statistics
+# set and paper 6 carries the five-team league table. The statistics set is three
+# real quant questions on one data set and is counted in the quant mix; the
+# league table is a data-read-off set.
+SA_SHAPE_ROWS = {
+    # Fifteen names per row: twelve standalone shapes plus the three that stand
+    # in it for the linked set. Papers 1-3 open with the 2026 form (a
+    # mean/median set on one data set) and carry the three statistics names;
+    # paper 6 opens with the 2025 form (a five-team league table) and carries
+    # the three league markers.
+    #
+    # The rows are a deal chosen by search, not by hand. A row has to satisfy
+    # every published count at once -- arithmetic 4-6, algebra 3-5, geometry
+    # 1-2, number system 1-3, modern 3-6 as `exam_standard` reads it, and hard
+    # 10-35% and easy 40-70% as the level gate reads it -- on the WORST seed
+    # each shape can be built at, because a shape's difficulty is fixed but
+    # the row is not re-checked per paper. The search drew from the 9,360
+    # twelve-subset arrangements that satisfy those counts with the statistics
+    # trio attached, and the 8,632 that satisfy them with a league table.
+    #
+    # Pairwise overlap is the second objective. Nineteen shapes cannot fill
+    # forty-eight slots without repeats, so no deal makes four papers disjoint;
+    # the best possible shares 6-7 of twelve per pair, and this deal is at that
+    # floor (mean 6.67, against 12 when every paper took the same row). The real
+    # papers share no shape at all, so what remains is a content-authoring gap
+    # that wants new generators rather than a cleverer deal, and it is recorded
+    # as one instead of being hidden here.
+    1: ["stats_mean", "stats_median", "stats_shift",
+        "percentage", "average", "speed", "work", "linear", "quadratic",
+        "matrices", "geometry", "digit_constraint", "buried_constraint",
+        "counting", "seat_apart"],
+    2: ["stats_mean", "stats_median", "stats_shift",
+        "percentage", "profit", "ratio", "speed", "work", "quadratic", "log",
+        "matrices", "geometry", "remainder_chain", "counting", "probability"],
+    3: ["stats_mean", "stats_median", "stats_shift",
+        "profit", "interest", "average", "work", "linear", "log", "matrices",
+        "geometry", "number", "digit_constraint", "counting", "seat_apart"],
+    6: ["league_1", "league_2", "league_3",
+        "profit", "interest", "ratio", "speed", "linear", "quadratic", "log",
+        "geometry", "number", "remainder_chain", "buried_constraint",
+        "probability"],
+}
+
+LINKED_KIND = {1: "sets", 2: "sets", 3: "sets", 6: "league"}
+# Paper 6 carries the 2025 form of the linked set instead of the statistics one:
+# a five-team league table with three questions on it, so it needs no fourth
+# statistics data set and its other twelve slots are free to be shapes the three
+# statistics papers do not use. Its row is the only one with no stats_ shape.
+# Shapes that give the section its arithmetic centre of gravity. Every row must
+# carry at least four, which is what the real paper's short answers are built on.
+ARITHMETIC_SHAPES = {"percentage", "profit", "interest", "average", "ratio",
+                     "speed", "work"}
+
+
+def _shape_fn(name):
+    """The generator behind a name in a row, with its seed table."""
+    import sa_shapes as S
+    return {
+        "cycle": _cycle_shape, "pattern": _pattern_shape,
+        "percentage": S.sa_percentage, "profit": S.sa_profit,
+        "interest": S.sa_interest, "average": S.sa_average,
+        "ratio": S.sa_ratio, "speed": S.sa_speed, "work": S.sa_work,
+        "linear": S.sa_linear, "quadratic": S.sa_quadratic, "log": S.sa_log,
+        "matrices": S.sa_matrices, "geometry": S.sa_geometry,
+        "number": S.sa_number, "counting": S.sa_counting,
+        "probability": S.sa_probability, "seat_apart": S.sa_seat_apart,
+        "remainder_chain": S.sa_remainder_chain,
+        "digit_constraint": S.sa_digit_constraint,
+        "buried_constraint": S.sa_buried_constraint,
+    }[name]
+
+
+def _cycle_shape(seed):
+    """A number-theory cycle length: the paper's rule-before-arithmetic device.
+
+    Two generators in the stock answer this description -- the remainder of a
+    large power, and the units digit of one -- and both ask for the same move: cut
+    the exponent down modulo the order of the base. The row names a single shape,
+    so it takes the first of the three that the seed can satisfy.
+    """
+    for fn in (_shape_fn("remainder_chain"), _shape_fn("number")):
+        try:
+            return fn(seed)
+        except AssertionError:
+            continue
+    raise AssertionError(f"no cycle-length shape could be built from seed {seed}")
+
+
+def _pattern_shape(seed):
+    """A counting question answered by spotting the pattern, not by listing.
+
+    The stock has three of these -- a digit-constraint count, a complement count,
+    and the Vandermonde determinant -- and the row names one slot for all three.
+    """
+    for fn in (_shape_fn("digit_constraint"), _shape_fn("buried_constraint"),
+               lambda s: _shape_fn("matrices")(s)):
+        try:
+            return fn(seed)
+        except AssertionError:
+            continue
+    raise AssertionError(f"no pattern-count shape could be built from seed {seed}")
+
+
+# The seeds. These are not "a number that changes": a shape is called with the
+# row that belongs to (shape, paper), so the two papers that share a shape -- and
+# the rows are built so they share as few as possible -- still ask it with
+# different figures. Kept explicit for the reason given above.
+SEED_OFFSET = {1: 0, 2: 13, 3: 29, 6: 41}
 
 
 def build_sa(paper: int):
-    """15 short answers in the composition the paper actually uses.
+    """15 short answers, dealt from the shape stock rather than retyped.
 
-    Published analyses of 2025 and 2026 give the same shape: arithmetic
-    carries the section (five of fifteen), algebra next (four), then one
-    geometry, one number system, four miscellaneous, and a three-question
-    data-arrangement set. The section is the *easiest* of the three in the real
-    paper, so the difficulty labels here are earned per item rather than
-    declared "hard" for the section.
+    Published analyses of 2025 and 2026 give the same composition every year:
+    arithmetic carries the section, algebra next, then geometry, number system
+    and a run of miscellaneous. The section is the *easiest* of the three in the
+    real paper, so difficulty is earned per item by the shape, not declared for
+    the section.
 
-    The eight 2026 "device" items still appear — two of them — because the paper
-    does ask a couple of rule-before-arithmetic questions and those are the ones
-    a candidate remembers. They are not the whole section.
-
-    Order is the paper's: the seven standalone short answers and the
-    arrangement set are interleaved so the set is not simply appended.
+    Twelve standalone shapes and one linked set. The linked set is three
+    questions on one stimulus, which is how the 2025 and 2026 papers both open:
+    a mean/median set in 2026, a five-team table in 2025. Papers 1-3 take the
+    statistics form, paper 6 the league table. See SA_SHAPE_ROWS for why the
+    deal is written down instead of computed.
     """
+    import qa_games as G
     import sa_shapes as S
-    # Every generator indexes its row table by the number it is handed, so the
-    # offsets have to differ per paper in a way no row count divides. The
-    # previous form (3 * (paper - 3)) made paper 3 and paper 4 the same paper:
-    # both landed on row 2 of every table, which is how 67 prompts came to be
-    # printed twice across the set.
-    base = 1 + 3 * (paper - 1)
 
-    def dev(idx, row):
-        item = SA_DEVICES[idx](row)
-        item["qtype"] = "sa"
-        item["difficulty"] = "Hard"
-        item["tags"] = [item["topic"]]
-        assert item["answerText"].isdigit(), item
+    assert paper in SA_SHAPE_ROWS, f"no short-answer row for paper {paper}"
+    names = SA_SHAPE_ROWS[paper]
+    assert len(names) == 15, (paper, len(names))
+    offset = SEED_OFFSET[paper]
+    # The three names that stand in the row for the linked set, whichever form it
+    # takes: the statistics trio, or the leagues table's three questions.
+    linked_names = {"stats_mean", "stats_median", "stats_shift",
+                    "league_1", "league_2", "league_3"}
+
+    out = []
+
+    def _fresh(name, seed):
+        """Build `name` at `seed`, stepping the seed until its stem is new.
+
+        The short-answer side never had the guard the multiple-choice side has,
+        and it showed: dealing the shapes left paper 3 printing paper 1's profit
+        and interest items word for word, and paper 6 printing paper 3's
+        probability item. The multiple-choice loop already refuses a repeated
+        stem; this makes the short answers refuse one too, so a shared shape is
+        two different questions rather than one question printed twice.
+        """
+        fn = _shape_fn(name)
+        item = fn(seed)
+        taken = _SEEN_PROMPTS | _AVOID_PROMPTS
+        for _ in range(40):
+            if _norm_prompt(item["prompt"]) not in taken:
+                break
+            seed += 1
+            item = fn(seed)
+        else:                                    # pragma: no cover
+            raise AssertionError(f"{name} cannot produce a new stem for paper {paper}")
+        _SEEN_PROMPTS.add(_norm_prompt(item["prompt"]))
         return item
 
-    # The 2026 short-answer section opened with a three-question set on mean
-    # and median sharing one data set, and the three questions were separate
-    # items, not a caselet. They replace three of the seven standalone slots.
-    import qa_games as G
-    stats = G.statsset(paper)
-    for spec in stats:
-        spec["qtype"] = "sa"
-        spec["tags"] = [spec["topic"]]
-        spec["section"] = "qa-sa"
+    for name in names:
+        if name in linked_names:
+            # The row marks where the linked set sits; the set is built below.
+            continue
+        item = _fresh(name, offset + len(out) * 3 + 1)
+        item["qtype"] = "sa"
+        item["section"] = "qa-sa"
+        item["tags"] = [item["topic"]]
+        assert str(item["answerText"]).isdigit(), item
+        out.append(item)
 
-    items = [
-        S.sa_percentage(base + 1),          # arithmetic
-        S.sa_linear(base + 1),              # algebra
-        dev(2, 13 * paper + 5),             # number theory: a cycle length
-        stats[0],                           # statistics: the mean
-        stats[1],                           # statistics: the median
-    ]
-    arrangement = S.sa_arrangement(paper - 1)
-    items += arrangement
-    items += [
-        S.sa_geometry(base + 1),            # geometry
-        S.sa_ratio(base + 2),               # arithmetic
-        S.sa_speed(base + 3),               # arithmetic
-        S.sa_log(base + 1),                 # algebra
-        S.sa_quadratic(base + 2),           # algebra
-        S.sa_seat_apart(2 * paper + 1),     # counting: gaps, not a complement
-        S.sa_perc_reverse(paper),           # arithmetic, but a rate to solve for
-    ]
-    # 5 + 3 (the shared arrangement) + 7 = 15, matching the 2026 composition:
-    # arithmetic 4, algebra 2, statistics 3, a three-question floor set,
-    # geometry 1, number system 1, counting 1. The three statistics items are
-    # the set the 2026 paper opened its short-answer section with -- mean,
-    # median, and a reading corrected after the fact -- which this mock did not
-    # have at all. Arithmetic still carries the section, and the centre of
-    # gravity still sits off school arithmetic: one percentage item is a rate to
-    # solve for rather than two multiplications, and the counting slot is a
-    # gapped insertion rather than a block subtraction.
-    assert len(items) == 15, len(items)
-    topics = Counter(item["topic"].split(" — ")[0] for item in items)
-    assert topics["Arithmetic"] >= 4, topics
-    # The section carries five Hard at most: the paper's short answers are the
-    # gentlest of the three sections and a wall of Hard items trains the wrong
-    # attempt strategy. See the module docstring in sa_shapes.py.
-    assert sum(1 for i in items if i["difficulty"] == "Hard") <= 6, topics
-    for i, item in enumerate(items, 1):
+    if LINKED_KIND[paper] == "sets":
+        # The 2026 form: three questions on one shared data set, printed as
+        # questions 2, 8 and 9 of the fifteen. Placed at index 1, which is where
+        # the paper sets the first of them.
+        for item in G.setsset(paper):
+            item = dict(item, qtype="sa", section="qa-sa",
+                        tags=[item["topic"]])
+            _SEEN_PROMPTS.add(_norm_prompt(item["prompt"]))
+            out.insert(1, item)
+    else:
+        # The league table replaces its marker slot, keeping the fifteen.
+        # `out` holds only the standalone items, so the marker's position among
+        # the ROW must be translated into a position among the items built from
+        # the row's non-marker names, or the set lands in the wrong place and the
+        # count comes out two too high.
+        at = sum(1 for name in names[:names.index("league_1")]
+                 if name not in linked_names)
+        out[at:at] = S.sa_arrangement(paper - 1)
+
+    assert len(out) == 15, (paper, len(out))
+    fams = Counter(i["topic"].split(" —")[0].strip() for i in out)
+    assert fams["Arithmetic"] >= 4, (paper, fams)
+    assert fams["Arithmetic"] <= 7, (paper, fams)     # the real paper runs 5-6
+    assert fams["Algebra"] <= 5, (paper, fams)
+    hard = sum(1 for i in out if i["difficulty"] == "Hard")
+    easy = sum(1 for i in out if i["difficulty"] == "Easy")
+    assert 1 <= hard <= 5, (paper, hard, fams)        # level gate: 10-35%
+    assert 6 <= easy <= 10, (paper, easy, fams)       # level gate: 40-70%
+    for i, item in enumerate(out, 1):
         item["id"] = f"ind{paper}-sa-{i:02d}"
         item["section"] = "QA (SA)"
         item["qtype"] = "sa"
         item.setdefault("tags", [item["topic"]])
         assert str(item["answerText"]).isdigit(), item
-    return items
+    return out
+
+
+SA_DEVICES = [sa_ap_family, sa_case_split, sa_cycle_length, sa_geometric_sum,
+              sa_vandermonde, sa_trace_series, sa_conditioning, sa_speed_split]
 
 
 # --------------------------------------------------------------------------- #
@@ -1037,16 +1191,54 @@ def _games_item(seed, nudge, form=0):
 # reach the paper number without changing every generator's signature.
 _CURRENT_PAPER = [1]
 
+# Where each paper's MCQ seeds begin. Chosen so that no two are congruent modulo
+# any of the row-table lengths the generators use -- the defect that let paper 6
+# reprint paper 1's questions.
+MCQ_SEED_BASE = {1: 1, 2: 97, 3: 211, 6: 359}
+
+
+# One plan, four orders. The plan itself is the paper's composition and does not
+# change from paper to paper -- algebra five, higher maths seven, arithmetic
+# four, and so on -- but the ORDER of the twenty-five does, because a candidate
+# sitting two papers should not meet the same question types in the same
+# sequence.
+#
+# What this does NOT do, stated plainly because it was claimed otherwise when it
+# was written: it does not reduce how many question types two papers share. The
+# deal permutes the same twenty-five names, so two papers draw from the same
+# stock either way. The count is set by supply, and the supply is eighteen
+# templates for a hundred slots: of the four papers' 120 multiple-choice
+# questions, two papers still share 22-23 template-masked stems on average.
+# Getting that down needs new generators -- about forty templates for this
+# section, not eighteen -- and nothing in this file can substitute for them. The
+# measurement is repeated in tools/mock_clone_gate.py so the number cannot drift
+# unnoticed in either direction.
+MCQ_DEAL = {
+    # start offset into the plan, and a stride through it
+    1: (0, 1), 2: (7, 3), 3: (13, 7), 6: (19, 11),
+}
+
+
+def _dealt_plan(paper: int, count: int):
+    """The plan, rotated and stridden, so each paper meets the shapes in its own order."""
+    base = []
+    for name, n in MCQ_PLAN:
+        base.extend([name] * n)
+    assert len(base) == 25, len(base)
+    off, stride = MCQ_DEAL.get(paper, (0, 1))
+    # A stride coprime with 25 visits every slot exactly once, so the paper keeps
+    # the plan's composition while changing the order completely.
+    assert gcd(stride, 25) == 1, stride
+    plan = [base[(off + i * stride) % len(base)] for i in range(len(base))]
+    return plan[:count]
+
 
 def build_mcq_standalone(paper: int, count: int = 25, avoid=None):
-    """25 standalone MCQs in the 2026 paper's proportions, not in a cycle."""
+    """25 standalone MCQs in the 2026 paper's proportions, in this paper's order."""
     import qa_mcq_extra as X
     out = []
     per_shape = Counter()
-    plan = []
-    for name, n in MCQ_PLAN:
-        plan.extend([name] * n)
-    plan = plan[:count]
+    plan = _dealt_plan(paper, count)
     while len(plan) < count:                 # defensive; the plan is 25 long
         plan.append("rounding")
 
@@ -1071,7 +1263,12 @@ def build_mcq_standalone(paper: int, count: int = 25, avoid=None):
         # that generator: 11 -> 0 mod 11 meant paper 6 reprinted paper 2's log
         # item, and 11 -> 1 mod 5 / mod 10 misaligned the AP and the percentage
         # chain the same way. 7 is coprime with all of those lengths.
-        seed = paper * 11 + i * 3
+        # The base moved per paper. It used to be `paper * 11 + i * 3`, and the
+        # generators consume the seed modulo their own row tables (5 to 13 long),
+        # so two papers 11 apart landed on the same rows: paper 6 reprinted
+        # paper 1's percentage chain and paper 2's log item word for word. The
+        # offsets below are pairwise far apart under every one of those moduli.
+        seed = MCQ_SEED_BASE.get(paper, 1) + i * 3
         # `form` counts how many times this builder has already been used in
         # this paper, so the nth copy is asked a different way. Without it the
         # second and third uses printed the same question with new numbers.

@@ -60,7 +60,7 @@ Do not build it as the hardest part of the paper.
 | --- | --- | --- |
 | Reading comprehension | 12 | Two passages of six, ~500-word non-fiction argument with thesis + concession |
 | Vocabulary & idiom | 7 | In context, near-miss sets (gregarious / garrulous / egregious) |
-| Error correction | 5 | (a)–(d) plus (e) No error; "no error" genuinely correct ~2 in 5 |
+| Error correction | 5 | A faulty sentence with four rewritten alternatives and no "No error" option: seven of the eight papers 2019–2026 do it this way (2019 6/6, 2023 5/5, 2024 5/5, 2025 5/5, 2026 5/5). Only the 2021 paper printed part labels with "(e) No error". |
 | Paragraph completion | 4 | The sentence after the blank decides it |
 | Sentence completion | 6 | Prints as "Sentence completion", two or three blanks linked by a colon or "far from X, Y" — check the relation before the fit. The real 2019–2026 papers label every
   blanked sentence this way; there is no "multi-blank" topic in the source papers. |
