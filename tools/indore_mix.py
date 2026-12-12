@@ -630,12 +630,119 @@ def select(data=None):
         picks = _pick(pool[fam], quotas[fam])
         for n, items in _assign(picks, plan).items():
             chosen[n].extend(items)
+    # Every paper is then held to the real papers' own difficulty, not just the
+    # pooled figure. The pooled check could not see this: five of the six papers
+    # used to sit at or below the real hard share while the sixth carried the
+    # average over the line, which is the same failure the round-robin dealing
+    # above was rewritten to fix. Measured on the five Indore papers from 2022
+    # on, with the data caselet dropped because its numbers live in a drawn
+    # table that `rigor()` cannot read.
+    _balance_papers(chosen, data)
     for n, items in chosen.items():
         assert len(items) == PAPER_SIZE, f"paper {n}: {len(items)} items"
     ids = [c["id"] for items in chosen.values() for c in items]
     assert len(set(ids)) == len(ids), "the same item was chosen twice"
     return chosen, tg
 
+
+
+def _real_reference(data):
+    """The real papers' own median rigor and hard share, pooled over the window.
+
+    This is deliberately the *pooled* figure rather than the mean of per-paper
+    figures: the window's five papers run 6.0 to 8.0 in median, so a mean of
+    medians would be a statistic no real paper actually is. Sectionals are held
+    to the pooled reference, which is the same one `tools/indore_pyq_analysis.py`
+    prints.
+    """
+    bank = data["bank"]
+    ids = [q for q in _target_ids(data)
+           if "data" not in str(bank[q].get("topic") or "").lower()]
+    rig = [RS.rigor(bank[q], "qa") for q in ids]
+    hard = sum(1 for r in rig if r >= 10)
+    return statistics.median(rig), hard / len(rig)
+
+
+def _is_caselet(c):
+    """True for a data-caselet item.
+
+    Dropped from every difficulty measurement on both sides. Its numbers live in
+    a drawn table that `rigor()` cannot read, so keeping it in scores a table as
+    though it were a paragraph -- and it held papers that carry one below the
+    real standard for a reason that is about storage, not difficulty. This is
+    the same exclusion `tools/indore_rigor_gate.py` and
+    `tools/indore_pyq_analysis.py` make, so the builder and the gates measure
+    the same thing.
+    """
+    # The *published* topic, not the source one. Modern-maths candidates are
+    # shelved under a family label and only become "Data Interpretation" when
+    # `_bank_item` resolves them, so reading the source topic classified two
+    # data items as ordinary and counted them as hard here while the gate --
+    # which reads the published topic -- correctly dropped them. The builder and
+    # the gate have to agree on which items are in the comparison or the builder
+    # optimises against a number nobody else can see.
+    topic = str(c.get("topic") or c["item"].get("topic") or "")
+    return "data" in topic.lower()
+
+
+def _hard_target(ref_hard):
+    """How many hard items a paper of PAPER_SIZE needs to reach the real share.
+
+    Rounded up: at 30 items a share of 21% is 6.3 items, and rounding down would
+    put the paper under the figure it is meant to meet.
+    """
+    return math.ceil(ref_hard * PAPER_SIZE - 1e-9)
+
+
+def _paper_stats(items):
+    r = [c["r"] for c in items if not _is_caselet(c)]
+    return statistics.median(r), sum(1 for x in r if x >= 10), len(r)
+
+
+def _balance_papers(chosen, data):
+    """Raise each papers' hard count to the real share, within its family quotas.
+
+    A swap is only made between two items of the *same family*, so the measured
+    subject mix -- which is what the pooled gate checks -- cannot move while this
+    runs. The candidate must also be unused, so no item appears twice.
+
+    If the supply runs out the papers are left short: this function never
+    invents an item, and the caller's assertion reports the shortfall rather
+    than hiding it.
+    """
+    ref_rig, ref_hard = _real_reference(data)
+    pool = _pool(data)
+    # Keyed on the item's own id, which is what the duplicate assertion below
+    # checks. Keying on object identity let the same item in twice.
+    held = {c["id"] for items in chosen.values() for c in items}
+    need_hard = {}
+    for n, items in chosen.items():
+        need_hard[n] = max(0, _hard_target(ref_hard) - _paper_stats(items)[1])
+    for n in sorted(need_hard, key=lambda k: -need_hard[k]):
+        # Loop until the paper is at the target or nothing can move. The first
+        # version ran the swap loop exactly `need_hard` times but broke out of the
+        # inner pass after one successful swap, so a paper needing three raised
+        # items got one -- and the shortfall then looked like a supply problem
+        # when the pool had a hundred spare hard items in Arithmetic alone.
+        guard = 0
+        while _paper_stats(chosen[n])[1] < _hard_target(ref_hard) and guard < 40:
+            guard += 1
+            items = chosen[n]
+            soft = sorted((c for c in items if c["r"] < 10 and not _is_caselet(c)),
+                          key=lambda c: c["r"])
+            moved = False
+            for weak in soft:
+                repl = next((c for c in pool[weak["fam"]]
+                             if c["r"] >= 10 and c["id"] not in held), None)
+                if repl is None:
+                    continue
+                items[items.index(weak)] = repl
+                held.discard(weak["id"])
+                held.add(repl["id"])
+                moved = True
+                break
+            if not moved:
+                break
 
 # --------------------------------------------------------------------------- #
 # Assembly: the six papers in the bank's own shape

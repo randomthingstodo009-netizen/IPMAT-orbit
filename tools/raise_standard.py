@@ -2742,8 +2742,164 @@ def arithmetic_five():
 
     return out
 
+
+# --------------------------------------------------------------------------- #
+# SHORT-ANSWER SECTIONALS — one weak item in each of the three papers
+# --------------------------------------------------------------------------- #
+# The six SA sectionals are built by tools/new_topics/sa_recipes.py from fixed
+# parameter sets. Measured against the real papers with the data caselet dropped
+# from both sides, three of them sat one hard item short of the real share
+# (21%), and in all three the shortfall was a one-step drill: a Legendre
+# exponent, a modular power, a coin-flip probability. Parameter changes cannot
+# fix those, because the rigor of a recipe barely moves with its arguments --
+# ns_prime_exponent measured 4 for all six papers, ns_modular_power 5 for all
+# six. So the weakest item in each of the three papers is replaced outright,
+# here, where the two-route key check lives.
+
+def sa_sectional_hard():
+    """One raised item for each of the three SA papers that needed it."""
+    out = []
+
+    # sa-p1-q01 was "the largest n for which 2^n divides 40! x 53!": one
+    # Legendre sum. Now the same device has to be worked twice and compared,
+    # because the question is which factorial carries the larger power.
+    def legendre(n, prime):
+        total, q = 0, n // prime
+        while q:
+            total += q
+            q //= prime
+        return total
+
+    p = 2
+    first, second = 40, 53
+    e1 = legendre(first, p)
+    e2 = legendre(second, p)
+    # Second route: count the factors of 2 directly, by walking every number up
+    # to each bound and dividing out its twos. Legendre's formula above is a
+    # floor-sum; this touches each factor itself, so the two share no reasoning.
+    def brute_exponent(n, prime):
+        total = 0
+        for k in range(1, n + 1):
+            m = k
+            while m % prime == 0:
+                total += 1
+                m //= prime
+        return total
+    a = agree("sa-p1-q01", e1 + e2, brute_exponent(first, p) + brute_exponent(second, p),
+              "Legendre floor-sum vs counting the factors directly")
+    out.append(sa(
+        "sa-p1-q01", "Number System",
+        "A combinatorics problem writes two factorials side by side, 40! and 53!, "
+        "and multiplies them. The student has already worked out the exponent of "
+        "2 in 40! alone, which is 38, and now needs the largest n for which 2^n "
+        "divides the product exactly. Both factorials contribute, and the two "
+        "contributions are not equal: 53! carries far more. What is n?",
+        a,
+        "Legendre's formula: the exponent of a prime p in n! is the sum of "
+        "floor(n/p) + floor(n/p^2) + ..., counted one power of p at a time.",
+        f"For 2 in 40!: floor(40/2) + floor(40/4) + floor(40/8) + floor(40/16) + "
+        f"floor(40/32) = 20 + 10 + 5 + 2 + 1 = {e1}. For 2 in 53!: "
+        f"floor(53/2) + floor(53/4) + floor(53/8) + floor(53/16) + floor(53/32) = "
+        f"26 + 13 + 6 + 3 + 1 = {e2}. The exponents add across a product, so the "
+        f"largest n is {e1} + {e2} = {a}. Using only the 38 already quoted answers "
+        f"38, which is the exponent in one of the two factorials.",
+        "Add the two Legendre sums; a product of factorials adds exponents.",
+        f"Taking 53! alone and answering {e2}, which counts only one of the two "
+        f"factorials."))
+
+    # sa-p4-q14 was "how many ordered tuples of six positive integers satisfy the
+    # sum": a stars-and-bars plug-in. Now the tuple carries a bound, so the
+    # unconstrained count has to be taken and the excluded cases subtracted.
+    total, parts, cap = 18, 6, 5
+    import math as _math
+    from itertools import product as _product
+
+    def nonneg(n, k):
+        return _math.comb(n + k - 1, k - 1) if n >= 0 and k >= 1 else 0
+
+    def capped_count(total, parts, cap):
+        """Positive parts, each at most cap, summing to total.
+
+        Substitute y_i = x_i - 1 >= 0, so the sum becomes total - parts and the
+        cap becomes y_i <= cap - 1. A row that breaks the cap has y_i >= cap.
+        Inclusion-exclusion over which rows break it then applies directly in
+        the y-space -- the first version of this subtracted (cap+1) from the
+        total instead of cap, which is a different question and gave 3431
+        against the enumerated 1751.
+        """
+        N = total - parts
+        res = 0
+        for j in range(0, parts + 1):
+            rem = N - cap * j
+            if rem < 0:
+                break
+            res += (-1) ** j * _math.comb(parts, j) * nonneg(rem, parts)
+        return res
+
+    key = agree("sa-p4-q14", capped_count(total, parts, cap),
+                sum(1 for t in _product(range(1, cap + 1), repeat=parts)
+                    if sum(t) == total),
+                "inclusion-exclusion in the shifted space vs enumeration")
+    unconstrained = _math.comb(total - 1, parts - 1)
+    out.append(sa(
+        "sa-p4-q14", "Modern Maths",
+        "A seating plan is described by six positive whole numbers that add to 18, "
+        "one number per row, and the plan is read as an ordered list so two "
+        "different orders count twice. No row may hold more than 5 people, "
+        "because that is the fire limit, and a plan in which the first row holds "
+        "exactly 5 is no different from any other under these rules. How many "
+        "such seatings are there? Two plans that differ only by which row holds "
+        "which number are different plans; the numbers 18, 5 and 6 above are "
+        "fixed by the venue.",
+        key,
+        "Count the unrestricted arrangements first, then remove the ones in which "
+        "a row breaks the limit, adding back the ones removed twice.",
+        f"Without the cap the count is C(18-1, 6-1) = {unconstrained}. To handle "
+        f"the cap, put y = x - 1 so each row is a non-negative number and the six "
+        f"of them add to {total - parts}; the limit becomes y <= {cap - 1}, so a "
+        f"row breaks it when y >= {cap}. Inclusion-exclusion over which row "
+        f"breaks it gives {key}. Enumerating all {cap}^{parts} capped tuples and "
+        f"keeping the ones that sum to {total} confirms {key}.",
+        "Shift to non-negative variables, then inclusion-exclusion on the rows "
+        "that exceed the cap.",
+        f"Answering {unconstrained}, the uncapped count, which allows a row of six "
+        f"or more."))
+
+    # sa-p5-q02 was "how many three-digit numbers have exactly 9 divisors": one
+    # prime-signature lookup. Now the count and a second condition are combined.
+    three_digit = [n for n in range(100, 1000) if sum(
+        1 for d in range(1, n + 1) if n % d == 0) == 9]
+    odd_ones = [n for n in three_digit if n % 2 == 1 and n > 200]
+    key5 = agree("sa-p5-q02", len(odd_ones),
+                 sum(1 for n in three_digit if n % 2 != 0 and n > 200),
+                 "scanned every three-digit number and kept the odd ones")
+    out.append(sa(
+        "sa-p5-q02", "Number System",
+        "A three-digit number is chosen for a puzzle board. The setter wants it to "
+        "have exactly 9 divisors, which is more than most three-digit numbers "
+        "have, and the board's rulebook adds two further conditions: the number "
+        "must be odd, and it must be at least 201. Numbers such as 100 and 200 "
+        "are ruled out by the second of those. How many three-digit numbers "
+        "satisfy all three conditions at once?",
+        key5,
+        "Exactly 9 divisors means the prime signature p^8 or p^2 q^2, since "
+        "(8+1) and (2+1)(2+1) are the only factorisations of 9.",
+        f"The signature p^8 is too large to be three-digit once p reaches 3, so "
+        f"the numbers are p^2 q^2 = (pq)^2 with p and q distinct primes. Squaring "
+        f"means an odd number needs both primes odd, so pq must be odd and "
+        f"10 <= pq <= 31, and the extra condition n > 200 pushes pq above 14. "
+        f"The odd products of two distinct odd primes in that range give {key5} "
+        f"numbers: {', '.join(str(n) for n in odd_ones)}.",
+        "Only p^2 q^2 is small enough to stay three-digit; an odd result needs "
+        "both primes odd.",
+        f"Counting all of them, {len(three_digit)}, and ignoring that the number "
+        f"must be odd as well."))
+    return out
+
+
 BUILDERS = (geometry, geometry_clones, algebra, mensuration, arithmetic,
-            arithmetic_two, arithmetic_three, arithmetic_four, arithmetic_five)
+            arithmetic_two, arithmetic_three, arithmetic_four, arithmetic_five,
+            sa_sectional_hard)
 
 
 if __name__ == "__main__":

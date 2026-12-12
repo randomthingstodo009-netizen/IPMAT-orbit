@@ -678,24 +678,24 @@
         },
         {
           "id": "sec-qa-m1-q30",
-          "topic": "Modern Maths",
+          "topic": "Sets",
           "qtype": "mcq",
-          "prompt": "The value of ⁷C₀ + ⁷C₇ is:",
+          "prompt": "In a cohort of 120 students, 70 take mathematics, 55 take physics and 20 take neither. The timetable office must know how many take both subjects before it can decide whether to run the two courses in the same slot. How many take both?",
           "options": [
-            "1",
-            "7",
-            "14",
-            "2"
+            "15",
+            "25",
+            "5",
+            "45"
           ],
-          "answer": 3,
-          "explanation": "The two end terms of any row of binomial coefficients are both 1, so ⁷C₀ = 1 and ⁷C₇ = 1. Their sum is 1 + 1 = 2, and the answer is a count of two terms, not of one.",
+          "answer": 1,
+          "explanation": "Taking at least one subject leaves 120 − 20 = 100 students. Inclusion-exclusion says |M ∪ P| = |M| + |P| − |M ∩ P|, so 100 = 70 + 55 − both, giving both = 125 − 100 = 25.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
             "Modern Maths"
           ],
-          "shortcut": "The two end terms of any binomial row are always 1.",
-          "trap": "Answering 1 assumes the two ends are the same term; they are two terms that happen to be equal."
+          "shortcut": "Add the two sets, subtract the union, and the remainder is the overlap.",
+          "trap": "Answering 5 is 70 + 55 − 120 = 5, which uses the whole cohort and so charges the twenty students who take neither subject to the overlap. Answering 45 is 70 + 55 − 80, subtracting the wrong union, and 15 comes from subtracting the neither group from the overlap instead of from the cohort."
         }
       ]
     },
@@ -1772,24 +1772,24 @@
         },
         {
           "id": "sec-qa-m3-q16",
-          "topic": "Algebra",
+          "topic": "Algebra — Linear Equations",
           "qtype": "mcq",
-          "prompt": "If x² = 49, then x³ equals:",
+          "prompt": "A ferry's log shows 60 km downstream and 20 km upstream covered in 4 hours, and 30 km downstream with 50 km upstream in 6 hours on the same river. The harbour office needs the ferry's own speed, with the current taken out. What is its speed in still water, in km/h?",
           "options": [
-            "2401",
-            "343 only",
-            "343 or −343",
-            "49 or −49"
+            "30",
+            "20",
+            "10",
+            "40"
           ],
-          "answer": 2,
-          "explanation": "x² = 49 has two roots, x = 7 and x = −7. Cubing keeps the sign, so x³ is 7³ = 343 or (−7)³ = −343, and both belong in the answer.",
+          "answer": 1,
+          "explanation": "Key Concept: Substitute u = 1/D and v = 1/U to turn the distance equations into linear ones in the reciprocals.\nStep-by-Step Solution: 60u + 20v = 4 and 30u + 50v = 6. So D = 30 and U = 10, and still-water speed is (D + U)/2 = 20.\nShortcut: The current cancels in the average of the two speeds over ground.\nExam Trap: Downstream speed is boat plus current and is offered because it is the larger, easier number.",
           "section": "QA",
-          "difficulty": "exam-plus",
+          "difficulty": "IIM Indore focus · Advanced",
           "tags": [
             "Algebra"
           ],
-          "shortcut": "Square roots come in pairs; cube each root separately to get both answers.",
-          "trap": "Answering 343 only takes the positive root and forgets that squaring hid the sign."
+          "shortcut": "The current cancels in the average of the two speeds over ground.",
+          "trap": "Downstream speed is boat plus current and is offered because it is the larger, easier number."
         },
         {
           "id": "sec-qa-m3-q17",
@@ -3025,22 +3025,22 @@
           "id": "sec-qa-m5-q07",
           "topic": "Number System",
           "qtype": "mcq",
-          "prompt": "The number of factors of 2⁵ × 3² is:",
+          "prompt": "If |A| = 60, |B| = 50, |C| = 40, |A ∩ B| = 20, |B ∩ C| = 15, |A ∩ C| = 10 and |A ∩ B ∩ C| = 5, what is |A ∪ B ∪ C|?",
           "options": [
-            "12",
-            "10",
-            "18",
-            "7"
+            "100",
+            "110",
+            "115",
+            "105"
           ],
-          "answer": 2,
-          "explanation": "For a number written as a product of prime powers, the number of factors is each exponent plus one, multiplied together. Here (5 + 1)(2 + 1) = 6 × 3 = 18, and the factors run from 1 and 2 up to the number itself.",
+          "answer": 1,
+          "explanation": "Key Concept: Three-set inclusion–exclusion: add singles, subtract pairs, add the triple.\nStep-by-Step Solution: 60 + 50 + 40 = 150. Subtract 20 + 15 + 10 = 45, giving 105. Add back the triple 5, giving 110.\nShortcut: 150 − 45 + 5 = 110; the triple is subtracted three times and must be restored once.\nExam Trap: 105 forgets to add the triple back. 100 subtracts it a further time.",
           "section": "QA",
-          "difficulty": "exam-plus",
+          "difficulty": "IIM Indore focus · Advanced",
           "tags": [
             "Number System"
           ],
-          "shortcut": "The exponent-plus-one rule handles any prime factorisation in one line.",
-          "trap": "Answering 7 adds the exponents, or 10 adds one only to the first — both count the wrong thing."
+          "shortcut": "150 − 45 + 5 = 110; the triple is subtracted three times and must be restored once.",
+          "trap": "105 forgets to add the triple back. 100 subtracts it a further time."
         },
         {
           "id": "sec-qa-m5-q08",
@@ -3885,24 +3885,24 @@
         },
         {
           "id": "sec-qa-m6-q15",
-          "topic": "Algebra",
+          "topic": "Algebra — Linear Equations",
           "qtype": "mcq",
-          "prompt": "If x² = 4, then x³ can be:",
+          "prompt": "A control panel sets a gain k in the rules kx + 3y = 5 and 2x + (k + 1)y = 8. At two settings of that gain the pair stops pinning down a single operating point, and the technician must quote the two settings as one figure. What is their sum?",
           "options": [
-            "8 or −8",
-            "8 only",
-            "4 or −4",
-            "16"
+            "-1",
+            "1",
+            "6",
+            "-6"
           ],
           "answer": 0,
-          "explanation": "x² = 4 has two roots, x = 2 and x = −2, because squaring removes the sign. Cubing keeps whatever sign it is given, so x³ is 2³ = 8 or (−2)³ = −8.",
+          "explanation": "Key Concept: Uniqueness fails exactly when the determinant vanishes; that gives a quadratic in k.\nStep-by-Step Solution: The determinant is k(k + 1) - 6 = 0, that is k^2 + 1k - 6 = 0. The sum of its roots is -1.\nShortcut: The sum of the roots is minus the coefficient of k; the constant never needs factoring.\nExam Trap: Reporting 6 gives the product of the roots, not their sum.",
           "section": "QA",
-          "difficulty": "exam-plus",
+          "difficulty": "IIM Indore focus · Advanced",
           "tags": [
             "Algebra"
           ],
-          "shortcut": "A squared equation has two roots. Cube each one separately.",
-          "trap": "Answering 8 only takes the positive root; squaring hides the sign, and cubing does not restore it."
+          "shortcut": "The sum of the roots is minus the coefficient of k; the constant never needs factoring.",
+          "trap": "Reporting 6 gives the product of the roots, not their sum."
         },
         {
           "id": "sec-qa-m6-q16",
@@ -4179,45 +4179,45 @@
         },
         {
           "id": "sec-qa-m6-q29",
-          "topic": "Modern Maths",
+          "topic": "Probability",
           "qtype": "mcq",
-          "prompt": "The number of subsets of a set with 6 elements is:",
+          "prompt": "A batch of fourteen batteries is split by factory and by whether it passed a final test. Factory A supplied 5 batteries, of which 2 failed; factory B supplied 9, of which 4 failed. One battery is picked at random from the batch and found to have failed. What is the probability that it came from factory B?",
           "options": [
-            "64",
-            "32",
-            "12",
-            "36"
+            "4/6",
+            "2/6",
+            "4/9",
+            "5/9"
           ],
           "answer": 0,
-          "explanation": "Each element is either in or out, so there are 2⁶ = 64 subsets.",
+          "explanation": "The failure has already happened, so the question is among failures only. There are 2 + 4 = 6 failed batteries in the batch, and 4 of them came from B. The conditional probability is 4/6.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
             "Modern Maths"
           ],
-          "shortcut": "Subsets double with each new element: 2ⁿ.",
-          "trap": "Answering 32 uses 2⁵, i.e. it forgets one element — or forgets the empty set."
+          "shortcut": "Restrict the sample space to the given condition — the row that failed — then read the ratio inside that row.",
+          "trap": "Answering 4/9 conditions on the factory instead of on the failure, which answers a different question — that is the chance a B battery failed, the arrow pointing the other way, and conditioning is not symmetric. Answering 5/9 conditions on the batteries that passed instead of the ones that failed."
         },
         {
           "id": "sec-qa-m6-q30",
-          "topic": "Modern Maths",
+          "topic": "Data Interpretation",
           "qtype": "mcq",
-          "prompt": "If two dice are thrown together, the probability of getting a doublet is:",
+          "prompt": "A business school's placement record over five years. Applicants are the students who sat for placements; a student counted as placed has accepted an offer by the close of the season. The average package is the mean across the students placed, in rupees lakh.\n\nYear | Applicants | Placed | Average package (Rs lakh)\n2020 | 420 | 311 | 5.2\n2021 | 460 | 359 | 6.8\n2022 | 500 | 410 | 9.4\n2023 | 620 | 465 | 9.6\n2024 | 700 | 505 | 12.4\nThe school stood up a second recruiter-relations team in 2022, and its applicant pool has grown in every year but one.\n\nTake the average package across all students placed over the five years. Compared with the plain mean of the five annual figures, is it higher or lower, and by how much to two decimal places?",
           "options": [
-            "1/36",
-            "1/12",
-            "1/3",
-            "1/6"
+            "₹0.21 lakh higher",
+            "₹7.61 lakh higher",
+            "₹0.41 lakh higher",
+            "₹0.41 lakh lower"
           ],
-          "answer": 3,
-          "explanation": "A doublet is any of (1,1), (2,2) up to (6,6) — six outcomes out of 36, so 1/6.",
+          "answer": 2,
+          "explanation": "A pooled mean weights each year by how many students were placed that year: (311 × 5.2 + 359 × 6.8 + 410 × 9.4 + 465 × 9.6 + 505 × 12.4) ÷ 2050 = ₹9.0919 lakh. The plain mean gives every year the same weight: 43.4 ÷ 5 = ₹8.68 lakh. The pooled figure is higher by ₹0.4119 lakh because the later, better-paid years carry more students — 505 placed at ₹12.4 lakh against 311 at ₹5.2.",
           "section": "QA",
           "difficulty": "exam-plus",
           "tags": [
             "Modern Maths"
           ],
-          "shortcut": "Six favourable outcomes against 36 is the pattern for any 'both dice show the same' question.",
-          "trap": "Answering 1/36 counts only (6,6)-style single outcomes instead of all six doublets."
+          "shortcut": "Weight by students placed, not by years. A mean of means equals the true mean only when the groups are the same size, and here they are 311 against 482.",
+          "trap": "Answering 'lower' gets the size of the gap right and its direction wrong — the high-package years are also the crowded ones, so pooling pulls the mean up. Halving the gap is the midpoint-of-a-difference error. The last option adds the range of the column to the gap, which is what a candidate gets by trying to 'correct' a weighted mean with an unweighted range."
         }
       ]
     }
