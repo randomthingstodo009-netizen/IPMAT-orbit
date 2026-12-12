@@ -861,9 +861,15 @@ def multiple_choice():
             ("April", 1600, 40, 42),
             ("May", 1350, 90, 36),
             ("June", 1500, 75, 44)]
-    table = "\n".join(
-        f"{m}: {made} units made, {rej} rejected, cost Rs {c} per unit made"
-        for m, made, rej, c in rows)
+    # Printed as pipe rows, which is the form `tools/di_tables/extract.py` reads
+    # into a drawn `data-table` exhibit. The draft wrote each month as a prose
+    # sentence ("January: 1200 units made, 60 rejected, cost Rs 40 per unit
+    # made"); nothing could read that into columns, so the caselet reached the
+    # page as a paragraph and `figure_render_probe.js` refused it -- "no data
+    # caselet is shown without its table or chart". A candidate should be able
+    # to read across a row with a finger.
+    table = "\n".join(["Month | Units made | Rejected | Cost per unit made (Rs)"] +
+                      [f"{m} | {made} | {rej} | {c}" for m, made, rej, c in rows])
 
     def good(r):
         return r[1] - r[2]

@@ -223,15 +223,32 @@ def check(data):
     # ---- the caselet, re-derived from the table as printed ---------- #
     tail = [bank[q] for q in data["papers"] and
             next(p for p in data["papers"] if p["id"] == PAPER)["sections"][1]["questionIds"]][-5:]
-    passage = tail[0]["passage"]
-    rows = {}
-    for line in passage.splitlines():
-        m = re.match(r"(\w+): (\d+) units made, (\d+) rejected, cost Rs (\d+) "
-                     r"per unit made", line.strip())
-        if m:
-            rows[m.group(1)] = (int(m.group(2)), int(m.group(3)), int(m.group(4)))
-    if len(rows) != 6:
-        bad.append(f"caselet: parsed {len(rows)} rows out of the printed table")
+    # The table is drawn on the page as a `data-table` exhibit rather than left
+    # in the passage as text, so read it from the exhibit: the rows a candidate
+    # sees are the rows the keys are re-derived from.
+    def printed_table(item):
+        figs = item.get("figures")
+        figs = figs if isinstance(figs, list) else ([figs] if figs else [])
+        spec = next((f.get("spec") for f in figs
+                     if f and f.get("kind") == "data-table"), None)
+        if not spec:
+            return {}
+        cols = [str(c).strip() for c in spec.get("columns") or []]
+        if len(cols) < 4:
+            return {}
+        out = {}
+        for row in spec.get("rows") or []:
+            cells = [str(c).strip() for c in row]
+            try:
+                out[cells[0]] = (int(cells[1]), int(cells[2]), int(cells[3]))
+            except (ValueError, IndexError):
+                return {}
+        return out
+
+    rows = printed_table(tail[0])
+    if not rows:
+        bad.append("caselet: no data-table exhibit on the last five MCQ items, "
+                   "so the table is not on the page")
         return checked, bad
 
     passed = {m: made - rej for m, (made, rej, c) in rows.items()}

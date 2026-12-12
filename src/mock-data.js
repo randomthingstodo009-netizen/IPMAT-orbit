@@ -56667,8 +56667,61 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
-      "section": "QA"
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Month",
+            "Units made",
+            "Rejected",
+            "Cost per unit made (Rs)"
+          ],
+          "rows": [
+            [
+              "January",
+              "1200",
+              "60",
+              "40"
+            ],
+            [
+              "February",
+              "1450",
+              "50",
+              "38"
+            ],
+            [
+              "March",
+              "1100",
+              "100",
+              "45"
+            ],
+            [
+              "April",
+              "1600",
+              "40",
+              "42"
+            ],
+            [
+              "May",
+              "1350",
+              "90",
+              "36"
+            ],
+            [
+              "June",
+              "1500",
+              "75",
+              "44"
+            ]
+          ],
+          "alt": "A table of 6 rows over the columns: Month, Units made, Rejected, Cost per unit made (Rs). Every number in it is the one the question paper prints.",
+          "caption": "The table gives six months of output and cost for a small unit."
+        },
+        "caption": "The table gives six months of output and cost for a small unit."
+      }
     },
     "ind7-mcq-27": {
       "id": "ind7-mcq-27",
@@ -56689,8 +56742,61 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
-      "section": "QA"
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Month",
+            "Units made",
+            "Rejected",
+            "Cost per unit made (Rs)"
+          ],
+          "rows": [
+            [
+              "January",
+              "1200",
+              "60",
+              "40"
+            ],
+            [
+              "February",
+              "1450",
+              "50",
+              "38"
+            ],
+            [
+              "March",
+              "1100",
+              "100",
+              "45"
+            ],
+            [
+              "April",
+              "1600",
+              "40",
+              "42"
+            ],
+            [
+              "May",
+              "1350",
+              "90",
+              "36"
+            ],
+            [
+              "June",
+              "1500",
+              "75",
+              "44"
+            ]
+          ],
+          "alt": "A table of 6 rows over the columns: Month, Units made, Rejected, Cost per unit made (Rs). Every number in it is the one the question paper prints.",
+          "caption": "The table gives six months of output and cost for a small unit."
+        },
+        "caption": "The table gives six months of output and cost for a small unit."
+      }
     },
     "ind7-mcq-28": {
       "id": "ind7-mcq-28",
@@ -56711,8 +56817,61 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
-      "section": "QA"
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Month",
+            "Units made",
+            "Rejected",
+            "Cost per unit made (Rs)"
+          ],
+          "rows": [
+            [
+              "January",
+              "1200",
+              "60",
+              "40"
+            ],
+            [
+              "February",
+              "1450",
+              "50",
+              "38"
+            ],
+            [
+              "March",
+              "1100",
+              "100",
+              "45"
+            ],
+            [
+              "April",
+              "1600",
+              "40",
+              "42"
+            ],
+            [
+              "May",
+              "1350",
+              "90",
+              "36"
+            ],
+            [
+              "June",
+              "1500",
+              "75",
+              "44"
+            ]
+          ],
+          "alt": "A table of 6 rows over the columns: Month, Units made, Rejected, Cost per unit made (Rs). Every number in it is the one the question paper prints.",
+          "caption": "The table gives six months of output and cost for a small unit."
+        },
+        "caption": "The table gives six months of output and cost for a small unit."
+      }
     },
     "ind7-mcq-29": {
       "id": "ind7-mcq-29",
@@ -56733,8 +56892,61 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
-      "section": "QA"
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Month",
+            "Units made",
+            "Rejected",
+            "Cost per unit made (Rs)"
+          ],
+          "rows": [
+            [
+              "January",
+              "1200",
+              "60",
+              "40"
+            ],
+            [
+              "February",
+              "1450",
+              "50",
+              "38"
+            ],
+            [
+              "March",
+              "1100",
+              "100",
+              "45"
+            ],
+            [
+              "April",
+              "1600",
+              "40",
+              "42"
+            ],
+            [
+              "May",
+              "1350",
+              "90",
+              "36"
+            ],
+            [
+              "June",
+              "1500",
+              "75",
+              "44"
+            ]
+          ],
+          "alt": "A table of 6 rows over the columns: Month, Units made, Rejected, Cost per unit made (Rs). Every number in it is the one the question paper prints.",
+          "caption": "The table gives six months of output and cost for a small unit."
+        },
+        "caption": "The table gives six months of output and cost for a small unit."
+      }
     },
     "ind7-mcq-30": {
       "id": "ind7-mcq-30",
@@ -56755,8 +56967,61 @@ window.ORBIT_MOCK_DATA = {
       "tags": [
         "Data Interpretation"
       ],
-      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
-      "section": "QA"
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.",
+      "section": "QA",
+      "figures": {
+        "kind": "data-table",
+        "origin": "derived from the passage",
+        "spec": {
+          "columns": [
+            "Month",
+            "Units made",
+            "Rejected",
+            "Cost per unit made (Rs)"
+          ],
+          "rows": [
+            [
+              "January",
+              "1200",
+              "60",
+              "40"
+            ],
+            [
+              "February",
+              "1450",
+              "50",
+              "38"
+            ],
+            [
+              "March",
+              "1100",
+              "100",
+              "45"
+            ],
+            [
+              "April",
+              "1600",
+              "40",
+              "42"
+            ],
+            [
+              "May",
+              "1350",
+              "90",
+              "36"
+            ],
+            [
+              "June",
+              "1500",
+              "75",
+              "44"
+            ]
+          ],
+          "alt": "A table of 6 rows over the columns: Month, Units made, Rejected, Cost per unit made (Rs). Every number in it is the one the question paper prints.",
+          "caption": "The table gives six months of output and cost for a small unit."
+        },
+        "caption": "The table gives six months of output and cost for a small unit."
+      }
     },
     "ind7-sa-01": {
       "id": "ind7-sa-01",
