@@ -118,7 +118,36 @@ allocates each of the six across the measured rigor histogram and writes `tools/
 `tools/indore_modern.py` supplies the modern-maths items the old papers were short of; and a
 reproducibility gate in verify.yml fails if the committed payload stops matching the builder.
 
-## 6. What this does *not* establish
+## 6. The VARC section, year by year
+
+Counted with `varc_canon()`. A topic label that is not in `VARC_SUB` raises
+rather than folding into an unmapped bucket, because the first version of this
+measurement used the QA canon -- in which no verbal label exists -- and printed
+0% for every paper and every mock. Both sides of that comparison were zero, so
+it reported agreement.
+
+| Paper | VARC questions | Vocabulary | Reading | Jumbles | Grammar |
+|---|---|---|---|---|---|
+| indore-py-2019 | 40 | 45% | 10 | 3 | 0 |
+| indore-py-2020 | 30 | 57% | 5 | 3 | 0 |
+| indore-py-2021 | 30 | 60% | 4 | 3 | 0 |
+| indore-py-2022 | 45 | 47% | 11 | 5 | 0 |
+| indore-py-2023 | 45 | 40% | 12 | 5 | 1 |
+| indore-py-2024 | 45 | 44% | 11 | 5 | 0 |
+| indore-py-2025 | 45 | 13% | 12 | 5 | 0 |
+| indore-py-2026 | 45 | 16% | 12 | 5 | 0 |
+
+**The verbal section changed shape in 2025.** Through 2024 the papers put
+40-60% of VARC on vocabulary and idioms; from 2025 it is 13-16%, with the
+difference moved into paragraph completion, sentence completion and the
+conversation-analysis block. A mock built to the 2019-2024 weighting is not
+wrong for 2019-2024, but it is a rehearsal for a paper that is no longer set.
+`--check` gates this one-sidedly: a paper may sit anywhere between the newest
+and the oldest regime, and may not exceed the oldest.
+
+Pooled 2022-2026: 225 VARC questions, vocabulary 32%, reading 26%.
+
+## 7. What this does *not* establish
 
 - Section **durations** in the sectional tab (30 questions, 40 minutes) are ours, not
   copied from a real section; Indore does not publish per-section timing.
