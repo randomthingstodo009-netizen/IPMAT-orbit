@@ -405,18 +405,25 @@ def build_paper_7():
         "Counting 17 - 3 = 14 and dropping one endpoint, or answering 17 by "
         "reading off the larger root."))
 
+    # This slot used to hold the digit-sum / digit-reversal question. That
+    # question already exists three times elsewhere in the bank (an Algebra
+    # hybrid, a Number System drill and Rohtak 2019), so a fourth copy was a
+    # reprint however it was worded -- `tools/indore_mix.py` caught it by the
+    # identity of the four options, not by the wording. What sits here now is a
+    # quadratic whose roots have to be formed and then combined, which is the
+    # shape the real paper's algebra block actually sets.
     out.append(mcq(
         "sec-qa-m7-q18", "Algebra — Quadratic Equations",
-        "A two-digit number has digits summing to 9. Reversing the digits raises "
-        "the number by 27. What is the number?",
-        ["36", "63", "45", "54"], 0,
-        "Write the number as 10a + b with a + b = 9. Reversing gives 10b + a, and "
-        "10b + a - (10a + b) = 9(b - a) = 27, so b - a = 3. With a + b = 9 that is "
-        "b = 6 and a = 3, so the number is 36, and 63 - 36 = 27 checks it.",
-        "The reversal difference is nine times the digit difference, which turns "
-        "the second condition into a one-line equation.",
-        "Answering 63, which is the number the reversal produces rather than the "
-        "number it starts from."))
+        "The roots of x² - 12x + 27 = 0 are p and q, with p greater than q. "
+        "What is the value of p² - q²?",
+        ["72", "60", "84", "48"], 0,
+        "The roots factorise as 9 and 3. Then p² - q² = (p + q)(p - q) = 12 × 6 = "
+        "72, and the coefficient 12 is the sum of the roots while 27 is their "
+        "product, so neither root has to be found separately on a check.",
+        "p + q is the coefficient with its sign flipped, 12, and p - q is the "
+        "square root of the discriminant, √(144 - 108) = 6. Multiply the two.",
+        "Reporting p² + q² instead, which is 90 here, or reading 27 as one of the "
+        "roots because it appears in the equation."))
 
     out.append(mcq(
         "sec-qa-m7-q19", "Geometry — Triangles",

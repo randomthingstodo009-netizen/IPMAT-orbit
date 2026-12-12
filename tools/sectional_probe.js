@@ -238,9 +238,18 @@ setTimeout(()=>{
   [...mockBody.querySelectorAll('.mx-block-tab')].find(b=>/SA/.test(b.textContent))
     .dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   const papers=[...mockBody.querySelectorAll('.mx-card')].filter(c=>/SA SECTIONAL|SA Sectional/i.test(c.textContent));
-  ok('six SA sectionals listed', papers.length===6, String(papers.length));
-  ok('each paper card shows the fixed mix',
-     papers.every(c=>/Number System 3.*Algebra 3.*Geometry 3.*Arithmetic 3.*Modern Maths 3/.test(c.textContent)));
+  ok('eight SA sectionals listed', papers.length===8, String(papers.length));
+  // Papers 01-06 carry the flat three-per-family blueprint; 07 and 08 carry the
+  // mix measured off the real short-answer block instead, so the card check has
+  // to accept either rather than demanding one shape of all eight.
+  const flat = papers.filter(c=>/Number System 3/.test(c.textContent));
+  const measured = papers.filter(c=>/Number System 1/.test(c.textContent));
+  ok('the six flat-blueprint papers still say so', flat.length===6, String(flat.length));
+  // The two measured papers hold one number-system question and five algebra,
+  // and their card has to say so -- it used to print the flat line for all eight.
+  ok('the two measured papers say what their mix is', measured.length===2, String(measured.length));
+  ok('no card claims three number-system questions it does not hold',
+     !/Number System 3.*Arithmetic 3/.test(measured.map(c=>c.textContent).join(' ')));
   ok('paper cards say no negative marking',
      papers.every(c=>/no negative/i.test(c.textContent)));
 

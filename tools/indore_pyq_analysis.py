@@ -56,6 +56,12 @@ SUB={'data interpretation':'Modern Maths','statistics':'Modern Maths','probabili
 'games & tournaments':'Modern Maths','tournaments':'Modern Maths','logical reasoning':'Modern Maths',
 'logarithms':'Algebra','functions':'Algebra','quadratic equations':'Algebra','polynomials':'Algebra',
 'inequalities':'Algebra','matrices & determinants':'Algebra','matrices':'Algebra',
+# The 2026 paper labels this item "Matrices and determinants" -- the same
+# topic as the line above with a lowercase 'and' instead of an ampersand.
+# Missing it left one real short answer mapped to no subject at all, which
+# quietly shrank the SA block's denominator from 75 to 74 and inflated every
+# remaining share; see the note in docs/indore-pyq-analysis.md.
+'matrices and determinants':'Algebra',
 'sequences & series':'Algebra','progressions':'Algebra','rational functions':'Algebra',
 'modulus':'Algebra','linear equations':'Algebra','algebra':'Algebra',
 'functions and graphs':'Algebra','inequalities and modulus':'Algebra',

@@ -438,12 +438,21 @@ def _pool(data=None):
 # every one of the six gets every family, and the six together have to land on
 # the measured counts. The table below is the one assignment that does that with
 # no paper short of a family, and `_check_papers()` proves it.
+#
+# Paper 5 carries ten algebra and four arithmetic. It carried five and nine
+# until the measurement changed underneath it: `indore_pyq_analysis.py` gained
+# the label "Matrices and determinants" (lowercase 'and', which the 2026 paper
+# uses) after that item had been mapping to no subject at all, and one real
+# algebra question moved from the denominator into the arithmetic-to-algebra
+# trade. The totals moved from 27/53 to 26/54 Arithmetic/Algebra, and this is the
+# only reassignment of a single item that puts the six papers back on the
+# measured counts without taking a family out of a paper.
 PAPER_FAMILIES = {
     1: {"Arithmetic": 5, "Number System": 2, "Algebra": 9, "Geometry": 5, "Modern Maths": 9},
     2: {"Arithmetic": 4, "Number System": 3, "Algebra": 8, "Geometry": 6, "Modern Maths": 9},
     3: {"Arithmetic": 5, "Number System": 2, "Algebra": 9, "Geometry": 5, "Modern Maths": 9},
     4: {"Arithmetic": 4, "Number System": 3, "Algebra": 9, "Geometry": 4, "Modern Maths": 10},
-    5: {"Arithmetic": 5, "Number System": 2, "Algebra": 9, "Geometry": 5, "Modern Maths": 9},
+    5: {"Arithmetic": 4, "Number System": 2, "Algebra": 10, "Geometry": 5, "Modern Maths": 9},
     6: {"Arithmetic": 4, "Number System": 2, "Algebra": 9, "Geometry": 5, "Modern Maths": 10},
 }
 
