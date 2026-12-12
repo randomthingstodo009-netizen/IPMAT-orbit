@@ -144,7 +144,11 @@ async function main() {
   const wanted = [
     'Single Blank 01', 'Two Blanks 02', 'Three Blanks 03',
     'Paragraph Completion 04', 'Cloze Passages 01',
-    'Sectional QA 01 \u2014 Arithmetic Core',
+    // The 2026 re-authoring gave paper 01 a measured Indore mix instead of an
+    // arithmetic-only one, so its title moved with its contents. The probe is
+    // asserting that the six papers are still on the Practice shelf, not that a
+    // paper keeps its old name.
+    'Sectional QA 01 \u2014 Mixed Core',
     'Percentages \u2014 Mock 01',
     'Critical Reasoning \u2014 Set 1: Evidence and inference',
   ];

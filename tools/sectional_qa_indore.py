@@ -1,72 +1,54 @@
 """
-Six IIM-Indore-standard sectional QA papers for the Sectional tab.
+Supply for the six IIM-Indore-standard sectional QA papers in the Sectional tab.
 
-WHY A GENERATOR AND NOT 180 TYPED QUESTIONS
+SUPERSEDED AS A BUILDER, STILL THE ARCHIVE
 
-Every numeric answer in this file is *computed* from the numbers in the prompt,
+This file used to build all 180 items of the six papers. It no longer decides
+what the papers contain, because what it decided was wrong in two ways that
+nothing measured until 2026: it put 34% of the items on arithmetic where the real
+Indore papers put 14%, and 14% on modern maths where the real papers put 31%, and
+its items ran at a median rigor of 5.0 against the real 8.0. It also had no
+previous-year data interpretation at all, in a paper where DI is the single
+largest labelled topic.
+
+What happens now:
+
+  * `tools/indore_mix.py` decides the contents of the six papers -- which items,
+    in what order, at what difficulty -- against the mix and the rigor histogram
+    measured from indore-py-2022 to 2026, and writes
+    `tools/sectional_qa_indore.json`.
+  * `tools/indore_modern.py` supplies the modern-maths items the old papers were
+    short of. Their keys are computed from their prompts and brute-forced.
+  * This file is the **archive of the 180 original items**. About sixty of them
+    survive into the new papers and `indore_mix.py` reads them out of the
+    published JSON, not by re-executing this module; the rest are retired. Its
+    `--check` still validates that archive, its `validate()` is still the rule
+    the new payload is checked against, and its `value_key()` is still the
+    definition of "the same option".
+
+WHY THE NUMBERS HERE ARE COMPUTED AND NOT TYPED
+
+Every numeric answer in this file is computed from the numbers in the prompt,
 never typed. A hand-typed key can disagree with its own question and no amount of
 proofreading reliably catches it; a computed one cannot. This is the same reason
-tools/fresh_papers/qa_gen.py exists for the full mocks.
+tools/fresh_papers/qa_gen.py exists for the full mocks, and the same rule
+`tools/indore_modern.py` follows.
 
-WHAT "INDORE STANDARD" MEANS HERE
-
-Built from the published pattern rather than from memory of the paper:
+WHAT "INDORE STANDARD" MEANS, MEASURED
 
   * Indore QA is 30-40 questions in as many minutes: roughly 66 seconds a
-    question, no calculator, no formula sheet. So each item must be reachable in
+    question, no calculator, no formula sheet. Each item must be reachable in
     under a minute by a short route, or be one a well-prepared student should
-    skip. A paper where every question needs 3 minutes is not Indore-hard, it is
-    badly calibrated.
-  * The mix mirrors what Indore actually asks: arithmetic carries the most
-    weight (percentages, ratio, TSD, work, mixtures, interest), then number
-    system, then algebra, then modern maths and geometry, with a few
-    multi-concept items. 6 of the 30 in every paper are deliberately
-    trap-heavy or long — the questions that cost you a rank by eating time.
-  * A trap with a *name* — the classic wrong route — and an exam shortcut, in
-    the same 4-tier shape the rest of the bank uses (explanation, shortcut,
-    trap), because the analysis screen reads all three.
-
-Each paper is its own 30 items with its own ids and its own prompt wording.
-Not one prompt is shared across papers, across the rest of the bank, or across
-the 69 existing sectionals. `--check` proves that before anything is written.
-
-THAT CLAIM WAS FALSE FOR A WHILE, WHICH IS WHY THE CHECK NOW RUNS IN CI
-
-`--check` existed from the start and nothing ran it. Twenty-one prompts were
-printed by both a sectional and a Rohtak full mock -- compound interest against
-simple on Rs12,000 at 10%, a pipe with a leak at 6 and 18 hours, a father and
-son aged 42 and 12, two successive discounts of 25% and 20% -- because both
-files generated the conventional arithmetic items from the conventional
-figures. Two of the twenty-one also disagreed on their key: this file had
-rounded 108/8 up to 14 days.
-
-The six duplicated items this file still owns have since been reparameterised
-at source, so each keeps its device and changes its figures:
-
-    m1-q08  CI vs SI           12000 @ 10%        -> 20000 @ 15%
-    m1-q10  efficiency ratio   B = 24 days        -> B = 30 days
-    m1-q26  pipe and drain     6 and 18 hours     -> 8 and 24 hours
-    m1-q27  ages               42 and 12          -> 45 and 15
-    m1-q28  new average        10 @ 52 -> 53      -> 8 @ 45 -> 47
-    m1-q29  up then down       20% each way       -> 10% each way
-    m1-q30  three-way contract 10/10/25 + 3 days  -> 15/15/30 + 3 days
-    m2-q07  profit percent     2x12 + 3x12 = 75   -> 3x15 + 2x20 = 102
-    m2-q08  two discounts      25% and 20%        -> 15% and 20%
-    m2-q09  average speed      120 km at 40/60    -> 120 km at 30/60
-    m2-q11  compound interest  8000 @ 5% for 3y   -> 15000 @ 4% for 2y
-    m2-q13  workers leaving    12/15/6/4          -> 18/10/4/6
-    m2-q16  ratio and total    5:7 summing 96     -> 3:5 summing 128
-    m4-q18  compound amount    5000 @ 8%          -> 4000 @ 10%
-    m4-q19  dilution           60 litres at 2:1   -> 72 litres at 5:3
-    m4-q20  new average age    5 @ 22 -> 21       -> 6 @ 24 -> 22
-    m4-q22  mark-up and off    40% up, 25% off    -> 60% up, 25% off
-    m4-q23  age ratio          4:5, five years     -> 5:7, four years
-    m4-q25  gain and loss      1000 at 25%/25%    -> 1200 at 20%/20%
-    m4-q30  two taps           12 and 18 hours     -> 9 and 18 hours
-    m5-q01  price and quantity 20% fall           -> 25% rise
-
-`tools/paper_duplicate_gate.py` now compares prompt against prompt across every
-paper, topic shelf and sectional, and both it and `--check` run in verify.yml.
+    skip.
+  * The mix measured from the eight Indore papers in this repo (indore-py-2019
+    to 2026, **Indore only** -- no Rohtak, JIPMAT, IIM-B or IIM-K question is
+    averaged in): arithmetic is the *smallest* of the five subjects at 14% of the
+    QA section, alongside number system 8%, geometry 17%, algebra 29% and modern
+    maths 31%. The real paper is an algebra-and-counting paper that happens to
+    contain some arithmetic. See docs/indore-pyq-analysis.md.
+  * Difficulty: the real papers pool at a median rigor of 8.0 with 24% hard
+    items. `tools/indore_pyq_analysis.py --check` measures our papers against
+    those figures and runs in verify.yml.
 """
 
 from __future__ import annotations
