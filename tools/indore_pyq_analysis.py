@@ -607,6 +607,25 @@ def check() -> int:
     target_hard = sum(1 for q in recent_ids
                       if RS.is_hard(RS.hardness_label(bank[q], 'qa'))) / n_target
 
+    # The two QA blocks are not the same paper. Measured across 2022-2026 the
+    # real short-answer block runs a median rigor of 8.0 with 23.7% hard items,
+    # while the real multiple-choice block runs 7.0 with 19.6%. Holding an SA
+    # sectional to the QA section's *pooled* 7.0/21% therefore asks less of it
+    # than the real paper does -- the SA block is the harder of the two in the
+    # real papers -- and holding an MCQ sectional to the pooled figure asks more.
+    # Each sectional is compared to its own block from here.
+    def block_ref(key):
+        ids = [q for p_ in ind if p_['id'][-4:] in TARGET_YEARS
+               for q in ids_of(p_, key)
+               if "data" not in str(bank[q].get("topic") or "").lower()]
+        assert ids, f"no real {key} items in the target window"
+        rigs = [RS.rigor(bank[q], 'qa') for q in ids]
+        return dict(n=len(ids),
+                    rig=statistics.median(rigs),
+                    hard=sum(1 for x in rigs if x >= RS.HARD_CUT['qa']) / len(rigs))
+
+    ref_by_block = {"sa": block_ref("qa-sa"), "mcq": block_ref("qa-mcq")}
+
     have = collections.Counter(canon(bank[q]['topic']) for q in sec)
     n_have = sum(have.values())
     have_rig = statistics.median(RS.rigor(bank[q], 'qa') for q in sec)
@@ -627,6 +646,10 @@ def check() -> int:
           f"median rigor {target_rig:.1f} | hard {target_hard:.0%}")
     print(f"                {varc_target['n']} VARC questions | "
           f"vocabulary {varc_target['vocab']:.0%} | reading {varc_target['reading']:.0%}")
+    print(f"  real SA block : median {ref_by_block['sa']['rig']:.1f} | "
+          f"hard {ref_by_block['sa']['hard']:.0%} (n={ref_by_block['sa']['n']})")
+    print(f"  real MCQ block: median {ref_by_block['mcq']['rig']:.1f} | "
+          f"hard {ref_by_block['mcq']['hard']:.0%} (n={ref_by_block['mcq']['n']})")
     print(f"our sectionals: {n_have} questions | "
           f"median rigor {have_rig:.1f} | hard {have_hard:.0%}")
     print()
@@ -721,15 +744,25 @@ def check() -> int:
         #    one. Demanding an exact share at that size trades a real defect for
         #    a rounding artefact.
         slack = 0.5 / m["n"]
-        if m["rig"] < target_rig - 0.5:
+        # Which block of the real paper this surface is a sectional of. A
+        # surface whose name says SA is an SA sectional; a full mock's QA half
+        # is compared to the two blocks together, which is what it is.
+        if "SA sectional" in name:
+            ref = ref_by_block["sa"]
+        elif name.startswith("QA sectional"):
+            ref = ref_by_block["mcq"]
+        else:
+            ref = dict(rig=target_rig, hard=target_hard)
+        if m["rig"] < ref["rig"] - 0.5:
             problems.append(
-                f"{name}: median rigor {m['rig']:.1f} against the real papers' "
-                f"{target_rig:.1f} (allowed half a point)")
-        if m["hard"] < target_hard - slack:
+                f"{name}: median rigor {m['rig']:.1f} against the real "
+                f"{'short-answer' if ref is ref_by_block['sa'] else 'paper'} "
+                f"figure {ref['rig']:.1f} (allowed half a point)")
+        if m["hard"] < ref["hard"] - slack:
             problems.append(
                 f"{name}: {m['hard']:.0%} hard ({round(m['hard'] * m['n'])}/"
-                f"{m['n']}) against the real papers' {target_hard:.0%} "
-                f"(allowed half an item of slack)")
+                f"{m['n']}) against the real {'short-answer' if ref is ref_by_block['sa'] else 'paper'} "
+                f"figure {ref['hard']:.0%} (allowed half an item of slack)")
 
     print()
     if problems:
