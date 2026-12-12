@@ -338,6 +338,16 @@ def setsset(paper: int):
     two-likers must take one each. Every answer below is read off the forced
     assignment, and an assertion refuses to build the item if the assignment is
     not unique -- a set whose questions have two answers is worse than no set.
+
+    The paragraph travels with EVERY item in the set, as `passage`. It used to
+    be computed here and then dropped: the three stems said "(Same set-up as
+    Q2.)" and each printed with nothing above it, so a candidate met a question
+    that referred to a question they had not been shown. In a shipped paper that
+    is not a formatting wart, it is an unanswerable question -- and the set-up
+    item it named was not even the same question, because the slot the set
+    occupies in the short-answer row belongs to the percentages shape.
+    `tools/mock_answerable.py` now fails the build if any stem points at a
+    set-up it does not carry.
     """
     import itertools
 
@@ -398,8 +408,9 @@ def setsset(paper: int):
         {
             "topic": "Set Theory — Sets & Counting",
             "difficulty": "Easy",
-            "prompt": ("(Same set-up as Q2.) The number of friends who like both "
-                       f"{a} and {b} is ____"),
+            "passage": shared,
+            "prompt": ("Using the set-up above, the number of friends who like "
+                       f"both {a} and {b} is ____"),
             "answerText": str(both),
             "explanation": (f"The paragraph places {first} in both {a} and {b}. "
                             f"{second} is placed in {b} with {c} and not {a}, and "
@@ -414,7 +425,8 @@ def setsset(paper: int):
         {
             "topic": "Set Theory — Sets & Counting",
             "difficulty": "Hard",
-            "prompt": ("(Same set-up as Q2.) The number of friends who like "
+            "passage": shared,
+            "prompt": ("Using the set-up above, the number of friends who like "
                        f"{c} is ____"),
             "answerText": str(likes_third),
             "explanation": (f"Three activities have only three two-activity "
@@ -432,8 +444,10 @@ def setsset(paper: int):
         {
             "topic": "Set Theory — Sets & Counting",
             "difficulty": "Moderate",
-            "prompt": ("(Same set-up as Q2.) The total number of likes recorded "
-                       f"by the five friends across {a}, {b} and {c} is ____"),
+            "passage": shared,
+            "prompt": ("Using the set-up above, the total number of likes "
+                       f"recorded by the five friends across {a}, {b} and {c} "
+                       f"is ____"),
             "answerText": str(total),
             "explanation": (f"The counts are stated, so the total needs no "
                             f"deduction: {counts[first]} + {counts[second]} + "
