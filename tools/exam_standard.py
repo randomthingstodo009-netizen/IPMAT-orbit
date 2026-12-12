@@ -56,6 +56,7 @@ PREFIX = "window.ORBIT_MOCK_DATA = "
 # The published paper. Nothing here is a preference.
 # --------------------------------------------------------------------------- #
 
+
 REFERENCE = {
     "sections": [
         {"key": "qa-sa", "count": 15, "minutes": 40, "negative": 0},
@@ -66,25 +67,37 @@ REFERENCE = {
     "minutes": 120,
     # QA (SA): arithmetic carries the section, and there is exactly one geometry
     # and one number-system item. Allowed range rather than an exact figure,
-    # because the published counts are themselves "about".
+    # because the published counts are themselves "about". Every range below
+    # contains the 2026 paper's own count, and `check_bands_cover_the_paper`
+    # enforces that in CI -- see the note on the Algebra row for why it was not
+    # always true.
     "qa_sa_areas": {
-        "Arithmetic": (4, 6),
-        "Algebra": (3, 5),
-        "Geometry": (1, 2),
-        "Number System": (1, 3),
+        "Arithmetic": (4, 6),      # 2026: 5
+        "Algebra": (3, 5),         # 2026: 4
+        "Geometry": (1, 2),        # 2026: 1
+        "Number System": (1, 3),   # 2026: 1
         # The 2026 paper opened the section with a three-question mean/median
-        # set, so modern math now runs 3 (the set) to 6.
-        "Modern Math": (3, 6),
+        # set, so modern math now runs 3 (the set) to 6. It prints four: the
+        # set plus one more.
+        "Modern Math": (3, 6),     # 2026: 4
     },
     # QA (MCQ): a five-question data caselet is a fixture, and coordinate
-    # geometry ran to five questions in 2026.
+    # geometry ran to seven questions in 2023.
     "qa_mcq_areas": {
-        "Arithmetic": (2, 5),
-        "Algebra": (3, 7),
-        "Geometry": (2, 5),
-        "Number System": (1, 4),
-        "Modern Math": (5, 11),
-        "Data Interpretation": (4, 6),
+        "Arithmetic": (2, 5),        # 2026: 3
+        # This row used to read (3, 7), and that made the 2026 paper -- the one
+        # paper this table claims to describe -- fail its own gate: the paper
+        # prints nine algebra questions in this section, every year since 2022
+        # prints between seven and ten, and the band excluded four of the five.
+        # Nothing caught it because no check ever compared the table to the
+        # papers. Measured over indore-py-2022..2026 the counts are 9, 8, 7, 10
+        # and 9; the band is now that range, and CI asserts the table covers the
+        # paper.
+        "Algebra": (7, 10),          # 2026: 9
+        "Geometry": (2, 5),          # 2026: 4
+        "Number System": (1, 4),     # 2026: 3
+        "Modern Math": (5, 11),      # 2026: 6
+        "Data Interpretation": (4, 6),  # 2026: 5
     },
     # Verbal. THREE passages of six is the 2025 shape; the 2026 paper prints two
     # passages of six, and that is the split a mock sat in December has to
@@ -127,16 +140,23 @@ REFERENCE = {
 
 AREA = (
     (r"data interpretation", "Data Interpretation"),
-    (r"arithmetic|percent|profit|interest|ratio|average|mixture|speed|distance|"
-     r"work|boats|alligation", "Arithmetic"),
+    (r"arithmetic|percent|profit|interest|\bratio\b|average|mixture|\bspeed\b|"
+     r"distance|\bwork\b|boats|alligation", "Arithmetic"),
     (r"coordinate|geometry|circle|triangle|polygon|mensuration|trigonometr|solid",
      "Geometry"),
     (r"number system|number theory|hcf|lcm|remainder|indices|divisib|factorial",
      "Number System"),
     (r"algebra|quadratic|logarithm|inequalit|function|sequence|series|progression|"
      r"polynomial|linear eq|matri|determinant", "Algebra"),
+    # "sets" is not decoration. The 2026 short-answer section labels three of
+    # its fifteen "Sets and counting" and the MCQ section labels one "Sets
+    # (inclusion-exclusion)"; before this pattern carried the bare word those
+    # four items fell through to "Other", and the 2026 paper read as 1 x Modern
+    # Math against a 3-6 band -- its own reference paper failing its own gate.
+    # The bands below are derived from the papers, so a taxonomy that
+    # mis-files a quarter of them would have hidden the error the other way.
     (r"probability|permutation|combination|combin|set theory|venn|statistic|"
-     r"logical|modern", "Modern Math"),
+     r"logical|modern|sets", "Modern Math"),
 )
 
 # Topic names in the verbal section, normalised to the published headings.
@@ -164,8 +184,38 @@ def load():
     return json.loads(body[:-1])
 
 
+# The six headings the two quant sections are counted under. A topic label in
+# this bank is written "<Heading> — <detail>", so the heading in front of the
+# dash is the author's own statement of where the item belongs and outranks
+# anything a pattern match can infer from the detail after it.
+AREA_HEADINGS = ("Data Interpretation", "Arithmetic", "Algebra", "Geometry",
+                 "Number System", "Modern Math")
+
+
 def area_of(topic):
-    low = (topic or "").lower()
+    """The section heading an item is counted under.
+
+    Two ordering rules, both learned by measuring:
+
+    1. An explicit heading wins. "Algebra — Ratio & Proportion" is in the algebra
+       block; the pattern table used to file it under arithmetic, because 'ratio'
+       is an arithmetic word, and 'Algebra — Indices' under number system,
+       because 'indices' appears in that pattern ahead of the algebra one.
+
+    2. Failing that, the patterns run in order, and every pattern that can match
+       part of a word has to be written so it does not. The arithmetic pattern
+       carried a bare 'ratio', which matches inside 'mensuration' -- mensu-RATIO-n
+       -- so all 135 items labelled 'Geometry - 2D Mensuration' and 'Geometry -
+       3D Mensuration' in this bank were being counted as arithmetic. Against a
+       gate whose arithmetic band is 2-5 in the MCQ section, that is the
+       difference between passing and failing, and it was invisible because
+       nothing compared a label to the bucket it was counted in.
+    """
+    raw = (topic or "").strip()
+    low = raw.lower()
+    for heading in AREA_HEADINGS:
+        if low.startswith(heading.lower()):
+            return heading
     for pattern, name in AREA:
         if re.search(pattern, low):
             return name
@@ -367,7 +417,7 @@ def audit(data=None):
     return findings
 
 
-def main():
+def _main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", action="store_true")
     ap.add_argument("--json", action="store_true")
@@ -390,6 +440,81 @@ def main():
     for f in findings:
         print("  -", f)
     return 1
+
+
+SHAPE_YEARS = (2022, 2023, 2024, 2025, 2026)
+
+# The paper the bands describe: the most recent one. A band is a statement about
+# the paper a mock sat this year has to rehearse, not about the union of every
+# paper since 2022 -- those differ, and quoting the union would turn a check with
+# teeth into a range so wide it passes anything.
+BAND_TARGET_YEAR = 2026
+
+
+def check_bands_cover_the_paper(data=None, verbose=False):
+    """The area bands must contain the real paper they claim to describe.
+
+    This is the check that was missing, and its absence is how a row of
+    `REFERENCE` came to contradict the paper being quoted: MCQ Algebra was capped
+    at 7 while the 2026 paper prints 9, so the one paper the table names as its
+    source failed its own gate. Nothing caught it because no check ever compared
+    the table to the papers; the mock gate went on reporting four mocks as
+    faithful while they all sat at 7.
+
+    A band is allowed to be looser than the target paper. It is never allowed to
+    exclude it.
+
+    Historical years are reported, not failed. The bands are written to the 2026
+    paper because that is the paper a candidate sitting a mock now will face; the
+    2022 paper's geometry-heavy, number-system-free shape is history, and a band
+    wide enough to cover all five years would cover almost anything.
+    """
+    data = data or load()
+    bank = data["bank"]
+    papers = {p["id"]: p for p in data.get("papers", [])}
+    findings = []
+    notes = []
+    for key, table in (("qa-sa", REFERENCE["qa_sa_areas"]),
+                       ("qa-mcq", REFERENCE["qa_mcq_areas"])):
+        for year in SHAPE_YEARS:
+            paper = papers.get(f"indore-py-{year}")
+            if not paper:
+                if year == BAND_TARGET_YEAR:
+                    findings.append(f"no indore-py-{year} paper in the bank")
+                continue
+            section = next((s for s in paper["sections"] if s["key"] == key), None)
+            if not section:
+                continue
+            counts = Counter(area_of(bank[q].get("topic"))
+                             for q in section["questionIds"] if q in bank)
+            for name, (lo, hi) in table.items():
+                have = counts.get(name, 0)
+                if lo <= have <= hi:
+                    continue
+                line = (f"indore-py-{year}/{key}: {have} x {name}, band {lo}-{hi}")
+                if year == BAND_TARGET_YEAR:
+                    findings.append(
+                        line + " -- the reference table excludes the paper it "
+                               "is supposed to describe")
+                else:
+                    notes.append(line)
+    if verbose:
+        for n in notes:
+            print(f"  (history) {n}")
+    return findings
+
+
+def main():
+    failed = False
+    band_findings = check_bands_cover_the_paper()
+    if band_findings:
+        failed = True
+        print("the reference table contradicts the real papers:")
+        for f in band_findings:
+            print("  -", f)
+        print()
+    return_code = _main()
+    return 1 if failed else return_code
 
 
 if __name__ == "__main__":

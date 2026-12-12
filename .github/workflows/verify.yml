@@ -191,6 +191,17 @@ jobs:
       - name: The modern-maths items build, and their keys re-derive
         run: python3 tools/verify_indore_modern.py
 
+      # Exam Mock 07's quant half is authored rather than dealt, and it computes
+      # every key. An assertion inside the builder is the builder marking its
+      # own work, so every one of its forty-five keys is recomputed here from
+      # the printed prompt with independent code, and its caselet is recomputed
+      # from the table text as printed. Writing this found two real defects the
+      # builder had passed: a loss-and-gain question keyed at 20% where its own
+      # working gives 25%, and a matrix item whose printed rows were not the
+      # matrix its explanation squared.
+      - name: Exam Mock 07's keys re-derive from its printed questions
+        run: python3 tools/verify_mock07.py
+
       # The authored devices (quant, grammar, critical reasoning) are the stock
       # the five papers draw on, and they were the only inputs with no gate of
       # their own. A keyed answer that contradicts its own working reached a

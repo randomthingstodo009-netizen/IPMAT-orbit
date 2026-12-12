@@ -56123,6 +56123,1799 @@ window.ORBIT_MOCK_DATA = {
       "trap": "D feels like the obvious remedy and does not meet the condition the analyst set.",
       "section": "VARC"
     },
+    "ind7-mcq-01": {
+      "id": "ind7-mcq-01",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Moderate",
+      "prompt": "A wholesale trader buys an article for Rs 720 and adds a margin of 25% on his cost before passing it to a retailer, who sells it on without changing the price. What does the customer pay, in rupees?",
+      "options": [
+        "180",
+        "745",
+        "960",
+        "900"
+      ],
+      "answer": 3,
+      "explanation": "The trader's margin is 25% of his own cost of 720, which is 720 x 25/100 = 180. The customer pays 720 + 180 = 900, and the retailer adds nothing.",
+      "shortcut": "Selling price = cost x (100 + margin%)/100.",
+      "trap": "Adding 25 rupees rather than 25% of the cost.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-02": {
+      "id": "ind7-mcq-02",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Ratio & Proportion",
+      "difficulty": "Easy",
+      "prompt": "A school of 480 students admits boys and girls in the fixed ratio 5 : 7, and every place is taken. How many girls are on the rolls?",
+      "options": [
+        "280",
+        "200",
+        "40",
+        "440"
+      ],
+      "answer": 0,
+      "explanation": "The ratio divides the intake into 5 + 7 equal parts, so one part is 480/12 = 40. The girls take 7 of those parts, which is 7 x 40 = 280.",
+      "shortcut": "Total divided by the sum of the ratio terms gives one part.",
+      "trap": "Reporting the number of boys, 200, which is the other share.",
+      "tags": [
+        "Arithmetic — Ratio & Proportion"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-03": {
+      "id": "ind7-mcq-03",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Profit & Loss",
+      "difficulty": "Moderate",
+      "prompt": "A shopkeeper stocked goods worth Rs 1500 and, in a clearance, sold the entire lot at a loss of 20%. To recover what he paid, he must raise his takings by what percentage of the money he actually took?",
+      "options": [
+        "30%",
+        "25%",
+        "20%",
+        "15%"
+      ],
+      "answer": 1,
+      "explanation": "At a 20% loss the takings are 1500 x 80/100 = 1200. He is short by 1500 - 1200 = 300, and the shortfall is measured against the takings, not the cost: 300/1200 = 1/4, which is 25%. Losing a fifth of the cost is not cured by gaining a fifth of the takings.",
+      "shortcut": "A loss of a/b on cost needs a gain of a/(b-a) on the takings.",
+      "trap": "Answering 20% back, because the two bases differ.",
+      "tags": [
+        "Arithmetic — Profit & Loss"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-04": {
+      "id": "ind7-mcq-04",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Averages",
+      "difficulty": "Easy",
+      "prompt": "A coach records the shirt numbers of the first 20 players to report, and by coincidence the numbers are exactly 1 to 20, each once. What is the average of those numbers?",
+      "options": [
+        "11",
+        "20",
+        "10.5",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The numbers run from 1 to 20 with a constant gap of 1, so their average is the mean of the two extremes: (1 + 20)/2 = 21/2. Check by summing: 20 x 21/2 = 210, and dividing by 20 gives 21/2.",
+      "shortcut": "For an evenly spaced run the average is the mean of the first and last.",
+      "trap": "Answering 10, the middle of 1 to 19, or 11, the middle of 1 to 21.",
+      "tags": [
+        "Arithmetic — Averages"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-05": {
+      "id": "ind7-mcq-05",
+      "qtype": "mcq",
+      "topic": "Algebra — Identities",
+      "difficulty": "Moderate",
+      "prompt": "A positive number x satisfies x + 1/x = 4. Without solving for x, what is the value of x^2 + 1/x^2?",
+      "options": [
+        "16",
+        "18",
+        "12",
+        "14"
+      ],
+      "answer": 3,
+      "explanation": "Square the relation: (x + 1/x)^2 = x^2 + 2 + 1/x^2. Its left side is 4^2 = 16, so x^2 + 1/x^2 = 16 - 2 = 14. The two roots of x + 1/x = 4 are 2 + root 3 and 2 - root 3, and either gives 14.",
+      "shortcut": "Square the sum and subtract the cross term, which is always 2 here.",
+      "trap": "Answering 16, forgetting that the cross term is 2 and not 0.",
+      "tags": [
+        "Algebra — Identities"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-06": {
+      "id": "ind7-mcq-06",
+      "qtype": "mcq",
+      "topic": "Algebra — Sequences & Series",
+      "difficulty": "Hard",
+      "prompt": "A student is asked to add the terms 1/(1x2), 1/(2x3), 1/(3x4) and so on up to and including 1/(9x10). The answer, in lowest terms, is which of the following?",
+      "options": [
+        "9/10",
+        "1",
+        "8/9",
+        "10/11"
+      ],
+      "answer": 0,
+      "explanation": "Write each term as a difference: 1/(n(n+1)) = 1/n - 1/(n+1). Every 1/(n+1) then cancels the next 1/n, so the whole sum collapses to 1 - 1/10 = 9/10. Writing out the first few terms makes the pattern clear: 1/2 + 1/6 + 1/12, and the running total is always one minus the last term.",
+      "shortcut": "Partial fractions turn the sum into a difference of the two ends.",
+      "trap": "Answering 1, which is the limit of the series and not its 9th partial sum.",
+      "tags": [
+        "Algebra — Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-07": {
+      "id": "ind7-mcq-07",
+      "qtype": "mcq",
+      "topic": "Algebra — Indices",
+      "difficulty": "Moderate",
+      "prompt": "The equation 2^(x+1) multiplied by 4^x equals 128 has exactly one real solution. What is x?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Put everything over base 2: 4^x = 2^(2x), and 128 = 2^7. The left side is then 2^(x+1+2x) = 2^(3x+1), so 3x + 1 = 7 and x = 2. Check: 2^3 x 4^2 = 8 x 16 = 128.",
+      "shortcut": "Reduce every power to a single base, then equate the exponents.",
+      "trap": "Writing 4^x as 2^x, which gives 2x + 1 = 7 and x = 3.",
+      "tags": [
+        "Algebra — Indices"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-08": {
+      "id": "ind7-mcq-08",
+      "qtype": "mcq",
+      "topic": "Algebra — Functions",
+      "difficulty": "Moderate",
+      "prompt": "A function is defined for all real t by f(t) = t^2 - 5t + 6. What is the value of f(2) - f(1)?",
+      "options": [
+        "0",
+        "-6",
+        "-2",
+        "-4"
+      ],
+      "answer": 2,
+      "explanation": "f(2) = 4 - 10 + 6 = 0 and f(1) = 1 - 5 + 6 = 2, so f(2) - f(1) = 0 - 2 = -2. The subtraction is in the order the question prints it, which is what makes the sign negative.",
+      "shortcut": "Evaluate at each point and subtract; do not factor first.",
+      "trap": "Reversing the subtraction and answering 2.",
+      "tags": [
+        "Algebra — Functions"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-09": {
+      "id": "ind7-mcq-09",
+      "qtype": "mcq",
+      "topic": "Algebra — Identities",
+      "difficulty": "Moderate",
+      "prompt": "Two numbers a and b satisfy a + b = 10 and ab = 21. What is the value of a^3 + b^3?",
+      "options": [
+        "1000",
+        "630",
+        "270",
+        "370"
+      ],
+      "answer": 3,
+      "explanation": "Use a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 1000 - 3 x 21 x 10 = 1000 - 630 = 370. The pair is 3 and 7, and 27 + 343 = 370, which confirms it.",
+      "shortcut": "a^3 + b^3 = (a + b)^3 - 3ab(a + b).",
+      "trap": "Answering 1000, forgetting the correction term.",
+      "tags": [
+        "Algebra — Identities"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-10": {
+      "id": "ind7-mcq-10",
+      "qtype": "mcq",
+      "topic": "Algebra — Linear Equations",
+      "difficulty": "Hard",
+      "prompt": "A number is such that one third of it added to one sixth of it comes to exactly 9. The number is",
+      "options": [
+        "18",
+        "27",
+        "9",
+        "54"
+      ],
+      "answer": 0,
+      "explanation": "Over a common denominator, x/3 + x/6 = 2x/6 + x/6 = 3x/6 = x/2. So x/2 = 9 and x = 18. Substituting: 18/3 = 6 and 18/6 = 3, and 6 + 3 = 9.",
+      "shortcut": "Clear the denominators with the lcm of 3 and 6 rather than guessing.",
+      "trap": "Adding the denominators and answering 27.",
+      "tags": [
+        "Algebra — Linear Equations"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-11": {
+      "id": "ind7-mcq-11",
+      "qtype": "mcq",
+      "topic": "Algebra — Ratio & Proportion",
+      "difficulty": "Hard",
+      "prompt": "Three positive quantities a, b and c are such that a is to b as 3 is to 4, and b is to c as 8 is to 9. In its lowest terms, the ratio of a to c is",
+      "options": [
+        "8 : 9",
+        "2 : 3",
+        "1 : 2",
+        "3 : 4"
+      ],
+      "answer": 1,
+      "explanation": "Scale the first ratio so that b matches: a : b = 3 : 4 = 6 : 8, and with b : c = 8 : 9 the 8 lines up, giving a : b : c = 6 : 8 : 9. Hence a : c = 6 : 9 = 2 : 3. Multiplying the two given ratios gives the same thing: 3/4 x 8/9 = 2/3.",
+      "shortcut": "Chain ratios by making the shared term equal in both.",
+      "trap": "Multiplying 3 by 8 and 4 by 9 without reducing, and answering 24 : 36.",
+      "tags": [
+        "Algebra — Ratio & Proportion"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-12": {
+      "id": "ind7-mcq-12",
+      "qtype": "mcq",
+      "topic": "Algebra — Logarithms",
+      "difficulty": "Moderate",
+      "prompt": "A student is asked to add three logarithms: log base 2 of 8, log base 3 of 9, and log base 5 of 1. The sum is",
+      "options": [
+        "4",
+        "14",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "log base 2 of 8 is 3, because 2^3 = 8. log base 3 of 9 is 2, because 3^2 = 9. log base 5 of 1 is 0, because every base raised to 0 gives 1. The sum is 3 + 2 + 0 = 5.",
+      "shortcut": "Ask what power the base needs; the log of 1 is always 0.",
+      "trap": "Adding the arguments 8, 9 and 1 to get 18.",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-13": {
+      "id": "ind7-mcq-13",
+      "qtype": "mcq",
+      "topic": "Geometry — Circles",
+      "difficulty": "Moderate",
+      "prompt": "The circle x^2 + y^2 - 10x - 24y + 25 = 0 lies tangent to the x-axis. What is the length of its radius?",
+      "options": [
+        "13",
+        "5",
+        "25",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "Complete the squares: (x - 5)^2 + (y - 12)^2 = 5^2 + 12^2 - 25 = 144. The centre is (5, 12) and the radius is the root of 144, which is 12. It is tangent to the x-axis because the radius equals the distance from the centre to that axis, 12.",
+      "shortcut": "Centre (h, k), radius root(h^2 + k^2 - c); tangency means r equals the distance to the axis.",
+      "trap": "Taking root 169 = 13, which ignores the constant term.",
+      "tags": [
+        "Geometry — Circles"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-14": {
+      "id": "ind7-mcq-14",
+      "qtype": "mcq",
+      "topic": "Geometry — Triangles",
+      "difficulty": "Hard",
+      "prompt": "A triangle has sides of 13 cm, 14 cm and 15 cm. A circle is inscribed in it, touching all three sides. What is the radius of that circle, in centimetres?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "Heron's formula gives s = (13 + 14 + 15)/2 = 21, and the area is the root of 21 x 8 x 7 x 6 = root(7056), which is 84. The inradius is area divided by s: 84/21 = 4.",
+      "shortcut": "Inradius = area / semiperimeter, so find the area first.",
+      "trap": "Using the circumradius rule and answering 65/8.",
+      "tags": [
+        "Geometry — Triangles"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-15": {
+      "id": "ind7-mcq-15",
+      "qtype": "mcq",
+      "topic": "Geometry — Rectangles",
+      "difficulty": "Moderate",
+      "prompt": "A rectangular table measures 12 cm by 5 cm on a plan, and a circular cloth is cut so that its rim passes through all four corners. What is the diameter of the cloth, in centimetres?",
+      "options": [
+        "8.5",
+        "13",
+        "17",
+        "6.5"
+      ],
+      "answer": 1,
+      "explanation": "The diagonal of the rectangle is a diameter of the circle, because each corner subtends a right angle at the corner opposite it. The diagonal is the root of 12^2 + 5^2 = root 169 = 13, so the diameter is 13.",
+      "shortcut": "The rectangle's diagonal is the circumdiameter.",
+      "trap": "Answering the radius, 6.5, or the sum of the sides, 17.",
+      "tags": [
+        "Geometry — Rectangles"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-16": {
+      "id": "ind7-mcq-16",
+      "qtype": "mcq",
+      "topic": "Number System — Factorials",
+      "difficulty": "Moderate",
+      "prompt": "Written out in full, 100! is the product of every whole number from 1 to 100. What is the largest power of 5 that divides it exactly?",
+      "options": [
+        "25",
+        "16",
+        "24",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "Count the factors of 5: floor(100/5) = 20 multiples of 5, plus floor(100/25) = 4 extra 5s from the multiples of 25, plus floor(100/125) = 0. The total is 24, because each multiple of 25 carries a second 5 and has to be counted twice.",
+      "shortcut": "Legendre's formula: the sum of floor(100/5^k) over k >= 1.",
+      "trap": "Answering 20, which counts each multiple of 25 only once.",
+      "tags": [
+        "Number System — Factorials"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-17": {
+      "id": "ind7-mcq-17",
+      "qtype": "mcq",
+      "topic": "Number System — Remainders",
+      "difficulty": "Hard",
+      "prompt": "The powers of 7 are written down in order and only the final two digits of each are kept. What are the last two digits of 7 raised to the power 2023?",
+      "options": [
+        "49",
+        "01",
+        "07",
+        "43"
+      ],
+      "answer": 3,
+      "explanation": "The last two digits of successive powers of 7 run 07, 49, 43, 01 and then repeat with period 4. Since 2023 = 4 x 505 + 3, the required power sits third in the cycle, which is 43.",
+      "shortcut": "Find the cycle length in the last two digits, then reduce the exponent modulo it.",
+      "trap": "Reducing 2023 modulo 4 to 3 but reading the cycle from the zeroth power, which gives 49.",
+      "tags": [
+        "Number System — Remainders"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-18": {
+      "id": "ind7-mcq-18",
+      "qtype": "mcq",
+      "topic": "Number System — HCF & LCM",
+      "difficulty": "Easy",
+      "prompt": "Two numbers, 12 and 18, are written on a card. Adding their highest common factor to their lowest common multiple gives",
+      "options": [
+        "42",
+        "6",
+        "36",
+        "54"
+      ],
+      "answer": 0,
+      "explanation": "The highest common factor of 12 and 18 is 6, since both divide by 6 and by nothing larger. Their lowest common multiple is 36. The sum is 6 + 36 = 42.",
+      "shortcut": "HCF x LCM equals the product of the two numbers, so find one and divide.",
+      "trap": "Answering the LCM alone, 36, and stopping there.",
+      "tags": [
+        "Number System — HCF & LCM"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-19": {
+      "id": "ind7-mcq-19",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Moderate",
+      "prompt": "A code is built from five of the eight distinct letters on a dial, and no letter may be used twice in one code. How many different codes are possible?",
+      "options": [
+        "32768",
+        "6720",
+        "56",
+        "120"
+      ],
+      "answer": 1,
+      "explanation": "Order matters and repetition is barred, so the count is a permutation: 8 x 7 x 6 x 5 x 4 = 6720. The 32768 answer would be right if letters could repeat, since that is 8^5.",
+      "shortcut": "Fill the five places in turn and multiply the shrinking choices.",
+      "trap": "Answering 8 choose 5 = 56, which treats the codes as unordered.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-20": {
+      "id": "ind7-mcq-20",
+      "qtype": "mcq",
+      "topic": "Permutation & Combination",
+      "difficulty": "Easy",
+      "prompt": "A committee of three is chosen from a group of four men and three women, and it must contain at least one woman. In how many ways can the committee be made up?",
+      "options": [
+        "18",
+        "12",
+        "31",
+        "35"
+      ],
+      "answer": 2,
+      "explanation": "Count the complement. All committees of three from seven number 35; the all-male ones number 4. Subtracting gives 35 - 4 = 31.",
+      "shortcut": "'At least one' is nearly always total minus none.",
+      "trap": "Answering 35, which still includes the all-male committees.",
+      "tags": [
+        "Permutation & Combination"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-21": {
+      "id": "ind7-mcq-21",
+      "qtype": "mcq",
+      "topic": "Set Theory — Sets & Counting",
+      "difficulty": "Hard",
+      "prompt": "In a survey of 40 households, 20 keep a dog, 15 keep a cat, and 7 keep both. Every household was surveyed. How many keep neither a dog nor a cat?",
+      "options": [
+        "28",
+        "5",
+        "7",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "Households keeping at least one pet number 20 + 15 - 7 = 28, the 7 being counted in both terms and so subtracted once. Of the 40 surveyed, 40 - 28 = 12 keep neither.",
+      "shortcut": "Union first, then subtract from the total.",
+      "trap": "Answering 5, which subtracts the overlap twice.",
+      "tags": [
+        "Set Theory — Sets & Counting"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-22": {
+      "id": "ind7-mcq-22",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Moderate",
+      "prompt": "Two fair dice, one red and one blue, are rolled together. What is the probability that the two numbers showing add to exactly 9?",
+      "options": [
+        "1/9",
+        "1/6",
+        "5/36",
+        "1/12"
+      ],
+      "answer": 0,
+      "explanation": "Of the 36 equally likely ordered pairs, those totalling 9 are (3,6), (4,5), (5,4) and (6,3): 4 of them. The probability is 4/36 = 1/9. The colours matter, which is why (4,5) and (5,4) are two outcomes and not one.",
+      "shortcut": "List ordered pairs, not unordered totals.",
+      "trap": "Counting three pairs instead of four ordered outcomes.",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-23": {
+      "id": "ind7-mcq-23",
+      "qtype": "mcq",
+      "topic": "Probability",
+      "difficulty": "Moderate",
+      "prompt": "A bag holds 5 red and 3 blue balls, and two are taken out one after the other without putting the first back. What is the probability that both are red?",
+      "options": [
+        "5/16",
+        "5/14",
+        "25/64",
+        "5/8"
+      ],
+      "answer": 1,
+      "explanation": "Choosing two red from five can be done in 10 ways and any two from eight in 28, so the probability is 10/28 = 5/14. Drawn in sequence it is 5/8 x 4/7, the same number, because the bag is one ball shorter for the second draw.",
+      "shortcut": "Without replacement, the second draw has one fewer of each colour.",
+      "trap": "Answering 25/64, which is the with-replacement answer.",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-24": {
+      "id": "ind7-mcq-24",
+      "qtype": "mcq",
+      "topic": "Statistics — Variance",
+      "difficulty": "Moderate",
+      "prompt": "A set of measurements has a standard deviation of 6. Every measurement is then increased by 10, and the new set is analysed as it stands. What is its standard deviation?",
+      "options": [
+        "4",
+        "60",
+        "6",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "Shifting every value by the same amount shifts the mean by the same amount, so each value's distance from the mean is unchanged and the spread is unchanged. The standard deviation stays 6.",
+      "shortcut": "Adding a constant moves the mean and never the spread.",
+      "trap": "Adding 10 and answering 16.",
+      "tags": [
+        "Statistics — Variance"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-25": {
+      "id": "ind7-mcq-25",
+      "qtype": "mcq",
+      "topic": "Arithmetic — Boats & Streams",
+      "difficulty": "Moderate",
+      "prompt": "A boat covers 12 km in an hour going downstream on a river, and 8 km in an hour coming back upstream at the same engine setting. What is the boat's own speed in still water, in kilometres an hour?",
+      "options": [
+        "10.5",
+        "2",
+        "20",
+        "10"
+      ],
+      "answer": 3,
+      "explanation": "Downstream is the boat's speed plus the current and upstream is the boat's speed minus it, so the boat's speed is the average of the two: (12 + 8)/2 = 10. The current is half their difference, (12 - 8)/2 = 2.",
+      "shortcut": "Still-water speed is the mean of the two speeds; the current is half their difference.",
+      "trap": "Answering 4 = 4, which is twice the current.",
+      "tags": [
+        "Arithmetic — Boats & Streams"
+      ],
+      "section": "QA"
+    },
+    "ind7-mcq-26": {
+      "id": "ind7-mcq-26",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Easy",
+      "prompt": "The works manager wants to know where the process is steadiest, so he asks for the month in which the largest share of the units made went on to pass inspection. Which month is it?",
+      "options": [
+        "April",
+        "February",
+        "June",
+        "January"
+      ],
+      "answer": 0,
+      "explanation": "Passing shares are January 1140/1200 = 0.950; February 1400/1450 = 0.966; March 1000/1100 = 0.909; April 1560/1600 = 0.975; May 1260/1350 = 0.933; June 1425/1500 = 0.950. April's 1560/1600 = 0.975 is the highest, so April is the month he wants.",
+      "shortcut": "Divide passed by made; a large count is not a large proportion.",
+      "trap": "Choosing the month with the most units passing rather than the highest share.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
+      "section": "QA"
+    },
+    "ind7-mcq-27": {
+      "id": "ind7-mcq-27",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Easy",
+      "prompt": "An inspector asks for April's figures on their own. Reading across that row of the record, how many of the units made that month passed inspection?",
+      "options": [
+        "1660",
+        "1560",
+        "1640",
+        "40"
+      ],
+      "answer": 1,
+      "explanation": "April made 1600 units and rejected 40 of them, so 1600 - 40 = 1560 passed inspection. The rejected figure, 40, is the number that did not.",
+      "shortcut": "Subtract the rejected count from the made count.",
+      "trap": "Answering the number rejected, 40.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
+      "section": "QA"
+    },
+    "ind7-mcq-28": {
+      "id": "ind7-mcq-28",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Moderate",
+      "prompt": "The accountant needs the whole outlay for the half year in one line: the cost of production for the six months taken together, in rupees.",
+      "options": [
+        "338,400",
+        "328,000",
+        "334,400",
+        "329,400"
+      ],
+      "answer": 2,
+      "explanation": "Cost is paid on units made, so multiply each month's made count by its own cost and add: 1200 x 40 + 1450 x 38 + 1100 x 45 + 1600 x 42 + 1350 x 36 + 1500 x 44 = 334400.",
+      "shortcut": "Charge what was made; rejected units were still paid for.",
+      "trap": "Charging only the passed units, which understates the outlay as 311,400.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
+      "section": "QA"
+    },
+    "ind7-mcq-29": {
+      "id": "ind7-mcq-29",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Hard",
+      "prompt": "The manager wants a single figure for what each usable piece actually cost across the six months. What was the cost per unit that passed inspection, rounded UP to the next whole rupee?",
+      "options": [
+        "42",
+        "46",
+        "41",
+        "43"
+      ],
+      "answer": 3,
+      "explanation": "Total outlay is 334400 and the units that passed number 7785. Dividing, 334400/7785 = 42.9544, and the rounding rule at the head of the table carries that up to 43.",
+      "shortcut": "Divide the whole outlay by the passed units, then round up once at the end.",
+      "trap": "Rounding down to 42, which the table's rule forbids.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
+      "section": "QA"
+    },
+    "ind7-mcq-30": {
+      "id": "ind7-mcq-30",
+      "qtype": "mcq",
+      "topic": "Data Interpretation",
+      "difficulty": "Moderate",
+      "prompt": "A quality review opens with the worst single month for waste, so the first figure it asks for is the month that rejected the largest number of units. Which month is it?",
+      "options": [
+        "March",
+        "May",
+        "June",
+        "January"
+      ],
+      "answer": 0,
+      "explanation": "Rejections by month are January 60, February 50, March 100, April 40, May 90, June 75. March is highest at 100, and the question asks for the count, not the rate.",
+      "shortcut": "This one is a straight read of the rejected column.",
+      "trap": "Picking by rejection rate, which is a different month.",
+      "tags": [
+        "Data Interpretation"
+      ],
+      "passage": "The table gives six months of output and cost for a small unit.\n\nThe six rows are the whole record. 'Units' are finished pieces that passed inspection; 'rejected' units were made but cannot be sold. Where a question asks for a whole number of units or whole rupees, round UP to the next whole number.\n\nJanuary: 1200 units made, 60 rejected, cost Rs 40 per unit made\nFebruary: 1450 units made, 50 rejected, cost Rs 38 per unit made\nMarch: 1100 units made, 100 rejected, cost Rs 45 per unit made\nApril: 1600 units made, 40 rejected, cost Rs 42 per unit made\nMay: 1350 units made, 90 rejected, cost Rs 36 per unit made\nJune: 1500 units made, 75 rejected, cost Rs 44 per unit made",
+      "section": "QA"
+    },
+    "ind7-sa-01": {
+      "id": "ind7-sa-01",
+      "qtype": "sa",
+      "topic": "Arithmetic — Percentages",
+      "difficulty": "Moderate",
+      "prompt": "A trader marks up a bicycle at Rs 1600. During a festival he raises the marked price by 25% and then offers a discount of 20% on the raised price. What does the bicycle finally sell for, in rupees?",
+      "answerText": "1600",
+      "explanation": "The two percentages act on different amounts, so they do not cancel. The raised price is 1600 x 125/100 = 2000. The discount falls on that raised price, not on 1600: 2000 x 80/100 = 1600. The single factor is 125 x 80 over 10000, and 1600 times that is 1600.",
+      "shortcut": "Successive changes multiply: (100 + a)(100 - b)/10000 in one step.",
+      "trap": "Applying both percentages to 1600 and answering 1680.",
+      "tags": [
+        "Arithmetic — Percentages"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-02": {
+      "id": "ind7-sa-02",
+      "qtype": "sa",
+      "topic": "Arithmetic — Time & Work",
+      "difficulty": "Moderate",
+      "prompt": "Pipe A alone fills an empty tank in 12 hours and pipe B alone fills it in 24 hours. Both pipes are opened together on the empty tank and run until it is full. How many hours does that take?",
+      "answerText": "8",
+      "explanation": "In one hour A fills 1/12 and B fills 1/24 of the tank, so together they fill 1/12 + 1/24 = 36/288 of it. The full tank therefore takes 288/36 = 8 hours.",
+      "shortcut": "Add the rates, never the times; the time is the reciprocal of the sum.",
+      "trap": "Averaging the two times to get 18.",
+      "tags": [
+        "Arithmetic — Time & Work"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-03": {
+      "id": "ind7-sa-03",
+      "qtype": "sa",
+      "topic": "Arithmetic — Mixtures & Alligation",
+      "difficulty": "Easy",
+      "prompt": "A can holds 40 litres of a mixture in which milk and water are in the ratio 3 : 1. How many litres of water must be added so that milk and water are then in the ratio 3 : 2?",
+      "answerText": "10",
+      "explanation": "Nine parts of the 3 : 1 mixture are 4 parts of one part, so the can holds 3 x 10 = 30 litres of milk and 10 litres of water. Adding water leaves the milk at 30 litres, and for a 3 : 2 ratio the water must be 2/3 of that, which is 20 litres. There are already 10, so 20 - 10 = 10 litres go in.",
+      "shortcut": "The unchanged component is milk; scale the other one to it.",
+      "trap": "Taking 3 : 2 of the original 40 litres and adding the difference, which ignores the milk already present.",
+      "tags": [
+        "Arithmetic — Mixtures & Alligation"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-04": {
+      "id": "ind7-sa-04",
+      "qtype": "sa",
+      "topic": "Arithmetic — Interest",
+      "difficulty": "Easy",
+      "prompt": "Rs 8000 is invested for two years at 10% per annum. What is the difference, in rupees, between the compound interest reckoned annually and the simple interest?",
+      "answerText": "80",
+      "explanation": "Simple interest is 8000 x 10 x 2/100 = 1600. Compound interest is 8000(1 + 10/100)^2 - 8000 = 8000 x 110^2/10000 - 8000 = 1680. The difference is 1680 - 1600 = 80. It can be had in one line as P(r/100)^2 for two years: 8000 x (10/100)^2 = 80.",
+      "shortcut": "For two years the gap is exactly P(r/100)^2.",
+      "trap": "Computing the second year's interest on the original principal.",
+      "tags": [
+        "Arithmetic — Interest"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-05": {
+      "id": "ind7-sa-05",
+      "qtype": "sa",
+      "topic": "Arithmetic — Time, Speed & Distance",
+      "difficulty": "Moderate",
+      "prompt": "On a long straight road P cycles at 8 m/s and Q at 6 m/s in the same direction. P starts 200 m behind Q. After how many seconds does P draw level with Q?",
+      "answerText": "100",
+      "explanation": "P gains on Q at 8 - 6 = 2 m/s, and must make up 200 m. That takes 200/2 = 100 seconds. As a check, P covers 8 x 100 = 800 m in that time and Q covers 6 x 100 = 600 m; the difference is 200 m, the original gap.",
+      "shortcut": "Time to close a gap = gap / relative speed.",
+      "trap": "Dividing the gap by P's own speed, as if Q stood still.",
+      "tags": [
+        "Arithmetic — Time, Speed & Distance"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-06": {
+      "id": "ind7-sa-06",
+      "qtype": "sa",
+      "topic": "Algebra — Quadratic Equations",
+      "difficulty": "Easy",
+      "prompt": "The two roots of x^2 - 7x + 12 = 0 are p and q. Find the value of p^2 + q^2.",
+      "answerText": "25",
+      "explanation": "By the coefficient rules p + q = 7 and pq = 12. Then p^2 + q^2 = (p + q)^2 - 2pq = 7^2 - 2 x 12 = 49 - 24 = 25. The roots are 3 and 4, and 9 + 16 agrees.",
+      "shortcut": "p^2 + q^2 = (sum)^2 - 2(product); never solve for the roots.",
+      "trap": "Squaring the product, which gives (pq)^2 rather than p^2 + q^2.",
+      "tags": [
+        "Algebra — Quadratic Equations"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-07": {
+      "id": "ind7-sa-07",
+      "qtype": "sa",
+      "topic": "Algebra — Logarithms",
+      "difficulty": "Easy",
+      "prompt": "If log x to the base 3 plus log x to the base 9 equals 3, where x is a positive real number, find x.",
+      "answerText": "9",
+      "explanation": "Change the second term to base 3: log_(base^2) x = (1/2) log_3 x. The equation becomes (3/2) log_3 x = 3, so log_3 x = 3 x 2/3 = 2 and x = 3^2 = 9. Substituting: log_3 9 = 2 and log_9 9 = 1, and 2 + 1 = 3.",
+      "shortcut": "Convert every log to the smallest base before combining.",
+      "trap": "Solving log_3 x = 3 and answering 27.",
+      "tags": [
+        "Algebra — Logarithms"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-08": {
+      "id": "ind7-sa-08",
+      "qtype": "sa",
+      "topic": "Algebra — Matrices",
+      "difficulty": "Moderate",
+      "prompt": "Let A be the 2 x 2 matrix whose rows are (5, 2) and (7, 3). What is the trace of A squared?",
+      "answerText": "62",
+      "explanation": "Square it. The top-left entry of A^2 is 5x5 + 2x7 = 39, and the bottom-right is 7x2 + 3x3 = 23. The trace is their sum, 39 + 23 = 62. The shortcut agrees: tr(A^2) = (tr A)^2 - 2 det A = 8^2 - 2 x (1) = 64 - 2 = 62.",
+      "shortcut": "tr(A^2) = (tr A)^2 - 2 det A.",
+      "trap": "Squaring the trace, 8^2 = 64, which is tr(A)^2 and not tr(A^2).",
+      "tags": [
+        "Algebra — Matrices"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-09": {
+      "id": "ind7-sa-09",
+      "qtype": "sa",
+      "topic": "Geometry — Polygons",
+      "difficulty": "Easy",
+      "prompt": "A regular hexagon is drawn inside a circle of radius 5 cm, with all six vertices on the circle. Taking root 3 as 1.732 and giving your answer to the nearest whole square centimetre, what is the area of the hexagon?",
+      "answerText": "65",
+      "explanation": "A regular hexagon on a circle of radius R is six equilateral triangles of side R, so its area is 6 x (root 3 / 4) x R^2 = (3 root 3 / 2) R^2. With R = 5 that is (3 x 1.732 / 2) x 25 = 1299/20 = 65 to the nearest whole number.",
+      "shortcut": "Six equilateral triangles of side R; no trigonometry needed.",
+      "trap": "Using the circle's area, 79, which is larger than the inscribed hexagon.",
+      "tags": [
+        "Geometry — Polygons"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-10": {
+      "id": "ind7-sa-10",
+      "qtype": "sa",
+      "topic": "Number System — Divisors",
+      "difficulty": "Easy",
+      "prompt": "How many of the divisors of 3240 are perfect squares?",
+      "answerText": "6",
+      "explanation": "Write 3240 in prime powers: 3240 = 2^3 x 3^4 x 5^1. A divisor is a perfect square exactly when every exponent in it is even, so the exponent of 2 may be 0 or 2 (two choices), the exponent of 3 may be 0, 2 or 4 (three choices), and the exponent of 5 must be 0 (one choice). That gives 2 x 3 x 1 = 6: they are 1, 4, 9, 36, 81, 324.",
+      "shortcut": "For N = prod p^a, the square divisors number prod (floor(a/2) + 1).",
+      "trap": "Counting all divisors, which is (3+1)(4+1)(1+1) = 40.",
+      "tags": [
+        "Number System — Divisors"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-11": {
+      "id": "ind7-sa-11",
+      "qtype": "sa",
+      "topic": "Statistics — Mean & Median",
+      "difficulty": "Moderate",
+      "prompt": "Seven shops reported daily footfall as 11, 12, 13, 14, 15, 19 and 21. By how much does the mean exceed the median, in customers?",
+      "answerText": "1",
+      "explanation": "Seven values in order are 11, 12, 13, 14, 15, 19, 21, so the median is the fourth, 14. Their sum is 105, so the mean is 105/7 = 15. The mean exceeds the median by 15 - 14 = 1.",
+      "shortcut": "For seven ordered values the median is simply the fourth; the mean needs only the sum.",
+      "trap": "Taking the fourth value of the list as printed rather than in order.",
+      "tags": [
+        "Statistics — Mean & Median"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-12": {
+      "id": "ind7-sa-12",
+      "qtype": "sa",
+      "topic": "Set Theory — Sets & Counting",
+      "difficulty": "Hard",
+      "prompt": "In a class every student studies at least one of French or German. Three-quarters of the class study French and two-thirds study German. What fraction of the class, as a fraction in its lowest terms, studies both? Give the numerator plus the denominator.",
+      "answerText": "17",
+      "explanation": "Write the class as 1. With |F| = 3/4 and |G| = 2/3 and |F or G| = 1, inclusion-exclusion gives |F and G| = 3/4 + 2/3 - 1. Over twelfths that is 9/12 + 8/12 - 12/12 = 5/12. The fraction is in its lowest terms, so the numerator plus the denominator is 5 + 12 = 17.",
+      "shortcut": "AuB = A + B - AnB, with the union equal to the whole class.",
+      "trap": "Adding 3/4 and 2/3 and reporting 17/12, which exceeds the class.",
+      "tags": [
+        "Set Theory — Sets & Counting"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-13": {
+      "id": "ind7-sa-13",
+      "qtype": "sa",
+      "topic": "Probability",
+      "difficulty": "Moderate",
+      "prompt": "One card is drawn at random from a standard pack of 52. Four suits of thirteen, and the picture cards are the jack, queen and king. What is the probability that the card is red or a picture card? Give the numerator plus the denominator of the answer in its lowest terms.",
+      "answerText": "21",
+      "explanation": "There are 26 red cards and 12 picture cards, but 6 of them -- the red picture cards -- are counted twice, so the favourable count is 26 + 12 - 6 = 32. The probability is 32/52 = 8/13 in lowest terms, and 8 + 13 = 21.",
+      "shortcut": "Count the overlap out: P(A or B) = P(A) + P(B) - P(A and B).",
+      "trap": "Adding 26/52 and 12/52 and getting 19/26.",
+      "tags": [
+        "Probability"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-14": {
+      "id": "ind7-sa-14",
+      "qtype": "sa",
+      "topic": "Logical Reasoning — Tournament",
+      "difficulty": "Hard",
+      "prompt": "In a league of 6 teams every team plays every other team exactly once, and no match is drawn. How many matches are played in all?",
+      "answerText": "15",
+      "explanation": "Each of the 6 teams plays 5 others, which counts every match twice -- once from each end. So the number of matches is 6 x 5 / 2 = 15.",
+      "shortcut": "n(n-1)/2 for a single round robin; halve because each match has two ends.",
+      "trap": "Answering 30, which counts every match twice.",
+      "tags": [
+        "Logical Reasoning — Tournament"
+      ],
+      "section": "QA"
+    },
+    "ind7-sa-15": {
+      "id": "ind7-sa-15",
+      "qtype": "sa",
+      "topic": "Sequences & Series",
+      "difficulty": "Moderate",
+      "prompt": "A sequence begins 3, 8, 15, 24, 35 and continues by the same rule, in which the gap between consecutive terms grows by 2 each time. What is the eighth term?",
+      "answerText": "80",
+      "explanation": "The gaps are 5, 7, 9, 11, and each gap is 2 more than the one before, so the gaps after these are 13, 15 and 17. Continuing the terms: 3, 8, 15, 24, 35, 48, 63, 80. The eighth term is 80. In closed form the nth term is n^2 + 2n, and 8^2 + 2 x 8 = 80.",
+      "shortcut": "Second differences constant at 2 means an n^2 rule.",
+      "trap": "Adding a constant 2 to each term instead of to each gap.",
+      "tags": [
+        "Sequences & Series"
+      ],
+      "section": "QA"
+    },
+    "ind7-varc-01": {
+      "id": "ind7-varc-01",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The author's main purpose is to",
+      "passage": "For most of the twentieth century the standard account of the spread of writing treated it as a technology that travelled on its own merits: a society acquired it because it was useful, much as it might acquire the wheel. That account has not survived contact with the record. Writing appeared in Mesopotamia for keeping accounts, not for literature, and it was used for roughly a thousand years before anyone thought to record a sentence that was not a transaction. When it did travel, it travelled with the people who already kept accounts.\n\nThe case that has done most to complicate the story is the one from the Andean highlands, where a complex state administered a large population with no writing at all. The knot-records known as khipu encoded quantities, and possibly more than quantities, on cords, and they supported the tribute accounting of an empire of millions. The usual reply, that khipu are not really writing, is worth examining, because it turns out to depend less on what khipu are than on what the person defining writing has already decided writing must do.\n\nTwo assumptions do the work here. The first is that writing is defined by its capacity for prose: if a system cannot record an argument, it is not writing. The second is that the important question about a record system is what it can express rather than what it can administer. Both are assumptions about value dressed as definitions. A tax office is not a failed literary form. It is a functioning institution, and the notation that serves it is doing precisely what notation is for.\n\nNone of this argues that khipu and alphabets are the same kind of thing. The point is narrower and more useful: the category was never neutral. Scholars who wanted to explain why some societies 'reached' writing and others did not needed a definition that would sort the cases for them, and they built one. Once the definition is set aside, the interesting questions become empirical rather than evaluative. What did a given notation make easy to keep track of? What did it make hard? Who could read it, and what did their ability to read it give them? Those questions have answers. 'Is it really writing' has only a decision.",
+      "options": [
+        "describe how khipu records were produced.",
+        "argue that a familiar definition of writing smuggles in an evaluation.",
+        "establish that Andean society had no administration.",
+        "show that alphabetic writing spread more slowly than was thought."
+      ],
+      "answer": 1,
+      "explanation": "The passage spends its middle on the definition of writing and its closing paragraph on the assumption 'dressed as definitions', which is an evaluative claim presented as a neutral one. Production of khipu is never described. Administration is said to have been extensive, not absent. The speed of alphabetic spread is not discussed at all.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The last paragraph usually names the purpose; here it rejects 'is it really writing' as a decision rather than a finding.",
+      "trap": "The khipu discussion is long and vivid, which makes a descriptive answer feel right.",
+      "section": "VARC"
+    },
+    "ind7-varc-02": {
+      "id": "ind7-varc-02",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "According to the passage, writing in Mesopotamia was first used for",
+      "passage": "For most of the twentieth century the standard account of the spread of writing treated it as a technology that travelled on its own merits: a society acquired it because it was useful, much as it might acquire the wheel. That account has not survived contact with the record. Writing appeared in Mesopotamia for keeping accounts, not for literature, and it was used for roughly a thousand years before anyone thought to record a sentence that was not a transaction. When it did travel, it travelled with the people who already kept accounts.\n\nThe case that has done most to complicate the story is the one from the Andean highlands, where a complex state administered a large population with no writing at all. The knot-records known as khipu encoded quantities, and possibly more than quantities, on cords, and they supported the tribute accounting of an empire of millions. The usual reply, that khipu are not really writing, is worth examining, because it turns out to depend less on what khipu are than on what the person defining writing has already decided writing must do.\n\nTwo assumptions do the work here. The first is that writing is defined by its capacity for prose: if a system cannot record an argument, it is not writing. The second is that the important question about a record system is what it can express rather than what it can administer. Both are assumptions about value dressed as definitions. A tax office is not a failed literary form. It is a functioning institution, and the notation that serves it is doing precisely what notation is for.\n\nNone of this argues that khipu and alphabets are the same kind of thing. The point is narrower and more useful: the category was never neutral. Scholars who wanted to explain why some societies 'reached' writing and others did not needed a definition that would sort the cases for them, and they built one. Once the definition is set aside, the interesting questions become empirical rather than evaluative. What did a given notation make easy to keep track of? What did it make hard? Who could read it, and what did their ability to read it give them? Those questions have answers. 'Is it really writing' has only a decision.",
+      "options": [
+        "poetry.",
+        "religious ritual.",
+        "accounting.",
+        "historical record."
+      ],
+      "answer": 2,
+      "explanation": "The passage says it 'appeared in Mesopotamia for keeping accounts, not for literature'. Ritual, history and poetry are all things the passage says came later or not at all within the first thousand years.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The first paragraph states the use directly; do not infer beyond it.",
+      "trap": "The mention of literature later in the same sentence invites the opposite answer.",
+      "section": "VARC"
+    },
+    "ind7-varc-03": {
+      "id": "ind7-varc-03",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The phrase 'assumptions about value dressed as definitions' suggests that the definition of writing",
+      "passage": "For most of the twentieth century the standard account of the spread of writing treated it as a technology that travelled on its own merits: a society acquired it because it was useful, much as it might acquire the wheel. That account has not survived contact with the record. Writing appeared in Mesopotamia for keeping accounts, not for literature, and it was used for roughly a thousand years before anyone thought to record a sentence that was not a transaction. When it did travel, it travelled with the people who already kept accounts.\n\nThe case that has done most to complicate the story is the one from the Andean highlands, where a complex state administered a large population with no writing at all. The knot-records known as khipu encoded quantities, and possibly more than quantities, on cords, and they supported the tribute accounting of an empire of millions. The usual reply, that khipu are not really writing, is worth examining, because it turns out to depend less on what khipu are than on what the person defining writing has already decided writing must do.\n\nTwo assumptions do the work here. The first is that writing is defined by its capacity for prose: if a system cannot record an argument, it is not writing. The second is that the important question about a record system is what it can express rather than what it can administer. Both are assumptions about value dressed as definitions. A tax office is not a failed literary form. It is a functioning institution, and the notation that serves it is doing precisely what notation is for.\n\nNone of this argues that khipu and alphabets are the same kind of thing. The point is narrower and more useful: the category was never neutral. Scholars who wanted to explain why some societies 'reached' writing and others did not needed a definition that would sort the cases for them, and they built one. Once the definition is set aside, the interesting questions become empirical rather than evaluative. What did a given notation make easy to keep track of? What did it make hard? Who could read it, and what did their ability to read it give them? Those questions have answers. 'Is it really writing' has only a decision.",
+      "options": [
+        "has been abandoned by most scholars.",
+        "was invented before khipu were discovered.",
+        "is technically imprecise.",
+        "embeds a judgement about which uses of notation matter."
+      ],
+      "answer": 3,
+      "explanation": "'Dressed as' marks a disguise: something evaluative is being presented as something neutral. The passage spells out the judgement two sentences earlier, that expression matters more than administration. Technical imprecision is not the complaint. The passage says the assumption has done work, not that scholars have dropped it.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'Dressed as' always signals a mismatch between appearance and content.",
+      "trap": "The word 'definition' points at precision, which is not what the sentence is about.",
+      "section": "VARC"
+    },
+    "ind7-varc-04": {
+      "id": "ind7-varc-04",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The author's attitude to the claim that khipu are not really writing is best described as",
+      "passage": "For most of the twentieth century the standard account of the spread of writing treated it as a technology that travelled on its own merits: a society acquired it because it was useful, much as it might acquire the wheel. That account has not survived contact with the record. Writing appeared in Mesopotamia for keeping accounts, not for literature, and it was used for roughly a thousand years before anyone thought to record a sentence that was not a transaction. When it did travel, it travelled with the people who already kept accounts.\n\nThe case that has done most to complicate the story is the one from the Andean highlands, where a complex state administered a large population with no writing at all. The knot-records known as khipu encoded quantities, and possibly more than quantities, on cords, and they supported the tribute accounting of an empire of millions. The usual reply, that khipu are not really writing, is worth examining, because it turns out to depend less on what khipu are than on what the person defining writing has already decided writing must do.\n\nTwo assumptions do the work here. The first is that writing is defined by its capacity for prose: if a system cannot record an argument, it is not writing. The second is that the important question about a record system is what it can express rather than what it can administer. Both are assumptions about value dressed as definitions. A tax office is not a failed literary form. It is a functioning institution, and the notation that serves it is doing precisely what notation is for.\n\nNone of this argues that khipu and alphabets are the same kind of thing. The point is narrower and more useful: the category was never neutral. Scholars who wanted to explain why some societies 'reached' writing and others did not needed a definition that would sort the cases for them, and they built one. Once the definition is set aside, the interesting questions become empirical rather than evaluative. What did a given notation make easy to keep track of? What did it make hard? Who could read it, and what did their ability to read it give them? Those questions have answers. 'Is it really writing' has only a decision.",
+      "options": [
+        "sceptical of the question rather than the answer.",
+        "convinced by it.",
+        "undecided.",
+        "dismissive of the evidence for it."
+      ],
+      "answer": 0,
+      "explanation": "The author does not dispute that khipu differ from alphabets; the closing paragraph says so explicitly. What is rejected is the framing: 'is it really writing has only a decision'. That is scepticism about whether the question is well formed, not a verdict on the evidence or an open mind.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Look for the sentence that concedes something while rejecting the framing.",
+      "trap": "'None of this argues that khipu and alphabets are the same kind of thing' reads like agreement with the claim.",
+      "section": "VARC"
+    },
+    "ind7-varc-05": {
+      "id": "ind7-varc-05",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "Which claim about notation would the author most likely accept?",
+      "passage": "For most of the twentieth century the standard account of the spread of writing treated it as a technology that travelled on its own merits: a society acquired it because it was useful, much as it might acquire the wheel. That account has not survived contact with the record. Writing appeared in Mesopotamia for keeping accounts, not for literature, and it was used for roughly a thousand years before anyone thought to record a sentence that was not a transaction. When it did travel, it travelled with the people who already kept accounts.\n\nThe case that has done most to complicate the story is the one from the Andean highlands, where a complex state administered a large population with no writing at all. The knot-records known as khipu encoded quantities, and possibly more than quantities, on cords, and they supported the tribute accounting of an empire of millions. The usual reply, that khipu are not really writing, is worth examining, because it turns out to depend less on what khipu are than on what the person defining writing has already decided writing must do.\n\nTwo assumptions do the work here. The first is that writing is defined by its capacity for prose: if a system cannot record an argument, it is not writing. The second is that the important question about a record system is what it can express rather than what it can administer. Both are assumptions about value dressed as definitions. A tax office is not a failed literary form. It is a functioning institution, and the notation that serves it is doing precisely what notation is for.\n\nNone of this argues that khipu and alphabets are the same kind of thing. The point is narrower and more useful: the category was never neutral. Scholars who wanted to explain why some societies 'reached' writing and others did not needed a definition that would sort the cases for them, and they built one. Once the definition is set aside, the interesting questions become empirical rather than evaluative. What did a given notation make easy to keep track of? What did it make hard? Who could read it, and what did their ability to read it give them? Those questions have answers. 'Is it really writing' has only a decision.",
+      "options": [
+        "The value of writing lies in its capacity for argument.",
+        "A notation's importance can be assessed by what it makes easy to track.",
+        "A society without prose has no record system worth studying.",
+        "Khipu should be classified as alphabetic writing."
+      ],
+      "answer": 1,
+      "explanation": "The final paragraph proposes exactly this: ask what a notation made easy to keep track of and what it made hard. The second and fourth options restate the assumption the passage is attacking. The third is denied outright by the concession that the two are not the same kind of thing.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "An 'accept' question usually asks you to pick the passage's own recommendation.",
+      "trap": "Option D sounds humane and literary, which suits the passage's tone but not its argument.",
+      "section": "VARC"
+    },
+    "ind7-varc-06": {
+      "id": "ind7-varc-06",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The example of the Andean state is introduced in order to",
+      "passage": "For most of the twentieth century the standard account of the spread of writing treated it as a technology that travelled on its own merits: a society acquired it because it was useful, much as it might acquire the wheel. That account has not survived contact with the record. Writing appeared in Mesopotamia for keeping accounts, not for literature, and it was used for roughly a thousand years before anyone thought to record a sentence that was not a transaction. When it did travel, it travelled with the people who already kept accounts.\n\nThe case that has done most to complicate the story is the one from the Andean highlands, where a complex state administered a large population with no writing at all. The knot-records known as khipu encoded quantities, and possibly more than quantities, on cords, and they supported the tribute accounting of an empire of millions. The usual reply, that khipu are not really writing, is worth examining, because it turns out to depend less on what khipu are than on what the person defining writing has already decided writing must do.\n\nTwo assumptions do the work here. The first is that writing is defined by its capacity for prose: if a system cannot record an argument, it is not writing. The second is that the important question about a record system is what it can express rather than what it can administer. Both are assumptions about value dressed as definitions. A tax office is not a failed literary form. It is a functioning institution, and the notation that serves it is doing precisely what notation is for.\n\nNone of this argues that khipu and alphabets are the same kind of thing. The point is narrower and more useful: the category was never neutral. Scholars who wanted to explain why some societies 'reached' writing and others did not needed a definition that would sort the cases for them, and they built one. Once the definition is set aside, the interesting questions become empirical rather than evaluative. What did a given notation make easy to keep track of? What did it make hard? Who could read it, and what did their ability to read it give them? Those questions have answers. 'Is it really writing' has only a decision.",
+      "options": [
+        "date the invention of the khipu.",
+        "prove that writing is unnecessary for complex government.",
+        "show that a single counter-example complicates an account already under strain.",
+        "compare two systems of notation in detail."
+      ],
+      "answer": 2,
+      "explanation": "The passage says the case 'has done most to complicate the story', which is a claim about its role in an argument already found wanting, not a proof of necessity either way. The comparison is explicitly not detailed, and no date is offered.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'In order to' asks for a role in the argument, not a fact about the example.",
+      "trap": "The word 'prove' feels decisive, and the example is indeed the strongest evidence offered.",
+      "section": "VARC"
+    },
+    "ind7-varc-07": {
+      "id": "ind7-varc-07",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "The passage's central claim is that",
+      "passage": "The argument for charging drivers for road use has an unusual property: it is almost universally endorsed by transport economists and almost universally resented by the people who would pay it. The standard explanation is that the public has not understood the case. That explanation is too kind to the economists. Most objections are not misunderstandings of the economics; they are claims about fairness that the economics has no way to answer.\n\nConsider what a congestion charge does. It prices a road that was previously unpriced. Efficiency improves, because a scarce resource now goes to those who value it most, and the improvement is real. But the distribution of that gain is not neutral, and the charge is regressive in a specific sense: it falls on a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one. A scheme can be efficient and regressive at once. When it is, the economist's case answers a question the objector was not asking.\n\nThe reply usually offered is that the revenue can be recycled, returned as a rebate or spent on the transport the charge is meant to ration. This is true, and it is also a separate policy. Whether a charge is fair depends on the whole package, and the package is a political choice that the efficiency argument does not settle. Presenting the charge alone as obviously correct, and the objection as ignorance, has the effect of removing that choice from the room.\n\nThere is a further cost, which the economists tend to underrate. A charge that is efficient but is experienced as unfair does not survive contact with a ballot. Schemes withdrawn after protest are not hypothetical; they are the ordinary fate of the ones introduced without a rebate attached. The efficiency argument, made in isolation and pressed hard, is therefore not merely impolitic. It is a reason the policy fails.",
+      "options": [
+        "the public misunderstands the economics of road pricing.",
+        "rebates make congestion charges unnecessary.",
+        "congestion charges are economically unsound.",
+        "objections to road pricing are mostly claims about fairness that economics cannot settle."
+      ],
+      "answer": 3,
+      "explanation": "The first paragraph sets it out: objections 'are claims about fairness that the economics has no way to answer'. Economic soundness is conceded throughout, not denied. Public misunderstanding is named as the standard explanation and then rejected as 'too kind'. Rebates are said to matter, not to make the charge unnecessary.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "The sentence after 'That explanation is too kind' carries the thesis.",
+      "trap": "The opening sentence sets up an efficiency case, so an answer about economic soundness feels central.",
+      "section": "VARC"
+    },
+    "ind7-varc-08": {
+      "id": "ind7-varc-08",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Easy",
+      "prompt": "'Regressive in a specific sense' is explained in the passage as a charge that",
+      "passage": "The argument for charging drivers for road use has an unusual property: it is almost universally endorsed by transport economists and almost universally resented by the people who would pay it. The standard explanation is that the public has not understood the case. That explanation is too kind to the economists. Most objections are not misunderstandings of the economics; they are claims about fairness that the economics has no way to answer.\n\nConsider what a congestion charge does. It prices a road that was previously unpriced. Efficiency improves, because a scarce resource now goes to those who value it most, and the improvement is real. But the distribution of that gain is not neutral, and the charge is regressive in a specific sense: it falls on a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one. A scheme can be efficient and regressive at once. When it is, the economist's case answers a question the objector was not asking.\n\nThe reply usually offered is that the revenue can be recycled, returned as a rebate or spent on the transport the charge is meant to ration. This is true, and it is also a separate policy. Whether a charge is fair depends on the whole package, and the package is a political choice that the efficiency argument does not settle. Presenting the charge alone as obviously correct, and the objection as ignorance, has the effect of removing that choice from the room.\n\nThere is a further cost, which the economists tend to underrate. A charge that is efficient but is experienced as unfair does not survive contact with a ballot. Schemes withdrawn after protest are not hypothetical; they are the ordinary fate of the ones introduced without a rebate attached. The efficiency argument, made in isolation and pressed hard, is therefore not merely impolitic. It is a reason the policy fails.",
+      "options": [
+        "falls on a fixed quantity of a necessity, so it takes a larger share of a small budget.",
+        "is collected only from wealthy drivers.",
+        "raises more revenue than the road costs.",
+        "rises with the distance travelled."
+      ],
+      "answer": 0,
+      "explanation": "The passage defines it immediately and in those words: it falls on 'a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one'. Nothing about distance, the identity of payers, or revenue against cost is offered.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "When a passage defines its own term in the same sentence, the definition is the answer.",
+      "trap": "The word 'specific' suggests a technical sense, which invites a technical guess.",
+      "section": "VARC"
+    },
+    "ind7-varc-09": {
+      "id": "ind7-varc-09",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "The author says the standard explanation is 'too kind to the economists' because it",
+      "passage": "The argument for charging drivers for road use has an unusual property: it is almost universally endorsed by transport economists and almost universally resented by the people who would pay it. The standard explanation is that the public has not understood the case. That explanation is too kind to the economists. Most objections are not misunderstandings of the economics; they are claims about fairness that the economics has no way to answer.\n\nConsider what a congestion charge does. It prices a road that was previously unpriced. Efficiency improves, because a scarce resource now goes to those who value it most, and the improvement is real. But the distribution of that gain is not neutral, and the charge is regressive in a specific sense: it falls on a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one. A scheme can be efficient and regressive at once. When it is, the economist's case answers a question the objector was not asking.\n\nThe reply usually offered is that the revenue can be recycled, returned as a rebate or spent on the transport the charge is meant to ration. This is true, and it is also a separate policy. Whether a charge is fair depends on the whole package, and the package is a political choice that the efficiency argument does not settle. Presenting the charge alone as obviously correct, and the objection as ignorance, has the effect of removing that choice from the room.\n\nThere is a further cost, which the economists tend to underrate. A charge that is efficient but is experienced as unfair does not survive contact with a ballot. Schemes withdrawn after protest are not hypothetical; they are the ordinary fate of the ones introduced without a rebate attached. The efficiency argument, made in isolation and pressed hard, is therefore not merely impolitic. It is a reason the policy fails.",
+      "options": [
+        "credits them with more public support than they have.",
+        "treats a disagreement about values as a failure of understanding.",
+        "assumes economists pay the charge themselves.",
+        "underestimates the revenue a charge raises."
+      ],
+      "answer": 1,
+      "explanation": "Calling the objection ignorance lets the economist keep the argument and blame the audience. The passage's alternative is that objectors understand and disagree about fairness, which is a disagreement in values. Public support, who pays, and revenue levels play no part in the phrase.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "'Too kind' means the explanation gives the economists an undeserved exit.",
+      "trap": "Kindness suggests generosity of spirit, which points at public support rather than at who is being let off.",
+      "section": "VARC"
+    },
+    "ind7-varc-10": {
+      "id": "ind7-varc-10",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Moderate",
+      "prompt": "Which statement would the author most likely reject?",
+      "passage": "The argument for charging drivers for road use has an unusual property: it is almost universally endorsed by transport economists and almost universally resented by the people who would pay it. The standard explanation is that the public has not understood the case. That explanation is too kind to the economists. Most objections are not misunderstandings of the economics; they are claims about fairness that the economics has no way to answer.\n\nConsider what a congestion charge does. It prices a road that was previously unpriced. Efficiency improves, because a scarce resource now goes to those who value it most, and the improvement is real. But the distribution of that gain is not neutral, and the charge is regressive in a specific sense: it falls on a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one. A scheme can be efficient and regressive at once. When it is, the economist's case answers a question the objector was not asking.\n\nThe reply usually offered is that the revenue can be recycled, returned as a rebate or spent on the transport the charge is meant to ration. This is true, and it is also a separate policy. Whether a charge is fair depends on the whole package, and the package is a political choice that the efficiency argument does not settle. Presenting the charge alone as obviously correct, and the objection as ignorance, has the effect of removing that choice from the room.\n\nThere is a further cost, which the economists tend to underrate. A charge that is efficient but is experienced as unfair does not survive contact with a ballot. Schemes withdrawn after protest are not hypothetical; they are the ordinary fate of the ones introduced without a rebate attached. The efficiency argument, made in isolation and pressed hard, is therefore not merely impolitic. It is a reason the policy fails.",
+      "options": [
+        "Whether a road charge is fair depends on more than the charge itself.",
+        "An efficient policy that is experienced as unfair may still endure.",
+        "Rebates are irrelevant to the fairness of a charge.",
+        "The revenue from a charge can be returned to drivers."
+      ],
+      "answer": 2,
+      "explanation": "The third paragraph makes fairness depend on 'the whole package', and a rebate is part of that package, so calling rebates irrelevant contradicts the passage directly. The first option restates the passage; the fourth is granted; the second is the opposite of the passage's claim that such schemes are usually withdrawn.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "A 'reject' question: look for the option that contradicts an explicit sentence.",
+      "trap": "Option B is the passage's own claim reversed, which is easy to misread as agreement.",
+      "section": "VARC"
+    },
+    "ind7-varc-11": {
+      "id": "ind7-varc-11",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The final paragraph adds to the argument by",
+      "passage": "The argument for charging drivers for road use has an unusual property: it is almost universally endorsed by transport economists and almost universally resented by the people who would pay it. The standard explanation is that the public has not understood the case. That explanation is too kind to the economists. Most objections are not misunderstandings of the economics; they are claims about fairness that the economics has no way to answer.\n\nConsider what a congestion charge does. It prices a road that was previously unpriced. Efficiency improves, because a scarce resource now goes to those who value it most, and the improvement is real. But the distribution of that gain is not neutral, and the charge is regressive in a specific sense: it falls on a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one. A scheme can be efficient and regressive at once. When it is, the economist's case answers a question the objector was not asking.\n\nThe reply usually offered is that the revenue can be recycled, returned as a rebate or spent on the transport the charge is meant to ration. This is true, and it is also a separate policy. Whether a charge is fair depends on the whole package, and the package is a political choice that the efficiency argument does not settle. Presenting the charge alone as obviously correct, and the objection as ignorance, has the effect of removing that choice from the room.\n\nThere is a further cost, which the economists tend to underrate. A charge that is efficient but is experienced as unfair does not survive contact with a ballot. Schemes withdrawn after protest are not hypothetical; they are the ordinary fate of the ones introduced without a rebate attached. The efficiency argument, made in isolation and pressed hard, is therefore not merely impolitic. It is a reason the policy fails.",
+      "options": [
+        "conceding that economists are right about efficiency.",
+        "comparing two cities that introduced charges.",
+        "quantifying the revenue a charge would raise.",
+        "showing that the political failure of the policy is itself a cost of arguing it badly."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph moves from fairness to consequences: pressed in isolation, the efficiency argument is 'a reason the policy fails'. No figures, no cities and no new concession appear; efficiency was conceded earlier.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Ask what the paragraph adds, not what the passage already established.",
+      "trap": "The concession about efficiency is real but belongs to the second paragraph, not this one.",
+      "section": "VARC"
+    },
+    "ind7-varc-12": {
+      "id": "ind7-varc-12",
+      "qtype": "mcq",
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "prompt": "The tone of the passage towards transport economists is best described as",
+      "passage": "The argument for charging drivers for road use has an unusual property: it is almost universally endorsed by transport economists and almost universally resented by the people who would pay it. The standard explanation is that the public has not understood the case. That explanation is too kind to the economists. Most objections are not misunderstandings of the economics; they are claims about fairness that the economics has no way to answer.\n\nConsider what a congestion charge does. It prices a road that was previously unpriced. Efficiency improves, because a scarce resource now goes to those who value it most, and the improvement is real. But the distribution of that gain is not neutral, and the charge is regressive in a specific sense: it falls on a fixed quantity of a necessity, so it takes a larger share of a small budget than of a large one. A scheme can be efficient and regressive at once. When it is, the economist's case answers a question the objector was not asking.\n\nThe reply usually offered is that the revenue can be recycled, returned as a rebate or spent on the transport the charge is meant to ration. This is true, and it is also a separate policy. Whether a charge is fair depends on the whole package, and the package is a political choice that the efficiency argument does not settle. Presenting the charge alone as obviously correct, and the objection as ignorance, has the effect of removing that choice from the room.\n\nThere is a further cost, which the economists tend to underrate. A charge that is efficient but is experienced as unfair does not survive contact with a ballot. Schemes withdrawn after protest are not hypothetical; they are the ordinary fate of the ones introduced without a rebate attached. The efficiency argument, made in isolation and pressed hard, is therefore not merely impolitic. It is a reason the policy fails.",
+      "options": [
+        "critical but conceding their central claim.",
+        "wholly admiring.",
+        "contemptuous.",
+        "hostile and dismissive."
+      ],
+      "answer": 0,
+      "explanation": "The passage grants that 'the improvement is real' and that the economists' efficiency case is correct, while criticising the way they argue it and the distributional blind spot. That is criticism inside agreement, not contempt or hostility, and not admiration.",
+      "tags": [
+        "Reading Comprehension"
+      ],
+      "shortcut": "Look for both a concession and a criticism and pick the option that carries both.",
+      "trap": "Phrases like 'too kind' and 'tend to underrate' sound hostile, and one hostile word is enough to pull an answer.",
+      "section": "VARC"
+    },
+    "ind7-varc-13": {
+      "id": "ind7-varc-13",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The committee had been told the accounts were sound, but the auditor ___ at the last moment and refused to sign them.",
+      "options": [
+        "backed onto",
+        "backed out",
+        "backed up",
+        "backed down"
+      ],
+      "answer": 1,
+      "explanation": "'Back out' means to withdraw from an undertaking already accepted, which is what the auditor does. 'Back up' means to support, or to make a copy. 'Back down' means to withdraw a claim under pressure, which does not fit a refusal to sign. 'Back onto' describes a vehicle reversing.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "'At the last moment' signals withdrawal from something already agreed.",
+      "trap": "'Back down' also means retreating, but it describes abandoning a position under pressure rather than declining to sign.",
+      "section": "VARC"
+    },
+    "ind7-varc-14": {
+      "id": "ind7-varc-14",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Moderate",
+      "prompt": "The two accounts of the accident differ in every particular, and it will take more than one interview to ___ which of them is closer to what happened.",
+      "options": [
+        "get over",
+        "get across",
+        "get at",
+        "get by"
+      ],
+      "answer": 2,
+      "explanation": "'Get at' means to reach or discover something that is not immediately available, which is the work of establishing what happened. 'Get across' means to communicate something successfully. 'Get by' means to manage with limited means. 'Get over' means to recover from.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "If the object is a truth that has to be reached, the verb is 'get at'.",
+      "trap": "'Get across' is common in report-writing and sounds official.",
+      "section": "VARC"
+    },
+    "ind7-varc-15": {
+      "id": "ind7-varc-15",
+      "qtype": "mcq",
+      "topic": "Phrasal Verbs",
+      "difficulty": "Easy",
+      "prompt": "The department had promised the new system for two years, and when the deadline passed without it, the explanation the director gave did not ___ with the one the engineers had given.",
+      "options": [
+        "ring in",
+        "tally up",
+        "square up",
+        "line up"
+      ],
+      "answer": 3,
+      "explanation": "'Line up with' means to be consistent with, which is what a comparison of two accounts tests. 'Tally up' means to add up a set of figures. 'Square up' means to settle a debt or to prepare for a fight. 'Ring in' means to telephone or to announce.",
+      "tags": [
+        "Phrasal Verbs"
+      ],
+      "shortcut": "Two accounts that should agree either 'line up' or fail to.",
+      "trap": "'Square up with' looks close, but it settles a debt rather than comparing stories.",
+      "section": "VARC"
+    },
+    "ind7-varc-16": {
+      "id": "ind7-varc-16",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "The consultants delivered a fifty-page report that recommended exactly what the staff had proposed in the first week. It was, as one manager put it, ___.",
+      "options": [
+        "old wine in new bottles",
+        "a storm in a teacup",
+        "a shot in the dark",
+        "a red herring"
+      ],
+      "answer": 0,
+      "explanation": "'Old wine in new bottles' describes something familiar presented as though it were new, which is exactly a restatement of what staff already said inside a long document. 'A red herring' is a distraction from the real question. 'A storm in a teacup' is disproportionate fuss about something trivial. 'A shot in the dark' is a guess.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "The contrast between the length of the report and the age of its content is the whole joke.",
+      "trap": "'A storm in a teacup' fits the sense of fuss, but the complaint here is about novelty, not size.",
+      "section": "VARC"
+    },
+    "ind7-varc-17": {
+      "id": "ind7-varc-17",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Easy",
+      "prompt": "The team had no budget, no authority and a fortnight to act, so they did what they could and decided to ___ until the new year, when the restructuring would be settled.",
+      "options": [
+        "beat time",
+        "mark time",
+        "call time",
+        "keep time"
+      ],
+      "answer": 1,
+      "explanation": "'Mark time' means to wait in position without making progress, which is what doing what one can while waiting for a decision amounts to. 'Call time' means to end something. 'Keep time' means to maintain rhythm. 'Beat time' means to indicate rhythm physically.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "'Until' plus a pending decision points at waiting rather than ending.",
+      "trap": "'Call time' sounds decisive and suits a deadline, but it closes the matter instead of waiting.",
+      "section": "VARC"
+    },
+    "ind7-varc-18": {
+      "id": "ind7-varc-18",
+      "qtype": "mcq",
+      "topic": "Idioms",
+      "difficulty": "Moderate",
+      "prompt": "For three meetings the officer had promised a decision, then produced a reason each time for why it could not be taken. By the fourth, the chair said the pattern was clear enough and asked him to ___.",
+      "options": [
+        "draw the short straw",
+        "take the bull by the horns",
+        "put his cards on the table",
+        "lay down the law"
+      ],
+      "answer": 2,
+      "explanation": "'Put your cards on the table' means to state your real position openly, which is what the chair is asking for after three evasions. 'Lay down the law' means to issue instructions with authority, which is what the chair does rather than requests. 'Draw the short straw' means to be chosen for something unpleasant. 'Take the bull by the horns' means to confront a difficulty directly, which the officer is being asked to stop avoiding.",
+      "tags": [
+        "Idioms"
+      ],
+      "shortcut": "Three evasions followed by a request means the request is for candour.",
+      "trap": "'Take the bull by the horns' also involves facing something, but it names the action rather than the disclosure.",
+      "section": "VARC"
+    },
+    "ind7-varc-19": {
+      "id": "ind7-varc-19",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "A bridge is inspected every two years, and the inspections are thorough. The difficulty is what an inspection can see. A crack that has begun inside a bearing is invisible until it reaches the surface, and by then it has been growing for longer than the interval between visits. ___",
+      "options": [
+        "Inspections should therefore be made annual.",
+        "Bearings are the least reliable part of any bridge.",
+        "The bridge is therefore unsafe and should be closed.",
+        "An inspection schedule measures how often we look, not how much we can know."
+      ],
+      "answer": 3,
+      "explanation": "The paragraph's point is a limit on what looking can reveal, not a verdict on the bridge or a figure for how often to look. The second option draws the conclusion the contrast supports, keeping visibility distinct from frequency. Closing the bridge is far stronger than the evidence. Annual inspections do not fix invisibility. Nothing is said about bearings against other parts.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The last sentence should draw the paragraph's own distinction, which is looking often against seeing deep.",
+      "trap": "The third option sounds like the practical response the passage is building towards.",
+      "section": "VARC"
+    },
+    "ind7-varc-20": {
+      "id": "ind7-varc-20",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Moderate",
+      "prompt": "The museum's labels were rewritten to remove every word a visitor might not know. Visitors read them more quickly, and surveys showed higher satisfaction. What the surveys could not show was whether anything had been understood, because the questions had been rewritten too. ___",
+      "options": [
+        "The improvement that was measured and the improvement that was wanted are not the same thing.",
+        "Visitors prefer simpler labels.",
+        "Surveys are an unreliable instrument in museums.",
+        "Plain language is therefore a mistake."
+      ],
+      "answer": 0,
+      "explanation": "The paragraph sets measured satisfaction against unmeasured understanding and leaves the contrast standing. The second option names that gap without condemning plain language, which the passage does not do. Visitor preference is already granted. Blaming surveys generally overreaches from one design fault.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "When a paragraph sets A against not-B, the closing sentence should name the difference.",
+      "trap": "The fourth option is a tempting generalisation, and it is the explanation the passage offers for one case only.",
+      "section": "VARC"
+    },
+    "ind7-varc-21": {
+      "id": "ind7-varc-21",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "For twenty years the agency published its error rate and for twenty years it fell. Then it changed what counted as an error, and the rate fell faster than the work improved. Nobody had done anything wrong; the measure had simply been made ___.",
+      "options": [
+        "more precise.",
+        "easier to satisfy without the underlying work changing.",
+        "public for the first time.",
+        "available to the press."
+      ],
+      "answer": 1,
+      "explanation": "The paragraph's evidence is that the rate fell faster than the work improved, which means the measured thing had come loose from the thing it was supposed to measure. The second option states exactly that. Greater precision would not explain the divergence. Publication is not at issue, since the rate had been published for twenty years.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "'The rate fell faster than the work improved' is the sentence that tells you what the blank must mean.",
+      "trap": "'More precise' sounds like a technical improvement, and precision is often the stated aim of a metric change.",
+      "section": "VARC"
+    },
+    "ind7-varc-22": {
+      "id": "ind7-varc-22",
+      "qtype": "mcq",
+      "topic": "Paragraph Completion",
+      "difficulty": "Hard",
+      "prompt": "Two departments were asked to forecast demand for the same service. One used a model with forty inputs, the other a rule of thumb and last year's figures. Over three years the simpler forecast was closer every time. The reason is not that models are useless but that ___",
+      "options": [
+        "the first department had an interest in a high forecast.",
+        "the second department employed better analysts.",
+        "a forecast is judged on a handful of cases, and a model with forty inputs has forty chances to be wrong.",
+        "demand for the service is unpredictable."
+      ],
+      "answer": 2,
+      "explanation": "The closing clause has to supply the mechanism behind the result, and the second option supplies one that follows from the facts given: many inputs, few observations. Analyst quality, unpredictability and motive are all introduced by the option and supported by nothing in the paragraph.",
+      "tags": [
+        "Paragraph Completion"
+      ],
+      "shortcut": "The 'not X but Y' frame tells you the blank must give the real cause, so look for a mechanism, not a motive.",
+      "trap": "Option D offers a story about incentives, which is vivid and entirely unsupported.",
+      "section": "VARC"
+    },
+    "ind7-varc-23": {
+      "id": "ind7-varc-23",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The number of applications received this year have risen sharply, chiefly because the deadline was moved forward and the fee was reduced.",
+      "options": [
+        "The number of applications received this year have rose sharply",
+        "The numbers of applications received this year has risen sharply",
+        "The number of applications received this year have risen sharply",
+        "The number of applications received this year has risen sharply"
+      ],
+      "answer": 3,
+      "explanation": "'The number of' is a singular subject taking a singular verb, so 'has risen' is required. The plural noun 'applications' sits nearest the verb and pulls it toward the plural, which is how the error survives proofreading. The third option compounds a subject-verb error with a tense error, and the fourth changes the subject to 'numbers', which the sentence does not support — there is one number.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "'The number of' is singular; 'a number of' is plural.",
+      "trap": "The plural noun immediately before the verb is the strongest local cue, and it is the wrong one.",
+      "section": "VARC"
+    },
+    "ind7-varc-24": {
+      "id": "ind7-varc-24",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Neither the chair nor the two external members was willing to say on the record that the proposal had been rejected.",
+      "options": [
+        "Neither the chair nor the two external members were willing to say",
+        "Neither the chair or the two external members was willing to say",
+        "Neither the chair nor the two external members was willing for saying",
+        "Neither the chair nor the two external members was willing to say"
+      ],
+      "answer": 0,
+      "explanation": "In a 'neither ... nor' construction the verb agrees with the nearer subject, which here is 'the two external members' and is plural, so it must be 'were willing'. The third option breaks the correlative pair, which has to be 'neither ... nor'. The fourth replaces the infinitive 'to say' with a construction English does not use here.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "With 'neither ... nor', look at the subject after 'nor'.",
+      "trap": "'Neither' reads as singular and is often enough to justify the singular verb — but not when 'nor' is followed by a plural.",
+      "section": "VARC"
+    },
+    "ind7-varc-25": {
+      "id": "ind7-varc-25",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "Having examined the samples for six weeks, the contamination was traced by the laboratory to a single supplier in the north.",
+      "options": [
+        "the contamination was traced by the laboratory to a single supplier",
+        "the laboratory traced the contamination to a single supplier",
+        "the contamination has been traced by the laboratory to a single supplier",
+        "the laboratory was tracing the contamination to a single supplier"
+      ],
+      "answer": 1,
+      "explanation": "The opening participial phrase 'having examined the samples' has to modify the subject of the main clause. As printed, that subject is 'the contamination', which did not examine anything. The second option makes the laboratory the subject, which is what did the examining. The third keeps the same dangling participle, and the fourth changes the tense without fixing the attachment.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Ask who performed the opening action; that party must be the subject of the main clause.",
+      "trap": "The passive construction reads formal and scientific, which makes it feel more careful than it is.",
+      "section": "VARC"
+    },
+    "ind7-varc-26": {
+      "id": "ind7-varc-26",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The report is more complete than the one issued in March, but it is also considerably longer, and few of the people it is written for will read it carefully.",
+      "options": [
+        "most complete than the one issued in March",
+        "more complete as the one issued in March",
+        "more complete than the one issued in March",
+        "more complete than the one issued in March was"
+      ],
+      "answer": 2,
+      "explanation": "The printed clause is already correct. 'More complete' is the comparative and takes 'than'; the standard of comparison is supplied by 'the one issued in March', and no verb is needed to complete it. The second option adds a redundant 'was', the third uses a superlative with 'than', and the fourth pairs 'more' with 'as'. When the printed version is right, the option that repeats it is the key — this item tests whether you will manufacture an error under pressure.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Not every fault is where the options change most; check whether the sentence has one at all.",
+      "trap": "Four options agree on a change and the unchanged one looks like the careless choice.",
+      "section": "VARC"
+    },
+    "ind7-varc-27": {
+      "id": "ind7-varc-27",
+      "qtype": "mcq",
+      "topic": "Error Correction",
+      "difficulty": "Moderate",
+      "prompt": "The committee has decided to postpone the decision until such time that the consultation is completed and the responses have been analysed.",
+      "options": [
+        "until such time when the consultation is completed",
+        "until such a time that the consultation completes",
+        "until such time that the consultation is completed",
+        "until such time as the consultation is completed"
+      ],
+      "answer": 3,
+      "explanation": "The fixed phrase is 'until such time as'. 'Such time that' is a common blend of 'such time as' and 'so that'. 'Such time when' uses a relative adverb the phrase does not take, and the fourth option changes both the connective and the passive, which the sentence's parallel with 'have been analysed' requires.",
+      "tags": [
+        "Error Correction"
+      ],
+      "shortcut": "Learn the fixed frame 'such time as'; the alternatives are all blends of it with something else.",
+      "trap": "'Such ... that' is a real construction in other contexts, which makes it feel available here.",
+      "section": "VARC"
+    },
+    "ind7-varc-28": {
+      "id": "ind7-varc-28",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The biography is ___ about its subject's faults and ___ about her achievements: it devotes three chapters to a single error and dismisses a decade of work in a paragraph.",
+      "options": [
+        "exhaustive ... perfunctory",
+        "perfunctory ... exhaustive",
+        "silent ... detailed",
+        "candid ... generous"
+      ],
+      "answer": 0,
+      "explanation": "The colon fixes the order: three chapters on one error is exhaustive treatment of the faults, and a paragraph for a decade is perfunctory treatment of the achievements. The second option reverses the pair. The third contradicts the length given for the faults. The fourth has the right tone for the first blank but 'generous' is the opposite of what the second half describes.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "A colon after two blanks maps its two clauses onto them in order.",
+      "trap": "'Candid' is true of the first blank's tone, so half the sentence validates option D.",
+      "section": "VARC"
+    },
+    "ind7-varc-29": {
+      "id": "ind7-varc-29",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The village's objection to the by-pass was not ___ but ___: nobody disputed that the traffic would fall, and everybody doubted that the shops would survive the four years of construction.",
+      "options": [
+        "mild ... stubborn",
+        "economic ... sentimental",
+        "sentimental ... economic",
+        "technical ... procedural"
+      ],
+      "answer": 1,
+      "explanation": "The two things named after the colon are a traffic fact, which is economic, and a doubt about shops lasting four years, which is also about livelihood rather than sentiment — so the contrast is between a narrow economic case the villagers accept and a broader economic fear they hold. The second option reverses it. Procedural concerns are not mentioned. The fourth describes intensity rather than grounds, and nothing supports it.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "Read the colon clauses first, then decide what the two blanks must contrast.",
+      "trap": "Traffic and shops can both be read as economic, so the item punishes a hurried reading of 'not X but Y' as a simple antithesis.",
+      "section": "VARC"
+    },
+    "ind7-varc-30": {
+      "id": "ind7-varc-30",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The paper's argument is ___ if its central premise holds, but that premise is exactly what the ___ evidence in the field has begun to unsettle.",
+      "options": [
+        "sound ... oldest",
+        "unusual ... newest",
+        "sound ... newest",
+        "flawed ... oldest"
+      ],
+      "answer": 2,
+      "explanation": "The conditional 'if its central premise holds' sets up a concession, so the first blank must be approving, which rules out 'flawed'. The second blank needs evidence capable of unsettling a premise, and recent evidence is what the word 'begun' implies, so 'newest' fits and 'oldest' does not. 'Unusual' does not follow from a conditional at all.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'If X holds' in a concessive clause makes the main clause approving.",
+      "trap": "Option C pairs a correct first blank with a second blank that makes 'begun' incoherent.",
+      "section": "VARC"
+    },
+    "ind7-varc-31": {
+      "id": "ind7-varc-31",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "Her criticism was ___ to the point of ___ : she named the flaw, quoted the passage that contained it, and stopped.",
+      "options": [
+        "diffuse ... generosity",
+        "gentle ... evasion",
+        "elaborate ... tedium",
+        "terse ... abruptness"
+      ],
+      "answer": 3,
+      "explanation": "The colon lists what she did — named, quoted, stopped — which is brevity, so the first blank must mean brief and the second must name a fault of that same brevity. 'Terse ... abruptness' does both. 'Diffuse', 'gentle' and 'elaborate' contradict the stopping, and 'evasion' contradicts the naming of the flaw.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon's list is the evidence; match both blanks to it.",
+      "trap": "'To the point of' usually precedes a fault, and 'abruptness' is the fault that brevity produces.",
+      "section": "VARC"
+    },
+    "ind7-varc-32": {
+      "id": "ind7-varc-32",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The ministry's response was ___ when it should have been ___ : a two-line statement appeared within the hour, and the technical annex that settled the question took eleven months.",
+      "options": [
+        "prompt ... thorough",
+        "thorough ... prompt",
+        "cautious ... hasty",
+        "prompt ... cautious"
+      ],
+      "answer": 0,
+      "explanation": "The colon gives the two times: within the hour, and eleven months. Speed came first where it was not what mattered, and the substance came late, so the blanks are 'prompt' and 'thorough'. The second option reverses them. 'Cautious ... hasty' does not fit a two-line statement within the hour. 'Prompt ... cautious' pairs the right first blank with a quality that neither time describes.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The colon's two durations map onto the two blanks in order.",
+      "trap": "Option D has the correct first blank and a plausible second, which is how a half-right pair survives.",
+      "section": "VARC"
+    },
+    "ind7-varc-33": {
+      "id": "ind7-varc-33",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The archive is ___ precisely because it is ___ : every rejected application, every duplicate and every correction has been kept, and nothing has been tidied away.",
+      "options": [
+        "fragile ... unsorted",
+        "valuable ... unsorted",
+        "useless ... unsorted",
+        "valuable ... selective"
+      ],
+      "answer": 1,
+      "explanation": "'Precisely because' sets up a cause, and the colon describes total retention with nothing tidied away, which is an unsorted archive. That unruliness is what makes it valuable here, so the first blank must be positive. 'Useless' contradicts 'precisely because'. 'Selective' contradicts the retention of every duplicate. 'Fragile' is not supported by anything in the list.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "'Precisely because' promises that the second blank causes the first.",
+      "trap": "An unsorted archive sounds like a criticism, so a negative first blank feels natural.",
+      "section": "VARC"
+    },
+    "ind7-varc-34": {
+      "id": "ind7-varc-34",
+      "qtype": "mcq",
+      "topic": "Sentence Completion",
+      "difficulty": "Moderate",
+      "prompt": "The scheme was ___ rather than generous: it gave every family the same small payment, whatever it needed.",
+      "options": [
+        "sparing",
+        "selective",
+        "uniform",
+        "lavish"
+      ],
+      "answer": 2,
+      "explanation": "The colon explains the blank: the same payment to everyone, whatever the need, is a description of uniformity, not of generosity. 'Lavish' is excluded by 'small'. 'Sparing' describes the size of the payment, which 'small' already covers, and does not contrast with 'generous'. 'Selective' is the opposite of the stated treatment of every family alike.",
+      "tags": [
+        "Sentence Completion"
+      ],
+      "shortcut": "The words after the colon define the missing word; read them and name the property.",
+      "trap": "'Sparing' fits the smallness of the payment and so nearly satisfies the sentence.",
+      "section": "VARC"
+    },
+    "ind7-varc-35": {
+      "id": "ind7-varc-35",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The second is that a queue is a failure of the system that produced it.\n2. Two assumptions about waiting are so common that they are rarely stated.\n3. A queue, on this view, is evidence that capacity was misjudged.\n4. Neither assumption survives a visit to an airport in August.\n5. The first is that waiting is wasted time, with nothing to show for it.",
+      "answerText": "25134",
+      "explanation": "Sentence 2 announces two assumptions and must open. Sentence 5 gives the first, and 1 gives the second, so 5 precedes 1. Sentence 3 elaborates the second assumption and must follow 1. Sentence 4 delivers the verdict on both, and 'neither' requires both to have been stated. Reading order: 2 5 1 3 4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'Two assumptions' at the start means the next two sentences are numbered items in order.",
+      "trap": "Sentence 5 reads like an opening claim, but it says 'the first', which needs 2 in front of it.",
+      "section": "VARC"
+    },
+    "ind7-varc-36": {
+      "id": "ind7-varc-36",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. What the study could not show is whether the improvement came from the training or from the attention.\n2. A trial of the programme reported a clear gain over the comparison group.\n3. The distinction matters, because one of those findings would generalise and the other would not.\n4. Every participant attended six sessions, and so did the comparison group.\n5. That ambiguity is now the interesting part of the result.",
+      "answerText": "24153",
+      "explanation": "Sentence 2 introduces the trial and its finding and opens. Sentence 4 supplies the detail that creates the ambiguity, and 1 states the ambiguity itself. Sentence 5 marks it as the interesting part, and 3 explains why it matters, 'one of those findings' referring back to the pair in 1. Reading order: 2 4 1 5 3.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'That ambiguity' in 5 must follow the sentence that names the ambiguity.",
+      "trap": "Sentence 1 mentions what the study could not show, which reads like a conclusion but is a step in the argument.",
+      "section": "VARC"
+    },
+    "ind7-varc-37": {
+      "id": "ind7-varc-37",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The jam was cleared by a supervisor who propped the guide rail with a wooden wedge.\n2. The repair held, and within five years it had been copied in eleven other plants.\n3. A packaging line jammed one night in a way no manual covered.\n4. Fifteen years later the rail still has a wedge under it, and the fault that caused the jam is still there.\n5. What travelled was the wedge, and not the question of why the rail had come loose.",
+      "answerText": "31254",
+      "explanation": "Sentence 3 sets the scene with the jam and opens, because every other sentence refers to it. Sentence 1 gives the improvised repair, and 2 records that it held and spread. Sentence 5 draws the point about what exactly spread, and 4 gives the consequence fifteen years on, which needs both the spread in 2 and the distinction in 5. Reading order: 3 1 2 5 4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'The repair' in 2 needs a repair to have happened; 'the wedge' in 5 needs the wedge described.",
+      "trap": "Sentence 4 delivers the payoff, so it reads as the closer — and it is, but only once 5 has made its point.",
+      "section": "VARC"
+    },
+    "ind7-varc-38": {
+      "id": "ind7-varc-38",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. Auditors are trained to look for these, and find them where they expect them.\n2. Controls are designed for the failures that have already been imagined.\n3. The result is a system that is well protected against last decade's accident.\n4. What goes unexamined is the failure nobody pictured.\n5. That is not a criticism of auditors, who are asked to test rather than to imagine.",
+      "answerText": "21435",
+      "explanation": "Sentence 2 states the general observation and opens. Sentence 1 narrows it to auditors, and 4 names what is left over, 'these' in 1 and 'what goes unexamined' in 4 both depending on the established pattern. Sentence 3 states the result, and 5 adds the qualification that stops the paragraph becoming a criticism. Reading order: 2 1 4 3 5.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "'That is not a criticism' can only appear after the criticism it disowns.",
+      "trap": "Sentence 3 sounds like a conclusion, but 'the result' needs the omission in 4 first.",
+      "section": "VARC"
+    },
+    "ind7-varc-39": {
+      "id": "ind7-varc-39",
+      "qtype": "pj",
+      "topic": "Para Jumbles",
+      "difficulty": "Moderate",
+      "prompt": "The sentences below belong to one paragraph. Type the order as a single five-digit string.\n\n1. The librarian's objection was that a catalogue is a description, and that a description is not the thing.\n2. A proposal to photograph every object in the collection was rejected on the grounds that a photograph is not an object.\n3. He was right, and the question is what the photographs would have been for.\n4. As a substitute for the objects, they would have failed; as a finding aid, they would have succeeded.\n5. The rejection treated the proposal as though it had been offered as a substitute.",
+      "answerText": "21534",
+      "explanation": "Sentence 2 states the proposal and the grounds for rejecting it, and opens. Sentence 1 reports the librarian's argument in full, which requires the rejection in 2. Sentence 5 identifies what that argument assumed, and 3 concedes the point before asking the better question, which 4 answers by separating two uses. Reading order: 2 1 5 3 4.",
+      "tags": [
+        "Para Jumbles"
+      ],
+      "shortcut": "Find the sentence that splits one use into two; it answers the question raised immediately before it.",
+      "trap": "Sentence 3's concession reads like an ending, but the question it raises still needs answering.",
+      "section": "VARC"
+    },
+    "ind7-varc-40": {
+      "id": "ind7-varc-40",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The librarian's principal objection to the move is that it would",
+      "passage": "The following exchange is from a library committee deciding whether to move its rare holdings off site.\n\nCURATOR: The basement floods. Not often, but it has flooded twice in twelve years, and the second time we lost eleven volumes. Moving the rare stock to the facility at Wexford removes that risk entirely.\n\nLIBRARIAN: It also removes the stock from the building. Our readers are not collectors; they are people who ask to see a thing because it is here. A researcher who has to book a van is a researcher who does not come.\n\nCURATOR: Sixteen readers a year consult the rare stock. Sixteen. We are insuring a collection against water damage at the cost of the use it is meant to have.\n\nLIBRARIAN: You are counting visits and calling it use. Three of those sixteen were consultations that produced the catalogue entries half the department now relies on. The number is small because the collection is small, not because it is idle.\n\nDIRECTOR: Both of you are arguing about the wrong variable. The question is not whether the basement is safe. It is whether we are prepared to pay for a safe basement, and the answer to that has been no for four budgets running.\n\nCURATOR: Then we should stop pretending the choice is between two kinds of safety. It is between a risk we have measured and a loss we have not.\n\nLIBRARIAN: That is the first thing said today that I agree with.",
+      "options": [
+        "damage the volumes in transit.",
+        "require the catalogue to be rewritten.",
+        "cost more than the curator admits.",
+        "remove the collection from the place where its readers can reach it."
+      ],
+      "answer": 3,
+      "explanation": "The librarian says the move 'removes the stock from the building' and follows with the reader who must book a van. Cost is the curator's subject, not the librarian's objection. Transit damage is never mentioned, and the catalogue is cited as evidence of use, not as a burden.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "The first librarian turn states the objection before offering any evidence.",
+      "trap": "The sixteen-reader argument makes the exchange sound like a dispute about numbers.",
+      "section": "VARC"
+    },
+    "ind7-varc-41": {
+      "id": "ind7-varc-41",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The curator's mention of 'sixteen readers a year' is intended to",
+      "passage": "The following exchange is from a library committee deciding whether to move its rare holdings off site.\n\nCURATOR: The basement floods. Not often, but it has flooded twice in twelve years, and the second time we lost eleven volumes. Moving the rare stock to the facility at Wexford removes that risk entirely.\n\nLIBRARIAN: It also removes the stock from the building. Our readers are not collectors; they are people who ask to see a thing because it is here. A researcher who has to book a van is a researcher who does not come.\n\nCURATOR: Sixteen readers a year consult the rare stock. Sixteen. We are insuring a collection against water damage at the cost of the use it is meant to have.\n\nLIBRARIAN: You are counting visits and calling it use. Three of those sixteen were consultations that produced the catalogue entries half the department now relies on. The number is small because the collection is small, not because it is idle.\n\nDIRECTOR: Both of you are arguing about the wrong variable. The question is not whether the basement is safe. It is whether we are prepared to pay for a safe basement, and the answer to that has been no for four budgets running.\n\nCURATOR: Then we should stop pretending the choice is between two kinds of safety. It is between a risk we have measured and a loss we have not.\n\nLIBRARIAN: That is the first thing said today that I agree with.",
+      "options": [
+        "set the collection's use against the cost of protecting it.",
+        "show that the collection is used heavily.",
+        "prove that the librarian has miscounted.",
+        "propose a new reading room."
+      ],
+      "answer": 0,
+      "explanation": "The figure is offered as a ratio: 'insuring a collection against water damage at the cost of the use it is meant to have'. It is an argument about trading one good for another, not a claim that use is high, and no miscount is alleged. A reading room is not proposed by anyone.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Follow the sentence after the number; the number is there to be weighed against something.",
+      "trap": "A small number looks like evidence of neglect, which is how the librarian reads it.",
+      "section": "VARC"
+    },
+    "ind7-varc-42": {
+      "id": "ind7-varc-42",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The librarian's reply about the catalogue entries is best understood as",
+      "passage": "The following exchange is from a library committee deciding whether to move its rare holdings off site.\n\nCURATOR: The basement floods. Not often, but it has flooded twice in twelve years, and the second time we lost eleven volumes. Moving the rare stock to the facility at Wexford removes that risk entirely.\n\nLIBRARIAN: It also removes the stock from the building. Our readers are not collectors; they are people who ask to see a thing because it is here. A researcher who has to book a van is a researcher who does not come.\n\nCURATOR: Sixteen readers a year consult the rare stock. Sixteen. We are insuring a collection against water damage at the cost of the use it is meant to have.\n\nLIBRARIAN: You are counting visits and calling it use. Three of those sixteen were consultations that produced the catalogue entries half the department now relies on. The number is small because the collection is small, not because it is idle.\n\nDIRECTOR: Both of you are arguing about the wrong variable. The question is not whether the basement is safe. It is whether we are prepared to pay for a safe basement, and the answer to that has been no for four budgets running.\n\nCURATOR: Then we should stop pretending the choice is between two kinds of safety. It is between a risk we have measured and a loss we have not.\n\nLIBRARIAN: That is the first thing said today that I agree with.",
+      "options": [
+        "rejecting the figure as fabricated.",
+        "arguing that counting visits understates the collection's value.",
+        "agreeing that sixteen is a small number.",
+        "changing the subject to cataloguing standards."
+      ],
+      "answer": 1,
+      "explanation": "'You are counting visits and calling it use' is a challenge to the measure, not to the arithmetic, and the catalogue point supplies value that a visit count cannot see. The librarian agrees the number is small but disputes what it shows, which is not the same as agreeing with the curator's conclusion.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "When a speaker says 'you are counting X and calling it Y', they are disputing the metric.",
+      "trap": "'The number is small because the collection is small' reads like agreement with sixteen.",
+      "section": "VARC"
+    },
+    "ind7-varc-43": {
+      "id": "ind7-varc-43",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Moderate",
+      "prompt": "The director's intervention is designed to",
+      "passage": "The following exchange is from a library committee deciding whether to move its rare holdings off site.\n\nCURATOR: The basement floods. Not often, but it has flooded twice in twelve years, and the second time we lost eleven volumes. Moving the rare stock to the facility at Wexford removes that risk entirely.\n\nLIBRARIAN: It also removes the stock from the building. Our readers are not collectors; they are people who ask to see a thing because it is here. A researcher who has to book a van is a researcher who does not come.\n\nCURATOR: Sixteen readers a year consult the rare stock. Sixteen. We are insuring a collection against water damage at the cost of the use it is meant to have.\n\nLIBRARIAN: You are counting visits and calling it use. Three of those sixteen were consultations that produced the catalogue entries half the department now relies on. The number is small because the collection is small, not because it is idle.\n\nDIRECTOR: Both of you are arguing about the wrong variable. The question is not whether the basement is safe. It is whether we are prepared to pay for a safe basement, and the answer to that has been no for four budgets running.\n\nCURATOR: Then we should stop pretending the choice is between two kinds of safety. It is between a risk we have measured and a loss we have not.\n\nLIBRARIAN: That is the first thing said today that I agree with.",
+      "options": [
+        "question whether the basement floods.",
+        "settle the dispute in the curator's favour.",
+        "reframe the disagreement as a question about willingness to pay.",
+        "postpone the decision to the next meeting."
+      ],
+      "answer": 2,
+      "explanation": "The director says both are arguing about the wrong variable and names the real question as whether the committee will pay for a safe basement. That is a reframing, and it favours neither side. No postponement is proposed, and the flooding is treated as established.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "'You are arguing about the wrong variable' is a reframing signal.",
+      "trap": "The four budgets line sounds like a decision against the move, which points at the wrong option.",
+      "section": "VARC"
+    },
+    "ind7-varc-44": {
+      "id": "ind7-varc-44",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "By 'a risk we have measured and a loss we have not', the curator means that",
+      "passage": "The following exchange is from a library committee deciding whether to move its rare holdings off site.\n\nCURATOR: The basement floods. Not often, but it has flooded twice in twelve years, and the second time we lost eleven volumes. Moving the rare stock to the facility at Wexford removes that risk entirely.\n\nLIBRARIAN: It also removes the stock from the building. Our readers are not collectors; they are people who ask to see a thing because it is here. A researcher who has to book a van is a researcher who does not come.\n\nCURATOR: Sixteen readers a year consult the rare stock. Sixteen. We are insuring a collection against water damage at the cost of the use it is meant to have.\n\nLIBRARIAN: You are counting visits and calling it use. Three of those sixteen were consultations that produced the catalogue entries half the department now relies on. The number is small because the collection is small, not because it is idle.\n\nDIRECTOR: Both of you are arguing about the wrong variable. The question is not whether the basement is safe. It is whether we are prepared to pay for a safe basement, and the answer to that has been no for four budgets running.\n\nCURATOR: Then we should stop pretending the choice is between two kinds of safety. It is between a risk we have measured and a loss we have not.\n\nLIBRARIAN: That is the first thing said today that I agree with.",
+      "options": [
+        "the library has never measured its flood risk.",
+        "the librarian's figures cannot be verified.",
+        "the facility at Wexford has been inspected.",
+        "flood damage is a known quantity while the cost of lost use is speculative."
+      ],
+      "answer": 3,
+      "explanation": "The contrast is between two kinds of harm: one that has been observed twice in twelve years with a known loss, and one -- the loss of use -- that nobody has priced. Wexford's inspection is not at issue; the librarian's figures are not disputed as figures.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "A contrast of 'measured' and 'not' is a contrast of evidence, not of safety.",
+      "trap": "'A loss we have not' can be read as a denial that any loss would occur.",
+      "section": "VARC"
+    },
+    "ind7-varc-45": {
+      "id": "ind7-varc-45",
+      "qtype": "mcq",
+      "topic": "Conversation Analysis",
+      "difficulty": "Hard",
+      "prompt": "The librarian's closing remark indicates that",
+      "passage": "The following exchange is from a library committee deciding whether to move its rare holdings off site.\n\nCURATOR: The basement floods. Not often, but it has flooded twice in twelve years, and the second time we lost eleven volumes. Moving the rare stock to the facility at Wexford removes that risk entirely.\n\nLIBRARIAN: It also removes the stock from the building. Our readers are not collectors; they are people who ask to see a thing because it is here. A researcher who has to book a van is a researcher who does not come.\n\nCURATOR: Sixteen readers a year consult the rare stock. Sixteen. We are insuring a collection against water damage at the cost of the use it is meant to have.\n\nLIBRARIAN: You are counting visits and calling it use. Three of those sixteen were consultations that produced the catalogue entries half the department now relies on. The number is small because the collection is small, not because it is idle.\n\nDIRECTOR: Both of you are arguing about the wrong variable. The question is not whether the basement is safe. It is whether we are prepared to pay for a safe basement, and the answer to that has been no for four budgets running.\n\nCURATOR: Then we should stop pretending the choice is between two kinds of safety. It is between a risk we have measured and a loss we have not.\n\nLIBRARIAN: That is the first thing said today that I agree with.",
+      "options": [
+        "the librarian agrees with the curator's framing of uncertainty.",
+        "the committee has reached a decision.",
+        "the curator has withdrawn the proposal.",
+        "the librarian now supports moving the collection."
+      ],
+      "answer": 0,
+      "explanation": "What the librarian agrees with is the curator's point that the choice is between a measured risk and an unpriced loss, not with the move itself. Nothing is decided, and nothing is withdrawn; the exchange ends before any vote.",
+      "tags": [
+        "Conversation Analysis"
+      ],
+      "shortcut": "Agreeing with a sentence is not agreeing with a proposal.",
+      "trap": "The word 'agree' suggests a change of side, and the curator's proposal is the obvious side.",
+      "section": "VARC"
+    },
     "int1-mcq-01": {
       "id": "int1-mcq-01",
       "topic": "Arithmetic — Interest (SI & CI)",
@@ -115933,7 +117726,7 @@ window.ORBIT_MOCK_DATA = {
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
         "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
-        "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
       ],
       "routes": [
@@ -116085,7 +117878,7 @@ window.ORBIT_MOCK_DATA = {
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
         "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
-        "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
       ],
       "routes": [
@@ -116237,7 +118030,7 @@ window.ORBIT_MOCK_DATA = {
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
         "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
-        "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
       ],
       "routes": [
@@ -116389,7 +118182,7 @@ window.ORBIT_MOCK_DATA = {
         "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
         "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
         "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
-        "Verbal Ability follows the 2025-26 block split: reading comprehension 18 (three passages of six), vocabulary 12 (six double-or-triple-blank fillers, three phrasal verbs, three idioms), error correction 5, paragraph completion 5, and five typed paragraph jumbles last.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
         "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
       ],
       "routes": [
@@ -116400,6 +118193,158 @@ window.ORBIT_MOCK_DATA = {
       "blueprint": {
         "qa-sa": "15 short answers across the paper's topics, arithmetic 4, logical reasoning 3, algebra 3, number system 3, geometry 1 and probability 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 9 Easy, 4 Moderate and 2 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (permutations 3, percentages 3, sequences 3, arithmetic 2, logarithms 2, coordinate geometry 2, probability 2, number system 2, games & tournaments 1, statistics 1, inequalities 1, set theory 1, functions 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
+      }
+    },
+    {
+      "id": "indore-exam-09",
+      "kind": "full",
+      "patternKey": "indore",
+      "exam": "IPMAT Indore pattern",
+      "title": "IPMAT Indore Pattern — Exam Mock 07",
+      "subtitle": "The fifth paper, and the one drafted against a coaching mock as well as the real papers: the 2026 area spread at a harder grade. An output-and-cost caselet closes the quant MCQs, the short answers carry hard items against the published paper's none, and the verbal section keeps the 2026 block split with 12 reading, a six-question conversation, 7 sentence completions, 6 word items, 5 error corrections, 4 completions and 5 typed jumbles.",
+      "durationMin": 120,
+      "questionCount": 90,
+      "sections": [
+        {
+          "key": "qa-sa",
+          "short": "QA (SA)",
+          "label": "Quantitative Ability — Short Answer",
+          "qtype": "sa",
+          "count": 15,
+          "questionIds": [
+            "ind7-sa-01",
+            "ind7-sa-02",
+            "ind7-sa-03",
+            "ind7-sa-04",
+            "ind7-sa-05",
+            "ind7-sa-06",
+            "ind7-sa-07",
+            "ind7-sa-08",
+            "ind7-sa-09",
+            "ind7-sa-10",
+            "ind7-sa-11",
+            "ind7-sa-12",
+            "ind7-sa-13",
+            "ind7-sa-14",
+            "ind7-sa-15"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "qa-mcq",
+          "short": "QA (MCQ)",
+          "label": "Quantitative Ability — MCQ",
+          "qtype": "mcq",
+          "count": 30,
+          "questionIds": [
+            "ind7-mcq-01",
+            "ind7-mcq-02",
+            "ind7-mcq-03",
+            "ind7-mcq-04",
+            "ind7-mcq-05",
+            "ind7-mcq-06",
+            "ind7-mcq-07",
+            "ind7-mcq-08",
+            "ind7-mcq-09",
+            "ind7-mcq-10",
+            "ind7-mcq-11",
+            "ind7-mcq-12",
+            "ind7-mcq-13",
+            "ind7-mcq-14",
+            "ind7-mcq-15",
+            "ind7-mcq-16",
+            "ind7-mcq-17",
+            "ind7-mcq-18",
+            "ind7-mcq-19",
+            "ind7-mcq-20",
+            "ind7-mcq-21",
+            "ind7-mcq-22",
+            "ind7-mcq-23",
+            "ind7-mcq-24",
+            "ind7-mcq-25",
+            "ind7-mcq-26",
+            "ind7-mcq-27",
+            "ind7-mcq-28",
+            "ind7-mcq-29",
+            "ind7-mcq-30"
+          ],
+          "durationMin": 40
+        },
+        {
+          "key": "varc",
+          "short": "VARC",
+          "label": "Verbal Ability & Reading Comprehension",
+          "qtype": "mixed",
+          "count": 45,
+          "questionIds": [
+            "ind7-varc-01",
+            "ind7-varc-02",
+            "ind7-varc-03",
+            "ind7-varc-04",
+            "ind7-varc-05",
+            "ind7-varc-06",
+            "ind7-varc-07",
+            "ind7-varc-08",
+            "ind7-varc-09",
+            "ind7-varc-10",
+            "ind7-varc-11",
+            "ind7-varc-12",
+            "ind7-varc-13",
+            "ind7-varc-14",
+            "ind7-varc-15",
+            "ind7-varc-16",
+            "ind7-varc-17",
+            "ind7-varc-18",
+            "ind7-varc-19",
+            "ind7-varc-20",
+            "ind7-varc-21",
+            "ind7-varc-22",
+            "ind7-varc-23",
+            "ind7-varc-24",
+            "ind7-varc-25",
+            "ind7-varc-26",
+            "ind7-varc-27",
+            "ind7-varc-28",
+            "ind7-varc-29",
+            "ind7-varc-30",
+            "ind7-varc-31",
+            "ind7-varc-32",
+            "ind7-varc-33",
+            "ind7-varc-34",
+            "ind7-varc-35",
+            "ind7-varc-36",
+            "ind7-varc-37",
+            "ind7-varc-38",
+            "ind7-varc-39",
+            "ind7-varc-40",
+            "ind7-varc-41",
+            "ind7-varc-42",
+            "ind7-varc-43",
+            "ind7-varc-44",
+            "ind7-varc-45"
+          ],
+          "durationMin": 40
+        }
+      ],
+      "notes": [
+        "90 questions · 360 marks · 120 minutes across three 40-minute sections.",
+        "+4 for a correct answer, −1 for a wrong multiple-choice answer, no negative marking on short answers.",
+        "Section order follows the real paper: QA (SA) → QA (MCQ) → VARC, locked in that order, so you cannot return to a section once you leave it.",
+        "Built to the published paper rather than to a topic list. The 2026-31 admission procedure fixes 90 questions in three 40-minute sections; the block splits come from the post-exam analyses of the 2025 and 2026 papers, and tools/exam_standard.py checks every mock against them.",
+        "The short-answer section is the easiest of the three in the real paper, and it is graded a notch above that here rather than below it, so it carries more hard items than the real section would.",
+        "The five data-interpretation questions are the last five of the MCQ section: table read-offs with one stated rounding rule, exactly as in 2026, and deliberately easier than the standalone questions.",
+        "Verbal Ability follows the 2026 block split: 12 reading questions in 2 passages of 6, 6 conversation-analysis questions on one transcript, 7 sentence completions, 6 word items (3 phrasal verbs and 3 idioms), 5 error corrections, 4 paragraph completions and 5 typed paragraph jumbles.",
+        "Every key was computed by a script, and every explanation repeats the arithmetic so you can check it without trusting the paper."
+      ],
+      "routes": [
+        "IIM Indore"
+      ],
+      "sourceIds": [],
+      "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
+      "blueprint": {
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 5, algebra 3, geometry 1, number system 1, statistics 1, set theory 1, probability 1, logical reasoning 1 and sequences 1. The closing question is a single floor grid, so a wrong reading costs the whole item. Graded 6 Easy, 7 Moderate and 2 Hard.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, arithmetic 5, geometry 3, number system 3, permutation & combination 2, probability 2, set theory 1 and statistics 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },

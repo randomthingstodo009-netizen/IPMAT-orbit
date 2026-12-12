@@ -1,6 +1,6 @@
 """How much of one Indore mock is another Indore mock, measured.
 
-The four authored Indore mocks (indore-exam-05..08) are dealt from shared
+The five authored Indore mocks (indore-exam-05..08) are dealt from shared
 generator stock, so two of them print the same question template with different
 numbers. That is a real defect: a candidate sitting Mock 03 and Mock 04 meets the
 same arithmetic-progression sum twice, and no other gate looks at it. The shape
@@ -29,7 +29,7 @@ generators; the ceiling here exists so the gap is not lost track of, and it
 should be lowered every time supply grows.
 
 Never averaged with Rohtak, JIPMAT, IIM-B or IIM-K: this is an Indore-pattern
-check and draws only on the four Indore-pattern mocks.
+check and draws only on the Indore-pattern mocks.
 """
 import itertools
 import json
@@ -41,7 +41,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "mock-data.js"
 PREFIX = "window.ORBIT_MOCK_DATA = "
 
-PAPERS = ["indore-exam-05", "indore-exam-06", "indore-exam-07", "indore-exam-08"]
+PAPERS = ["indore-exam-05", "indore-exam-06", "indore-exam-07", "indore-exam-08",
+          "indore-exam-09"]
 # (section key, ceiling on the mean number of shared templates per paper pair)
 CEILINGS = {"qa-sa": 8.0, "qa-mcq": 24.0, "varc": 0.0}
 
@@ -82,7 +83,8 @@ def main():
     for key, ceiling in CEILINGS.items():
         rows = [{template(i.get("prompt")) for i in section_items(data, pid, key)}
                 for pid in PAPERS]
-        counts = [len(rows[a] & rows[b]) for a, b in itertools.combinations(range(4), 2)]
+        counts = [len(rows[a] & rows[b])
+                  for a, b in itertools.combinations(range(len(rows)), 2)]
         mean = sum(counts) / len(counts)
         report[key] = mean
         print(f"  {key:7s} shared templates per paper pair: "
@@ -110,7 +112,7 @@ def main():
         for p in problems:
             print("  " + p)
         return 1
-    print("\nOK: the four Indore mocks are no more alike than they were, "
+    print(f"\nOK: the {len(PAPERS)} Indore mocks are no more alike than they were, "
           "and none repeats a question inside itself")
     return 0
 

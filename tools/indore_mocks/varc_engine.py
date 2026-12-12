@@ -1236,6 +1236,14 @@ def _set_for(paper: int):
         # seventh sentence-completion item travels there.
         return (D.RC_D, [D.FILLER_D], D.ERROR_D, D.COMPLETION_D, D.MULTI_D,
                 D.JUMBLES_D, D.PHRASAL_D, D.IDIOMS_D, [])
+    if paper == 7:
+        import varc_set_e as E5
+        # Set E is written whole, like set D: twelve reading questions against
+        # two passages of six, so there is no separate extra-RC block. The
+        # seventh sentence completion is FILLER_E, which the `vocab` slot
+        # carries the way set D carries its filler.
+        return (E5.RC_E, [E5.FILLER_E], E5.ERROR_E, E5.COMPLETION_E, E5.MULTI_E,
+                E5.JUMBLES_E, E5.PHRASAL_E, E5.IDIOMS_E, [])
     if paper == 3:
         import varc_set_c as C
         return (C.RC_C + RCX.extra_rc(3), C.VOCAB_C, C.ERROR_C,
@@ -1260,6 +1268,10 @@ def _conversation_for(paper: int):
         # questions print with nothing to read.
         return [dict(q, passage=D.CONVERSATION_D)
                 for q in D.CONVERSATION_QUESTIONS_D]
+    if paper == 7:
+        import varc_set_e as E5
+        return [dict(q, passage=E5.CONVERSATION_E)
+                for q in E5.CONVERSATION_QUESTIONS_E]
     import varc_conversation as CONV
     return CONV.conversation_nodes(paper)[1]
 
