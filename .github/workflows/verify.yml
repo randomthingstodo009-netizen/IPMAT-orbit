@@ -123,6 +123,17 @@ jobs:
       - name: The Rohtak mocks have no content faults
         run: python3 tools/rohtak_content.py
 
+      # raise_standard builds 135 items and every key is derived two ways, which
+      # is what makes --write safe to run. What was NOT safe was its output:
+      # `key_slot` is 0 at 98 of the 101 call sites, so writing the items as
+      # built reposed the correct option to slot A almost everywhere. That was
+      # invisible until --write was run for an unrelated reason and took the
+      # Rohtak papers to 57-60% of their keys on one letter, failing the content
+      # gate above. The spread is now assigned per paper in `_balance_keys()`;
+      # this runs it and fails if any paper drifts back.
+      - name: Every built item is reproducible and its paper's key spread is even
+        run: python3 tools/raise_standard.py --check
+
       # The five year-labelled Rohtak papers (2021-2025) are built by
       # tools/rohtak_rebuild.py from the same bank. Nothing above looks at the
       # five of them as a group: rohtak_standard checks each paper's shape,

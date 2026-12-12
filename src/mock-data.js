@@ -6454,12 +6454,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A warehouse stacks five crates in a row, each holding a multiple of 7 items, and the five loads are consecutive multiples of 7. The dispatch clerk weighs the whole row and records that the average load is 63 items, then needs the heaviest single crate for the loading plan. How many items does the heaviest crate hold?",
       "options": [
-        "77",
         "70",
         "84",
+        "77",
         "63"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: For an odd count of evenly spaced values the average is the middle value, so the middle crate holds 63 items and the others step by 7.\nStep-by-Step Solution: The five loads are 49, 56, 63, 70 and 77, so the heaviest is 77. The average of 49 and 77 is also 63, which checks the list.\nShortcut: Centre the list on the average and step outwards by the gap; the largest is the average plus two gaps.\nExam Trap: 63 is the average, which is the middle crate, not the heaviest. Adding only one gap of 7 gives 70, the crate beside it.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -6527,12 +6527,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A quality inspector takes eleven readings from a production line and records their average as 50 units. She then notices that the first six readings average 49 and the last six average 52, and the overlap of one reading between the two groups has to be reconciled before the report is signed. What is that overlapping sixth reading?",
       "options": [
-        "56",
         "50",
         "52",
-        "49"
+        "49",
+        "56"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The first six and the last six together cover eleven readings with one reading counted twice, so the overlap is the difference of the two part-totals and the whole.\nStep-by-Step Solution: The first six total 294 and the last six total 312, so their sum is 606. The eleven readings total 550, and the reading counted in both groups is 606 − 550 = 56.\nShortcut: Add the two overlapping group totals and subtract the grand total; what is left over is the reading in both groups.\nExam Trap: Averaging 49 and 52 gives 50.5, which is the average of the two group averages rather than the overlapping reading.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -6952,12 +6952,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A school records the marks of eight students in a test, averaging 14. A review panel then decides to re-score the same test out of a higher total, which multiplies every student's mark by 3, and asks what the class average will be printed as. What is the new average?",
       "options": [
-        "42",
         "14",
+        "42",
         "17",
         "39"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Multiplying every value in a set by the same factor multiplies the total by that factor, and the count does not change, so the average scales the same way.\nStep-by-Step Solution: The total was 8 × 14 = 112. Every mark triples, so the new total is 336 over the same eight students, an average of 42.\nShortcut: A linear change to every value moves the average by the same change, so there is no need to re-add anything.\nExam Trap: 17 adds 3 instead of multiplying by 3. 39 reduces the new average by 3, which is the change a subtraction would make.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -19666,12 +19666,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A foundry melts a solid brass cylinder of radius 6 cm and height 10 cm and casts it into small spheres of radius 3 cm. The order sheet asks how many whole spheres come out of the melt, and no metal is lost. How many?",
       "options": [
-        "10",
         "8",
         "9",
-        "12"
+        "12",
+        "10"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Recasting keeps the volume, so the cylinder's volume is divided by one sphere's volume.\nStep-by-Step Solution: The cylinder holds π × 36 × 10 = 360π cm³ and each sphere holds (4/3)π × 27 = 36π cm³. The quotient is 10 spheres, exactly.\nShortcut: Cancel π and the common factors before multiplying: 360/36 needs no decimal work at all.\nExam Trap: 12 divides by the sphere's radius instead of its volume, and 9 comes from forgetting the 4/3 in the sphere's volume.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -58265,12 +58265,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A provident fund shows ₹1,331 after three years at 10% a year compounded annually, and the statement quotes no opening balance. The member is filing a return and needs to know what was originally deposited. What was the principal?",
       "options": [
-        "₹1,000",
         "₹1,100",
         "₹1,031",
+        "₹1,000",
         "₹900"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Compounding for three years multiplies the principal by (1 + r)³, so the principal is the amount divided by that factor.\nStep-by-Step Solution: (1.1)³ = 1.331, so the principal is 1,331 ÷ 1.331 = 1,000. Checking forward, ₹1,000 becomes ₹1,100, ₹1,210 and then ₹1,331.\nShortcut: At 10%, three years of compounding is a factor of exactly 1.331, so the division can be done in one step.\nExam Trap: ₹1,100 subtracts three years of simple interest instead of un-compounding. ₹1,031 divides by 1.29, which is not the three-year factor.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -58483,12 +58483,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A bank advertises 6% a year on a fixed deposit but compounds it every six months, and a depositor is comparing it with a scheme that quotes its true annual yield. To compare the two honestly the depositor needs the effective annual rate on the bank's offer. What is it, to two decimals?",
       "options": [
-        "6.09%",
         "6.00%",
         "6.12%",
+        "6.09%",
         "3.00%"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Compounding inside the year raises the effective rate above the nominal one: each half year earns half the nominal rate.\nStep-by-Step Solution: Each half year earns 3%, so a rupee becomes 1.03² = 1.0609 in a year. That is an effective rate of 6.09%.\nShortcut: Halve the nominal rate, compound it for the number of periods in a year, and subtract 1.\nExam Trap: 6.12% is what quarterly compounding would give, and 6.00% ignores the compounding altogether; 3.00% is one half-year's rate.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -58520,12 +58520,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A co-operative bank credited ₹4,347 of compound interest on a deposit of ₹30,000 at 7% a year, and the passbook the member has mislaid would have shown the term. The member needs the term to claim a longer-tenure benefit. For how many years was the deposit held?",
       "options": [
-        "2 years",
         "3 years",
         "4 years",
-        "1 year"
+        "1 year",
+        "2 years"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Compound interest grows the balance by a fixed factor each year, so the amount after n years is P(1 + r)ⁿ.\nStep-by-Step Solution: The amount reached is 30,000 + 4,347 = 34,347, and 34,347 ÷ 30,000 = 1.1449 = 1.07², so n = 2 years.\nShortcut: Add the interest back to the principal first, then look for a power of 1.07 — the ratio is a clean square here.\nExam Trap: 4 years multiplies the 7% by four instead of compounding it. 3 years arrives at ₹6,753 of interest, well above the figure given.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -58573,12 +58573,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A farmer settles a ₹1,092 loan in three equal annual instalments, the first falling due one year from now, at 12% simple interest. The co-operative needs the instalment size to set up the standing order. What should each instalment be?",
       "options": [
-        "₹325",
         "₹364",
+        "₹325",
         "₹300",
         "₹400"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Each instalment clears part of the principal at a different point in time, so each carries a different amount of interest; the three together must equal the loan.\nStep-by-Step Solution: The instalments sit at the ends of years 1, 2 and 3 and carry 2, 1 and 0 years of interest respectively. So x(1.24) + x(1.12) + x = 1,092, which is 3.36x = 1,092 and x = 325.\nShortcut: Weight the instalments by the interest each still carries, and note the last one carries none.\nExam Trap: ₹364 divides ₹1,092 by three and ignores the interest entirely. ₹400 applies the full 12% to all three instalments.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -58777,12 +58777,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A money-lender's ledger shows that a sum lent at simple interest grew to seven-sixths of itself in three years, and the borrower disputes the rate. The rate is what the dispute turns on. What annual rate did the lender charge?",
       "options": [
-        "5.56%",
         "16.67%",
         "6%",
+        "5.56%",
         "5%"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Simple interest adds the same amount each year, so the growth is spread evenly over the term.\nStep-by-Step Solution: The gain is one-sixth of the sum, spread over three years, which is 1/18 per year = 5.56%.\nShortcut: Divide the total proportionate gain by the number of years; simple interest does not compound.\nExam Trap: 16.67% is the whole gain and ignores the three years. 6% rounds the eighteenth awkwardly upward.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -58840,12 +58840,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A fixed deposit of ₹8,000 is placed at 12% a year compounded quarterly and closed after nine months because the depositor needs the money. The bank's closure statement asks for the interest accrued, and the counter clerk has to compute it by hand. What is the interest?",
       "options": [
-        "₹741.80",
         "₹720",
         "₹960",
-        "₹247.27"
+        "₹247.27",
+        "₹741.80"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Quarterly compounding divides the annual rate by four and counts the quarters in the term.\nStep-by-Step Solution: 12% a year is 3% a quarter, and nine months is three quarters. So the interest is 8,000 × (1.03³ − 1) = 8,000 × 0.092727 = 741.82.\nShortcut: Quarter it and count quarters: 3% for 3 periods, not 12% for 0.75 of a period.\nExam Trap: ₹720 applies 12% to nine-twelfths of a year, which is simple interest. ₹960 charges the full year.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -59110,12 +59110,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A housing society's corpus tripled itself in twelve years at simple interest, and the committee is projecting when the same corpus would quintuple so it can time a construction. The rate is unchanged. In how many years will the corpus have grown to five times its size?",
       "options": [
-        "24 years",
         "20 years",
+        "24 years",
         "36 years",
         "30 years"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Under simple interest the growth is proportional to the time, so the years scale with the number of times the original sum is added.\nStep-by-Step Solution: Tripling means adding twice the original in twelve years, so one original takes six years. Quintupling means adding four originals, which takes 4 × 6 = 24 years.\nShortcut: Count the number of originals added, not the final multiple: the first multiple is already there at time zero.\nExam Trap: 30 years multiplies 12 by 5 as if the corpus had to grow by five times rather than to five times.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -59520,12 +59520,12 @@ window.ORBIT_MOCK_DATA = {
       "difficulty": "IIM Indore focus · Advanced",
       "prompt": "A ferry runs a 12 km stretch of river between two jetties. With the current behind it the crossing takes 1 hour, and against the current it takes 2 hours. The ferry company is buying a new engine and wants to know how much of the crossing time the river itself accounts for. What is the speed of the current?",
       "options": [
-        "3 km/h",
         "6 km/h",
         "1.5 km/h",
-        "9 km/h"
+        "9 km/h",
+        "3 km/h"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Downstream speed is the ferry's own speed plus the current; upstream is the ferry's own speed minus the current, so the current is half the difference of the two speeds.\nStep-by-Step Solution: Downstream the ferry covers 12 km in 1 h, so 12 km/h; upstream, 12 km in 2 h, so 6 km/h. The current is (12 − 6)/2 = 3 km/h.\nShortcut: Halve the difference of the two speeds — the ferry's own speed is the average, the current is the gap.\nExam Trap: 6 km/h is the whole difference of the two speeds and counts the current twice in the ferry's own speed. 9 km/h is the ferry's speed, not the current's.",
       "tags": [
         "Arithmetic — Speed, Time & Distance"
@@ -88206,12 +88206,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A costing clerk at a factory is supposed to multiply a unit cost by 4 but divides it by 4 instead, and files the result before anyone checks. The auditor wants the percentage error in the filed figure, measured against the correct figure the clerk should have written. What is it?",
       "options": [
-        "93.75%",
         "75%",
         "300%",
+        "93.75%",
         "150%"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Percentage error is measured against the correct value, so the denominator is 4x, not x.\nStep-by-Step Solution: Start from a cost of x. The correct figure is 4x and the filed one is x/4. The shortfall is 4x − x/4 = 15x/4, which as a share of 4x is (15/4)/4 = 15/16 = 93.75%.\nShortcut: Put the error over the correct value: (4 − 1/4)/4 is one fraction, then scale by 100.\nExam Trap: 75% measures the error against the original x rather than against the correct 4x, which is the mistake the item is built to catch.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88296,12 +88296,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A coaching centre's mock results show 35% of students failing Quant, 45% failing Verbal and 15% failing both. The centre promises a remedial batch to everyone who clears both sections and needs its size as a share of the cohort. What percentage passed both?",
       "options": [
-        "35%",
         "20%",
         "55%",
-        "65%"
+        "65%",
+        "35%"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Students failing at least one section are counted by inclusion-exclusion, and everyone else passed both.\nStep-by-Step Solution: Failing at least one is 35 + 45 − 15 = 65%, so 35% passed both. The 15% is subtracted because the students who failed both were counted in each of the two failure groups.\nShortcut: Add the two failure rates and subtract the overlap once, then take the remainder from 100.\nExam Trap: 20% is the share failing exactly one section. 65% adds the failures without removing the double count.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88354,12 +88354,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A household's rice budget is fixed at ₹600 a month. When the price falls by 25% the family finds it can buy exactly 5 kg more for the same money, and the ration-card office wants the original price on record. What was the original price per kg?",
       "options": [
-        "₹40",
         "₹30",
         "₹50",
-        "₹32"
+        "₹32",
+        "₹40"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The same money buys more when the price falls, and the extra quantity is the difference of two quotients with the same numerator.\nStep-by-Step Solution: At ₹40 a kilo, ₹600 buys 15 kg; at 25% less, ₹30 a kilo, it buys 20 kg, which is 5 kg more. Algebraically 600/(0.75p) − 600/p = 5 gives 800/p − 600/p = 200/p = 5.\nShortcut: Write the two quantities as fractions of the budget and subtract; the fixed ₹600 cancels through the whole equation.\nExam Trap: ₹30 is the new price, not the original. ₹50 leaves only 12 kg at the budget, which the sale price does not turn into 17 kg.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88481,12 +88481,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A company's annual budget gives 40% to R&D and 30% to marketing, takes half of what is left for administration, and sets aside the remainder as reserves, which comes to ₹1,50,000. The board wants the total budget before it approves the plan. What is it?",
       "options": [
-        "₹10,00,000",
         "₹15,00,000",
+        "₹10,00,000",
         "₹12,00,000",
         "₹20,00,000"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The administration share is a percentage of what remains after the first two heads, so the shares must be carried through in order.\nStep-by-Step Solution: R&D and marketing take 70%, leaving 30%. Administration takes half of that, 15%, so reserves are the remaining 15%. Since 15% is ₹1,50,000, the whole budget is ₹1,000,000.\nShortcut: The last share is 15% of the total, so divide the reserve figure by 0.15.\nExam Trap: ₹15,00,000 treats ₹1,50,000 as 10% of the budget instead of 15%, which drops the administration step out of the chain.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88502,12 +88502,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A jeweller has two silver alloys, one 60% silver and the other 80%, and needs an alloy that is 65% silver for a commission. The workshop needs the mixing ratio before it melts anything. In what ratio should the two alloys be taken?",
       "options": [
-        "3 : 1",
         "1 : 3",
+        "3 : 1",
         "2 : 1",
         "1 : 2"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Alligation sets the two deviations from the target against each other, inversely: the ingredient nearer the target is needed in larger quantity.\nStep-by-Step Solution: The 60% alloy is 5 parts below the target and the 80% alloy 15 parts above, so they are taken in the inverse ratio 15 : 5 = 3 : 1.\nShortcut: Cross the deviations over: the amount of the weaker alloy is set by how far the stronger one is from the target.\nExam Trap: 1 : 3 puts the deviations in the same order instead of crossing them, and gives a mix that is 75% silver.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88797,12 +88797,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A recruitment test has two sections, the first carrying a weight of 40% and the second 60%. A candidate scores 72% in the first and 80% in the second, and the board wants the weighted aggregate before it publishes the cut-off. What is it?",
       "options": [
-        "76.8%",
         "76%",
         "78%",
+        "76.8%",
         "74%"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A weighted aggregate is each score multiplied by its own weight, then added; a plain average ignores the weights.\nStep-by-Step Solution: 0.72 × 40 + 0.80 × 60 gives 76.8 on a 100-point scale, so the aggregate is 76.8%.\nShortcut: Weights in percent can be used directly if the scores are also in percent: the division by 100 cancels.\nExam Trap: 76% is the plain average of 72 and 80, which ignores that the second section counts half again as much as the first.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88818,12 +88818,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "An orchard's planting record says 16.67% of its trees are mango, 25% of the remaining trees are apple, and the rest, which is 1,500 trees, are orange. A buyer asks for the size of the whole orchard, and the record gives no other figure. How many trees does the orchard hold?",
       "options": [
-        "2,400",
         "2,000",
+        "2,400",
         "2,500",
         "3,000"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The apple share is a percentage of what is left after the mangoes, not of the whole orchard, so the shares have to be carried through in order.\nStep-by-Step Solution: After mangoes, 1 − 0.1667 = 0.8333 of the orchard remains. Apples take 0.25 of that, or 0.2083, leaving 0.6250 for the oranges. So 1,500 is 62.50% of the total and the orchard holds 2,400 trees.\nShortcut: 16.67% is one sixth, so five sixths remain; three quarters of the remainder are oranges, which is five eighths of the total.\nExam Trap: 2,000 comes from taking 25% of the whole orchard for apples instead of 25% of the remainder, which leaves a different orange share.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88855,12 +88855,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A packaging firm changes every dimension of a rectangular carton: the length rises 10%, the breadth falls 10% and the height rises 20%. The freight contract is priced on volume, so the client asks for the net percentage change in the volume of the carton. What is it?",
       "options": [
-        "+18.8%",
         "+20%",
         "+8%",
+        "+18.8%",
         "−1%"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A percentage change in a product is the product of the three multipliers minus one; the changes do not simply add.\nStep-by-Step Solution: The multipliers are 1.10, 0.90 and 1.20, whose product is 1.1880. That is an increase of 18.80%, or 18.8% to one decimal.\nShortcut: Multiply the three multipliers and read the excess over 1 as a percentage; never add the three percentages.\nExam Trap: +20% adds 10, −10 and +20 and loses the cancellation that the rising and falling breadth perform on the length; −1% is what length and breadth give before the height is applied.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -88908,12 +88908,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A firm's staff is 40% male. Among the men 60% are graduates and among the women 75% are graduates, and the HR head needs the share of the whole workforce that holds a degree. What percentage is it?",
       "options": [
-        "69%",
         "67.5%",
         "72%",
-        "66%"
+        "66%",
+        "69%"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The two graduate rates apply to different-sized groups, so they must be weighted by those group sizes before being added.\nStep-by-Step Solution: Graduate men are 0.40 × 0.60 = 0.24 of the staff and graduate women 0.60 × 0.75 = 0.45, giving 69% in all.\nShortcut: Multiply each rate by its group share first; the two percentages cannot be averaged as they stand.\nExam Trap: 67.5% is the plain average of 60% and 75% and ignores that the women are the larger group.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -91508,12 +91508,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A wholesale grocer is audited after complaints about his weights. When he buys, his 1,000 g pan actually holds 1,100 g of stock; when he sells, his 1,000 g pan holds only 900 g. The auditor wants the effective profit percentage before deciding on a penalty. What is it?",
       "options": [
-        "22.22%",
         "20.00%",
         "21.00%",
-        "11.11%"
+        "11.11%",
+        "22.22%"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Cheating at both ends compounds: he receives more than he pays for and delivers less than he charges for, so the two multipliers act one after the other rather than adding.\nStep-by-Step Solution: Take a cost of 1,000 g. He pays for 1,000 g and receives 1,100 g, so 1,100 g costs him ₹1,000. Selling in 900 g lots at ₹1,000 a lot brings in (1,100/900) × ₹1,000 = ₹1,222.22, a profit of ₹222.22 on ₹1,000. As a factor, 1/0.9 = 11.11% of cost, the same answer by the other route.\nShortcut: Only the selling-side shortfall has to be applied, because the buying-side gain is already inside the cost. Divide by 0.9; do not multiply by 1.1.\nExam Trap: 21% adds 10% and 10% and is the standard wrong answer: the two 10%s act on different quantities, so they compound. 20% applies the shortfall to the sale price instead of the cost.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -94311,12 +94311,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three masons are being timed on a wall. A and B together lay it in 12 days, B and C together in 15 days, and C and A together in 20 days. The site supervisor is deciding whether to bring in a fourth mason and first wants to know how long mason A would take on his own. How long does A alone take?",
       "options": [
-        "30 days",
         "60 days",
         "20 days",
-        "24 days"
+        "24 days",
+        "30 days"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Each pair gives the sum of two rates; adding all three pair-rates counts each mason twice, so half of that total is the rate of all three together.\nStep-by-Step Solution: The pair rates are 1/12, 1/15 and 1/20, summing to 1/5. Halving gives the three together at 1/10. Then A alone is 1/10 − 1/15 = 1/30, so A takes 30 days.\nShortcut: Add the three pair rates, halve, and subtract the pair that excludes the mason you want.\nExam Trap: 60 days subtracts in the wrong order and takes the reciprocal of the negative. 20 days is A and C's pair read as A alone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -94332,12 +94332,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A ferry covers 36 km downstream in 3 hours on one leg and 24 km upstream in 4 hours on the return. The operator is pricing fuel and needs to know how much of the running time the current accounts for. What is the speed of the stream?",
       "options": [
-        "3 km/h",
         "6 km/h",
         "9 km/h",
+        "3 km/h",
         "1 km/h"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Downstream speed is boat plus current and upstream is boat minus current, so the current is half their difference.\nStep-by-Step Solution: Downstream 36/3 = 12 km/h and upstream 24/4 = 6 km/h, so the current is (12 − 6)/2 = 3 km/h.\nShortcut: Halve the difference of the two speeds; the boat's own speed is their average and the current is the gap.\nExam Trap: 6 km/h is the whole difference and counts the current in both directions. 9 km/h is the boat's own speed.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -106369,12 +106369,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A caterer mixes three juices in fixed proportions. Two suppliers quote their stocks as A : B = 2 : 3 and B : C = 4 : 5, and neither quote is in the units the caterer's own recipe uses. To convert both quotes to one recipe the caterer needs all three juices on one scale. What is A : B : C?",
       "options": [
-        "8 : 12 : 15",
         "6 : 9 : 10",
         "8 : 10 : 15",
-        "2 : 12 : 5"
+        "2 : 12 : 5",
+        "8 : 12 : 15"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The term shared by both ratios, B, must take the same value in each, so each ratio is scaled until its B matches the other's.\nStep-by-Step Solution: Multiply A : B by 4 to get 8 : 12, and B : C by 3 to get 12 : 15. The shared 12 cancels the mismatch, leaving A : B : C = 8 : 12 : 15.\nShortcut: Scale each ratio so the repeated middle term matches, then read the three numbers off in order.\nExam Trap: 6 : 9 : 10 comes from cross-multiplying the outer terms instead of matching B. 8 : 10 : 15 scales one ratio and leaves the other alone.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -106512,12 +106512,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two diesel tanks hold fuel in the ratio 3 : 5. After 9 litres are drawn from each tank in the same operation, the fuel left stands in the ratio 12 : 23. The depot log needs the original content of the smaller tank. How many litres did it hold?",
       "options": [
-        "33",
         "55",
         "30",
+        "33",
         "24"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Write the tanks as 3k and 5k litres, subtract the same 9 from each, and solve the resulting proportion.\nStep-by-Step Solution: (3k − 9)/(5k − 9) = 12/23 gives 69k − 207 = 60k − 108, so k = 11. The smaller tank held 3k = 33 litres, and after the drawdown 24.0 : 46.0 = 24 : 46 = 12 : 23, as required.\nShortcut: Cross-multiply once and collect k; the constant terms decide the answer, so keep the signs of the subtraction straight.\nExam Trap: Adding 9 instead of subtracting 9 gives a tank that grew during a drawdown, and a k that fails the 12 : 23 check.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -106586,12 +106586,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A lab technician is calibrating two glassware sets. The first is built so that 12, 18 and its third vessel are in continued proportion; the second so that 8 and 18 have a mean proportional between them. The technician needs the difference between the two calibrated volumes, and both values come out exact. What is the difference?",
       "options": [
-        "15",
         "12",
         "18",
-        "39"
+        "39",
+        "15"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The third proportional to a and b is b²/a; the mean proportional between a and b is √(ab).\nStep-by-Step Solution: The third proportional is 18²/12 = 27 and the mean proportional is √(8 × 18) = √144 = 12, so the difference is 15. Both are exact, which is the check that the two proportions were read the right way round.\nShortcut: Square the middle term and divide by the first for the third proportional; multiply the two terms and take the root for the mean.\nExam Trap: Swapping the two definitions — dividing 12² by 18 — gives 8 and reverses the subtraction.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -106607,12 +106607,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three branch managers have salaries in the ratio 2 : 3 : 5 against a total monthly salary bill of ₹20,000. At the annual review the first is raised by 15%, the second by 10% and the third by 20%. The finance head has to project next month's bill and needs the two highest revised salaries together. What do they come to?",
       "options": [
-        "₹17,300",
         "₹16,000",
+        "₹17,300",
         "₹18,400",
         "₹17,000"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Each share is a fraction of the total, and each raise applies to that manager's own share.\nStep-by-Step Solution: The shares are ₹4,000, ₹6,000 and ₹10,000. The revised salaries are ₹4,600, ₹6,600 and ₹12,000, so the top two add to 8300 = ₹17,300.\nShortcut: Apply each percentage to the share it belongs to, then add; averaging the three rates gives a wrong figure precisely because the shares differ.\nExam Trap: ₹16,000 raises the whole bill by 10%. ₹17,000 is the second and third shares before any raise.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -106912,12 +106912,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two warehouses hold stock in the ratio 3 : 4. A transfer brings 6 pallets into each warehouse, after which their holdings stand in the ratio 9 : 11. The auditor needs the original holding of the larger warehouse. How many pallets did it hold?",
       "options": [
-        "16",
         "12",
         "22",
+        "16",
         "24"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: The same quantity is added to both sides of a ratio, so the equation is (3k + 6)/(4k + 6) = 9/11.\nStep-by-Step Solution: Cross-multiplying, 33k + 66 = 36k + 54, so k = 4 and the larger warehouse held 4k = 16 pallets. Checking after the transfer, 18 : 22 = 18 : 22 = 9 : 11, as the stem requires.\nShortcut: Solve for k and then scale — the ratio you are given is the one after the addition, so undo the addition before scaling.\nExam Trap: Scaling 9 : 11 directly and subtracting the 6 gives holdings the transfer never produced; the ratio only holds after the 6 is added.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -107029,12 +107029,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A geometry teacher sets a construction whose mean proportional between (3 + √2) and (12 − √32) turns out to be an integer, and asks the class to find it without a calculator. The construction is checked against that integer before it is graded. What is the mean proportional?",
       "options": [
-        "√28",
         "√20",
         "√32",
-        "14"
+        "14",
+        "√28"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The mean proportional between a and b is √(ab); the surds here are chosen so the product is rational.\nStep-by-Step Solution: (12 − √32) is 12 − 4√2. Multiplying, (3 + √2)(12 − 4√2) = 36 − 12√2 + 12√2 − 4(2) = 36 − 8 = 28, so the mean proportional is √28 = 2√7. The cross terms cancel exactly, which is why the answer has no surd of its own beyond √28.\nShortcut: Simplify √32 to 4√2 before multiplying, then watch the cross terms cancel.\nExam Trap: √20 comes from subtracting 4 × 2 from 36 and then subtracting again; √32 from taking the second surd at face value as √32.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -107087,12 +107087,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three contractors bid for the same stretch of road and their quoted rates work out such that 2 times A's cost equals 3 times B's and also 4 times C's. Their three costs together come to ₹390, and the tender committee needs to know how much cheaper A is than C. What is A − C?",
       "options": [
-        "₹90",
         "₹180",
         "₹120",
+        "₹90",
         "₹45"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 6, B = 4 and C = 3, so the ratio is 6 : 4 : 3, 13 parts for ₹390. A − C is 3 parts, which is ₹90.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -107246,12 +107246,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three contractors bid for the same stretch of road and their quoted rates work out such that 3 times A's cost equals 4 times B's and also 6 times C's. Their three costs together come to ₹540, and the tender committee needs to know how much cheaper A is than C. What is A − C?",
       "options": [
-        "₹120",
         "₹240",
+        "₹120",
         "₹180",
         "₹60"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: A single quantity equal to all three products turns the condition into a ratio: A : B : C is the reciprocal of the three coefficients.\nStep-by-Step Solution: Take the common value to be the LCM 12. Then A = 4, B = 3 and C = 2, so the ratio is 4 : 3 : 2, 9 parts for ₹540. A − C is 2 parts, which is ₹120.\nShortcut: Reciprocate the coefficients first; a larger coefficient means a smaller cost, not a larger one.\nExam Trap: Using the coefficients themselves as the ratio reverses the order and makes A the largest cost instead of nearly the largest.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -107267,12 +107267,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two water tanks stand in the ratio 1 : 2. A tanker tops up both by the same 7,000 litres, after which the tanks stand in the ratio 3 : 5. The depot wants the capacity of the larger tank before it orders more, measured in units of 1,000 litres. What is that capacity?",
       "options": [
-        "28",
         "14",
+        "28",
         "21",
         "35"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Both tanks receive the same quantity, so the equation is (k + 7)/(2k + 7) = 3/5.\nStep-by-Step Solution: Cross-multiplying, 5k + 35 = 6k + 21, so k = 14 and the tanks held 14 and 28 thousand litres. Checking after the top-up, 21 : 35 = 21 : 35 = 3 : 5, as required.\nShortcut: The gap between the tanks is unchanged by topping up both, so 1 part of the original ratio equals 7 thousand litres here.\nExam Trap: 14 is the smaller tank. 35 is the larger tank's content after the top-up, not before it, which is what the depot asked for.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -112769,12 +112769,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A commuter walking at six-sevenths of his usual pace arrives 12 minutes late for a meeting, and the minutes have to be entered in the attendance system as the delay. The usual time is what the system asks for. How many minutes does the journey normally take?",
       "options": [
-        "72 minutes",
         "60 minutes",
         "84 minutes",
-        "70 minutes"
+        "70 minutes",
+        "72 minutes"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Speed and time are inversely related over a fixed distance, so a speed of 6/7 of usual multiplies the time by 7/6.\nStep-by-Step Solution: The time rises by 1/6 of itself, and that extra is the 12 minutes, so the usual time is 12 × 6 = 72 minutes.\nShortcut: Turn the speed fraction upside down to get the time fraction, then divide the delay by the fractional excess.\nExam Trap: 60 minutes comes from dividing the delay by 1/5; 84 minutes adds rather than divides the fraction.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -112822,12 +112822,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A 125 m train overtakes a man running at 5 km/h in the same direction and takes 10 seconds to pass him completely. The driver needs the train's own speed for the log. What is it, in km/h?",
       "options": [
-        "50 km/h",
         "45 km/h",
         "55 km/h",
-        "60 km/h"
+        "60 km/h",
+        "50 km/h"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Same direction means the passing is at the difference of the two speeds, and the distance covered is the train's own length.\nStep-by-Step Solution: The relative speed is 125/10 = 12.5 m/s = 45 km/h. Adding the runner's 5 km/h gives 50 km/h for the train.\nShortcut: Convert m/s to km/h by multiplying by 3.6 before adding the runner's speed, and do not forget the direction.\nExam Trap: 45 km/h is the relative speed and leaves the train alone in the answer, which the driver's log would understate.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113361,12 +113361,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A builder finds that 3 men or 5 women can raise a wall in 43 days, and the site has 5 men and 6 women available. The client wants the completion period before signing. In how many days will the available crew finish the wall?",
       "options": [
-        "15 days",
         "20 days",
+        "15 days",
         "12 days",
         "18 days"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The two statements equate 3 men to 5 women, which converts the mixed crew into one unit so the work can be totalled.\nStep-by-Step Solution: Work in women-days. Three men are worth 5 women, so one man is 5/3 of a woman. The wall is 5 × 43 = 215 women-days. The crew is 5 men + 6 women = 25/3 + 6 = 43/3 women, so the wall takes 215 ÷ (43/3) = 15 days.\nShortcut: Convert everybody into one unit first, then divide the total work by the crew's combined rate.\nExam Trap: 20 days adds 5 men and 6 women as 11 interchangeable people, which is the error that equating men with women is meant to fix.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113736,12 +113736,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A contractor's estimate says 15 men can finish a housing block in 20 days. The client doubles the scope of the job and puts 25 men on it, and the bank needs the revised completion date. How many days will it take?",
       "options": [
-        "24 days",
         "12 days",
         "30 days",
+        "24 days",
         "20 days"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Work is measured in man-days: doubling the job doubles the man-days needed, and the crew size then divides it.\nStep-by-Step Solution: The original job is 15 × 20 = 300 man-days, so the doubled job is 600. With 25 men that is 600/25 = 24 days.\nShortcut: Do both adjustments in one multiplication: (original men × original days × 2) ÷ new men.\nExam Trap: 12 days halves instead of doubling the work, which is the single most common slip in this family.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113810,12 +113810,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Eight men would take 12 days to lay a drainage line. After 6 days, with the work running to plan, 4 more men join at the same individual pace. The site engineer wants the further time needed. How many more days?",
       "options": [
-        "4 days",
         "6 days",
+        "4 days",
         "3 days",
         "5 days"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: The job is a fixed number of man-days; the men who join later work at the same individual rate on what is left.\nStep-by-Step Solution: The line is 8 × 12 = 96 man-days. In 6 days the crew lays 48, leaving 48 for 12 men, which is 4 days.\nShortcut: Convert to man-days first, then divide the remainder by the new crew size.\nExam Trap: 6 days divides the remainder by the original 8 and ignores the new men.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113847,12 +113847,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two inlet pipes fill a tank in 10 minutes and 15 minutes respectively. Both are opened together, but the slower one is shut after 3 minutes because of a pressure warning. The operator needs the total filling time for the log. How many minutes does the tank take?",
       "options": [
-        "8 minutes",
         "6 minutes",
+        "8 minutes",
         "9 minutes",
         "12 minutes"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Key Concept: Split the fill into two phases: both pipes working, then one alone, and track the fraction of the tank filled.\nStep-by-Step Solution: In 3 minutes the two fill 3(1/10 + 1/15) = 3/6 = 1/2 of the tank. The faster pipe alone needs 5 more minutes for the other half, so 8 minutes in all.\nShortcut: Keep the work in fractions of the tank and add the two phases; the minutes are the answer, not the working unit.\nExam Trap: 6 minutes is the time had both pipes run throughout, which is faster than the tank actually fills.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113868,12 +113868,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two plumbers could finish a job alone in 18 and 24 days. They agree to work on alternate days, starting with the faster one, because each has other calls. The client needs the completion period for the contract. How many days will the job take?",
       "options": [
-        "21 days",
         "20 days",
         "24 days",
+        "21 days",
         "18 days"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Alternate working means each pair of days uses both rates once, so the pair's combined rate gives the time per two days.\nStep-by-Step Solution: In two days they finish 1/18 + 1/24 = 7/72 of the job, so a pair of days covers 7/72 and 72/7 pairs are needed: 20.57 days, which the contract records as 21 days.\nShortcut: Add the two rates and double the reciprocal for alternating days.\nExam Trap: 20 days averages the two solo times, which ignores that each works only every other day.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113905,12 +113905,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Three painters who work alone in 8, 10 and 12 days respectively take a contract together for ₹7,400. The foreman has to split the money in proportion to the work each does. What is the share of the one who works at the middle rate?",
       "options": [
-        "₹2,400",
         "₹3,000",
         "₹2,000",
-        "₹2,600"
+        "₹2,600",
+        "₹2,400"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: Wages are shared in proportion to work done, and work done is proportional to each painter's rate over the same days.\nStep-by-Step Solution: The rates are 1/8, 1/10 and 1/12, whose sum is 37/120. The middle rate is 1/10, so its share is (12/37) × ₹7,400 = ₹2,400.\nShortcut: Take the reciprocals of the days before dividing the money; sharing in proportion to the days themselves inverts the answer.\nExam Trap: ₹2,000 shares in proportion to 10 days alone, which gives the slowest painter the smallest share instead of the work he actually does.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113958,12 +113958,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "Two taps fill a cistern in 10 and 15 minutes, and a waste pipe empties it at 2 gallons a minute. With all three open the cistern fills in 12 minutes, and the plumber needs the cistern's capacity to specify a replacement. How many gallons does it hold?",
       "options": [
-        "24 gallons",
         "30 gallons",
         "20 gallons",
-        "12 gallons"
+        "12 gallons",
+        "24 gallons"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The three openings act together, so their rates add with the waste pipe's rate entered negatively.\nStep-by-Step Solution: 1/10 + 1/15 = 1/6, and the net rate is 1/12, so the waste pipe removes 1/12 of the cistern a minute and empties it in 12 minutes. At 2 gallons a minute that is 24 gallons.\nShortcut: Subtract the observed net rate from the filling rate to isolate the leak, then multiply by the leak's emptying time.\nExam Trap: 12 gallons uses the fill time rather than the emptying time, which is half the capacity.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -113995,12 +113995,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A contractor's note says 5 men or 9 women can finish a school wall in 19 days. The crew actually available is 3 men and 6 women, and the education department wants the completion date. In how many days will they finish?",
       "options": [
-        "15 days",
         "19 days",
         "12 days",
+        "15 days",
         "18 days"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Key Concept: Equating 5 men to 9 women converts the mixed crew into a single unit, after which the total work divides cleanly.\nStep-by-Step Solution: In women-days the wall is 9 × 19 = 171. One man is 9/5 of a woman, so the crew is 27/5 + 6 = 57/5 women and needs 171 ÷ (57/5) = 15 days.\nShortcut: Convert to one unit before adding the crew, and keep the conversion as a fraction rather than a decimal.\nExam Trap: 19 days ignores that the crew differs from either of the two stated, and counting 9 people ignores that men and women are not interchangeable.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",
@@ -114053,12 +114053,12 @@ window.ORBIT_MOCK_DATA = {
       "qtype": "mcq",
       "prompt": "A workshop's records show 10 women can pack an order in 7 days and 10 children take 14 days on the same order. The supervisor has 5 women and 10 children for the next order and needs the packing date. How many days will it take?",
       "options": [
-        "7 days",
         "10 days",
         "14 days",
-        "5 days"
+        "5 days",
+        "7 days"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Key Concept: The two records fix the ratio of a child's rate to a woman's, which then converts the mixed crew to one unit.\nStep-by-Step Solution: The order is 70 woman-days, and since 10 children equal 5 women, one child is half a woman. The crew is worth 5 + 10 × 0.5 = 10 women, so the order takes 7 days.\nShortcut: Get the child-to-woman ratio from the two records, then convert the crew before dividing the total work.\nExam Trap: 10 days counts the 15 people as interchangeable, which overstates the crew by half.",
       "section": "QA",
       "difficulty": "IIM Indore focus · Advanced",

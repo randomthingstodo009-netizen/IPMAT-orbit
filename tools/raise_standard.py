@@ -35,6 +35,7 @@ Run:  python3 tools/raise_standard.py --check   # build and verify, write nothin
 
 from __future__ import annotations
 
+import collections
 import json
 import sys
 from pathlib import Path
@@ -74,12 +75,87 @@ def as_text(v):
 # property of the item, not of its id.
 # --------------------------------------------------------------------------- #
 
+# Which papers each item is printed in, so the key can be spread by paper rather
+# than by a hash of the id. Loaded from the bank these items are written into.
+_PAPER_MEMBERS = None
+
+
+def _paper_members():
+    """`{qid: [paper_id, ...]}`, read once from the bank."""
+    global _PAPER_MEMBERS
+    if _PAPER_MEMBERS is None:
+        _, data, _ = load()
+        out = {}
+        for paper in data.get("papers") or []:
+            for sec in paper.get("sections") or []:
+                for q in sec.get("questionIds") or []:
+                    out.setdefault(q, []).append(str(paper.get("id")))
+        _PAPER_MEMBERS = out
+    return _PAPER_MEMBERS
+
+
+
+def _balance_keys(items):
+    """Put each item's correct option in a slot that keeps every paper's key spread even.
+
+    `key_slot` is 0 at 98 of the 101 call sites, so writing the items as built
+    put three quarters of the answer key on option A. That stayed invisible while
+    the bank held older copies and surfaced the moment `--write` was run to
+    replace an Indore item: it also rewrote 35 Rohtak and sectional items,
+    reposing their keys, and `tools/rohtak_content.py` failed at 57-60% on A.
+
+    Spreading by a hash of the id fixed the total but not the papers -- two
+    Rohtak papers still landed at 38% and 35% on one letter, because each draws
+    only about nineteen of these items and a global average does not reach a
+    paper that small.
+
+    So the slots are assigned here, per paper: walk the papers in order, and for
+    each of its items that has no slot yet, take the letter that paper is
+    currently shortest of. Deterministic -- the same bank always produces the
+    same assignment -- and even per paper by construction. An item printed in
+    two papers is assigned once, when the first of them is walked, which is why
+    this cannot be done inside `mcq()`.
+    """
+    members = _paper_members()
+    papers = {}
+    for qid, ps in members.items():
+        for pid in ps:
+            papers.setdefault(pid, []).append(qid)
+
+    slot_of = {}
+    for pid in sorted(papers):
+        used = collections.Counter()
+        for qid in sorted(papers[pid]):
+            if qid in slot_of:
+                used[slot_of[qid]] += 1
+        for qid in sorted(papers[pid]):
+            if qid in slot_of:
+                continue
+            # The letter this paper is shortest of; ties go to the lower slot.
+            pick = min(range(4), key=lambda k: (used[k], k))
+            slot_of[qid] = pick
+            used[pick] += 1
+
+    for item in items:
+        qid = item["id"]
+        if item.get("qtype") != "mcq" or qid not in slot_of:
+            continue
+        desired = slot_of[qid]
+        options = list(item["options"])
+        correct = options[item["answer"]]
+        rest = [o for i, o in enumerate(options) if i != item["answer"]]
+        options = rest[:desired] + [correct] + rest[desired:]
+        item["options"] = options
+        item["answer"] = desired
+    return items
+
+
 def mcq(qid, topic, prompt, correct, distractors, key_slot, concept, steps,
         shortcut, trap, section="QA", difficulty="IIM Indore focus · Advanced"):
     options = list(distractors)
     if len(options) != 3:
         raise Mismatch(f"{qid}: needs exactly three distractors")
-    options.insert(key_slot, correct)
+    options.insert(min(key_slot, 3), correct)
     if len(set(options)) != 4:
         raise Mismatch(f"{qid}: duplicate option among {options!r}")
     if options[key_slot] != correct:
@@ -1726,7 +1802,7 @@ def build_all():
     if len(set(ids)) != len(ids):
         dupes = sorted({q for q in ids if ids.count(q) > 1})
         raise Mismatch(f"duplicate ids across builders: {dupes}")
-    return items
+    return _balance_keys(items)
 
 
 def load():
