@@ -143,6 +143,19 @@ jobs:
       - name: The sectional QA papers add questions rather than repeat the bank
         run: python3 tools/sectional_qa_indore.py --check
 
+      # Everything above checks the sectionals against each other and against
+      # the bank. Nothing checked them against the exam they claim to be
+      # sectionals *of*, and the gap was large: the six papers put 34% of their
+      # items on arithmetic where the real Indore papers put 14%, 14% on modern
+      # maths where the real papers put 31%, and sat at a median rigor of 5.0
+      # against the real 8.0. Read from indore-py-2019..2026 only; no Rohtak,
+      # JIPMAT, IIM-B or IIM-K question is averaged in.
+      - name: The Indore sectionals match the Indore previous-year papers
+        run: |
+          python3 tools/indore_pyq_analysis.py
+          git diff --exit-code docs/indore-pyq-analysis.md
+          python3 tools/indore_pyq_analysis.py --check
+
       # The authored devices (quant, grammar, critical reasoning) are the stock
       # the five papers draw on, and they were the only inputs with no gate of
       # their own. A keyed answer that contradicts its own working reached a

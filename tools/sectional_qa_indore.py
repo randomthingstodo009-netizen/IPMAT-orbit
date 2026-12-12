@@ -17,11 +17,17 @@ Built from the published pattern rather than from memory of the paper:
     under a minute by a short route, or be one a well-prepared student should
     skip. A paper where every question needs 3 minutes is not Indore-hard, it is
     badly calibrated.
-  * The mix mirrors what Indore actually asks: arithmetic carries the most
-    weight (percentages, ratio, TSD, work, mixtures, interest), then number
-    system, then algebra, then modern maths and geometry, with a few
-    multi-concept items. 6 of the 30 in every paper are deliberately
-    trap-heavy or long — the questions that cost you a rank by eating time.
+  * The mix was written from memory and it is wrong. It said arithmetic carries
+    the most weight; measured against the eight Indore papers in this repo
+    (indore-py-2019 to 2026, Indore only), arithmetic is the *smallest* of the
+    five subjects at 14% of the QA section, while modern maths is 31% and
+    algebra 29%. The real paper is an algebra-and-counting paper that happens to
+    contain some arithmetic. See docs/indore-pyq-analysis.md.
+  * Difficulty was wrong in the same direction. The real papers pool at a median
+    rigor of 8.0 with 24% hard items; these six papers sat at 5.0 and 6%. Both
+    defects were invisible because nothing measured the sectionals against the
+    real papers. tools/indore_pyq_analysis.py --check now does, and it is in
+    verify.yml.
   * A trap with a *name* — the classic wrong route — and an exam shortcut, in
     the same 4-tier shape the rest of the bank uses (explanation, shortcut,
     trap), because the analysis screen reads all three.

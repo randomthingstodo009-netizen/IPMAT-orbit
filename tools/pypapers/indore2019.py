@@ -2,11 +2,14 @@
 
 Source: 2IIM's text copy of the 2019 paper, which carries the printed questions
 and a key for every one of the 100. The paper was 100 questions in 120 minutes:
-20 short answers, 35 four-option questions (five of them on a rubber trade
-table), and 40 verbal questions.
+21 short answers, 34 standalone four-option questions, one five-question data
+caselet on a rubber trade table, and 40 verbal questions.
 
-Mapping onto the app's Indore pattern: Q1-Q20 -> QA (SA), Q21-Q55 -> QA (MCQ),
-Q56-Q100 -> VARC.
+Mapping onto the app's Indore pattern: Q1-Q21 -> QA (SA), Q22-Q60 -> QA (MCQ)
+(the caselet's five included), Q61-Q100 -> VARC. The header used to say "20 short
+answers, 35 four-option", which added up to 100 while describing a split the
+data does not have; the split above is what the paper prints and what the bank
+holds.
 """
 
 # ---------------------------------------------------------------- QA short answer
@@ -1923,7 +1926,7 @@ PAPER = dict(
     subtitle="Previous year paper · 100 questions · 120 minutes",
     difficulty="Actual paper",
     notes=[
-        "The whole paper, as printed: 20 short answers, 35 four-option questions (five of them on a rubber trade table) and 40 verbal questions.",
+        "The whole paper, as printed: 21 short answers, 34 standalone four-option questions, a five-question caselet on a rubber trade table, and 40 verbal questions.",
         "2019 was a 100-question, 120-minute paper — the largest of the previous-year papers in this library — so it runs to the 2019 pattern rather than the current 15/30/45 one.",
         "The verbal section is two reading passages, idioms, sentence correction, paragraph completion, fill-in-the-blanks, word usage, and three typed para-jumbles (two of four sentences, one of five).",
         "A handful of keys do not survive their own algebra; where that happens the key is kept and the working says what the mathematics gives.",

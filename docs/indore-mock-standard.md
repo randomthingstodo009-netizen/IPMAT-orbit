@@ -11,7 +11,7 @@ change can be judged against the paper rather than against the last version.
 
 | Years | Questions | Minutes | Shape |
 |---|---|---|---|
-| 2019 | 100 | 120 | 20 QA-SA, 40 QA-MCQ, 40 VA |
+| 2019 | 100 | 120 | 21 QA-SA, 39 QA-MCQ (34 standalone + 5 on one data caselet), 40 VA |
 | 2020–2021 | 60 | 90 | 10 QA-SA, 20 QA-MCQ, 30 VA |
 | 2022–2026 | 90 | 120 | 15 QA-SA, 30 QA-MCQ, 45 VA |
 
