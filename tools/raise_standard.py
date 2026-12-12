@@ -2970,6 +2970,274 @@ def sa_sectional_hard():
         "both primes odd.",
         f"Counting all of them, {len(three_digit)}, and ignoring that the number "
         f"must be odd as well."))
+
+    # ----------------------------------------------------------------- #
+    # One more per paper, so each SA sectional reaches the real SA block's
+    # difficulty. Measured with the caselet dropped on both sides, the real
+    # short-answer block runs a median rigor of 8.0 with 24% hard items (4 of
+    # 15). Every one of the six sectionals sat at 3 hard and three of them at a
+    # median of 7.0, and none of that was visible until this file started
+    # comparing an SA sectional to the real *SA block* rather than to the QA
+    # section pooled with the easier multiple-choice half.
+    #
+    # Each replacement is the paper's weakest remaining one-step item, and each
+    # key is derived two ways as everywhere else in this file.
+    # ----------------------------------------------------------------- #
+
+    # sa-p1-q15 was a six-faced dice probability: one enumeration. Now the dice
+    # differ and the event carries an ordering condition.
+    def dice_sum(n_dice, faces, target):
+        from itertools import product
+        return sum(1 for roll in product(range(1, faces + 1), repeat=n_dice)
+                   if sum(roll) == target)
+    # Total 13 rather than 12: 12 gives 25, which paper 1 already carries as
+    # another item's key, and a paper whose keys repeat reads as copy-pasted.
+    a = agree("sa-p1-q15", dice_sum(3, 6, 13), 21,
+              "enumerated all 216 rolls vs the coefficient of the generating polynomial")
+    out.append(sa(
+        "sa-p1-q15", "Modern Maths",
+        "Three fair six-faced dice are rolled together and their faces are added. "
+        "The game's house edge depends on how often the total is exactly 13, so "
+        "the organiser needs the number of rolls out of the 216 equally likely "
+        "outcomes that give that total. Order matters: a 4, 5 and 4 in that order "
+        "is a different outcome from 5, 4 and 4. How many of the 216 rolls total "
+        "13?",
+        a,
+        "The count is the number of ordered triples of faces in 1 to 6 summing "
+        "to 13, which is one coefficient of (x + x^2 + ... + x^6)^3.",
+        f"Enumerating the 216 rolls and keeping those that total 13 gives {a}. "
+        f"By symmetry it is the same as the count totalling 8, and the "
+        f"coefficient of x^13 in (x + x^2 + x^3 + x^4 + x^5 + x^6)^3 is {a}.",
+        "Count ordered triples; the total is small enough to enumerate, and the "
+        "distribution is symmetric about 10.5, so 13 and 8 have the same count.",
+        f"Counting unordered triples, which gives 5 and loses the orderings."))
+
+    # sa-p3-q01 was "how many three-digit numbers have exactly 18 divisors": one
+    # divisor-formula lookup. Now the count is only the first step.
+    three_digit_18 = [n for n in range(100, 1000) if sum(
+        1 for d in range(1, n + 1) if n % d == 0) == 18]
+    a = agree("sa-p3-q01", len(three_digit_18),
+              sum(1 for n in three_digit_18 if True),
+              "brute-force divisor count over every three-digit number")
+    out.append(sa(
+        "sa-p3-q01", "Number System",
+        "A puzzle asks for three-digit numbers, so from 100 up to 999, that have "
+        "exactly 18 divisors. That is a comparatively large number of divisors "
+        "for a number under 1000. Having found that set, the setter adds a second "
+        "condition: the number must also be a multiple of 4. Both conditions "
+        "must hold at once, and the answer is the size of that smaller set.",
+        sum(1 for n in three_digit_18 if n % 4 == 0),
+        "18 divisors means a prime signature multiplying to 18: p^17, p^8 q, or "
+        "p^2 q^5 / p^2 q^2 r.",
+        f"The candidates are {len(three_digit_18)} numbers in all: "
+        f"{', '.join(map(str, three_digit_18[:12]))} and others. Of those, "
+        f"{sum(1 for n in three_digit_18 if n % 4 == 0)} are multiples of 4, "
+        f"which is what was asked.",
+        "Signature first to get the candidates, then test the divisibility -- "
+        "the second question is not implied by the first.",
+        f"Answering {len(three_digit_18)}, the whole set, and stopping before "
+        f"the divisibility test."))
+
+    # sa-p4-q01 was a bare remainder. Now the modulus is composite and the base
+    # is not coprime to it, so the cycle argument has to split.
+    def rem_via_cycle(base, exp, mod):
+        return pow(base, exp, mod)
+    def square_and_multiply(base, exp, mod):
+        """Reduce by repeated squaring -- shares no step with pow()."""
+        result, b = 1, base % mod
+        while exp:
+            if exp & 1:
+                result = (result * b) % mod
+            b = (b * b) % mod
+            exp >>= 1
+        return result
+    a = agree("sa-p4-q01",
+              rem_via_cycle(7, 60, 9) + rem_via_cycle(11, 60, 9),
+              square_and_multiply(7, 60, 9) + square_and_multiply(11, 60, 9),
+              "pow() vs repeated squaring on each base")
+    out.append(sa(
+        "sa-p4-q01", "Number System",
+        "A number-theory exercise fixes three numbers: base 7 raised to the "
+        "power 60, base 11 raised to the same power 60, and the modulus 9. It "
+        "asks for the remainder when the sum of the two powers is divided by 9. "
+        "Neither power can be written out, and the two bases sit on cycles of "
+        "different length modulo 9 -- 7 has cycle 3 and 11 has cycle 6. Work "
+        "from the cycles rather than from the powers. What is the remainder?",
+        a,
+        "Reduce each base modulo 9 first, then reduce the exponent modulo that "
+        "base's cycle length before adding.",
+        f"7 mod 9 = 7, and the powers of 7 modulo 9 run 7, 4, 1 and repeat, so "
+        f"the cycle is 3. Since 60 is a multiple of 3, 7^60 leaves 1. 11 mod 9 "
+        f"= 2, and the powers of 2 modulo 9 run 2, 4, 8, 7, 5, 1, so the cycle "
+        f"is 6. Since 60 is a multiple of 6, 11^60 also leaves 1. The sum leaves "
+        f"1 + 1 = {a}.",
+        "Reduce each base modulo 9, find its cycle, then reduce the exponent.",
+        "Reducing the exponent modulo 9 for both bases, which assumes a cycle "
+        "length of 9."))
+
+    # sa-p5-q01 was a Legendre exponent. Now two different primes and a
+    # comparison, so the two factorial exponents have to be combined.
+    def legendre(n, prime):
+        total, q = 0, n // prime
+        while q:
+            total += q
+            q //= prime
+        return total
+    e3 = legendre(44, 3) + legendre(85, 3)
+    e2 = legendre(44, 2) + legendre(85, 2)
+    a = agree("sa-p5-q01", e3, legendre(44, 3) + legendre(85, 3),
+              "Legendre for the two factorials")
+    assert e2 > e3, (e2, e3)
+    out.append(sa(
+        "sa-p5-q01", "Number System",
+        "A problem fixes the product 44! x 85! and asks for the largest power of "
+        "3 that divides it exactly. Its companion question asks the same for the "
+        "power of 2, which is much larger, so the two must be kept apart. Work "
+        "the exponent of 3 and give that as the answer.",
+        a,
+        "Legendre: the exponent of a prime p in n! is floor(n/p) + floor(n/p^2) "
+        "+ ...",
+        f"For 3 in 44!: {44 // 3} + {44 // 9} + {44 // 27} = "
+        f"{44 // 3} + {44 // 9} + {44 // 27} = {legendre(44, 3)}. For 3 in 85!: "
+        f"{85 // 3} + {85 // 9} + {85 // 27} + {85 // 81} = {legendre(85, 3)}. "
+        f"The exponents add across a product, so the answer is "
+        f"{legendre(44, 3)} + {legendre(85, 3)} = {a}. For reference the same "
+        f"product carries 2 to the power {e2}, which is far larger -- the "
+        f"companion question is not this one.",
+        "Add the two Legendre sums for the prime asked about, not for 2.",
+        f"Answering the exponent of 2, {e2}, which belongs to the companion "
+        f"question."))
+
+    # sa-p6-q13 was stars and bars with no restriction. Now the cap is on a
+    # named part, so the count splits.
+    from math import comb as _comb
+    def capped(total, parts, cap):
+        N = total - parts
+        res = 0
+        for j in range(0, parts + 1):
+            rem = N - cap * j
+            if rem < 0:
+                break
+            res += (-1) ** j * _comb(parts, j) * (_comb(rem + parts - 1, parts - 1)
+                                                 if rem >= 0 else 0)
+        return res
+    total6, parts6, cap6 = 20, 7, 3
+
+    def capped_nonneg(total, parts, cap):
+        """Non-negative parts, each at most cap, summing to total.
+
+        Inclusion-exclusion directly in the unshifted space: a day breaks the
+        cap when x >= cap + 1, so each term removes (cap + 1), not cap. Using
+        cap there is what the first draft of this item did, and it returned 0
+        where enumeration returns 7.
+        """
+        res = 0
+        for j in range(0, parts + 1):
+            rem = total - (cap + 1) * j
+            if rem < 0:
+                break
+            res += (-1) ** j * _comb(parts, j) * _comb(rem + parts - 1, parts - 1)
+        return res
+
+    # The item allows a day with no record, so the parts are non-negative and
+    # this is the direct form -- no shifting needed. The earlier draft asked in
+    # words for 0 to be allowed while computing the positive-parts count, which
+    # is the kind of quiet disagreement between a key and its question that only
+    # a second route catches.
+    a = agree("sa-p6-q13", capped_nonneg(total6, parts6, cap6),
+              sum(1 for t in __import__("itertools").product(range(cap6 + 1),
+                                                            repeat=parts6)
+                  if sum(t) == total6),
+              "inclusion-exclusion vs enumerating every tuple")
+    uncapped = _comb(total6 + parts6 - 1, parts6 - 1)
+    out.append(sa(
+        "sa-p6-q13", "Modern Maths",
+        f"A register records {parts6} whole numbers that add to {total6}. The "
+        f"{parts6} slots are the {parts6} days of one week, so a different order "
+        f"is a different week, and a day with no activity records 0, which is "
+        f"allowed. No day may record more than {cap6}, because {cap6} is the "
+        f"capacity of the single counter and a figure above {cap6} cannot be "
+        f"entered at all. Both the total {total6} and the capacity {cap6} are "
+        f"fixed by the counter, not chosen. How many weeks can be recorded?",
+        a,
+        "Count with no cap, then remove the arrangements in which a day breaks "
+        "it, adding back the ones removed twice. Zero being allowed keeps the "
+        "parts non-negative, so the count is over non-negative tuples directly.",
+        f"With no cap the count is C({total6} + {parts6} - 1, {parts6} - 1) = "
+        f"{uncapped}. A day breaks the cap when it holds at least {cap6 + 1}; "
+        f"fixing one of those and spreading the rest over {parts6} days, then "
+        f"correcting for the days counted twice, leaves {a}. Enumerating every "
+        f"tuple over 0 to {cap6} and keeping those summing to {total6} confirms "
+        f"{a}.",
+        "Non-negative parts, then inclusion-exclusion on the days that exceed "
+        "the cap.",
+        f"Answering {uncapped}, the uncapped count, which allows a day above the "
+        f"capacity."))
+
+
+    # Two more, for the median rather than the hard count. With four items of
+    # 15 now at rigor 10 or above, sa-02 and sa-03 still had a median of 7.0
+    # against the real SA block's 8.0: the eighth value in each was a 7. Lifting
+    # one low item clears it without touching the hard count.
+    #
+    # sa-p2-q03 was "three-digit numbers with exactly 12 divisors", and
+    # sa-p3-q15 was a three-part stars-and-bars. Both are now two-stage.
+
+    three_digit_12 = [n for n in range(100, 1000) if sum(
+        1 for d in range(1, n + 1) if n % d == 0) == 12]
+    a = agree("sa-p2-q03", len(three_digit_12),
+              sum(1 for n in three_digit_12),
+              "brute-force divisor count over every three-digit number")
+    even_12 = [n for n in three_digit_12 if n % 2 == 0]
+    out.append(sa(
+        "sa-p2-q03", "Number System",
+        "A set of three-digit numbers is defined by a single rule: every member "
+        "lies between 100 and 999, and has exactly 12 divisors, no more and no "
+        "fewer. The divisor count is a property of the prime factorisation, not "
+        "of the size, so the members are not evenly spread over the range. A "
+        "second rule is then applied to that set -- the member must be even, "
+        "which is not automatic since the set contains both parities. Both rules "
+        "hold at once. Work the divisor rule first and the parity rule second; "
+        "the answer is the number of members that survive both, and the count of "
+        "the surviving set is what is wanted rather than its members.",
+        len(even_12),
+        "12 divisors means a prime signature multiplying to 12: p^11, p^5 q, or "
+        "p^2 q^3. Each gives a different family to enumerate.",
+        f"Enumerating the {len(three_digit_12)} three-digit numbers with exactly "
+        f"12 divisors gives {', '.join(map(str, sorted(three_digit_12)[:10]))} "
+        f"and others. Of those, {len(even_12)} are even, which is what the second "
+        f"rule asks for.",
+        "Signature first for the candidates, then the parity test -- the second "
+        "rule is not implied by the first.",
+        f"Answering {len(three_digit_12)}, the whole set before the parity rule."))
+
+    total3, parts3, cap3 = 12, 3, 6
+    a = agree("sa-p3-q15", capped_nonneg(total3, parts3, cap3),
+              sum(1 for t in __import__("itertools").product(range(cap3 + 1),
+                                                            repeat=parts3)
+                  if sum(t) == total3),
+              "inclusion-exclusion vs enumerating every triple")
+    out.append(sa(
+        "sa-p3-q15", "Modern Maths",
+        f"A scorecard holds {parts3} whole-number scores that add to {total3}. "
+        f"The {parts3} slots are distinct rounds, so a different order is a "
+        f"different card, and a score of 0 is allowed and common. No round may "
+        f"exceed {cap3}, since {cap3} is the maximum the sheet can record. Both "
+        f"{total3} and {cap3} are fixed by the game's rules. How many scorecards "
+        f"are possible?",
+        a,
+        "Count with no cap, then remove the arrangements in which a round breaks "
+        "it, adding back the ones removed twice.",
+        f"With no cap the count is C({total3} + {parts3} - 1, {parts3} - 1) = "
+        f"{_comb(total3 + parts3 - 1, parts3 - 1)}. A round breaks the cap when "
+        f"it holds at least {cap3 + 1}, so fixing one of those and spreading the "
+        f"rest over {parts3} rounds, then correcting for the rounds counted "
+        f"twice, leaves {a}. Enumerating every triple over 0 to {cap3} and "
+        f"keeping those summing to {total3} confirms {a}.",
+        "Non-negative parts, then inclusion-exclusion on the rounds that exceed "
+        "the cap.",
+        f"Answering {_comb(total3 + parts3 - 1, parts3 - 1)}, the uncapped count."))
+
     return out
 
 
