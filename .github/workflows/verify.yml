@@ -453,6 +453,22 @@ jobs:
       - name: Typed verbal questions are marked like the papers mark them
         run: node tools/varc_sectional_probe.js
 
+      # The two VARC papers built to the 2025-26 composition. The probe above
+      # walks the Exam Standard shelf by name, so a paper on a different shelf is
+      # never opened; and the data gate beside it measures these two against the
+      # real 2025 and 2026 papers rather than against the older mix gate.
+      #
+      # The section changed shape in 2025: vocabulary fell from 44% of the
+      # section to 14%, paragraph completion rose from 8.9% to 23.3%, and
+      # conversation analysis appeared for the first time at 13.3%. A paper
+      # built to the previous shape teaches the wrong section, which is why this
+      # is asserted against the papers themselves rather than against a constant.
+      - name: The 2025-26 VARC papers match the real Indore composition
+        run: python3 tools/verify_varc_latest.py --check
+
+      - name: A 2025-26 VARC paper opens and marks like the real section
+        run: node tools/varc_latest_probe.js
+
       # The rule itself, asked directly on each kind of paper rather than
       # inferred from one marking bar. The two kinds of section that hold typed
       # questions declare different things -- a quant short-answer section says
