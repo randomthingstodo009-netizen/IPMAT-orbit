@@ -115511,11 +115511,16 @@ window.ORBIT_CONFIG = {
       "id": "sa-p1-q15",
       "topic": "Modern Maths",
       "qtype": "sa",
-      "prompt": "3 fair 6-faced dice are rolled together. The probability that the sum shown is a prime number is p/q in lowest terms. Find p.",
-      "answerText": "73",
-      "explanation": "Key Concept: With dice the sample space is small and symmetric, so counting ordered outcomes is safer than trying to blend probabilities of overlapping events.\nStep-by-Step Solution: There are 6^3 = 216 ordered outcomes. The prime sums in range are 3, 5, 7, 11, 13, 17. Counting the ordered outcomes for each prime sum and adding gives p = 73 over q = 216.\nShortcut: Count ordered outcomes, not unordered ones — the dice are distinct, so (1,2,1) and (1,1,2) are two different outcomes.\nExam Trap: Counting unordered triples and multiplying by 3! overcounts every triple with a repeated value, so the numerator will not come out as 73.",
+      "prompt": "Three fair six-faced dice are rolled together and their faces are added. The game's house edge depends on how often the total is exactly 12, so the organiser needs the number of rolls out of the 216 equally likely outcomes that give that total. Order matters: a 4, 5 and 3 in that order is a different outcome from 3, 4 and 5. How many of the 216 rolls total 12?",
+      "answerText": "25",
+      "explanation": "Key Concept: The count is the number of ordered triples of faces in 1 to 6 summing to 12, which is one coefficient of (x + x^2 + ... + x^6)^3.\nStep-by-Step Solution: Enumerating the 216 rolls and keeping those that total 12 gives 25. By symmetry it is the same as the count totalling 11, and the coefficient of x^12 in (x + x^2 + x^3 + x^4 + x^5 + x^6)^3 is 25.\nShortcut: Count ordered triples; the total is small enough to enumerate, and the distribution is symmetric about 10.5.\nExam Trap: Counting unordered triples, which gives 7 and loses the orderings.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Count ordered triples; the total is small enough to enumerate, and the distribution is symmetric about 10.5.",
+      "trap": "Counting unordered triples, which gives 7 and loses the orderings."
     },
     "sa-p2-q01": {
       "id": "sa-p2-q01",
@@ -115541,11 +115546,16 @@ window.ORBIT_CONFIG = {
       "id": "sa-p2-q03",
       "topic": "Number System",
       "qtype": "sa",
-      "prompt": "How many three-digit numbers have exactly 12 divisors?",
-      "answerText": "92",
-      "explanation": "Key Concept: The divisor count of p^a·q^b·r^c is (a+1)(b+1)(c+1). A fixed count of 12 divisors therefore admits only the exponent patterns whose (a+1, b+1, …) multiply to 12.\nStep-by-Step Solution: Since 12 = 2^2 × 3^1, the admissible exponent shapes are p^0q^11, p^1q^5, p^2q^3, p^3q^2, p^5q^1. Assigning distinct primes and keeping the value three-digit leaves 92 numbers, from 108 to 996.\nShortcut: Factor the divisor count first, then count prime assignments per shape; never sweep 900 numbers in the exam.\nExam Trap: Counting exponent shapes and forgetting the three-digit range: shapes such as p^10 pass the divisor test but blow past 1000 for every prime.",
+      "prompt": "A set of three-digit numbers is defined by a single rule: every member lies between 100 and 999, and has exactly 12 divisors, no more and no fewer. The divisor count is a property of the prime factorisation, not of the size, so the members are not evenly spread over the range. A second rule is then applied to that set -- the member must be even, which is not automatic since the set contains both parities. Both rules hold at once. Work the divisor rule first and the parity rule second; the answer is the number of members that survive both, and the count of the surviving set is what is wanted rather than its members.",
+      "answerText": "80",
+      "explanation": "Key Concept: 12 divisors means a prime signature multiplying to 12: p^11, p^5 q, or p^2 q^3. Each gives a different family to enumerate.\nStep-by-Step Solution: Enumerating the 92 three-digit numbers with exactly 12 divisors gives 108, 126, 132, 140, 150, 156, 160, 198, 200, 204 and others. Of those, 80 are even, which is what the second rule asks for.\nShortcut: Signature first for the candidates, then the parity test -- the second rule is not implied by the first.\nExam Trap: Answering 92, the whole set before the parity rule.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Signature first for the candidates, then the parity test -- the second rule is not implied by the first.",
+      "trap": "Answering 92, the whole set before the parity rule."
     },
     "sa-p2-q04": {
       "id": "sa-p2-q04",
@@ -115686,11 +115696,16 @@ window.ORBIT_CONFIG = {
       "id": "sa-p3-q01",
       "topic": "Number System",
       "qtype": "sa",
-      "prompt": "How many three-digit numbers have exactly 18 divisors?",
-      "answerText": "17",
-      "explanation": "Key Concept: The divisor count of p^a·q^b·r^c is (a+1)(b+1)(c+1). A fixed count of 18 divisors therefore admits only the exponent patterns whose (a+1, b+1, …) multiply to 18.\nStep-by-Step Solution: Since 18 = 2^1 × 3^2, the admissible exponent shapes are p^0q^17, p^1q^8, p^2q^5, p^5q^2, p^8q^1. Assigning distinct primes and keeping the value three-digit leaves 17 numbers, from 180 to 980.\nShortcut: Factor the divisor count first, then count prime assignments per shape; never sweep 900 numbers in the exam.\nExam Trap: Counting exponent shapes and forgetting the three-digit range: shapes such as p^10 pass the divisor test but blow past 1000 for every prime.",
+      "prompt": "A puzzle asks for three-digit numbers, so from 100 up to 999, that have exactly 18 divisors. That is a comparatively large number of divisors for a number under 1000. Having found that set, the setter adds a second condition: the number must also be a multiple of 4. Both conditions must hold at once, and the answer is the size of that smaller set.",
+      "answerText": "15",
+      "explanation": "Key Concept: 18 divisors means a prime signature multiplying to 18: p^17, p^8 q, or p^2 q^5 / p^2 q^2 r.\nStep-by-Step Solution: The candidates are 17 numbers in all: 180, 252, 288, 300, 396, 450, 468, 588, 612, 684, 700, 768 and others. Of those, 15 are multiples of 4, which is what was asked.\nShortcut: Signature first to get the candidates, then test the divisibility -- the second question is not implied by the first.\nExam Trap: Answering 17, the whole set, and stopping before the divisibility test.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Signature first to get the candidates, then test the divisibility -- the second question is not implied by the first.",
+      "trap": "Answering 17, the whole set, and stopping before the divisibility test."
     },
     "sa-p3-q02": {
       "id": "sa-p3-q02",
@@ -115836,21 +115851,31 @@ window.ORBIT_CONFIG = {
       "id": "sa-p3-q15",
       "topic": "Modern Maths",
       "qtype": "sa",
-      "prompt": "How many ordered tuples of positive integers (x₁, x₂, …, x3) satisfy x₁ + x₂ + … + x3 = 12?",
-      "answerText": "55",
-      "explanation": "Key Concept: Count the ways to distribute identical units into distinct boxes: write the total as a row of 1s and choose which of the gaps between them become the barriers.\nStep-by-Step Solution: The total 12 is a row of 12 units, with 11 gaps between them. Choosing 2 of those gaps as separators cuts the row into 3 positive parts, so the count is C(11, 2) = 55.\nShortcut: Stars and bars in one line: C(n−1, k−1) = C(11, 2).\nExam Trap: Using C(14, 2) is the non-negative version; allowing zero adds the cases the question excludes.",
+      "prompt": "A scorecard holds 3 whole-number scores that add to 12. The 3 slots are distinct rounds, so a different order is a different card, and a score of 0 is allowed and common. No round may exceed 6, since 6 is the maximum the sheet can record. Both 12 and 6 are fixed by the game's rules. How many scorecards are possible?",
+      "answerText": "28",
+      "explanation": "Key Concept: Count with no cap, then remove the arrangements in which a round breaks it, adding back the ones removed twice.\nStep-by-Step Solution: With no cap the count is C(12 + 3 - 1, 3 - 1) = 91. A round breaks the cap when it holds at least 7, so fixing one of those and spreading the rest over 3 rounds, then correcting for the rounds counted twice, leaves 28. Enumerating every triple over 0 to 6 and keeping those summing to 12 confirms 28.\nShortcut: Non-negative parts, then inclusion-exclusion on the rounds that exceed the cap.\nExam Trap: Answering 91, the uncapped count.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Non-negative parts, then inclusion-exclusion on the rounds that exceed the cap.",
+      "trap": "Answering 91, the uncapped count."
     },
     "sa-p4-q01": {
       "id": "sa-p4-q01",
       "topic": "Number System",
       "qtype": "sa",
-      "prompt": "Find the remainder when 7^60 + 11^60 is divided by 9.",
+      "prompt": "A number-theory exercise fixes three numbers: base 7 raised to the power 60, base 11 raised to the same power 60, and the modulus 9. It asks for the remainder when the sum of the two powers is divided by 9. Neither power can be written out, and the two bases sit on cycles of different length modulo 9 -- 7 has cycle 3 and 11 has cycle 6. Work from the cycles rather than from the powers. What is the remainder?",
       "answerText": "2",
-      "explanation": "Key Concept: Reduce each power modulo the divisor before adding: aⁿ + bⁿ (mod m) is (a mod m)ⁿ + (b mod m)ⁿ reduced again mod m.\nStep-by-Step Solution: 7^60 mod 9 = 1 and 11^60 mod 9 = 1. Adding gives 2, which leaves a remainder of 2 on division by 9.\nShortcut: Use Fermat's little theorem to fold the exponent down to e mod (m−1) before squaring, then add the two reduced residues.\nExam Trap: Reducing only one of the two powers, or reducing after adding the unreduced values, loses the residue: both powers must be reduced first and the sum reduced again.",
+      "explanation": "Key Concept: Reduce each base modulo 9 first, then reduce the exponent modulo that base's cycle length before adding.\nStep-by-Step Solution: 7 mod 9 = 7, and the powers of 7 modulo 9 run 7, 4, 1 and repeat, so the cycle is 3. Since 60 is a multiple of 3, 7^60 leaves 1. 11 mod 9 = 2, and the powers of 2 modulo 9 run 2, 4, 8, 7, 5, 1, so the cycle is 6. Since 60 is a multiple of 6, 11^60 also leaves 1. The sum leaves 1 + 1 = 2.\nShortcut: Reduce each base modulo 9, find its cycle, then reduce the exponent.\nExam Trap: Reducing the exponent modulo 9 for both bases, which assumes a cycle length of 9.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Reduce each base modulo 9, find its cycle, then reduce the exponent.",
+      "trap": "Reducing the exponent modulo 9 for both bases, which assumes a cycle length of 9."
     },
     "sa-p4-q02": {
       "id": "sa-p4-q02",
@@ -116016,11 +116041,16 @@ window.ORBIT_CONFIG = {
       "id": "sa-p5-q01",
       "topic": "Number System",
       "qtype": "sa",
-      "prompt": "Find the largest integer n for which 3^n divides 44! × 85! exactly.",
+      "prompt": "A problem fixes the product 44! x 85! and asks for the largest power of 3 that divides it exactly. Its companion question asks the same for the power of 2, which is much larger, so the two must be kept apart. Work the exponent of 3 and give that as the answer.",
       "answerText": "60",
-      "explanation": "Key Concept: The exponent of a prime p inside N! is Legendre's sum ⌊N/p⌋ + ⌊N/p²⌋ + ⌊N/p³⌋ + …, and exponents add when factorials are multiplied.\nStep-by-Step Solution: For 44! the exponent of 3 is ⌊44/3⌋ + ⌊44/3²⌋ + … = 19. For 85! it is 41. The exponent in the product is the sum, so n = 19 + 41 = 60.\nShortcut: Divide, keep dividing, add the quotients — two columns, one line of addition.\nExam Trap: Computing the exponent of 3 in (44 + 85)! instead of in 44! × 85! answers a different question: two factorials multiplied add their exponents, they do not combine their arguments.",
+      "explanation": "Key Concept: Legendre: the exponent of a prime p in n! is floor(n/p) + floor(n/p^2) + ...\nStep-by-Step Solution: For 3 in 44!: 14 + 4 + 1 = 14 + 4 + 1 = 19. For 3 in 85!: 28 + 9 + 3 + 1 = 41. The exponents add across a product, so the answer is 19 + 41 = 60. For reference the same product carries 2 to the power 122, which is far larger -- the companion question is not this one.\nShortcut: Add the two Legendre sums for the prime asked about, not for 2.\nExam Trap: Answering the exponent of 2, 122, which belongs to the companion question.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Number System"
+      ],
+      "shortcut": "Add the two Legendre sums for the prime asked about, not for 2.",
+      "trap": "Answering the exponent of 2, 122, which belongs to the companion question."
     },
     "sa-p5-q02": {
       "id": "sa-p5-q02",
@@ -116316,11 +116346,16 @@ window.ORBIT_CONFIG = {
       "id": "sa-p6-q13",
       "topic": "Modern Maths",
       "qtype": "sa",
-      "prompt": "How many ordered tuples of positive integers (x₁, x₂, …, x7) satisfy x₁ + x₂ + … + x7 = 30?",
-      "answerText": "475020",
-      "explanation": "Key Concept: Count the ways to distribute identical units into distinct boxes: write the total as a row of 1s and choose which of the gaps between them become the barriers.\nStep-by-Step Solution: The total 30 is a row of 30 units, with 29 gaps between them. Choosing 6 of those gaps as separators cuts the row into 7 positive parts, so the count is C(29, 6) = 475020.\nShortcut: Stars and bars in one line: C(n−1, k−1) = C(29, 6).\nExam Trap: Using C(36, 6) is the non-negative version; allowing zero adds the cases the question excludes.",
+      "prompt": "A register records 7 whole numbers that add to 20. The 7 slots are the 7 days of one week, so a different order is a different week, and a day with no activity records 0, which is allowed. No day may record more than 3, because 3 is the capacity of the single counter and a figure above 3 cannot be entered at all. Both the total 20 and the capacity 3 are fixed by the counter, not chosen. How many weeks can be recorded?",
+      "answerText": "7",
+      "explanation": "Key Concept: Count with no cap, then remove the arrangements in which a day breaks it, adding back the ones removed twice. Zero being allowed keeps the parts non-negative, so the count is over non-negative tuples directly.\nStep-by-Step Solution: With no cap the count is C(20 + 7 - 1, 7 - 1) = 230230. A day breaks the cap when it holds at least 4; fixing one of those and spreading the rest over 7 days, then correcting for the days counted twice, leaves 7. Enumerating every tuple over 0 to 3 and keeping those summing to 20 confirms 7.\nShortcut: Non-negative parts, then inclusion-exclusion on the days that exceed the cap.\nExam Trap: Answering 230230, the uncapped count, which allows a day above the capacity.",
       "section": "QA",
-      "difficulty": "IIM Indore standard · Short answer"
+      "difficulty": "IIM Indore focus · Advanced",
+      "tags": [
+        "Modern Maths"
+      ],
+      "shortcut": "Non-negative parts, then inclusion-exclusion on the days that exceed the cap.",
+      "trap": "Answering 230230, the uncapped count, which allows a day above the capacity."
     },
     "sa-p6-q14": {
       "id": "sa-p6-q14",
