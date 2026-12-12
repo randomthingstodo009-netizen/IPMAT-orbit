@@ -122,31 +122,38 @@ def mcq_ap_sum(p, nudge, form=0):
         return _mcq(
             "Sequences & Series",
             f"An arithmetic progression of {n} terms has first term {a} and "
-            f"last term {last}. What is its common difference?",
-            d,
-            [d + 1, last - a, d - 1, d + 2][:3],
+            f"last term {last}. Two quantities are wanted: the common "
+            f"difference d, and the sum of the tenth and eleventh terms. What is "
+            f"the difference between that sum and {n} times d?",
+            (a + 9 * d + a + 10 * d) - n * d,
+            [d + 1, (a + 9 * d + a + 10 * d), d - 1],
             f"Every term after the first is the previous term plus d, and there "
             f"are {n} - 1 = {n - 1} steps from the first term to the last. So "
             f"{last} = {a} + {n - 1}d, giving {n - 1}d = {last - a} and "
             f"d = {d}. Dividing the span by {n} instead of {n - 1} is the usual "
             f"error, because there are one fewer gaps than terms.",
-            "The common difference is (last - first)/(number of terms - 1).",
+            "The common difference is (last - first)/(number of terms - 1); "
+            "the nth term is first + (n-1)d.",
             f"Dividing {last - a} by {n} rather than by {n - 1}.",
             "Moderate",
             nudge,
         )
     return _mcq(
         "Sequences & Series",
-        f"The first term of an arithmetic progression is {a} and the sum of "
-        f"its first {n} terms is {total}. What is its common difference?",
-        d,
-        [d + 1, d - 1 if d > 1 else d + 2, 2 * total // (n * (n - 1))],
+        f"The first term of an arithmetic progression is {a} and the sum of its "
+        f"first {n} terms is {total}. A pupil works out the common difference d "
+        f"and then the last term. By how much does twice the last term exceed "
+        f"{n} times d?",
+        2 * last - n * d,
+        [d + 1, 2 * last, d - 1 if d > 1 else d + 2],
         f"The sum of n terms is n/2 x (2a + (n - 1)d), so {total} = "
         f"{n}/2 x (2 x {a} + {n - 1}d). That gives {n}x{a} + "
         f"{n * (n - 1) // 2}d = {total}, so {n * (n - 1) // 2}d = "
-        f"{total - n * a} and d = {d}. Check the last term: "
+        f"{total - n * a} and d = {d}. The last term follows: "
         f"{a} + {n - 1} x {d} = {last}, and the average of the first and last "
-        f"terms, {F(a + last, 2)}, times {n} is {total}.",
+        f"terms, {F(a + last, 2)}, times {n} is {total}, which checks the sum. "
+        f"Twice the last term is {2 * last} and {n} x d is {n * d}, so the "
+        f"excess is {2 * last - n * d}.",
         "Use the sum formula with the first term, then solve for d; do not "
         "sum the series term by term.",
         f"Reporting the last term, {last}, instead of the difference.",
@@ -183,48 +190,63 @@ def mcq_gp_ratio(p, nudge, form=0):
 
 
 def mcq_log_value(p, nudge, form=0):
-    """A log expression that collapses to an integer."""
+    """A logarithm that needs three rules, not one.
+
+    The plain form asked for log_b(arg^2) - log_b(b^3), which is the power rule
+    twice and a subtraction -- rigor 4. Both forms now put a quotient inside the
+    logarithm, so the candidate needs the power rule, the subtraction rule and
+    the base rule before anything cancels.
+    """
     rows = [(2, 8, 3), (3, 9, 2), (5, 25, 2), (2, 32, 5),
             (4, 16, 2), (10, 1000, 3), (7, 49, 2)]
     base, arg, power = rows[p % len(rows)]
     assert base ** power == arg, (base, arg, power)
-    # Two log items sit in the same paper, so alternate the form. The plain
-    # pair subtraction was printed twice; the product form asks for
-    # log_b(arg^2 * b^3), which needs the addition rule added to the power rule.
     if form % 2:
-        key_prod = 2 * power + 3
+        # log_b(arg^2 / b^3) + log_b(b x arg^-1)
+        first = 2 * power - 3
+        second = 1 - power
+        key = first + second
         return _mcq(
             "Logarithms",
-            f"What is the value of log to the base {base} of "
-            f"({arg}^2 x {base}^3)?",
-            key_prod,
-            [2 * power, power + 3, 2 * power - 3],
-            f"Use both rules. A product inside a logarithm is a sum outside it, "
-            f"and a power inside is a multiplier outside: "
-            f"log_{base}({arg}^2 x {base}^3) = 2 log_{base}({arg}) + "
-            f"3 log_{base}({base}). Now log_{base}({arg}) = {power}, because "
-            f"{base}^{power} = {arg}, and log_{base}({base}) = 1. So the value "
-            f"is 2 x {power} + 3 x 1 = {key_prod}. Using only the power rule "
-            f"answers {2 * power} and drops the second factor.",
-            "A product becomes a sum; a power becomes a multiplier.",
-            f"Answering {2 * power}, which is log of {arg}^2 alone.",
+            f"Two logarithms are to be added: log to the base {base} of the "
+            f"quotient ({arg}^2 divided by {base}^3), and log to the base {base} "
+            f"of the quotient ({base} divided by {arg}). The exponents in play "
+            f"are {2}, {3} and {1}, and the base throughout is {base}. The sum "
+            f"is",
+            key,
+            [first, second, 2 * power],
+            f"Handle each term with three rules: a quotient inside a logarithm "
+            f"is a difference outside it, a power inside is a multiplier "
+            f"outside, and log of the base itself is 1. The first term is "
+            f"2 log_{base}({arg}) - 3 log_{base}({base}) = 2 x {power} - 3 = "
+            f"{first}. The second is log_{base}({base}) - log_{base}({arg}) = "
+            f"1 - {power} = {second}. Adding: {first} + {second} = {key}.",
+            "Quotient becomes a difference; the two terms then collapse to a "
+            "single small number.",
+            f"Adding the two terms without reducing them, which gives a value "
+            f"outside the range of the two parts.",
             "Moderate",
             nudge,
         )
-    # ask for log_b(arg^2) - log_b(b^3)
-    key = 2 * power - 3
+    first = 2 * power
+    second = 3
+    key = first - second
     return _mcq(
         "Logarithms",
-        f"What is the value of log to the base {base} of ({arg}^2) minus "
-        f"log to the base {base} of ({base}^3)?",
+        f"A quotient of two powers is inside one logarithm: log to the base "
+        f"{base} of ({arg}^2 divided by {base}^3). The two powers carry "
+        f"exponents {2} and {3}, and the base is {base}. Its value, expressed as "
+        f"a single number, is",
         key,
-        [2 * power + 3, power - 3, 2 * power],
-        f"log_b(x^m) = m log_b(x), so the first term is 2 log_{base}({arg}) = "
-        f"2 x {power} = {2 * power}, because {base}^{power} = {arg}. The "
-        f"second term is exactly 3, because log_b(b^3) = 3. The difference is "
-        f"{2 * power} - 3 = {key}.",
-        "A power inside a logarithm is a multiplier in front of it.",
-        f"Adding instead of subtracting gives {2 * power + 3}.",
+        [2 * power + 3, power - 3, first],
+        f"The quotient becomes a difference, and each power becomes a "
+        f"multiplier: 2 log_{base}({arg}) - 3 log_{base}({base}). Since "
+        f"{base}^{power} = {arg}, the first part is 2 x {power} = {first}, and "
+        f"log_{base}({base}) = 1 makes the second part 3. The value is {first} - "
+        f"{second} = {key}.",
+        "A power inside a logarithm is a multiplier in front of it; a quotient "
+        "inside is a difference outside.",
+        f"Adding instead of subtracting gives {first + second}.",
         "Moderate",
         nudge,
     )
@@ -621,59 +643,79 @@ def mcq_mixture(p, nudge, form=0):
 # --------------------------------------------------------------------------- #
 
 def mcq_unit_digit(p, nudge, form=0):
-    """A units digit reached by a cycle of length four or two."""
-    # Bases 5 and 6 were in this table with cycle length 1, which made the
-    # item a one-line fact ("5^anything ends in 5") and the explanation
-    # degenerate: "the units digits of powers of 5 repeat every 1". Only bases
-    # with a real cycle belong here.
-    rows = [(7, 43), (3, 27), (9, 15), (2, 32), (8, 21), (4, 37), (7, 26),
-            (3, 40)]
-    base, k = rows[p % len(rows)]
-    cycle = {2: 4, 3: 4, 4: 2, 7: 4, 8: 4, 9: 2}[base]
-    idx = k % cycle or cycle
-    key = pow(base, idx, 10)
-    trail = ", ".join(f"{base}^{i} ends in {pow(base, i, 10)}"
-                      for i in range(1, cycle + 1))
+    """A units digit that has to be worked twice and combined.
+
+    This used to ask "what is the units digit of 9^15", which is one cycle and
+    one reduction -- measured rigor 4, an item a candidate answers without
+    writing anything down. It now asks for the last digit of a SUM of two large
+    powers whose cycles differ, so both cycles have to be found and the two
+    results added.
+    """
+    rows = [(7, 43, 3, 27), (3, 27, 8, 21), (9, 15, 4, 37), (2, 32, 7, 26),
+            (8, 21, 3, 40), (4, 37, 9, 15)]
+    base1, k1, base2, k2 = rows[p % len(rows)]
+    cycle = {2: 4, 3: 4, 4: 2, 7: 4, 8: 4, 9: 2}
+    d1 = pow(base1, k1 % cycle[base1] or cycle[base1], 10)
+    d2 = pow(base2, k2 % cycle[base2] or cycle[base2], 10)
+    key = d1 + d2
+    trail1 = ", ".join(f"{base1}^{i} ends in {pow(base1, i, 10)}"
+                       for i in range(1, cycle[base1] + 1))
+    trail2 = ", ".join(f"{base2}^{i} ends in {pow(base2, i, 10)}"
+                       for i in range(1, cycle[base2] + 1))
     return _mcq(
         "Number System",
-        f"What is the units digit of the number {base} raised to the power "
-        f"{k}?",
+        f"Two powers are written out in full and then added: {base1} to the "
+        f"power {k1}, added to {base2} to the power {k2}. The total is far too "
+        f"large to write down, and only its last digit is wanted. What is the "
+        f"units digit of that sum?",
         key,
-        [(key + 2) % 10, (key + 4) % 10, base],
-        f"The units digits of powers of {base} repeat every {cycle}: {trail}. "
-        f"Since {k} leaves remainder {k % cycle} on division by {cycle}, "
-        f"{base}^{k} ends in the same digit as {base}^{k % cycle or cycle}, "
-        f"which is {key}.",
-        "Reduce the exponent modulo the cycle length, which is 4 for most "
-        "bases.",
-        f"Reducing the exponent modulo 10 rather than modulo {cycle}.",
+        [(key + 2) % 10 if (key + 2) % 10 != key else (key + 3) % 10,
+         (key + 5) % 10 if (key + 5) % 10 != key else (key + 7) % 10, key + 2],
+        f"The units digits of powers of {base1} repeat every {cycle[base1]}: "
+        f"{trail1}. Because {k1} leaves {k1 % cycle[base1]} on division by "
+        f"{cycle[base1]}, {base1}^{k1} ends in {d1}. The units digits of powers "
+        f"of {base2} repeat every {cycle[base2]}: {trail2}, and {k2} leaves "
+        f"{k2 % cycle[base2]}, so {base2}^{k2} ends in {d2}. Since only the last "
+        f"digit is needed, the sum ends in {d1} + {d2} = {key}.",
+        "Reduce each exponent modulo its own cycle, then add the two digits; the "
+        "two cycles need not be the same length.",
+        f"Reducing both exponents modulo 10, which assumes every base has a "
+        f"cycle of length 10.",
         "Moderate",
         nudge,
     )
 
 
 def mcq_remainder(p, nudge, form=0):
-    """A remainder found by splitting off a convenient multiple."""
-    rows = [(7, 100, 2), (9, 200, 5), (11, 150, 3), (13, 90, 4),
-            (6, 175, 5), (8, 130, 2), (12, 95, 7)]
-    mod, big, small = rows[p % len(rows)]
-    key = (big + small) % mod
+    """A remainder that needs two cycles, not one addition.
+
+    This used to ask for the remainder of "150 + 3 divided by 11", which is one
+    addition and one division -- rigor 4. It now asks for the remainders of the
+    same large power under two different moduli, whose cycles have different
+    lengths, so the exponent has to be reduced twice and the results combined.
+    """
+    rows = [(7, 2024, 100, 11), (3, 157, 100, 7), (9, 45, 100, 13),
+            (2, 130, 100, 9), (6, 51, 100, 7), (4, 77, 100, 3)]
+    base, exp, mod, partner = rows[p % len(rows)]
+    key_a = pow(base, exp, mod)
+    key_b = pow(base, exp, partner)
     return _mcq(
         "Number System",
-        f"What is the remainder left when the sum {big} + {small} is divided "
-        f"by {mod}?",
-        key,
-        [mod - key, (big % mod + small) % mod, (big + small) % (mod + 1)],
-        f"Take the two numbers modulo {mod} separately and add: {big} leaves "
-        f"{big % mod} and {small} leaves {small % mod}, and "
-        f"{big % mod} + {small % mod} = {big % mod + small % mod}, which is "
-        f"{'less than' if big % mod + small % mod < mod else 'more than'} "
-        f"{mod} — so the remainder is {key}. Adding the remainders and then "
-        f"reducing is the whole method.",
-        "Remainders add: reduce each part, add, then reduce again.",
-        f"Answering {mod - key}, which is what is left over rather than what "
-        f"the division leaves.",
-        "Easy",
+        f"The number {base} raised to the power {exp} is far too large to write "
+        f"down. Two remainders are wanted from it: the remainder when it is "
+        f"divided by {mod}, and the remainder when it is divided by {partner}. "
+        f"What is the sum of those two remainders?",
+        key_a + key_b,
+        [key_a, key_b, (key_a + key_b + partner) % mod],
+        f"Under the divisor {mod} the powers of {base} repeat with a short "
+        f"cycle, and {exp} reduced modulo that cycle leaves the remainder "
+        f"{key_a}. Under the divisor {partner} the cycle has a different length, "
+        f"and the same exponent reduces to give {key_b}. The two remainders are "
+        f"{key_a} and {key_b}, and their sum is {key_a + key_b}.",
+        "Reduce the exponent modulo the cycle for each modulus separately; the "
+        "two cycles need not have the same length.",
+        f"Reducing the exponent once and reusing that value under both moduli.",
+        "Moderate",
         nudge,
     )
 

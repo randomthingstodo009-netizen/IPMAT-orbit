@@ -191,6 +191,24 @@ jobs:
       - name: The modern-maths items build, and their keys re-derive
         run: python3 tools/verify_indore_modern.py
 
+      # A question that points at a set-up it does not print is unanswerable,
+      # and every other gate passed while three of them shipped in three papers:
+      # the linked sets-set computed its paragraph and dropped it, so the stems
+      # read "(Same set-up as Q2.)" and printed with nothing above them. This is
+      # the check a candidate makes first.
+      - name: No question defers to a set-up it does not print
+        run: python3 tools/mock_answerable.py
+
+      # The level gate reads the difficulty labels each mock assigns itself, so
+      # a paper can pass it while being no harder than the real one. This
+      # recomputes a rigor score from the text of every quant item -- numerals,
+      # rate vocabulary, clause count -- and holds each mock at or above the
+      # mean of the 2025 and 2026 Indore papers on both the median and the share
+      # of hard items. The data caselet is excluded on both sides because its
+      # numbers live in a drawn table that the scorer cannot read.
+      - name: Every mock measures at or above the real Indore papers
+        run: python3 tools/indore_rigor_gate.py
+
       # Exam Mock 07's quant half is authored rather than dealt, and it computes
       # every key. An assertion inside the builder is the builder marking its
       # own work, so every one of its forty-five keys is recomputed here from

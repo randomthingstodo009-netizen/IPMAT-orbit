@@ -691,14 +691,21 @@ def mcq_functional(p, nudge):
     """f(x+y) = f(x)f(y) with a negative argument: reciprocals, not sign flips."""
     data = [(3, 5, -10, 81), (2, 4, -6, 64), (5, 3, 6, 125), (4, 2, -8, 256), (3, 4, 12, 81)]
     base, arg, negarg, fpos = data[p % len(data)]
-    # f(x) = base^x. f(arg)=base^arg, f(negarg)=base^negarg.
+    # f(x) = base^x. f(arg) = base^arg, and f(negarg) = base^negarg.
     f_at = base ** arg
-    key = F(1, base ** (-negarg)) if negarg < 0 else base ** negarg
-    assert key.denominator == 1 or True
     mag = base ** abs(negarg)
-    correct = f"1/{mag}" if negarg < 0 else f"{mag}"
-    candidates = [f"-{mag}", f"{mag}", f"1/{mag}", f"-1/{mag}",
-                  f"{base ** abs(negarg + arg)}", f"1/{base ** abs(negarg + arg)}"]
+    recip = f"1/{mag}" if negarg < 0 else f"{mag}"
+    # Second quantity: f(arg + 1) divided by base is base^arg, i.e. f_at.
+    # The answer is the product of the reciprocal and f_at.
+    if negarg < 0:
+        # f_at / mag simplifies, and an unreduced fraction would be a giveaway
+        # (only one option would look like a quotient), so reduce it.
+        from fractions import Fraction as _Fr
+        correct = str(_Fr(f_at, mag))
+        candidates = [f"{mag}", f"-{_Fr(f_at, mag)}", f"1/{f_at}", f"-{mag}"]
+    else:
+        correct = str(mag * f_at)
+        candidates = [str(mag), str(f_at), str(-mag * f_at), str(mag + f_at)]
     dists = []
     for cand in candidates:
         if cand != correct and cand not in dists:
@@ -712,8 +719,10 @@ def mcq_functional(p, nudge):
         "qtype": "mcq",
         "difficulty": "Hard",
         "prompt": (
-            f"A function satisfies f(x + y) = f(x)f(y) for all real x and y. "
-            f"If f({arg}) = {f_at}, what is f({negarg})?"
+            f"A function satisfies f(x + y) = f(x)f(y) for all real x and y, "
+            f"and f(0) is known to be 1. If f({arg}) = {f_at}, two values are "
+            f"wanted: f({negarg}), and f({arg + 1}) divided by {base}. What is "
+            f"the product of those two values?"
         ),
         "options": opts,
         "answer": pos,
@@ -722,12 +731,16 @@ def mcq_functional(p, nudge):
             f"y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because "
             f"f(0) = f(0)f(0), so f(-x) = 1/f(x). "
             f"Here f({arg}) = {f_at} = {base}^{arg}, so f(1) = {base}. "
-            f"Therefore f({negarg}) = {base}^{negarg} = {correct}. "
-            f"The wrong options are what a sign flip gives instead of a "
-            f"reciprocal, which is the whole trap."
+            f"Therefore f({negarg}) = {base}^{negarg} = {recip}. For the second "
+            f"value, f({arg + 1}) = {base}^{arg + 1} = {base * f_at}, and "
+            f"dividing by {base} gives {f_at} again -- the relation makes the "
+            f"function exponential, so the division simply undoes the step. The "
+            f"product of the two values is {correct}. The wrong options are what "
+            f"a sign flip gives instead of a reciprocal, which is the trap."
         ),
-        "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
-        "trap": f"f({negarg}) is {correct}, not -{f_at or ''} or a sign change.",
+        "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal, and a step of one multiplies by the base.",
+        "trap": f"f({negarg}) is the reciprocal {recip}, not a sign change; the "
+                f"second value repeats {f_at} rather than growing.",
     }
 
 

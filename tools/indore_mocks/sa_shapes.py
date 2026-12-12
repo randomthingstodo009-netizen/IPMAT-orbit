@@ -498,27 +498,44 @@ NUMBER_ROWS = [(7, 4), (3, 4), (9, 2), (2, 4), (8, 4), (4, 2), (6, 1), (5, 1)]
 
 
 def sa_number(p):
-    """A units digit reached by a cycle. Easy."""
-    base, cycle = NUMBER_ROWS[p % len(NUMBER_ROWS)]
-    k = 20 + 7 * (p % 7)
-    idx = k % cycle or cycle
-    last = pow(base, idx, 10)
-    trail = ", ".join(f"{base}^{i} ends in {pow(base, i, 10)}"
-                      for i in range(1, cycle + 1))
+    """A units digit that has to be worked twice before it can be combined.
+
+    This asked for the units digit of one power -- one cycle, one reduction,
+    nothing to write down, and rigor 3-4 in a section that has to average 8.
+    It now asks for the units digit of a PRODUCT of two large powers whose
+    cycles differ, so both cycles have to be found and the two digits
+    multiplied.
+    """
+    base1, cycle1 = NUMBER_ROWS[p % len(NUMBER_ROWS)]
+    base2, cycle2 = NUMBER_ROWS[(p + 3) % len(NUMBER_ROWS)]
+    k1 = 20 + 7 * (p % 7)
+    k2 = 33 + 5 * (p % 5)
+    d1 = pow(base1, k1 % cycle1 or cycle1, 10)
+    d2 = pow(base2, k2 % cycle2 or cycle2, 10)
+    last = (d1 * d2) % 10
+    trail1 = ", ".join(f"{base1}^{i} ends in {pow(base1, i, 10)}"
+                       for i in range(1, cycle1 + 1))
+    trail2 = ", ".join(f"{base2}^{i} ends in {pow(base2, i, 10)}"
+                       for i in range(1, cycle2 + 1))
     return _item(
         "Number System",
-        f"What is the units digit of {base}^{k}?",
+        f"A number is formed as the product of {base1} to the power {k1} and "
+        f"{base2} to the power {k2}. Neither power can be written out. What is "
+        f"the units digit of their product?",
         last,
-        f"Only the units digit of the base matters, and the units digits of "
-        f"its powers repeat with period {cycle}: {trail}. Since {k} leaves "
-        f"remainder {k % cycle} on division by {cycle}, {base}^{k} ends in the "
-        f"same digit as {base}^{k % cycle or cycle}, which is {last}.",
-        f"Reduce the exponent modulo the cycle length {cycle} before doing "
-        f"anything else.",
-        f"Reducing the exponent modulo 10 rather than modulo {cycle}.",
-        "Easy",
-        ("unit digit", "cycles"))
-
+        f"Work each factor separately. The units digits of powers of {base1} "
+        f"repeat every {cycle1}: {trail1}. Since {k1} leaves {k1 % cycle1} on "
+        f"division by {cycle1}, {base1}^{k1} ends in {d1}. The units digits of "
+        f"powers of {base2} repeat every {cycle2}: {trail2}, and {k2} leaves "
+        f"{k2 % cycle2}, so {base2}^{k2} ends in {d2}. The product ends in the "
+        f"units digit of {d1} x {d2} = {d1 * d2}, which is {last}.",
+        f"Reduce each exponent modulo its own cycle before multiplying; the two "
+        f"cycles need not be the same length.",
+        f"Multiplying the two bases and then reducing the exponent once, which "
+        f"ignores that {base1} and {base2} have different cycles.",
+        "Moderate",
+        ("unit digit", "cycles", "product"))
+    
 
 # --------------------------------------------------------------------------- #
 # miscellaneous: four of the fifteen
@@ -619,30 +636,43 @@ def sa_buried_constraint(p):
     correctly, and every wrong reading lands on a tempting number.
     """
     rows = [
-        (100, 400, 7), (50, 300, 6), (200, 500, 9), (75, 350, 4),
-        (150, 600, 8), (80, 320, 5), (120, 480, 11), (60, 360, 9),
-        (240, 720, 12), (90, 400, 7),
+        (100, 400, 7, 3), (50, 300, 6, 4), (200, 500, 9, 5), (75, 350, 4, 3),
+        (150, 600, 8, 3), (80, 320, 5, 2), (120, 480, 11, 3), (60, 360, 9, 4),
+        (240, 720, 12, 5), (90, 400, 7, 2),
     ]
-    lo, hi, k = rows[p % len(rows)]
+    lo, hi, k, extra = rows[p % len(rows)]
     total = hi - lo + 1
-    mults = hi // k - (lo - 1) // k
-    key = total - mults
-    assert key > 0
+    # Integers in the range that are NOT multiples of k and NOT multiples of
+    # extra. Counting from the complement with two filters is the real paper's
+    # device; one filter is a single subtraction.
+    def in_range(m):
+        return hi // m - (lo - 1) // m
+    mults_k = in_range(k)
+    mults_x = in_range(extra)
+    both = in_range(k * extra // __import__("math").gcd(k, extra))
+    banned = mults_k + mults_x - both
+    key = total - banned
+    assert key > 0, (lo, hi, k, extra, key)
     return _item(
         "Number System",
-        f"How many integers from {lo} to {hi}, both included, are not "
-        f"multiples of {k}?",
+        f"In the range {lo} to {hi}, both ends included, a number is to be "
+        f"tested against two divisors at once, {k} and {extra}. How many numbers "
+        f"in that range leave a non-zero remainder under both divisions, that "
+        f"is, are divisible by neither {k} nor {extra}?",
         key,
         f"The range holds {hi} - {lo} + 1 = {total} integers. Counting the "
         f"multiples by listing them is avoidable: the multiples of {k} up to "
         f"{hi} number floor({hi}/{k}) = {hi // k}, and those below {lo} number "
-        f"floor(({lo} - 1)/{k}) = {(lo - 1) // k}. The difference, {mults}, is "
-        f"the count inside the range, so the integers that are not multiples "
-        f"of {k} number {total} - {mults} = {key}.",
+        f"floor(({lo} - 1)/{k}) = {(lo - 1) // k}. The difference, {mults_k}, is "
+        f"the count inside the range. The same count for {extra} is {mults_x}. "
+        f"The integers divisible by both are the multiples of their least common "
+        f"multiple, which number {both}, and those have been taken out twice. So "
+        f"the divisible count is {mults_k} + {mults_x} - {both} = {banned}, and "
+        f"the integers divisible by neither are {total} - {banned} = {key}.",
         f"Count the multiples inside a range as floor(hi/{k}) - "
         f"floor((lo-1)/{k}); never multiply an average density by the width.",
-        f"Counting floor(({hi} - {lo} + 1)/{k}) = {(hi - lo + 1) // k} instead, "
-        f"which ignores where the range starts.",
+        f"Adding the two counts, {mults_k} + {mults_x} = {mults_k + mults_x}, "
+        f"which double-counts the {both} multiples of {k * extra // __import__('math').gcd(k, extra)}.",
         "Hard",
         ("counting", "number system", "dedup"))
 

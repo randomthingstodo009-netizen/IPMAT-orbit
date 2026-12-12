@@ -39208,15 +39208,15 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 13 and the sum of its first 6 terms is 153. What is its common difference?",
+      "prompt": "The first term of an arithmetic progression is 13 and the sum of its first 6 terms is 153. A pupil works out the common difference d and then the last term. By how much does twice the last term exceed 6 times d?",
       "options": [
-        "10",
-        "5",
+        "4",
+        "46",
         "6",
-        "4"
+        "76"
       ],
       "answer": 1,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 153 = 6/2 x (2 x 13 + 5d). That gives 6x13 + 15d = 153, so 15d = 75 and d = 5. Check the last term: 13 + 5 x 5 = 38, and the average of the first and last terms, 51/2, times 6 is 153.",
+      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 153 = 6/2 x (2 x 13 + 5d). That gives 6x13 + 15d = 153, so 15d = 75 and d = 5. The last term follows: 13 + 5 x 5 = 38, and the average of the first and last terms, 51/2, times 6 is 153, which checks the sum. Twice the last term is 76 and 6 x d is 30, so the excess is 46.",
       "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
       "trap": "Reporting the last term, 38, instead of the difference.",
       "id": "ind1-mcq-01",
@@ -39250,7 +39250,7 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 2 of (8^2) minus log to the base 2 of (2^3)?",
+      "prompt": "A quotient of two powers is inside one logarithm: log to the base 2 of (8^2 divided by 2^3). The two powers carry exponents 2 and 3, and the base is 2. Its value, expressed as a single number, is",
       "options": [
         "9",
         "0",
@@ -39258,8 +39258,8 @@ window.ORBIT_CONFIG = {
         "3"
       ],
       "answer": 3,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_2(8) = 2 x 3 = 6, because 2^3 = 8. The second term is exactly 3, because log_b(b^3) = 3. The difference is 6 - 3 = 3.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
+      "explanation": "The quotient becomes a difference, and each power becomes a multiplier: 2 log_2(8) - 3 log_2(2). Since 2^3 = 8, the first part is 2 x 3 = 6, and log_2(2) = 1 makes the second part 3. The value is 6 - 3 = 3.",
+      "shortcut": "A power inside a logarithm is a multiplier in front of it; a quotient inside is a difference outside.",
       "trap": "Adding instead of subtracting gives 9.",
       "id": "ind1-mcq-03",
       "tags": [
@@ -39271,17 +39271,17 @@ window.ORBIT_CONFIG = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(5) = 243, what is f(-10)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y, and f(0) is known to be 1. If f(5) = 243, two values are wanted: f(-10), and f(6) divided by 3. What is the product of those two values?",
       "options": [
-        "1/59049",
-        "-59049",
+        "1/243",
         "59049",
-        "-1/59049"
+        "-1/243",
+        "-59049"
       ],
       "answer": 0,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
-      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
-      "trap": "f(-10) is 1/59049, not -243 or a sign change.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(5) = 243 = 3^5, so f(1) = 3. Therefore f(-10) = 3^-10 = 1/59049. For the second value, f(6) = 3^6 = 729, and dividing by 3 gives 243 again -- the relation makes the function exponential, so the division simply undoes the step. The product of the two values is 1/243. The wrong options are what a sign flip gives instead of a reciprocal, which is the trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal, and a step of one multiplies by the base.",
+      "trap": "f(-10) is the reciprocal 1/59049, not a sign change; the second value repeats 243 rather than growing.",
       "id": "ind1-mcq-04",
       "tags": [
         "Functions"
@@ -39439,17 +39439,17 @@ window.ORBIT_CONFIG = {
       "topic": "Number System",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the units digit of the number 9 raised to the power 15?",
+      "prompt": "Two powers are written out in full and then added: 8 to the power 21, added to 3 to the power 40. The total is far too large to write down, and only its last digit is wanted. What is the units digit of that sum?",
       "options": [
         "9",
         "1",
-        "3",
-        "10"
+        "4",
+        "11"
       ],
       "answer": 0,
-      "explanation": "The units digits of powers of 9 repeat every 2: 9^1 ends in 9, 9^2 ends in 1. Since 15 leaves remainder 1 on division by 2, 9^15 ends in the same digit as 9^1, which is 9.",
-      "shortcut": "Reduce the exponent modulo the cycle length, which is 4 for most bases.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 2.",
+      "explanation": "The units digits of powers of 8 repeat every 4: 8^1 ends in 8, 8^2 ends in 4, 8^3 ends in 2, 8^4 ends in 6. Because 21 leaves 1 on division by 4, 8^21 ends in 8. The units digits of powers of 3 repeat every 4: 3^1 ends in 3, 3^2 ends in 9, 3^3 ends in 7, 3^4 ends in 1, and 40 leaves 0, so 3^40 ends in 1. Since only the last digit is needed, the sum ends in 8 + 1 = 9.",
+      "shortcut": "Reduce each exponent modulo its own cycle, then add the two digits; the two cycles need not be the same length.",
+      "trap": "Reducing both exponents modulo 10, which assumes every base has a cycle of length 10.",
       "id": "ind1-mcq-12",
       "tags": [
         "Number System"
@@ -39459,18 +39459,18 @@ window.ORBIT_CONFIG = {
     "ind1-mcq-13": {
       "topic": "Number System",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "What is the remainder left when the sum 150 + 3 is divided by 11?",
+      "difficulty": "Moderate",
+      "prompt": "The number 3 raised to the power 157 is far too large to write down. Two remainders are wanted from it: the remainder when it is divided by 100, and the remainder when it is divided by 7. What is the sum of those two remainders?",
       "options": [
-        "11",
-        "10",
-        "1",
-        "9"
+        "73",
+        "66",
+        "63",
+        "3"
       ],
       "answer": 1,
-      "explanation": "Take the two numbers modulo 11 separately and add: 150 leaves 7 and 3 leaves 3, and 7 + 3 = 10, which is less than 11 — so the remainder is 10. Adding the remainders and then reducing is the whole method.",
-      "shortcut": "Remainders add: reduce each part, add, then reduce again.",
-      "trap": "Answering 1, which is what is left over rather than what the division leaves.",
+      "explanation": "Under the divisor 100 the powers of 3 repeat with a short cycle, and 157 reduced modulo that cycle leaves the remainder 63. Under the divisor 7 the cycle has a different length, and the same exponent reduces to give 3. The two remainders are 63 and 3, and their sum is 66.",
+      "shortcut": "Reduce the exponent modulo the cycle for each modulus separately; the two cycles need not have the same length.",
+      "trap": "Reducing the exponent once and reusing that value under both moduli.",
       "id": "ind1-mcq-13",
       "tags": [
         "Number System"
@@ -39628,17 +39628,17 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 10 of (1000^2 x 10^3)?",
+      "prompt": "Two logarithms are to be added: log to the base 10 of the quotient (1000^2 divided by 10^3), and log to the base 10 of the quotient (10 divided by 1000). The exponents in play are 2, 3 and 1, and the base throughout is 10. The sum is",
       "options": [
-        "10",
-        "9",
         "6",
-        "3"
+        "1",
+        "3",
+        "-2"
       ],
       "answer": 1,
-      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_10(1000^2 x 10^3) = 2 log_10(1000) + 3 log_10(10). Now log_10(1000) = 3, because 10^3 = 1000, and log_10(10) = 1. So the value is 2 x 3 + 3 x 1 = 9. Using only the power rule answers 6 and drops the second factor.",
-      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
-      "trap": "Answering 6, which is log of 1000^2 alone.",
+      "explanation": "Handle each term with three rules: a quotient inside a logarithm is a difference outside it, a power inside is a multiplier outside, and log of the base itself is 1. The first term is 2 log_10(1000) - 3 log_10(10) = 2 x 3 - 3 = 3. The second is log_10(10) - log_10(1000) = 1 - 3 = -2. Adding: 3 + -2 = 1.",
+      "shortcut": "Quotient becomes a difference; the two terms then collapse to a single small number.",
+      "trap": "Adding the two terms without reducing them, which gives a value outside the range of the two parts.",
       "id": "ind1-mcq-21",
       "tags": [
         "Logarithms"
@@ -39649,16 +39649,16 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "An arithmetic progression of 5 terms has first term 2 and last term 38. What is its common difference?",
+      "prompt": "An arithmetic progression of 5 terms has first term 2 and last term 38. Two quantities are wanted: the common difference d, and the sum of the tenth and eleventh terms. What is the difference between that sum and 5 times d?",
       "options": [
-        "36",
+        "175",
         "8",
-        "9",
+        "130",
         "10"
       ],
       "answer": 2,
       "explanation": "Every term after the first is the previous term plus d, and there are 5 - 1 = 4 steps from the first term to the last. So 38 = 2 + 4d, giving 4d = 36 and d = 9. Dividing the span by 5 instead of 4 is the usual error, because there are one fewer gaps than terms.",
-      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1); the nth term is first + (n-1)d.",
       "trap": "Dividing 36 by 5 rather than by 4.",
       "id": "ind1-mcq-22",
       "tags": [
@@ -40062,7 +40062,8 @@ window.ORBIT_CONFIG = {
     "ind1-sa-02": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Moderate",
-      "prompt": "(Same set-up as Q2.) The total number of likes recorded by the five friends across Cricket, Music and Debate is ____",
+      "passage": "Anita, Bilal, Chetan, Dev and Esha each like a different combination of Cricket, Music and Debate. Every friend likes at least one of the three and no two friends like the same combination. Anita likes Cricket and Music, Bilal likes Music and Debate, and Dev likes Debate alone. Anita, Bilal and Chetan like exactly two activities each, Dev likes exactly one, and Esha likes all three.",
+      "prompt": "Using the set-up above, the total number of likes recorded by the five friends across Cricket, Music and Debate is ____",
       "answerText": "10",
       "explanation": "The counts are stated, so the total needs no deduction: 2 + 2 + 2 + 1 + 3 = 10. The combinations themselves do not change it, which is what makes this a checking question: a candidate who derived a total other than 10 has contradicted the data set.",
       "shortcut": "Add the stated counts; the combinations do not change the total.",
@@ -40077,7 +40078,8 @@ window.ORBIT_CONFIG = {
     "ind1-sa-03": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Hard",
-      "prompt": "(Same set-up as Q2.) The number of friends who like Debate is ____",
+      "passage": "Anita, Bilal, Chetan, Dev and Esha each like a different combination of Cricket, Music and Debate. Every friend likes at least one of the three and no two friends like the same combination. Anita likes Cricket and Music, Bilal likes Music and Debate, and Dev likes Debate alone. Anita, Bilal and Chetan like exactly two activities each, Dev likes exactly one, and Esha likes all three.",
+      "prompt": "Using the set-up above, the number of friends who like Debate is ____",
       "answerText": "4",
       "explanation": "Three activities have only three two-activity combinations. Anita takes Cricket with Music and Bilal takes Music with Debate, so Chetan, who likes exactly two, must take the one that is left, which is Music. Esha likes all three, so Debate is liked by Bilal, Chetan and Esha: 4 friends.",
       "shortcut": "Count the combinations, not the friends: three activities give three pairs and the pairs are shared out one each.",
@@ -40092,7 +40094,8 @@ window.ORBIT_CONFIG = {
     "ind1-sa-04": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Easy",
-      "prompt": "(Same set-up as Q2.) The number of friends who like both Cricket and Music is ____",
+      "passage": "Anita, Bilal, Chetan, Dev and Esha each like a different combination of Cricket, Music and Debate. Every friend likes at least one of the three and no two friends like the same combination. Anita likes Cricket and Music, Bilal likes Music and Debate, and Dev likes Debate alone. Anita, Bilal and Chetan like exactly two activities each, Dev likes exactly one, and Esha likes all three.",
+      "prompt": "Using the set-up above, the number of friends who like both Cricket and Music is ____",
       "answerText": "2",
       "explanation": "The paragraph places Anita in both Cricket and Music. Bilal is placed in Music with Debate and not Cricket, and Dev likes Debate alone. Nobody else can like both, because no two friends may share a combination and the two-activity slots are already taken. So the count is 2.",
       "shortcut": "Read the fixed placements first; this needs no deduction.",
@@ -40226,11 +40229,11 @@ window.ORBIT_CONFIG = {
     },
     "ind1-sa-13": {
       "topic": "Number System",
-      "prompt": "How many integers from 240 to 720, both included, are not multiples of 12?",
-      "answerText": "440",
-      "explanation": "The range holds 720 - 240 + 1 = 481 integers. Counting the multiples by listing them is avoidable: the multiples of 12 up to 720 number floor(720/12) = 60, and those below 240 number floor((240 - 1)/12) = 19. The difference, 41, is the count inside the range, so the integers that are not multiples of 12 number 481 - 41 = 440.",
+      "prompt": "In the range 240 to 720, both ends included, a number is to be tested against two divisors at once, 12 and 5. How many numbers in that range leave a non-zero remainder under both divisions, that is, are divisible by neither 12 nor 5?",
+      "answerText": "352",
+      "explanation": "The range holds 720 - 240 + 1 = 481 integers. Counting the multiples by listing them is avoidable: the multiples of 12 up to 720 number floor(720/12) = 60, and those below 240 number floor((240 - 1)/12) = 19. The difference, 41, is the count inside the range. The same count for 5 is 97. The integers divisible by both are the multiples of their least common multiple, which number 9, and those have been taken out twice. So the divisible count is 41 + 97 - 9 = 129, and the integers divisible by neither are 481 - 129 = 352.",
       "shortcut": "Count the multiples inside a range as floor(hi/12) - floor((lo-1)/12); never multiply an average density by the width.",
-      "trap": "Counting floor((720 - 240 + 1)/12) = 40 instead, which ignores where the range starts.",
+      "trap": "Adding the two counts, 41 + 97 = 138, which double-counts the 9 multiples of 60.",
       "difficulty": "Hard",
       "tags": [
         "Number System"
@@ -43768,16 +43771,16 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "An arithmetic progression of 8 terms has first term 15 and last term 64. What is its common difference?",
+      "prompt": "An arithmetic progression of 8 terms has first term 15 and last term 64. Two quantities are wanted: the common difference d, and the sum of the tenth and eleventh terms. What is the difference between that sum and 8 times d?",
       "options": [
-        "7",
+        "107",
         "8",
-        "49",
+        "163",
         "6"
       ],
       "answer": 0,
       "explanation": "Every term after the first is the previous term plus d, and there are 8 - 1 = 7 steps from the first term to the last. So 64 = 15 + 7d, giving 7d = 49 and d = 7. Dividing the span by 8 instead of 7 is the usual error, because there are one fewer gaps than terms.",
-      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1); the nth term is first + (n-1)d.",
       "trap": "Dividing 49 by 8 rather than by 7.",
       "id": "ind2-mcq-07",
       "tags": [
@@ -43789,17 +43792,17 @@ window.ORBIT_CONFIG = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(2) = 16, what is f(-8)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y, and f(0) is known to be 1. If f(2) = 16, two values are wanted: f(-8), and f(3) divided by 4. What is the product of those two values?",
       "options": [
-        "-1/65536",
-        "1/65536",
-        "-65536",
-        "65536"
+        "1/16",
+        "1/4096",
+        "65536",
+        "-1/4096"
       ],
       "answer": 1,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(2) = 16 = 4^2, so f(1) = 4. Therefore f(-8) = 4^-8 = 1/65536. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
-      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
-      "trap": "f(-8) is 1/65536, not -16 or a sign change.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(2) = 16 = 4^2, so f(1) = 4. Therefore f(-8) = 4^-8 = 1/65536. For the second value, f(3) = 4^3 = 64, and dividing by 4 gives 16 again -- the relation makes the function exponential, so the division simply undoes the step. The product of the two values is 1/4096. The wrong options are what a sign flip gives instead of a reciprocal, which is the trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal, and a step of one multiplies by the base.",
+      "trap": "f(-8) is the reciprocal 1/65536, not a sign change; the second value repeats 16 rather than growing.",
       "id": "ind2-mcq-08",
       "tags": [
         "Functions"
@@ -43851,18 +43854,18 @@ window.ORBIT_CONFIG = {
     "ind2-mcq-11": {
       "topic": "Number System",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "What is the remainder left when the sum 200 + 5 is divided by 9?",
+      "difficulty": "Moderate",
+      "prompt": "The number 2 raised to the power 130 is far too large to write down. Two remainders are wanted from it: the remainder when it is divided by 100, and the remainder when it is divided by 9. What is the sum of those two remainders?",
       "options": [
+        "31",
+        "24",
         "7",
-        "2",
-        "5",
-        "8"
+        "40"
       ],
       "answer": 0,
-      "explanation": "Take the two numbers modulo 9 separately and add: 200 leaves 2 and 5 leaves 5, and 2 + 5 = 7, which is less than 9 — so the remainder is 7. Adding the remainders and then reducing is the whole method.",
-      "shortcut": "Remainders add: reduce each part, add, then reduce again.",
-      "trap": "Answering 2, which is what is left over rather than what the division leaves.",
+      "explanation": "Under the divisor 100 the powers of 2 repeat with a short cycle, and 130 reduced modulo that cycle leaves the remainder 24. Under the divisor 9 the cycle has a different length, and the same exponent reduces to give 7. The two remainders are 24 and 7, and their sum is 31.",
+      "shortcut": "Reduce the exponent modulo the cycle for each modulus separately; the two cycles need not have the same length.",
+      "trap": "Reducing the exponent once and reusing that value under both moduli.",
       "id": "ind2-mcq-11",
       "tags": [
         "Number System"
@@ -43915,15 +43918,15 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 2 and the sum of its first 5 terms is 100. What is its common difference?",
+      "prompt": "The first term of an arithmetic progression is 2 and the sum of its first 5 terms is 100. A pupil works out the common difference d and then the last term. By how much does twice the last term exceed 5 times d?",
       "options": [
         "10",
+        "76",
         "8",
-        "18",
-        "9"
+        "31"
       ],
       "answer": 3,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 100 = 5/2 x (2 x 2 + 4d). That gives 5x2 + 10d = 100, so 10d = 90 and d = 9. Check the last term: 2 + 4 x 9 = 38, and the average of the first and last terms, 20, times 5 is 100.",
+      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 100 = 5/2 x (2 x 2 + 4d). That gives 5x2 + 10d = 100, so 10d = 90 and d = 9. The last term follows: 2 + 4 x 9 = 38, and the average of the first and last terms, 20, times 5 is 100, which checks the sum. Twice the last term is 76 and 5 x d is 45, so the excess is 31.",
       "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
       "trap": "Reporting the last term, 38, instead of the difference.",
       "id": "ind2-mcq-14",
@@ -43957,17 +43960,17 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 5 of (25^2 x 5^3)?",
+      "prompt": "Two logarithms are to be added: log to the base 5 of the quotient (25^2 divided by 5^3), and log to the base 5 of the quotient (5 divided by 25). The exponents in play are 2, 3 and 1, and the base throughout is 5. The sum is",
       "options": [
-        "1",
-        "7",
         "4",
-        "5"
+        "0",
+        "1",
+        "-1"
       ],
       "answer": 1,
-      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_5(25^2 x 5^3) = 2 log_5(25) + 3 log_5(5). Now log_5(25) = 2, because 5^2 = 25, and log_5(5) = 1. So the value is 2 x 2 + 3 x 1 = 7. Using only the power rule answers 4 and drops the second factor.",
-      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
-      "trap": "Answering 4, which is log of 25^2 alone.",
+      "explanation": "Handle each term with three rules: a quotient inside a logarithm is a difference outside it, a power inside is a multiplier outside, and log of the base itself is 1. The first term is 2 log_5(25) - 3 log_5(5) = 2 x 2 - 3 = 1. The second is log_5(5) - log_5(25) = 1 - 2 = -1. Adding: 1 + -1 = 0.",
+      "shortcut": "Quotient becomes a difference; the two terms then collapse to a single small number.",
+      "trap": "Adding the two terms without reducing them, which gives a value outside the range of the two parts.",
       "id": "ind2-mcq-16",
       "tags": [
         "Logarithms"
@@ -44020,17 +44023,17 @@ window.ORBIT_CONFIG = {
       "topic": "Number System",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the units digit of the number 3 raised to the power 40?",
+      "prompt": "Two powers are written out in full and then added: 9 to the power 15, added to 4 to the power 37. The total is far too large to write down, and only its last digit is wanted. What is the units digit of that sum?",
       "options": [
-        "1",
-        "3",
+        "13",
         "5",
-        "2"
+        "8",
+        "15"
       ],
       "answer": 0,
-      "explanation": "The units digits of powers of 3 repeat every 4: 3^1 ends in 3, 3^2 ends in 9, 3^3 ends in 7, 3^4 ends in 1. Since 40 leaves remainder 0 on division by 4, 3^40 ends in the same digit as 3^4, which is 1.",
-      "shortcut": "Reduce the exponent modulo the cycle length, which is 4 for most bases.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 4.",
+      "explanation": "The units digits of powers of 9 repeat every 2: 9^1 ends in 9, 9^2 ends in 1. Because 15 leaves 1 on division by 2, 9^15 ends in 9. The units digits of powers of 4 repeat every 2: 4^1 ends in 4, 4^2 ends in 6, and 37 leaves 1, so 4^37 ends in 4. Since only the last digit is needed, the sum ends in 9 + 4 = 13.",
+      "shortcut": "Reduce each exponent modulo its own cycle, then add the two digits; the two cycles need not be the same length.",
+      "trap": "Reducing both exponents modulo 10, which assumes every base has a cycle of length 10.",
       "id": "ind2-mcq-19",
       "tags": [
         "Number System"
@@ -44083,7 +44086,7 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 7 of (49^2) minus log to the base 7 of (7^3)?",
+      "prompt": "A quotient of two powers is inside one logarithm: log to the base 7 of (49^2 divided by 7^3). The two powers carry exponents 2 and 3, and the base is 7. Its value, expressed as a single number, is",
       "options": [
         "7",
         "-1",
@@ -44091,8 +44094,8 @@ window.ORBIT_CONFIG = {
         "1"
       ],
       "answer": 3,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_7(49) = 2 x 2 = 4, because 7^2 = 49. The second term is exactly 3, because log_b(b^3) = 3. The difference is 4 - 3 = 1.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
+      "explanation": "The quotient becomes a difference, and each power becomes a multiplier: 2 log_7(49) - 3 log_7(7). Since 7^2 = 49, the first part is 2 x 2 = 4, and log_7(7) = 1 makes the second part 3. The value is 4 - 3 = 1.",
+      "shortcut": "A power inside a logarithm is a multiplier in front of it; a quotient inside is a difference outside.",
       "trap": "Adding instead of subtracting gives 7.",
       "id": "ind2-mcq-22",
       "tags": [
@@ -44496,7 +44499,8 @@ window.ORBIT_CONFIG = {
     "ind2-sa-02": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Moderate",
-      "prompt": "(Same set-up as Q2.) The total number of likes recorded by the five friends across Badminton, Reading and Drama is ____",
+      "passage": "Meera, Nikhil, Om, Priya and Rahul each like a different combination of Badminton, Reading and Drama. Every friend likes at least one of the three and no two friends like the same combination. Meera likes Badminton and Reading, Nikhil likes Reading and Drama, and Priya likes Drama alone. Meera, Nikhil and Om like exactly two activities each, Priya likes exactly one, and Rahul likes all three.",
+      "prompt": "Using the set-up above, the total number of likes recorded by the five friends across Badminton, Reading and Drama is ____",
       "answerText": "10",
       "explanation": "The counts are stated, so the total needs no deduction: 2 + 2 + 2 + 1 + 3 = 10. The combinations themselves do not change it, which is what makes this a checking question: a candidate who derived a total other than 10 has contradicted the data set.",
       "shortcut": "Add the stated counts; the combinations do not change the total.",
@@ -44511,7 +44515,8 @@ window.ORBIT_CONFIG = {
     "ind2-sa-03": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Hard",
-      "prompt": "(Same set-up as Q2.) The number of friends who like Drama is ____",
+      "passage": "Meera, Nikhil, Om, Priya and Rahul each like a different combination of Badminton, Reading and Drama. Every friend likes at least one of the three and no two friends like the same combination. Meera likes Badminton and Reading, Nikhil likes Reading and Drama, and Priya likes Drama alone. Meera, Nikhil and Om like exactly two activities each, Priya likes exactly one, and Rahul likes all three.",
+      "prompt": "Using the set-up above, the number of friends who like Drama is ____",
       "answerText": "4",
       "explanation": "Three activities have only three two-activity combinations. Meera takes Badminton with Reading and Nikhil takes Reading with Drama, so Om, who likes exactly two, must take the one that is left, which is Reading. Rahul likes all three, so Drama is liked by Nikhil, Om and Rahul: 4 friends.",
       "shortcut": "Count the combinations, not the friends: three activities give three pairs and the pairs are shared out one each.",
@@ -44526,7 +44531,8 @@ window.ORBIT_CONFIG = {
     "ind2-sa-04": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Easy",
-      "prompt": "(Same set-up as Q2.) The number of friends who like both Badminton and Reading is ____",
+      "passage": "Meera, Nikhil, Om, Priya and Rahul each like a different combination of Badminton, Reading and Drama. Every friend likes at least one of the three and no two friends like the same combination. Meera likes Badminton and Reading, Nikhil likes Reading and Drama, and Priya likes Drama alone. Meera, Nikhil and Om like exactly two activities each, Priya likes exactly one, and Rahul likes all three.",
+      "prompt": "Using the set-up above, the number of friends who like both Badminton and Reading is ____",
       "answerText": "2",
       "explanation": "The paragraph places Meera in both Badminton and Reading. Nikhil is placed in Reading with Drama and not Badminton, and Priya likes Drama alone. Nobody else can like both, because no two friends may share a combination and the two-activity slots are already taken. So the count is 2.",
       "shortcut": "Read the fixed placements first; this needs no deduction.",
@@ -60095,7 +60101,7 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 4 of (16^2) minus log to the base 4 of (4^3)?",
+      "prompt": "A quotient of two powers is inside one logarithm: log to the base 4 of (16^2 divided by 4^3). The two powers carry exponents 2 and 3, and the base is 4. Its value, expressed as a single number, is",
       "options": [
         "1",
         "7",
@@ -60103,8 +60109,8 @@ window.ORBIT_CONFIG = {
         "4"
       ],
       "answer": 0,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_4(16) = 2 x 2 = 4, because 4^2 = 16. The second term is exactly 3, because log_b(b^3) = 3. The difference is 4 - 3 = 1.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
+      "explanation": "The quotient becomes a difference, and each power becomes a multiplier: 2 log_4(16) - 3 log_4(4). Since 4^2 = 16, the first part is 2 x 2 = 4, and log_4(4) = 1 makes the second part 3. The value is 4 - 3 = 1.",
+      "shortcut": "A power inside a logarithm is a multiplier in front of it; a quotient inside is a difference outside.",
       "trap": "Adding instead of subtracting gives 7.",
       "id": "ind3-mcq-02",
       "tags": [
@@ -60116,17 +60122,17 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 2 of (8^2 x 2^3)?",
+      "prompt": "Two logarithms are to be added: log to the base 2 of the quotient (8^2 divided by 2^3), and log to the base 2 of the quotient (2 divided by 8). The exponents in play are 2, 3 and 1, and the base throughout is 2. The sum is",
       "options": [
-        "10",
-        "9",
         "6",
-        "3"
+        "1",
+        "3",
+        "-2"
       ],
       "answer": 1,
-      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_2(8^2 x 2^3) = 2 log_2(8) + 3 log_2(2). Now log_2(8) = 3, because 2^3 = 8, and log_2(2) = 1. So the value is 2 x 3 + 3 x 1 = 9. Using only the power rule answers 6 and drops the second factor.",
-      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
-      "trap": "Answering 6, which is log of 8^2 alone.",
+      "explanation": "Handle each term with three rules: a quotient inside a logarithm is a difference outside it, a power inside is a multiplier outside, and log of the base itself is 1. The first term is 2 log_2(8) - 3 log_2(2) = 2 x 3 - 3 = 3. The second is log_2(2) - log_2(8) = 1 - 3 = -2. Adding: 3 + -2 = 1.",
+      "shortcut": "Quotient becomes a difference; the two terms then collapse to a single small number.",
+      "trap": "Adding the two terms without reducing them, which gives a value outside the range of the two parts.",
       "id": "ind3-mcq-03",
       "tags": [
         "Logarithms"
@@ -60220,18 +60226,18 @@ window.ORBIT_CONFIG = {
     "ind3-mcq-08": {
       "topic": "Number System",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "What is the remainder left when the sum 90 + 4 is divided by 13?",
+      "difficulty": "Moderate",
+      "prompt": "The number 6 raised to the power 51 is far too large to write down. Two remainders are wanted from it: the remainder when it is divided by 100, and the remainder when it is divided by 7. What is the sum of those two remainders?",
       "options": [
-        "4",
-        "2",
-        "3",
-        "10"
+        "6",
+        "69",
+        "62",
+        "56"
       ],
       "answer": 2,
-      "explanation": "Take the two numbers modulo 13 separately and add: 90 leaves 12 and 4 leaves 4, and 12 + 4 = 16, which is more than 13 — so the remainder is 3. Adding the remainders and then reducing is the whole method.",
-      "shortcut": "Remainders add: reduce each part, add, then reduce again.",
-      "trap": "Answering 10, which is what is left over rather than what the division leaves.",
+      "explanation": "Under the divisor 100 the powers of 6 repeat with a short cycle, and 51 reduced modulo that cycle leaves the remainder 56. Under the divisor 7 the cycle has a different length, and the same exponent reduces to give 6. The two remainders are 56 and 6, and their sum is 62.",
+      "shortcut": "Reduce the exponent modulo the cycle for each modulus separately; the two cycles need not have the same length.",
+      "trap": "Reducing the exponent once and reusing that value under both moduli.",
       "id": "ind3-mcq-08",
       "tags": [
         "Number System"
@@ -60368,17 +60374,17 @@ window.ORBIT_CONFIG = {
       "topic": "Number System",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the units digit of the number 4 raised to the power 37?",
+      "prompt": "Two powers are written out in full and then added: 3 to the power 27, added to 8 to the power 21. The total is far too large to write down, and only its last digit is wanted. What is the units digit of that sum?",
       "options": [
-        "5",
-        "4",
-        "6",
-        "8"
+        "17",
+        "15",
+        "7",
+        "0"
       ],
       "answer": 1,
-      "explanation": "The units digits of powers of 4 repeat every 2: 4^1 ends in 4, 4^2 ends in 6. Since 37 leaves remainder 1 on division by 2, 4^37 ends in the same digit as 4^1, which is 4.",
-      "shortcut": "Reduce the exponent modulo the cycle length, which is 4 for most bases.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 2.",
+      "explanation": "The units digits of powers of 3 repeat every 4: 3^1 ends in 3, 3^2 ends in 9, 3^3 ends in 7, 3^4 ends in 1. Because 27 leaves 3 on division by 4, 3^27 ends in 7. The units digits of powers of 8 repeat every 4: 8^1 ends in 8, 8^2 ends in 4, 8^3 ends in 2, 8^4 ends in 6, and 21 leaves 1, so 8^21 ends in 8. Since only the last digit is needed, the sum ends in 7 + 8 = 15.",
+      "shortcut": "Reduce each exponent modulo its own cycle, then add the two digits; the two cycles need not be the same length.",
+      "trap": "Reducing both exponents modulo 10, which assumes every base has a cycle of length 10.",
       "id": "ind3-mcq-15",
       "tags": [
         "Number System"
@@ -60410,15 +60416,15 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 8 terms is 316. What is its common difference?",
+      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 8 terms is 316. A pupil works out the common difference d and then the last term. By how much does twice the last term exceed 8 times d?",
       "options": [
         "8",
+        "128",
         "6",
-        "11",
-        "7"
+        "72"
       ],
       "answer": 3,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 316 = 8/2 x (2 x 15 + 7d). That gives 8x15 + 28d = 316, so 28d = 196 and d = 7. Check the last term: 15 + 7 x 7 = 64, and the average of the first and last terms, 79/2, times 8 is 316.",
+      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 316 = 8/2 x (2 x 15 + 7d). That gives 8x15 + 28d = 316, so 28d = 196 and d = 7. The last term follows: 15 + 7 x 7 = 64, and the average of the first and last terms, 79/2, times 8 is 316, which checks the sum. Twice the last term is 128 and 8 x d is 56, so the excess is 72.",
       "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
       "trap": "Reporting the last term, 64, instead of the difference.",
       "id": "ind3-mcq-17",
@@ -60473,16 +60479,16 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "An arithmetic progression of 9 terms has first term 15 and last term 79. What is its common difference?",
+      "prompt": "An arithmetic progression of 9 terms has first term 15 and last term 79. Two quantities are wanted: the common difference d, and the sum of the tenth and eleventh terms. What is the difference between that sum and 9 times d?",
       "options": [
-        "64",
+        "182",
         "7",
-        "8",
+        "110",
         "9"
       ],
       "answer": 2,
       "explanation": "Every term after the first is the previous term plus d, and there are 9 - 1 = 8 steps from the first term to the last. So 79 = 15 + 8d, giving 8d = 64 and d = 8. Dividing the span by 9 instead of 8 is the usual error, because there are one fewer gaps than terms.",
-      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1); the nth term is first + (n-1)d.",
       "trap": "Dividing 64 by 9 rather than by 8.",
       "id": "ind3-mcq-20",
       "tags": [
@@ -60494,17 +60500,17 @@ window.ORBIT_CONFIG = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(4) = 16, what is f(-6)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y, and f(0) is known to be 1. If f(4) = 16, two values are wanted: f(-6), and f(5) divided by 2. What is the product of those two values?",
       "options": [
-        "-64",
         "64",
-        "-1/64",
-        "1/64"
+        "-1/4",
+        "1/16",
+        "1/4"
       ],
       "answer": 3,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
-      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
-      "trap": "f(-6) is 1/64, not -16 or a sign change.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(4) = 16 = 2^4, so f(1) = 2. Therefore f(-6) = 2^-6 = 1/64. For the second value, f(5) = 2^5 = 32, and dividing by 2 gives 16 again -- the relation makes the function exponential, so the division simply undoes the step. The product of the two values is 1/4. The wrong options are what a sign flip gives instead of a reciprocal, which is the trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal, and a step of one multiplies by the base.",
+      "trap": "f(-6) is the reciprocal 1/64, not a sign change; the second value repeats 16 rather than growing.",
       "id": "ind3-mcq-21",
       "tags": [
         "Functions"
@@ -60928,7 +60934,8 @@ window.ORBIT_CONFIG = {
     "ind3-sa-02": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Moderate",
-      "prompt": "(Same set-up as Q2.) The total number of likes recorded by the five friends across Chess, Painting and Quiz is ____",
+      "passage": "Sana, Tarun, Uma, Vikram and Wasim each like a different combination of Chess, Painting and Quiz. Every friend likes at least one of the three and no two friends like the same combination. Sana likes Chess and Painting, Tarun likes Painting and Quiz, and Vikram likes Quiz alone. Sana, Tarun and Uma like exactly two activities each, Vikram likes exactly one, and Wasim likes all three.",
+      "prompt": "Using the set-up above, the total number of likes recorded by the five friends across Chess, Painting and Quiz is ____",
       "answerText": "10",
       "explanation": "The counts are stated, so the total needs no deduction: 2 + 2 + 2 + 1 + 3 = 10. The combinations themselves do not change it, which is what makes this a checking question: a candidate who derived a total other than 10 has contradicted the data set.",
       "shortcut": "Add the stated counts; the combinations do not change the total.",
@@ -60943,7 +60950,8 @@ window.ORBIT_CONFIG = {
     "ind3-sa-03": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Hard",
-      "prompt": "(Same set-up as Q2.) The number of friends who like Quiz is ____",
+      "passage": "Sana, Tarun, Uma, Vikram and Wasim each like a different combination of Chess, Painting and Quiz. Every friend likes at least one of the three and no two friends like the same combination. Sana likes Chess and Painting, Tarun likes Painting and Quiz, and Vikram likes Quiz alone. Sana, Tarun and Uma like exactly two activities each, Vikram likes exactly one, and Wasim likes all three.",
+      "prompt": "Using the set-up above, the number of friends who like Quiz is ____",
       "answerText": "4",
       "explanation": "Three activities have only three two-activity combinations. Sana takes Chess with Painting and Tarun takes Painting with Quiz, so Uma, who likes exactly two, must take the one that is left, which is Painting. Wasim likes all three, so Quiz is liked by Tarun, Uma and Wasim: 4 friends.",
       "shortcut": "Count the combinations, not the friends: three activities give three pairs and the pairs are shared out one each.",
@@ -60958,7 +60966,8 @@ window.ORBIT_CONFIG = {
     "ind3-sa-04": {
       "topic": "Set Theory — Sets & Counting",
       "difficulty": "Easy",
-      "prompt": "(Same set-up as Q2.) The number of friends who like both Chess and Painting is ____",
+      "passage": "Sana, Tarun, Uma, Vikram and Wasim each like a different combination of Chess, Painting and Quiz. Every friend likes at least one of the three and no two friends like the same combination. Sana likes Chess and Painting, Tarun likes Painting and Quiz, and Vikram likes Quiz alone. Sana, Tarun and Uma like exactly two activities each, Vikram likes exactly one, and Wasim likes all three.",
+      "prompt": "Using the set-up above, the number of friends who like both Chess and Painting is ____",
       "answerText": "2",
       "explanation": "The paragraph places Sana in both Chess and Painting. Tarun is placed in Painting with Quiz and not Chess, and Vikram likes Quiz alone. Nobody else can like both, because no two friends may share a combination and the two-activity slots are already taken. So the count is 2.",
       "shortcut": "Read the fixed placements first; this needs no deduction.",
@@ -61077,12 +61086,12 @@ window.ORBIT_CONFIG = {
     },
     "ind3-sa-12": {
       "topic": "Number System",
-      "prompt": "What is the units digit of 6^55?",
-      "answerText": "6",
-      "explanation": "Only the units digit of the base matters, and the units digits of its powers repeat with period 1: 6^1 ends in 6. Since 55 leaves remainder 0 on division by 1, 6^55 ends in the same digit as 6^1, which is 6.",
-      "shortcut": "Reduce the exponent modulo the cycle length 1 before doing anything else.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 1.",
-      "difficulty": "Easy",
+      "prompt": "A number is formed as the product of 6 to the power 55 and 3 to the power 53. Neither power can be written out. What is the units digit of their product?",
+      "answerText": "8",
+      "explanation": "Work each factor separately. The units digits of powers of 6 repeat every 1: 6^1 ends in 6. Since 55 leaves 0 on division by 1, 6^55 ends in 6. The units digits of powers of 3 repeat every 4: 3^1 ends in 3, 3^2 ends in 9, 3^3 ends in 7, 3^4 ends in 1, and 53 leaves 1, so 3^53 ends in 3. The product ends in the units digit of 6 x 3 = 18, which is 8.",
+      "shortcut": "Reduce each exponent modulo its own cycle before multiplying; the two cycles need not be the same length.",
+      "trap": "Multiplying the two bases and then reducing the exponent once, which ignores that 6 and 3 have different cycles.",
+      "difficulty": "Moderate",
       "tags": [
         "Number System"
       ],
@@ -62135,17 +62144,17 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 4 of (16^2 x 4^3)?",
+      "prompt": "Two logarithms are to be added: log to the base 4 of the quotient (16^2 divided by 4^3), and log to the base 4 of the quotient (4 divided by 16). The exponents in play are 2, 3 and 1, and the base throughout is 4. The sum is",
       "options": [
-        "1",
-        "7",
         "4",
-        "5"
+        "0",
+        "1",
+        "-1"
       ],
       "answer": 1,
-      "explanation": "Use both rules. A product inside a logarithm is a sum outside it, and a power inside is a multiplier outside: log_4(16^2 x 4^3) = 2 log_4(16) + 3 log_4(4). Now log_4(16) = 2, because 4^2 = 16, and log_4(4) = 1. So the value is 2 x 2 + 3 x 1 = 7. Using only the power rule answers 4 and drops the second factor.",
-      "shortcut": "A product becomes a sum; a power becomes a multiplier.",
-      "trap": "Answering 4, which is log of 16^2 alone.",
+      "explanation": "Handle each term with three rules: a quotient inside a logarithm is a difference outside it, a power inside is a multiplier outside, and log of the base itself is 1. The first term is 2 log_4(16) - 3 log_4(4) = 2 x 2 - 3 = 1. The second is log_4(4) - log_4(16) = 1 - 2 = -1. Adding: 1 + -1 = 0.",
+      "shortcut": "Quotient becomes a difference; the two terms then collapse to a single small number.",
+      "trap": "Adding the two terms without reducing them, which gives a value outside the range of the two parts.",
       "id": "ind6-mcq-04",
       "tags": [
         "Logarithms"
@@ -62219,16 +62228,16 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "An arithmetic progression of 10 terms has first term 15 and last term 60. What is its common difference?",
+      "prompt": "An arithmetic progression of 10 terms has first term 15 and last term 60. Two quantities are wanted: the common difference d, and the sum of the tenth and eleventh terms. What is the difference between that sum and 10 times d?",
       "options": [
         "4",
-        "5",
+        "75",
         "6",
-        "45"
+        "125"
       ],
       "answer": 1,
       "explanation": "Every term after the first is the previous term plus d, and there are 10 - 1 = 9 steps from the first term to the last. So 60 = 15 + 9d, giving 9d = 45 and d = 5. Dividing the span by 10 instead of 9 is the usual error, because there are one fewer gaps than terms.",
-      "shortcut": "The common difference is (last - first)/(number of terms - 1).",
+      "shortcut": "The common difference is (last - first)/(number of terms - 1); the nth term is first + (n-1)d.",
       "trap": "Dividing 45 by 10 rather than by 9.",
       "id": "ind6-mcq-08",
       "tags": [
@@ -62344,18 +62353,18 @@ window.ORBIT_CONFIG = {
     "ind6-mcq-14": {
       "topic": "Number System",
       "qtype": "mcq",
-      "difficulty": "Easy",
-      "prompt": "What is the remainder left when the sum 95 + 7 is divided by 12?",
+      "difficulty": "Moderate",
+      "prompt": "The number 9 raised to the power 45 is far too large to write down. Two remainders are wanted from it: the remainder when it is divided by 100, and the remainder when it is divided by 13. What is the sum of those two remainders?",
       "options": [
-        "11",
-        "7",
-        "5",
-        "6"
+        "49",
+        "1",
+        "63",
+        "50"
       ],
       "answer": 3,
-      "explanation": "Take the two numbers modulo 12 separately and add: 95 leaves 11 and 7 leaves 7, and 11 + 7 = 18, which is more than 12 — so the remainder is 6. Adding the remainders and then reducing is the whole method.",
-      "shortcut": "Remainders add: reduce each part, add, then reduce again.",
-      "trap": "Answering 6, which is what is left over rather than what the division leaves.",
+      "explanation": "Under the divisor 100 the powers of 9 repeat with a short cycle, and 45 reduced modulo that cycle leaves the remainder 49. Under the divisor 13 the cycle has a different length, and the same exponent reduces to give 1. The two remainders are 49 and 1, and their sum is 50.",
+      "shortcut": "Reduce the exponent modulo the cycle for each modulus separately; the two cycles need not have the same length.",
+      "trap": "Reducing the exponent once and reusing that value under both moduli.",
       "id": "ind6-mcq-14",
       "tags": [
         "Number System"
@@ -62408,7 +62417,7 @@ window.ORBIT_CONFIG = {
       "topic": "Logarithms",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the value of log to the base 3 of (9^2) minus log to the base 3 of (3^3)?",
+      "prompt": "A quotient of two powers is inside one logarithm: log to the base 3 of (9^2 divided by 3^3). The two powers carry exponents 2 and 3, and the base is 3. Its value, expressed as a single number, is",
       "options": [
         "-1",
         "4",
@@ -62416,8 +62425,8 @@ window.ORBIT_CONFIG = {
         "7"
       ],
       "answer": 2,
-      "explanation": "log_b(x^m) = m log_b(x), so the first term is 2 log_3(9) = 2 x 2 = 4, because 3^2 = 9. The second term is exactly 3, because log_b(b^3) = 3. The difference is 4 - 3 = 1.",
-      "shortcut": "A power inside a logarithm is a multiplier in front of it.",
+      "explanation": "The quotient becomes a difference, and each power becomes a multiplier: 2 log_3(9) - 3 log_3(3). Since 3^2 = 9, the first part is 2 x 2 = 4, and log_3(3) = 1 makes the second part 3. The value is 4 - 3 = 1.",
+      "shortcut": "A power inside a logarithm is a multiplier in front of it; a quotient inside is a difference outside.",
       "trap": "Adding instead of subtracting gives 7.",
       "id": "ind6-mcq-17",
       "tags": [
@@ -62471,17 +62480,17 @@ window.ORBIT_CONFIG = {
       "topic": "Functions",
       "qtype": "mcq",
       "difficulty": "Hard",
-      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y. If f(3) = 125, what is f(6)?",
+      "prompt": "A function satisfies f(x + y) = f(x)f(y) for all real x and y, and f(0) is known to be 1. If f(3) = 125, two values are wanted: f(6), and f(4) divided by 5. What is the product of those two values?",
       "options": [
-        "-1/15625",
+        "-1953125",
+        "1953125",
         "15625",
-        "-15625",
-        "1/15625"
+        "125"
       ],
       "answer": 1,
-      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. The wrong options are what a sign flip gives instead of a reciprocal, which is the whole trap.",
-      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal.",
-      "trap": "f(6) is 15625, not -125 or a sign change.",
+      "explanation": "The relation says f is exponential: f(n) = f(1)^n. Putting y = -x gives f(0) = f(x)f(-x), and f(0) = 1 because f(0) = f(0)f(0), so f(-x) = 1/f(x). Here f(3) = 125 = 5^3, so f(1) = 5. Therefore f(6) = 5^6 = 15625. For the second value, f(4) = 5^4 = 625, and dividing by 5 gives 125 again -- the relation makes the function exponential, so the division simply undoes the step. The product of the two values is 1953125. The wrong options are what a sign flip gives instead of a reciprocal, which is the trap.",
+      "shortcut": "f(x+y) = f(x)f(y) means exponential; a negative argument gives a reciprocal, and a step of one multiplies by the base.",
+      "trap": "f(6) is the reciprocal 15625, not a sign change; the second value repeats 125 rather than growing.",
       "id": "ind6-mcq-20",
       "tags": [
         "Functions"
@@ -62513,15 +62522,15 @@ window.ORBIT_CONFIG = {
       "topic": "Sequences & Series",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 11 terms is 220. What is its common difference?",
+      "prompt": "The first term of an arithmetic progression is 15 and the sum of its first 11 terms is 220. A pupil works out the common difference d and then the last term. By how much does twice the last term exceed 11 times d?",
       "options": [
         "2",
+        "50",
         "3",
-        "4",
-        "1"
+        "39"
       ],
       "answer": 3,
-      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 220 = 11/2 x (2 x 15 + 10d). That gives 11x15 + 55d = 220, so 55d = 55 and d = 1. Check the last term: 15 + 10 x 1 = 25, and the average of the first and last terms, 20, times 11 is 220.",
+      "explanation": "The sum of n terms is n/2 x (2a + (n - 1)d), so 220 = 11/2 x (2 x 15 + 10d). That gives 11x15 + 55d = 220, so 55d = 55 and d = 1. The last term follows: 15 + 10 x 1 = 25, and the average of the first and last terms, 20, times 11 is 220, which checks the sum. Twice the last term is 50 and 11 x d is 11, so the excess is 39.",
       "shortcut": "Use the sum formula with the first term, then solve for d; do not sum the series term by term.",
       "trap": "Reporting the last term, 25, instead of the difference.",
       "id": "ind6-mcq-22",
@@ -62534,17 +62543,17 @@ window.ORBIT_CONFIG = {
       "topic": "Number System",
       "qtype": "mcq",
       "difficulty": "Moderate",
-      "prompt": "What is the units digit of the number 3 raised to the power 27?",
+      "prompt": "Two powers are written out in full and then added: 4 to the power 37, added to 9 to the power 15. The total is far too large to write down, and only its last digit is wanted. What is the units digit of that sum?",
       "options": [
-        "7",
-        "9",
-        "1",
-        "3"
+        "13",
+        "5",
+        "8",
+        "15"
       ],
       "answer": 0,
-      "explanation": "The units digits of powers of 3 repeat every 4: 3^1 ends in 3, 3^2 ends in 9, 3^3 ends in 7, 3^4 ends in 1. Since 27 leaves remainder 3 on division by 4, 3^27 ends in the same digit as 3^3, which is 7.",
-      "shortcut": "Reduce the exponent modulo the cycle length, which is 4 for most bases.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 4.",
+      "explanation": "The units digits of powers of 4 repeat every 2: 4^1 ends in 4, 4^2 ends in 6. Because 37 leaves 1 on division by 2, 4^37 ends in 4. The units digits of powers of 9 repeat every 2: 9^1 ends in 9, 9^2 ends in 1, and 15 leaves 1, so 9^15 ends in 9. Since only the last digit is needed, the sum ends in 4 + 9 = 13.",
+      "shortcut": "Reduce each exponent modulo its own cycle, then add the two digits; the two cycles need not be the same length.",
+      "trap": "Reducing both exponents modulo 10, which assumes every base has a cycle of length 10.",
       "id": "ind6-mcq-23",
       "tags": [
         "Number System"
@@ -63084,12 +63093,12 @@ window.ORBIT_CONFIG = {
     },
     "ind6-sa-12": {
       "topic": "Number System",
-      "prompt": "What is the units digit of 9^41?",
-      "answerText": "9",
-      "explanation": "Only the units digit of the base matters, and the units digits of its powers repeat with period 2: 9^1 ends in 9, 9^2 ends in 1. Since 41 leaves remainder 1 on division by 2, 9^41 ends in the same digit as 9^1, which is 9.",
-      "shortcut": "Reduce the exponent modulo the cycle length 2 before doing anything else.",
-      "trap": "Reducing the exponent modulo 10 rather than modulo 2.",
-      "difficulty": "Easy",
+      "prompt": "A number is formed as the product of 9 to the power 41 and 4 to the power 38. Neither power can be written out. What is the units digit of their product?",
+      "answerText": "4",
+      "explanation": "Work each factor separately. The units digits of powers of 9 repeat every 2: 9^1 ends in 9, 9^2 ends in 1. Since 41 leaves 1 on division by 2, 9^41 ends in 9. The units digits of powers of 4 repeat every 2: 4^1 ends in 4, 4^2 ends in 6, and 38 leaves 0, so 4^38 ends in 6. The product ends in the units digit of 9 x 6 = 54, which is 4.",
+      "shortcut": "Reduce each exponent modulo its own cycle before multiplying; the two cycles need not be the same length.",
+      "trap": "Multiplying the two bases and then reducing the exponent once, which ignores that 9 and 4 have different cycles.",
+      "difficulty": "Moderate",
       "tags": [
         "Number System"
       ],
@@ -63114,11 +63123,11 @@ window.ORBIT_CONFIG = {
     },
     "ind6-sa-14": {
       "topic": "Number System",
-      "prompt": "How many integers from 200 to 500, both included, are not multiples of 9?",
-      "answerText": "268",
-      "explanation": "The range holds 500 - 200 + 1 = 301 integers. Counting the multiples by listing them is avoidable: the multiples of 9 up to 500 number floor(500/9) = 55, and those below 200 number floor((200 - 1)/9) = 22. The difference, 33, is the count inside the range, so the integers that are not multiples of 9 number 301 - 33 = 268.",
+      "prompt": "In the range 200 to 500, both ends included, a number is to be tested against two divisors at once, 9 and 5. How many numbers in that range leave a non-zero remainder under both divisions, that is, are divisible by neither 9 nor 5?",
+      "answerText": "214",
+      "explanation": "The range holds 500 - 200 + 1 = 301 integers. Counting the multiples by listing them is avoidable: the multiples of 9 up to 500 number floor(500/9) = 55, and those below 200 number floor((200 - 1)/9) = 22. The difference, 33, is the count inside the range. The same count for 5 is 61. The integers divisible by both are the multiples of their least common multiple, which number 7, and those have been taken out twice. So the divisible count is 33 + 61 - 7 = 87, and the integers divisible by neither are 301 - 87 = 214.",
       "shortcut": "Count the multiples inside a range as floor(hi/9) - floor((lo-1)/9); never multiply an average density by the width.",
-      "trap": "Counting floor((500 - 200 + 1)/9) = 33 instead, which ignores where the range starts.",
+      "trap": "Adding the two counts, 33 + 61 = 94, which double-counts the 7 multiples of 45.",
       "difficulty": "Hard",
       "tags": [
         "Number System"
@@ -64079,7 +64088,7 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-01",
       "qtype": "mcq",
       "topic": "Arithmetic — Profit & Loss",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "A wholesale trader buys an article for Rs 720 and adds a margin of 25% on his cost before passing it to a retailer, who sells it on without changing the price. What does the customer pay, in rupees?",
       "options": [
         "180",
@@ -64100,7 +64109,7 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-02",
       "qtype": "mcq",
       "topic": "Arithmetic — Ratio & Proportion",
-      "difficulty": "Easy",
+      "difficulty": "Moderate",
       "prompt": "A school of 480 students admits boys and girls in the fixed ratio 5 : 7, and every place is taken. How many girls are on the rolls?",
       "options": [
         "280",
@@ -64164,17 +64173,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Algebra — Identities",
       "difficulty": "Moderate",
-      "prompt": "A positive number x satisfies x + 1/x = 4. Without solving for x, what is the value of x^2 + 1/x^2?",
+      "prompt": "A positive number x satisfies x + 1/x = 4. Two quantities follow from it: x^2 + 1/x^2 and x^3 + 1/x^3. Without solving for x, by how much does the second exceed the first, and what is their sum?",
       "options": [
-        "16",
-        "18",
-        "12",
-        "14"
+        "14 and 66",
+        "38 and 52",
+        "52 and 66",
+        "38 and 66"
       ],
       "answer": 3,
-      "explanation": "Square the relation: (x + 1/x)^2 = x^2 + 2 + 1/x^2. Its left side is 4^2 = 16, so x^2 + 1/x^2 = 16 - 2 = 14. The two roots of x + 1/x = 4 are 2 + root 3 and 2 - root 3, and either gives 14.",
-      "shortcut": "Square the sum and subtract the cross term, which is always 2 here.",
-      "trap": "Answering 16, forgetting that the cross term is 2 and not 0.",
+      "explanation": "Square the relation: (x + 1/x)^2 = x^2 + 2 + 1/x^2, so x^2 + 1/x^2 = 16 - 2 = 14. For the cube, x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x) = 64 - 12 = 52. The cube exceeds the square by 38 and the two add to 66.",
+      "shortcut": "x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x); the square is needed on the way but is not the answer.",
+      "trap": "Stopping at the square, 14, which the question asks for only as part of the answer.",
       "tags": [
         "Algebra — Identities"
       ],
@@ -64227,17 +64236,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Algebra — Functions",
       "difficulty": "Moderate",
-      "prompt": "A function is defined for all real t by f(t) = t^2 - 5t + 6. What is the value of f(2) - f(1)?",
+      "prompt": "A function is defined for all real t by f(t) = t^2 - 5t + 6. Two values are wanted: f applied twice at 2, written f(f(2)), and f at 3. What is f(f(2)) - f(3)?",
       "options": [
-        "0",
-        "-6",
         "-2",
-        "-4"
+        "-4",
+        "6",
+        "0"
       ],
       "answer": 2,
-      "explanation": "f(2) = 4 - 10 + 6 = 0 and f(1) = 1 - 5 + 6 = 2, so f(2) - f(1) = 0 - 2 = -2. The subtraction is in the order the question prints it, which is what makes the sign negative.",
-      "shortcut": "Evaluate at each point and subtract; do not factor first.",
-      "trap": "Reversing the subtraction and answering 2.",
+      "explanation": "f(2) = 4 - 10 + 6 = 0, and then f(f(2)) = f(0) = 0 - 0 + 6 = 6. Separately f(3) = 9 - 15 + 6 = 0. The difference is 6 - 0 = 6. The inner value has to be computed before it can be fed back in, which is the whole point of a composition.",
+      "shortcut": "Evaluate inside out: f(2) first, then feed that value back into f.",
+      "trap": "Answering 0, which is f(2) - f(3) and ignores the composition.",
       "tags": [
         "Algebra — Functions"
       ],
@@ -64247,18 +64256,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-09",
       "qtype": "mcq",
       "topic": "Algebra — Identities",
-      "difficulty": "Moderate",
-      "prompt": "Two numbers a and b satisfy a + b = 10 and ab = 21. What is the value of a^3 + b^3?",
+      "difficulty": "Easy",
+      "prompt": "Two positive numbers a and b satisfy a + b = 10 and a^3 + b^3 = 370. What is the value of ab?",
       "options": [
         "1000",
-        "630",
-        "270",
-        "370"
+        "370",
+        "30",
+        "21"
       ],
       "answer": 3,
-      "explanation": "Use a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 1000 - 3 x 21 x 10 = 1000 - 630 = 370. The pair is 3 and 7, and 27 + 343 = 370, which confirms it.",
-      "shortcut": "a^3 + b^3 = (a + b)^3 - 3ab(a + b).",
-      "trap": "Answering 1000, forgetting the correction term.",
+      "explanation": "Rearranged, a^3 + b^3 = (a + b)^3 - 3ab(a + b), so 370 = 1000 - 3ab x 10. The correction term is therefore 1000 - 370 = 630, and ab = 630/(3 x 10) = 21. The pair is 3 and 7, and 27 + 343 = 370 confirms both.",
+      "shortcut": "a^3 + b^3 = (a + b)^3 - 3ab(a + b), solved for ab.",
+      "trap": "Answering 1000, which is (a + b)^3 and not a^3 + b^3.",
       "tags": [
         "Algebra — Identities"
       ],
@@ -64268,18 +64277,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-10",
       "qtype": "mcq",
       "topic": "Algebra — Linear Equations",
-      "difficulty": "Hard",
-      "prompt": "A number is such that one third of it added to one sixth of it comes to exactly 9. The number is",
+      "difficulty": "Moderate",
+      "prompt": "The two digits of a two-digit number differ by 3, and the number itself is four times the sum of its digits. What is the number?",
       "options": [
-        "18",
-        "27",
-        "9",
-        "54"
+        "36",
+        "63",
+        "39",
+        "45"
       ],
       "answer": 0,
-      "explanation": "Over a common denominator, x/3 + x/6 = 2x/6 + x/6 = 3x/6 = x/2. So x/2 = 9 and x = 18. Substituting: 18/3 = 6 and 18/6 = 3, and 6 + 3 = 9.",
-      "shortcut": "Clear the denominators with the lcm of 3 and 6 rather than guessing.",
-      "trap": "Adding the denominators and answering 27.",
+      "explanation": "Write the number as 10a + b with b the larger digit, so b - a = 3. The second condition is 10a + b = 4(a + b), which gives 6a = 3b, so b = 2a. Substituting into b - a = 3 gives 2a - a = 3, so a = 3 and b = 6. The number is 36, and check: its digits differ by 3 and 4 x 9 = 36.",
+      "shortcut": "A two-digit number is 10a + b; write both conditions in a and b before solving either.",
+      "trap": "Answering 63, the same digits reversed, which fails the second condition: 4 x 9 is 36, not 63.",
       "tags": [
         "Algebra — Linear Equations"
       ],
@@ -64372,21 +64381,21 @@ window.ORBIT_CONFIG = {
     "ind7-mcq-15": {
       "id": "ind7-mcq-15",
       "qtype": "mcq",
-      "topic": "Geometry — Rectangles",
-      "difficulty": "Moderate",
-      "prompt": "A rectangular table measures 12 cm by 5 cm on a plan, and a circular cloth is cut so that its rim passes through all four corners. What is the diameter of the cloth, in centimetres?",
+      "topic": "Sequences & Series",
+      "difficulty": "Easy",
+      "prompt": "An arithmetic progression starts at 7 and increases by 6 at each step. What is its 12th term?",
       "options": [
-        "8.5",
-        "13",
-        "17",
-        "6.5"
+        "72",
+        "73",
+        "79",
+        "67"
       ],
       "answer": 1,
-      "explanation": "The diagonal of the rectangle is a diameter of the circle, because each corner subtends a right angle at the corner opposite it. The diagonal is the root of 12^2 + 5^2 = root 169 = 13, so the diameter is 13.",
-      "shortcut": "The rectangle's diagonal is the circumdiameter.",
-      "trap": "Answering the radius, 6.5, or the sum of the sides, 17.",
+      "explanation": "The nth term is first + (n - 1) x common difference, so the 12th term is 7 + 11 x 6 = 7 + 66 = 73. There are 11 steps from the first term to the 12th, not 12.",
+      "shortcut": "The nth term is a + (n-1)d; the number of steps is one fewer than the term number.",
+      "trap": "Taking 12 steps instead of 11 and answering 79.",
       "tags": [
-        "Geometry — Rectangles"
+        "Sequences & Series"
       ],
       "section": "QA"
     },
@@ -64436,18 +64445,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-18",
       "qtype": "mcq",
       "topic": "Number System — HCF & LCM",
-      "difficulty": "Easy",
-      "prompt": "Two numbers, 12 and 18, are written on a card. Adding their highest common factor to their lowest common multiple gives",
+      "difficulty": "Moderate",
+      "prompt": "Two positive integers have highest common factor 6 and lowest common multiple 180. One of them is 36. What is the other?",
       "options": [
-        "42",
-        "6",
-        "36",
-        "54"
+        "30",
+        "45",
+        "72",
+        "24"
       ],
       "answer": 0,
-      "explanation": "The highest common factor of 12 and 18 is 6, since both divide by 6 and by nothing larger. Their lowest common multiple is 36. The sum is 6 + 36 = 42.",
-      "shortcut": "HCF x LCM equals the product of the two numbers, so find one and divide.",
-      "trap": "Answering the LCM alone, 36, and stopping there.",
+      "explanation": "The product of two numbers equals the product of their highest common factor and their lowest common multiple, so the pair multiplies to 6 x 180 = 1080. The known number is 36, so the other is 1080/36 = 30. Check that pair: 36 and 30 share the factor 6 and have the multiple 180, which agree with the question.",
+      "shortcut": "HCF x LCM = product of the two numbers; recover the unknown by dividing.",
+      "trap": "Stopping at 30, which is the product divided by the OTHER number and looks right because 36 and 30 do have HCF 6.",
       "tags": [
         "Number System — HCF & LCM"
       ],
@@ -64458,17 +64467,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Permutation & Combination",
       "difficulty": "Moderate",
-      "prompt": "A code is built from five of the eight distinct letters on a dial, and no letter may be used twice in one code. How many different codes are possible?",
+      "prompt": "A code is built from five of the eight distinct letters on a dial, no letter used more than once, and the first letter of the code may not be a vowel. Two of the eight letters are vowels. How many codes are possible?",
       "options": [
-        "32768",
+        "5046",
+        "5040",
         "6720",
-        "56",
-        "120"
+        "1680"
       ],
       "answer": 1,
-      "explanation": "Order matters and repetition is barred, so the count is a permutation: 8 x 7 x 6 x 5 x 4 = 6720. The 32768 answer would be right if letters could repeat, since that is 8^5.",
-      "shortcut": "Fill the five places in turn and multiply the shrinking choices.",
-      "trap": "Answering 8 choose 5 = 56, which treats the codes as unordered.",
+      "explanation": "With no restriction the codes number 8 x 7 x 6 x 5 x 4 = 6720. The forbidden ones start with a vowel: 2 choices for the first letter, then 7 x 6 x 5 x 4 = 840 for the rest, which is 2 x 840 = 1680 in all. Subtracting gives 6720 - 1680 = 5040. Counting the complement is the only manageable route here; conditioning on the first letter directly takes four separate cases.",
+      "shortcut": "Count all the codes, then subtract the ones the restriction forbids.",
+      "trap": "Answering 6720, which includes the codes that begin with a vowel.",
       "tags": [
         "Permutation & Combination"
       ],
@@ -64521,17 +64530,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Probability",
       "difficulty": "Moderate",
-      "prompt": "Two fair dice, one red and one blue, are rolled together. What is the probability that the two numbers showing add to exactly 9?",
+      "prompt": "Two fair dice are rolled and a friend tells you, truthfully, that the total is either 7 or 8. Given only that, what is the probability that the two numbers showing are equal?",
       "options": [
-        "1/9",
+        "1/11",
         "1/6",
-        "5/36",
-        "1/12"
+        "2/11",
+        "1/2"
       ],
       "answer": 0,
-      "explanation": "Of the 36 equally likely ordered pairs, those totalling 9 are (3,6), (4,5), (5,4) and (6,3): 4 of them. The probability is 4/36 = 1/9. The colours matter, which is why (4,5) and (5,4) are two outcomes and not one.",
-      "shortcut": "List ordered pairs, not unordered totals.",
-      "trap": "Counting three pairs instead of four ordered outcomes.",
+      "explanation": "Restrict the sample space first. Totals of 7 or 8 arise in 6 + 5 = 11 ordered ways, not in 36. Of those 11, the only one with equal numbers is (4, 4), since 7 has no equal split. So the probability is 1/11 = 1/11.",
+      "shortcut": "A conditional question is two counts: the surviving outcomes, then the favourable ones among them.",
+      "trap": "Answering 1/6, which is the chance of a double over all 36 outcomes and ignores the information given.",
       "tags": [
         "Probability"
       ],
@@ -64583,18 +64592,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-25",
       "qtype": "mcq",
       "topic": "Arithmetic — Boats & Streams",
-      "difficulty": "Moderate",
-      "prompt": "A boat covers 12 km in an hour going downstream on a river, and 8 km in an hour coming back upstream at the same engine setting. What is the boat's own speed in still water, in kilometres an hour?",
+      "difficulty": "Easy",
+      "prompt": "A boat's own speed in still water is 13 km an hour, and the river flows at 4 km an hour. What is the boat's speed going downstream, in kilometres an hour?",
       "options": [
-        "10.5",
-        "2",
-        "20",
-        "10"
+        "9",
+        "4",
+        "13",
+        "17"
       ],
       "answer": 3,
-      "explanation": "Downstream is the boat's speed plus the current and upstream is the boat's speed minus it, so the boat's speed is the average of the two: (12 + 8)/2 = 10. The current is half their difference, (12 - 8)/2 = 2.",
-      "shortcut": "Still-water speed is the mean of the two speeds; the current is half their difference.",
-      "trap": "Answering 4 = 4, which is twice the current.",
+      "explanation": "Going downstream the current pushes the boat along, so the two speeds add: 13 + 4 = 17 km an hour. Going upstream they would subtract, giving 9.",
+      "shortcut": "Downstream adds the current; upstream subtracts it.",
+      "trap": "Subtracting and answering 9, which is the upstream speed.",
       "tags": [
         "Arithmetic — Boats & Streams"
       ],
@@ -64604,18 +64613,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-26",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
-      "prompt": "The works manager wants to know where the process is steadiest, so he asks for the month in which the largest share of the units made went on to pass inspection. Which month is it?",
+      "difficulty": "Hard",
+      "prompt": "The works manager wants a single number for how uneven the six months were. He defines the spread as the passing rate of the best month minus the passing rate of the worst month, each rate being passed units over units made. He then wants that spread expressed as a percentage of the best month's own rate, which tells him how much of the good performance the bad month gives away. What figure should he be given, to one decimal place?",
       "options": [
-        "April",
-        "February",
-        "June",
-        "January"
+        "6.8%",
+        "6.6%",
+        "90.9%",
+        "3.2%"
       ],
       "answer": 0,
-      "explanation": "Passing shares are January 1140/1200 = 0.950; February 1400/1450 = 0.966; March 1000/1100 = 0.909; April 1560/1600 = 0.975; May 1260/1350 = 0.933; June 1425/1500 = 0.950. April's 1560/1600 = 0.975 is the highest, so April is the month he wants.",
-      "shortcut": "Divide passed by made; a large count is not a large proportion.",
-      "trap": "Choosing the month with the most units passing rather than the highest share.",
+      "explanation": "The six passing rates are January 1140/1200 = 95.0%; February 1400/1450 = 96.6%; March 1000/1100 = 90.9%; April 1560/1600 = 97.5%; May 1260/1350 = 93.3%; June 1425/1500 = 95.0%. The best is April at 97.5% and the worst is March at 90.9%. The spread is 6.6 percentage points, and as a share of the best rate it is 6.6/97.5 = 6.8%.",
+      "shortcut": "A spread in percentage points and a spread as a share of a rate are different numbers; divide once more for the second.",
+      "trap": "Reporting the 6.6 percentage-point spread as though it were already the share.",
       "tags": [
         "Data Interpretation"
       ],
@@ -64679,18 +64688,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-27",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Easy",
-      "prompt": "An inspector asks for April's figures on their own. Reading across that row of the record, how many of the units made that month passed inspection?",
+      "difficulty": "Hard",
+      "prompt": "April and May are to be reviewed as one period, because the same supervisor ran both. What was the cost per unit that passed inspection across those two months taken together, rounded UP to the next whole rupee, and how does it compare with the same figure for all six months?",
       "options": [
-        "1660",
-        "1560",
-        "1640",
-        "40"
+        "43 against 42 for the half year",
+        "42 against 43 for the half year",
+        "41 against 43 for the half year",
+        "42 against 41 for the half year"
       ],
       "answer": 1,
-      "explanation": "April made 1600 units and rejected 40 of them, so 1600 - 40 = 1560 passed inspection. The rejected figure, 40, is the number that did not.",
-      "shortcut": "Subtract the rejected count from the made count.",
-      "trap": "Answering the number rejected, 40.",
+      "explanation": "April and May together made 1600 + 1350 = 2950 units at a cost of 1600 x 42 + 1350 x 36 = 115800, and the units passing were 1560 + 1260 = 2820. The cost per passed unit is 115800/2820 = 41.0638, which rounds UP to 42. For all six months the same division gives 42.9544, which rounds UP to 43, so the two months sit slightly above the half year.",
+      "shortcut": "Add the outlays and add the passed counts, then divide once; never average the two monthly figures.",
+      "trap": "Averaging the two monthly costs per unit, which gives 39 and is lower than either month's own figure for the period.",
       "tags": [
         "Data Interpretation"
       ],
@@ -64755,17 +64764,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Moderate",
-      "prompt": "The accountant needs the whole outlay for the half year in one line: the cost of production for the six months taken together, in rupees.",
+      "prompt": "The accountant argues that rejects are pure waste, and wants them valued at the month's own cost per unit made. What was the cost of the rejected units over the six months, as a percentage of the total outlay to the nearest whole per cent?",
       "options": [
-        "338,400",
-        "328,000",
-        "334,400",
-        "329,400"
+        "9%",
+        "12%",
+        "5%",
+        "4%"
       ],
       "answer": 2,
-      "explanation": "Cost is paid on units made, so multiply each month's made count by its own cost and add: 1200 x 40 + 1450 x 38 + 1100 x 45 + 1600 x 42 + 1350 x 36 + 1500 x 44 = 334400.",
-      "shortcut": "Charge what was made; rejected units were still paid for.",
-      "trap": "Charging only the passed units, which understates the outlay as 311,400.",
+      "explanation": "Each month's rejects are charged at that month's own cost: 60 x 40 + 50 x 38 + 100 x 45 + 40 x 42 + 90 x 36 + 75 x 44 = 17020. The total outlay is the sum of made x cost, 334400. The share is 17020/334400 = 0.0509, which is 5% to the nearest whole per cent.",
+      "shortcut": "Charge the rejects at their own month's rate, never the average rate.",
+      "trap": "Dividing by the passed units instead of by the whole outlay.",
       "tags": [
         "Data Interpretation"
       ],
@@ -64830,17 +64839,17 @@ window.ORBIT_CONFIG = {
       "qtype": "mcq",
       "topic": "Data Interpretation",
       "difficulty": "Hard",
-      "prompt": "The manager wants a single figure for what each usable piece actually cost across the six months. What was the cost per unit that passed inspection, rounded UP to the next whole rupee?",
+      "prompt": "Two figures are put to the board. The first is the half-year outlay divided by every unit made. The second is the same outlay divided by every unit that passed inspection. Both are rounded UP to the next whole rupee before they are quoted, and the board asks for the difference between the two quoted figures rather than between the exact ones. What is that difference, in rupees?",
       "options": [
-        "42",
-        "46",
-        "41",
-        "43"
+        "0",
+        "4",
+        "7",
+        "2"
       ],
       "answer": 3,
-      "explanation": "Total outlay is 334400 and the units that passed number 7785. Dividing, 334400/7785 = 42.9544, and the rounding rule at the head of the table carries that up to 43.",
-      "shortcut": "Divide the whole outlay by the passed units, then round up once at the end.",
-      "trap": "Rounding down to 42, which the table's rule forbids.",
+      "explanation": "Units made across the six months come to 8200 and units that passed to 7785. The outlay is 334400. Against made units it is 334400/8200 = 40.7805, which rounds UP to 41. Against passed units it is 334400/7785 = 42.9544, which rounds UP to 43. The difference is 2 rupees, and it is the whole cost of the rejects spread over the units that survived.",
+      "shortcut": "Both figures share the numerator; only the denominator changes, so compare the two divisions directly.",
+      "trap": "Reporting 0, on the assumption that the rejected units are a rounding detail.",
       "tags": [
         "Data Interpretation"
       ],
@@ -64904,18 +64913,18 @@ window.ORBIT_CONFIG = {
       "id": "ind7-mcq-30",
       "qtype": "mcq",
       "topic": "Data Interpretation",
-      "difficulty": "Moderate",
-      "prompt": "A quality review opens with the worst single month for waste, so the first figure it asks for is the month that rejected the largest number of units. Which month is it?",
+      "difficulty": "Hard",
+      "prompt": "The board sets a rule for next year: the half-year outlay divided by the units that pass inspection must be no more than 40 rupees, with the same six months, the same made counts and the same pass counts as this year. Working from this year's outlay, by how many rupees would the outlay have had to fall for the rule to be met, and how much larger is that reduction than the one a careless reading of the rule, using units made instead of units passed, would ask for?",
       "options": [
-        "March",
-        "May",
-        "June",
-        "January"
+        "23,000",
+        "21,500",
+        "25,500",
+        "6,400"
       ],
       "answer": 0,
-      "explanation": "Rejections by month are January 60, February 50, March 100, April 40, May 90, June 75. March is highest at 100, and the question asks for the count, not the rate.",
-      "shortcut": "This one is a straight read of the rejected column.",
-      "trap": "Picking by rejection rate, which is a different month.",
+      "explanation": "The rule is a ceiling on outlay divided by passed units, so the largest outlay that satisfies it is 40 x 7785 = 311400. This year's outlay is 334400, so the reduction needed is 334400 - 311400 = 23000. Note the denominator: the ceiling is per PASSED unit, not per unit made, and dividing by 8200 would give 6,400 instead.",
+      "shortcut": "Turn a cost ceiling into a maximum outlay first (ceiling x passed units), then subtract.",
+      "trap": "Using made units as the denominator and answering 6,400.",
       "tags": [
         "Data Interpretation"
       ],
@@ -64995,11 +65004,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Arithmetic — Time & Work",
       "difficulty": "Moderate",
-      "prompt": "Pipe A alone fills an empty tank in 12 hours and pipe B alone fills it in 24 hours. Both pipes are opened together on the empty tank and run until it is full. How many hours does that take?",
-      "answerText": "8",
-      "explanation": "In one hour A fills 1/12 and B fills 1/24 of the tank, so together they fill 1/12 + 1/24 = 36/288 of it. The full tank therefore takes 288/36 = 8 hours.",
-      "shortcut": "Add the rates, never the times; the time is the reciprocal of the sum.",
-      "trap": "Averaging the two times to get 18.",
+      "prompt": "Pipe A fills a tank in 12 hours and pipe B fills it in 18 hours. A drain empties the tank at half the rate of pipe B. All three are opened together on a tank that is already one third full. How many hours pass before the tank is full?",
+      "answerText": "6",
+      "explanation": "In one hour A adds 1/12 of the tank and B adds 1/18. The drain runs at half of B's rate, which is 1/36, and it is taken away: 1/12 + 1/18 - 1/36 = 1/12 + 1/18 - 1/36 = 1/9 of the tank an hour. The tank is one third full, so 2/3 of it remains, and at 1/9 an hour that takes 2/3 / 1/9 = 6 hours.",
+      "shortcut": "Add the rates with the drain negative, then divide the volume still missing by the net rate.",
+      "trap": "Using the whole tank as the volume to fill and answering 9, which ignores the third already there.",
       "tags": [
         "Arithmetic — Time & Work"
       ],
@@ -65010,11 +65019,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Arithmetic — Mixtures & Alligation",
       "difficulty": "Easy",
-      "prompt": "A can holds 40 litres of a mixture in which milk and water are in the ratio 3 : 1. How many litres of water must be added so that milk and water are then in the ratio 3 : 2?",
-      "answerText": "10",
-      "explanation": "Nine parts of the 3 : 1 mixture are 4 parts of one part, so the can holds 3 x 10 = 30 litres of milk and 10 litres of water. Adding water leaves the milk at 30 litres, and for a 3 : 2 ratio the water must be 2/3 of that, which is 20 litres. There are already 10, so 20 - 10 = 10 litres go in.",
-      "shortcut": "The unchanged component is milk; scale the other one to it.",
-      "trap": "Taking 3 : 2 of the original 40 litres and adding the difference, which ignores the milk already present.",
+      "prompt": "A can holds 40 litres in which milk and water are in the ratio 3 : 1. How many litres of milk does the can hold?",
+      "answerText": "30",
+      "explanation": "The ratio 3 : 1 makes 3 + 1 = 4 parts, and those 4 parts are 40 litres, so one part is 10 litres. Milk is three parts, so it accounts for 3 x 10 = 30 litres, and the remaining 10 litres are water.",
+      "shortcut": "Add the parts of the ratio, divide the total by that, then multiply.",
+      "trap": "Reporting one part, 10, which is the water and not the milk.",
       "tags": [
         "Arithmetic — Mixtures & Alligation"
       ],
@@ -65025,11 +65034,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Arithmetic — Interest",
       "difficulty": "Easy",
-      "prompt": "Rs 8000 is invested for two years at 10% per annum. What is the difference, in rupees, between the compound interest reckoned annually and the simple interest?",
-      "answerText": "80",
-      "explanation": "Simple interest is 8000 x 10 x 2/100 = 1600. Compound interest is 8000(1 + 10/100)^2 - 8000 = 8000 x 110^2/10000 - 8000 = 1680. The difference is 1680 - 1600 = 80. It can be had in one line as P(r/100)^2 for two years: 8000 x (10/100)^2 = 80.",
-      "shortcut": "For two years the gap is exactly P(r/100)^2.",
-      "trap": "Computing the second year's interest on the original principal.",
+      "prompt": "Rs 8000 is lent at 10% simple interest a year for 2 years. How much interest, in rupees, is earned in total?",
+      "answerText": "1600",
+      "explanation": "Simple interest does not compound, so it is principal times rate times time over 100: 8000 x 10 x 2 / 100 = 1600 rupees. The same 800 is earned each year and there are 2 years, giving 1600.",
+      "shortcut": "Simple interest is P x R x T / 100, applied to the original sum.",
+      "trap": "Compounding the second year and answering 1680.",
       "tags": [
         "Arithmetic — Interest"
       ],
@@ -65054,12 +65063,12 @@ window.ORBIT_CONFIG = {
       "id": "ind7-sa-06",
       "qtype": "sa",
       "topic": "Algebra — Quadratic Equations",
-      "difficulty": "Easy",
-      "prompt": "The two roots of x^2 - 7x + 12 = 0 are p and q. Find the value of p^2 + q^2.",
-      "answerText": "25",
-      "explanation": "By the coefficient rules p + q = 7 and pq = 12. Then p^2 + q^2 = (p + q)^2 - 2pq = 7^2 - 2 x 12 = 49 - 24 = 25. The roots are 3 and 4, and 9 + 16 agrees.",
-      "shortcut": "p^2 + q^2 = (sum)^2 - 2(product); never solve for the roots.",
-      "trap": "Squaring the product, which gives (pq)^2 rather than p^2 + q^2.",
+      "difficulty": "Moderate",
+      "prompt": "The two roots p and q of a quadratic satisfy p + q = 9 and p - q = 5, with p the larger. Find the value of p^2 + q^2 - pq.",
+      "answerText": "39",
+      "explanation": "Adding the two relations gives 2p = 14, so p = 7, and subtracting gives 2q = 4, so q = 2. Then p^2 + q^2 = 49 + 4 = 53 and pq = 14, so the answer is 53 - 14 = 39. The shortcut is that p^2 + q^2 = ((p+q)^2 + (p-q)^2)/2, which needs no individual roots.",
+      "shortcut": "Halve the sum and difference of the two relations to get the roots, or combine the relations directly.",
+      "trap": "Using p^2 + q^2 = (p+q)^2 - 2pq with pq unknown, or answering 53 and forgetting the pq term.",
       "tags": [
         "Algebra — Quadratic Equations"
       ],
@@ -65069,12 +65078,12 @@ window.ORBIT_CONFIG = {
       "id": "ind7-sa-07",
       "qtype": "sa",
       "topic": "Algebra — Logarithms",
-      "difficulty": "Easy",
-      "prompt": "If log x to the base 3 plus log x to the base 9 equals 3, where x is a positive real number, find x.",
-      "answerText": "9",
-      "explanation": "Change the second term to base 3: log_(base^2) x = (1/2) log_3 x. The equation becomes (3/2) log_3 x = 3, so log_3 x = 3 x 2/3 = 2 and x = 3^2 = 9. Substituting: log_3 9 = 2 and log_9 9 = 1, and 2 + 1 = 3.",
-      "shortcut": "Convert every log to the smallest base before combining.",
-      "trap": "Solving log_3 x = 3 and answering 27.",
+      "difficulty": "Moderate",
+      "prompt": "A positive number x satisfies log base 9 of x, plus one half of log base 3 of x, plus 1, equals 6. Find x.",
+      "answerText": "243",
+      "explanation": "Put both logarithms over base 3. Since 9 = 3^2, log base 9 of x is (1/2) log base 3 of x, so the equation reads (1/2)L + (1/2)L + 1 = 6, where L is log base 3 of x. That gives L = 5, so x = 3^5 = 243. Check: log base 9 of 243 is 5/2 = 2.5, one half of log base 3 of 243 is 5/2 = 2.5, and 2.5 + 2.5 + 1 = 6.",
+      "shortcut": "Convert every logarithm to the smallest base; the two halves then add to a whole one.",
+      "trap": "Reading the equation as (3/2)L = 6 and answering 3^4 = 81.",
       "tags": [
         "Algebra — Logarithms"
       ],
@@ -65084,12 +65093,12 @@ window.ORBIT_CONFIG = {
       "id": "ind7-sa-08",
       "qtype": "sa",
       "topic": "Algebra — Matrices",
-      "difficulty": "Moderate",
-      "prompt": "Let A be the 2 x 2 matrix whose rows are (5, 2) and (7, 3). What is the trace of A squared?",
-      "answerText": "62",
-      "explanation": "Square it. The top-left entry of A^2 is 5x5 + 2x7 = 39, and the bottom-right is 7x2 + 3x3 = 23. The trace is their sum, 39 + 23 = 62. The shortcut agrees: tr(A^2) = (tr A)^2 - 2 det A = 8^2 - 2 x (1) = 64 - 2 = 62.",
-      "shortcut": "tr(A^2) = (tr A)^2 - 2 det A.",
-      "trap": "Squaring the trace, 8^2 = 64, which is tr(A)^2 and not tr(A^2).",
+      "difficulty": "Hard",
+      "prompt": "A is the 2 x 2 matrix whose rows are (5, 2) and (7, 3); B is the matrix whose rows are (4, 1) and (6, 2). For each matrix form the trace of its square, then add twice its determinant. By how much does the figure for A exceed the figure for B?",
+      "answerText": "28",
+      "explanation": "Squaring A: the top-left entry of A^2 is 5x5 + 2x7 = 39, and the bottom-right is 7x2 + 3x3 = 23, so the trace of A^2 is 62. The determinant of A is 5x3 - 2x7 = 15 - 14 = 1, so A's figure is 62 + 2 = 64. For B the top-left entry of B^2 is 22 and the bottom-right is 10, giving a trace of 32; the determinant is 4x2 - 1x6 = 2, so B's figure is 32 + 4 = 36. The difference is 64 - 36 = 28.",
+      "shortcut": "The trace of A^2 is the sum of the two diagonal entries of A^2, each a sum of two products; the determinant is the cross difference.",
+      "trap": "Using tr(A)^2 = (trace of A)^2 = 8^2 = 64, which is not the trace of A^2 because it silently adds 2det(A).",
       "tags": [
         "Algebra — Matrices"
       ],
@@ -65100,11 +65109,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Geometry — Polygons",
       "difficulty": "Easy",
-      "prompt": "A regular hexagon is drawn inside a circle of radius 5 cm, with all six vertices on the circle. Taking root 3 as 1.732 and giving your answer to the nearest whole square centimetre, what is the area of the hexagon?",
-      "answerText": "65",
-      "explanation": "A regular hexagon on a circle of radius R is six equilateral triangles of side R, so its area is 6 x (root 3 / 4) x R^2 = (3 root 3 / 2) R^2. With R = 5 that is (3 x 1.732 / 2) x 25 = 1299/20 = 65 to the nearest whole number.",
-      "shortcut": "Six equilateral triangles of side R; no trigonometry needed.",
-      "trap": "Using the circle's area, 79, which is larger than the inscribed hexagon.",
+      "prompt": "A regular polygon has 9 sides. What is the size of each interior angle, in degrees?",
+      "answerText": "140",
+      "explanation": "The interior angles of any polygon with n sides add to (n - 2) x 180, so here they add to 7 x 180 = 1260 degrees. A regular polygon divides that equally, so each angle is 1260 / 9 = 140 degrees.",
+      "shortcut": "Interior angles sum to (n - 2) x 180; divide by n when regular.",
+      "trap": "Using the exterior angle, 40 degrees, which is the turn at each corner rather than the interior angle.",
       "tags": [
         "Geometry — Polygons"
       ],
@@ -65115,11 +65124,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Number System — Divisors",
       "difficulty": "Easy",
-      "prompt": "How many of the divisors of 3240 are perfect squares?",
-      "answerText": "6",
-      "explanation": "Write 3240 in prime powers: 3240 = 2^3 x 3^4 x 5^1. A divisor is a perfect square exactly when every exponent in it is even, so the exponent of 2 may be 0 or 2 (two choices), the exponent of 3 may be 0, 2 or 4 (three choices), and the exponent of 5 must be 0 (one choice). That gives 2 x 3 x 1 = 6: they are 1, 4, 9, 36, 81, 324.",
-      "shortcut": "For N = prod p^a, the square divisors number prod (floor(a/2) + 1).",
-      "trap": "Counting all divisors, which is (3+1)(4+1)(1+1) = 40.",
+      "prompt": "A number is written in prime powers as 2^4 x 3^3 x 5^2. How many of its divisors are perfect squares?",
+      "answerText": "12",
+      "explanation": "A divisor is a perfect square exactly when every exponent in it is even. The exponent of 2 may be 0, 2 or 4 (three choices), the exponent of 3 may be 0 or 2 (two), and the exponent of 5 may be 0 or 2 (two). So there are 3 x 2 x 2 = 12 square divisors: 1, 4, 9, 16, 25, 36, 100, 144, 225, 400, 900, 3600.",
+      "shortcut": "Halve each exponent and add one; multiply the three counts.",
+      "trap": "Counting divisors with all exponents from 0 to the maximum, which gives 5 x 4 x 3 = 60 and includes the non-squares.",
       "tags": [
         "Number System — Divisors"
       ],
@@ -65144,12 +65153,12 @@ window.ORBIT_CONFIG = {
       "id": "ind7-sa-12",
       "qtype": "sa",
       "topic": "Set Theory — Sets & Counting",
-      "difficulty": "Hard",
-      "prompt": "In a class every student studies at least one of French or German. Three-quarters of the class study French and two-thirds study German. What fraction of the class, as a fraction in its lowest terms, studies both? Give the numerator plus the denominator.",
-      "answerText": "17",
-      "explanation": "Write the class as 1. With |F| = 3/4 and |G| = 2/3 and |F or G| = 1, inclusion-exclusion gives |F and G| = 3/4 + 2/3 - 1. Over twelfths that is 9/12 + 8/12 - 12/12 = 5/12. The fraction is in its lowest terms, so the numerator plus the denominator is 5 + 12 = 17.",
-      "shortcut": "AuB = A + B - AnB, with the union equal to the whole class.",
-      "trap": "Adding 3/4 and 2/3 and reporting 17/12, which exceeds the class.",
+      "difficulty": "Easy",
+      "prompt": "In a class of 60 students, 32 study French, 27 study German, and 11 study both. How many study neither language?",
+      "answerText": "12",
+      "explanation": "Students who study at least one language number 32 + 27 - 11 = 48, because the 11 who study both have been counted twice and must be taken out once. The rest of the class, 60 - 48 = 12, study neither.",
+      "shortcut": "Add the two sets, subtract the overlap, then subtract from the total.",
+      "trap": "Answering 1, which leaves the overlap counted twice and gives 1.",
       "tags": [
         "Set Theory — Sets & Counting"
       ],
@@ -65175,11 +65184,11 @@ window.ORBIT_CONFIG = {
       "qtype": "sa",
       "topic": "Logical Reasoning — Tournament",
       "difficulty": "Hard",
-      "prompt": "In a league of 6 teams every team plays every other team exactly once, and no match is drawn. How many matches are played in all?",
-      "answerText": "15",
-      "explanation": "Each of the 6 teams plays 5 others, which counts every match twice -- once from each end. So the number of matches is 6 x 5 / 2 = 15.",
-      "shortcut": "n(n-1)/2 for a single round robin; halve because each match has two ends.",
-      "trap": "Answering 30, which counts every match twice.",
+      "prompt": "A league has 5 teams in one division and 4 in another. Every team plays every other team in its own division once, and exactly 3 further matches are played between teams in different divisions. A win is worth 3 points and a draw 1 point to each side, and every scheduled match was played. The points awarded across the whole league summed to 51. How many matches were drawn?",
+      "answerText": "6",
+      "explanation": "Within a division of n teams the matches number n(n-1)/2, so the 5-team division contributes 10 and the 4-team division 6, which is 16. Adding the 3 cross-division matches gives 19 matches in all. If every one had been won outright the league would have awarded 19 x 3 = 57 points. A drawn match awards 2 points instead of 3, so it costs 1 against that baseline. The shortfall is 57 - 51 = 6, so there were 6 drawn matches. Check: 13 wins and 6 draws give 13 x 3 + 6 x 2 = 51.",
+      "shortcut": "Build the match count in pieces first; a draw costs one point against the all-wins baseline, so the shortfall is the number of draws.",
+      "trap": "Treating all 9 teams as one division and counting 36 matches, which ignores the two-division structure.",
       "tags": [
         "Logical Reasoning — Tournament"
       ],
@@ -65189,12 +65198,12 @@ window.ORBIT_CONFIG = {
       "id": "ind7-sa-15",
       "qtype": "sa",
       "topic": "Sequences & Series",
-      "difficulty": "Moderate",
+      "difficulty": "Easy",
       "prompt": "A sequence begins 3, 8, 15, 24, 35 and continues by the same rule, in which the gap between consecutive terms grows by 2 each time. What is the eighth term?",
       "answerText": "80",
       "explanation": "The gaps are 5, 7, 9, 11, and each gap is 2 more than the one before, so the gaps after these are 13, 15 and 17. Continuing the terms: 3, 8, 15, 24, 35, 48, 63, 80. The eighth term is 80. In closed form the nth term is n^2 + 2n, and 8^2 + 2 x 8 = 80.",
-      "shortcut": "Second differences constant at 2 means an n^2 rule.",
-      "trap": "Adding a constant 2 to each term instead of to each gap.",
+      "shortcut": "Second differences constant at 2 means an n^2 rule, here n^2 + 2n.",
+      "trap": "Adding 2 to each term instead of to each gap, which gives 37 instead of 80.",
       "tags": [
         "Sequences & Series"
       ],
@@ -126256,7 +126265,7 @@ window.ORBIT_CONFIG = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, set theory 3, algebra 2, number system 2, permutations 2, matrices 1 and geometry 1. Graded 7 Easy, 4 Moderate and 4 Hard.",
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, set theory 3, algebra 2, number system 2, permutations 2, matrices 1 and geometry 1. Graded 6 Easy, 5 Moderate and 4 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (percentages 3, permutations 3, sequences 3, coordinate geometry 2, logarithms 2, number system 2, arithmetic 2, probability 2, set theory 1, inequalities 1, geometry 1, functions 1, statistics 1 and games & tournaments 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
@@ -126408,7 +126417,7 @@ window.ORBIT_CONFIG = {
       "sourceIds": [],
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
-        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, logical reasoning 3, algebra 3, number system 3, geometry 1 and probability 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 9 Easy, 4 Moderate and 2 Hard.",
+        "qa-sa": "15 short answers across the paper's topics, arithmetic 4, logical reasoning 3, algebra 3, number system 3, geometry 1 and probability 1. The last 3 share a single floor grid, so a wrong reading costs all 3. Graded 8 Easy, 5 Moderate and 2 Hard.",
         "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (permutations 3, percentages 3, sequences 3, arithmetic 2, logarithms 2, coordinate geometry 2, probability 2, number system 2, games & tournaments 1, statistics 1, inequalities 1, set theory 1, functions 1 and geometry 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
@@ -126561,7 +126570,7 @@ window.ORBIT_CONFIG = {
       "difficulty": "Exam standard · calibrated to the 2026 Indore paper",
       "blueprint": {
         "qa-sa": "15 short answers across the paper's topics, arithmetic 5, algebra 3, geometry 1, number system 1, statistics 1, set theory 1, probability 1, logical reasoning 1 and sequences 1. The closing question is a single floor grid, so a wrong reading costs the whole item. Graded 6 Easy, 7 Moderate and 2 Hard.",
-        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, arithmetic 5, geometry 3, number system 3, permutation & combination 2, probability 2, set theory 1 and statistics 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
+        "qa-mcq": "30 MCQs: 25 standalone questions spread across the syllabus (algebra 8, arithmetic 5, number system 3, geometry 2, permutation & combination 2, probability 2, sequences 1, set theory 1 and statistics 1), then the five-question caselet. The standalone set is the harder of the two parts and the caselet the easier, as in the real paper.",
         "varc": "12 reading questions in two passages of six, 6 conversation-analysis questions on one transcript, 7 sentence completions, 3 phrasal verbs, 3 idioms, 5 error-correction items, 5 typed paragraph jumbles and 4 paragraph completions."
       }
     },

@@ -80,55 +80,79 @@ def check(data):
     # ---- short answers ------------------------------------------------- #
     # 1 successive percentages: 1600 x 1.25 x 0.85
     want("ind7-sa-01", 1600 * 1.25 * 0.80, "1600 x 1.25 x 0.80")
-    # 2 parallel pipes: 1/(1/12 + 1/24)
-    want("ind7-sa-02", 1 / (1 / 12 + 1 / 24), "reciprocal of summed rates")
-    # 3 mixture: milk fixed, water must be 2/3 of it
-    milk = Fraction(3, 4) * 40
-    want("ind7-sa-03", milk * Fraction(2, 3) - Fraction(1, 4) * 40,
-         "target water minus water present")
-    # 4 CI minus SI for two years at 10% on 8000
-    ci = 8000 * (1.1 ** 2) - 8000
-    want("ind7-sa-04", round(ci - (8000 * 0.10 * 2)), "CI - SI")
+    # 2 two fillers and a drain, starting one third full
+    net = 1 / 12 + 1 / 18 - 1 / 36
+    want("ind7-sa-02", round((2 / 3) / net),
+         "two thirds over the net rate of the three pipes")
+    # 3 milk share of 40 litres in the ratio 3 : 1 -> 3 of 4 parts
+    want("ind7-sa-03", 40 * 3 // (3 + 1), "total x milk's share of the parts")
+    # 4 simple interest, P x R x T / 100
+    want("ind7-sa-04", 8000 * 10 * 2 // 100, "P x R x T / 100")
     # 5 catch-up: gap over relative speed
     want("ind7-sa-05", 200 / (8 - 6), "gap / (v1 - v2)")
-    # 6 roots of x^2-7x+12: sum 7 product 12, squares = 49 - 24
-    want("ind7-sa-06", 7 ** 2 - 2 * 12, "S^2 - 2P")
-    # 7 log_3 x + log_9 x = 3: solve numerically
-    lo, hi = 0.001, 1000.0
-    for _ in range(200):
+    # 6 p + q = 9, p - q = 5: recover the roots, then p^2 + q^2 - pq
+    p6, q6 = (9 + 5) // 2, (9 - 5) // 2
+    want("ind7-sa-06", p6 ** 2 + q6 ** 2 - p6 * q6,
+         "roots from half the sum and difference, then the expression")
+    # 7 log_9 x + (1/2) log_3 x + 1 = 6. Bisection on the printed left side,
+    # which shares no algebra with the builder's base change.
+    lo, hi = 0.001, 1e6
+    for _ in range(300):
         mid = (lo + hi) / 2
-        if math.log(mid, 3) + math.log(mid, 9) < 3:
+        if math.log(mid, 9) + 0.5 * math.log(mid, 3) + 1 < 6:
             lo = mid
         else:
             hi = mid
     want("ind7-sa-07", round((lo + hi) / 2), "bisection on the log equation")
-    # 8 tr(A^2) with A = [[5,2],[7,3]]
-    a11 = 5 * 5 + 2 * 7
-    a22 = 7 * 2 + 3 * 3
-    want("ind7-sa-08", a11 + a22, "diagonal of A@A")
-    # 9 inscribed hexagon, R=5, root3=1.732, nearest whole
-    want("ind7-sa-09", round(6 * (1.732 / 4) * 25), "6 equilateral triangles")
-    # 10 square divisors of 3240, by enumeration
-    n = 3240
+    # 8 (tr A^2 + 2 det A) - (tr B^2 + 2 det B) for the two printed matrices,
+    # formed by multiplying the matrices out rather than by a trace identity.
+    def mat_mul(x, y):
+        return [[sum(x[i][k] * y[k][j] for k in range(2)) for j in range(2)]
+                for i in range(2)]
+    def det(x):
+        return x[0][0] * x[1][1] - x[0][1] * x[1][0]
+    MA, MB = [[5, 2], [7, 3]], [[4, 1], [6, 2]]
+    SA, SB = mat_mul(MA, MA), mat_mul(MB, MB)
+    figA = SA[0][0] + SA[1][1] + 2 * det(MA)
+    figB = SB[0][0] + SB[1][1] + 2 * det(MB)
+    want("ind7-sa-08", figA - figB, "multiplied both matrices out, then subtracted")
+    # 9 interior angle of a regular 9-gon
+    want("ind7-sa-09", (9 - 2) * 180 // 9, "(n-2) x 180 / n")
+    # 10 square divisors of 2^4 x 3^3 x 5^2, by an enumeration that builds the
+    # divisor set rather than halving exponents
+    n = 2 ** 4 * 3 ** 3 * 5 ** 2
     want("ind7-sa-10",
-         len([d for d in range(1, n + 1) if n % d == 0 and round(d ** 0.5) ** 2 == d]),
+         len([d for d in range(1, n + 1) if n % d == 0 and math.isqrt(d) ** 2 == d]),
          "brute-force divisor scan")
     # 11 mean minus median of the seven printed values
     vals = [11, 12, 13, 14, 15, 19, 21]
     want("ind7-sa-11", sum(vals) / len(vals) - sorted(vals)[len(vals) // 2],
          "mean - median")
-    # 12 inclusion-exclusion with the union equal to the whole
-    both = Fraction(3, 4) + Fraction(2, 3) - 1
-    want("ind7-sa-12", both.numerator + both.denominator, "num + den of both")
+    # 12 neither language: total minus the union
+    want("ind7-sa-12", 60 - (32 + 27 - 11), "total - (F + G - both)")
     # 13 red or picture, brute force over a real deck
     deck = [(s, r) for s in ("H", "D", "C", "S")
             for r in list(range(2, 11)) + ["J", "Q", "K", "A"]]
     fav = [c for c in deck if c[0] in "HD" or c[1] in ("J", "Q", "K")]
     pr = Fraction(len(fav), len(deck))
     want("ind7-sa-13", pr.numerator + pr.denominator, "enumerated deck")
-    # 14 round robin, six teams
-    want("ind7-sa-14", len(list({(i, j) for i in range(6) for j in range(6) if i < j})),
-         "enumerated fixtures")
+    # 14 two-division tournament: build the fixtures as a set of pairs, then
+    # spend the points total against the all-wins baseline
+    fixtures = set()
+    for div in (range(5), range(5, 9)):
+        for i in div:
+            for j in div:
+                if i < j:
+                    fixtures.add((i, j))
+    for i in range(5):
+        for j in range(5, 9):
+            fixtures.add((i, j))
+    cross_kept = sorted(fixtures)[:]
+    # only three cross-division matches were played; take the first three
+    cross = [fx for fx in cross_kept if fx[0] < 5 <= fx[1]][:3]
+    played = [fx for fx in cross_kept if not (fx[0] < 5 <= fx[1])] + cross
+    want("ind7-sa-14", (len(played) * 3 - 51) // (3 - 2),
+         "built the fixtures, then spent the points against the baseline")
     # 15 sequence n^2 + 2n, eighth term
     want("ind7-sa-15", 8 ** 2 + 2 * 8, "closed form at n=8")
 
@@ -143,9 +167,12 @@ def check(data):
          "shortfall over takings")
     # 4 mean of 1..20
     want("ind7-mcq-04", Fraction(sum(range(1, 21)), 20), "sum / 20")
-    # 5 x + 1/x = 4, so x^2 + 1/x^2
+    # 5 x + 1/x = 4: solve for x, then form both powers and combine them
     x = (4 + math.sqrt(16 - 4)) / 2
-    want("ind7-mcq-05", round(x ** 2 + 1 / x ** 2), "solved for x, then squared")
+    sq5 = x ** 2 + 1 / x ** 2
+    cu5 = x ** 3 + 1 / x ** 3
+    want("ind7-mcq-05", f"{round(cu5 - sq5)} and {round(cu5 + sq5)}",
+         "solved for x, then formed both powers")
     # 6 telescoping to 1 - 1/10
     want("ind7-mcq-06",
          str(sum(Fraction(1, k * (k + 1)) for k in range(1, 10))),
@@ -153,16 +180,20 @@ def check(data):
     # 7 2^(x+1) 4^x = 128, by integer scan
     want("ind7-mcq-07", next(v for v in range(20) if 2 ** (v + 1) * 4 ** v == 128),
          "integer scan")
-    # 8 f(2) - f(1) for t^2 - 5t + 6
+    # 8 f(f(2)) - f(3) for t^2 - 5t + 6: composition, then a difference
     f = lambda t: t * t - 5 * t + 6
-    want("ind7-mcq-08", f(2) - f(1), "direct evaluation")
-    # 9 a + b = 10, ab = 21, so a^3 + b^3
-    d = math.isqrt(10 ** 2 - 4 * 21)
-    pa, pb = (10 + d) // 2, (10 - d) // 2
-    want("ind7-mcq-09", pa ** 3 + pb ** 3, "recovered the pair and cubed")
-    # 10 x/3 + x/6 = 9
-    want("ind7-mcq-10", 9 / (Fraction(1, 3) + Fraction(1, 6)),
-         "solved the fraction equation")
+    want("ind7-mcq-08", f(f(2)) - f(3), "composition, then a difference")
+    # 9 a + b = 10 and a^3 + b^3 = 370; solve for ab without finding a and b
+    want("ind7-mcq-09", (10 ** 3 - 370) // (3 * 10),
+         "(sum)^3 minus the given cube-sum, over 3 x sum")
+    # 10 two-digit number: digits differ by 3, number is four times digit sum.
+    # Scanned over the 90 candidates rather than solved, which shares nothing
+    # with the builder's algebra.
+    want("ind7-mcq-10",
+         next(n for n in range(10, 100)
+              if abs(n // 10 - n % 10) == 3
+              and n == 4 * (n // 10 + n % 10)),
+         "scanned the two-digit numbers against both stated conditions")
     # 11 chained ratios 3:4 and 8:9 give a:c
     want("ind7-mcq-11", "2 : 3", "3/4 x 8/9 = 2/3")
     # 12 sum of three logs
@@ -179,8 +210,8 @@ def check(data):
     want("ind7-mcq-14",
          round(math.sqrt(sp * (sp - 13) * (sp - 14) * (sp - 15)) / sp),
          "Heron's area / semiperimeter")
-    # 15 circumdiameter of a 12 x 5 rectangle
-    want("ind7-mcq-15", round(math.hypot(12, 5)), "hypot")
+    # 15 twelfth term of the AP starting at 7 with gap 6: a + (n-1)d
+    want("ind7-mcq-15", 7 + (12 - 1) * 6, "a + (n-1)d")
     # 16 exponent of 5 in 100!
     cnt, k = 0, 5
     while k <= 100:
@@ -189,13 +220,16 @@ def check(data):
     want("ind7-mcq-16", cnt, "sum of floors")
     # 17 last two digits of 7^2023
     want("ind7-mcq-17", f"{pow(7, 2023, 100):02d}", "pow(7,2023,100)")
-    # 18 HCF + LCM of 12 and 18
-    want("ind7-mcq-18", math.gcd(12, 18) + 12 * 18 // math.gcd(12, 18),
-         "gcd + lcm")
-    # 19 permutations of five from eight, enumerated
+    # 18 HCF 6, LCM 180, one number 36: the other is hcf*lcm / 36, then check
+    other = 6 * 180 // 36
+    assert math.gcd(36, other) == 6 and 36 * other // math.gcd(36, other) == 180
+    want("ind7-mcq-18", other, "hcf x lcm / known number, then checked")
+    # 19 five-letter codes from eight letters, first letter not a vowel.
+    # Two of the eight are vowels, so A and B stand for them.
     from itertools import combinations, permutations
-    want("ind7-mcq-19", len(list(permutations("ABCDEFGH", 5))),
-         "itertools.permutations")
+    want("ind7-mcq-19",
+         len([pmt for pmt in permutations("ABCDEFGH", 5) if pmt[0] not in "AB"]),
+         "enumerated every code and dropped the vowel-first ones")
     # 20 committees with at least one woman, brute force
     people = ["m1", "m2", "m3", "m4", "w1", "w2", "w3"]
     want("ind7-mcq-20",
@@ -204,10 +238,11 @@ def check(data):
          "enumerated committees")
     # 21 neither pet, from the printed totals
     want("ind7-mcq-21", 40 - (20 + 15 - 7), "total - union")
-    # 22 sum of 9, enumerated ordered pairs
+    # 22 given the total is 7 or 8, probability the two dice are equal
+    given = [(a, b) for a in range(1, 7) for b in range(1, 7) if a + b in (7, 8)]
     want("ind7-mcq-22",
-         str(Fraction(len([(a, b) for a in range(1, 7) for b in range(1, 7)
-                          if a + b == 9]), 36)), "enumerated pairs")
+         str(Fraction(len([p for p in given if p[0] == p[1]]), len(given))),
+         "enumerated the conditioned sample space")
     # 23 two reds without replacement, enumerated
     balls = ["R"] * 5 + ["B"] * 3
     draws = [(a, b) for i, a in enumerate(balls) for j, b in enumerate(balls)
@@ -217,8 +252,8 @@ def check(data):
          "enumerated draws")
     # 24 sd unchanged by a shift
     want("ind7-mcq-24", 6, "shift-invariance of the spread")
-    # 25 still-water speed is the mean of the two
-    want("ind7-mcq-25", (12 + 8) / 2, "mean of the two speeds")
+    # 25 downstream speed is still-water speed plus the current
+    want("ind7-mcq-25", 13 + 4, "added the current to the still-water speed")
 
     # ---- the caselet, re-derived from the table as printed ---------- #
     tail = [bank[q] for q in data["papers"] and
@@ -250,6 +285,47 @@ def check(data):
         bad.append("caselet: no data-table exhibit on the last five MCQ items, "
                    "so the table is not on the page")
         return checked, bad
+
+    passed = {m: made - rej for m, (made, rej, c) in rows.items()}
+    shares = {m: Fraction(passed[m], rows[m][0]) for m in rows}
+
+    def opt(qid):
+        it = bank[qid]
+        return it["options"][it["answer"]]
+
+    outlay = sum(made * c for made, rej, c in rows.values())
+    total_pass = sum(passed.values())
+    best = max(rows, key=lambda m: shares[m])
+    worst = min(rows, key=lambda m: shares[m])
+    gap = shares[best] - shares[worst]
+    rel = gap / shares[best]
+    # 26: the spread as a share of the best month's own passing rate
+    want("ind7-mcq-26", f"{float(rel) * 100:.1f}%",
+         "spread over the best month's rate")
+    # 27: April and May combined, cost per passed unit, against the half year
+    two = [m for m in ("April", "May") if m in rows]
+    two_out = sum(rows[m][0] * rows[m][2] for m in two)
+    two_pass = sum(passed[m] for m in two)
+    # The option states both figures as a comparison, so re-derive both.
+    want("ind7-mcq-27",
+         f"{-(-two_out // two_pass)} against {-(-outlay // total_pass)} "
+         f"for the half year",
+         "combined two months against the half year, both rounded up")
+    # 28: rejected units valued at each month's own rate, as a share of outlay
+    rejects = sum(rej * c for made, rej, c in rows.values())
+    want("ind7-mcq-28", f"{round(rejects / outlay * 100)}%",
+         "reject cost over outlay")
+    # 29: cost per made unit against cost per passed unit
+    made_all = sum(rows[m][0] for m in rows)
+    want("ind7-mcq-29",
+         str(-(-outlay // total_pass) - -(-outlay // made_all)),
+         "cost per passed minus cost per made, both rounded up")
+    # 30: the outlay cut needed to bring cost per passed down to a ceiling
+    ceiling = 40
+    want("ind7-mcq-30", f"{outlay - ceiling * total_pass:,}",
+         "outlay minus the ceiling times the passed units")
+
+    return checked, bad
 
     passed = {m: made - rej for m, (made, rej, c) in rows.items()}
     shares = {m: passed[m] / rows[m][0] for m in rows}
