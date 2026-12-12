@@ -95,6 +95,21 @@ PAPERS[7] = {
     ),
 }
 
+PAPERS[8] = {
+    "id": "indore-exam-10",
+    "title": "IPMAT Indore Pattern \u2014 Exam Mock 08",
+    "subtitle": (
+        "The sixth paper, authored against the type survey of the 2019 to 2026 "
+        "papers rather than dealt from the shared stock: six one-step short "
+        "answers beside nine that carry a second condition, a logarithm block "
+        "with a nested equation and a digits-from-a-logarithm item, a "
+        "five-question nutrition caselet that asks for shares and shortfalls, "
+        "and a verbal section with 12 reading, a six-question conversation, 7 "
+        "sentence completions, 6 word items, 5 error corrections, 4 completions "
+        "and 5 typed jumbles."
+    ),
+}
+
 # Papers 01 and 02 are retired. Every one of the five mocks has to print its own
 # questions — a candidate who sits two of them must not meet the same item
 # twice — and there are only three complete verbal sets (A, B, C) written. The
@@ -277,6 +292,16 @@ def build_items(paper: int, avoid=None):
     if paper == 7:
         import mock07_qa
         qa = mock07_qa.short_answers() + mock07_qa.multiple_choice()
+    elif paper == 8:
+        # Authored for the same reason as paper 7: the stock cannot fill another
+        # paper without reprinting the first five, which is what the clone gate
+        # measures. See mock08_qa.py for the type survey it was written against.
+        import mock08_qa
+        qa = mock08_qa.short_answers() + mock08_qa.multiple_choice()
+        # The difficulty label is derived from `rigor()`, the same measure every
+        # gate reads, so a label can never disagree with the item it describes.
+        # Three of Mock 07's items were labelled Hard at a measured rigor of 3.
+        qa = mock08_qa._relabel(qa)
     else:
         qa = qa_engine.build_qa(paper, avoid=avoid)
     varc = varc_engine.build_varc(paper)
@@ -492,6 +517,52 @@ def _varc_note(varc):
     return "Verbal Ability follows the 2026 block split: " + _join(parts) + "."
 
 
+def _harder_half_text(standalone, caselet):
+    """Say which half of the MCQ section actually carries the harder items.
+
+    This used to be typed -- "the standalone set is the harder of the two parts
+    and the caselet the easier, as in the real paper" -- which was true of the
+    papers that sentence was written about and false here, where all five
+    caselet items measure at or above the hard line while only part of the
+    standalone set does. The comparison is now the items' own.
+    """
+    def hard(items):
+        return sum(1 for i in items if i.get("difficulty") == "Hard")
+
+    h_alone, h_case = hard(standalone), hard(caselet)
+    n_alone, n_case = len(standalone), len(caselet)
+    if h_case * n_alone > h_alone * n_case:
+        return (f"The caselet is the harder of the two parts here "
+                f"({h_case}/{n_case} hard against {h_alone}/{n_alone} among the "
+                f"standalone questions), which is the reverse of the real paper "
+                f"and is stated rather than glossed over.")
+    return (f"The standalone set is the harder of the two parts "
+            f"({h_alone}/{n_alone} hard against {h_case}/{n_case} in the "
+            f"caselet), as in the real paper.")
+
+
+def _caselet_note(items):
+    """Describe the caselet from the items, not from a remembered paper.
+
+    Only the counts and the rounding rule are stated, because the subject of
+    the table changes with each authored paper -- Mock 08 audits a food table
+    where the note previously written here described a different caselet's
+    rates and rejects. What is constant is the form: one shared passage, five
+    questions, and a stated rounding rule, all of which are read off `items`.
+    """
+    n = len(items)
+    hard = sum(1 for i in items if i.get("difficulty") == "Hard")
+    easy = sum(1 for i in items if i.get("difficulty") == "Easy")
+    spread = (f"{hard} of the {n} carry the Hard label"
+              if hard else f"none of the {n} carries the Hard label")
+    if easy:
+        spread += f" and {easy} the Easy label"
+    return (f"The last {n} MCQs of the section are one caselet on a single "
+            f"printed table, with a stated rounding rule for whole servings and "
+            f"whole percentages. None is a read-off: {spread}. The labels here "
+            f"are read off the items, not typed.")
+
+
 def build_record(paper: int, items):
     spec = PAPERS[paper]
     secs = []
@@ -528,14 +599,13 @@ def build_record(paper: int, items):
             "The short-answer section is the easiest of the three in the real "
             "paper, and it is graded a notch above that here rather than below "
             "it, so it carries more hard items than the real section would.",
-            "The five data-interpretation questions are the last five of the MCQ "
-            "section, on one table with a stated rounding rule. They are not "
-            "read-offs: each asks for a derived figure -- a gap of rates as a "
-            "share of the best one, two months combined against the half year, "
-            "rejects valued at each month's own rate -- and four of the five "
-            "carry the Hard label. This note used to call them 'deliberately "
-            "easier than the standalone questions', which contradicted both the "
-            "labels and the items; the numbers in it are now the items'.",
+            # This note was typed, and it drifted the same way the blueprint
+            # did: it described the arithmetic of a *previous* paper's caselet
+            # (gaps of rates, rejects valued at each month's rate) while this
+            # paper's caselet asks about a food table, and it named a hard-item
+            # count of four that this paper carries five of. The counts are now
+            # read off the items, and the description is only of their form.
+            _caselet_note(mcq[25:]),
             # This note was typed, and it was wrong in every one of the five
             # papers: it said "reading comprehension 18 (three passages of six)"
             # and "paragraph completion 5" while every paper prints 12 reading
@@ -560,8 +630,7 @@ def build_record(paper: int, items):
             "qa-mcq": (
                 f"30 MCQs: 25 standalone questions spread across the syllabus "
                 f"({_split_text(mcq[:25])}), then the five-question caselet. "
-                f"The standalone set is the harder of the two parts and the "
-                f"caselet the easier, as in the real paper."),
+                f"{_harder_half_text(mcq[:25], mcq[25:])}"),
             "varc": (
                 f"{_varc_text(varc)}."),
         },
@@ -606,7 +675,10 @@ def main() -> int:
     accepted_prompts = set()
     replace = args.replace
     wanted = [args.paper] if args.paper else sorted(PAPERS)
-    if not replace and args.paper:
+    # A paper that is not in the bank yet is an addition, not a rebuild, so it
+    # is the one case where --paper alone is correct. The guard exists to stop a
+    # rebuild silently reprinting an existing paper.
+    if args.paper and not replace and PAPERS[args.paper]["id"] in have_ids:
         raise SystemExit("--paper without --replace would collide with the "
                          "bank; pass both to rebuild one paper")
     # When --replace rebuilds several papers in one run, each of them is
