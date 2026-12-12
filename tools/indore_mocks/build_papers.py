@@ -529,8 +529,13 @@ def build_record(paper: int, items):
             "paper, and it is graded a notch above that here rather than below "
             "it, so it carries more hard items than the real section would.",
             "The five data-interpretation questions are the last five of the MCQ "
-            "section: table read-offs with one stated rounding rule, exactly as "
-            "in 2026, and deliberately easier than the standalone questions.",
+            "section, on one table with a stated rounding rule. They are not "
+            "read-offs: each asks for a derived figure -- a gap of rates as a "
+            "share of the best one, two months combined against the half year, "
+            "rejects valued at each month's own rate -- and four of the five "
+            "carry the Hard label. This note used to call them 'deliberately "
+            "easier than the standalone questions', which contradicted both the "
+            "labels and the items; the numbers in it are now the items'.",
             # This note was typed, and it was wrong in every one of the five
             # papers: it said "reading comprehension 18 (three passages of six)"
             # and "paragraph completion 5" while every paper prints 12 reading
