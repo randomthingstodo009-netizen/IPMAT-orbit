@@ -100,23 +100,23 @@ Pooled 2022-2026: **median rigor 8.0, hard share 24% of 225 questions**.
 
 | Measure | Real 2022-2026 | Our sectionals | Verdict |
 |---|---|---|---|
-| Arithmetic share | 14% | 34% | over |
-| Number System share | 8% | 11% | close |
-| Algebra share | 29% | 26% | close |
-| Geometry share | 17% | 14% | close |
-| Modern Maths share | 31% | 14% | short |
-| Median rigor | 8.0 | 5.0 | below |
-| Hard share | 24% | 6% | below |
+| Arithmetic share | 14% | 15% | close |
+| Number System share | 8% | 8% | close |
+| Algebra share | 29% | 30% | close |
+| Geometry share | 17% | 17% | close |
+| Modern Maths share | 31% | 31% | close |
+| Median rigor | 8.0 | 8.0 | at or above |
+| Hard share | 24% | 24% | at or above |
 
-Three gaps, in order of size:
+No gap is open: every subject share is inside ±12% of the real mix and the
+difficulty is at or above the real papers'. That is what these six papers were
+re-authored to do, and `--check` fails if any figure above moves out of band --
+so the table, this paragraph and the gate are one statement, not three.
 
-1. **Difficulty.** The sectionals sit at median rigor 5.0 against the real 8.0, and
-   a hard share of 6% against 24%. Right shape, too easy to be a rehearsal.
-2. **Modern maths is under-represented** — 14% against 31%, and modern maths is the
-   plurality subject in every recent paper.
-3. **Arithmetic is over-represented** — 34% against 14%. It is the easiest of the
-   five to write and the least rewarded by the real paper, which is exactly the
-   direction in which an authored mock drifts when nothing measures it.
+The papers are built to these figures rather than edited towards them. `tools/indore_mix.py`
+allocates each of the six across the measured rigor histogram and writes `tools/sectional_qa_indore.json`;
+`tools/indore_modern.py` supplies the modern-maths items the old papers were short of; and a
+reproducibility gate in verify.yml fails if the committed payload stops matching the builder.
 
 ## 6. What this does *not* establish
 
