@@ -23,7 +23,7 @@ VARC is **45 questions in 40 minutes**, MCQ, +4 / −1:
 | --- | --- | --- |
 | Reading comprehension | **12** | **Two passages of six**, ~500 words, non-fiction argument, thesis **plus a concession** |
 | Vocabulary & idiom | 7 | In context, near-miss sets, never definitional |
-| Error correction | 5 | (a)–(d) + (e) No error |
+| Error correction | 5 | Faulty sentence + four rewritten alternatives, no "No error" key (the 2019, 2023–2026 form) |
 | Paragraph completion | 4 | One blank; the sentence after the blank decides it |
 | Sentence completion | 6 | Two or three blanks joined by a colon or a "far from X, Y" frame; labelled as the source papers label it |
 | Conversation analysis | 6 | One exchange, six questions |

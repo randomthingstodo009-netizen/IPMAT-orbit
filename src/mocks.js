@@ -285,6 +285,25 @@ window.initOrbitMocks = function (deps) {
     if (raw === 'VARC' || raw === 'VA') return 'VARC';
     return 'QA';
   }
+  /* Whether a typed answer is exempt from the negative marking.
+     Indore's exemption is for the QUANT short-answer section only; the verbal
+     section is one marking scheme. A para jumble is typed, but it is a verbal
+     question (five typed in every paper since 2023) and it carries -1. The app
+     had it reading `negativeSA`, which is 0 for Indore, so five questions of
+     every paper were scored +4/0 -- a candidate could type five orderings and
+     pay nothing for being wrong on all five. The written pattern is on the
+     paper (`patternFor(paper)`), and a typed item outside a quant short-answer
+     section is penalised.
+     `paper` may be missing where a caller only has the item; the caller then
+     passes the section key instead. */
+  function typedIsFree(paper, sectionKey) {
+    if (!paper) return sectionKey ? String(sectionKey).startsWith('qa-sa') : true;
+    const sec = sectionKey || (session && paper.sections && paper.sections[session.currentSection]
+      ? paper.sections[session.currentSection].key : '');
+    // A practice set run inside the exam shell has no pattern; its own sections
+    // decide, and the sectionals' typed items are quant items.
+    return !sec || String(sec).startsWith('qa-sa');
+  }
   function patternFor(paper) {
     if (paper.practiceId) {
       // A practice set run in the exam shell: +4 / −1, SA carries no penalty.
@@ -306,7 +325,8 @@ window.initOrbitMocks = function (deps) {
   }
   function allQuestions(paper) {
     const out = [];
-    paper.sections.forEach((s, si) => s.questionIds.forEach((qid, qi) => out.push({ q: DATA.bank[qid], si, qi, id: qid })));
+    paper.sections.forEach((s, si) => s.questionIds.forEach((qid, qi) =>
+      out.push({ q: DATA.bank[qid], si, sectionKey: s.key, qi, id: qid })));
     return out;
   }
   function getAttempts() {
@@ -1608,7 +1628,8 @@ window.initOrbitMocks = function (deps) {
   function currentItems() {
     const paper = currentPaper();
     const s = paper.sections[session.currentSection];
-    return s.questionIds.map((qid, qi) => ({ q: DATA.bank[qid], si: session.currentSection, qi, id: qid }));
+    return s.questionIds.map((qid, qi) => ({ q: DATA.bank[qid], si: session.currentSection,
+      sectionKey: s.key, qi, id: qid }));
   }
   function currentItem() {
     return currentItems()[session.currentIndex];
@@ -2118,14 +2139,17 @@ window.initOrbitMocks = function (deps) {
     strip.append(stripLeft);
     const bar = h('div', 'mx-question-bar');
     bar.append(h('strong', '', `Question ${session.currentIndex + 1} of ${items.length}`));
-    const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? pat.negativeSA : pat.negative;
-    // SA carries no penalty, so the badge reads "+4" rather than the misleading
-    // "−0" the older runner printed.
+    // The exemption belongs to the SECTION, not to the item type: a typed para
+    // jumble in the verbal section is a verbal question and carries -1.
+    const typedFree = (item.q.qtype === 'sa' || item.q.qtype === 'pj') &&
+      typedIsFree(paper, item.sectionKey);
+    const neg = typedFree ? (pat.negativeSA || 0) : pat.negative;
+    // An unpenalised item says so, rather than printing a misleading "−0".
     // A void question is not marked at all, so quoting a marking on its bar
     // would contradict the note directly above the stem.
     const marks = item.q.void
       ? 'not scored'
-      : (item.q.qtype === 'sa' || item.q.qtype === 'pj')
+      : typedFree
         ? `+${fmtScore(pat.correct)} · no negative`
         : `+${fmtScore(pat.correct)} / −${fmtScore(neg)}`;
     // "Short answer" is too wide for a phone's question bar, where it wrapped
@@ -2276,9 +2300,13 @@ window.initOrbitMocks = function (deps) {
       wrap.append(lab, input);
       // A number pad is offered only where digits are the answer.
       if (!sequence) wrap.append(pad);
+      // A jumble is typed, but it is not a quant short answer: the papers give
+      // the verbal section one marking rule (+4 / -1) and the jumbles sit in it,
+      // so telling a candidate "no negative marking" here was wrong on every
+      // Indore paper, and contradicted the bar printed two lines above.
       const hint = h('p', 'mx-sa-note',
         pj
-          ? `No options are given. Type the ${pjWord(pjLen)}-digit sequence in which the sentences should be read, and there is no negative marking for a wrong order.`
+          ? `No options are given. Type the ${pjWord(pjLen)}-digit sequence in which the sentences should be read. A wrong order costs the same as a wrong option in this section.`
           : sequence
           ? 'Type the order of the sentences as letters, for example CDAB. The order must match exactly.'
           : legacy
@@ -2613,7 +2641,9 @@ window.initOrbitMocks = function (deps) {
       if (item.q && item.q.void) { voided++; return; }
       const answered = isAnswered(item);
       const ok = answered && isCorrect(item);
-      const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? (pat.negativeSA || 0) : pat.negative;
+      const typedFree = (item.q.qtype === 'sa' || item.q.qtype === 'pj') &&
+        typedIsFree(paper, (paper.sections[item.si] || {}).key);
+      const neg = typedFree ? (pat.negativeSA || 0) : pat.negative;
       if (!answered) { unattempted++; st.unattempted++; }
       else if (ok) { correct++; st.correct++; score += pat.correct; st.score += pat.correct; }
       else { wrong++; st.wrong++; score -= neg; st.score -= neg; }
@@ -2954,10 +2984,12 @@ window.initOrbitMocks = function (deps) {
       const marksGroup = h('div', 'mx-rev-marks');
       // MCQ is penalised, SA is not, so the negative badge is computed once here
       // and reused by the answer banner further down.
-      const neg = (item.q.qtype === 'sa' || item.q.qtype === 'pj') ? 0 : (pat.negative || 1);
+      const typedFree = (item.q.qtype === 'sa' || item.q.qtype === 'pj') &&
+        typedIsFree(paper, (paper.sections[item.si] || {}).key);
+      const neg = typedFree ? 0 : (pat.negative || 1);
       // SA carries no penalty, so the badge shows the reward alone rather than
       // a misleading "−0".
-      marksGroup.innerHTML = (item.q.qtype === 'sa' || item.q.qtype === 'pj')
+      marksGroup.innerHTML = typedFree
         ? `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">no negative</span>`
         : `<span class="mx-mark-pos">+${pat.correct}</span> <span class="mx-mark-neg">−${neg}</span>`;
       qBar.append(qTag, marksGroup);

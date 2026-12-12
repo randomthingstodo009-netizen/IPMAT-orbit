@@ -320,10 +320,14 @@ const overlayButton = (re) => {
         if (attempt.answers[id] === q.answer) { expected += pat.correct; expectedCorrect++; }
         else expected -= pat.negative;
       } else {
+        // The no-penalty exemption belongs to a QUANT short-answer section.
+        // A typed para jumble sits in the verbal section and carries -1, which
+        // this recomputation used to get wrong for every Indore paper.
+        const typedFree = String(s.key || '').startsWith('qa-sa');
         const typed = String(attempt.typed[id] === undefined ? '' : attempt.typed[id]).trim();
         if (!typed) continue;
         if (typed === String(q.answerText).trim()) { expected += pat.correct; expectedCorrect++; }
-        else expected -= pat.negativeSA || 0;
+        else expected -= (typedFree ? (pat.negativeSA || 0) : pat.negative);
       }
     }
   }

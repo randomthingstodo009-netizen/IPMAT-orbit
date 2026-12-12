@@ -8,9 +8,12 @@
 
    The shape is the IIM Indore one, which is what the previous build got wrong:
      45 questions in 40 minutes, as a single section with one clock.
-     40 MCQs at +4/−1, then 5 para-jumbles answered by typing the order (+4/0).
-   The typed items are why the section is declared 'mixed' and why this probe
-   checks that a letter key is accepted rather than a number.
+     40 MCQs and 5 para-jumbles, all of them at the verbal section's +4/−1.
+   The jumbles are typed as a five-digit order rather than answered from four
+   options, but they are verbal questions and the verbal rule applies to them:
+   the no-penalty exemption belongs to the QUANT short-answer section, not to
+   every typed item. This probe used to assert +4/0 here, which is how the
+   wrong rule survived: the check agreed with the bug.
 
    What it guards:
      1. The papers are merged into the app, not merely present in a file.
@@ -399,10 +402,13 @@ async function main() {
         const resultText = (d.querySelector('#mock-dialog-body') || { textContent: '' }).textContent || '';
         check('the paper produces a result screen', /score|result|correct|attempted/i.test(resultText),
           resultText.slice(0, 100));
-        // One typed item answered correctly, no negative marking on it, so the
-        // result must read exactly 4 out of 180 with one correct answer.
+        // One typed item answered correctly. A para jumble is a VERBAL question
+        // and carries the verbal rule (+4 / -1), so the result must read exactly
+        // 4 out of 180 with one correct answer. It used to be graded under the
+        // quant short-answer exemption, which is why this check used to say
+        // "with no penalty"; that was the defect, not the expectation.
         const marks = resultText.match(/(\d+)\s*\/\s*180/);
-        check('one typed para-jumble scores +4 with no penalty',
+        check('one typed para-jumble scores +4',
           !!marks && marks[1] === '4', marks ? marks[0] : 'no marks line');
         check('the result counts it as one correct answer',
           /1\s*correct/i.test(resultText), (resultText.match(/.{0,20}correct/i) || [''])[0]);

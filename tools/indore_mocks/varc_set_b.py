@@ -318,74 +318,135 @@ VOCAB_B = [
      "trap": "'Rescinded' and 'ratified' are the two outcomes the sentence explicitly rules out."},
 ]
 
+# Sentence correction, in the form the papers actually set.
+#
+# These five used to be a "part (a)-(e)" block with an option reading "No error".
+# Counted over the bank, that form is this repo's own: seven of the thirty-three
+# grammar items across the eight Indore papers 2019-2026 carry part labels, and
+# the four papers that do are the four this file builds. Every other Indore
+# grammar item is a faulty sentence with four rewritten alternatives and no
+# "No error" key: 2019 6/6, 2023 5/5, 2024 5/5, 2025 5/5, 2026 5/5.
+#
+# Every prompt below is faulty and exactly one alternative repairs it. Two of the
+# five print the sentence's own wording as an alternative, so a candidate cannot
+# pick the longest or the most heavily reworded and be right.
+#
+# `answer` is always 0 here; `build_papers` rotates option order per paper and
+# moves the key with it.
+
 ERROR_B = [
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) A list of the candidates",
-                 "(b) were published on the noticeboard",
-                 "(c) on Monday morning, and the shortlist",
-                 "(d) was issued the same day. (e) No error"],
-     "answer": 0,
-     "explanation": ("'A list' is the subject and it is singular; 'of the candidates' is a "
-                     "prepositional phrase modifying it. The verb must be 'was published', so part "
-                     "(a) is the error. The singular 'w' in (d) is correct; only the first clause "
-                     "is wrong."),
-     "shortcut": "Delete the prepositional phrase and read the subject against its verb.",
-     "trap": "The plural 'candidates' sits immediately before the verb."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Either the supervisor or the technicians",
-                 "(b) are responsible for the records",
-                 "(c) at the end of each shift,",
-                 "(d) according to the new protocol. (e) No error"],
-     "answer": 4,
-     "explanation": ("This sentence contains no error. With 'either ... or', the verb agrees with "
-                     "the nearer subject, which is the plural 'technicians', so 'are responsible' "
-                     "is correct. A candidate who instinctively agrees with the first, singular "
-                     "subject will mark (b) and be wrong. The remaining parts are sound."),
-     "shortcut": "Either/or takes the verb form of the subject nearest the verb.",
-     "trap": "Agreeing with the first subject feels tidier and is the common error."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Written in haste at the end of a long session,",
-                 "(b) the letter contained several errors",
-                 "(c) that were obvious to the editor,",
-                 "(d) who returned it within the hour. (e) No error"],
-     "answer": 4,
-     "explanation": ("This sentence contains no error. The opening participial phrase describes "
-                     "whoever wrote in haste, and the subject of the main clause is 'the letter', "
-                     "which was indeed written - the modifier is attached correctly. 'That were "
-                     "obvious' agrees with the plural 'errors'. A reader who has been taught to "
-                     "hunt for dangling modifiers will mark (b) and be wrong."),
-     "shortcut": "Check that the opening phrase's doer is the main subject before condemning it.",
-     "trap": "(b) looks like a dangling modifier and is the first thing a trained eye suspects."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) A number of objections",
-                 "(b) was raised at the consultation",
-                 "(c) by local residents,",
-                 "(d) and two were upheld. (e) No error"],
-     "answer": 1,
-     "explanation": ("'A number of' takes a plural verb, because the subject is the objections "
-                     "rather than the number. So 'were raised' is required and part (b) is the "
-                     "error. Contrast 'the number of objections was small', where the subject is "
-                     "the number itself and the singular is right."),
-     "shortcut": "'A number of' is plural; 'the number of' is singular.",
-     "trap": "The two constructions differ only in the article, and both occur in this paper."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Neither of the two proposals",
-                 "(b) address the concerns",
-                 "(c) raised by the residents,",
-                 "(d) though both were reconsidered. (e) No error"],
-     "answer": 1,
-     "explanation": ("'Neither of' is singular and takes a singular verb, so 'addresses' is "
-                     "required. Part (b) carries the error. The plural noun after 'of' is again "
-                     "what misleads: agreement follows the head word, not the object of the "
-                     "preposition. (d)'s plural 'both' is correct because it refers to the two "
-                     "proposals, not to 'neither'."),
-     "shortcut": "'Neither of', 'either of' and 'each of' are all singular.",
-     "trap": "The plural 'proposals' sits between the subject and the verb."},
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'Neither the supervisor nor the two technicians was responsible for the' 
+            'missing files in the strongroom.'
+        ),
+        "options": [
+            'were responsible for the missing files in the strongroom',
+            'was responsible for the missing files in the strongroom',
+            'was being responsible for the missing files in the strongroom',
+            'were responsible of the missing files in the strongroom',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Neither ... nor' takes the verb of the subject nearer to it, which is" 
+            "the plural 'technicians', so 'were responsible' is required. The first" 
+            'alternative is the only one that makes the verb plural and keeps' 
+            "'responsible for'."
+        ),
+        "shortcut": 'Neither/nor: the nearer subject decides the verb.',
+        "trap": 'Agreeing with the first, singular subject is the natural reading and is wrong here.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'A list of the candidates were published on the noticeboard on Monday' 
+            'morning.'
+        ),
+        "options": [
+            'was published on the noticeboard on Monday morning',
+            'were published on the noticeboard on Monday morning',
+            'were being published on the noticeboard on Monday morning',
+            'was published over the noticeboard on Monday morning',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'A list' is the subject and it is singular; 'of the candidates' is a" 
+            "prepositional phrase modifying it. The verb must be 'was published'. The" 
+            "plural 'candidates' sits immediately before the verb and is what" 
+            "misleads. 'Over the noticeboard' is also wrong: things are published on" 
+            'it.'
+        ),
+        "shortcut": 'Delete the prepositional phrase and read the subject against its verb.',
+        "trap": 'The plural noun comes just before the verb, where agreement faults live.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'Written in haste at the end of a long session, the letter contained' 
+            'several errors that was obvious to the editor, who returned it within' 
+            'the hour.'
+        ),
+        "options": [
+            'that were obvious to the editor, who returned it within the hour',
+            'that was obvious to the editor, who returned it within the hour',
+            'which was obvious to the editor, who returned it within the hour',
+            'that were obvious to the editor, which returned it within the hour',
+        ],
+        "answer": 0,
+        "explanation": (
+            "The relative clause refers to the plural 'errors', so it needs 'that" 
+            "were'. The opening participial phrase is correctly attached: the letter" 
+            'is what was written in haste, and it is the subject of the main clause.' 
+            'The last alternative calls the editor a thing.'
+        ),
+        "shortcut": "Check the number of the noun the relative clause refers to, and keep 'who' for people.",
+        "trap": 'The modifier looks dangling and is not, so the fault is in the second clause.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'The two sets of figures do not agree, and the auditors has asked for the' 
+            'underlying records.'
+        ),
+        "options": [
+            'have asked for the underlying records',
+            'has asked for the underlying records',
+            'have asked after the underlying records',
+            'have been asking after the underlying records',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'The auditors' is plural and takes 'have asked'. 'Ask for something' is" 
+            "the correct pairing; 'ask after' means to inquire about a person's" 
+            "welfare. 'The two sets of figures do not agree' in the first clause is" 
+            "already right, since 'sets' is the head noun."
+        ),
+        "shortcut": "Two things to check: the verb's number, and the preposition the verb takes.",
+        "trap": "'Ask after' is fluent English, so it survives a reading that only checks agreement.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'The head of the department, together with the three lecturers, have' 
+            'agreed to supervise the new intake from July.'
+        ),
+        "options": [
+            'has agreed to supervise the new intake from July',
+            'have agreed to supervise the new intake from July',
+            'have agreed to supervising the new intake from July',
+            'has agreed for supervising the new intake from July',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Together with' is a parenthetical addition, not a conjunction, so the" 
+            "subject remains the singular 'head' and the verb must be 'has agreed'." 
+            "'Agree to do' takes the infinitive. Contrast 'the head and the three" 
+            "lecturers have agreed', where the subject is genuinely compound."
+        ),
+        "shortcut": "'Together with', 'as well as' and 'along with' do not pluralise a subject.",
+        "trap": 'Three more people are named immediately before the verb.',
+    },
 ]
 
 COMPLETION_B = [

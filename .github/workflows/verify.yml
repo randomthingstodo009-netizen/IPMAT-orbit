@@ -85,6 +85,17 @@ jobs:
       - name: The mocks match the published paper
         run: python3 tools/exam_standard.py
 
+      # exam_standard counts topics and difficulties, and two papers can agree
+      # on both while printing the same questions: the four Indore mocks are
+      # dealt from shared generator stock, and before the short answers were
+      # re-dealt, 11.5 of one paper's 15 short answers were another paper's
+      # template with new numbers. This measures that overlap per section and
+      # fails if it grows. Its ceilings sit at today's measured state, so the
+      # gap is tracked rather than assumed away -- see the module docstring for
+      # what would actually close it.
+      - name: The four Indore mocks are not reprints of each other
+        run: python3 tools/mock_clone_gate.py
+
       # exam_standard covers the three Indore mocks and rohtak_standard the
       # three Rohtak ones. The remaining seven - JIPMAT, IIM-B UG, IIM-K BMS and
       # DBE - were held to nothing, and passed every gate because no gate looked
@@ -392,6 +403,15 @@ jobs:
 
       - name: UI smoke test
         run: node tools/smoke_test.js
+
+      # The typed para jumble is the one question type the smoke test cannot
+      # reach: a full paper locks its sections, so the verbal section of mock 05
+      # is not openable until the quant sections are done. This drives a VARC
+      # sectional instead, where the jumbles are reachable, and reads back both
+      # the marking printed on the question bar and the score after submitting.
+      # It existed but nothing ran it, so the marking it checks drifted.
+      - name: Typed verbal questions are marked like the papers mark them
+        run: node tools/varc_sectional_probe.js
 
       # The motion layer is opt-in by data attribute, so the thing most likely
       # to go wrong is not how a card tilts but where the effects reach. This

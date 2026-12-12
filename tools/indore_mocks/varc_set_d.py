@@ -551,74 +551,134 @@ CONVERSATION_QUESTIONS_D = [
 # ==========================================================================
 # error correction
 # ==========================================================================
+# Sentence correction, in the form the papers actually set.
+#
+# These five used to be a "part (a)-(e)" block with an option reading "No error".
+# Counted over the bank, that form is this repo's own: seven of the thirty-three
+# grammar items across the eight Indore papers 2019-2026 carry part labels, and
+# the four papers that do are the four this file builds. Every other Indore
+# grammar item is a faulty sentence with four rewritten alternatives and no
+# "No error" key: 2019 6/6, 2023 5/5, 2024 5/5, 2025 5/5, 2026 5/5.
+#
+# Every prompt below is faulty and exactly one alternative repairs it. Two of the
+# five print the sentence's own wording as an alternative, so a candidate cannot
+# pick the longest or the most heavily reworded and be right.
+#
+# `answer` is always 0 here; `build_papers` rotates option order per paper and
+# moves the key with it.
+
 ERROR_D = [
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Neither of the two proposals submitted",
-                 "(b) were considered complete",
-                 "(c) by the reviewing panel,",
-                 "(d) although both had been revised. (e) No error"],
-     "answer": 1,
-     "explanation": ("'Neither of' takes a singular verb: the subject is 'neither', not 'proposals'. "
-                     "So 'was considered complete' is required and part (b) carries the error. "
-                     "Contrast 'Both of the proposals were considered', where the plural subject "
-                     "takes the plural verb."),
-     "shortcut": "'Neither of' is singular; 'both of' is plural.",
-     "trap": "The plural noun beside it pulls the verb, which is why the error survives proofreading."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The committee has decided to postpone",
-                 "(b) the decision until such time",
-                 "(c) that the new members",
-                 "(d) will have been appointed. (e) No error"],
-     "answer": 3,
-     "explanation": ("The future perfect 'will have been appointed' names an action completed before "
-                     "a point in the future, but the sentence only needs the plain future: the "
-                     "appointment is what will happen, not what will already have happened. Part "
-                     "(d) is the error. The rest is wordy — 'until such time that' could be 'until' "
-                     "— but wordiness is not a grammatical error, and this question asks for one."),
-     "shortcut": "Ask whether the tense names an action finished before another; if nothing else is happening, it does not.",
-     "trap": "'Until such time that' sounds like the error, and it is merely verbose."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The report, together with its three appendices,",
-                 "(b) were circulated to the board",
-                 "(c) a week before the meeting,",
-                 "(d) which several members had requested. (e) No error"],
-     "answer": 1,
-     "explanation": ("'Together with its three appendices' is a parenthetical addition, not part of "
-                     "the subject. The subject is 'The report', which is singular, so 'was "
-                     "circulated' is required and part (b) carries the error. 'As well as' and "
-                     "'along with' behave the same way; 'and' would not."),
-     "shortcut": "Cut the phrase between the commas and read the sentence without it.",
-     "trap": "The appendices sit between the subject and the verb, which is where agreement errors hide."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Hardly had the announcement been made",
-                 "(b) when the questions began,",
-                 "(c) and by the end of the hour",
-                 "(d) there were more of them than answers. (e) No error"],
-     "answer": 4,
-     "explanation": ("Every part is grammatical. 'Hardly had ... when ...' is the correct inverted "
-                     "construction (not 'than'), the commas join two independent clauses correctly, "
-                     "and 'more of them than answers' is a valid comparison. This is one of the two "
-                     "items in five where 'No error' is genuinely the answer, which the real paper "
-                     "does ask roughly two times in five."),
-     "shortcut": "If each part is defensible, resist the urge to find a fault — the paper sets 'No error' as the key about twice in five.",
-     "trap": "'Hardly ... than' is a common error, so (b) looks wrong; but the sentence correctly says 'when'."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The instructions were sufficiently clear",
-                 "(b) as for the trainees to complete the exercise",
-                 "(c) without assistance,",
-                 "(d) which surprised the trainers. (e) No error"],
-     "answer": 1,
-     "explanation": ("'Sufficiently ... as to' is not an English pairing. Either 'so clear as to' or "
-                     "'sufficiently clear to' is required, and part (b) is where 'as for' appears. "
-                     "The comparison construction is 'so ... as to', which needs 'so', not "
-                     "'sufficiently'."),
-     "shortcut": "Pair-check the connectors: 'so ... as to', 'too ... to', 'sufficiently ... to'.",
-     "trap": "'As for' is a real phrase meaning 'regarding', so part (b) reads as idiomatic."},
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'Neither of the two proposals submitted were considered complete by the' 
+            'reviewing panel, although both had been revised.'
+        ),
+        "options": [
+            'was considered complete by the reviewing panel',
+            'were considered complete by the reviewing panel',
+            'was considered as to complete by the reviewing panel',
+            'were considered complete from the reviewing panel',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Neither of' takes a singular verb: the subject is 'neither', not" 
+            "'proposals'. So 'was considered complete' is required, and 'considered" 
+            "complete' needs no 'as'. Contrast 'both of the proposals were" 
+            "considered', where the plural subject takes the plural verb."
+        ),
+        "shortcut": "'Neither of' is singular; 'both of' is plural.",
+        "trap": 'The plural noun beside it pulls the verb, which is why the error survives proofreading.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'The report, together with its three appendices, were circulated to the' 
+            'board a week before the meeting, which several members had requested.'
+        ),
+        "options": [
+            'was circulated to the board a week before the meeting',
+            'were circulated to the board a week before the meeting',
+            'was circulated for the board a week before the meeting',
+            'were circulated to the board the week before the meeting than',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Together with its three appendices' is a parenthetical addition, not" 
+            "part of the subject. The subject is 'The report', which is singular, so" 
+            "'was circulated' is required. 'As well as' and 'along with' behave the" 
+            "same way; a comma and 'and' would not."
+        ),
+        "shortcut": 'Cut the phrase between the commas and read the sentence without it.',
+        "trap": 'The appendices sit between the subject and the verb, which is where agreement errors hide.',
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'The committee has decided to postpone the decision until such time that' 
+            'the new members will have been appointed.'
+        ),
+        "options": [
+            'until the new members have been appointed',
+            'until such time that the new members will have been appointed',
+            'until such time that the new members are being appointed',
+            'until the new members will be appointing',
+        ],
+        "answer": 0,
+        "explanation": (
+            "The future perfect 'will have been appointed' names an action completed" 
+            'before a point in the future, but the sentence only needs the plain' 
+            "perfect: the appointment is what will happen. 'Until such time that' is" 
+            "also wordy where 'until' will do, and the first alternative repairs" 
+            'both.'
+        ),
+        "shortcut": 'Ask whether the tense names an action finished before another; if nothing else is happening, it does not.',
+        "trap": "'Until such time that' sounds like the only fault, and it is merely verbose.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'Every one of the trainees were given a printed schedule, and each of' 
+            'them were asked to sign the register.'
+        ),
+        "options": [
+            'were given a printed schedule, and each of them was asked to sign',
+            'was given a printed schedule, and each of them were asked to sign',
+            'were given a printed schedule, and each of them were being asked to sign',
+            'were given a printed schedule, and each of them were asked for signing',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'Every one of' is singular and takes 'was', and 'each of' is likewise" 
+            "singular and takes 'was asked'. The sentence puts a plural verb with" 
+            "'each'. 'Ask someone to do something' is the pairing, not 'ask for" 
+            "doing'."
+        ),
+        "shortcut": "'Every one of' and 'each of' are singular however many the noun after them names.",
+        "trap": "The plural 'trainees' immediately before 'were' makes the plural feel natural.",
+    },
+    {
+        "topic": "Error Correction",
+        "prompt": (
+            'A number of applications was received before the deadline, and the' 
+            'office has not yet finished sorting them.'
+        ),
+        "options": [
+            'were received before the deadline',
+            'was received before the deadline',
+            'was being received before the deadline',
+            'was received in advance of the deadline than',
+        ],
+        "answer": 0,
+        "explanation": (
+            "'A number of' takes a plural verb, because the subject is the" 
+            "applications rather than the number. Contrast 'the number of" 
+            "applications was small', where the subject is the number itself. Only" 
+            "the first alternative puts the plural with 'a number of'."
+        ),
+        "shortcut": "'A number of' is plural; 'the number of' is singular.",
+        "trap": "The singular feels right because 'number' is singular, which is the whole trap.",
+    },
 ]
 
 # ==========================================================================

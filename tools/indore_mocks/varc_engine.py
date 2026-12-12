@@ -6,8 +6,9 @@ paper, which is 45 questions and sums exactly:
     reading comprehension  12   two passages of six, non-fiction argument,
                                 ~500 words, thesis plus a concession
     vocabulary & idiom      7   in context, never definitional; near-miss sets
-    error correction        5   parts (a)-(d) plus (e) No error, and 'No error'
-                                is genuinely right in roughly two of five
+    sentence correction     5   a faulty sentence with four rewritten
+                                alternatives, one of them grammatical; the
+                                2019-2026 papers set no 'No error' option
     paragraph completion    4   one blank; the sentence after it decides
     multi-blank             6   two blanks joined by a colon or a 'far from X, Y'
     conversation analysis   6   one shared exchange, six questions on it
@@ -529,78 +530,97 @@ VOCAB = [
 ]
 
 # --------------------------------------------------------------------------- #
-# Error correction: parts (a)-(d) plus (e) No error, with No error correct in
-# roughly two of five.
+# Sentence correction, in the form the papers actually set
 # --------------------------------------------------------------------------- #
+# These five used to be "part (a)-(d), plus (e) No error" -- a house style of this
+# repo, not of IPMAT Indore. Counted over the bank it is striking: of the eight
+# Indore papers 2019-2026, SEVEN of the 33 grammar items carry part labels, and
+# the four papers that do are the ones this file builds. Every other Indore
+# grammar item is a sentence with one part to repair, four rewritten
+# alternatives, and no "No error" option at all: 2019 6/6, 2023 5/5, 2024 5/5,
+# 2025 5/5, 2026 5/5.
+#
+# The real form also does something the part-label form cannot: option (a) is
+# often the sentence's own wording, so a candidate who is unsure has to decide
+# whether the sentence needs repair at all. Here four alternatives are printed
+# and exactly one is grammatical.
+#
+# `explanation` names the repair, `shortcut` the rule, `trap` the near-miss.
+# `answer` indexes the correct alternative after `build_papers` balances the
+# option order, so it is always 0 in the source and the rotation moves it.
+
+def _sc(prompt, options, explanation, shortcut, trap):
+    """One sentence-correction item, keyed on the first option."""
+    return {"topic": "Error Correction", "prompt": prompt,
+            "options": list(options), "answer": 0,
+            "explanation": explanation, "shortcut": shortcut, "trap": trap}
+
 
 ERROR_ITEMS = [
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Neither of the two wardens have",
-                 "(b) signed the register",
-                 "(c) since the inspection,",
-                 "(d) according to the office. (e) No error"],
-     "answer": 0,
-     "explanation": ("'Neither of' is singular and takes a singular verb, so 'has signed' is "
-                     "required. Part (a) carries the error. The plural noun after 'of' is what "
-                     "misleads: the head word governs the verb, not the noun inside the "
-                     "prepositional phrase. 'No error' does not apply, because (a) is faulty."),
-     "shortcut": "'Neither of', 'either of' and 'each of' are all singular.",
-     "trap": "The plural 'wardens' sits between the subject and its verb."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The committee completed",
-                 "(b) its review in March,",
-                 "(c) and the findings was published",
-                 "(d) the following week. (e) No error"],
-     "answer": 2,
-     "explanation": ("'Findings' is plural, so the verb must be 'were published'. Part (c) carries "
-                     "the error. Note that the singular 'its review' earlier in the sentence is "
-                     "correct, which is why a reader scanning for agreement can pass over the "
-                     "fault on a first reading."),
-     "shortcut": "Agreement can be wrong late in a sentence as well as early.",
-     "trap": "The first clause is correct, which makes the whole sentence feel correct."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) Each of the applicants",
-                 "(b) was interviewed",
-                 "(c) by two panellists,",
-                 "(d) each of which take forty minutes. (e) No error"],
-     "answer": 3,
-     "explanation": ("'Each of which' is singular, so the relative clause needs 'takes'. Part (d) "
-                     "carries the error. The rest of the sentence is sound: 'each of the "
-                     "applicants' is correctly followed by the singular 'was interviewed'."),
-     "shortcut": "'Each' is singular wherever it appears, including inside a relative clause.",
-     "trap": "'Panellists' is plural and sits just before the faulty clause."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The supervisor, together with the two technicians,",
-                 "(b) was asked to review the figures",
-                 "(c) before the audit,",
-                 "(d) which began on Monday. (e) No error"],
-     "answer": 4,
-     "explanation": ("This sentence contains no error. 'Together with' is a parenthetical "
-                     "addition rather than a conjunction, so the subject remains the singular "
-                     "'supervisor' and 'was asked' is correct. Parts (c) and (d) are a sound "
-                     "time expression and a sound relative clause. A candidate applying the "
-                     "'X and Y take a plural verb' rule without noticing the commas will mark "
-                     "(b) and be wrong."),
-     "shortcut": "On a 'No error' item, read every part before assuming one is faulty.",
-     "trap": "(b) looks plural because two other people are named, but they are parenthetical."},
-    {"topic": "Error Correction",
-     "prompt": "Choose the part that contains the error.",
-     "options": ["(a) The data collected over three seasons",
-                 "(b) suggests that the trend",
-                 "(c) has reversed since the new policy,",
-                 "(d) according to the authors. (e) No error"],
-     "answer": 4,
-     "explanation": ("This sentence contains no error. 'Data' is plural in form but is standardly "
-                     "treated as a singular mass noun in this construction, so 'suggests' agrees "
-                     "with it; 'the trend has reversed' is correctly formed. A candidate trained "
-                     "to hunt for 'data are' will mark (b) and be wrong."),
-     "shortcut": "The rule that 'data' takes a plural verb is a preference, not a law of grammar.",
-     "trap": "(b) is exactly where a well-drilled candidate expects the fault to be."},
+    _sc("Choose the alternative that makes the sentence correct: "
+        "Neither of the two wardens have signed the register since the inspection.",
+        ["has signed the register since the inspection",
+         "have signed the register since the inspection",
+         "have been signing the register since the inspection",
+         "have had signed the register since the inspection"],
+        "'Neither of' is singular and takes a singular verb, so 'has signed' is required. "
+        "The plural 'wardens' sits inside a prepositional phrase and does not govern the "
+        "verb. Every other alternative keeps the plural 'have'.",
+        "'Neither of', 'either of' and 'each of' are singular.",
+        "The plural noun nearest the verb is the one that must not be followed."),
+    _sc("Choose the alternative that makes the sentence correct: "
+        "The committee completed its review in March, and the findings was published "
+        "the following week.",
+        ["and the findings were published the following week",
+         "and the findings was published the following week",
+         "and the findings was being published the following week",
+         "and the finding were published the following week"],
+        "'Findings' is plural, so the verb must be 'were published'. The singular 'its review' "
+        "earlier in the sentence is correct, which is why a reader scanning for agreement can "
+        "pass over a fault in the second clause.",
+        "Agreement can go wrong late in a sentence as well as early.",
+        "The first clause is correct, which makes the whole sentence feel correct."),
+    _sc("Choose the alternative that makes the sentence correct: "
+        "Each of the applicants was interviewed by two panellists, each of which take "
+        "forty minutes.",
+        ["each of whom takes forty minutes",
+         "each of which take forty minutes",
+         "each of which takes forty minutes",
+         "each of who take forty minutes"],
+        "The panellists are people, so the relative pronoun is 'whom', not 'which'; and 'each' "
+        "is singular, so it takes 'takes'. Only 'each of whom takes' repairs both faults. "
+        "'Each of which takes' still calls the panellists things.",
+        "People take 'whom'; things take 'which'. 'Each' is always singular.",
+        "'Each of which takes' fixes the verb and leaves the pronoun wrong, which is the trap."),
+    _sc("Choose the alternative that makes the sentence correct: "
+        "The supervisor, together with the two technicians, was asked to review the figures "
+        "before the audit, which began on Monday.",
+        ["was asked to review the figures before the audit, which began on Monday",
+         "were asked to review the figures before the audit, which began on Monday",
+         "was asked for reviewing the figures before the audit, which began on Monday",
+         "were asked to review the figures before the audit, that began on Monday"],
+        "This sentence is already correct, and the first alternative is its own wording. "
+        "'Together with' is a parenthetical addition rather than a conjunction, so the subject "
+        "remains the singular 'supervisor' and 'was asked' agrees with it. The relative 'which' "
+        "is right for a thing.",
+        "Cut the phrase between the commas and read the sentence without it.",
+        "The plural 'were asked' looks right because two more people are named, and they are "
+        "parenthetical."),
+    _sc("Choose the alternative that makes the sentence correct: "
+        "A number of objections was raised at the consultation by local residents, and two "
+        "were upheld.",
+        ["A number of objections were raised at the consultation",
+         "A number of objections was raised at the consultation",
+         "The number of objections were raised at the consultation",
+         "A number of objections was being raised at the consultation"],
+        "'A number of' takes a plural verb, because the subject is the objections rather than "
+        "the number. Contrast 'the number of objections was small', where the subject is the "
+        "number itself and the singular is right. Only the first alternative puts the plural "
+        "with 'a number of'.",
+        "'A number of' is plural; 'the number of' is singular.",
+        "The third alternative applies the opposite rule, which is the commonest error here."),
 ]
+
 
 
 COMPLETION_ITEMS = [
@@ -1352,38 +1372,21 @@ def build_varc(paper: int) -> list[dict]:
     for pos, spec in enumerate(extra_completions):
         add("completion", dict(spec, topic="Paragraph Completion", _pos=pos))
     for spec in errors:
-        # Error correction, in this app's house style (see fl3-va-xx): the
-        # numbered sentence belongs in the PROMPT and the four options are the
-        # part labels. Storing the sentence fragments as options produced two
-        # defects that no gate caught:
-        #   - opt_set rotates options, so the parts reached the candidate out
-        #     of (a)(b)(c)(d) order, scrambled across the radio buttons;
-        #   - ' (e) No error' was glued to whichever part came last, so there
-        #     were only four options and 'No error' could never be chosen.
+        # Sentence correction, printed exactly as the papers print it: a faulty
+        # sentence with one part to repair, and four rewritten alternatives, one
+        # of which is grammatical.
+        #
+        # This block used to rewrite the items into a "(a)-(e)" part-label form
+        # and then squeeze five labels into the four option slots every item in
+        # this bank has. The squeeze was the defect: it dropped one part from
+        # every one of the twenty items, and on the two items where the dropped
+        # part mattered the key pointed at a label the candidate was never
+        # offered. Nothing now rewrites the item; the four alternatives are the
+        # author's, and `balance_positions` in build_papers rotates them with the
+        # key, as it does for every other MCQ here.
         spec = dict(spec)
-        raw = [str(o) for o in spec["options"]]
-        cleaned = [re.sub(r"\s*\(e\)\s*No error\.?\s*$", "", piece).strip()
-                   for piece in raw]
-        body = [re.sub(r"^\([a-e]\)\s*", "", piece).strip()
-                for piece in cleaned if piece]
-        assert len(body) == 4, (raw, body)
-        labels = ["(a)", "(b)", "(c)", "(d)", "(e) No error"]
-        sentence = "\n".join(f"{labels[i]} {body[i]}" for i in range(4))
-        spec["prompt"] = (
-            "Choose the part of the sentence that contains the error. If there "
-            "is no error, choose 'No error'.\n\n" + sentence + "\n(e) No error."
-        )
-        # Four options, as every item in this bank has. 'No error' must always
-        # be selectable -- the prompt instructs the candidate to choose it --
-        # so it takes one of the four slots on every item, not only on the two
-        # where it is the key. The other three slots are part labels.
-        key_label = labels[spec["answer"]]
-        parts = [o for o in ("(a)", "(b)", "(c)", "(d)") if o != key_label]
-        if key_label == "(e) No error":
-            spec["options"] = [key_label] + parts[:3]
-        else:
-            spec["options"] = [key_label, "(e) No error"] + parts[:2]
-        spec["answer"] = 0
+        assert len(spec["options"]) == 4, spec
+        assert len({str(o).strip() for o in spec["options"]}) == 4, spec
         add("error", spec)
     # 2026 asks seven sentence-completion items. Six are written as multi-blank
     # fillers; the seventh is the first of the single-blank in-context items,
