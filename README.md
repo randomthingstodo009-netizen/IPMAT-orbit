@@ -527,6 +527,39 @@ python3 tools/new_topics/verify_sa.py               # independent recomputation 
 node tools/sa_exam_probe.js                         # the exam interface itself
 ```
 
+## VARC sectionals, old and new
+
+Indore's verbal section changed shape in 2025. Measured off the real papers, vocabulary
+fell from 44% of the section to 14%, paragraph completion rose from 8.9% to 23.3%, and
+conversation analysis appeared for the first time at 13.3%. The section stayed at 45
+questions in 40 minutes, 40 MCQ plus 5 typed para-jumbles.
+
+Two papers (`src/varc-sectionals-latest.js`, shelf "2025–26 pattern") are built to that
+measured composition. Twelve older papers (`src/varc-sectionals.js`) keep the previous,
+vocabulary-heavy shape on purpose: they are harder-than-required practice, and relabelling
+them as current-pattern papers would be dishonest. They are not retuned, and nothing asserts
+that they match the new section.
+
+What is asserted is that their copy matches the engine:
+
+```bash
+python3 tools/verify_varc_latest.py --check     # the two new papers, against the real papers
+node tools/varc_latest_probe.js                 # a new paper opens and marks like the real section
+node tools/varc_old_sectionals_probe.js         # the twelve older papers say what the engine does
+```
+
+The last of those exists because three defects survived in twelve published papers at once.
+Every note promised the five typed jumbles at "+4/0" while the engine charged −1 for them
+(a typed answer is exempt only in a section that declares `qtype: 'sa'`, and every VARC
+paper declares `'mixed'`); the difficulty label called twelve papers holding five typed
+questions each "MCQ only"; and twenty-five of the sixty typed jumbles — all of them in mocks
+02–06 — carried a one-line "Exam Trap" where a full explanation belongs.
+
+`tools/varc_sectional_probe.js` could not catch any of it. Its shelf list is dead code, so it
+walks the Exam Standard shelf only, and the Starter shelf — six of the twelve papers — is
+walked by nothing. The new probe covers all twelve and does not take the marking on trust: it
+sits a paper, types five wrong orders, and requires the score to be −5.
+
 ## Phone layout
 
 The site is usable on a phone without touching the laptop design. The browser picks the

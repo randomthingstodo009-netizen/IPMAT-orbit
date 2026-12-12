@@ -469,6 +469,18 @@ jobs:
       - name: A 2025-26 VARC paper opens and marks like the real section
         run: node tools/varc_latest_probe.js
 
+      # The twelve sectionals written before the 2025-26 pattern. They are not
+      # retuned to it -- they are deliberately the older, harder vocabulary
+      # shape -- but the copy on them has to match what the engine does. It did
+      # not: every note promised the five typed jumbles at "+4/0" while the
+      # engine charged -1 for them, the difficulty label called twelve papers
+      # "MCQ only" while each held five typed questions, and twenty-five of the
+      # sixty jumbles had a one-line "Exam Trap" where an explanation belongs.
+      # varc_sectional_probe.js cannot catch any of this: its shelf list is dead
+      # code and the Starter shelf is walked by nothing.
+      - name: The older VARC sectionals say what the engine actually does
+        run: node tools/varc_old_sectionals_probe.js
+
       # The rule itself, asked directly on each kind of paper rather than
       # inferred from one marking bar. The two kinds of section that hold typed
       # questions declare different things -- a quant short-answer section says
