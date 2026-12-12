@@ -1925,7 +1925,7 @@
     prompt: "Which option best summarises the paragraph?\nThe case for open data is usually made in the language of accountability, and the language is accurate but incomplete. Publication does make institutions answerable, and it makes them answerable to whoever is equipped to read what is published. Between an institution and a citizen there now stands a specialist, and the specialist is not accountable to anyone. The remedy is not less publication but an intermediary who is funded to be adversarial, and such intermediaries are expensive and unpopular with the institutions that would pay for them.",
     options: ["Open data has failed to increase the accountability of public institutions.", "Publishing data makes institutions answerable only to those able to interpret it, so accountability now depends on funded intermediaries, who are costly and resisted.", "Journalists should be subsidised by the state so that they can hold institutions to account.", "The language of accountability is used dishonestly by those who promote open data."],
     answer: 1,
-    explanation: "Key Concept: The paragraph grants the accountability claim, narrows it to those who can read the data, and then locates the remedy in a funded intermediary with a stated cost.\nStep-by-Step Solution: all three steps appear in option 2, in the paragraph’s own terms: answerable to whoever can interpret, depends on funded intermediaries, costly and unpopular. Option 1 denies the claim the paragraph grants, and option 4 imputes dishonesty the paragraph explicitly declines to find.",
+    explanation: "Key Concept: a summary has to carry the paragraph's qualification, not just its topic. The paragraph grants that publication makes institutions answerable, then narrows that to the readers who can interpret the data, then places the remedy in a funded intermediary and names its cost.\nStep-by-Step Solution: the key sentence tracks all three moves in the paragraph's own terms: answerable to those able to interpret, dependent on funded intermediaries, costly and resisted.\nExam Trap: denying that open data improved accountability contradicts the first sentence, which concedes it. Calling the language dishonest is an accusation the paragraph explicitly declines to make, since it calls the language accurate but incomplete.",
   };
 
   BANK["vx3-j1"] = {
@@ -2525,7 +2525,7 @@
     prompt: "Choose the pair that best completes the sentence.\nThe findings were ____ but not ____: the study was sound and nobody doubted it, yet the same result could not be produced a second time.",
     options: ["valid / reliable", "reliable / valid", "robust / applicable", "applicable / robust"],
     answer: 0,
-    explanation: "Key Concept: A study is valid when it measures what it claims to measure; it is reliable when repeated trials give the same result. The colon reports that the result did not recur, which is a failure of reliability, not of validity.\nStep-by-Step Solution: \"nobody doubted it\" removes the objection to validity, so the first gap must be valid; the second clause is about a second trial, which is reliability.",
+    explanation: "Key Concept: a study is valid when it measures what it claims to measure, and reliable when a repetition gives the same result.\nStep-by-Step Solution: 'nobody doubted it' removes any objection to validity, so the first gap is valid. The second clause reports that the result could not be produced a second time, which is a failure of reliability, so the second gap is reliable.\nExam Trap: 'reliable / valid' puts the pair the wrong way round and reads the colon backwards, treating the doubt-free first clause as a claim about consistency. 'robust / applicable' and 'applicable / robust' name properties the sentence never discusses, so they can be struck without weighing the two definitions.",
   };
 
   BANK["vx5-c03"] = {
@@ -2960,7 +2960,7 @@
     prompt: "Choose the pair that best completes the sentence.\nThe committee’s finding was ____ of the sample, but it was ____ in the press release, which presented it as a rule for every institution of that kind.",
     options: ["representative / overstated", "typical / understated", "descriptive / qualified", "indicative / provisional"],
     answer: 0,
-    explanation: "Key Concept: A finding representative of a sample is a fair statement about that sample. Overstated means claimed more broadly or strongly than the evidence supports.\nStep-by-Step Solution: the contrast is between the sample and \"every institution of that kind\", so the first gap must describe the finding's relation to its sample and the second must name the widening of the claim.",
+    explanation: "Key Concept: representative describes a finding that fairly stands for the sample it came from; overstated describes a claim put more strongly or more widely than the evidence allows.\nStep-by-Step Solution: the contrast runs between the sample and 'every institution of that kind', so the first gap must describe the finding's relation to its own sample and the second must name the widening. Representative and overstated are the only pair that does both.\nExam Trap: 'typical / understated' inverts the second half, since the press release widened the claim rather than narrowing it. 'descriptive / qualified' and 'indicative / provisional' both describe a properly cautious finding, which is the opposite of what the press release did.",
   };
 
   BANK["vx6-c05"] = {
@@ -3626,7 +3626,7 @@
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The second is that a forecast is a claim about the world, and claims can be scored.\nB. Scoring is unpopular precisely because it makes the difference visible.\nC. Organisations that insist on the first and neglect the second are collecting promises.\nD. Two things distinguish a forecast from an opinion.\nE. The first is that it is made in advance, with a date attached.\nF. Only the first is routinely insisted upon.",
     answerText: "DEAFCB",
     traps: ["BEAFCD", "DEABCF", "DECFAB"],
-    explanation: "The trap is DCA (agreeing with an earlier draft): it puts the second distinction before the first, so B’s promised order is reversed.",
+    explanation: "Key Concept: a frame that promises two items, the two items in the promised order, then a narrowing and a consequence.\nStep-by-Step Solution: D announces the two distinctions. E supplies the first and A the second, signalled by 'The first is that' and 'The second is that'. F follows with 'Only the first', which reaches back to both. C then names the organisations that insist on the first and neglect the second, and B closes on why the second is neglected at all.\nExam Trap: BEAFCD opens on the consequence, so B arrives before the distinction it depends on and the paragraph ends on a definition. Putting A before E reverses the two items the frame promised, which no later sentence repairs.",
   };
 
   BANK["va1-j2"] = {
@@ -3635,7 +3635,7 @@
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The text, on this view, is complete before anyone decides whether to act on it.\nB. Enforcement is therefore not a supplement to a rule; it is part of what the rule means.\nC. A rule that is only ever enforced against the careless will be obeyed by the careful and ignored otherwise.\nD. That assumption survives because the failures of unenforced rules are dispersed and attributed to individuals.\nE. Drafters often treat a rule’s text as the substance and its enforcement as a matter of will.\nF. This is why an unenforced rule does more harm than no rule: it teaches that rules are negotiable.",
     answerText: "EDABCF",
     traps: ["EFABCD", "ADEBCF", "EBADCF"],
-    explanation: "The trap is CEFDAB: it puts the consequence before the reasoning that produces it, leaving B dangling after D.",
+    explanation: "Key Concept: a stated assumption, the reason it survives, its effect, and a conclusion that redefines the rule.\nStep-by-Step Solution: E sets out what drafters assume, that text is substance and enforcement is will. A states that assumption plainly. D explains why it survives, because failures are dispersed and blamed on individuals. C gives the effect on behaviour, F the sharper verdict, and B the conclusion that enforcement is part of what a rule means.\nExam Trap: EFABCD moves the verdict ahead of the behaviour and reasoning that earn it, so 'does more harm than no rule' is asserted before anything has been shown. ADEBCF breaks the D-to-C chain by putting the effect of the assumption before the explanation of why it survives.",
   };
 
   BANK["va1-j3"] = {
@@ -3644,7 +3644,7 @@
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The result is a literature in which every claim is cautious and no claim is useful.\nB. The incentive is not dishonest and it does not require anyone to intend the outcome.\nC. A hedged conclusion is harder to attack than a bold one.\nD. It follows from a series of individually defensible decisions.\nE. So the safest strategy for an author is to hedge, regardless of what the evidence supports.\nF. Reviewers reward conclusions that cannot be attacked.",
     answerText: "FCEBAD",
     traps: ["FCDBAE", "CFEBAD", "FCEDAB"],
-    explanation: "The trap is BCEDFA: it ends on the mechanism rather than on the outcome the paragraph has been building towards.",
+    explanation: "Key Concept: a causal chain, each sentence taking the previous one as its premise.\nStep-by-Step Solution: F states what reviewers reward. C says why, that a hedged conclusion is harder to attack. E draws the author's response, A the resulting literature, and B and D then insist that no bad intention was needed, since the outcome follows from individually defensible decisions.\nExam Trap: FCDBAE puts the diagnosis before the behaviour that produced it. CFEBAD opens on the reason rather than the fact it explains, so 'harder to attack' answers a question the paragraph has not yet asked.",
   };
 
   BANK["va1-j4"] = {
@@ -3653,7 +3653,7 @@
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. Naming it as a decision is the first step towards arguing about it.\nB. Every regulatory regime depends on a line between what it will examine and what it will not.\nC. The point is that the line is a decision, and decisions can be revisited in a way that judgements about relevance rarely are.\nD. In practice the boundary is drawn by whichever authority has the power to draw it.\nE. The line is usually described as a matter of scientific judgement about relevance.\nF. This is not a criticism of any particular regime.",
     answerText: "BEDFCA",
     traps: ["BEDCFA", "BFDECA", "BEAFCD"],
-    explanation: "The trap is BDAECF: it separates C from the claim it protects, so the disclaimer arrives after the accusation it was meant to soften.",
+    explanation: "Key Concept: a claim, the way it is usually described, what actually happens, a disclaimer, the point being made, and what follows from it.\nStep-by-Step Solution: B introduces the line every regime needs. E gives the standard description of it as scientific judgement, D the practice, and F the disclaimer that this is not an attack on any regime. C then makes the real point, that the line is a decision, and A says why that matters.\nExam Trap: BEDCFA puts the point before the disclaimer, so the paragraph sounds accusatory just before it denies being so. BFDECA puts the disclaimer before the practice it excuses, which leaves it defending nothing.",
   };
 
   BANK["va1-j5"] = {
@@ -3662,7 +3662,7 @@
     prompt: "Arrange the sentences into a coherent paragraph. Type the order as six letters, for example A B C D E F.\n\nA. The difficulty is not statistical; it is that the useful question and the available answer are different questions.\nB. Whether it works for this patient depends on which part of the distribution they are in.\nC. Medicine is unusual in how often it must act on that kind of information anyway.\nD. This is why the most careful clinicians ask for the trial that resembles their patient rather than the largest trial.\nE. Averages are useful precisely because they discard the distribution.\nF. A patient told that a treatment works for most people has been told something true and unhelpful.",
     answerText: "EFBCAD",
     traps: ["EABCFD", "CFBEAD", "EFBDAC"],
-    explanation: "The trap is ABDCFE: it puts the remedy before the difficulty it answers, so the paragraph prescribes before it diagnoses.",
+    explanation: "Key Concept: a general claim about averages, its consequence for a patient, and the diagnosis of why the advice is unhelpful.\nStep-by-Step Solution: E says what averages are for, discarding the distribution. F turns that into the patient's position, B makes the dependence on the distribution explicit, and A names the real difficulty, that the useful question and the available answer differ. C notes that medicine must act anyway, and D closes on what careful clinicians therefore ask for.\nExam Trap: EFBDAC puts the remedy before the difficulty it answers. EABCFD states the difficulty before the average it is a difficulty with, so the contrast has no second term to work against.",
   };
 
   BANK["va2-a1"] = {

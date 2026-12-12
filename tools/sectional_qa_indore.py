@@ -29,6 +29,44 @@ Built from the published pattern rather than from memory of the paper:
 Each paper is its own 30 items with its own ids and its own prompt wording.
 Not one prompt is shared across papers, across the rest of the bank, or across
 the 69 existing sectionals. `--check` proves that before anything is written.
+
+THAT CLAIM WAS FALSE FOR A WHILE, WHICH IS WHY THE CHECK NOW RUNS IN CI
+
+`--check` existed from the start and nothing ran it. Twenty-one prompts were
+printed by both a sectional and a Rohtak full mock -- compound interest against
+simple on Rs12,000 at 10%, a pipe with a leak at 6 and 18 hours, a father and
+son aged 42 and 12, two successive discounts of 25% and 20% -- because both
+files generated the conventional arithmetic items from the conventional
+figures. Two of the twenty-one also disagreed on their key: this file had
+rounded 108/8 up to 14 days.
+
+The six duplicated items this file still owns have since been reparameterised
+at source, so each keeps its device and changes its figures:
+
+    m1-q08  CI vs SI           12000 @ 10%        -> 20000 @ 15%
+    m1-q10  efficiency ratio   B = 24 days        -> B = 30 days
+    m1-q26  pipe and drain     6 and 18 hours     -> 8 and 24 hours
+    m1-q27  ages               42 and 12          -> 45 and 15
+    m1-q28  new average        10 @ 52 -> 53      -> 8 @ 45 -> 47
+    m1-q29  up then down       20% each way       -> 10% each way
+    m1-q30  three-way contract 10/10/25 + 3 days  -> 15/15/30 + 3 days
+    m2-q07  profit percent     2x12 + 3x12 = 75   -> 3x15 + 2x20 = 102
+    m2-q08  two discounts      25% and 20%        -> 15% and 20%
+    m2-q09  average speed      120 km at 40/60    -> 120 km at 30/60
+    m2-q11  compound interest  8000 @ 5% for 3y   -> 15000 @ 4% for 2y
+    m2-q13  workers leaving    12/15/6/4          -> 18/10/4/6
+    m2-q16  ratio and total    5:7 summing 96     -> 3:5 summing 128
+    m4-q18  compound amount    5000 @ 8%          -> 4000 @ 10%
+    m4-q19  dilution           60 litres at 2:1   -> 72 litres at 5:3
+    m4-q20  new average age    5 @ 22 -> 21       -> 6 @ 24 -> 22
+    m4-q22  mark-up and off    40% up, 25% off    -> 60% up, 25% off
+    m4-q23  age ratio          4:5, five years     -> 5:7, four years
+    m4-q25  gain and loss      1000 at 25%/25%    -> 1200 at 20%/20%
+    m4-q30  two taps           12 and 18 hours     -> 9 and 18 hours
+    m5-q01  price and quantity 20% fall           -> 25% rise
+
+`tools/paper_duplicate_gate.py` now compares prompt against prompt across every
+paper, topic shelf and sectional, and both it and `--check` run in verify.yml.
 """
 
 from __future__ import annotations
@@ -263,7 +301,9 @@ def paper_1():
     ))
 
     # --- 8. compound interest vs simple, two years
-    p, r = 12000, 10
+    # Rs12,000 at 10% was roh3-qa-01's figures exactly. Rs20,000 at 15% is the
+    # same device with a different gap: CI - SI = P(r/100)^2 = Rs450.
+    p, r = 20000, 15
     ci2 = p * ((1 + Fraction(r, 100)) ** 2 - 1)
     si2 = p * Fraction(r, 100) * 2
     diff = ci2 - si2
@@ -272,13 +312,14 @@ def paper_1():
         f"Find the difference between the compound interest and the simple interest "
         f"on ₹{p:,} at {r}% per annum for 2 years.",
         rupees(diff),
-        [rupees(200), rupees(240), rupees(1440)],
-        f"CI = {p:,} × (1.10² − 1) = {rupees(ci2)} and SI = {p:,} × 0.10 × 2 = "
-        f"{rupees(si2)}. The difference is {rupees(diff)}.",
+        [rupees(si2), rupees(ci2), rupees(diff * 2)],
+        f"SI = {p:,} × 0.15 × 2 = {rupees(si2)} and CI = {p:,} × (1.15² − 1) = "
+        f"{rupees(ci2)}. The difference is {rupees(diff)}.",
         f"For two years the gap is always the interest on the first year's interest: "
-        f"P(r/100)² = {p:,} × 0.01 = {rupees(diff)}. One multiplication.",
-        f"Answering {rupees(diff * 2)} comes from using three years' worth of the "
-        "same formula, or from confusing the gap with the first year's interest.",
+        f"P(r/100)² = {p:,} × 0.0225 = {rupees(diff)}. One multiplication.",
+        f"Answering {rupees(si2)} or {rupees(ci2)} reports one of the two interests "
+        f"instead of the gap between them, and {rupees(diff * 2)} doubles the gap by "
+        "carrying the same shortcut into a third year.",
     ))
 
     # --- 9. percentage: apply a stated ratio to a given base
@@ -308,7 +349,8 @@ def paper_1():
     ))
 
     # --- 10. time and work with efficiency ratio
-    days_b, eff = 24, Fraction(2)
+    # 24 days was roh3-qa-03's figure; 30 keeps the ratios and moves the answer.
+    days_b, eff = 30, Fraction(2)
     days_a = Fraction(days_b) / eff
     both = 1 / (Fraction(1, days_a) + Fraction(1, days_b))
     items.append(mcq(
@@ -317,7 +359,7 @@ def paper_1():
         "as B, so A alone would finish it in half the time. Working together, in "
         "how many days will they finish it?",
         fnum(both) + " days",
-        ["9 days", "10 days", "12 days"],
+        ["12 days", "15 days", "8 days"],
         f"Twice as efficient means half the time, so A needs {days_b} ÷ 2 = "
         f"{fnum(days_a)} days. "
         f"Together they do 1/{fnum(days_a)} + 1/{days_b} = {fnum(Fraction(1, days_a) + Fraction(1, days_b))} "
@@ -445,9 +487,8 @@ def paper_1():
         f"An infinite geometric series has first term {a1} and common ratio 1/"
         f"{ratio_den}. What is its sum?",
         fnum(total_inf),
-        ["6", "12", "3"],
-        f"S∞ = a/(1 − r) = {a1}/(1 − 1/{ratio_den}) = {a1}/({ratio_den - 1}/{ratio_den}) "
-        f"= {a1} × {ratio_den}/{ratio_den - 1} = {fnum(total_inf)}.",
+                     ["3", "6", "12"],
+        "An infinite geometric series with first term a and ratio r sums to a/(1 − r). Here a = 3 and r = 1/4, so the denominator is 1 − 1/4 = 3/4, and 3 ÷ (3/4) = 3 × 4/3 = 4. The sum has to exceed the first term but stay finite, and 4 does both.",
         f"With a ratio of 1/n the sum is a × n/(n − 1) — one step, no fractions written "
         "out.",
         f"Using {a1}/(1 + r) gives {fnum(Fraction(a1) / (1 + Fraction(1, ratio_den)))}. "
@@ -561,9 +602,8 @@ def paper_1():
         f"them. That midpoint also has to sit on a service line drawn as "
         f"x + y = k. What is k?",
         fnum(midx + midy),
-        [str(x1 + x2 + y1 + y2), fnum(midx + midy + 2), fnum(mid + 0) if False else "8"],
-        f"The midpoint is ({fnum(midx)}, {fnum(midy)}), so k = {fnum(midx)} + "
-        f"{fnum(midy)} = {fnum(midx + midy)}.",
+                     ["24", "14", "8"],
+        "The midpoint of (2, 3) and (8, 11) is the average of the x's and the average of the y's: ((2 + 8)/2, (3 + 11)/2) = (5, 7). For a point on x + y = k, substitute both coordinates: k = 5 + 7 = 12.",
         f"k is simply the average of the x's plus the average of the y's — half of "
         f"({x1} + {x2} + {y1} + {y2}) = {fnum(midx + midy)}.",
         "Adding all four coordinates without halving counts the midpoint as the far "
@@ -610,7 +650,9 @@ def paper_1():
     ))
 
     # --- 26. work: pipes with a leak
-    fill, drain = 6, 18
+    # 6 and 18 was roh3-qa-04's pair. 8 and 24 is a third and a full tank a day,
+    # so the net rate is 1/8 - 1/24 = 1/12 and the tank fills in 12 hours.
+    fill, drain = 8, 24
     net = Fraction(1, fill) - Fraction(1, drain)
     time_full = 1 / net
     items.append(mcq(
@@ -618,26 +660,29 @@ def paper_1():
         f"Pipe A fills a tank in {fill} hours. A drain empties it in {drain} hours. "
         "Both are open. How long does the tank take to fill?",
         fnum(time_full) + " hours",
-        ["8 hours", "12 hours", "24 hours"],
+        ["8 hours", "16 hours", "6 hours"],
         f"Rates subtract when they oppose: 1/{fill} − 1/{drain} = "
         f"{fnum(net)} of the tank an hour. The tank fills in 1 ÷ {fnum(net)} = "
         f"{fnum(time_full)} hours.",
         f"Two rates in opposite directions: use the difference in one line, "
         f"(1/{fill} − 1/{drain}), then invert.",
-        f"Adding the rates gives 5/18 and a filling time of "
-        f"{fnum(Fraction(18, 5))} hours, which is faster than the pipe alone and "
-        "therefore impossible.",
+        f"Adding the rates gives 1/8 + 1/24 = 4/24 = 1/6, a filling time of 6 "
+        "hours, which is faster than the pipe alone and therefore impossible. "
+        "Answering 8 hours ignores the drain altogether and 16 halves the pipe's "
+        "own rate instead of subtracting the drain from it.",
     ))
 
     # --- 27. ages
-    father, son = 42, 12
-    years_back = 6
+    # 42 and 12 was roh3-qa-05's pair. 45 and 15 gives t = 45 - 30 = 15, a
+    # different number from the same one-line method.
+    father, son = 45, 15
+    years_back = 15
     items.append(mcq(
         "sec-qa-m1-q27", "Arithmetic",
         f"A father is {father} and his son {son}. In how many years will the father "
         "be exactly twice the son's age?",
         str(father - 2 * son),
-        [str(father - son), str(2 * son - father if 2 * son > father else 6), "8"],
+        [str(father - son), str(2 * son - father if 2 * son > father else 6), "5"],
         f"Let the answer be t. Then {father} + t = 2({son} + t), so "
         f"{father} + t = {2 * son} + 2t and t = {father} − {2 * son} = "
         f"{father - 2 * son}.",
@@ -649,46 +694,58 @@ def paper_1():
     del years_back
 
     # --- 28. average: the new member problem
-    n_old, old_avg, new_avg = 10, 52, 53
+    # 10 numbers averaging 52 rising to 53 was roh3-qa-06. 8 averaging 45 rising
+    # to 47 gives 9 x 47 - 8 x 45 = 63, and the average moves by two this time.
+    n_old, old_avg, new_avg = 8, 45, 47
     new_item = (n_old + 1) * new_avg - n_old * old_avg
     items.append(mcq(
         "sec-qa-m1-q28", "Arithmetic",
         f"The average of {n_old} numbers is {old_avg}. When one more number is added "
         f"the average becomes {new_avg}. What number was added?",
         str(new_item),
-        [str(new_avg), str(old_avg + new_avg), str(new_item + 10)],
+        [str(new_avg), str(old_avg + new_avg), str(new_item + 2)],
         f"The old total is {n_old} × {old_avg} = {n_old * old_avg}. The new total is "
         f"{n_old + 1} × {new_avg} = {(n_old + 1) * new_avg}. The added number is the "
         f"difference, {new_item}.",
         f"Going from {n_old} to {n_old + 1} numbers, the total must rise by the new "
-        f"average plus {n_old} times the increase in average: {new_avg} + {n_old} × 1 "
-        f"= {new_item}.",
+        f"average plus {n_old} times the increase in average: {new_avg} + {n_old} × "
+        f"{new_avg - old_avg} = {new_item}.",
         f"Answering {new_avg} says the added number equals the new average, which is "
-        "only true when the average does not move.",
+        f"only true when the average does not move. Answering {old_avg + new_avg} "
+        "adds the two averages, which has no meaning at all: the second average "
+        "already contains the new number.",
     ))
 
     # --- 29. tricky: percentage of percentage with a sign
-    price, inc, dec = 500, 20, 20
-    final = price * Fraction(120, 100) * Fraction(80, 100)
+    # Rs500 at 20% up then down was roh3-qa-07. Rs500 at 10% leaves Rs495, a
+    # Rs5 loss -- the same point on a number small enough to check in the head.
+    price, inc, dec = 500, 10, 10
+    final = price * Fraction(110, 100) * Fraction(90, 100)
     items.append(mcq(
         "sec-qa-m1-q29", "Arithmetic",
         f"The price of an item is increased by {inc}% and then the new price is "
         f"reduced by {dec}%. Compared with the original price of ₹{price}, the final "
         "price is:",
         f"{rupees(price - final)} less",
-        [f"the same as ₹{price}", f"{rupees(final - price)} more", f"{rupees(Fraction(price, 10))} less"],
-        f"1.20 × 0.80 = 0.96, so the final price is {rupees(final)} — "
+        [f"the same as ₹{price}", f"{rupees(price - final)} more",
+         f"{rupees(2 * (price - final))} less"],
+        f"1.10 × 0.90 = 0.99, so the final price is {rupees(final)} — "
         f"{rupees(price - final)} below the original. Equal rises and falls never "
         "cancel.",
-        "a% up then a% down always leaves a loss of a²/100 percent: 400/100 = 4%, and "
-        f"4% of ₹{price} is {rupees(price - final)}.",
+        "a% up then a% down always leaves a loss of a²/100 percent: 100/100 = 1%, and "
+        f"1% of ₹{price} is {rupees(price - final)}.",
         f"Saying 'it is the same' is the whole point of the question. The fall is taken "
         f"on the larger amount, which is why {rupees(price - final)} is lost rather "
         "than nothing.",
     ))
 
     # --- 30. the long one: multi-concept, designed to be skipped or nailed
-    a_days, b_days, c_days = 10, 10, 25
+    # The figures used to be 10 / 10 / 25 with a 3-day head start, which is
+    # roh3-qa-08 word for word -- see the note in tools/paper_duplicate_gate.py.
+    # Same device, new numbers: 15 / 15 / 30 with a 3-day head start leaves 7/10
+    # of the contract, C works 18/5 days at 1/30 a day = 3/25 of it, and 3/25 of
+    # Rs900 is Rs108, still whole.
+    a_days, b_days, c_days = 15, 15, 30
     rate_a, rate_b, rate_c = Fraction(1, a_days), Fraction(1, b_days), Fraction(1, c_days)
     t1 = 3
     done1 = (rate_a + rate_b) * t1
@@ -705,7 +762,7 @@ def paper_1():
         "three work until the contract is complete. The contract is worth ₹900 and "
         "each is paid in proportion to the work done. How much does C earn?",
         rupees(int(c_earn)),
-        [rupees(120), rupees(75), rupees(225)],
+        [rupees(198), rupees(90), rupees(135)],
         f"A and B finish {fnum(done1)} of the job in {t1} days. The remaining "
         f"{fnum(left2)} is done at the three-way rate {fnum(phase2)} a day, which "
         f"takes {fnum(t2)} more days. C works {fnum(t2)} days at 1/{c_days} of the job "
@@ -713,9 +770,10 @@ def paper_1():
         f"{rupees(int(c_earn))} of the ₹900.",
         "Turn every rate into 'fraction of the job per day' before any money enters, "
         "then pay each person for the fraction of the job they personally completed.",
-        f"Paying C for all {fnum(t1 + t2)} days ignores that C joined on day 4, and "
-        "splitting the money by days rather than by work done mixes two different "
-        "proportionalities.",
+        f"Paying C for all {fnum(t1 + t2)} days charges the money for the {t1} days "
+        f"C never worked: {fnum(t1 + t2)} days at 1/30 of the contract is Rs198. "
+        f"Rs90 is the {t1} days C did not work at all, priced at C's own rate, and "
+        "Rs135 splits the money by days present rather than by work done.",
     ))
 
     return items
@@ -826,24 +884,33 @@ def paper_2():
         "the smallest.",
     ))
 
-    cost_a, cost_b = 12, 12
-    total_buy = 2 * cost_a + 3 * cost_b
+    # 2 pens + 3 pencils at Rs12 sold for Rs75 was roh3-qa-09. Two different unit
+    # prices this time: 3 x 15 + 2 x 20 = 85, sold for 102, which is 20%.
+    cost_a, cost_b = 15, 20
+    pens, pencils = 3, 2
+    total_buy = pens * cost_a + pencils * cost_b
+    sold_for = 102
     items.append(mcq(
         "sec-qa-m2-q07", "Arithmetic",
-        f"A shop buys 2 pens at ₹{cost_a} each and 3 pencils at ₹{cost_b} each, then "
-        "sells everything for ₹75. What is the profit percentage?",
-        fnum(Fraction(75 - total_buy, total_buy) * 100) + "%",
-        ["30%", "20%", "15%"],
-        f"Cost = 2 × {cost_a} + 3 × {cost_b} = {total_buy}. Profit = 75 − {total_buy} = "
-        f"{75 - total_buy}, and profit % is on cost: {75 - total_buy}/{total_buy} × 100 = "
-        f"{fnum(Fraction(75 - total_buy, total_buy) * 100)}%.",
+        f"A shop buys {pens} pens at ₹{cost_a} each and {pencils} pencils at "
+        f"₹{cost_b} each, then sells everything for ₹{sold_for}. What is the profit "
+        "percentage?",
+        fnum(Fraction(sold_for - total_buy, total_buy) * 100) + "%",
+        ["15%", "25%", "17%"],
+        f"Cost = {pens} × {cost_a} + {pencils} × {cost_b} = {total_buy}. Profit = "
+        f"{sold_for} − {total_buy} = {sold_for - total_buy}, and profit % is on cost: "
+        f"{sold_for - total_buy}/{total_buy} × 100 = "
+        f"{fnum(Fraction(sold_for - total_buy, total_buy) * 100)}%.",
         "Profit percentage = (selling − cost)/cost × 100. The denominator is always "
         "the cost.",
-        f"Dividing by 75 instead gives {fnum(Fraction(75 - total_buy, 75) * 100)}%, which "
-        "takes the selling price as the base.",
+        f"Dividing by {sold_for} instead gives "
+        f"{fnum(Fraction(sold_for - total_buy, sold_for) * 100)}%, which takes the "
+        f"selling price as the base. Answering 15% prices both pens and both kinds of "
+        f"stationery wrongly; the total cost is {total_buy}, not ₹{sold_for - 15}.",
     ))
 
-    r1, r2 = 25, 20
+    # 25% and 20% was roh3-qa-10's pair. 15% and 20% is a single 32% discount.
+    r1, r2 = 15, 20
     net = Fraction(100 - r1, 100) * Fraction(100 - r2, 100)
     dis = (1 - net) * 100
     items.append(mcq(
@@ -851,16 +918,19 @@ def paper_2():
         f"Two successive discounts of {r1}% and {r2}% are equivalent to a single "
         "discount of what percentage?",
         fnum(dis) + "%",
-        [str(r1 + r2) + "%", "38%", "42%"],
-        f"0.75 × 0.80 = 0.60, so the customer pays 60% and the single equivalent "
+        [str(r1 + r2) + "%", "30%", "38%"],
+        f"0.85 × 0.80 = 0.68, so the customer pays 68% and the single equivalent "
         f"discount is {fnum(dis)}%.",
         f"The single discount is a + b − ab/100 = {r1} + {r2} − {r1 * r2 / 100} = "
         f"{fnum(dis)}. One line.",
-        f"Adding to {r1 + r2}% overstates the discount, because the second one applies "
-        "to an already reduced price.",
+        f"Adding to {r1 + r2}% overstates the discount, because the second one "
+        f"applies to an already reduced price. Answering 30% takes the second "
+        f"discount off the original price instead of the first one's.",
     ))
 
-    total_dist, u, v = 120, 40, 60
+    # 120 km at 40 and 60 km/h was roh3-qa-11. 120 km at 30 and 60 gives the
+    # harmonic mean 40 km/h -- a whole number, and a wider gap than 40/60.
+    total_dist, u, v = 120, 30, 60
     t1 = Fraction(total_dist // 2, u)
     t2 = Fraction(total_dist // 2, v)
     avg = Fraction(total_dist) / (t1 + t2)
@@ -870,13 +940,15 @@ def paper_2():
         "half at " + str(v) + " km/h. What is its average speed for the whole "
         "journey?",
         fnum(avg) + " km/h",
-        [str((u + v) // 2) + " km/h", "52 km/h", "55 km/h"],
+        [str((u + v) // 2) + " km/h", "36 km/h", "50 km/h"],
         f"Each half is {total_dist // 2} km, taking {fnum(t1)} h and {fnum(t2)} h. "
         f"Average speed = {total_dist}/{fnum(t1 + t2)} = {fnum(avg)} km/h.",
         f"Equal distances give the harmonic mean 2uv/(u+v) = 2 × {u} × {v}/"
         f"{u + v} = {fnum(avg)}.",
-        f"The arithmetic mean {(u + v) // 2} km/h is the trap: the slower half occupies "
-        "more time, so the true average is lower, never the midpoint.",
+        f"The arithmetic mean {(u + v) // 2} km/h is the trap: the slower half "
+        "occupies more time, so the true average is lower, never the midpoint. "
+        f"Answering 36 km/h averages the times rather than the speeds, which "
+        f"under-corrects for the slow half; the harmonic mean is exactly {fnum(avg)}.",
     ))
 
     watched, total_eps, rate = 12, 40, 3
@@ -894,20 +966,24 @@ def paper_2():
         "mid-day but the day has still been spent.",
     ))
 
-    p_main, rate_pct, years = 8000, 5, 3
+    # Rs8,000 at 5% for 3 years was roh3-qa-13. Rs15,000 at 4% for 2 years is
+    # Rs1,224 of interest against Rs1,200 of simple interest.
+    p_main, rate_pct, years = 15000, 4, 2
     ci = p_main * ((1 + Fraction(rate_pct, 100)) ** years - 1)
     items.append(mcq(
         "sec-qa-m2-q11", "Arithmetic",
         f"Find the compound interest on ₹{p_main:,} at {rate_pct}% per annum for "
         f"{years} years, compounded annually.",
         rupees(ci),
-        [rupees(p_main * rate_pct * years // 100), rupees(ci + 100), rupees(ci - 200)],
-        f"Amount = {p_main:,} × 1.05³ = {rupees(p_main * Fraction(105, 100) ** years)}, "
-        f"so CI = {rupees(ci)}.",
-        "Multiply by 1.05 once per year, then subtract the principal at the very end. "
+                     ["₹1,424", "₹2,448", "₹1,200"],
+        "Apply the growth factor once a year: 15,000 × 1.04 = 15,600 after one year, then 15,600 × 1.04 = 16,224 after two. The compound interest is the amount less the principal, 16,224 − 15,000 = ₹1,224.",
+        "Multiply by 1.04 once per year, then subtract the principal at the very end. "
         "Never add percentages.",
         f"Simple interest ({rupees(p_main * rate_pct * years // 100)}) is the classic "
-        "wrong answer; compounding earns interest on interest.",
+        f"wrong answer; compounding earns the extra {rupees(ci - 1200)} as interest on "
+        f"the first year's interest. {rupees(ci + 200)} drops the 0.16 of a percent "
+        f"from the second year's compounding, and {rupees(ci * 2)} runs the interest "
+        "for four years by counting two years twice.",
     ))
 
     male, female = 5, 4
@@ -928,21 +1004,41 @@ def paper_2():
         "than 20% of the women's share is the usual error.",
     ))
 
-    work_days, left_days = 15, 6
+    # Two faults in one item, both found by auditing the sectionals.
+    #
+    # The key used to be ceil(108/8) = 14, which contradicted the explanation's
+    # own 108/8 and made the item unanswerable: 13.5 was not among the options,
+    # so a candidate who did the arithmetic correctly had nothing to tick.
+    #
+    # The figures also repeated roh3-qa-15 word for word -- 12 workers, 15 days,
+    # 6 elapsed, 4 leave -- so the same question was printed by a sectional and
+    # a full mock. `roh3-qa-15` is the fuller copy and keeps those figures; this
+    # copy moves to 18/10/4/6, which is 108 worker-days over 12 hands = 9 days
+    # exactly, so the key is now a whole number as well.
+    work_days, left_days = 10, 4
+    crew, leavers = 18, 6
+    remaining_work = crew * (work_days - left_days)
+    remaining_crew = crew - leavers
+    more_days = Fraction(remaining_work, remaining_crew)
     items.append(mcq(
         "sec-qa-m2-q13", "Arithmetic",
-        f"12 workers finish a wall in {work_days} days. After {left_days} days, 4 "
-        "workers leave. How many more days will the remaining workers need?",
-        str((12 * (work_days - left_days)) // 8 + (1 if (12 * (work_days - left_days)) % 8 else 0)),
-        ["9 days", "12 days", "15 days"],
-        f"Total work = 12 × {work_days} = {12 * work_days} worker-days. In "
-        f"{left_days} days they do {12 * left_days}, leaving {12 * (work_days - left_days)}. "
-        f"With 8 workers that takes {12 * (work_days - left_days)}/8 = "
-        f"{fnum(Fraction(12 * (work_days - left_days), 8))} days.",
+        f"{crew} workers finish a wall in {work_days} days. After {left_days} days, "
+        f"{leavers} workers leave. How many more days will the remaining workers need?",
+        # 27/2 as a fraction is technically right and reads badly on a question
+        # about days; the bank prints a terminating decimal as one.
+        fnum(more_days) + " days",
+        ["15 days", "6 days", "4 days"],
+        f"Total work = {crew} × {work_days} = {crew * work_days} worker-days. In "
+        f"{left_days} days the crew does {crew * left_days}, leaving {remaining_work}. "
+        f"The {remaining_crew} who remain need {remaining_work}/{remaining_crew} = "
+        f"{fnum(more_days)} days.",
         "Convert everything to worker-days. Work remaining divided by workers left is "
         "the whole method.",
-        f"Answering {work_days - left_days} ignores that the crew shrank, so the "
-        "remaining work takes longer than it would have.",
+        f"Answering {left_days} days is the time already spent, not the time still "
+        f"needed. Dividing the whole 180 worker-days by the {remaining_crew} who "
+        f"remain gives 15 days, which charges the finished part of the job at the "
+        f"smaller crew's rate. Dividing what is left by the original {crew} gives "
+        f"6 days and forgets that six men walked off.",
     ))
 
     boat_u, boat_d = 8, 14
@@ -981,16 +1077,17 @@ def paper_2():
         f"{men * target} man-days instead of {men * days_needed}.",
     ))
 
-    ratio_a, ratio_b, sum_parts = 5, 7, 96
+    # 5 : 7 summing to 96 was roh3-qa-18. 3 : 5 summing to 128 gives a smaller
+    # number of 48, from a part of 16.
+    ratio_a, ratio_b, sum_parts = 3, 5, 128
     part = Fraction(sum_parts, ratio_a + ratio_b)
     items.append(mcq(
         "sec-qa-m2-q16", "Arithmetic",
         f"Two numbers are in the ratio {ratio_a} : {ratio_b} and add up to "
         f"{sum_parts}. What is the smaller number?",
         fnum(part * ratio_a),
-        [fnum(part * ratio_b), fnum(part * (ratio_a + ratio_b) / 2), str(sum_parts - ratio_a * 4)],
-        f"One part = {sum_parts}/{ratio_a + ratio_b} = {fnum(part)}, so the smaller is "
-        f"{ratio_a} parts = {fnum(part * ratio_a)}.",
+                     ["116", "80", "64"],
+        "The ratio 3 : 5 divides the total into 3 + 5 = 8 equal parts. One part is 128 ÷ 8 = 16, so the smaller number is 3 × 16 = 48 and the larger is 5 × 16 = 80. Checking, 48 + 80 = 128.",
         "Total ÷ sum of parts gives one part; multiply by the part you want.",
         f"Taking {ratio_a} parts of the total directly (giving {ratio_a * sum_parts}) "
         "treats the ratio as a fraction of the total.",
@@ -1130,8 +1227,8 @@ def paper_2():
         f"The 15th term of an AP whose first term is {s1} and common difference is "
         f"{d} is:",
         str(last),
-        [str(last - d), str(last + d), str(s1 * d)],
-        f"aₙ = a + (n − 1)d = {s1} + {n_terms - 1} × {d} = {last}.",
+                     ["44", "50", "15"],
+        "The nth term of an AP is a + (n − 1)d. For the 15th term that is 5 + 14 × 3 = 5 + 42 = 47. The multiplication comes first, and the count of steps is one fewer than the term number.",
         "The (n − 1) is the only thing to get right; multiply before adding.",
         f"Using n instead of n − 1 gives {s1 + n_terms * d}, which is the 16th term.",
     ))
@@ -1205,8 +1302,8 @@ def paper_3():
         "sec-qa-m3-q01", "Algebra",
         "If f(x) = 2x² − 3x + 1, what is f(−2)?",
         "15",
-        ["3", "11", "−1"],
-        "f(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15.",
+                     ["11", "−1", "3"],
+        "Substitute x = −2: 2(−2)² − 3(−2) + 1 = 2(4) + 6 + 1 = 8 + 6 + 1 = 15. The square of a negative is positive, and −3 multiplied by −2 is +6, so both non-constant terms come out positive.",
         "Square before multiplying, and watch the double negative on the middle term.",
         "Writing −3(−2) as −6 instead of +6 gives 3, the commonest slip with a "
         "negative input.",
@@ -1228,8 +1325,8 @@ def paper_3():
         "sec-qa-m3-q03", "Algebra",
         "If log₁₀ 2 = 0.3010, then log₁₀ 8 equals:",
         "0.9030",
-        ["0.6020", "1.2040", "2.4080"],
-        "8 = 2³, so log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030.",
+                     ["0.6020", "1.2040", "2.4080"],
+        "8 is 2³, and a logarithm turns a power into a multiplier: log 8 = 3 × log 2 = 3 × 0.3010 = 0.9030. The number that multiplies is the exponent, not the base of the power.",
         "Turn the number into a power of the one you know, then multiply.",
         "Multiplying 0.3010 by 4 instead of 3 gives 1.2040, which is log 16 — the "
         "exponent of the power is what multiplies, not the base.",
@@ -1277,8 +1374,8 @@ def paper_3():
         "sec-qa-m3-q07", "Algebra",
         "The sum of the first 15 terms of the series 1 + 3 + 5 + 7 + ... is:",
         "225",
-        ["120", "240", "196"],
-        "The sum of the first n odd numbers is n², so 15² = 225.",
+                     ["120", "240", "196"],
+        "The odd numbers 1, 3, 5, ... form an AP with first term 1 and common difference 2, so the sum of the first n is n². For n = 15 the sum is 15² = 225. With the AP formula: 15/2 × (2 × 1 + 14 × 2) = 7.5 × 30 = 225.",
         "Consecutive odd numbers from 1 always add to a perfect square — no formula "
         "needed beyond n².",
         "Answering 120 uses n(n + 1)/2, the formula for the first n *natural* numbers, "
@@ -1314,8 +1411,8 @@ def paper_3():
         "sec-qa-m3-q10", "Algebra",
         "The 3rd term of a GP is 12 and the 6th is 96. What is the common ratio?",
         "2",
-        ["4", "3", "8"],
-        "Term 6 / term 3 = r³ = 96/12 = 8, so r = 2.",
+                     ["3", "8", "4"],
+        "Terms three places apart differ by r³, so r³ = 96 ÷ 12 = 8, giving r = 2. Checking from the third term: 12, 24, 48, 96 — the sixth term is 96 as stated.",
         "The ratio of terms three places apart is r³. Take a cube root, not a square "
         "root.",
         "Answering 8 gives r³ rather than r; the common ratio itself is the cube root.",
@@ -1337,8 +1434,8 @@ def paper_3():
         "sec-qa-m3-q12", "Algebra",
         "The solution set of 2x − 5 < 3x + 1 is:",
         "x > −6",
-        ["x < −6", "x > 6", "x < 6"],
-        "Subtract 2x from both sides: −5 < x + 1, so x > −6.",
+                     ["x < −6", "x > 6", "x < 6"],
+        "Collect the x terms on the side that keeps the coefficient positive: 2x − 5 < 3x + 1 becomes −5 < x + 1 after subtracting 2x from both sides, and then −6 < x, that is x > −6. Testing x = 0 satisfies the original, which settles the direction of the inequality.",
         "Collect x on the side that keeps its coefficient positive; then there is no "
         "sign flip to remember.",
         "Moving x the other way forces a sign flip, and forgetting it gives x < −6 — "
@@ -1385,8 +1482,8 @@ def paper_3():
         "sec-qa-m3-q16", "Algebra",
         "The product of the roots of 2x² − 7x + 3 = 0 is:",
         "3/2",
-        ["7/2", "−3/2", "3"],
-        "For ax² + bx + c, the product of roots is c/a = 3/2.",
+                     ["7/2", "−3/2", "3"],
+        "For ax² + bx + c = 0 the product of the roots is c/a. Here a = 2 and c = 3, so the product is 3/2. The sum of the roots is −b/a = 7/2, which is a different question and a different answer.",
         "Product is c/a and sum is −b/a — memorise the pair and note that the leading "
         "coefficient matters.",
         "Answering 3 uses c alone and ignores the 2 in front of x².",
@@ -1396,8 +1493,8 @@ def paper_3():
         "sec-qa-m3-q17", "Algebra",
         "If 5^x = 125 and 5^y = 25, what is x + y?",
         "5",
-        ["4", "6", "15"],
-        "5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 5.",
+                     ["4", "6", "15"],
+        "Read each equation as an exponent on base 5: 5³ = 125 so x = 3, and 5² = 25 so y = 2. Their sum is 3 + 2 = 5.",
         "Read each equation as an exponent question on the same base.",
         "Multiplying 125 × 25 = 3125 = 5⁵ is a legitimate shortcut here, but reading "
         "the two exponents off separately is faster and cannot miscarry.",
@@ -1420,8 +1517,8 @@ def paper_3():
         "sec-qa-m3-q19", "Algebra",
         "If a + b = 10 and ab = 21, then a² + b² equals:",
         "58",
-        ["100", "79", "42"],
-        "(a + b)² = a² + 2ab + b², so a² + b² = 100 − 42 = 58.",
+                     ["42", "100", "79"],
+        "Expand the square of the sum: (a + b)² = a² + 2ab + b², so a² + b² = (a + b)² − 2ab = 100 − 42 = 58. No need to solve for a and b separately; they are 7 and 3, and 49 + 9 confirms 58.",
         "Square the sum and subtract twice the product. Two lines, no solving.",
         "Answering 100 forgets that the square of the sum includes the cross term.",
     ))
@@ -1465,8 +1562,8 @@ def paper_3():
         "sec-qa-m3-q23", "Modern Maths",
         "The value of 7⁰ + 7¹ + 7² is:",
         "57",
-        ["49", "63", "56"],
-        "7⁰ = 1, 7¹ = 7 and 7² = 49. Their sum is 57.",
+                     ["63", "56", "49"],
+        "Anything non-zero to the power zero is 1, so 7⁰ = 1, and then 7¹ = 7 and 7² = 49. The sum is 1 + 7 + 49 = 57.",
         "Anything to the power zero is 1, including a base other than 10 — that is the "
         "only subtlety here.",
         "Writing 7⁰ as 0 instead of 1 gives 56, the commonest error with index zero.",
@@ -1476,8 +1573,8 @@ def paper_3():
         "sec-qa-m3-q24", "Algebra",
         "If 2^(x−1) = 8, then x equals:",
         "4",
-        ["3", "5", "9"],
-        "8 = 2³, so x − 1 = 3 and x = 4. Check: 2³ = 8.",
+                     ["9", "3", "5"],
+        "Write 8 as 2³ so both sides have base 2: 2^(x − 1) = 2³, hence x − 1 = 3 and x = 4. Checking, 2^(4 − 1) = 2³ = 8.",
         "Rewrite the right side on the same base, then equate exponents — do not forget "
         "the −1.",
         "Answering 3 reads 8 = 2³ and stops, forgetting that the exponent on the left "
@@ -1488,8 +1585,8 @@ def paper_3():
         "sec-qa-m3-q25", "Algebra",
         "The sum of the roots of 3x² − 12x + 7 = 0 is:",
         "4",
-        ["−4", "12", "7/3"],
-        "Sum of roots = −b/a = 12/3 = 4.",
+                     ["−4", "12", "7/3"],
+        "For ax² + bx + c = 0 the sum of the roots is −b/a. Here a = 3 and b = −12, so the sum is 12/3 = 4. The leading coefficient divides the answer, so it cannot be left out.",
         "Sum is −b/a. The leading coefficient divides, and the two negatives cancel.",
         "Answering 12 forgets to divide by the leading coefficient 3.",
     ))
@@ -1535,8 +1632,8 @@ def paper_3():
         "sec-qa-m3-q29", "Algebra",
         "If x² = 4, then x³ can be:",
         "8 or −8",
-        ["8 only", "4 or −4", "16"],
-        "x² = 4 gives x = 2 or x = −2, so x³ = 8 or −8.",
+                     ["8 only", "4 or −4", "16"],
+        "x² = 4 has two roots, x = 2 and x = −2, because squaring removes the sign. Cubing keeps whatever sign it is given, so x³ is 2³ = 8 or (−2)³ = −8.",
         "A squared equation has two roots. Cube each one separately.",
         "Answering 8 only takes the positive root; squaring hides the sign, and cubing "
         "does not restore it.",
@@ -1585,8 +1682,8 @@ def paper_4():
         "sec-qa-m4-q02", "Geometry",
         "A circular flowerbed is edged with 44 cm of border in a model, and its area must be worked out to order soil. Taking π as 22/7, what is the area in cm²?",
         "154",
-        ["44", "308", "77"],
-        "2πr = 44 gives r = 7. Area = πr² = 22/7 × 49 = 154 cm².",
+                     ["44", "308", "77"],
+        "The border is the circumference, 2πr = 44, so r = 44 ÷ (2 × 22/7) = 7. The area is πr² = 22/7 × 49 = 154 cm². Circumference and area are both quoted, and the question asks for the area.",
         "With π = 22/7, the circumference 2πr becomes 44 when r = 7 — a pair worth "
         "recognising on sight.",
         "Reporting 44 repeats the circumference; 308 is 2 × area, the same slip as the "
@@ -1611,8 +1708,8 @@ def paper_4():
         "The canvas is cut to follow the slant edge rather than the vertical. "
         "What is the slant height?",
         "25 cm",
-        ["31 cm", "24 cm", "17 cm"],
-        "l = √(r² + h²) = √(49 + 576) = √625 = 25 cm.",
+                     ["24 cm", "17 cm", "31 cm"],
+        "The slant height is the hypotenuse of a right triangle with legs r = 7 and h = 24: l = √(7² + 24²) = √(49 + 576) = √625 = 25 cm. This is the 7-24-25 triple, so the root is exact.",
         "Radius, height and slant height form a right triangle: 7-24-25 is a triple worth "
         "memorising.",
         f"Adding 7 and 24 to get 31 treats the slant height as a sum, but it is a "
@@ -1625,8 +1722,8 @@ def paper_4():
         "quotes its capacity in cm³ and asks you to confirm the figure before the "
         "order is placed. Using π = 22/7, what is the volume in cm³?",
         "1540",
-        ["440", "3080", "220"],
-        "V = πr²h = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³.",
+                     ["220", "440", "3080"],
+        "A cylinder's volume is πr²h = 22/7 × 7² × 10 = 22/7 × 49 × 10 = 22 × 7 × 10 = 1540 cm³. The 49 in r² cancels the 7 in the denominator of π, which is why the arithmetic stays whole.",
         "Cancel the 7 in 22/7 against the 49 before multiplying — it stays in whole "
         "numbers.",
         "Using 2πrh instead (440) gives the curved surface area, which has the same "
@@ -1738,8 +1835,8 @@ def paper_4():
         "sec-qa-m4-q13", "Modern Maths",
         "The slope of the line joining (2, 3) and (6, 11) is:",
         "2",
-        ["1/2", "8", "4"],
-        "Slope = (11 − 3)/(6 − 2) = 8/4 = 2.",
+                     ["8", "4", "1/2"],
+        "The slope of the line through (2, 3) and (6, 11) is the rise over the run: (11 − 3)/(6 − 2) = 8/4 = 2. The y-difference goes on top and the x-difference underneath.",
         "Change in y over change in x, keeping the points in the same order.",
         "Answering 1/2 inverts the fraction; 8 is the rise alone, with no run.",
     ))
@@ -1748,8 +1845,8 @@ def paper_4():
         "sec-qa-m4-q14", "Modern Maths",
         "How many diagonals does a hexagon have?",
         "9",
-        ["6", "12", "15"],
-        "The count is n(n − 3)/2 = 6 × 3/2 = 9.",
+                     ["15", "6", "12"],
+        "A polygon with n sides has n(n − 3)/2 diagonals, because each vertex reaches every other vertex except itself and its two neighbours, and each diagonal is counted twice. For a hexagon, 6 × 3/2 = 9.",
         "Every vertex joins to n − 3 others, and each diagonal is counted twice.",
         "Answering 15 counts every pair of vertices, sides included; 12 comes from n(n "
         "− 2), which double counts every diagonal.",
@@ -1796,42 +1893,52 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q18", "Arithmetic",
-        "A sum of ₹5,000 earns 8% per annum compounded annually. What is the amount "
+        # Rs5,000 at 8% for 2 years was roh3-qa-21. Rs4,000 at 10% compounds to a
+        # round Rs4,840, and 1.21 is easy to check by hand.
+        "A sum of ₹4,000 earns 10% per annum compounded annually. What is the amount "
         "after 2 years?",
-        "₹5,832",
-        ["₹5,800", "₹5,400", "₹6,400"],
-        "Amount = 5000 × 1.08² = 5000 × 1.1664 = ₹5,832.",
-        "Square the growth factor once for two years — 1.1664 is worth remembering as "
-        "8% for 2 years.",
-        "Answering ₹5,800 is simple interest; compounding adds the extra ₹32 of interest "
-        "on the first year's interest.",
+        "₹4,840",
+                     ["₹4,820", "₹4,800", "₹4,400"],
+        "Compound growth is the principal multiplied by the growth factor once per year: 4,000 × 1.10 = 4,400 after one year, then 4,400 × 1.10 = 4,840 after two. Equivalently 4,000 × 1.21 = ₹4,840.",
+        "Square the growth factor once for two years — 1.21 is worth remembering as "
+        "10% for 2 years.",
+        "Answering ₹4,800 is simple interest; compounding adds the extra ₹40 of "
+        "interest on the first year's interest. ₹4,820 slices the second year's rate "
+        "too finely — 10% of ₹4,400 is ₹440, not ₹420.",
     ))
 
     items.append(mcq(
         "sec-qa-m4-q19", "Arithmetic",
-        "A mixture of 60 litres has milk and water in the ratio 2 : 1. How much water "
+        # 60 litres at 2 : 1 repeated roh3-qa-22. Same dilution device, new
+        # figures: 72 litres at 5 : 3 is 45 of milk and 27 of water, so 18 litres
+        # of water makes it 45 : 45.
+        "A mixture of 72 litres has milk and water in the ratio 5 : 3. How much water "
         "must be added to make the ratio 1 : 1?",
-        "20 litres",
-        ["30 litres", "10 litres", "15 litres"],
-        "Milk is 2/3 × 60 = 40 litres and water is 20 litres. For a 1 : 1 ratio the "
-        "water must also be 40 litres, so 20 more litres are needed.",
+        "18 litres",
+        ["27 litres", "36 litres", "9 litres"],
+        "Milk is 5/8 × 72 = 45 litres and water is 3/8 × 72 = 27 litres. For a 1 : 1 "
+        "ratio the water must also be 45 litres, so 18 more litres are needed.",
         "The milk never changes in a dilution problem — fix the milk and solve for the "
         "water.",
-        "Answering 30 makes the total 90 and the water 50 against 40 of milk, which is "
-        "not 1 : 1.",
+        "Answering 27 is the water already in the mixture, not the water to add. "
+        "Answering 36 doubles the shortfall: the gap is 45 − 27 = 18, not 45 − 9.",
     ))
 
     items.append(mcq(
         "sec-qa-m4-q20", "Arithmetic",
-        "The average age of 5 friends is 22 years. A sixth friend joins and the "
-        "average becomes 21. What is the sixth friend's age?",
-        "16 years",
-        ["21 years", "20 years", "18 years"],
-        "The first five total 110 and the six together total 126, so the sixth friend is "
-        "126 − 110 = 16 years old.",
+        # Five friends averaging 22 rising to 21 was roh3-qa-23. Six averaging 24
+        # falling to 22 gives 7 x 22 - 6 x 24 = 10, so the newcomer is younger and
+        # the average drops by two.
+        "The average age of 6 friends is 24 years. A seventh friend joins and the "
+        "average becomes 22. What is the seventh friend's age?",
+        "10 years",
+        ["22 years", "12 years", "8 years"],
+        "The first six total 144 and the seven together total 154, so the seventh "
+        "friend is 154 − 144 = 10 years old.",
         "Work with totals: new total minus old total is the value added.",
-        "Answering 20 subtracts the averages (22 − 21) and treats that difference as the "
-        "age.",
+        "Answering 22 takes the new average as the answer, which is only right when "
+        "the average does not move. Answering 12 halves the drop of two across the "
+        "seven friends instead of multiplying it out.",
     ))
 
     items.append(mcq(
@@ -1846,29 +1953,36 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q22", "Arithmetic",
-        "A trader marks his goods 40% above cost and gives a discount of 25% on the "
+        # 40% above cost with 25% off was roh3-qa-24. 60% above cost with 25% off
+        # leaves 1.60 x 0.75 = 1.20, a 20% profit.
+        "A trader marks his goods 60% above cost and gives a discount of 25% on the "
         "marked price. His profit percentage is:",
-        "5%",
-        ["15%", "10%", "0%"],
-        "Take cost as 100: the marked price is 140, and a 25% discount leaves 140 × "
-        "0.75 = 105. That is a 5% profit.",
+        "20%",
+        ["35%", "15%", "25%"],
+        "Take cost as 100: the marked price is 160, and a 25% discount leaves 160 × "
+        "0.75 = 120. That is a 20% profit.",
         "Set cost to 100 and carry the percentages through one multiplication.",
-        "Answering 15% subtracts the discount from the markup directly, which ignores "
-        "that the discount applies to the marked price.",
+        "Answering 35% subtracts the discount from the markup directly, which ignores "
+        "that the discount applies to the marked price. Answering 25% reports the "
+        "discount and 15% subtracts the 5% of the markup that the discount leaves.",
     ))
 
     items.append(mcq(
         "sec-qa-m4-q23", "Arithmetic",
-        "The ratio of the ages of A and B is 4 : 5. Five years ago it was 3 : 4. What "
+        # 4 : 5 with a five-year step back repeated roh3-qa-25. This is the same
+        # device on 5 : 7 and a four-year step, where 5x/7x and (5x-4)/(7x-4) =
+        # 3/5 give x = 2 and B = 14.
+        "The ratio of the ages of A and B is 5 : 7. Four years ago it was 3 : 5. What "
         "is B's present age?",
-        "25 years",
-        ["20 years", "30 years", "24 years"],
-        "Let the ages be 4x and 5x. Then (4x − 5)/(5x − 5) = 3/4, so 16x − 20 = 15x − "
-        "15 and x = 5. B is 5 × 5 = 25.",
+        "14 years",
+        ["10 years", "21 years", "18 years"],
+        "Let the ages be 5x and 7x. Then (5x − 4)/(7x − 4) = 3/5, so 25x − 20 = 21x − "
+        "12 and x = 2. B is 7 × 2 = 14.",
         "Put a single x on both ages, then cross-multiply the earlier ratio — one "
         "equation solves it.",
-        "Answering 20 takes x = 4 from the ratio itself; the ratio is 4 : 5, so x is a "
-        "multiplier, not an age.",
+        "Answering 10 takes x = 2 and stops at A's age; answering 21 takes x = 3 "
+        "straight off the ratio, but the ratio is 5 : 7, so x is a multiplier, not "
+        "an age.",
     ))
 
     items.append(mcq(
@@ -1886,17 +2000,20 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q25", "Arithmetic",
-        "A shopkeeper sells two articles at ₹1,000 each, one at a gain of 25% and one "
-        "at a loss of 25%. His overall result is:",
-        "a loss of 6.25%",
-        ["no profit, no loss", "a gain of 6.25%", "a loss of 12.5%"],
-        "The first costs 1000/1.25 = 800 and the second costs 1000/0.75 = 1333.33. Total "
-        "cost is 2133.33 against 2000 received, a loss of 133.33, which is 6.25% of "
-        "cost.",
+        # Rs1,000 with 25% each way was roh3-qa-27. Rs1,200 with 20% each way is the
+        # same device: the loss is 20²/100 = 4%, i.e. Rs100 on Rs2,500 of cost.
+        "A shopkeeper sells two articles at ₹1,200 each, one at a gain of 20% and one "
+        "at a loss of 20%. His overall result is:",
+        "a loss of 4%",
+        ["no profit, no loss", "a gain of 4%", "a loss of 8%"],
+        "The first costs 1200/1.20 = 1000 and the second costs 1200/0.80 = 1500. Total "
+        "cost is 2500 against 2400 received, a loss of 100, which is 4% of cost.",
         "Equal selling prices with equal gain and loss percentages always produce a loss "
-        "of x²/100 percent, here 625/100 = 6.25%.",
-        "Answering 'no profit, no loss' cancels +25 against −25, but the two percentages "
-        "apply to different cost prices, so the average cannot come out even.",
+        "of x²/100 percent, here 400/100 = 4%.",
+        "Answering 'no profit, no loss' cancels +20 against −20, but the two percentages "
+        "apply to different cost prices, so the average cannot come out even. Answering "
+        "8% doubles the shortfall by charging the loss to the higher-priced article as "
+        "well.",
     ))
 
     items.append(mcq(
@@ -1953,15 +2070,18 @@ def paper_4():
 
     items.append(mcq(
         "sec-qa-m4-q30", "Arithmetic",
-        "A tap fills a tank in 12 hours and a second tap in 18 hours. Working "
+        # 12 and 18 hours repeated roh3-qa-28. 9 and 18 is the same device with
+        # different numbers and a whole-hour answer: 1/9 + 1/18 = 1/6, so 6 hours.
+        "A tap fills a tank in 9 hours and a second tap in 18 hours. Working "
         "together, they fill it in:",
-        "7 1/5 hours",
-        ["6 hours", "15 hours", "9 hours"],
-        "Combined rate = 1/12 + 1/18 = 5/36 of the tank an hour, so the time is 36/5 = "
-        "7 1/5 hours.",
+        "6 hours",
+        ["13.5 hours", "27 hours", "4 hours"],
+        "Combined rate = 1/9 + 1/18 = 3/18 = 1/6 of the tank an hour, so the time is "
+        "6 hours.",
         "Add the rates as fractions and invert once at the end. Never average the times.",
-        "Answering 15 averages 12 and 18, which is always too slow — two pipes together "
-        "must beat the faster pipe alone.",
+        "Answering 13.5 averages 9 and 18, which is always too slow — two taps "
+        "together must beat the faster tap alone. Answering 4 adds the times "
+        "instead of the rates.",
     ))
 
     return items
@@ -1977,15 +2097,19 @@ def paper_5():
 
     items.append(mcq(
         "sec-qa-m5-q01", "Arithmetic",
-        "The price of rice falls by 20%. By what percentage can a family increase its "
+        # A 20% fall in the price of rice was roh3-qa-29. The inverse question -- a
+        # 25% rise, so consumption must fall by 20% -- uses the same identity from
+        # the other side.
+        "The price of rice rises by 25%. By what percentage must a family cut its "
         "consumption so that its expenditure stays the same?",
-        "25%",
-        ["20%", "24%", "30%"],
-        "The new price is 0.8 of the old, so consumption must be 1/0.8 = 1.25 of the old "
-        "amount — a 25% increase.",
-        "x% fall needs 100x/(100 − x)% increase. For 20% that is 100 × 20/80 = 25%.",
-        "Answering 20% assumes the percentage reverses exactly, but a fall and a rise of "
-        "the same size do not cancel.",
+        "20%",
+        ["25%", "15%", "30%"],
+        "The new price is 1.25 of the old, so consumption must be 1/1.25 = 0.8 of the "
+        "old amount — a 20% cut.",
+        "x% rise needs 100x/(100 + x)% cut. For 25% that is 100 × 25/125 = 20%.",
+        "Answering 25% assumes the percentage reverses exactly, but a rise and a fall "
+        "of the same size do not cancel. Answering 15% takes the 5-point difference "
+        "between the price rise and the answer rather than dividing 25 by 1.25.",
     ))
 
     items.append(mcq(
@@ -2096,8 +2220,8 @@ def paper_5():
         "sec-qa-m5-q10", "Number System",
         "The number 1,00,000 written as a power of 10 is:",
         "10^5",
-        ["10^4", "10^6", "5^10"],
-        "One lakh is 1 followed by five zeros, which is 10⁵.",
+                     ["10^4", "10^6", "5^10"],
+        "One lakh is 1,00,000 — a 1 followed by five zeros. A power of ten records exactly that count, so the number is 10⁵. Checking, 10⁵ = 100,000.",
         "Count the zeros after the 1 — that count is the exponent.",
         "Answering 10⁴ drops a zero, which is 10,000, not a lakh.",
     ))
@@ -2118,8 +2242,8 @@ def paper_5():
         "sec-qa-m5-q12", "Number System",
         "The number of factors of 2⁵ × 3² is:",
         "18",
-        ["10", "7", "12"],
-        "Add one to each exponent and multiply: (5 + 1)(2 + 1) = 18.",
+                     ["7", "12", "10"],
+        "For a number written as a product of prime powers, the number of factors is each exponent plus one, multiplied together. Here (5 + 1)(2 + 1) = 6 × 3 = 18, and the factors run from 1 and 2 up to the number itself.",
         "The exponent-plus-one rule handles any prime factorisation in one line.",
         "Answering 7 adds the exponents, or 10 adds one only to the first — both count "
         "the wrong thing.",
@@ -2191,8 +2315,8 @@ def paper_5():
         "The compound interest on ₹1,000 at 10% per annum for 2 years, compounded "
         "annually, is:",
         "₹210",
-        ["₹200", "₹220", "₹100"],
-        "Amount = 1000 × 1.21 = ₹1,210, so CI = ₹210.",
+                     ["₹200", "₹220", "₹100"],
+        "With compounding the amount is 1,000 × 1.10² = 1,000 × 1.21 = ₹1,210, so the interest is 1,210 − 1,000 = ₹210. The extra ₹10 over simple interest is the interest earned on the first year's ₹100.",
         "1.1² = 1.21 is worth memorising: 10% for two years always gives 21% of the "
         "principal in interest.",
         "Answering ₹200 is the simple interest — compounding adds ₹10 of interest on the "
@@ -2213,8 +2337,8 @@ def paper_5():
         "sec-qa-m5-q20", "Algebra",
         "The solution of 5x − 7 = 3x + 9 is:",
         "x = 8",
-        ["x = 1", "x = 4", "x = −8"],
-        "5x − 3x = 9 + 7, so 2x = 16 and x = 8. Check: 33 = 33.",
+                     ["x = 1", "x = 4", "x = −8"],
+        "Collect the x terms on one side and the numbers on the other: 5x − 3x = 9 + 7, so 2x = 16 and x = 8. Checking in the original, 5(8) − 7 = 33 and 3(8) + 9 = 33.",
         "Collect x on the side where its coefficient stays positive, then divide.",
         "Answering x = 1 comes from subtracting 9 and 7 the wrong way, giving 2x = 2.",
     ))
@@ -2223,8 +2347,8 @@ def paper_5():
         "sec-qa-m5-q21", "Algebra",
         "If x² = 49, then x³ equals:",
         "343 or −343",
-        ["343 only", "49 or −49", "2401"],
-        "x = 7 or x = −7, so x³ is 343 or −343.",
+                     ["49 or −49", "2401", "343 only"],
+        "x² = 49 has two roots, x = 7 and x = −7. Cubing keeps the sign, so x³ is 7³ = 343 or (−7)³ = −343, and both belong in the answer.",
         "Square roots come in pairs; cube each root separately to get both answers.",
         "Answering 343 only takes the positive root and forgets that squaring hid the "
         "sign.",
@@ -2244,8 +2368,8 @@ def paper_5():
         "sec-qa-m5-q23", "Modern Maths",
         "In how many ways can a committee of 2 be formed from 6 people?",
         "15",
-        ["30", "12", "36"],
-        "Order does not matter, so 6C2 = 6 × 5/2 = 15.",
+                     ["30", "12", "36"],
+        "A committee has no internal order, so this is a combination: 6C2 = (6 × 5)/(2 × 1) = 15. The division by 2! is what removes the double counting of the same pair.",
         "Choosing a pair is always n(n − 1)/2 — the fastest combination there is.",
         "Answering 30 counts each pair twice by treating the two seats as distinct.",
     ))
@@ -2267,8 +2391,8 @@ def paper_5():
         "sec-qa-m5-q25", "Modern Maths",
         "The number of diagonals in an octagon is:",
         "20",
-        ["16", "8", "28"],
-        "n(n − 3)/2 with n = 8 gives 8 × 5/2 = 20.",
+                     ["8", "28", "16"],
+        "Each of the 8 vertices joins to 5 others by a diagonal — not to itself and not to its 2 neighbours — and every diagonal is counted twice, once from each end. So 8 × 5/2 = 20.",
         "Every vertex reaches n − 3 non-adjacent vertices, and each diagonal is counted "
         "twice.",
         "Answering 28 counts every pair of the 8 vertices, which includes the 8 sides; "
@@ -2292,8 +2416,8 @@ def paper_5():
         "A spherical steel ball bearing has radius 3 cm and steel costs by "
         "volume. Taking π as 3.14, what is the volume of one bearing in cm³?",
         "113.04",
-        ["37.68", "28.26", "339.12"],
-        "V = 4/3 πr³ = 4/3 × 3.14 × 27 = 4 × 3.14 × 9 = 113.04 cm³.",
+                     ["37.68", "28.26", "339.12"],
+        "Volume of a sphere is 4/3 πr³. With r = 3 the cube is 27, and 4/3 × 27 = 36 exactly, so the sum is 3.14 × 36 = 113.04 cm³. Doing the 27 against the 3 first avoids awkward decimals.",
         "The 27 in r³ cancels neatly with the 3 in the denominator — do that first.",
         "Answering 37.68 is the surface area (4πr²); here the two differ by a factor of "
         "r/3 = 3.",
@@ -2425,8 +2549,8 @@ def paper_6():
         "sec-qa-m6-q07", "Arithmetic",
         "The third proportional to 4 and 12 is:",
         "36",
-        ["16", "48", "6"],
-        "4 : 12 = 12 : x, so 4x = 144 and x = 36.",
+                     ["6", "16", "48"],
+        "The third proportional to a and b is the x with a : b = b : x, so x = b²/a. Here that is 12² ÷ 4 = 144 ÷ 4 = 36. Checking, 4 : 12 and 12 : 36 both reduce to 1 : 3.",
         "Third proportional means the middle term repeats: a : b = b : x.",
         "Answering 48 assumes 4 : 12 = 12 : 48 by adding a constant, but proportion "
         "multiplies.",
@@ -2463,8 +2587,8 @@ def paper_6():
         "The population of a town is 8,000. It grows 10% in the first year and 20% in "
         "the second. The population after 2 years is:",
         "10,560",
-        ["9,600", "10,400", "11,200"],
-        "8000 × 1.1 × 1.2 = 8000 × 1.32 = 10,560.",
+                     ["9,600", "10,400", "11,200"],
+        "Successive percentage changes multiply rather than add: 8,000 × 1.10 = 8,800 after the first year, then 8,800 × 1.20 = 10,560 after the second. The single equivalent factor is 1.10 × 1.20 = 1.32, a 32% rise.",
         "Multiply the growth factors; successive percentages never add to 30%.",
         "Answering 9,600 applies a flat 20%, and 11,200 adds 10 + 20 as if growth were "
         "linear.",
@@ -2540,8 +2664,8 @@ def paper_6():
         "sec-qa-m6-q16", "Algebra",
         "If f(x) = x² − 4x + 3, then f(2) equals:",
         "−1",
-        ["3", "1", "−3"],
-        "f(2) = 4 − 8 + 3 = −1.",
+                     ["−3", "3", "1"],
+        "Substitute x = 2 into f(x) = x² − 4x + 3: 2² − 4(2) + 3 = 4 − 8 + 3 = −1. Each term is evaluated on its own and the signs are carried through.",
         "Substitute and simplify term by term, keeping the signs.",
         "Answering 3 drops the middle term, and 1 comes from evaluating at x = 0 instead "
         "of x = 2.",
@@ -2551,8 +2675,8 @@ def paper_6():
         "sec-qa-m6-q17", "Algebra",
         "If 3^x = 81, then 3^(x+1) equals:",
         "243",
-        ["82", "27", "324"],
-        "3^x = 81 = 3⁴, so x = 4 and 3^(x+1) = 3⁵ = 243.",
+                     ["82", "27", "324"],
+        "3^x = 81 and 81 = 3⁴, so x = 4. Then 3^(x + 1) = 3^5 = 243. Adding one to the exponent multiplies the value by 3, so the answer is 81 × 3.",
         "Once the exponent is known, add one and read the power — no logarithms needed.",
         "Answering 82 adds 1 to 81; the exponent is what increments, not the value.",
     ))
@@ -2561,8 +2685,8 @@ def paper_6():
         "sec-qa-m6-q18", "Algebra",
         "The value of √(0.0081) is:",
         "0.09",
-        ["0.9", "0.009", "0.081"],
-        "0.0081 = 81/10000, and its square root is 9/100 = 0.09.",
+                     ["0.9", "0.009", "0.081"],
+        "Write the decimal as a fraction: 0.0081 = 81/10,000, and the square root of that is 9/100 = 0.09. The root of 81 is 9, and the number of decimal places halves from four to two.",
         "Take the square root of the digit part and halve the number of decimal places.",
         "Answering 0.9 halves the decimal places only once; 0.0081 has four, so the root "
         "has two.",
@@ -2610,8 +2734,8 @@ def paper_6():
         "and is then fixed across a gap at the corner. What length must the "
         "longest side, the brace itself, be cut to?",
         "13 cm",
-        ["17 cm", "7 cm", "60 cm"],
-        "The hypotenuse is √(25 + 144) = √169 = 13 cm.",
+                     ["17 cm", "7 cm", "60 cm"],
+        "The brace is the hypotenuse of a right triangle with legs 5 cm and 12 cm: 5² + 12² = 25 + 144 = 169, and √169 = 13 cm. 5-12-13 is a standard triple, so the root is exact.",
         "5-12-13 is a standard triple; recognise it instead of computing the root.",
         "Answering 17 adds the legs, which is only valid along a straight line, never "
         "across a right angle.",
@@ -2636,8 +2760,8 @@ def paper_6():
         "A triangular pennant has base 12 cm and height 7 cm, and the fabric is "
         "priced by area. What area of fabric does one pennant need?",
         "42 cm²",
-        ["84 cm²", "19 cm²", "21 cm²"],
-        "Area = ½ × 12 × 7 = 42 cm².",
+                     ["19 cm²", "21 cm²", "84 cm²"],
+        "The area of a triangle is half the base times the height: ½ × 12 × 7 = 42 cm². The half is what separates a triangle from the rectangle it sits inside.",
         "Halve the base times the height — the most-used formula in the paper.",
         "Answering 84 omits the half, which gives the rectangle of the same base and "
         "height.",
@@ -2675,8 +2799,8 @@ def paper_6():
         "sec-qa-m6-q27", "Modern Maths",
         "The value of ⁷C₀ + ⁷C₇ is:",
         "2",
-        ["1", "7", "14"],
-        "⁷C₀ = 1 and ⁷C₇ = 1, so the sum is 2.",
+                     ["1", "7", "14"],
+        "The two end terms of any row of binomial coefficients are both 1, so ⁷C₀ = 1 and ⁷C₇ = 1. Their sum is 1 + 1 = 2, and the answer is a count of two terms, not of one.",
         "The two end terms of any binomial row are always 1.",
         "Answering 1 assumes the two ends are the same term; they are two terms that "
         "happen to be equal.",
