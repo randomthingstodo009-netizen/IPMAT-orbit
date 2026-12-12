@@ -481,6 +481,19 @@ jobs:
       - name: The older VARC sectionals say what the engine actually does
         run: node tools/varc_old_sectionals_probe.js
 
+      # Structure is not quality. Every one of the 560 MCQs in these papers
+      # already had four distinct options, a unique key, a Key Concept and an
+      # Exam Trap, and 480 of them still gave the answer away: the key was
+      # written as a full qualifying clause while the distractors were two- to
+      # four-word stubs, so a candidate who knew nothing picked the long one.
+      # varc_sectional_probe.js cannot see this, because it is not a structural
+      # property. This gate measures the key/other length ratio and the
+      # explanation depth against the two 2025-26 papers, whose figures are
+      # computed at run time rather than typed into the tool -- a threshold
+      # written down would be a threshold chosen to pass.
+      - name: The VARC MCQs are exam-level, not merely well-formed
+        run: node tools/varc_mcq_audit.js
+
       # The rule itself, asked directly on each kind of paper rather than
       # inferred from one marking bar. The two kinds of section that hold typed
       # questions declare different things -- a quant short-answer section says
