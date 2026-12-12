@@ -2828,6 +2828,14 @@ def paper_6():
 
 
 
+# Papers 7 and 8 live in `tools/indore_mocks/sectional_07_08.py` because they are
+# the first two sectionals with a data-interpretation caselet: the caselet's
+# table is drawn by `tools/di_tables/extract.py` and its passage is assembled by
+# that module, so the two have to be built together rather than appended here as
+# 60 more hand-typed items. This archive stays the place that decides how a paper
+# is shaped and validated.
+from indore_mocks.sectional_07_08 import build_paper_7, build_paper_8  # noqa: E402
+
 PAPERS = {
     1: paper_1,
     2: paper_2,
@@ -2835,6 +2843,8 @@ PAPERS = {
     4: paper_4,
     5: paper_5,
     6: paper_6,
+    7: build_paper_7,
+    8: build_paper_8,
 }
 
 
@@ -2871,6 +2881,14 @@ PAPER_META = {
     6: ("Sectional QA 06 — Exam Day Mix",
         "A broad paper in exam order, with the long multi-step items placed "
         "where a real paper puts them."),
+    7: ("Sectional QA 07 — Mixed with a Caselet",
+        "Five data-interpretation questions on a printed table, then twenty-five "
+        "standalone items in the real paper's subject mix. The caselet comes "
+        "first, as a harder rehearsal than the real paper's placement."),
+    8: ("Sectional QA 08 — Mixed with a Caselet",
+        "A second table asking different devices -- value, utilisation and a "
+        "weighted average over what is left -- then twenty-five standalone "
+        "items, none of them a repeat of paper 07's."),
 }
 
 DURATION_MIN = 40
@@ -2879,10 +2897,37 @@ PAPER_SIZE = 30
 # stays short: a student picks "Full QA sectionals" and sees the six papers.
 SECTIONAL_GROUP = {
     "group": "Sectional Mocks",
-    "blurb": "Six full-length sectionals: 30 MCQs, 40 minutes each, "
-             "IIM Indore level, +4 / −1.",
+    "blurb": "Eight full-length sectionals: 30 MCQs, 40 minutes each, "
+             "IIM Indore level, +4 / −1. The last two carry a five-question "
+             "data-interpretation caselet, as the real paper's MCQ block does.",
     "subtopicGroup": "Full QA Sectionals",
 }
+
+
+# The bank's analysis screens show one of five subjects per question. Papers 7
+# and 8 label their items with a subject and a subtopic joined by a dash, which
+# is how the real papers' printed topics read; the bank needs the family alone.
+_SUBJECT_OF = {
+    "arith": "Arithmetic", "algebra": "Algebra", "geometry": "Geometry",
+    "number": "Number System", "data": "Modern Maths",
+    "permutation": "Modern Maths", "probability": "Modern Maths",
+    "set": "Modern Maths",
+}
+
+
+def bank_subject(topic):
+    """Fold a printed topic onto the five subjects the app reports."""
+    head = re.split(r"\s+[\u2014\u2013-]\s+|\s*-\s*", str(topic).strip())[0]
+    key = head.strip().lower()
+    if key in ("arithmetic", "algebra", "geometry", "number system",
+               "modern maths"):
+        return {"arithmetic": "Arithmetic", "algebra": "Algebra",
+                "geometry": "Geometry", "number system": "Number System",
+                "modern maths": "Modern Maths"}[key]
+    for prefix, subject in _SUBJECT_OF.items():
+        if key.startswith(prefix):
+            return subject
+    raise AssertionError(f"unmapped topic {topic!r}")
 
 
 def as_bank_items(paper_no):
@@ -2892,21 +2937,40 @@ def as_bank_items(paper_no):
     for i, it in enumerate(items, 1):
         qid = it["id"]
         assert qid == f"sec-qa-m{paper_no}-q{i:02d}", (qid, i)
-        assert it["topic"] in SUBTLE_TOPICS, (qid, it["topic"])
-        out.append({
+        options = list(it["options"])
+        answer = it["answer"]
+        # The archive's own builder rotates each item's options so the key does
+        # not sit in one slot all paper; the two caselet papers are built with
+        # their key first, so they are rotated the same way here, by a shift
+        # fixed off the id. The rotation is checked, not assumed: the key's text
+        # must still be found at its new position.
+        key_text = options[answer]
+        if paper_no >= 7:
+            # Papers 1-6 are rotated inside `mcq()` above, so rotating again
+            # here would pile every key back into one slot -- which is exactly
+            # what the position check below caught on the first attempt.
+            rot = (sum(ord(c) for c in qid)) % 4
+            options = options[rot:] + options[:rot]
+        rotated = options
+        item = {
             "id": qid,
-            "topic": it["topic"],
+            "topic": bank_subject(it["topic"]),
             "qtype": "mcq",
             "prompt": it["prompt"],
-            "options": it["options"],
-            "answer": it["answer"],
+            "options": rotated,
+            "answer": rotated.index(key_text),
             "explanation": it["explanation"],
             "section": "QA",
             "difficulty": it["difficulty"],
-            "tags": it["tags"],
+            "tags": [bank_subject(it["topic"])],
             "shortcut": it["shortcut"],
             "trap": it["trap"],
-        })
+        }
+        if it.get("passage"):
+            item["passage"] = it["passage"]
+        if it.get("figures"):
+            item["figures"] = it["figures"]
+        out.append(item)
     return out
 
 

@@ -1,7 +1,7 @@
 {
   "group": {
     "group": "Sectional Mocks",
-    "blurb": "Six full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1.",
+    "blurb": "Eight full-length sectionals: 30 MCQs, 40 minutes each, IIM Indore level, +4 / −1. The last two carry a five-question data-interpretation caselet, as the real paper's MCQ block does.",
     "subtopicGroup": "Full QA Sectionals"
   },
   "papers": {
@@ -4218,6 +4218,1404 @@
           ],
           "shortcut": "Weight by students placed, not by years. A mean of means equals the true mean only when the groups are the same size, and here they are 311 against 482.",
           "trap": "Answering 'lower' gets the size of the gap right and its direction wrong — the high-package years are also the crowded ones, so pooling pulls the mean up. Halving the gap is the midpoint-of-a-difference error. The last option adds the range of the column to the gap, which is what a candidate gets by trying to 'correct' a weighted mean with an unweighted range."
+        }
+      ]
+    },
+    "7": {
+      "set": {
+        "id": "sec-qa-mock-07",
+        "kind": "sectional",
+        "title": "Sectional QA 07 — Mixed with a Caselet",
+        "subject": "QA",
+        "category": "QA",
+        "subcategory": "Mixed",
+        "subtopicGroup": "Full QA Sectionals",
+        "durationMin": 40,
+        "questionCount": 30,
+        "correct": 4,
+        "negative": 1,
+        "negativeSA": 0,
+        "locked": false,
+        "note": "Five data-interpretation questions on a printed table, then twenty-five standalone items in the real paper's subject mix. The caselet comes first, which is a harder rehearsal than the real paper's placement.",
+        "difficulty": "Sectional · IIM Indore level · MCQ only",
+        "sections": [
+          {
+            "key": "main",
+            "short": "QA",
+            "label": "Sectional QA 07 — Mixed with a Caselet",
+            "qtype": "mcq",
+            "count": 30,
+            "durationMin": 40,
+            "questionIds": [
+              "sec-qa-m7-q01",
+              "sec-qa-m7-q02",
+              "sec-qa-m7-q03",
+              "sec-qa-m7-q04",
+              "sec-qa-m7-q05",
+              "sec-qa-m7-q06",
+              "sec-qa-m7-q07",
+              "sec-qa-m7-q08",
+              "sec-qa-m7-q09",
+              "sec-qa-m7-q10",
+              "sec-qa-m7-q11",
+              "sec-qa-m7-q12",
+              "sec-qa-m7-q13",
+              "sec-qa-m7-q14",
+              "sec-qa-m7-q15",
+              "sec-qa-m7-q16",
+              "sec-qa-m7-q17",
+              "sec-qa-m7-q18",
+              "sec-qa-m7-q19",
+              "sec-qa-m7-q20",
+              "sec-qa-m7-q21",
+              "sec-qa-m7-q22",
+              "sec-qa-m7-q23",
+              "sec-qa-m7-q24",
+              "sec-qa-m7-q25",
+              "sec-qa-m7-q26",
+              "sec-qa-m7-q27",
+              "sec-qa-m7-q28",
+              "sec-qa-m7-q29",
+              "sec-qa-m7-q30"
+            ]
+          }
+        ],
+        "stream": "QA"
+      },
+      "items": [
+        {
+          "id": "sec-qa-m7-q01",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "By how much does the revenue of the highest-earning city exceed that of the lowest?",
+          "options": [
+            "480,000",
+            "3,360,000",
+            "2,400,000",
+            "2,880,000"
+          ],
+          "answer": 2,
+          "explanation": "Revenue is parcels times revenue per parcel: Pune 48,000 x 60 = 2,880,000, Indore 32,000 x 45 = 1,440,000, Surat 38,000 x 72 = 2,736,000, Nagpur 24,000 x 80 = 1,920,000, Bhopal 16,000 x 30 = 480,000. The largest is Pune at 2,880,000 and the smallest is Bhopal at 480,000, so the gap is 2,400,000.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Multiply across each row before comparing; the city with the most parcels is not automatically the biggest earner.",
+          "trap": "Reporting Pune's revenue itself, 2,880,000, or the smallest city's, rather than the gap between the two.",
+          "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+        },
+        {
+          "id": "sec-qa-m7-q02",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "Indore's revenue was what share of the company's total revenue, to the nearest whole per cent?",
+          "options": [
+            "23%",
+            "15%",
+            "19%",
+            "12%"
+          ],
+          "answer": 1,
+          "explanation": "Total revenue is 9,456,000 and Indore's 1,440,000, so the share is 1440000/9456000 = 15.2284, which rounds to 15%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "One row over the column total, rounded once at the end.",
+          "trap": "Dividing by the parcels total instead of the revenue total, or reporting the unrounded figure as though it were the round number.",
+          "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+        },
+        {
+          "id": "sec-qa-m7-q03",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "How many cities earn at least Rs 60 on every parcel they handle?",
+          "options": [
+            "Three",
+            "Two",
+            "Four",
+            "One"
+          ],
+          "answer": 0,
+          "explanation": "The rates are Pune 60, Indore 45, Surat 72, Nagpur 80, Bhopal 30, so Pune, Surat, Nagpur -- 3 cities -- are at or above Rs 60. Indore at 45 and Bhopal at 30 are below the threshold.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Compare each printed rate against the threshold; no arithmetic is needed beyond the comparison.",
+          "trap": "Reading the parcels column, which is the larger number in each row and answers a different question.",
+          "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+        },
+        {
+          "id": "sec-qa-m7-q04",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "By how much does the highest revenue per parcel exceed the lowest?",
+          "options": [
+            "80",
+            "30",
+            "110",
+            "50"
+          ],
+          "answer": 3,
+          "explanation": "The rates are Pune 60, Indore 45, Surat 72, Nagpur 80, Bhopal 30. The highest is 80 and the lowest 30, so the gap is 80 - 30 = 50.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Read the two extreme rates off the second column and subtract.",
+          "trap": "Reporting the highest rate, 80, rather than the gap between the extremes.",
+          "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+        },
+        {
+          "id": "sec-qa-m7-q05",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "If Bhopal doubled its parcels at an unchanged rate per parcel, its share of the company's total revenue would",
+          "options": [
+            "fall by about a third",
+            "roughly triple",
+            "roughly double",
+            "stay about the same"
+          ],
+          "answer": 2,
+          "explanation": "Bhopal now earns 480,000 of a total 9,456,000, which is 15.2%. Doubling its parcels takes it to 960,000 and the total to 9,936,000, a share of 9.7%. The share roughly doubles because Bhopal is small: the total itself moves by only about 5%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Both numerator and denominator move, but a small participant can double its share while barely moving the total.",
+          "trap": "Assuming the share is unchanged because the denominator grows too, or assuming it triples by confusing the parcels with the revenue.",
+          "passage": "A courier company reports one month of operations across five cities. The table gives, for each city, the parcels handled in the month and the average revenue earned per parcel, in rupees. A city's total revenue is its parcels multiplied by its revenue per parcel.\n\nCity | Parcels handled | Revenue per parcel (Rs)\nPune | 48000 | 60\nIndore | 32000 | 45\nSurat | 38000 | 72\nNagpur | 24000 | 80\nBhopal | 16000 | 30"
+        },
+        {
+          "id": "sec-qa-m7-q06",
+          "topic": "Arithmetic — Simple & Compound Interest",
+          "qtype": "mcq",
+          "prompt": "Rs 60,000 is split between a scheme paying 12% simple interest and one paying 10% compounded annually; after two years both parts have earned the same interest. How much went to the compound scheme?",
+          "options": [
+            "36,000",
+            "32,000",
+            "28,000",
+            "24,000"
+          ],
+          "answer": 1,
+          "explanation": "Let x go to the compound scheme, so 60,000 - x earns simple interest at 12% for two years: 0.24(60,000 - x). The compound part grows by 1.10^2 - 1 = 0.21 of x. Setting them equal, 14,400 - 0.24x = 0.21x, so 0.45x = 14,400 and x = 32,000. Check: 32,000 earns 6,720 compounded and 28,000 earns 6,720 simply.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Simple & Compound Interest"
+          ],
+          "shortcut": "Two years of compound interest at 10% is 21% of the principal and two years of simple interest at 12% is 24%; equal interest pins the split.",
+          "trap": "Charging simple interest on the compound part too, which makes the split 30,000 each."
+        },
+        {
+          "id": "sec-qa-m7-q07",
+          "topic": "Arithmetic — Work & Wages",
+          "qtype": "mcq",
+          "prompt": "A and B are paid Rs 4,800 for a job they finish together in 12 days. A alone would take 20 days and B alone 30. If the money follows the work each does, how much does B receive?",
+          "options": [
+            "1,920",
+            "2,880",
+            "2,400",
+            "1,600"
+          ],
+          "answer": 0,
+          "explanation": "In 12 days A does 12/20 = 0.6 of the job and B does 12/30 = 0.4, so the shares are in the ratio 3 : 2. B's fifth is 4,800 x 2/5 = Rs 1,920.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Work & Wages"
+          ],
+          "shortcut": "The money follows the work done, so compare 12/20 with 12/30 rather than the days each man would take alone.",
+          "trap": "Splitting in the ratio of the days, 30 : 20, which pays B three fifths for doing the smaller part."
+        },
+        {
+          "id": "sec-qa-m7-q08",
+          "topic": "Arithmetic — Ratio & Proportion",
+          "qtype": "mcq",
+          "prompt": "The ages of A and B are in the ratio 5 : 7, and will be in the ratio 3 : 4 six years from now. What is the sum of their present ages?",
+          "options": [
+            "60",
+            "84",
+            "96",
+            "72"
+          ],
+          "answer": 3,
+          "explanation": "Write the ages as 5k and 7k. Six years on, (5k + 6)/(7k + 6) = 3/4, so 20k + 24 = 21k + 18 and k = 6. The ages are 30 and 42, summing to 72, and six years on 36 : 48 is indeed 3 : 4.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Ratio & Proportion"
+          ],
+          "shortcut": "One multiplier for both ages, the same shift added to both, then cross-multiply once.",
+          "trap": "Adding six only to the older age, or scaling the ratio by six instead of solving for the multiplier."
+        },
+        {
+          "id": "sec-qa-m7-q09",
+          "topic": "Arithmetic — Mixtures & Alligation",
+          "qtype": "mcq",
+          "prompt": "A 40-litre mixture holds milk and water in the ratio 3 : 1. How many litres of water must be added so that milk and water are then in the ratio 3 : 2?",
+          "options": [
+            "12",
+            "20",
+            "10",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": "The milk is 30 litres and stays at 30 whatever water is added. For milk to stand at 3 parts of 5 the total must be 50 litres, so water goes from 10 to 20 and 10 litres are added.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Mixtures & Alligation"
+          ],
+          "shortcut": "Adding water leaves the milk unchanged, so fix the milk and solve for the new total.",
+          "trap": "Taking a fifth of the new total as the addition, which gives 8 litres and ignores that the water already present is part of the target."
+        },
+        {
+          "id": "sec-qa-m7-q10",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "The roots of x^2 - px + 27 = 0 are in the ratio 1 : 3. What is the value of p, given that both roots are positive?",
+          "options": [
+            "27",
+            "10",
+            "12",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "If the roots are k and 3k their product is 3k^2 = 27, so k = 3 and the roots are 3 and 9. Their sum is the coefficient p, which is 12.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "Product pins the multiplier, sum gives the coefficient.",
+          "trap": "Reading p off the constant term as 27, which is the product of the roots rather than their sum."
+        },
+        {
+          "id": "sec-qa-m7-q11",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "The roots of x^2 - 5x + 6 = 0 are p and q. Which quadratic has 2p and 2q as its roots?",
+          "options": [
+            "x^2 - 7x + 24",
+            "x^2 - 10x + 24",
+            "x^2 - 5x + 12",
+            "x^2 - 10x + 12"
+          ],
+          "answer": 1,
+          "explanation": "The roots are 2 and 3, so doubling gives 4 and 6. Their sum is 10 and their product 24, giving x^2 - 10x + 24.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "Doubling every root doubles the sum and quadruples the product; rebuild from those two.",
+          "trap": "Doubling the sum only, which keeps the product at 6 and gives x^2 - 10x + 6."
+        },
+        {
+          "id": "sec-qa-m7-q12",
+          "topic": "Algebra — Functions & Graphs",
+          "qtype": "mcq",
+          "prompt": "A quadratic expression is 3 at x = 0 and x = 2, and 0 at x = 1. What is its minimum?",
+          "options": [
+            "0",
+            "3",
+            "-3",
+            "1"
+          ],
+          "answer": 0,
+          "explanation": "Equal values at x = 0 and x = 2 put the vertex at x = 1, where the expression is given as 0. The outer values are larger, so the parabola opens upwards and 0 is the minimum. It is 3(x - 1)^2, which agrees at all three points.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Functions & Graphs"
+          ],
+          "shortcut": "Equal values at two points fix the vertex between them, and the vertex value is the minimum of an upward parabola.",
+          "trap": "Answering 3, the value at the two outer points, which is where the parabola sits rather than where it turns."
+        },
+        {
+          "id": "sec-qa-m7-q13",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "Each root of x^2 - 7x + 12 = 0 exceeds each root of x^2 - ax + b = 0 by exactly 1. What are a and b?",
+          "options": [
+            "5 and 8",
+            "7 and 6",
+            "6 and 8",
+            "5 and 6"
+          ],
+          "answer": 3,
+          "explanation": "The first equation factorises as (x - 3)(x - 4), so its roots are 3 and 4. Reducing each by one gives 2 and 3, whose sum is a = 5 and whose product is b = 6.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "The coefficient of x is minus the sum of the roots and the constant is their product, so rebuild both from the shifted roots.",
+          "trap": "Subtracting 1 from the sum once instead of from each root, which gives a = 6."
+        },
+        {
+          "id": "sec-qa-m7-q14",
+          "topic": "Algebra — Sequences & Series",
+          "qtype": "mcq",
+          "prompt": "The sum of the first n terms of an arithmetic progression is 3n^2 + 5n. What is the sum of its tenth and fifteenth terms?",
+          "options": [
+            "160",
+            "142",
+            "154",
+            "148"
+          ],
+          "answer": 2,
+          "explanation": "A single term is the difference of two partial sums: the tenth is S(10) - S(9) = 350 - 288 = 62 and the fifteenth is S(15) - S(14) = 750 - 658 = 92. Their sum is 154. Equivalently the nth term is 6n + 2.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Sequences & Series"
+          ],
+          "shortcut": "Subtract consecutive partial sums to get terms; the sum of two terms is the sum of two such differences.",
+          "trap": "Putting n = 10 and n = 15 into the sum formula, which answers for the partial sums instead of the terms."
+        },
+        {
+          "id": "sec-qa-m7-q15",
+          "topic": "Algebra — Logarithms",
+          "qtype": "mcq",
+          "prompt": "A value x greater than 1 satisfies log base 3 of (x + 1) plus log base 3 of (x - 1) equals 1. What is x?",
+          "options": [
+            "3",
+            "2",
+            "sqrt 5",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "The sum of the logs is the log of the product, so log base 3 of (x^2 - 1) = 1 and x^2 - 1 = 3. Hence x^2 = 4 and x = 2, the positive root being the only one above 1. Check: log 3 + log 1 = 1 + 0 = 1.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Logarithms"
+          ],
+          "shortcut": "Combine, exponentiate once, then keep only the root inside the stated domain.",
+          "trap": "Accepting x = -2, which makes both arguments negative and both logarithms undefined."
+        },
+        {
+          "id": "sec-qa-m7-q16",
+          "topic": "Algebra — Linear Equations",
+          "qtype": "mcq",
+          "prompt": "The equations kx + 3y = 7 and 2x + 6y = 11 have no solution. What is the value of k?",
+          "options": [
+            "1",
+            "6",
+            "3",
+            "2"
+          ],
+          "answer": 0,
+          "explanation": "No solution means the coefficient rows are proportional while the constants are not: k/2 = 3/6, so k = 1. Checking, 7/11 is not 1/2, so the two lines really are parallel and distinct.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Linear Equations"
+          ],
+          "shortcut": "Compare the ratios of the coefficients for the parallel case, then check that the constant ratio differs.",
+          "trap": "Matching k against the 6 of the second equation, which compares the coefficient of x with the coefficient of y."
+        },
+        {
+          "id": "sec-qa-m7-q17",
+          "topic": "Algebra — Inequalities",
+          "qtype": "mcq",
+          "prompt": "How many integers n between 1 and 100 satisfy n^2 - 20n + 51 at most zero?",
+          "options": [
+            "14",
+            "17",
+            "20",
+            "15"
+          ],
+          "answer": 3,
+          "explanation": "The quadratic factorises as (n - 3)(n - 17), which is at most zero exactly between the roots, endpoints included. The integers 3 to 17 number 17 - 3 + 1 = 15, and all lie inside the stated range.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Inequalities"
+          ],
+          "shortcut": "Factorise, read the interval between the roots, and count with both ends included.",
+          "trap": "Counting 17 - 3 = 14 and dropping one endpoint, or answering 17 by reading off the larger root."
+        },
+        {
+          "id": "sec-qa-m7-q18",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "A two-digit number has digits summing to 9. Reversing the digits raises the number by 27. What is the number?",
+          "options": [
+            "45",
+            "54",
+            "36",
+            "63"
+          ],
+          "answer": 2,
+          "explanation": "Write the number as 10a + b with a + b = 9. Reversing gives 10b + a, and 10b + a - (10a + b) = 9(b - a) = 27, so b - a = 3. With a + b = 9 that is b = 6 and a = 3, so the number is 36, and 63 - 36 = 27 checks it.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "The reversal difference is nine times the digit difference, which turns the second condition into a one-line equation.",
+          "trap": "Answering 63, which is the number the reversal produces rather than the number it starts from."
+        },
+        {
+          "id": "sec-qa-m7-q19",
+          "topic": "Geometry — Triangles",
+          "qtype": "mcq",
+          "prompt": "A 13-14-15 triangle has an incircle. What is the shorter of the two segments the incircle cuts on the side of length 14?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "The semiperimeter is 21 and the area, by Heron, is the square root of 21 x 8 x 7 x 6 = 7056, which is 84. On the side of length 14 the contact point cuts segments s - b and s - c for the other two sides 13 and 15, namely 8 and 6, which sum to 14 as they must.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Triangles"
+          ],
+          "shortcut": "Tangent lengths from a vertex are equal, so each touch point splits a side into semiperimeter minus the two adjacent sides.",
+          "trap": "Halving the side to 7, which assumes the incircle touches at the midpoint and is true only when the triangle is isosceles."
+        },
+        {
+          "id": "sec-qa-m7-q20",
+          "topic": "Geometry — Mensuration",
+          "qtype": "mcq",
+          "prompt": "A cone of radius 6 cm and height 8 cm is cut by a plane parallel to its base halfway up. What is the ratio of the volume of the smaller cone to that of the frustum left behind?",
+          "options": [
+            "1 : 3",
+            "1 : 7",
+            "1 : 2",
+            "1 : 8"
+          ],
+          "answer": 1,
+          "explanation": "A cut halfway up leaves a cone similar to the original at scale one half, so its volume is 1/8 of the whole. The frustum holds the other 7/8, and the ratio is 1 : 7.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Mensuration"
+          ],
+          "shortcut": "Similar solids scale by the cube of the linear ratio, and the frustum is what is left of the whole.",
+          "trap": "Answering 1 : 8, which is the smaller cone against the whole cone rather than against the frustum."
+        },
+        {
+          "id": "sec-qa-m7-q21",
+          "topic": "Geometry — Mensuration",
+          "qtype": "mcq",
+          "prompt": "A 15 m ladder rests with its foot 9 m from a wall. The foot is pulled 3 m further out. How far does the top slide down?",
+          "options": [
+            "3 m",
+            "5 m",
+            "4 m",
+            "9 m"
+          ],
+          "answer": 0,
+          "explanation": "The top is first at the square root of 225 - 81 = 12 m, then at the square root of 225 - 144 = 9 m, so it slides 3 m.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Mensuration"
+          ],
+          "shortcut": "The ladder is fixed in length, so take the height twice and subtract.",
+          "trap": "Reporting the 12 m first height, or treating the 3 m the foot moved as the slide by symmetry."
+        },
+        {
+          "id": "sec-qa-m7-q22",
+          "topic": "Geometry — 2D Mensuration",
+          "qtype": "mcq",
+          "prompt": "A rectangle has perimeter 34 cm and diagonal 13 cm. What is its area, in square cm?",
+          "options": [
+            "120",
+            "65",
+            "78",
+            "60"
+          ],
+          "answer": 3,
+          "explanation": "Half the perimeter is 17, so the sides add to 17, and their squares add to 169. Expanding, (a + b)^2 = 289 = 169 + 2ab gives ab = 60, which is the area; the sides are 12 and 5.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — 2D Mensuration"
+          ],
+          "shortcut": "Squaring the sum of the sides links the diagonal to the area: 2ab comes out as the difference of two squares you already know.",
+          "trap": "Multiplying the diagonal by the semiperimeter, 13 x 17, which is the area of a different figure."
+        },
+        {
+          "id": "sec-qa-m7-q23",
+          "topic": "Number System — Remainders",
+          "qtype": "mcq",
+          "prompt": "What is the largest three-digit number that leaves a remainder of 5 on division by 9 and a remainder of 3 on division by 7?",
+          "options": [
+            "815",
+            "989",
+            "941",
+            "878"
+          ],
+          "answer": 2,
+          "explanation": "Numbers leaving 5 on division by 9 are 9a + 5. For these to leave 3 on division by 7, 2a + 5 must be 3 modulo 7, so a is 6 modulo 7 and the numbers are 59 + 63k. The largest under 1,000 is at k = 14, giving 941. Check: 941 = 9 x 104 + 5 and 941 = 7 x 134 + 3.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Remainders"
+          ],
+          "shortcut": "Turn the first condition into a family, impose the second as a congruence, then take the largest member below 1,000.",
+          "trap": "Searching down from 999 and stopping at the first number that fits one of the two conditions."
+        },
+        {
+          "id": "sec-qa-m7-q24",
+          "topic": "Number System — Factors",
+          "qtype": "mcq",
+          "prompt": "How many factors of 2^4 x 3^3 x 5^2 are perfect squares?",
+          "options": [
+            "9",
+            "12",
+            "24",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "A factor is a square exactly when every exponent in it is even. The exponent of 2 can be 0, 2 or 4, of 3 can be 0 or 2, and of 5 can be 0 or 2, giving 3 x 2 x 2 = 12 square factors.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Factors"
+          ],
+          "shortcut": "Count the even exponents available at each prime, including the zero exponent, and multiply.",
+          "trap": "Halving the 60 factors to 30, which is not the number of squares, or allowing only 2 x 2 x 2 by leaving out the zero exponent."
+        },
+        {
+          "id": "sec-qa-m7-q25",
+          "topic": "Set Theory — Sets & Counting",
+          "qtype": "mcq",
+          "prompt": "Of 100 students, 60 like tea, 50 coffee and 40 milk; 30 like tea and coffee, 20 coffee and milk, 25 tea and milk, and 10 all three. How many like exactly one?",
+          "options": [
+            "30",
+            "35",
+            "45",
+            "55"
+          ],
+          "answer": 0,
+          "explanation": "Tea only is 60 - 30 - 25 + 10 = 15, coffee only is 50 - 30 - 20 + 10 = 10, and milk only is 40 - 20 - 25 + 10 = 5. The three sum to 30, and the union is 30 + 20 + 15 + 10 = 75, leaving 25 who like none.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Set Theory — Sets & Counting"
+          ],
+          "shortcut": "Exactly one of three is each single count less its two pair counts plus the triple count.",
+          "trap": "Subtracting the pair counts only, which drops the 10 counted in every pair and inflates this to 35."
+        },
+        {
+          "id": "sec-qa-m7-q26",
+          "topic": "Set Theory — Sets & Counting",
+          "qtype": "mcq",
+          "prompt": "From 1 to 240, let A be the multiples of 5, B those of 6 and C those of 8. How many are in exactly one of the three sets?",
+          "options": [
+            "144",
+            "132",
+            "156",
+            "76"
+          ],
+          "answer": 3,
+          "explanation": "The single sets hold 48, 40 and 30, the pairs 8, 10 and 6, and the triple 2. Exactly one removes each pair twice and restores the triple three times: 118 - 2(24) + 3(2) = 76.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Set Theory — Sets & Counting"
+          ],
+          "shortcut": "Exactly one is the singles, less twice the pairs, plus three times the triple.",
+          "trap": "Answering 144, which is what lies in no set at all, and is the complement of the union rather than the count inside it."
+        },
+        {
+          "id": "sec-qa-m7-q27",
+          "topic": "Permutation & Combination",
+          "qtype": "mcq",
+          "prompt": "A committee of five is to be chosen from seven men and six women, with at least two women. In how many ways can it be formed?",
+          "options": [
+            "1,287",
+            "924",
+            "1,056",
+            "1,071"
+          ],
+          "answer": 2,
+          "explanation": "All committees of five from thirteen are 13C5 = 1,287. Those with no woman are 7C5 = 21 and those with exactly one woman are 6 x 7C4 = 210, so the count is 1,287 - 231 = 1,056.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Permutation & Combination"
+          ],
+          "shortcut": "Count the complement: the two forbidden shapes are cheaper than adding the admissible ones.",
+          "trap": "Subtracting only the all-men committees, which still admits the committees with a single woman and gives 1,266."
+        },
+        {
+          "id": "sec-qa-m7-q28",
+          "topic": "Probability",
+          "qtype": "mcq",
+          "prompt": "Two fair dice are rolled and their product is even. What is the probability that their sum is at least 9?",
+          "options": [
+            "1/4",
+            "1/3",
+            "2/9",
+            "5/18"
+          ],
+          "answer": 1,
+          "explanation": "Only odd times odd leaves an odd product, so 27 of the 36 outcomes are kept. Among those, nine have a sum of 9 or more -- 3+6, 4+5, 5+4, 6+3 at 9, 4+6, 6+4 at 10, 5+6 and 6+5 at 11, and 6+6 at 12 -- so the probability is 9/27 = 1/3.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Probability"
+          ],
+          "shortcut": "Conditioning drops the nine odd-odd outcomes first, then count only the kept ones that clear the sum.",
+          "trap": "Dividing by 36 rather than 27, which ignores that the condition has already shrunk the sample space to 2/9."
+        },
+        {
+          "id": "sec-qa-m7-q29",
+          "topic": "Permutation & Combination",
+          "qtype": "mcq",
+          "prompt": "How many four-digit numbers divisible by 4 can be formed from the digits 1, 2, 3, 4 and 5 without repeating any digit?",
+          "options": [
+            "24",
+            "48",
+            "36",
+            "12"
+          ],
+          "answer": 0,
+          "explanation": "A number is divisible by 4 exactly when its last two digits form a multiple of 4. From these digits those are 12, 24, 32 and 52, so the last two places have 4 choices. The first two then take an ordered pair from the three remaining digits, 3 x 2 = 6 ways, giving 24.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Permutation & Combination"
+          ],
+          "shortcut": "The divisibility test pins the last two places, so count their choices first and fill the rest from what is left.",
+          "trap": "Treating the four endings as four independent choices for a single place, which doubles the count to 48."
+        },
+        {
+          "id": "sec-qa-m7-q30",
+          "topic": "Probability",
+          "qtype": "mcq",
+          "prompt": "Two cards are drawn one after another from a pack of 52, without replacement. The first is an ace. What is the probability that the second is also an ace?",
+          "options": [
+            "1/17",
+            "1/13",
+            "3/52",
+            "1/26"
+          ],
+          "answer": 0,
+          "explanation": "Three aces remain among the 51 cards left, so the probability is 3/51 = 1/17. The unconditional version, 4/52, would be right only if the first card went back into the pack.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Probability"
+          ],
+          "shortcut": "The condition fixes the second draw's sample space at 51 cards, and the three remaining aces are what is counted.",
+          "trap": "Answering 1/13, which is the unconditional probability of an ace and ignores that eleven cards left with the first draw."
+        }
+      ]
+    },
+    "8": {
+      "set": {
+        "id": "sec-qa-mock-08",
+        "kind": "sectional",
+        "title": "Sectional QA 08 — Mixed with a Caselet",
+        "subject": "QA",
+        "category": "QA",
+        "subcategory": "Mixed",
+        "subtopicGroup": "Full QA Sectionals",
+        "durationMin": 40,
+        "questionCount": 30,
+        "correct": 4,
+        "negative": 1,
+        "negativeSA": 0,
+        "locked": false,
+        "note": "A second table asking different devices — value, utilisation and a weighted average over what is left — then twenty-five standalone items, none of them a repeat of paper 07's.",
+        "difficulty": "Sectional · IIM Indore level · MCQ only",
+        "sections": [
+          {
+            "key": "main",
+            "short": "QA",
+            "label": "Sectional QA 08 — Mixed with a Caselet",
+            "qtype": "mcq",
+            "count": 30,
+            "durationMin": 40,
+            "questionIds": [
+              "sec-qa-m8-q01",
+              "sec-qa-m8-q02",
+              "sec-qa-m8-q03",
+              "sec-qa-m8-q04",
+              "sec-qa-m8-q05",
+              "sec-qa-m8-q06",
+              "sec-qa-m8-q07",
+              "sec-qa-m8-q08",
+              "sec-qa-m8-q09",
+              "sec-qa-m8-q10",
+              "sec-qa-m8-q11",
+              "sec-qa-m8-q12",
+              "sec-qa-m8-q13",
+              "sec-qa-m8-q14",
+              "sec-qa-m8-q15",
+              "sec-qa-m8-q16",
+              "sec-qa-m8-q17",
+              "sec-qa-m8-q18",
+              "sec-qa-m8-q19",
+              "sec-qa-m8-q20",
+              "sec-qa-m8-q21",
+              "sec-qa-m8-q22",
+              "sec-qa-m8-q23",
+              "sec-qa-m8-q24",
+              "sec-qa-m8-q25",
+              "sec-qa-m8-q26",
+              "sec-qa-m8-q27",
+              "sec-qa-m8-q28",
+              "sec-qa-m8-q29",
+              "sec-qa-m8-q30"
+            ]
+          }
+        ],
+        "stream": "QA"
+      },
+      "items": [
+        {
+          "id": "sec-qa-m8-q01",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "By how much does the value of the best-stocked depot exceed that of the least valuable one?",
+          "options": [
+            "325,200",
+            "97,200",
+            "211,200",
+            "114,000"
+          ],
+          "answer": 1,
+          "explanation": "Value is litres times price: Depot A 1,800 x 92 = 165,600, Depot B 2,400 x 88 = 211,200, Depot C 1,200 x 95 = 114,000, Depot D 2,000 x 84 = 168,000, Depot E 1,600 x 90 = 144,000. The largest is Depot B at 211,200 and the smallest is Depot C at 114,000, so the excess is 97,200.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Multiply across each row first; the depot holding the most litres is not automatically the one holding the most value.",
+          "trap": "Reporting Depot B's value itself, 211,200, or the least valuable depot's, rather than the difference between them.",
+          "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+        },
+        {
+          "id": "sec-qa-m8-q02",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "Depot C's stock represents what share of the value of all five depots, to the nearest whole per cent?",
+          "options": [
+            "14%",
+            "17%",
+            "12%",
+            "20%"
+          ],
+          "answer": 0,
+          "explanation": "The total value is 802,800 and Depot C's is 114,000, so the share is 114000/802800 = 14.2003, which rounds to 14%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "One row over the column total, rounded once at the end.",
+          "trap": "Dividing by the litres total instead of the value total, which mixes a volume with a value.",
+          "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+        },
+        {
+          "id": "sec-qa-m8-q03",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "What percentage of Depot D's holding was issued, to the nearest whole per cent?",
+          "options": [
+            "30%",
+            "15%",
+            "12%",
+            "21%"
+          ],
+          "answer": 3,
+          "explanation": "Depot D was issued 420 of its 2,000 litres, so the fraction is 0.21, or 21%. The other depots run A 240/1,800 = 13%, B 310/2,400 = 13%, C 180/1,200 = 15% and E 150/1,600 = 9%.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Divide a depot's issues by its own holding; the biggest issue in litres need not be the biggest fraction.",
+          "trap": "Reading the litres issued column, where Depot D's 420 is indeed the largest, and reporting that number as a percentage of nothing in particular.",
+          "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+        },
+        {
+          "id": "sec-qa-m8-q04",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "What is the total value of the stock issued, at the purchase price per litre shown?",
+          "options": [
+            "687,560",
+            "119,600",
+            "115,240",
+            "802,800"
+          ],
+          "answer": 2,
+          "explanation": "Multiply each depot's issues by its own price and add: Depot A 240 x 92 = 22,080, Depot B 310 x 88 = 27,280, Depot C 180 x 95 = 17,100, Depot D 420 x 84 = 35,280, Depot E 150 x 90 = 13,500, giving 115,240.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "Each depot's issue is priced at its own rate, so the column has to be multiplied row by row before it is summed.",
+          "trap": "Pricing every litre at one rate, or reporting the whole holding's value 802,800 instead of the issued part.",
+          "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+        },
+        {
+          "id": "sec-qa-m8-q05",
+          "topic": "Data Interpretation",
+          "qtype": "mcq",
+          "prompt": "What is the average purchase price per litre of the stock still held, to the nearest rupee?",
+          "options": [
+            "Rs 92",
+            "Rs 89",
+            "Rs 93",
+            "Rs 84"
+          ],
+          "answer": 1,
+          "explanation": "The litres still held are Depot A 1,560, Depot B 2,090, Depot C 1,020, Depot D 1,580, Depot E 1,450, a total of 7,700. Their value at cost is 687,560, so the average price is that over 7,700, which is Rs 89.29, or Rs 89 to the nearest rupee.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Data Interpretation"
+          ],
+          "shortcut": "A weighted average over what is left, not the plain mean of the five printed prices.",
+          "trap": "Averaging the five printed prices, which weights a 1,200-litre depot the same as a 2,400-litre one.",
+          "passage": "A fuel distributor keeps five depots. The table gives, for each depot, the litres held, the price per litre paid to buy it, and the litres issued in the month. The stock a depot still holds is what it began with less what was issued, priced at that depot's own purchase price.\n\nDepot | Litres held | Purchase price per litre (Rs) | Litres issued\nDepot A | 1800 | 92 | 240\nDepot B | 2400 | 88 | 310\nDepot C | 1200 | 95 | 180\nDepot D | 2000 | 84 | 420\nDepot E | 1600 | 90 | 150"
+        },
+        {
+          "id": "sec-qa-m8-q06",
+          "topic": "Arithmetic — Simple & Compound Interest",
+          "qtype": "mcq",
+          "prompt": "Rs 48,000 is split between a scheme paying 10% simple interest and one paying 8% compounded annually. After two years the simple part has earned Rs 2,272 more than the compound part. How much was invested at compound interest?",
+          "options": [
+            "20,000",
+            "24,000",
+            "28,000",
+            "18,000"
+          ],
+          "answer": 0,
+          "explanation": "Two years of compound interest at 8% is 1.08^2 - 1 = 0.1664 of the principal, and two years of simple interest at 10% is 0.20. Let x be the compound part, so 0.20(48,000 - x) - 0.1664x = 2,272, which gives 9,600 - 0.3664x = 2,272 and x = 20,000. Check: 3,328 compounded against 5,600 simple, a gap of 2,272.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Simple & Compound Interest"
+          ],
+          "shortcut": "Two years at 8% compounded is 16.64% and two years at 10% simple is 20%, so one linear equation in one unknown fixes the split.",
+          "trap": "Charging 16% to the compound part, which drops the interest on the first year's interest and gives 24,000."
+        },
+        {
+          "id": "sec-qa-m8-q07",
+          "topic": "Arithmetic — Time & Work",
+          "qtype": "mcq",
+          "prompt": "A and B finish a job together in 12 days, and B alone would need 30. They work together for six days, after which B leaves. In how many more days does A finish the job alone?",
+          "options": [
+            "12",
+            "8",
+            "15",
+            "10"
+          ],
+          "answer": 3,
+          "explanation": "A's rate is 1/12 - 1/30 = 5/60 - 2/60 = 1/20, so A alone takes 20 days. Six days of joint work is 6/12 = 1/2 of the job, so the remaining half takes A ten days.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Time & Work"
+          ],
+          "shortcut": "Joint rate less B's rate gives A's rate; then hand the remainder to A.",
+          "trap": "Giving the remainder to both men, which finishes it in six more days and ignores that B has left."
+        },
+        {
+          "id": "sec-qa-m8-q08",
+          "topic": "Arithmetic — Profit & Loss",
+          "qtype": "mcq",
+          "prompt": "A shopkeeper marks his goods 80% above cost and then allows two successive discounts of 25% and 10% on the marked price. What is his profit per cent?",
+          "options": [
+            "35%",
+            "12.5%",
+            "21.5%",
+            "45%"
+          ],
+          "answer": 2,
+          "explanation": "The selling price is 1.80 x 0.75 x 0.90 = 1.215 times cost, so the profit is 21.5%. On a cost of Rs 1,000 the marked price is 1,800, then 1,350, then 1,215.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Profit & Loss"
+          ],
+          "shortcut": "Multiply the markup by both discount factors; the excess over 1 is the profit.",
+          "trap": "Taking the discounts off the 80% markup by addition, 80 - 35 = 45, which applies the second discount to the wrong base."
+        },
+        {
+          "id": "sec-qa-m8-q09",
+          "topic": "Arithmetic — Mixtures & Alligation",
+          "qtype": "mcq",
+          "prompt": "A 60-litre mixture holds milk and water in the ratio 7 : 3. How many litres of water must be added so that milk and water are in the ratio 7 : 5?",
+          "options": [
+            "24",
+            "12",
+            "30",
+            "18"
+          ],
+          "answer": 1,
+          "explanation": "The milk is 42 litres and stays at 42 whatever is added, and the water present is 18. For milk to be 7 parts of 12 the total must be 72 litres, so water has to reach 30 and 30 - 18 = 12 litres are added. Check: 42 : 30 is 7 : 5.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Arithmetic — Mixtures & Alligation"
+          ],
+          "shortcut": "The milk is fixed, so the target water is the milk times 5/7; subtract the water already there.",
+          "trap": "Answering 30, which is the water the mixture must end up holding rather than the amount poured in."
+        },
+        {
+          "id": "sec-qa-m8-q10",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "A hall of 40 square metres has one side 3 m longer than the other. What is its perimeter, in metres?",
+          "options": [
+            "21",
+            "26",
+            "13",
+            "24"
+          ],
+          "answer": 1,
+          "explanation": "Let the shorter side be b, so b(b + 3) = 40 and b^2 + 3b - 40 = 0, which factorises as (b + 8)(b - 5). The positive root gives b = 5 and the other side 8, so the perimeter is 2(5 + 8) = 26.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "The area gives a quadratic in the shorter side; the pair 5 and 8 falls out of it directly.",
+          "trap": "Answering 13, which is the semiperimeter and one addition short of the perimeter."
+        },
+        {
+          "id": "sec-qa-m8-q11",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "Two speeds p and q, in km/h, are the roots of x^2 - 6x + 5 = 0. A new schedule doubles both speeds. Which quadratic has the doubled speeds as its roots?",
+          "options": [
+            "x^2 - 12x + 20",
+            "x^2 - 6x + 10",
+            "x^2 - 12x + 10",
+            "x^2 - 10x + 20"
+          ],
+          "answer": 0,
+          "explanation": "The roots are 1 and 5, so the doubled pair is 2 and 10. Their sum is 12 and their product 20, giving x^2 - 12x + 20.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "Doubling every root doubles the sum and quadruples the product; rebuild the quadratic from those two.",
+          "trap": "Doubling the sum only, which keeps the old product and gives x^2 - 12x + 5."
+        },
+        {
+          "id": "sec-qa-m8-q12",
+          "topic": "Algebra — Functions & Graphs",
+          "qtype": "mcq",
+          "prompt": "A firm pays a bonus of f(x) = x + 3 on output x, then applies a quality levy of g(x) = x^2. Applied in the other order the two agree at one output level. Which?",
+          "options": [
+            "1",
+            "-3",
+            "3",
+            "-1"
+          ],
+          "answer": 3,
+          "explanation": "The levy on the bonus is g(f(x)) = (x + 3)^2 and the bonus on the levy is f(g(x)) = x^2 + 3. Setting them equal, x^2 + 6x + 9 = x^2 + 3, so 6x = -6 and x = -1.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Functions & Graphs"
+          ],
+          "shortcut": "Compose both ways, equate, and the squares cancel, leaving a linear equation in one step.",
+          "trap": "Expecting the compositions to agree at 0, where the levy on the bonus is 9 against a bonus on the levy of 3."
+        },
+        {
+          "id": "sec-qa-m8-q13",
+          "topic": "Algebra — Sequences & Series",
+          "qtype": "mcq",
+          "prompt": "A contractor's total earnings after n days are 4n^2 - n rupees. What does he earn on the seventh day alone?",
+          "options": [
+            "55",
+            "45",
+            "51",
+            "60"
+          ],
+          "answer": 2,
+          "explanation": "The seventh day is the total after seven days less the total after six: S(7) - S(6) = (196 - 7) - (144 - 6) = 189 - 138 = 51 rupees. Equivalently his daily rate is 8n - 5, which is 51 at n = 7.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Sequences & Series"
+          ],
+          "shortcut": "A day's pay is the difference of two consecutive running totals.",
+          "trap": "Putting n = 7 into the total, which gives 189 and answers for the running total instead of the day."
+        },
+        {
+          "id": "sec-qa-m8-q14",
+          "topic": "Algebra — Inequalities",
+          "qtype": "mcq",
+          "prompt": "A stall's profit per unit is n^2 - 11n + 28 rupees for n units. For how many integer sizes is it zero or below?",
+          "options": [
+            "7",
+            "4",
+            "3",
+            "5"
+          ],
+          "answer": 1,
+          "explanation": "The expression factorises as (n - 4)(n - 7), which is zero or negative exactly between its roots, endpoints included. The integer sizes are 4, 5, 6 and 7, so four of them.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Inequalities"
+          ],
+          "shortcut": "Factorise, read the interval, and count with both ends included whichever side the inequality falls.",
+          "trap": "Counting 7 - 4 = 3 and dropping an endpoint, or answering 7 by reading off the larger root."
+        },
+        {
+          "id": "sec-qa-m8-q15",
+          "topic": "Algebra — Logarithms",
+          "qtype": "mcq",
+          "prompt": "A value x greater than 3 satisfies log base 2 of (x + 3) plus log base 2 of (x - 1) equals 5. What is x?",
+          "options": [
+            "5",
+            "-7",
+            "35",
+            "7"
+          ],
+          "answer": 0,
+          "explanation": "The sum of the logs is the log of the product, so (x + 3)(x - 1) = 32 and x^2 + 2x - 35 = 0. That factorises as (x + 7)(x - 5), and only x = 5 is above 3. Check: log 8 + log 4 = 3 + 2 = 5.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Logarithms"
+          ],
+          "shortcut": "Combine, exponentiate once, then keep the root inside the stated domain.",
+          "trap": "Accepting x = -7, which makes both arguments negative and the logs undefined."
+        },
+        {
+          "id": "sec-qa-m8-q16",
+          "topic": "Algebra — Linear Equations",
+          "qtype": "mcq",
+          "prompt": "The equations kx + 4y = 9 and 3x + 6y = 11 have no solution. What is the value of k?",
+          "options": [
+            "4",
+            "3",
+            "1",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "No solution means the coefficient rows are proportional while the constants are not: k/3 = 4/6, so k = 2. Checking, 9/11 is not 2/3, so the lines are parallel and distinct.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Linear Equations"
+          ],
+          "shortcut": "Compare the coefficient ratios, then confirm the constants break the same ratio.",
+          "trap": "Taking k = 3 by comparing the x coefficients alone, which is what the second equation's 3 suggests but not what the ratio requires."
+        },
+        {
+          "id": "sec-qa-m8-q17",
+          "topic": "Algebra — Quadratic Equations",
+          "qtype": "mcq",
+          "prompt": "Each root of x^2 - 8x + 15 = 0 exceeds each root of x^2 - ax + b = 0 by exactly 1. What are a and b?",
+          "options": [
+            "6 and 15",
+            "8 and 8",
+            "6 and 8",
+            "7 and 15"
+          ],
+          "answer": 2,
+          "explanation": "The first equation factorises as (x - 3)(x - 5), so its roots are 3 and 5. One less each gives 2 and 4, whose sum is a = 6 and whose product is b = 8.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Quadratic Equations"
+          ],
+          "shortcut": "Rebuild the second quadratic from roots shifted down by one, using the sum for a and the product for b.",
+          "trap": "Subtracting 1 from the sum alone, which gives a = 7 and leaves the roots unshifted."
+        },
+        {
+          "id": "sec-qa-m8-q18",
+          "topic": "Algebra — Linear Equations",
+          "qtype": "mcq",
+          "prompt": "A two-digit locker code has the property that the code plus its reversal is 99. How many such codes are there?",
+          "options": [
+            "18",
+            "9",
+            "8",
+            "10"
+          ],
+          "answer": 1,
+          "explanation": "Writing the code as 10a + b, the sum with its reversal is 11(a + b) = 99, so a + b = 9. With a from 1 to 9 the codes run 18, 27, 36, 45, 54, 63, 72, 81 and 90, which is nine of them.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Algebra — Linear Equations"
+          ],
+          "shortcut": "The reversal sum is eleven times the digit sum, which collapses the condition to one equation in the digits.",
+          "trap": "Answering 18 by counting each code and its reversal separately, which double-counts every pair."
+        },
+        {
+          "id": "sec-qa-m8-q19",
+          "topic": "Geometry — Circles",
+          "qtype": "mcq",
+          "prompt": "Two circles of radii 8 cm and 2 cm touch each other externally. A direct common tangent touches them at P and Q. What is the length PQ, in cm?",
+          "options": [
+            "8",
+            "10",
+            "6",
+            "sqrt 60"
+          ],
+          "answer": 0,
+          "explanation": "The centres are 8 + 2 = 10 cm apart, and the tangent, the difference of the radii and the centre line form a right triangle. The tangent is the square root of 100 - 36 = 64, which is 8 cm.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Circles"
+          ],
+          "shortcut": "Direct tangent pairs with the difference of the radii; the transverse tangent pairs with their sum.",
+          "trap": "Using 10 as a leg instead of the hypotenuse, which gives sqrt 60 and reverses the triangle."
+        },
+        {
+          "id": "sec-qa-m8-q20",
+          "topic": "Geometry — Mensuration",
+          "qtype": "mcq",
+          "prompt": "A cone of radius 6 cm and height 8 cm is cut by a plane parallel to its base at 2 cm from the apex. What fraction of the cone's volume is the small cone cut off?",
+          "options": [
+            "1/64",
+            "1/16",
+            "1/4",
+            "1/8"
+          ],
+          "answer": 0,
+          "explanation": "The cut is a quarter of the way down the height, so the small cone is similar to the whole at scale 1/4. Volume scales as the cube, so the fraction is 1/64.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Mensuration"
+          ],
+          "shortcut": "Similar solids compare volumes by the cube of the linear ratio, so a quarter of the height is a sixty-fourth of the volume.",
+          "trap": "Answering 1/4, which compares the heights, or 1/16 by squaring the ratio as though the cone were a plane figure."
+        },
+        {
+          "id": "sec-qa-m8-q21",
+          "topic": "Geometry — Triangles",
+          "qtype": "mcq",
+          "prompt": "A triangular plot has sides of 8, 15 and 17 m. The owner wants a circular flower bed that touches all three sides. What is its radius, in metres?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "3"
+          ],
+          "answer": 3,
+          "explanation": "8-15-17 is right-angled because 64 + 225 = 289, so the area is half of 8 x 15 = 60. The semiperimeter is 20 and the inradius is area over semiperimeter, 60/20 = 3 m.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — Triangles"
+          ],
+          "shortcut": "For a right triangle the inradius is also (a + b - c)/2, which is 3 with no area work at all.",
+          "trap": "Using the circumradius, half of 17, which gives 8.5 and is the circle through the corners rather than the one touching the sides."
+        },
+        {
+          "id": "sec-qa-m8-q22",
+          "topic": "Geometry — 2D Mensuration",
+          "qtype": "mcq",
+          "prompt": "The length of a rectangle is 3 cm more than its breadth, and its area is 180 square cm. What is its perimeter, in cm?",
+          "options": [
+            "48",
+            "60",
+            "54",
+            "27"
+          ],
+          "answer": 2,
+          "explanation": "Let the breadth be b, so b(b + 3) = 180. The pair 12 and 15 fits, giving b = 12 and length 15, and the perimeter is 2(12 + 15) = 54.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Geometry — 2D Mensuration"
+          ],
+          "shortcut": "Factor the area into a pair that differ by 3, then use the perimeter as twice the sum.",
+          "trap": "Answering 27, which is half the perimeter, because the formula is applied without the factor of two."
+        },
+        {
+          "id": "sec-qa-m8-q23",
+          "topic": "Permutation & Combination",
+          "qtype": "mcq",
+          "prompt": "A committee of four is to be chosen from six men and five women, and it must contain at least three women. In how many ways can it be formed?",
+          "options": [
+            "45",
+            "65",
+            "60",
+            "70"
+          ],
+          "answer": 1,
+          "explanation": "At least three women means either three women and one man, which is 5C3 x 6 = 10 x 6 = 60, or all four women, which is 5C4 = 5. The total is 65.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Permutation & Combination"
+          ],
+          "shortcut": "Split on the two admissible shapes and add; there is no cheaper complement here.",
+          "trap": "Counting only the three-and-one case, which gives 60 and drops the all-women committee."
+        },
+        {
+          "id": "sec-qa-m8-q24",
+          "topic": "Permutation & Combination",
+          "qtype": "mcq",
+          "prompt": "Six delegates are seated in a row, but two from the same firm refuse to sit together. In how many orders can they be seated?",
+          "options": [
+            "480",
+            "720",
+            "240",
+            "600"
+          ],
+          "answer": 0,
+          "explanation": "All orders number 6! = 720. Bonding the two into one block gives 5! x 2 = 240 orders where they are adjacent, so the ones that keep them apart are 720 - 240 = 480.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Permutation & Combination"
+          ],
+          "shortcut": "Count the complement: the orders where they do sit together, with both internal orders of the pair.",
+          "trap": "Answering 240, which is the count of the forbidden orders rather than the allowed ones."
+        },
+        {
+          "id": "sec-qa-m8-q25",
+          "topic": "Probability",
+          "qtype": "mcq",
+          "prompt": "In a board game two dice are rolled together and a token moves the sum shown. What is the probability that the token moves a prime number of squares?",
+          "options": [
+            "1/3",
+            "7/18",
+            "1/2",
+            "5/12"
+          ],
+          "answer": 3,
+          "explanation": "The prime sums reachable are 2, 3, 5, 7 and 11, reached by 1, 2, 4, 6 and 2 outcomes respectively, which is fifteen of the thirty-six. The probability is 15/36 = 5/12.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Probability"
+          ],
+          "shortcut": "List the prime sums, count the ordered pairs for each, and reduce once at the end.",
+          "trap": "Answering 1/2 by treating 1 as prime, or counting unordered pairs, which loses the orderings of unequal faces."
+        },
+        {
+          "id": "sec-qa-m8-q26",
+          "topic": "Set Theory — Sets & Counting",
+          "qtype": "mcq",
+          "prompt": "Of 80 students, 45 play football, 35 cricket and 20 both. How many play exactly one of the two?",
+          "options": [
+            "50",
+            "20",
+            "40",
+            "60"
+          ],
+          "answer": 2,
+          "explanation": "Football only is 45 - 20 = 25 and cricket only is 35 - 20 = 15, so exactly one game is played by 40 students. The union is 60, and 20 play neither.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Set Theory — Sets & Counting"
+          ],
+          "shortcut": "Exactly one is each group less the overlap, added together.",
+          "trap": "Answering the union, 60, which still contains the 20 who play both."
+        },
+        {
+          "id": "sec-qa-m8-q27",
+          "topic": "Set Theory — Sets & Counting",
+          "qtype": "mcq",
+          "prompt": "A survey of 200 people finds 120 read paper A, 90 read B and 70 read C. Fifty read A and B, 40 read B and C, 30 read A and C, and 20 read all three. How many read none of the three?",
+          "options": [
+            "0",
+            "20",
+            "10",
+            "30"
+          ],
+          "answer": 1,
+          "explanation": "Inclusion and exclusion gives the union as 120 + 90 + 70 - 50 - 40 - 30 + 20 = 180, so 200 - 180 = 20 read none.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Set Theory — Sets & Counting"
+          ],
+          "shortcut": "Add the singles, subtract the pairs once each, add the triple back once, then take the complement.",
+          "trap": "Forgetting to add the triple back, which leaves the union at 160 and overstates the outside group by 20."
+        },
+        {
+          "id": "sec-qa-m8-q28",
+          "topic": "Probability",
+          "qtype": "mcq",
+          "prompt": "A card is drawn at random from a pack and announced to be a face card. What is the probability that the card drawn is a king?",
+          "options": [
+            "1/3",
+            "1/13",
+            "4/13",
+            "1/4"
+          ],
+          "answer": 0,
+          "explanation": "Twelve cards are face cards and four of those are kings, so the probability is 4/12 = 1/3.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Probability"
+          ],
+          "shortcut": "Conditioning shrinks the sample space to the twelve face cards, so divide the kings by that and not by 52.",
+          "trap": "Dividing 4 by 52, which ignores the announcement and gives 1/13."
+        },
+        {
+          "id": "sec-qa-m8-q29",
+          "topic": "Number System — Remainders",
+          "qtype": "mcq",
+          "prompt": "A check digit is formed as the remainder when 2 raised to the power 100 is divided by 7. What is that remainder?",
+          "options": [
+            "1",
+            "4",
+            "6",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "Powers of 2 modulo 7 cycle 2, 4, 1 with period 3. Since 100 leaves remainder 1 on division by 3, the check digit is the first entry of the cycle, which is 2.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Remainders"
+          ],
+          "shortcut": "Find the cycle length modulo 7, then read the cycle at the exponent's remainder on that length.",
+          "trap": "Taking the exponent's remainder on 7, which is 2, and reading the second entry of the cycle as though its period were 7."
+        },
+        {
+          "id": "sec-qa-m8-q30",
+          "topic": "Number System — Factors",
+          "qtype": "mcq",
+          "prompt": "A warehouse holds 2^3 x 3^4 x 5 units, splittable into equal groups in as many ways as the number has factors. How many factors does it have?",
+          "options": [
+            "24",
+            "30",
+            "48",
+            "40"
+          ],
+          "answer": 3,
+          "explanation": "Each exponent contributes one more choice than its value, so the counts for 2, 3 and 5 are 4, 5 and 2. Their product is 40 factors, and each corresponds to one group size the stock splits into exactly.",
+          "section": "QA",
+          "difficulty": "exam-plus",
+          "tags": [
+            "Number System — Factors"
+          ],
+          "shortcut": "Add one to each exponent and multiply the results.",
+          "trap": "Multiplying the exponents themselves, 3 x 4 x 1 = 12, which omits every group size that leaves a prime out entirely."
         }
       ]
     }

@@ -824,6 +824,92 @@ def wafers(qid, table, item):
     return None
 
 
+@device("courier cities: parcels handled and revenue per parcel")
+def courier(qid, table, item):
+    """Parcels x revenue per parcel, and the four readings of that grid."""
+    parcels = header(table, r"parcels")
+    rate = header(table, r"revenue per parcel|rate|per parcel")
+    if None in (parcels, rate):
+        return None
+    rows = {r[0].strip(): (num(r[parcels]), num(r[rate])) for r in table["rows"]}
+    if any(p is None or t is None for p, t in rows.values()):
+        return None
+    rev = {k: p * t for k, (p, t) in rows.items()}
+    q = item["prompt"].lower()
+    if "how much does the revenue of the highest-earning city exceed" in q:
+        return max(rev.values()) - min(rev.values())
+    if "exceed" in q and "highest-earning" in q:
+        return max(rev.values()) - min(rev.values())
+    # The doubled-parcel question also says "share", so it is answered before
+    # the plain share-of-total test rather than after it.
+    if "its share" in q or "roughly double" in q:
+        name = re.search(r"([A-Za-z]+)\s+doubled", item["prompt"])
+        if name and name.group(1).strip() in rev:
+            k = name.group(1).strip()
+            old = Fraction(rev[k], sum(rev.values()))
+            new = Fraction(2 * rev[k], sum(rev.values()) + rev[k])
+            if new > old * Fraction(3, 2):
+                return "roughly double"
+            return "stay about the same"
+    m = re.search(r"share of the company's total revenue", q) or \
+        re.search(r"what share of the company", q)
+    if m:
+        name = re.search(r"^([A-Za-z]+)'s revenue", item["prompt"])
+        if name and name.group(1).strip() in rev:
+            k = name.group(1).strip()
+            return Fraction(round(float(Fraction(rev[k], sum(rev.values())) * 100)))
+        return None
+    m = re.search(r"how many cities earn at least\s*(?:rs\.?\s*)?(\d+)", q)
+    if m:
+        floor = Fraction(int(m.group(1)))
+        count = len([k for k, (p, t) in rows.items() if t >= floor])
+        # The option list prints the count as a word, and the device answers in
+        # the same shape the paper does rather than with a bare digit.
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+        return words.get(count, str(count))
+    if "highest revenue per parcel exceed the lowest" in q:
+        return max(t for p, t in rows.values()) - min(t for p, t in rows.values())
+    return None
+
+
+@device("fuel depots: litres held, purchase price per litre, litres issued")
+def depots(qid, table, item):
+    """Value, utilisation and cost over five depots."""
+    held = header(table, r"litres held|stock|held")
+    price = header(table, r"purchase price|price per litre")
+    issued = header(table, r"issued")
+    if None in (held, price, issued):
+        return None
+    rows = {r[0].strip(): (num(r[held]), num(r[price]), num(r[issued]))
+            for r in table["rows"]}
+    if any(None in v for v in rows.values()):
+        return None
+    value = {k: h * p for k, (h, p, i) in rows.items()}
+    q = item["prompt"].lower()
+    if "best-stocked depot exceed" in q or ("exceed" in q and "least valuable" in q):
+        return max(value.values()) - min(value.values())
+    if "share of the value of all five depots" in q:
+        name = re.search(r"^([A-Za-z ]+?)'s stock", item["prompt"])
+        if name:
+            k = name.group(1).strip()
+            for row in rows:
+                if row.lower() == k.lower():
+                    return Fraction(round(float(Fraction(value[row], sum(value.values())) * 100)))
+    if "percentage of depot" in q and "holding was issued" in q:
+        name = re.search(r"depot\s+([A-Z])", item["prompt"], re.I)
+        if name:
+            for row, (h, p, i) in rows.items():
+                if row.lower().endswith(name.group(1).lower()):
+                    return Fraction(round(float(Fraction(i, h) * 100)))
+    if "total value of the stock issued" in q:
+        return sum(i * p for h, p, i in rows.values())
+    if "average purchase price per litre of the stock still held" in q:
+        left = {k: (h - i) * p for k, (h, p, i) in rows.items()}
+        units = sum(h - i for h, p, i in rows.values())
+        return Fraction(round(float(Fraction(sum(left.values()), units))))
+    return None
+
+
 @device("football league: a partly-blank points table")
 def league(qid, table, item):
     """The six-team league, solved from the printed table and its two clues.
@@ -1242,6 +1328,12 @@ def device_for(table, item):
         return metro
     if "feed-in tariff" in heads or "solar generation" in heads:
         return solar
+    # The two new sectionals' caselets. Matched on the columns they print, not
+    # on their wording, so a reworded question still lands on its own device.
+    if "parcels" in heads and "revenue per parcel" in heads:
+        return courier
+    if "litres held" in heads and "litres issued" in heads:
+        return depots
     if "calcium" in heads or "protein" in heads:
         # Shares rather than milligrams: a table that prints each serving as a
         # per-cent of the requirement has no MDR to divide by.
